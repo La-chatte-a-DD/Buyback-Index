@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P/E des rachats crypto</title>
+<meta name="claude:search" content="Classement des tokens crypto qui rachètent ou brûlent leur propre token, triés par P/E : valorisation divisée par l'argent annuel consacré aux rachats. On filtre par catégorie (perp DEX, lending, prediction markets, launchpads, DEX), par market cap ou FDV, et par type de mécanisme. Style rapport annuel, gros histogramme rouge vermillon, tableaux triables.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rapport financier sobre, chiffres d'abord, sans esbroufe
+   IDEA: la couverture d'un rapport annuel — un classement qui se lit comme un bilan
+   PICTURE: une colonne d'histogramme vermillon des P/E les plus bas, pleine largeur
+   COLOUR and TYPE: blanc, encre noire, vermillon #ff4a1c ; Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT: titre-constat + chiffres clés, puis l'histogramme, puis tableau général, puis catégories */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4ede9);--mut:light-dark(#5d5753,#b3a7a0);--line:light-dark(#e6e1dd,#2e2420);--acc:#ff4a1c;--soft:light-dark(#fff1ec,#2a1610);--pos:light-dark(#0b7a3b,#4fd18b);--neg:light-dark(#c4320b,#ff7a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:end}
+.top h1{font-size:clamp(36px,5.4vw,52px)}.top h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);max-width:60ch;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:3px solid var(--ink);padding-top:8px}.kpi b{display:block;font:800 32px/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}.kpi span{font-size:13px;color:var(--mut)}
+.bars{background:var(--acc);color:#fff;padding:22px clamp(16px,2.5vw,28px) 18px;margin-right:calc(-1*max(5vw,16px))}
+.bars h2{font-size:22px;margin-bottom:12px}.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.bar i{display:block;height:16px;background:#fff;border-radius:0 3px 3px 0}.bar .v{text-align:right;font-weight:600;white-space:nowrap}.bars small{opacity:.85;font-size:13px}
+@media(max-width:860px){.top{grid-template-columns:1fr}.bars{margin-right:0}}
+</style>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1 id="headline">Le P/E des tokens qui <em>rachètent</em> leur propre token</h1>
+    <p class="lead">P/E = valorisation ÷ argent consacré aux rachats et burns sur un an (30 derniers jours × 12,2). Plus il est bas, moins le token est cher par rapport à ce que le protocole rachète vraiment.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="bars" aria-label="P/E les plus bas"><h2 id="barsTitle">Les 12 P/E les plus bas</h2><div id="bars">Chargement…</div><small id="barsNote"></small></div>
+</div></header>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-block:1px solid var(--line);padding-block:14px;position:sticky;top:0;background:var(--bg);z-index:3}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.seg button{border:0;background:none;padding:9px 14px;min-height:44px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl label{font-size:14px;color:var(--mut);display:inline-flex;gap:8px;align-items:center}
+select,input[type=search]{min-height:44px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px;background:var(--bg);font-size:16px}
+input[type=search]{width:min(220px,100%)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){.ctl{position:static}}
+</style>
+<div class="band" style="padding-block:0 8px"><div class="wrap ctl" role="group" aria-label="Réglages">
+  <span class="seg" id="base"><button data-v="mc" aria-pressed="true">Market cap</button><button data-v="fdv" aria-pressed="false">FDV</button></span>
+  <label>Mécanisme <select id="mech"><option value="buy">Rachats et burns</option><option value="all">Tout (avec distributions)</option></select></label>
+  <label>Market cap min. <select id="minmc"><option value="0">Aucun</option><option value="5e6">5 M$</option><option value="2e7" selected>20 M$</option><option value="1e8">100 M$</option><option value="1e9">1 Md$</option></select></label>
+  <label>Rachats 30 j min. <select id="minr"><option value="2e4">20 k$</option><option value="5e4" selected>50 k$</option><option value="2e5">200 k$</option><option value="1e6">1 M$</option></select></label>
+  <label><input type="checkbox" id="spot" checked style="width:20px;height:20px;accent-color:var(--acc)"> Masquer les rachats ponctuels</label>
+  <input type="search" id="q" placeholder="Chercher un token" aria-label="Chercher un token">
+</div></div>
+
+<style>
+h2.sec{font-size:clamp(30px,3.6vw,40px);margin-bottom:6px}.sub{color:var(--mut);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;cursor:pointer;user-select:none}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th[aria-sort]::after{content:" ↓"}th[aria-sort=ascending]::after{content:" ↑"}
+td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td.n{white-space:normal;min-width:9em}td.n b{display:block}td.n span{font-size:13px;color:var(--mut)}
+td.pe{font:800 20px/1 "Sofia Sans Condensed",sans-serif}tr:hover td{background:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.tag.rb{background:var(--acc);color:#fff;border-color:var(--acc)}.tag.r{border-color:var(--acc);color:var(--acc)}.tag.b{background:var(--ink);color:var(--bg)}
+.up{color:var(--pos)}.dn{color:var(--neg)}.warn{color:var(--neg);font-size:12px;display:block}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+</style>
+<section class="band" id="general"><div class="wrap">
+  <h2 class="sec">Classement général</h2>
+  <p class="sub" id="genSub"></p>
+  <div class="scroll"><table id="tg"></table></div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs button{border:1.5px solid var(--ink);background:none;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.catk{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 14px;color:var(--mut)}.catk b{color:var(--ink);font:800 22px/1 "Sofia Sans Condensed",sans-serif;margin-right:6px}
+</style>
+<section class="band" id="categories" style="background:var(--soft)"><div class="wrap">
+  <h2 class="sec">Par catégorie</h2>
+  <p class="sub">Les P/E les plus bas de chaque secteur, avec les mêmes réglages que le classement général.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="catk" id="catk"></div>
+  <div class="scroll"><table id="tc"></table></div>
+</div></section>
+
+<style>
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.meth h3{font-size:17px;margin:0 0 6px}.meth p{margin:0;color:var(--mut);font-size:15px}
+footer{font-size:14px;color:var(--mut)}footer a{color:inherit}
+</style>
+<section class="band"><div class="wrap">
+  <h2 class="sec" style="margin-bottom:18px">Comment lire ce classement</h2>
+  <div class="meth">
+    <div><h3>Ce qui est compté</h3><p>L'argent reversé aux détenteurs du token selon DefiLlama (« Holders Revenue ») sur 30 jours, annualisé. Les burns de frais de blockchain (ETH, TRX…) sont exclus.</p></div>
+    <div><h3>Les badges</h3><p><span class="tag rb">Rachat + burn</span> <span class="tag r">Rachat</span> <span class="tag b">Burn</span> <span class="tag">Distribution</span> : la distribution reverse des frais aux stakers sans racheter le token.</p></div>
+    <div><h3>Les signaux d'alerte</h3><p>« Ponctuel » : la dernière semaine est très en dessous du rythme du mois, souvent un rachat isolé. La tendance compare les 30 derniers jours aux 30 précédents.</p></div>
+    <div><h3>Les limites</h3><p>Un P/E bas peut cacher une activité en chute. Les règles de rachat changent : vérifiez la source du projet avant d'acheter. Ceci n'est pas un conseil en investissement.</p></div>
+  </div>
+</div></section>
+<footer class="band" style="padding-top:0"><div class="wrap" id="foot">Données : <a href="https://defillama.com/holders-revenue">DefiLlama</a> (rachats) et <a href="https://www.coingecko.com">CoinGecko</a> (prix, offres). Mise à jour toutes les heures.</div></footer>
+
+<script>
+{
+const GROUPS={perp:"Perp DEX & dérivés",lend:"Lending / Borrowing",pred:"Prediction markets",launch:"Launchpads",dex:"DEX & agrégateurs",other:"Autres"};
+const MECH={rb:"Rachat + burn",r:"Rachat",b:"Burn",d:"Distribution"};
+const S={base:"mc",mech:"buy",minmc:2e7,minr:5e4,q:"",sort:"pe",dir:1,cat:"perp",spot:true};
+let ITEMS=[],UPDATED="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=v=>v==null?"—":v>=1e9?(v/1e9).toFixed(v>=1e10?0:1).replace(".",",")+" Md$":v>=1e6?(v/1e6).toFixed(v>=1e8?0:1).replace(".",",")+" M$":v>=1e3?Math.round(v/1e3)+" k$":Math.round(v)+" $";
+const pct=v=>v==null?"—":String(v).replace(".",",")+" %";
+const peF=v=>v==null?"—":(v<10?v.toFixed(1).replace(".",","):Math.round(v))+"x";
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+
+function rows(){
+  return ITEMS.map(a=>{const[n,s,g,c,id,sl,p,ch,mc,fdv,circ,burn,r30,r7,rp,mech,me]=a;
+    const yr=r30*365/30,base=S.base==="mc"?mc:fdv;
+    return{n,s,g,c,id,sl,p,ch,mc,fdv,circ,burn,r30,r7,rp,mech,me,yr,pe:base>0&&yr>0?base/yr:null,
+      trend:rp>0?(r30-rp)/rp*100:null,spot:r30>0&&r7*30/7<0.35*r30};
+  }).filter(r=>r.pe!=null&&(S.mech==="all"||r.mech!=="d")&&!(S.spot&&r.spot)&&(r.mc||0)>=S.minmc&&r.r30>=S.minr&&
+    (!S.q||(r.n+" "+r.s).toLowerCase().includes(S.q)));
+}
+function sorted(list){const k=S.sort,d=S.dir;return[...list].sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return(typeof x==="string"?x.localeCompare(y):x-y)*d})}
+
+const COLS=[["i","#"],["n","Projet"],["g","Catégorie"],["pe","P/E"],["r30","Rachats 30 j"],["yr","Rachats / an"],["mc","Market cap"],["fdv","FDV"],["circ","En circulation"],["burn","Brûlé"],["mech","Mécanisme"],["trend","Tendance 30 j"]];
+function table(el,list,withCat){
+  const cols=COLS.filter(c=>withCat||c[0]!=="g");
+  const head="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}"${S.sort===k?` aria-sort="${S.dir>0?"ascending":"descending"}"`:""} scope="col">${l}</th>`).join("")+"</tr></thead>";
+  if(!list.length){el.innerHTML=head+`<tbody><tr><td class="empty" colspan="${cols.length}">Aucun token avec ces réglages. Baissez les minimums.</td></tr></tbody>`;return}
+  const body=list.map((r,i)=>{const t=r.trend==null?"—":`<span class="${r.trend>=0?"up":"dn"}">${r.trend>=0?"+":""}${Math.round(r.trend)} %</span>`;
+    const cell={i:i+1,n:`<b>${esc(r.n)}</b><span>${esc(r.s)}${r.spot?'</span><span class="warn">⚠ ponctuel':""}</span>`,g:esc(GROUPS[r.g])+(r.g==="other"?`<br><span style="font-size:12px;color:var(--mut)">${esc(r.c)}</span>`:""),
+      pe:peF(r.pe),r30:usd(r.r30),yr:usd(r.yr),mc:usd(r.mc),fdv:usd(r.fdv),circ:pct(r.circ),burn:pct(r.burn),mech:`<span class="tag ${r.mech}" title="${esc(r.me)}">${MECH[r.mech]}</span>`,trend:t};
+    return"<tr>"+cols.map(([k])=>`<td class="${k==="n"?"n":k==="pe"?"pe":""}">${cell[k]}</td>`).join("")+"</tr>"}).join("");
+  el.innerHTML=head+"<tbody>"+body+"</tbody>";
+}
+
+function render(){
+  const list=rows(),base=S.base==="mc"?"market cap":"FDV";
+  const best=sorted(list.filter(r=>r.pe!=null)).slice(0);const byPe=[...list].sort((a,b)=>a.pe-b.pe);
+  const med=median(list.map(r=>r.pe)),tot=list.reduce((s,r)=>s+r.yr,0);
+  document.getElementById("kpis").innerHTML=[[list.length,"tokens suivis avec ces réglages"],[peF(med),"P/E médian ("+base+")"],[usd(tot),"rachetés par an au rythme actuel"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+  const top=byPe.slice(0,12),mx=Math.max(...top.map(r=>r.pe),1);
+  document.getElementById("barsTitle").textContent="Les 12 P/E les plus bas ("+base+")";
+  document.getElementById("bars").innerHTML=top.length?top.map(r=>`<div class="bar"><span>${esc(r.s)}</span><i style="width:${Math.max(2,r.pe/mx*100)}%"></i><span class="v">${peF(r.pe)}</span></div>`).join(""):"Aucun token avec ces réglages.";
+  document.getElementById("barsNote").textContent=UPDATED?"Mis à jour le "+UPDATED+" · une barre courte = un token bon marché":"";
+  document.getElementById("genSub").textContent=`${list.length} tokens, P/E calculé sur la ${base}. Cliquez sur un en-tête pour trier.`;
+  table(document.getElementById("tg"),sorted(list),true);
+  const tabs=Object.keys(GROUPS);
+  document.getElementById("tabs").innerHTML=tabs.map(k=>{const n=list.filter(r=>r.g===k).length;return`<button role="tab" data-c="${k}" aria-selected="${S.cat===k}">${GROUPS[k]} (${n})</button>`}).join("");
+  const cl=list.filter(r=>r.g===S.cat);const cm=median(cl.map(r=>r.pe));
+  document.getElementById("catk").innerHTML=`<span><b>${cl.length}</b>tokens</span><span><b>${peF(cm)}</b>P/E médian</span><span><b>${usd(cl.reduce((s,r)=>s+r.yr,0))}</b>rachetés par an</span>`;
+  table(document.getElementById("tc"),sorted(cl),false);
+}
+
+function bind(){
+  document.getElementById("base").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.base=b.dataset.v;for(const x of e.currentTarget.children)x.setAttribute("aria-pressed",x===b);render()});
+  const on=(id,k,f)=>document.getElementById(id).addEventListener("input",e=>{S[k]=f(e.target.value);render()});
+  document.getElementById("spot").addEventListener("change",e=>{S.spot=e.target.checked;render()});
+  on("mech","mech",v=>v);on("minmc","minmc",Number);on("minr","minr",Number);on("q","q",v=>v.trim().toLowerCase());
+  document.addEventListener("click",e=>{const th=e.target.closest("th[data-k]");if(th){const k=th.dataset.k==="i"?"pe":th.dataset.k;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=["pe","n","g","mech"].includes(k)?1:-1}render();return}
+    const t=e.target.closest("[data-c]");if(t){S.cat=t.dataset.c;render()}});
+}
+
+bind();
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{ITEMS=d.items;
+  const dt=new Date(d.updated);UPDATED=dt.toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+  document.getElementById("foot").insertAdjacentHTML("beforeend"," Dernière mise à jour : "+esc(UPDATED)+".");render();
+}).catch(()=>{document.getElementById("bars").textContent="Impossible de charger data.json.";});
+}
+</script>
+</body>
+</html>

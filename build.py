@@ -1,0 +1,154 @@
+"""
+Met à jour data.json pour le site « P/E des rachats crypto ».
+
+Sources (gratuites, sans clé) :
+  - DefiLlama : argent reversé aux détenteurs de tokens sur 30 jours (« Holders Revenue »)
+  - DefiLlama : correspondance protocole -> token CoinGecko
+  - CoinGecko : prix, market cap, FDV, offres
+
+Lancement : python build.py   (aucune bibliothèque à installer)
+"""
+import json
+import re
+import time
+import urllib.request
+from datetime import datetime, timezone
+
+OVERVIEW = ("https://api.llama.fi/overview/fees?excludeTotalDataChart=true"
+            "&excludeTotalDataChartBreakdown=true&dataType=dailyHoldersRevenue")
+PROTOCOLS = "https://api.llama.fi/lite/protocols2"
+MARKETS = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids="
+
+MIN_30D = 20_000          # rachats minimum sur 30 jours (USD) pour apparaître
+PERP_OVERRIDE = {"Aster"}  # projets classés à tort hors des perp DEX par DefiLlama
+# Mécanisme corrigé à la main quand la description de DefiLlama est trompeuse
+# r = rachat, rb = rachat + burn, b = burn, d = distribution aux stakers
+MECH_OVERRIDE = {"hyperliquid": "r", "dydx-chain": "r", "tornado-cash": "d",
+                 "gmx": "r", "usual": "d", "ssv-network": "d"}
+
+BUY = re.compile(r"buy ?-?backs?|repurchas|bought|purchas|\bbuy(s|ing)?\b")
+NEG_BURN = re.compile(r"not burned|no \w+ is burned|not burnt")
+
+
+def get(url, tries=4):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "buyback-pe/1.0"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.loads(r.read())
+        except Exception as e:  # réseau ou limite de débit : on réessaie
+            if i == tries - 1:
+                raise
+            print("nouvel essai après erreur :", e)
+            time.sleep(20 * (i + 1))
+
+
+def group_of(name, cat):
+    if name in PERP_OVERRIDE or cat in ("Derivatives", "Options"):
+        return "perp"
+    if cat in ("Lending", "CDP"):
+        return "lend"
+    if cat == "Prediction Market":
+        return "pred"
+    if cat == "Launchpad":
+        return "launch"
+    if cat in ("Dexs", "DEX Aggregator"):
+        return "dex"
+    return "other"
+
+
+def main():
+    ov = get(OVERVIEW)
+    p2 = get(PROTOCOLS)
+    parents = {p["id"]: p for p in p2["parentProtocols"]}
+    child = {str(p.get("defillamaId")): p for p in p2["protocols"]}
+
+    # 1) regrouper les sous-protocoles sous leur parent (ex. Hyperliquid Perps + Spot)
+    groups = {}
+    for p in ov["protocols"]:
+        v30 = p.get("total30d") or 0
+        if v30 <= 0:
+            continue
+        key = p.get("parentProtocol") or "p#" + str(p["defillamaId"])
+        g = groups.setdefault(key, {"items": [], "r30": 0, "r7": 0, "rp": 0})
+        g["items"].append(p)
+        g["r30"] += v30
+        g["r7"] += p.get("total7d") or 0
+        g["rp"] += p.get("total60dto30d") or 0
+
+    rows = []
+    for key, g in groups.items():
+        par = parents.get(key) if key.startswith("parent#") else None
+        g["items"].sort(key=lambda i: i.get("total30d") or 0, reverse=True)
+        top = g["items"][0]
+        gecko = (par or {}).get("gecko_id")
+        if not gecko:
+            for it in g["items"]:
+                c = child.get(str(it["defillamaId"]))
+                if c and c.get("geckoId"):
+                    gecko = c["geckoId"]
+                    break
+        if not gecko or g["r30"] < MIN_30D or top.get("category") == "Chain":
+            continue  # pas de token, trop petit, ou simple burn de frais de blockchain
+        meth = []
+        for it in g["items"]:
+            t = (it.get("methodology") or {}).get("HoldersRevenue")
+            if t and t not in meth and (it.get("total30d") or 0) > 0:
+                meth.append(t)
+        rows.append({
+            "n": (par or {}).get("name") or top.get("displayName") or top["name"],
+            "sl": key.replace("parent#", "") if par else top.get("slug"),
+            "c": top.get("category"), "id": gecko,
+            "r30": g["r30"], "r7": g["r7"], "rp": g["rp"],
+            "me": " | ".join(meth)[:400],
+        })
+
+    # 2) un même token peut apparaître deux fois : on additionne
+    by_id = {}
+    for r in rows:
+        if r["id"] in by_id:
+            b = by_id[r["id"]]
+            for k in ("r30", "r7", "rp"):
+                b[k] += r[k]
+            b["me"] = (b["me"] + " | " + r["me"])[:400]
+        else:
+            by_id[r["id"]] = r
+
+    # 3) données de marché CoinGecko (200 tokens par appel)
+    ids = list(by_id)
+    mk = {}
+    for i in range(0, len(ids), 200):
+        for c in get(MARKETS + ",".join(ids[i:i + 200])):
+            mk[c["id"]] = c
+        time.sleep(3)
+
+    items = []
+    for r in sorted(by_id.values(), key=lambda x: -x["r30"]):
+        c = mk.get(r["id"])
+        if not c or not c.get("current_price"):
+            continue
+        m = r["me"].lower()
+        buy = bool(BUY.search(m))
+        burn = "burn" in NEG_BURN.sub("", m)
+        mech = MECH_OVERRIDE.get(r["id"]) or ("rb" if buy and burn else "r" if buy else "b" if burn else "d")
+        mx = c.get("max_supply") or c.get("total_supply")
+        fdv = c.get("fully_diluted_valuation") or (c["current_price"] * mx if mx else None)
+        circ = round(100 * c["circulating_supply"] / mx, 1) if c.get("circulating_supply") and mx else None
+        burned = (round(100 * (c["max_supply"] - c["total_supply"]) / c["max_supply"], 1)
+                  if c.get("max_supply") and c.get("total_supply") else None)
+        ch = c.get("price_change_percentage_24h")
+        items.append([
+            r["n"], (c.get("symbol") or "").upper(), group_of(r["n"], r["c"]), r["c"],
+            r["id"], r["sl"], c["current_price"], round(ch, 2) if ch is not None else None,
+            round(c.get("market_cap") or 0), round(fdv) if fdv else None, circ, burned,
+            round(r["r30"]), round(r["r7"]), round(r["rp"]), mech, r["me"][:160],
+        ])
+
+    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "items": items}
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"data.json écrit : {len(items)} projets")
+
+
+if __name__ == "__main__":
+    main()
