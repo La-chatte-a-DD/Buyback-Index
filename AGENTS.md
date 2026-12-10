@@ -45,9 +45,9 @@ sources[{label, url, type}], verifie_le, statut} ] }`. Le lien entre les deux fi
 ## Autres règles
 
 - Mobile d'abord : tout doit être utilisable sur un écran de 375 px de large, sans survol (le survol n'est qu'un plus).
-- Garder le style existant (Sofia Sans Condensed + Instrument Sans, blanc / encre / vermillon #ff4a1c, thème sombre).
+- Garder le style existant (refonte du 11/12/2026) : polices Space Grotesk (titres) + Inter (texte), fond clair #F6F7FB, texte #12162B, accent bleu #3B5BFF, accent secondaire #14B8A6 réservé au logo et au badge Beta, cartes arrondies, pas de noir plein ni de dégradé.
 - Accessibilité : boutons et liens au clavier, contrastes suffisants, `aria-*` sur les panneaux.
-- Les textes affichés sont en français pour l'instant ; regrouper les textes de l'interface pour la future traduction.
+- Anglais par défaut, français complet ; toutes les phrases de l'interface sont dans l'objet de traductions par langue (une langue sans traduction affiche l'anglais avec un bandeau « coming soon »).
 - N'installe rien. Ne touche pas aux réglages GitHub (Pages, Actions, permissions).
 - Pas de commit direct sur `main` : propose une pull request.
 - En cas d'imprévu ou de doute sur une règle : t'arrêter et l'expliquer.
