@@ -161,6 +161,8 @@ body:has(#fiche[open]){overflow:hidden}
 .fiche-grid meter::-webkit-meter-bar{background:var(--line);border:0}
 .fiche-grid meter::-webkit-meter-optimum-value{background:var(--mut)}
 .fiche-grid meter::-moz-meter-bar{background:var(--mut)}
+.fiche-onchain{margin:8px 0 16px;padding:0 12px 12px;border:1px solid var(--line);border-radius:6px}
+.fiche-onchain dt{font-weight:600}.fiche-onchain dd{margin:0 0 8px}
 .fiche-proof code{display:block}.fiche-proof button{margin:4px 0}
 @media(max-width:767px){
   #fiche{width:100%;border:0}
@@ -236,6 +238,10 @@ const FICHE_TEXT={
   reason:"Raison", locked:"Stock encore bloqué", equityNote:"Equity",
   investors:"Investisseurs avec equity en plus des tokens", proof:"Preuves on-chain",
   sources:"Sources", thirdParty:"source tierce", verified:"Vérifié le",
+  onchain:"Vérifié on-chain", chain:"Chaîne", contract:"Contrat", supply:"Offre totale lue",
+  burned:"Tokens sur les adresses de burn", reduction:"Réduction de l’offre depuis l’origine", readAt:"Date et heure de lecture",
+  ethereum:"Ethereum", arc:"Arc", onchainError:"Lecture on-chain indisponible", lastRead:"Dernière lecture réussie",
+  multichain:"Ce token circule sur plusieurs blockchains : l'offre lue ici ne concerne qu'une seule chaîne et ne prouve pas un burn.",
   copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—"
 };
 const T=FICHE_TEXT;
@@ -328,6 +334,36 @@ const dated=new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeZone:"UTC"});
 const pointsFormat=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:20});
 const listHtml=items=>items.length?"<ul>"+items.map(item=>"<li>"+item+"</li>").join("")+"</ul>":"<p>"+T.none+"</p>";
 
+const onchainDate=new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeStyle:"short",timeZone:"UTC"});
+const onchainAmount=value=>Number.isFinite(value)?pointsFormat.format(value):T.missing;
+let onchainTokens={};
+
+function renderOnchain(id){
+  const block=document.getElementById("ficheOnchain");
+  const token=Object.hasOwn(onchainTokens,id)?onchainTokens[id]:null;
+  if(!token)return;
+  const readAt=new Date(token.lu_le);
+  const date=token.lu_le&&!Number.isNaN(readAt.getTime())
+    ? '<time datetime="'+esc(token.lu_le)+'">'+onchainDate.format(readAt)+' UTC</time>' : T.missing;
+  const heading='<h3 id="ficheOnchainTitle">'+T.onchain+'</h3>';
+  const fields=[
+    [T.chain,esc(T[token.chain]??token.chain)],
+    [T.contract,'<div class="fiche-proof"><code>'+esc(token.contract)+'</code>'+
+      '<button type="button" data-copy="'+esc(token.contract)+'">'+T.copy+'</button></div><p role="status" hidden></p>'],
+    [T.supply,onchainAmount(token.offre_totale)],
+    [T.burned,onchainAmount(token.brule_adresses)],
+    [T.reduction,onchainAmount(token.reduction_offre)]
+  ];
+  const hasValues=[token.offre_totale,token.brule_adresses,token.reduction_offre].some(Number.isFinite);
+  const values='<dl>'+fields.map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join("")+'</dl>';
+  const reading=token.erreur?T.lastRead:T.readAt;
+  const content=token.erreur&&!hasValues
+    ? '<p>'+T.onchainError+' · '+date+'</p>'
+    : values+'<p><strong>'+reading+'</strong> : '+date+'</p>';
+  block.innerHTML=heading+content+(token.multichaine?'<p>'+T.multichain+'</p>':"");
+  block.hidden=false;
+}
+
 function renderFiche(f){
   const {peFdv,peMc,hasMarket}=marketMetrics(f);
   const proofs=f.preuves.map(proof=>{
@@ -354,7 +390,8 @@ function renderFiche(f){
     '<div class="fiche-metrics"><span>'+T.score+'</span><strong class="big">'+f.score+' / 100</strong>'+
     '<small>'+T.fdv+' '+peF(peFdv)+' · '+T.mc+' '+peF(peMc)+(hasMarket?"":"<br>"+T.unavailable)+'</small></div>'+
     '<h3>'+T.summary+'</h3><p>'+esc(f.resume)+'</p><h3>'+T.alerts+'</h3>'+listHtml(f.alertes.map(esc))+
-    '<details><summary>'+T.detail+'</summary><h3>'+T.program+'</h3>'+listHtml(f.programme.map(esc))+
+    '<details><summary>'+T.detail+'</summary>'+
+    '<section class="fiche-onchain" id="ficheOnchain" aria-labelledby="ficheOnchainTitle" hidden></section><h3>'+T.program+'</h3>'+listHtml(f.programme.map(esc))+
     '<h3>'+T.breakdown+'</h3><table class="fiche-grid"><thead><tr><th scope="col">'+T.criterion+'</th>'+
     '<th scope="col">'+T.points+'</th><th scope="col">'+T.reason+'</th></tr></thead><tbody>'+breakdown+'</tbody></table>'+
     '<h3>'+T.ratio+'</h3><p>'+esc(f.ratio_rachats_deblocages)+'</p><h3>'+T.locked+'</h3><p>'+esc(f.stock_bloque)+'</p>'+
@@ -362,6 +399,7 @@ function renderFiche(f){
     esc(f.equity.investisseurs_avec_equity)+'</p><h3>'+T.proof+'</h3>'+listHtml(proofs)+
     '<p id="copyStatus" role="status" hidden></p><h3>'+T.sources+'</h3>'+listHtml(sources)+
     '<p><strong>'+T.verified+'</strong> · <time datetime="'+esc(f.verifie_le)+'">'+esc(dateLabel)+'</time></p></details>';
+  renderOnchain(f.id);
 }
 
 function hideTip(){
@@ -427,7 +465,7 @@ function bindFiches(){
     }
     const button=event.target.closest("[data-copy]");
     if(!button)return;
-    const status=document.getElementById("copyStatus");
+    const status=button.closest(".fiche-onchain")?.querySelector("[role=status]")??document.getElementById("copyStatus");
     status.hidden=false;
     try{
       await navigator.clipboard.writeText(button.dataset.copy);
@@ -531,6 +569,12 @@ const marketReady=fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d
   const dt=new Date(d.updated);UPDATED=dt.toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
   document.getElementById("marketSources").insertAdjacentHTML("beforeend"," Dernière mise à jour : "+esc(UPDATED)+".");render();
 }).catch(()=>{document.getElementById("bars").textContent="Impossible de charger data.json.";});
+fetch("onchain.json",{cache:"no-store"}).then(response=>response.ok?response.json():null)
+  .then(data=>{
+    if(!data?.tokens||typeof data.tokens!=="object")return;
+    onchainTokens=data.tokens;
+    if(activeFiche)renderOnchain(activeFiche.id);
+  }).catch(()=>{});
 fetch("fiches.json", {cache: "no-store"}).then(response=>response.ok?response.json():null)
   .catch(()=>null).then(data=>marketReady.then(()=>loadFiches(data)));
 }
