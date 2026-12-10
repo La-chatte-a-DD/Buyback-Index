@@ -1,0 +1,877 @@
+{
+ "version": 1,
+ "maj": "2026-12-10",
+ "grille": "v2",
+ "fiches": [
+  {
+   "id": "hyperliquid",
+   "gecko_id": "hyperliquid",
+   "nom": "Hyperliquid",
+   "symbole": "HYPE",
+   "secteur": "Perp DEX",
+   "sources_revenus": "Frais de trading perps et spot, rendement des réserves USDC (AQAv2), part du rendement d'USDH",
+   "resume": "Environ 99 % des frais de trading rachètent du HYPE en continu et automatiquement ; les HYPE rachetés sont reconnus comme brûlés.",
+   "score": 95,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": "Frais de trading"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 19.8,
+     "max": 20,
+     "raison": "~99 % des frais"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 12,
+     "max": 15,
+     "raison": "Automatique, modifiable par vote des validateurs"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 15,
+     "max": 15,
+     "raison": "~17 M HYPE rachetés par an contre ~8 M distribués aux contributeurs en 2026"
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": "Burn reconnu par vote (déc. 2025), adresse sans clé privée"
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": "Adresse publique de l'Assistance Fund"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": "Deux sources : trading et rendement USDC"
+    }
+   ],
+   "ratio_rachats_deblocages": "~2,2 (distributions réelles 2026)",
+   "stock_bloque": "~229 M HYPE encore dus aux contributeurs selon le calendrier officiel",
+   "equity": {
+    "niveau": 3,
+    "note": "Pas d'investisseurs extérieurs ; les revenus vont au token par le protocole, sans engagement juridique connu.",
+    "investisseurs_avec_equity": "non (pas de VC)"
+   },
+   "equipe": "Fondateur public (Jeff Yan)",
+   "alertes": [],
+   "programme": [
+    "Achats automatiques par l'Assistance Fund avec ~99 % des frais",
+    "~90 % du rendement net des réserves USDC (AQAv2) va aussi aux rachats depuis oct. 2026",
+    "Distributions réelles aux contributeurs très inférieures au calendrier (~8 M HYPE en 2026 contre ~120 M prévus)"
+   ],
+   "preuves": [
+    {
+     "label": "Adresse de l'Assistance Fund",
+     "valeur": "0xfefefefefefefefefefefefefefefefefefefefe"
+    }
+   ],
+   "sources": [
+    {
+     "label": "DefiLlama : déblocages HYPE",
+     "url": "https://defillama.com/unlocks/hyperliquid",
+     "type": "agrégateur"
+    },
+    {
+     "label": "crypto.news : vote de burn de l'Assistance Fund",
+     "url": "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/",
+     "type": "tiers"
+    },
+    {
+     "label": "Crypto Briefing : rendement USDC (AQAv2)",
+     "url": "https://cryptobriefing.com/hyperliquid-usdc-yield-hype-buybacks-2/",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "pump-fun",
+   "gecko_id": "pump-fun",
+   "nom": "Pump.fun",
+   "symbole": "PUMP",
+   "secteur": "Launchpad",
+   "sources_revenus": "Frais de la bonding curve, de PumpSwap et de Terminal",
+   "resume": "Depuis avril 2026, 50 % des revenus nets rachètent et brûlent du PUMP par un contrat verrouillé pour un an.",
+   "score": 71,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": "Revenus d'un service (lancer et trader des tokens)"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 7,
+     "max": 20,
+     "raison": "50 %, × 0,7 (source officielle)"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 12,
+     "max": 15,
+     "raison": "Contrat verrouillé, limité à un an"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 3.5,
+     "max": 15,
+     "raison": "~6,9 Md PUMP débloqués par mois contre ~6,2 Md rachetés : 5 × 0,7"
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": "Burn vérifié : offre ~817,8 Md contre 1 000 Md, création de tokens impossible"
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": "Tableau de bord officiel et portefeuilles publics"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": "Trois produits"
+    }
+   ],
+   "ratio_rachats_deblocages": "~0,9",
+   "stock_bloque": "Déblocages mensuels de l'équipe et des investisseurs jusqu'en 2029",
+   "equity": {
+    "niveau": 3,
+    "note": "Société qui reverse 50 % de ses revenus nets aux rachats, sans droit juridique pour les détenteurs.",
+    "investisseurs_avec_equity": "à vérifier"
+   },
+   "equipe": "Fondateurs publics",
+   "alertes": [
+    "Revenus cycliques (activité des memecoins)"
+   ],
+   "programme": [
+    "50 % des revenus nets aux rachats depuis avril 2026 (100 % avant)",
+    "Contrat annoncé irréversible jusqu'à fin avril 2027",
+    "Burn de tous les PUMP rachetés auparavant en avril 2026"
+   ],
+   "preuves": [
+    {
+     "label": "Token PUMP sur Solscan",
+     "valeur": "https://solscan.io/token/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"
+    }
+   ],
+   "sources": [
+    {
+     "label": "The Block : burn de 370 M USD",
+     "url": "https://www.theblock.co/news/ecosystems/2026-04-28-pump-fun-burns-370-million-pump-399288",
+     "type": "tiers"
+    },
+    {
+     "label": "DefiLlama : déblocages PUMP",
+     "url": "https://defillama.com/unlocks/pump",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "lighter",
+   "gecko_id": "lighter",
+   "nom": "Lighter",
+   "symbole": "LIT",
+   "secteur": "Perp DEX",
+   "sources_revenus": "Frais de trading, de liquidation et de transfert",
+   "resume": "Les frais de trading rachètent du LIT chaque heure ; depuis juillet 2026, les LIT rachetés sont brûlés.",
+   "score": 69,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": "Frais de trading"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 14,
+     "max": 20,
+     "raison": "~100 % annoncés, × 0,7 en attendant la vérification on-chain"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8,
+     "max": 15,
+     "raison": "Automatique, mais géré par l'équipe"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": "Rachats ~0,25 fois les déblocages qui commencent fin décembre 2026"
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": "Burn vérifié on-chain : 15 638 702 LIT le 10 juillet 2026"
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": "Compte de trésorerie public"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": "Une seule source"
+    }
+   ],
+   "ratio_rachats_deblocages": "~0,25",
+   "stock_bloque": "500 M LIT (équipe et investisseurs) débloqués sur 3 ans à partir de fin décembre 2026",
+   "equity": {
+    "niveau": 2,
+    "note": "Candidat au niveau 1 : selon son fondateur, la table des actionnaires a été convertie en table des détenteurs de tokens à la TGE et toute la valeur revient au LIT. À confirmer par un document juridique.",
+    "investisseurs_avec_equity": "convertie en tokens selon le fondateur"
+   },
+   "equipe": "Fondateur public (Vladimir Novakovski)",
+   "alertes": [
+    "Gros déblocage proche"
+   ],
+   "programme": [
+    "Rachats horaires depuis un compte de trésorerie public",
+    "Burn sur l'adresse 0x…dead depuis juillet 2026 (18 090 720 LIT au 10 déc. 2026)"
+   ],
+   "preuves": [
+    {
+     "label": "Transaction de burn du 10 juillet 2026",
+     "valeur": "https://etherscan.io/tx/0x4b82f8a7ec5bd5d45f7669a4c5e6bb686d86ce8229e1aa54d8a5ae13b3908c5f"
+    },
+    {
+     "label": "Contrat LIT (Ethereum)",
+     "valeur": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2"
+    }
+   ],
+   "sources": [
+    {
+     "label": "The Block : tokenomics LIT",
+     "url": "https://www.theblock.co/post/383940/lighter-native-token-lit",
+     "type": "tiers"
+    },
+    {
+     "label": "Odaily : article « Equity vs. Token » du fondateur",
+     "url": "https://www.odaily.news/en/newsflash/504366",
+     "type": "tiers"
+    },
+    {
+     "label": "Unchained : podcast avec le fondateur (9 juil. 2026)",
+     "url": "https://podscripts.co/podcasts/unchained/the-chopping-block-tokens-vs-equity-lighters-robinhood-perps-deal-and-trumps-24b-crypto-windfall",
+     "type": "officiel"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "jupiter",
+   "gecko_id": "jupiter-exchange-solana",
+   "nom": "Jupiter",
+   "symbole": "JUP",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": "Frais de l'agrégateur, des ordres limités, du DCA, des perps et du lending",
+   "resume": "50 % des revenus achètent du JUP stocké dans la « Litterbox » ; la DAO a mis en pause les nouvelles émissions en 2026.",
+   "score": 68,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": "Revenus de plusieurs services"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 7,
+     "max": 20,
+     "raison": "50 %, × 0,7"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8,
+     "max": 15,
+     "raison": "Structure dédiée, décision de l'équipe"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 10,
+     "max": 15,
+     "raison": "Rachats ~1,5 fois les distributions estimées (à confirmer)"
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": "Gardés, revente possible"
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": "Portefeuille Litterbox public"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 10,
+     "max": 10,
+     "raison": "Nombreux services"
+    }
+   ],
+   "ratio_rachats_deblocages": "~1,5 (à confirmer)",
+   "stock_bloque": "à calculer",
+   "equity": {
+    "niveau": 3,
+    "note": "Alignement déclaré par l'équipe.",
+    "investisseurs_avec_equity": "à vérifier"
+   },
+   "equipe": "Mixte : fondateur sous pseudonyme (Meow) et cofondateur public (Siong)",
+   "alertes": [],
+   "programme": [
+    "50 % des revenus aux rachats, tokens gardés dans la Litterbox",
+    "Vote « Net-Zero Emissions » de février 2026 : pause des émissions et du vesting de l'équipe"
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": "Forum Jupiter : proposition Net-Zero Emissions",
+     "url": "https://discuss.jup.ag/t/proposal-net-zero-emissions/39948",
+     "type": "officiel"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "aave",
+   "gecko_id": "aave",
+   "nom": "Aave",
+   "symbole": "AAVE",
+   "secteur": "Lending",
+   "sources_revenus": "Intérêts des prêts, stablecoin GHO, autres produits Aave",
+   "resume": "Depuis fin juin 2026, Aave annonce que 100 % des revenus servent à des rachats automatiques d'AAVE ; les tokens vont en réserve, pas au burn.",
+   "score": 66,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": "Revenus de prêts et du stablecoin"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 8,
+     "max": 20,
+     "raison": "100 % annoncés, part réelle floue : × 0,4"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": "Automatique, arrêt seulement par vote : 12 × 0,7"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 10.5,
+     "max": 15,
+     "raison": "Offre presque entièrement en circulation : 15 × 0,7"
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": "Réserve réutilisable"
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": "Rapports de gouvernance"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 10,
+     "max": 10,
+     "raison": "Plusieurs services"
+    }
+   ],
+   "ratio_rachats_deblocages": "supérieur à 2",
+   "stock_bloque": "faible",
+   "equity": {
+    "niveau": 2,
+    "note": "Le cadre « Aave Will Win » (avril 2026) envoie 100 % des revenus des produits Aave à la DAO, contrôlée par les détenteurs d'AAVE. Aave Labs reste une société distincte.",
+    "investisseurs_avec_equity": "à vérifier"
+   },
+   "equipe": "Fondateur public (Stani Kulechov)",
+   "alertes": [
+    "Pas dans les données de rachat de DefiLlama : P/E à calculer"
+   ],
+   "programme": [
+    "Rachats décidés par un comité d'avril 2025 à avril 2026, pause le 19 avril 2026",
+    "Aavenomics 3.0 depuis le 27 juin 2026 : rachats automatiques"
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": "Documentation officielle d'Aave",
+     "url": "https://aave.com/docs/ecosystem/aave",
+     "type": "officiel"
+    },
+    {
+     "label": "The Defiant : Aavenomics 3.0",
+     "url": "https://thedefiant.io/news/defi/aave-confirms-aavenomics-3-0-live-buybacks-dao-spending-cut",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "gmx",
+   "gecko_id": "gmx",
+   "nom": "GMX",
+   "symbole": "GMX",
+   "secteur": "Perp DEX",
+   "sources_revenus": "Frais de trading, de liquidation, d'emprunt et de swap",
+   "resume": "27 % des frais rachètent du GMX, gardé en trésorerie jusqu'à un prix de 90 USD.",
+   "score": 64,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": "Frais du protocole"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 3.8,
+     "max": 20,
+     "raison": "27 %, × 0,7"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8,
+     "max": 15,
+     "raison": "Voté par la DAO, exécuté par l'équipe"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 15,
+     "max": 15,
+     "raison": "Offre déjà en circulation"
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": "Trésorerie, distribution conditionnelle"
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": "Rapports hebdomadaires"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": "Plusieurs sources"
+    }
+   ],
+   "ratio_rachats_deblocages": "offre déjà en circulation",
+   "stock_bloque": "faible",
+   "equity": {
+    "niveau": 2,
+    "note": "Frais fixés par la DAO.",
+    "investisseurs_avec_equity": "à vérifier"
+   },
+   "equipe": "Équipe sous pseudonymes",
+   "alertes": [],
+   "programme": [
+    "27 % des frais aux rachats",
+    "Récompenses de staking gardées en trésorerie tant que le prix reste sous 90 USD (vote de mars 2026)"
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": "Forum de gouvernance GMX",
+     "url": "https://gov.gmx.io/t/gmx-bbd-b-proposal-2026/5024",
+     "type": "officiel"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "sky",
+   "gecko_id": "sky",
+   "nom": "Sky",
+   "symbole": "SKY",
+   "secteur": "Stablecoin et lending",
+   "sources_revenus": "Intérêts des réserves et des prêts de l'écosystème USDS",
+   "resume": "Le Smart Burn Engine rachète et brûle du SKY chaque jour, mais Sky émet aussi beaucoup de SKY en récompenses.",
+   "score": 58,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": "Intérêts d'un service de stablecoin"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 3.3,
+     "max": 20,
+     "raison": "~23 %, × 0,7"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": "Module du protocole réglé par la gouvernance, × 0,7"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 5,
+     "max": 15,
+     "raison": "Burns ~1 fois les émissions, à confirmer"
+    },
+    {
+     "critere": "Destination",
+     "points": 1,
+     "max": 10,
+     "raison": "Burn pas encore vérifié"
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": "Module on-chain public"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 10,
+     "max": 10,
+     "raison": "Plusieurs sources"
+    }
+   ],
+   "ratio_rachats_deblocages": "~1",
+   "stock_bloque": "Émissions continues de récompenses",
+   "equity": {
+    "niveau": 2,
+    "note": "Protocole gouverné par les détenteurs de SKY.",
+    "investisseurs_avec_equity": "à vérifier"
+   },
+   "equipe": "Fondateur public (Rune Christensen)",
+   "alertes": [
+    "P/E gonflé : DefiLlama additionne rachats et récompenses de staking"
+   ],
+   "programme": [
+    "Smart Burn Engine : rachat quotidien avec l'excédent du protocole",
+    "Rachat ponctuel de 5,25 M USD lancé le 19 nov. 2026"
+   ],
+   "preuves": [
+    {
+     "label": "Contrat SKY (Ethereum)",
+     "valeur": "0x56072C95FAA701256059aa122697B133aDEd9279"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Rootdata : rachat ponctuel de novembre 2026",
+     "url": "https://www.rootdata.com/news/838361",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "ore",
+   "gecko_id": "ore",
+   "nom": "ORE",
+   "symbole": "ORE",
+   "secteur": "Minage",
+   "sources_revenus": "10 % du SOL misé par les mineurs sur les cases perdantes",
+   "resume": "ORE rachète de l'ORE avec une part du SOL misé par les mineurs ; ces revenus sont circulaires, car les mineurs paient surtout pour obtenir de l'ORE.",
+   "score": 51,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 5,
+     "max": 20,
+     "raison": "Revenus circulaires"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 19.8,
+     "max": 20,
+     "raison": "~99 %"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 6,
+     "max": 15,
+     "raison": "Non-modification du rachat non confirmée, × 0,4"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 5,
+     "max": 15,
+     "raison": "Rachats ~0,8 fois les émissions"
+    },
+    {
+     "critere": "Destination",
+     "points": 5,
+     "max": 10,
+     "raison": "Enterrés mais réémissibles, 10 % aux stakers"
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": "Portefeuille public"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 0,
+     "max": 10,
+     "raison": "Circulaires, une source"
+    }
+   ],
+   "ratio_rachats_deblocages": "~0,8 (émissions)",
+   "stock_bloque": "Émissions d'environ 1 ORE par minute jusqu'au plafond de 3 M",
+   "equity": {
+    "niveau": null,
+    "note": "Sans objet : pas de société identifiée.",
+    "investisseurs_avec_equity": "non"
+   },
+   "equipe": "Fondateur sous pseudonyme",
+   "alertes": [
+    "Revenus circulaires",
+    "Émissions permanentes"
+   ],
+   "programme": [
+    "10 % du SOL des cases perdantes rachète de l'ORE",
+    "90 % enterrés (réémissibles sous le plafond), 10 % aux stakers"
+   ],
+   "preuves": [
+    {
+     "label": "Portefeuille du protocole (Solana)",
+     "valeur": "45db2FSR4mcXdSVVZbKbwojU6uYDpMyhpEi7cC8nHaWG"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Blockworks : mécanisme ORE",
+     "url": "https://blockworks.com/analytics/ore/ore-mining-activity",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "world-liberty-financial",
+   "gecko_id": "world-liberty-financial",
+   "nom": "World Liberty Financial",
+   "symbole": "WLFI",
+   "secteur": "DeFi et stablecoin",
+   "sources_revenus": "Frais de la liquidité détenue par le protocole (surtout des échanges de WLFI)",
+   "resume": "WLFI rachète et brûle ses tokens avec les frais de ses propres pools, plus des rachats ponctuels de source non précisée.",
+   "score": 51,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 2,
+     "max": 20,
+     "raison": "Revenus circulaires, source des rachats récents floue"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 14,
+     "max": 20,
+     "raison": "100 % des frais de liquidité, × 0,7"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 4,
+     "max": 15,
+     "raison": "Exécuté à la main par l'équipe"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 10.5,
+     "max": 15,
+     "raison": "Aucun déblocage d'initiés avant mi-2028 : 15 × 0,7"
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": "Burn vérifié : offre ~96,62 Md contre 100 Md"
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": "Portefeuille de rachat public"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 0,
+     "max": 10,
+     "raison": "Circulaires, une source"
+    }
+   ],
+   "ratio_rachats_deblocages": "aucun déblocage d'initiés avant mi-2028",
+   "stock_bloque": "~62 Md WLFI à partir de mi-2028",
+   "equity": {
+    "niveau": 4,
+    "note": "À vérifier dans les documents officiels.",
+    "investisseurs_avec_equity": "à vérifier"
+   },
+   "equipe": "Fondateurs publics",
+   "alertes": [
+    "Incident du 28 nov. 2026 : WLFI ~-60 %, USD1 à 0,94 USD",
+    "Rachat ponctuel",
+    "Revenus circulaires"
+   ],
+   "programme": [
+    "100 % des frais de la liquidité du protocole aux rachats et burns (vote de sept. 2025)",
+    "Rachats via un portefeuille public depuis nov. 2026"
+   ],
+   "preuves": [
+    {
+     "label": "Contrat WLFI (Ethereum)",
+     "valeur": "0xdA5e1988097297dCdc1f90D4dFE7909e847CBeF6"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Decrypt : vote de rachat et burn",
+     "url": "https://decrypt.co/340444/wlfi-rises-trump-backed-world-liberty-buy-back-burn-tokens",
+     "type": "tiers"
+    },
+    {
+     "label": "Crypto Briefing : perte d'ancrage d'USD1",
+     "url": "https://cryptobriefing.com/world-liberty-financial-usd1-depeg-scrutiny/",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  },
+  {
+   "id": "extended",
+   "gecko_id": null,
+   "nom": "Extended",
+   "symbole": "XTEN",
+   "secteur": "Perp DEX",
+   "sources_revenus": "Frais de trading",
+   "resume": "Extended rachète et brûle du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration ; Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
+   "score": 23,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 0,
+     "max": 20,
+     "raison": "Origine non précisée"
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 4.4,
+     "max": 20,
+     "raison": "Budget réparti sur 24 mois = ~31 % des frais, × 0,7"
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 2.8,
+     "max": 15,
+     "raison": "Conseil d'administration, modifiable à tout moment, × 0,7"
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 2,
+     "max": 15,
+     "raison": "Déblocages des investisseurs à 12 mois, montant flou"
+    },
+    {
+     "critere": "Destination",
+     "points": 1,
+     "max": 10,
+     "raison": "Burn annoncé, pas encore prouvé"
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": "Rapports hebdomadaires"
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": "Une source"
+    }
+   ],
+   "ratio_rachats_deblocages": "à calculer",
+   "stock_bloque": "500 M XTEN (fondateurs, équipe, investisseurs) à partir de fin nov. 2027",
+   "equity": {
+    "niveau": 3,
+    "note": "Token émis par Extended Ecosystem Limited ; à vérifier dans le white paper MiCA.",
+    "investisseurs_avec_equity": "à vérifier"
+   },
+   "equipe": "à vérifier",
+   "alertes": [
+    "Discrétionnaire",
+    "Token multichaîne (CCTP)"
+   ],
+   "programme": [
+    "Premier rachat : 10 M XTEN gardés et stakés par Extended",
+    "Depuis le 10 déc. 2026 : rachat et burn, budget de 7,5 M USD",
+    "Achat stratégique de Circle : 7,5 M USD sur 2 ans, tokens bloqués 2 ans (hors score)"
+   ],
+   "preuves": [
+    {
+     "label": "Contrat XTEN (Arc)",
+     "valeur": "0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Annonces Discord d'Extended du 10 déc. 2026",
+     "url": "",
+     "type": "officiel"
+    },
+    {
+     "label": "Phemex : tokenomics XTEN",
+     "url": "https://phemex.com/news/article/extended-unveils-xten-tokenomics-30-supply-airdropped-fully-at-tge-team-tokens-locked-12-months-102185",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-10",
+   "statut": "beta"
+  }
+ ]
+}
