@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>P/E des rachats crypto</title>
+<title>Buyback Index : score et P/E des rachats de tokens crypto</title>
 <link rel="icon" href="data:,">
-<meta name="claude:search" content="Classement des tokens crypto qui rachètent ou brûlent leur propre token, triés par P/E : valorisation divisée par l'argent annuel consacré aux rachats. On filtre par catégorie (perp DEX, lending, prediction markets, launchpads, DEX), par market cap ou FDV, et par type de mécanisme. Style rapport annuel, gros histogramme rouge vermillon, tableaux triables.">
+<meta name="claude:search" content="Classements par score de soutien du token et par P/E des tokens crypto qui rachètent leur propre token. Fiches projet, grille publique et tableaux triables.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,24 +28,58 @@ h1,h2,.big{font-family:"Sofia Sans Condensed",Impact,sans-serif;font-weight:800;
 <body>
 
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:end}
-.top h1{font-size:clamp(36px,5.4vw,52px)}.top h1 em{font-style:normal;color:var(--acc)}
-.lead{color:var(--mut);max-width:60ch;margin:14px 0 0}
+.intro h1{font-size:clamp(48px,8vw,104px);border-top:4px solid var(--ink);padding-top:12px}
+.intro p{margin:0}.intro .subtitle{font-size:clamp(18px,3vw,26px);font-weight:600;margin:8px 0 16px}
+.intro .intro-copy{max-width:76ch}.intro .intro-note{margin-top:8px;color:var(--mut)}
+.intro-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:20px 0 16px}
+.intro-metrics p{border-left:3px solid var(--line);padding-left:12px}
+.intro ul{padding-left:20px;margin:0}.intro li+li{margin-top:4px}
+.intro-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.intro-links a{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--ink);
+  border-radius:6px;padding:8px 14px;color:var(--ink);font-weight:600;text-decoration:none}
+.intro-links a:first-child{background:var(--ink);color:var(--bg)}
+.intro-links a:hover{text-decoration:underline}
+.chart-band{padding-top:0}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .kpi{border-top:3px solid var(--ink);padding-top:8px}.kpi b{display:block;font:800 32px/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}.kpi span{font-size:13px;color:var(--mut)}
-.bars{background:var(--acc);color:#fff;padding:22px clamp(16px,2.5vw,28px) 18px;margin-right:calc(-1*max(5vw,16px))}
-.bars h2{font-size:22px;margin-bottom:12px}.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
-.bar i{display:block;height:16px;background:#fff;border-radius:0 3px 3px 0}.bar .v{text-align:right;font-weight:600;white-space:nowrap}.bars small{opacity:.85;font-size:13px}
-@media(max-width:860px){.top{grid-template-columns:1fr}.bars{margin-right:0}}
+.bars{background:var(--acc);color:#fff;padding:22px clamp(16px,2.5vw,28px) 18px}
+.bars h2{font-size:clamp(24px,4vw,36px);margin-bottom:12px}.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.bar i{display:block;height:16px;background:#fff;border-radius:0 3px 3px 0}.bar .v{text-align:right;font-weight:600;white-space:nowrap}.bars small{font-size:13px}
+.bars.score-bars{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.score-bars .bar{grid-template-columns:minmax(7em,25%) minmax(0,1fr) 4.5em;margin:8px 0}
+.score-bars .track{background:var(--line);border-radius:3px}
+.score-bars .bar i{background:var(--mut)}
+.score-bars small{color:var(--mut)}
+@media(max-width:767px){
+  .intro{font-size:15px;line-height:1.45}
+  .intro h1{font-size:clamp(34px,11vw,72px);text-wrap:nowrap}
+  .intro-metrics{grid-template-columns:1fr;gap:12px}
+  .kpi b{font-size:clamp(18px,6vw,32px)}
+}
 </style>
-<header class="band"><div class="wrap top">
-  <div>
-    <h1 id="headline">Le P/E des tokens qui <em>rachètent</em> leur propre token</h1>
-    <p class="lead">P/E = valorisation ÷ argent consacré aux rachats et burns sur un an (30 derniers jours × 12,2).</p>
-    <div class="kpis" id="kpis"></div>
+<header class="band intro"><div class="wrap">
+  <h1>Buyback Index</h1>
+  <p class="subtitle">Les fondamentaux des tokens qui rachètent leur propre token.</p>
+  <p class="intro-copy">Beaucoup d'investisseurs entrent en crypto sans savoir sur quels critères juger un projet. Buyback Index part d'une question simple : le projet génère-t-il de vrais revenus, et en consacre-t-il une part à racheter son token ?</p>
+  <p class="intro-copy intro-note"><em>Ce site est né d'une expérience vécue : comme beaucoup, j'ai investi au cycle précédent sans savoir sur quels critères juger un projet.</em></p>
+  <div class="intro-metrics">
+    <p><strong>Score de soutien du token (sur 100)</strong> : d'où vient l'argent des rachats, quelle part des revenus y va, si le programme est garanti, si les tokens rachetés sont vraiment brûlés et si les rachats compensent les tokens débloqués pour l'équipe et les investisseurs.</p>
+    <p><strong>P/E</strong> : la valorisation du token divisée par ce que le projet rachète en un an. Plus il est bas, moins le token est cher par rapport à ses rachats.</p>
   </div>
-  <div class="bars" aria-label="P/E les plus bas"><h2 id="barsTitle">Les 12 P/E les plus bas</h2><div id="bars">Chargement…</div><small id="barsNote"></small></div>
+  <ul>
+    <li><strong>Don't trust, verify</strong> : chaque chiffre a une source, et les burns sont vérifiés on-chain.</li>
+    <li><strong>Neutralité</strong> : la même grille publique pour tous les projets ; aucun lien affilié n'influence le classement.</li>
+    <li><strong>Pas un conseil en investissement</strong> : un outil pour comprendre et comparer.</li>
+  </ul>
+  <nav class="intro-links" aria-label="Explorer le classement">
+    <a id="introScoreLink" href="#score" hidden>Voir le classement par score</a>
+    <a href="#method">Comprendre la méthode</a>
+  </nav>
 </div></header>
+<section class="band chart-band" aria-labelledby="barsTitle"><div class="wrap">
+  <div class="bars"><h2 id="barsTitle">Les 12 P/E les plus bas</h2><div id="bars">Chargement…</div><small id="barsNote"></small></div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
 
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-block:1px solid var(--line);padding-block:14px;position:sticky;top:0;background:var(--bg);z-index:3}
@@ -70,8 +104,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:13px;font-weight:600;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;cursor:pointer;user-select:none}
 th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th[aria-sort]::after{content:" ↓"}th[aria-sort=ascending]::after{content:" ↑"}
 td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-td.n{white-space:normal;min-width:9em}td.n b{display:block}td.n span{font-size:13px;color:var(--mut)}
-td.pe{font:800 20px/1 "Sofia Sans Condensed",sans-serif}tr:hover td{background:var(--soft)}
+td.n{white-space:normal;min-width:9em}td.n b,.market-unavailable{display:block}td.n span{font-size:13px;color:var(--mut)}
+td.pe{font:800 20px/1 "Sofia Sans Condensed",sans-serif}#tg tr:hover td,#tc tr:hover td{background:var(--soft)}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
 .tag.rb{background:var(--acc);color:#fff;border-color:var(--acc)}.tag.r{border-color:var(--acc);color:var(--acc)}.tag.b{background:var(--ink);color:var(--bg)}
 .warn{color:var(--notice);font-size:12px;display:block}
@@ -86,6 +120,20 @@ td.pe{font:800 20px/1 "Sofia Sans Condensed",sans-serif}tr:hover td{background:v
 #ts th[aria-sort=ascending] button::after{content:" ↑"}
 #ts th[aria-sort=descending] button::after{content:" ↓"}
 #ts td.n{min-width:12em}
+#ts .score-sector-mobile{display:none}
+@media(max-width:767px){
+  #ts{table-layout:fixed;font-size:14px;line-height:1.25}
+  #ts th,#ts td{padding:5px 4px;white-space:normal}
+  #ts th button{padding:3px 0;white-space:normal;line-height:1.15}
+  #ts .score-col-rank{width:9%}
+  #ts .score-col-nom{width:47%;overflow-wrap:anywhere}
+  #ts .score-col-score{width:23%}
+  #ts .score-col-peFdv{width:21%}
+  #ts .score-desktop-only{display:none}
+  #ts .score-sector-mobile{display:block}
+  #ts td.n span{font-size:12px}
+  #ts td.pe{font-size:18px;white-space:nowrap}
+}
 #ts td.wrap-cell{white-space:normal;min-width:10em}
 .fiche-link{color:inherit;text-decoration:underline;text-underline-offset:.18em}
 .fiche-link:hover{text-decoration-thickness:2px}
@@ -147,7 +195,7 @@ body:has(#fiche[open]){overflow:hidden}
 .meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.meth h3{font-size:17px;margin:0 0 6px}.meth p{margin:0;color:var(--mut);font-size:15px}
 footer{font-size:14px;color:var(--mut)}footer a{color:inherit}
 </style>
-<section class="band"><div class="wrap">
+<section class="band" id="method"><div class="wrap">
   <h2 class="sec" style="margin-bottom:18px">Comment lire ce classement</h2>
   <div class="meth">
     <div><h3>Ce qui est compté</h3><p>L'argent reversé aux détenteurs du token selon DefiLlama (« Holders Revenue ») sur 30 jours, annualisé. Les burns de frais de blockchain (ETH, TRX…) sont exclus.</p></div>
@@ -194,6 +242,8 @@ const T=FICHE_TEXT;
 const scoreCols=[["rank","#"],["nom",T.project],["secteur",T.sector],["score",T.score+" /100"],
   ["peFdv",T.fdv],["peMc",T.mc],["ratio",T.ratio],["niveau",T.equity],["equipe",T.team],["alertCount",T.alerts]];
 const ficheById=new Map(),ficheByGecko=new Map();
+const mobileScoreCols=new Set(["rank","nom","score","peFdv"]);
+const scoreColumnClass=key=>"score-col-"+key+(mobileScoreCols.has(key)?"":" score-desktop-only");
 const scoreTable=document.getElementById("ts");
 const dialog=document.getElementById("fiche");
 const closeButton=document.getElementById("ficheClose");
@@ -210,7 +260,7 @@ function validFiches(data){
     if(!strings(f,["id","nom","symbole","secteur","sources_revenus","resume","ratio_rachats_deblocages",
       "stock_bloque","equipe","verifie_le"])||!/^[-a-z0-9]+$/.test(f.id)||ids.has(f.id))return false;
     ids.add(f.id);
-    return (f.gecko_id===null||typeof f.gecko_id==="string")&&number(f.score)&&
+    return (f.gecko_id===null||typeof f.gecko_id==="string")&&number(f.score)&&f.score>=0&&f.score<=100&&
       strings(f.equity,["note","investisseurs_avec_equity"])&&(f.equity.niveau===null||number(f.equity.niveau))&&
       listOf(f.alertes,v=>typeof v==="string")&&listOf(f.programme,v=>typeof v==="string")&&
       f.score_detail?.length===7&&listOf(f.score_detail,v=>strings(v,["critere","raison"])&&number(v.points)&&number(v.max)&&v.max>0)&&
@@ -228,8 +278,19 @@ function marketMetrics(fiche){
   return {peFdv:row?priceEarnings(row[9],yearly):null,peMc:row?priceEarnings(row[8],yearly):null,hasMarket:!!row};
 }
 
+const rankedFiches=()=>[...ficheById.values()].sort((a,b)=>b.score-a.score);
+
+function renderScoreChart(){
+  const chart=document.getElementById("bars");
+  chart.parentElement.classList.add("score-bars");
+  document.getElementById("barsTitle").textContent="Les meilleurs scores (bêta)";
+  chart.innerHTML=rankedFiches().map(f=>`<div class="bar">${projectName(f.nom,f)}
+    <span class="track" aria-hidden="true"><i style="width:${f.score}%"></i></span>
+    <span class="v">${f.score} / 100</span></div>`).join("");
+}
+
 function renderScore(){
-  const ranked=[...ficheById.values()].sort((a,b)=>b.score-a.score).map((f,i)=>{
+  const ranked=rankedFiches().map((f,i)=>{
     const ratio=f.ratio_rachats_deblocages.match(/^(?:~|supérieur à |inférieur à )?(\d+(?:,\d+)?)/);
     return {...f,...marketMetrics(f),rank:i+1,niveau:f.equity.niveau,
       ratio:ratio?Number(ratio[1].replace(",",".")):null,alertCount:f.alertes.length};
@@ -243,14 +304,15 @@ function renderScore(){
     return scoreDir*(typeof x==="string"?x.localeCompare(y,"fr"):x-y);
   });
   const head=scoreCols.map(([key,label])=>
-    '<th scope="col"'+(key===sortKey?' aria-sort="'+(scoreDir>0?"ascending":"descending")+'"':'')+
+    '<th scope="col" class="'+scoreColumnClass(key)+'"'+(key===sortKey?' aria-sort="'+(scoreDir>0?"ascending":"descending")+'"':'')+
     '><button type="button" data-score-key="'+key+'">'+label+'</button></th>').join("");
   const body=ranked.map(f=>{
     const cell={rank:f.rank,nom:'<b>'+projectName(f.nom,f)+'</b><span>'+esc(f.symbole)+'</span>'+
-      (f.hasMarket?"":"<br><span>"+T.unavailable+"</span>"),secteur:esc(f.secteur),score:f.score+" / 100",
+      '<span class="score-sector-mobile">'+esc(f.secteur)+'</span>'+
+      (f.hasMarket?"":"<span class=\"market-unavailable\">"+T.unavailable+"</span>"),secteur:esc(f.secteur),score:f.score+" / 100",
       peFdv:peF(f.peFdv),peMc:peF(f.peMc),ratio:esc(f.ratio_rachats_deblocages),
       niveau:f.niveau??T.missing,equipe:esc(f.equipe),alertCount:f.alertCount};
-    return "<tr>"+scoreCols.map(([key])=>'<td class="'+
+    return "<tr>"+scoreCols.map(([key])=>'<td class="'+scoreColumnClass(key)+' '+
       ({nom:"n",score:"pe",ratio:"wrap-cell",equipe:"wrap-cell"}[key]??"")+'">'+cell[key]+"</td>").join("")+"</tr>";
   }).join("");
   scoreTable.innerHTML="<thead><tr>"+head+"</tr></thead><tbody>"+body+"</tbody>";
@@ -324,7 +386,7 @@ function syncFiche(){
   activeFiche=null;
   opener=null;
   dialog.close();
-  link?.focus();
+  requestAnimationFrame(()=>{if(!dialog.open)link?.focus()});
 }
 
 function closeFiche(){
@@ -406,7 +468,9 @@ function loadFiches(data){
     " critères. Points maximum par critère · "+criteria.join(", ")+".";
   method.hidden=false;
   renderScore();
+  renderScoreChart();
   document.getElementById("score").hidden=false;
+  document.getElementById("introScoreLink").hidden=false;
   if(UPDATED)render();
   syncFiche();
 }
@@ -435,12 +499,13 @@ function table(el,list,withCat){
 
 function render(){
   const list=rows(),base=S.base==="mc"?"market cap":"FDV";
-  const best=sorted(list.filter(r=>r.pe!=null)).slice(0);const byPe=[...list].sort((a,b)=>a.pe-b.pe);
   const med=median(list.map(r=>r.pe)),tot=list.reduce((s,r)=>s+r.yr,0);
   document.getElementById("kpis").innerHTML=[[list.length,"tokens suivis avec ces réglages"],[peF(med),"P/E médian ("+base+")"],[usd(tot),"rachetés par an au rythme actuel"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
-  const top=byPe.slice(0,12),mx=Math.max(...top.map(r=>r.pe),1);
-  document.getElementById("barsTitle").textContent="Les 12 P/E les plus bas ("+base+")";
-  document.getElementById("bars").innerHTML=top.length?top.map(r=>`<div class="bar"><span>${esc(r.s)}</span><i style="width:${Math.max(2,r.pe/mx*100)}%"></i><span class="v">${peF(r.pe)}</span></div>`).join(""):"Aucun token avec ces réglages.";
+  if(!ficheById.size){
+    const top=[...list].sort((a,b)=>a.pe-b.pe).slice(0,12),mx=Math.max(...top.map(r=>r.pe),1);
+    document.getElementById("barsTitle").textContent="Les 12 P/E les plus bas ("+base+")";
+    document.getElementById("bars").innerHTML=top.length?top.map(r=>`<div class="bar"><span>${esc(r.s)}</span><i style="width:${Math.max(2,r.pe/mx*100)}%"></i><span class="v">${peF(r.pe)}</span></div>`).join(""):"Aucun token avec ces réglages.";
+  }
   document.getElementById("barsNote").textContent=UPDATED?"Mis à jour le "+UPDATED:"";
   document.getElementById("genSub").textContent=`${list.length} tokens, P/E calculé sur la ${base}. Cliquez sur un en-tête pour trier.`;
   table(document.getElementById("tg"),sorted(list),true);
