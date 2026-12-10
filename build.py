@@ -13,11 +13,15 @@ import re
 import time
 import urllib.request
 from datetime import datetime, timezone
+from http.client import HTTPException
 
 OVERVIEW = ("https://api.llama.fi/overview/fees?excludeTotalDataChart=true"
             "&excludeTotalDataChartBreakdown=true&dataType=dailyHoldersRevenue")
 PROTOCOLS = "https://api.llama.fi/lite/protocols2"
 MARKETS = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids="
+
+# Tokens encore en émission : la FDV utilise leur offre maximale (identifiants CoinGecko).
+EMISSION_EN_COURS = {"ore"}
 
 MIN_30D = 20_000          # rachats minimum sur 30 jours (USD) pour apparaître
 PERP_OVERRIDE = {"Aster"}  # projets classés à tort hors des perp DEX par DefiLlama
@@ -67,7 +71,7 @@ def eth_call(url, contract, data):
             if not isinstance(result, str) or not re.fullmatch(r"0x[0-9a-fA-F]{64}", result):
                 raise ValueError("Réponse eth_call invalide (uint256 attendu)")
             return int(result, 16)
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, HTTPException) as error:
             if attempt == 3:
                 raise ValueError(f"{data[:10]} : {error}") from error
             time.sleep(attempt + 1)
@@ -76,6 +80,17 @@ def eth_call(url, contract, data):
 def build_onchain():
     with open("verifs.json", encoding="utf-8") as file:
         config = json.load(file)
+
+    previous_tokens = {}
+    try:
+        with open("onchain.json", encoding="utf-8") as file:
+            previous = json.load(file)
+        if isinstance(previous, dict) and isinstance(previous.get("tokens"), dict):
+            previous_tokens = previous["tokens"]
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError) as error:
+        print(f"Impossible de lire les résultats on-chain précédents : {error}")
 
     chains = {}
     tokens = {}
@@ -86,6 +101,7 @@ def build_onchain():
             "brule_adresses": None, "reduction_offre": None,
             "multichaine": token["multichaine"], "lu_le": None, "erreur": None,
         }
+        multichain = record["multichaine"]
         try:
             url = config["rpc"][chain]
             supply = eth_call(url, contract, "0x18160ddd")
@@ -96,13 +112,25 @@ def build_onchain():
             record.update(
                 offre_totale=supply / scale,
                 brule_adresses=burned / scale,
-                reduction_offre=(initial * scale - supply) / scale if initial is not None else None,
+                reduction_offre=((initial * scale - supply) / scale
+                                 if initial is not None and not multichain else None),
             )
             chains[chain] = None
         except ValueError as error:
             record["erreur"] = str(error)
             print(f"Lecture on-chain indisponible pour {token['id']} ({chain}) : {error}")
-        record["lu_le"] = utc_now()
+            previous = previous_tokens.get(token["id"])
+            if (isinstance(previous, dict) and previous.get("chain") == chain
+                    and str(previous.get("contract", "")).lower() == contract.lower()
+                    and previous.get("offre_totale") is not None and previous.get("lu_le")):
+                record.update(
+                    offre_totale=previous["offre_totale"],
+                    brule_adresses=previous.get("brule_adresses"),
+                    reduction_offre=None if multichain else previous.get("reduction_offre"),
+                    lu_le=previous["lu_le"],
+                )
+        if record["lu_le"] is None:
+            record["lu_le"] = utc_now()
         tokens[token["id"]] = record
 
     with open("onchain.json", "w", encoding="utf-8") as file:
@@ -200,12 +228,15 @@ def main():
         burn = "burn" in NEG_BURN.sub("", m)
         mech = MECH_OVERRIDE.get(r["id"]) or ("rb" if buy and burn else "r" if buy else "b" if burn else "d")
         mx = c.get("max_supply") or c.get("total_supply")
-        max_supply = c.get("max_supply")
-        fdv = (c["current_price"] * max_supply if max_supply is not None
+        emission_en_cours = r["id"] in EMISSION_EN_COURS
+        offre_fdv = c.get("total_supply")
+        if emission_en_cours and c.get("max_supply") is not None:
+            offre_fdv = c["max_supply"]
+        fdv = (c["current_price"] * offre_fdv if offre_fdv is not None
                else c.get("fully_diluted_valuation"))
         circ = round(100 * c["circulating_supply"] / mx, 1) if c.get("circulating_supply") and mx else None
         burned = (round(100 * (c["max_supply"] - c["total_supply"]) / c["max_supply"], 1)
-                  if c.get("max_supply") and c.get("total_supply") else None)
+                  if not emission_en_cours and c.get("max_supply") and c.get("total_supply") else None)
         ch = c.get("price_change_percentage_24h")
         items.append([
             r["n"], (c.get("symbol") or "").upper(), group_of(r["n"], r["c"]), r["c"],
@@ -221,5 +252,8 @@ def main():
 
 
 if __name__ == "__main__":
-    build_onchain()
+    try:
+        build_onchain()
+    except Exception as error:
+        print(f"Échec de la mise à jour on-chain : {error}")
     main()

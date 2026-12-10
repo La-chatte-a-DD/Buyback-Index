@@ -240,7 +240,7 @@ const FICHE_TEXT={
   sources:"Sources", thirdParty:"source tierce", verified:"Vérifié le",
   onchain:"Vérifié on-chain", chain:"Chaîne", contract:"Contrat", supply:"Offre totale lue",
   burned:"Tokens sur les adresses de burn", reduction:"Réduction de l’offre depuis l’origine", readAt:"Date et heure de lecture",
-  ethereum:"Ethereum", arc:"Arc", onchainError:"Lecture on-chain indisponible",
+  ethereum:"Ethereum", arc:"Arc", onchainError:"Lecture on-chain indisponible", lastRead:"Dernière lecture réussie",
   multichain:"Ce token circule sur plusieurs blockchains : l'offre lue ici ne concerne qu'une seule chaîne et ne prouve pas un burn.",
   copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—"
 };
@@ -352,12 +352,14 @@ function renderOnchain(id){
       '<button type="button" data-copy="'+esc(token.contract)+'">'+T.copy+'</button></div><p role="status" hidden></p>'],
     [T.supply,onchainAmount(token.offre_totale)],
     [T.burned,onchainAmount(token.brule_adresses)],
-    [T.reduction,onchainAmount(token.reduction_offre)],
-    [T.readAt,date]
+    [T.reduction,onchainAmount(token.reduction_offre)]
   ];
-  const content=token.erreur
+  const hasValues=[token.offre_totale,token.brule_adresses,token.reduction_offre].some(Number.isFinite);
+  const values='<dl>'+fields.map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join("")+'</dl>';
+  const reading=token.erreur?T.lastRead:T.readAt;
+  const content=token.erreur&&!hasValues
     ? '<p>'+T.onchainError+' · '+date+'</p>'
-    : '<dl>'+fields.map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join("")+'</dl>';
+    : values+'<p><strong>'+reading+'</strong> : '+date+'</p>';
   block.innerHTML=heading+content+(token.multichaine?'<p>'+T.multichain+'</p>':"");
   block.hidden=false;
 }
