@@ -25,10 +25,11 @@ button{color:inherit;font:inherit;cursor:pointer}
 .brand{font-size:23px;display:inline-flex;align-items:center;gap:10px;justify-self:start;min-height:44px;text-decoration:none;white-space:nowrap}
 .nav,.actions,.pills{display:flex;align-items:center;gap:6px}
 .nav{padding:4px}
+.nav-more{display:none}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:999px;background:transparent;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .pill:hover{background:var(--soft)}
-.pill.primary,.nav [aria-current=page],.pills [aria-pressed=true]{color:var(--white);background:var(--acc)}
-.pill.primary:hover,.nav [aria-current=page]:hover,.pills [aria-pressed=true]:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.pill.primary,.nav [aria-current=page],.pills [aria-pressed=true],#base [aria-pressed=true]{color:var(--white);background:var(--acc)}
+.pill.primary:hover,.nav [aria-current=page]:hover,.pills [aria-pressed=true]:hover,#base [aria-pressed=true]:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 .pill.outline{border-color:var(--line)}
 .pill.outline:not([aria-pressed=true]){background:var(--white)}
 .language{position:relative;justify-self:end}
@@ -61,6 +62,9 @@ main{padding-block:26px 0}
 .pills{flex-wrap:wrap}
 .pills .pill:not([aria-pressed=true]){background:var(--bg)}
 .table-note,.valuation{margin:0 24px 12px;color:var(--mut);font-size:14px}
+#peNote{margin-top:12px}
+.valuation label{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.valuation input{accent-color:var(--acc)}
 .valuation{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .scroll{overflow:auto;border-radius:0 0 20px 20px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:start;font-size:14px}
@@ -119,7 +123,10 @@ body:has(#fiche[open]){overflow:hidden}
 .fiche-tip{position:fixed;z-index:4;max-width:min(360px,calc(100vw - 24px));padding:10px 14px;pointer-events:none;background:var(--ink);color:var(--white);border-radius:12px;font-size:14px}
 @media(max-width:1000px){
   .header-row{grid-template-columns:1fr auto;gap:0 10px;padding-block:6px}
-  .nav{grid-column:1/-1;grid-row:2;overflow-x:auto}
+  .nav-wrap{grid-column:1/-1;grid-row:2;display:flex;align-items:center;min-width:0}
+  .nav{min-width:0;overflow-x:auto}
+  .nav-more{display:block;flex:0 0 16px;text-align:right;color:var(--mut);visibility:hidden}
+  .nav-wrap[data-more] .nav-more{visibility:visible}
 }
 @media(max-width:767px){
   .wrap{width:calc(100% - 24px)}
@@ -157,13 +164,16 @@ body:has(#fiche[open]){overflow:hidden}
       </svg>
       Buyback Index
     </a>
-    <nav class="nav" id="nav" data-aria="navigation">
-      <a class="pill" href="#/rankings" data-page="rankings" data-text="rankings"></a>
-      <a class="pill" href="#/pe" data-page="pe" data-text="pe"></a>
-      <a class="pill" href="#/sectors" data-page="sectors" data-text="sectors"></a>
-      <a class="pill" href="#/method" data-page="method" data-text="method"></a>
-      <a class="pill" href="#/about" data-page="about" data-text="about"></a>
-    </nav>
+    <div class="nav-wrap">
+      <nav class="nav" id="nav" data-aria="navigation">
+        <a class="pill" href="#/rankings" data-page="rankings" data-text="rankings"></a>
+        <a class="pill" href="#/pe" data-page="pe" data-text="pe"></a>
+        <a class="pill" href="#/sectors" data-page="sectors" data-text="sectors"></a>
+        <a class="pill" href="#/method" data-page="method" data-text="method"></a>
+        <a class="pill" href="#/about" data-page="about" data-text="about"></a>
+      </nav>
+      <span class="nav-more" aria-hidden="true">›</span>
+    </div>
     <div class="language" id="language">
       <button class="pill outline" id="languageButton" type="button" aria-expanded="false" aria-controls="languageList">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -204,11 +214,13 @@ body:has(#fiche[open]){overflow:hidden}
       <div class="valuation" id="base" role="group" data-aria="valuation" hidden>
         <button type="button" class="pill outline" data-base="mc" data-text="marketCap"></button>
         <button type="button" class="pill outline" data-base="fdv" data-text="fdvLabel"></button>
+        <label for="showUnderCap"><input type="checkbox" id="showUnderCap" autocomplete="off"><span id="showUnderCapLabel"></span></label>
       </div>
       <div class="scroll" id="tableRegion" tabindex="0" role="region" aria-labelledby="rankingTitle">
         <table id="ts"></table>
         <table id="tg" hidden></table>
       </div>
+      <p class="table-note" id="peNote" role="status" hidden></p>
     </section>
     <div class="cards" id="cards">
       <article class="card"><h3 data-text="scoreTitle"></h3><p data-text="scoreCopy"></p></article>
@@ -230,6 +242,7 @@ body:has(#fiche[open]){overflow:hidden}
     <p data-text="spotNote"></p>
     <h3 data-text="limits"></h3>
     <p data-text="limitCopy"></p>
+    <p id="peLimit"></p>
     <h3 data-text="sources"></h3>
     <p id="marketSources"></p>
   </section>
@@ -246,6 +259,7 @@ body:has(#fiche[open]){overflow:hidden}
 <div class="fiche-tip" id="ficheTip" aria-hidden="true" hidden></div>
 <script>
 {
+const PE_MIN_MARKET_CAP = 10_000_000;
 const translations = {
   en: {
     navigation:"Main navigation", language:"Language", rankings:"Rankings", pe:"P/E", sectors:"Sectors",
@@ -264,7 +278,13 @@ const translations = {
     fallback:name=>name+" — translation coming soon. Showing English for now.",
     provisional:"Beta: scores are provisional while sources are being checked.",
     sectorNote:"Projects grouped by sector and ranked by score within each sector.",
-    peNote:(count,base)=>count+" tokens · P/E based on "+base+". Select a column heading to sort.",
+    peCapAmount:millions=>"$"+millions+"M",
+    peCapToggle:amount=>"Also show tokens under "+amount+" market cap",
+    peCapBadge:amount=>"Under "+amount,
+    peNote:(count,under,amount,show,base)=>count+" tokens · "+under+" under "+amount+" market cap "+
+      (show ? "shown" : "hidden")+" · P/E based on "+base+". Select a column heading to sort.",
+    peLimit:amount=>"The P/E tab only ranks tokens with a market cap of at least "+amount+" (CoinGecko), because valuations of very small tokens are often unreliable. The same rule applies to every token; a checkbox shows the others.",
+    peEmpty:"No tokens meet the market cap threshold.",
     loading:"Loading…", marketError:"Market data is unavailable.", scoreError:"Scores are unavailable.",
     gridIntro:"Maximum points for each of the seven criteria in the 100-point grid.",
     criteria:{"Origine de l'argent":"Source of funds","Part des revenus":"Share of revenue",
@@ -311,7 +331,13 @@ const translations = {
     aboutCopy:"Buyback Index est un outil indépendant et gratuit qui mesure la valeur que les projets crypto reversent à leur token par des rachats et des burns. Chaque score suit la même grille publique, chaque chiffre renvoie à sa source et les burns sont vérifiés on-chain dès que c'est possible. Les scores sont en bêta pendant la vérification des sources.",
     provisional:"Bêta : scores provisoires, en cours de vérification.",
     sectorNote:"Projets regroupés par secteur et classés par score dans chaque secteur.",
-    peNote:(count,base)=>count+" tokens · P/E calculé sur la "+base+". Sélectionnez un en-tête pour trier.",
+    peCapAmount:millions=>millions+" M$",
+    peCapToggle:amount=>"Afficher aussi les tokens sous "+amount+" de market cap",
+    peCapBadge:amount=>"Sous "+amount,
+    peNote:(count,under,amount,show,base)=>count+" tokens · "+under+" sous "+amount+" de market cap "+
+      (show ? "affichés" : "masqués")+" · P/E calculé sur la "+base+". Sélectionnez un en-tête pour trier.",
+    peLimit:amount=>"L'onglet P/E ne classe que les tokens dont la market cap atteint au moins "+amount+" (CoinGecko), car la valorisation des très petits tokens est souvent peu fiable. La règle est la même pour tous ; une case permet d'afficher les autres.",
+    peEmpty:"Aucun token n’atteint le seuil de market cap.",
     loading:"Chargement…", marketError:"Les données de marché sont indisponibles.", scoreError:"Les scores sont indisponibles.",
     gridIntro:"Points maximum pour chacun des sept critères de la grille sur 100.",
     formula:"P/E = capitalisation ou valorisation entièrement diluée (FDV) ÷ rachats annualisés. Les 30 derniers jours sont multipliés par 365 ÷ 30.",
@@ -396,7 +422,9 @@ function setLanguage(code){
   notice.textContent = notice.hidden ? "" : translations.en.fallback(languages[code]);
   renderTop();
   renderMethod();
+  byId("showUnderCapLabel").textContent = T.peCapToggle(peCapAmount());
   renderView();
+  revealActiveNavLink();
   if(activeFiche){
     const detailsOpen = dialog.querySelector("details")?.open;
     renderFiche(activeFiche);
@@ -711,8 +739,14 @@ function renderScore(){
   scoreTable.innerHTML = "<thead><tr>"+head+"</tr></thead>"+body;
 }
 
+const peCapAmount = () => T.peCapAmount(format(PE_MIN_MARKET_CAP / 1_000_000));
+const meetsPeCap = mc => Number.isFinite(mc) && mc >= PE_MIN_MARKET_CAP;
+
 function renderMarket(){
-  const rows = ITEMS.map(([n,s,g,c,id,,,,mc,fdv,circ,burn,r30,r7,rp,mech,me]) => {
+  const showUnderCap = byId("showUnderCap").checked;
+  const amount = peCapAmount();
+  const qualified = ITEMS.filter(item => meetsPeCap(item[8]));
+  const rows = (showUnderCap ? ITEMS : qualified).map(([n,s,g,c,id,,,,mc,fdv,circ,burn,r30,r7,rp,mech,me]) => {
     const yr = annual(r30);
     return {n,s,g,c,id,mc,fdv,circ,burn,r30,mech,me,yr,pe:priceEarnings(base === "mc" ? mc : fdv,yr),
       trend:rp > 0 ? (r30-rp)/rp*100 : null,spot:r30 > 0 && r7*30/7 < 0.35*r30};
@@ -726,17 +760,22 @@ function renderMarket(){
     const trend = r.trend == null ? T.missing : (r.trend >= 0 ? "+" : "")+format(Math.round(r.trend))+" %";
     const cell = {
       rank:r.rank,n:'<b>'+projectName(r.n,fiche,r.s)+'</b>'+
-        (r.spot ? '<span>'+T.spot+'</span>' : "")+(ficheById.size && !fiche ? '<span>'+T.pending+'</span>' : ""),
+        (r.spot ? '<span>'+T.spot+'</span>' : "")+
+        (!meetsPeCap(r.mc) ? '<span>'+T.peCapBadge(amount)+'</span>' : "")+(ficheById.size && !fiche ? '<span>'+T.pending+'</span>' : ""),
       g:esc(T.groups[r.g] ?? r.g)+(r.g === "other" ? '<br><small>'+esc(r.c)+'</small>' : ""),
       pe:peF(r.pe),r30:usd(r.r30),yr:usd(r.yr),mc:usd(r.mc),fdv:usd(r.fdv),circ:pct(r.circ),burn:pct(r.burn),
       mech:'<span class="tag" title="'+esc(r.me)+'">'+esc(T.mechanismsByCode[r.mech] ?? r.mech)+'</span>',trend
     };
     return "<tr>"+marketCols.map(([key]) => '<td class="'+key+'">'+cell[key]+"</td>").join("")+"</tr>";
   }).join("");
-  marketTable.innerHTML = "<thead><tr>"+head+"</tr></thead><tbody>"+(body || emptyTable(marketCols,T[marketStatus]))+"</tbody>";
+  marketTable.innerHTML = "<thead><tr>"+head+"</tr></thead><tbody>"+(body || emptyTable(marketCols,T[marketStatus] ?? T.peEmpty))+"</tbody>";
+  const note = marketStatus ? T[marketStatus] : T.peNote(rows.length,ITEMS.length-qualified.length,amount,
+    showUnderCap,T[base === "mc" ? "marketCap" : "fdvLabel"]);
+  if(byId("peNote").textContent !== note)byId("peNote").textContent = note;
 }
 
 function renderMethod(){
+  byId("peLimit").textContent = T.peLimit(peCapAmount());
   byId("criteria").innerHTML = criteria.map(({critere,max}) =>
     '<li>'+esc(T.criteria?.[critere] ?? critere)+' · <strong>'+format(max)+'</strong></li>').join("");
   const sources = T.marketSources('<a href="https://defillama.com/holders-revenue">DefiLlama</a>',
@@ -763,8 +802,9 @@ function renderView(){
   byId("base").hidden = !showMarket;
   marketTable.hidden = !showMarket;
   scoreTable.hidden = showMarket;
-  byId("tableNote").textContent = showMarket ? T.peNote(ITEMS.length,T[base === "mc" ? "marketCap" : "fdvLabel"]) :
-    view === "sectors" ? T.sectorNote : T.provisional;
+  byId("tableNote").hidden = showMarket;
+  byId("peNote").hidden = !showMarket;
+  byId("tableNote").textContent = view === "sectors" ? T.sectorNote : T.provisional;
   if(showMarket)renderMarket();
   else renderScore();
 }
@@ -780,7 +820,10 @@ function syncRoute(){
     route = nextRoute;
     view = nextView;
     renderView();
-    if(changedRoute && !hash.startsWith("#fiche-"))window.scrollTo(0,0);
+    if(changedRoute){
+      revealActiveNavLink();
+      if(!hash.startsWith("#fiche-"))window.scrollTo(0,0);
+    }
   }
   syncFiche();
 }
@@ -797,7 +840,28 @@ function selectView(next){
   byId("tableRegion").scrollLeft = 0;
 }
 
+function updateNavCue(){
+  const nav = byId("nav");
+  nav.parentElement.toggleAttribute("data-more",nav.scrollWidth-nav.clientWidth-nav.scrollLeft > 1);
+}
+
+function revealActiveNavLink(){
+  const nav = byId("nav");
+  const active = nav.querySelector('[aria-current="page"]');
+  if(active && nav.scrollWidth > nav.clientWidth){
+    const viewport = nav.getBoundingClientRect();
+    const link = active.getBoundingClientRect();
+    const padding = 4;
+    if(link.left < viewport.left + padding)nav.scrollLeft += link.left - viewport.left - padding;
+    else if(link.right > viewport.right - padding)nav.scrollLeft += link.right - viewport.right + padding;
+  }
+  updateNavCue();
+}
+
 function bindNavigation(){
+  byId("nav").addEventListener("scroll",updateNavCue,{passive:true});
+  new ResizeObserver(revealActiveNavLink).observe(byId("nav"));
+  byId("showUnderCap").addEventListener("change",renderMarket);
   window.addEventListener("popstate",syncRoute);
   window.addEventListener("hashchange",syncRoute);
   document.querySelectorAll("[data-view]").forEach(button => {
@@ -846,6 +910,7 @@ setLanguage(getLanguage());
 syncRoute();
 readJson("data.json").then(data => {
   ITEMS = data.items;
+  marketStatus = null;
   marketUpdated = new Date(data.updated);
 }).catch(() => {marketStatus = "marketError"}).finally(() => {
   renderMethod();
