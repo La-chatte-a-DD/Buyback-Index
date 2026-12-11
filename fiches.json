@@ -3049,6 +3049,732 @@
    ],
    "verifie_le": "2026-12-11",
    "statut": "beta"
+  },
+  {
+   "id": "raydium",
+   "gecko_id": "raydium",
+   "nom": "Raydium",
+   "symbole": "RAY",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": {
+    "fr": "Frais d'échange des pools AMM, CLMM et CPMM, frais du launchpad LaunchLab, frais de création de pools",
+    "en": "Swap fees from AMM, CLMM and CPMM pools, LaunchLab launchpad fees, pool creation fees"
+   },
+   "resume": {
+    "fr": "12 % des frais d'échange servent à racheter du RAY automatiquement ; les RAY rachetés restent dans un portefeuille du protocole, sans burn.",
+    "en": "12% of swap fees automatically buy back RAY; the RAY bought back stays in a protocol wallet and is not burned."
+   },
+   "score": 59,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais d'échange, un service réel",
+      "en": "Swap fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 9.3,
+     "max": 20,
+     "raison": {
+      "fr": "~66 % des revenus du protocole (DefiLlama), × 0,7",
+      "en": "~66% of protocol revenue (DefiLlama), × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 5.6,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats déclenchés automatiquement, adresses contrôlées par le multisig du protocole : 8 × 0,7",
+      "en": "Buybacks triggered automatically, addresses controlled by the protocol multisig: 8 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 3.75,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats ~5 fois les émissions de minage (~1,9 M RAY par an, source tierce) : 15 × 0,25",
+      "en": "Buybacks ~5 times mining emissions (~1.9M RAY a year, third-party source): 15 × 0.25"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": {
+      "fr": "RAY gardés dans le portefeuille de rachat, sans engagement de ne pas les revendre",
+      "en": "RAY held in the buyback wallet, with no commitment not to sell"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Adresses de collecte et portefeuille de rachat publics",
+      "en": "Public fee collection addresses and buyback wallet"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; échanges dominants",
+      "en": "Revenue from a real service; swaps dominate"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~5 face aux émissions de minage (source tierce) ; trésorerie non circulante sans calendrier publié",
+    "en": "~5 against mining emissions (third-party source); non-circulating treasury with no published schedule"
+   },
+   "stock_bloque": {
+    "fr": "~285 M RAY hors circulation (réserve de minage et trésorerie de partenariats, sans calendrier publié) ; équipe et investisseurs entièrement débloqués depuis février 2024",
+    "en": "~285M RAY not circulating (mining reserve and partnership treasury, no published schedule); team and investors fully unlocked since February 2024"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "Raydium déclare ne pas avoir de captation de valeur par l'equity ; aucune société de développement identifiée.",
+     "en": "Raydium states it has no equity value accrual; no development company identified."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Équipe sous pseudonymes",
+    "en": "Pseudonymous team"
+   },
+   "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "12 % des frais d'échange de tous les types de pools vont aux rachats de RAY ; 4 % à la trésorerie (pools CLMM et CPMM)",
+     "en": "12% of swap fees across all pool types go to RAY buybacks; 4% to the treasury (CLMM and CPMM pools)"
+    },
+    {
+     "fr": "Rachat déclenché automatiquement dès que 10 $ de frais sont collectés",
+     "en": "Buyback triggered automatically once $10 of fees is collected"
+    },
+    {
+     "fr": "LaunchLab : 25 % de la commission du protocole rachètent et brûlent du RAY (selon DefiLlama)",
+     "en": "LaunchLab: 25% of the protocol fee buys back and burns RAY (according to DefiLlama)"
+    },
+    {
+     "fr": "~82,9 M RAY détenus dans le portefeuille de rachat à mi-2026 (Blockworks)",
+     "en": "~82.9M RAY held in the buyback wallet by mid-2026 (Blockworks)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Portefeuille de rachat (Solana)",
+      "en": "Buyback wallet (Solana)"
+     },
+     "valeur": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz"
+    },
+    {
+     "label": {
+      "fr": "Contrat RAY (Solana)",
+      "en": "RAY contract (Solana)"
+     },
+     "valeur": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Raydium : rachats de RAY",
+      "en": "Raydium: RAY buybacks"
+     },
+     "url": "https://docs.raydium.io/ray/ray-buybacks",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus Raydium",
+      "en": "DefiLlama: Raydium revenue"
+     },
+     "url": "https://defillama.com/protocol/raydium",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence",
+      "en": "Blockworks: transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/raydium",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Coincub : portefeuille de rachat et émissions",
+      "en": "Coincub: buyback wallet and emissions"
+     },
+     "url": "https://coincub.com/price-prediction/raydium-ray-price-prediction/",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "pyth",
+   "gecko_id": "pyth-network",
+   "nom": "Pyth Network",
+   "symbole": "PYTH",
+   "secteur": "Infrastructure",
+   "sources_revenus": {
+    "fr": "Abonnements Pyth Pro, cotation de données (Listing as a Service), Data Marketplace, indices Pyth",
+    "en": "Pyth Pro subscriptions, Listing as a Service, Data Marketplace, Pyth Indices"
+   },
+   "resume": {
+    "fr": "Depuis octobre 2026, 100 % de la part de la DAO dans les revenus des produits Pyth rachètent du PYTH, qui rejoint la réserve de la DAO.",
+    "en": "Since October 2026, 100% of the DAO's share of Pyth product revenue buys back PYTH, which joins the DAO reserve."
+   },
+   "score": 55,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Abonnements et ventes de données, un service réel",
+      "en": "Subscriptions and data sales, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 4.8,
+     "max": 20,
+     "raison": {
+      "fr": "100 % de la part de la DAO, ~60 % des revenus de Pyth Pro ; part sur l'ensemble des revenus non publiée : 12 × 0,4",
+      "en": "100% of the DAO's share, ~60% of Pyth Pro revenue; share of total revenue not published: 12 × 0.4"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": {
+      "fr": "Règle permanente votée par la DAO (OP-PIP-136), exécutée par le multisig du Pythian Council : 12 × 0,7",
+      "en": "Standing rule voted by the DAO (OP-PIP-136), executed by the Pythian Council multisig: 12 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats ~0,1 fois le déblocage de mai 2026 (~2,1 Md PYTH)",
+      "en": "Buybacks ~0.1 times the May 2026 unlock (~2.1B PYTH)"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": {
+      "fr": "Réserve de la DAO : revente possible par un vote de la DAO",
+      "en": "DAO reserve: can be sold through a DAO vote"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Portefeuille d'exécution public et rapport d'achats mensuel",
+      "en": "Public execution wallet and monthly purchase report"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": {
+      "fr": "Au moins deux sources pesant 10 % ou plus (Pyth Pro, indices)",
+      "en": "At least two sources above 10% (Pyth Pro, indices)"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,1",
+    "en": "~0.1"
+   },
+   "stock_bloque": {
+    "fr": "~2,1 Md PYTH (21 % de l'offre) à débloquer en mai 2027, dernière échéance du calendrier",
+    "en": "~2.1B PYTH (21% of supply) to unlock in May 2027, the last step of the schedule"
+   },
+   "equity": {
+    "niveau": 2,
+    "note": {
+     "fr": "Réserve et règles de rachat contrôlées par la DAO (détenteurs de PYTH). Douro Labs, société distincte, garde sa part contractuelle des revenus.",
+     "en": "Reserve and buyback rules controlled by the DAO (PYTH holders). Douro Labs, a separate company, keeps its contractual share of revenue."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Équipe publique (Douro Labs)",
+    "en": "Public team (Douro Labs)"
+   },
+   "alertes": [
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
+     "en": "Buyback rules changed several times since 2025"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Déc. 2025 (OP-PIP-87) : un tiers de la trésorerie hors PYTH rachète du PYTH chaque mois, avec un vote par mois",
+     "en": "Dec. 2025 (OP-PIP-87): one third of the non-PYTH treasury buys PYTH each month, with one vote per month"
+    },
+    {
+     "fr": "Oct. 2026 (OP-PIP-136) : 100 % de la part de la DAO dans les revenus de Pyth Pro, Listing as a Service, Data Marketplace et Pyth Indices, sans vote mensuel",
+     "en": "Oct. 2026 (OP-PIP-136): 100% of the DAO's share of Pyth Pro, Listing as a Service, Data Marketplace and Pyth Indices revenue, with no monthly vote"
+    },
+    {
+     "fr": "Achats groupés et publiés une fois par mois ; le Pythian Council ne peut ni vendre ni prêter les PYTH sans vote de la DAO",
+     "en": "Purchases grouped and reported once a month; the Pythian Council cannot sell or lend the PYTH without a DAO vote"
+    },
+    {
+     "fr": "Douro Labs peut aussi payer la DAO directement en PYTH (CO-PIP-105), sans achat sur le marché",
+     "en": "Douro Labs can also pay the DAO directly in PYTH (CO-PIP-105), with no market purchase"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Portefeuille d'exécution du Pythian Council (Solana)",
+      "en": "Pythian Council execution wallet (Solana)"
+     },
+     "valeur": "GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2"
+    },
+    {
+     "label": {
+      "fr": "Contrat PYTH (Solana)",
+      "en": "PYTH contract (Solana)"
+     },
+     "valeur": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Forum Pyth : Strategic Reserve V2 (OP-PIP-136)",
+      "en": "Pyth forum: Strategic Reserve V2 (OP-PIP-136)"
+     },
+     "url": "https://forum.pyth.network/t/pyth-strategic-reserve-v2-aligning-pyth-accumulation-with-pyth-pro-revenue/2696",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Pyth : lancement de la réserve PYTH",
+      "en": "Pyth: PYTH Reserve launch"
+     },
+     "url": "https://www.pyth.network/blog/introducing-the-pyth-reserve-turning-institutional-adoption-into-sustainable-network-value",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum Pyth : rapport d'achats de juillet 2026",
+      "en": "Pyth forum: July 2026 purchase report"
+     },
+     "url": "https://forum.pyth.network/t/july-2026-pyth-purchases-report/2658",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : Pyth",
+      "en": "DefiLlama: Pyth"
+     },
+     "url": "https://defillama.com/protocol/pyth",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Crypto Briefing : règle des 100 %",
+      "en": "Crypto Briefing: the 100% rule"
+     },
+     "url": "https://cryptobriefing.com/pyth-dao-approves-100-revenue-pyth-buybacks/",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "geodnet",
+   "gecko_id": "geodnet",
+   "nom": "Geodnet",
+   "symbole": "GEOD",
+   "secteur": "DePIN",
+   "sources_revenus": {
+    "fr": "Abonnements aux corrections de position GNSS (RTK) vendus aux entreprises",
+    "en": "GNSS positioning correction (RTK) subscriptions sold to businesses"
+   },
+   "resume": {
+    "fr": "80 % des revenus de données de la fondation servent à racheter du GEOD sur le marché puis à le brûler, chaque semaine.",
+    "en": "80% of the foundation's data revenue buys GEOD on the market, which is then burned, every week."
+   },
+   "score": 57,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Abonnements d'entreprises, un service réel",
+      "en": "Business subscriptions, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 11.2,
+     "max": 20,
+     "raison": {
+      "fr": "80 % des revenus de la fondation, × 0,7",
+      "en": "80% of the foundation's revenue, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 2.8,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats exécutés par la fondation, sans contrat automatique connu : 4 × 0,7",
+      "en": "Buybacks run by the foundation, no known automatic contract: 4 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Calendrier de déblocage de l'équipe et des investisseurs non publié",
+      "en": "Team and investor unlock schedule not published"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn visible on-chain : offre ~963 M contre 1 Md, création de tokens impossible",
+      "en": "Burn visible on-chain: supply ~963M against 1B, no new tokens can be created"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": {
+      "fr": "Burns hebdomadaires publiés ; adresse de rachat officielle à confirmer",
+      "en": "Weekly burns published; official buyback address to be confirmed"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; une source principale",
+      "en": "Revenue from a real service; one main source"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "non vérifié (burns ~1,8 fois les récompenses de minage, déblocages de l'équipe et des investisseurs inconnus)",
+    "en": "not verified (burns ~1.8 times mining rewards, team and investor unlocks unknown)"
+   },
+   "stock_bloque": {
+    "fr": "Offre fixe de 1 Md GEOD : réserve de minage (35 %) distribuée chaque jour ; parts de l'équipe (25 %) et des investisseurs (25 %) en déblocage sur plusieurs années, sans calendrier publié",
+    "en": "Fixed supply of 1B GEOD: mining reserve (35%) paid out daily; team (25%) and investor (25%) allocations vesting over several years, no published schedule"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "Selon le projet, aucune société ni action : toute la valeur passe par le token GEOD, via le rachat et burn de 80 %.",
+     "en": "According to the project, no company and no shares: all value goes through the GEOD token, via the 80% buyback and burn."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "non, selon le projet",
+     "en": "no, according to the project"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateurs publics (Mike Horton, Yudan Yi, David Chen)",
+    "en": "Public founders (Mike Horton, Yudan Yi, David Chen)"
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Token multichaîne (Polygon et Solana)",
+     "en": "Multichain token (Polygon and Solana)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "50 % des abonnements vont à la fondation GEODNET (le reste aux revendeurs) ; 80 % de cette part rachètent du GEOD, 20 % financent l'exploitation",
+     "en": "50% of subscription revenue goes to the GEODNET Foundation (the rest to resellers); 80% of that share buys back GEOD, 20% funds operations"
+    },
+    {
+     "fr": "Rachats et burns chaque semaine ; plus de 58 M GEOD brûlés au total à mi-2026 (RootData)",
+     "en": "Buybacks and burns every week; over 58M GEOD burned in total by mid-2026 (RootData)"
+    },
+    {
+     "fr": "Récompenses de minage divisées par deux le 30 juin 2026",
+     "en": "Mining rewards halved on June 30, 2026"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat GEOD (Solana)",
+      "en": "GEOD contract (Solana)"
+     },
+     "valeur": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "DefiLlama : revenus Geodnet",
+      "en": "DefiLlama: Geodnet revenue"
+     },
+     "url": "https://defillama.com/protocol/geodnet",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence",
+      "en": "Blockworks: transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/geodnet",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "RootData : burns et récompenses de minage",
+      "en": "RootData: burns and mining rewards"
+     },
+     "url": "https://www.rootdata.com/Projects/detail/GEODNET?k=NzQyMQ%3D%3D",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Solana Compass : Geodnet",
+      "en": "Solana Compass: Geodnet"
+     },
+     "url": "https://solanacompass.com/projects/geodnet",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "render",
+   "gecko_id": "render-token",
+   "nom": "Render Network",
+   "symbole": "RENDER",
+   "secteur": "DePIN",
+   "sources_revenus": {
+    "fr": "Paiement des travaux de rendu 3D et de calcul IA sur des GPU décentralisés",
+    "en": "Payments for 3D rendering and AI compute jobs on decentralized GPUs"
+   },
+   "resume": {
+    "fr": "Pour chaque travail payé, du RENDER équivalent à 95 % du montant est brûlé ; les opérateurs de GPU sont payés par de nouveaux tokens émis selon un calendrier fixe.",
+    "en": "For each paid job, RENDER worth 95% of the amount is burned; GPU operators are paid with new tokens issued on a fixed schedule."
+   },
+   "score": 72,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Paiements de travaux de calcul, un service réel",
+      "en": "Compute job payments, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 13.3,
+     "max": 20,
+     "raison": {
+      "fr": "95 % des paiements brûlés, × 0,7",
+      "en": "95% of payments burned, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": {
+      "fr": "Modèle burn-and-mint fixé par les votes de gouvernance (RNP), exécuté par la fondation : 12 × 0,7",
+      "en": "Burn-and-mint model set by governance votes (RNPs), run by the foundation: 12 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 3.5,
+     "max": 15,
+     "raison": {
+      "fr": "Burns ~0,8 fois les émissions annuelles (5,9 M RENDER) : 5 × 0,7",
+      "en": "Burns ~0.8 times annual emissions (5.9M RENDER): 5 × 0.7"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn on-chain sur Solana, suivi par DefiLlama",
+      "en": "On-chain burn on Solana, tracked by DefiLlama"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Tableau de bord public des burns et des émissions",
+      "en": "Public dashboard of burns and emissions"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; rendu 3D dominant",
+      "en": "Revenue from a real service; 3D rendering dominates"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,8 (émissions de l'année 3 : 5,9 M RENDER)",
+    "en": "~0.8 (year 3 emissions: 5.9M RENDER)"
+   },
+   "stock_bloque": {
+    "fr": "Émissions de ~107 M RENDER réparties sur 10 ans, en baisse chaque année (4,56 M prévus pour l'année 4 si le RNP-025 est adopté) ; ~50 % vont à la fondation",
+    "en": "Emissions of ~107M RENDER spread over 10 years, declining each year (4.56M planned for year 4 if RNP-025 passes); ~50% go to the foundation"
+   },
+   "equity": {
+    "niveau": 2,
+    "note": {
+     "fr": "Burns fixés par les votes des détenteurs (RNP) ; la Render Network Foundation est une fondation à but non lucratif. OTOY, société privée distincte, reçoit 5 % des paiements.",
+     "en": "Burns set by holder votes (RNPs); the Render Network Foundation is a non-profit. OTOY, a separate private company, receives 5% of payments."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier (actionnaires d'OTOY)",
+     "en": "to be verified (OTOY shareholders)"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateur public (Jules Urbach, OTOY)",
+    "en": "Public founder (Jules Urbach, OTOY)"
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Modèle burn-and-mint (RNP-001) depuis le passage sur Solana en novembre 2023",
+     "en": "Burn-and-mint model (RNP-001) since the move to Solana in November 2023"
+    },
+    {
+     "fr": "Prix des travaux fixé en euros ; 95 % du montant payé est brûlé en RENDER, 5 % vont à OTOY",
+     "en": "Job prices set in euros; 95% of the amount paid is burned as RENDER, 5% goes to OTOY"
+    },
+    {
+     "fr": "Émissions annuelles en baisse : 9,13 M (année 1), 5,9 M (années 2 et 3), 4,56 M proposés pour l'année 4 à partir du 20 déc. 2026",
+     "en": "Declining annual emissions: 9.13M (year 1), 5.9M (years 2 and 3), 4.56M proposed for year 4 from Dec. 20, 2026"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat RENDER (Solana)",
+      "en": "RENDER contract (Solana)"
+     },
+     "valeur": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Render Network : Burn Mint Equilibrium",
+      "en": "Render Network: Burn Mint Equilibrium"
+     },
+     "url": "https://know.rendernetwork.com/basics/burn-mint-equilibrium",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Render Network : RNP-001",
+      "en": "Render Network: RNP-001"
+     },
+     "url": "https://github.com/rendernetwork/RNPs/blob/main/RNP-001.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : burns Render",
+      "en": "DefiLlama: Render burns"
+     },
+     "url": "https://defillama.com/protocol/render-network-bme",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "CoinPaprika : burns et émissions 2026",
+      "en": "CoinPaprika: 2026 burns and emissions"
+     },
+     "url": "https://coinpaprika.com/education/render-network",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Bitrue : émissions de l'année 4 (RNP-025)",
+      "en": "Bitrue: year 4 emissions (RNP-025)"
+     },
+     "url": "https://www.bitrue.com/blog/reander-price-ai-analysis",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
   }
  ]
 }
