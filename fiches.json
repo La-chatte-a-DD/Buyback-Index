@@ -2636,6 +2636,419 @@
    ],
    "verifie_le": "2026-12-11",
    "statut": "beta"
+  },
+  {
+   "id": "lido",
+   "gecko_id": "lido-dao",
+   "nom": "Lido",
+   "symbole": "LDO",
+   "secteur": "Staking liquide",
+   "sources_revenus": {
+    "fr": "Commission sur les récompenses de staking d'ETH (stETH), produits Lido Earn et rendement de la trésorerie",
+    "en": "Commission on ETH staking rewards (stETH), Lido Earn products and treasury yield"
+   },
+   "resume": {
+    "fr": "La DAO rachète du LDO par lots avec des stETH de sa trésorerie et garde les tokens ; le rachat automatique lié aux revenus (NEST) est voté mais n'a encore rien acheté.",
+    "en": "The DAO buys LDO in batches with stETH from its treasury and keeps the tokens; the revenue-linked automatic buyback (NEST) has been voted but has not bought anything yet."
+   },
+   "score": 23,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 0,
+     "max": 20,
+     "raison": {
+      "fr": "stETH de la trésorerie, pas les revenus courants",
+      "en": "stETH from the treasury, not current revenue"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 4.3,
+     "max": 20,
+     "raison": {
+      "fr": "Budget de 10 000 stETH sans durée, réparti sur 24 mois : ~31 % des revenus nets de la DAO, × 0,7",
+      "en": "Budget of 10,000 stETH with no time frame, spread over 24 months: ~31% of the DAO's net revenue, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 2.8,
+     "max": 15,
+     "raison": {
+      "fr": "Achats décidés lot par lot par un comité : 4 × 0,7",
+      "en": "Purchases decided batch by batch by a committee: 4 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Distributions de LDO par la trésorerie sur 12 mois non chiffrées : une information introuvable vaut 0",
+      "en": "LDO distributions from the treasury over 12 months not quantified: missing information scores 0"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": {
+      "fr": "LDO renvoyés à la trésorerie, réutilisables",
+      "en": "LDO returned to the treasury, can be reused"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": {
+      "fr": "Achats via des plateformes centralisées, rapports d'exécution publiés",
+      "en": "Purchases through centralized venues, execution reports published"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Une source principale : le staking d'ETH",
+      "en": "One main source: ETH staking"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "Non calculé (distributions de la trésorerie à vérifier)",
+    "en": "Not calculated (treasury distributions to be verified)"
+   },
+   "stock_bloque": {
+    "fr": "Offre fixe de 1 Md LDO, sans émission ; les LDO hors circulation sont surtout dans la trésorerie de la DAO",
+    "en": "Fixed supply of 1B LDO, no emissions; LDO outside circulation is mostly in the DAO treasury"
+   },
+   "equity": {
+    "niveau": 2,
+    "note": {
+     "fr": "Trésorerie et règles de rachat contrôlées par les détenteurs de LDO (DAO), qui votent chaque changement.",
+     "en": "Treasury and buyback rules controlled by LDO holders (DAO), who vote on every change."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateurs publics (Konstantin Lomashuk, Vasiliy Shapovalov)",
+    "en": "Public founders (Konstantin Lomashuk, Vasiliy Shapovalov)"
+   },
+   "alertes": [
+    {
+     "fr": "Payé par la trésorerie",
+     "en": "Paid from treasury"
+    },
+    {
+     "fr": "Discrétionnaire",
+     "en": "Discretionary"
+    },
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
+     "fr": "Vote pas encore appliqué : NEST n'a fait aucun achat, revenus sous le seuil",
+     "en": "Vote not yet applied: NEST has made no purchase, revenue below the threshold"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Avril 2026 : la DAO autorise l'achat de LDO avec jusqu'à 10 000 stETH de sa trésorerie, par lots, via la Lido Ecosystem Foundation ; les LDO reviennent à la trésorerie",
+     "en": "April 2026: the DAO authorizes LDO purchases with up to 10,000 stETH from its treasury, in batches, via the Lido Ecosystem Foundation; the LDO goes back to the treasury"
+    },
+    {
+     "fr": "Lots 1 et 2 : environ 10 M LDO achetés pour 1 591 stETH (terminé en juillet 2026)",
+     "en": "Batches 1 and 2: about 10M LDO bought for 1,591 stETH (completed in July 2026)"
+    },
+    {
+     "fr": "NEST (LIP-36) : 50 % des revenus de staking au-delà de 40 M$ par an, plafonné à 50 000 $ par jour et 10 M$ par an ; inactif tant que les revenus restent sous ce seuil",
+     "en": "NEST (LIP-36): 50% of staking revenue above $40M a year, capped at $50,000 a day and $10M a year; inactive while revenue stays below that threshold"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat LDO (Ethereum)",
+      "en": "LDO contract (Ethereum)"
+     },
+     "valeur": "0x5A98FcBEA516Cf06857215779Fd812CA3beF1B32"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de la DAO (Aragon Agent)",
+      "en": "DAO treasury (Aragon Agent)"
+     },
+     "valeur": "0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Lido : présentation de NEST",
+      "en": "Lido: NEST overview"
+     },
+     "url": "https://blog.lido.fi/ldo-automated-buybacks-overview/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Lido : bilan pour les détenteurs, mai 2026",
+      "en": "Lido: tokenholder update, May 2026"
+     },
+     "url": "https://blog.lido.fi/lido-poolside-recap-tokenholder-update-may-2026/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum Lido : programme d'accumulation de LDO",
+      "en": "Lido forum: LDO accumulation program"
+     },
+     "url": "https://research.lido.fi/t/utilizing-market-opportunities-steth-ldo-trade/11358",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "LIP-36 (GitHub)",
+      "en": "LIP-36 (GitHub)"
+     },
+     "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-36.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus Lido",
+      "en": "DefiLlama: Lido revenue"
+     },
+     "url": "https://defillama.com/protocol/lido",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "TechFlow : revenus du premier semestre et lots de rachat",
+      "en": "TechFlow: first-half revenue and buyback batches"
+     },
+     "url": "https://www.techflowpost.com/en-US/article/33883",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Coindoo : NEST n'a encore rien acheté",
+      "en": "Coindoo: NEST has not bought anything yet"
+     },
+     "url": "https://coindoo.com/how-crypto-protocol-can-make-millions-while-its-token-falls/",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "venice",
+   "gecko_id": "venice-token",
+   "nom": "Venice",
+   "symbole": "VVV",
+   "secteur": "IA",
+   "sources_revenus": {
+    "fr": "Abonnements à l'IA privée Venice, crédits d'API pour les développeurs et les agents",
+    "en": "Subscriptions to Venice's private AI, API credits for developers and agents"
+   },
+   "resume": {
+    "fr": "Chaque nouvel abonnement et chaque achat de crédits d'API déclenchent un rachat et un burn de VVV, complétés par un rachat mensuel décidé par la société.",
+    "en": "Every new subscription and every API credit purchase triggers a VVV buyback and burn, topped up by a monthly buyback decided by the company."
+   },
+   "score": 52,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Abonnements et crédits d'API, un service réel",
+      "en": "Subscriptions and API credits, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 1.2,
+     "max": 20,
+     "raison": {
+      "fr": "~8 % des revenus annualisés annoncés (200 M$), × 0,7",
+      "en": "~8% of the announced annualized revenue ($200M), × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 4.2,
+     "max": 15,
+     "raison": {
+      "fr": "Burns automatiques gérés par la société (8) et rachat mensuel à sa discrétion (4) : 6 × 0,7",
+      "en": "Automatic burns run by the company (8) and a monthly buyback at its discretion (4): 6 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Burns bien inférieurs aux émissions et aux tokens de l'équipe débloqués sur 12 mois",
+      "en": "Burns well below emissions and team tokens unlocked over 12 months"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burns on-chain listés par le suivi officiel",
+      "en": "On-chain burns listed by the official tracker"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Suivi public des burns avec les transactions",
+      "en": "Public burn tracker with transactions"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; part de chaque source non publiée",
+      "en": "Revenue from a real service; share of each source not published"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "Moins de 0,5 (émissions et part de l'équipe)",
+    "en": "Below 0.5 (emissions and team allocation)"
+   },
+   "stock_bloque": {
+    "fr": "Part de l'équipe (10 M VVV) en déblocage continu jusqu'en janvier 2027 ; émissions de 2 M VVV par an versées aux stakers depuis le 1er oct. 2026",
+    "en": "Team allocation (10M VVV) unlocking continuously until January 2027; emissions of 2M VVV a year paid to stakers since Oct. 1, 2026"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "Venice.ai, Inc. consacre une partie de ses revenus aux burns à sa discrétion ; les détenteurs n'ont aucun droit sur ces revenus.",
+     "en": "Venice.ai, Inc. puts part of its revenue into burns at its discretion; holders have no claim on that revenue."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "oui : levée de fonds de Venice.ai, Inc. (environ 65 M$ selon la presse)",
+     "en": "yes: Venice.ai, Inc. fundraising (about $65M according to the press)"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateur public (Erik Voorhees)",
+    "en": "Public founder (Erik Voorhees)"
+   },
+   "alertes": [
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Discrétionnaire",
+     "en": "Discretionary"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Depuis avril 2026, chaque nouvel abonnement rachète et brûle du VVV : 2 $ (Pro), 5 $ (Pro+), 10 $ (Max)",
+     "en": "Since April 2026, every new subscription buys back and burns VVV: $2 (Pro), $5 (Pro+), $10 (Max)"
+    },
+    {
+     "fr": "Depuis le 17 juil. 2026, 5 $ par tranche de 100 $ de crédits d'API sont consacrés au rachat et au burn",
+     "en": "Since July 17, 2026, $5 of every $100 of API credits goes to buyback and burn"
+    },
+    {
+     "fr": "Rachat mensuel financé par les revenus, montant fixé par la société (record : 21 657 VVV le 9 nov. 2026)",
+     "en": "Monthly buyback funded by revenue, amount set by the company (record: 21,657 VVV on Nov. 9, 2026)"
+    },
+    {
+     "fr": "Émissions réduites de 14 M à 2 M VVV par an (1er oct. 2026), versées aux stakers",
+     "en": "Emissions cut from 14M to 2M VVV a year (Oct. 1, 2026), paid to stakers"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat VVV (Base)",
+      "en": "VVV contract (Base)"
+     },
+     "valeur": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Venice : suivi des burns",
+      "en": "Venice: burn tracker"
+     },
+     "url": "https://venice.ai/token/burns",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Venice : fiche du token",
+      "en": "Venice: token fact sheet"
+     },
+     "url": "https://assets.basehub.com/eb97382a728a10de/7cf0146d64ca7572abae0ac91d1993eb/venice-fact-sheet-%2810%29.pdf",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : rachats Venice",
+      "en": "DefiLlama: Venice buybacks"
+     },
+     "url": "https://defillama.com/protocol/venice",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence",
+      "en": "Blockworks: transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/venice-token",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Crypto Briefing : émissions réduites à 2 M",
+      "en": "Crypto Briefing: emissions cut to 2M"
+     },
+     "url": "https://cryptobriefing.com/venice-cuts-vvv-emissions-2-million/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Coinranking : burn record de novembre 2026",
+      "en": "Coinranking: record November 2026 burn"
+     },
+     "url": "https://coinranking.com/news/venice-burns-record-458000-vvv-monthly-burns-nearly-triple",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Mudrex : revenus annualisés et règles de burn",
+      "en": "Mudrex: annualized revenue and burn rules"
+     },
+     "url": "https://mudrex.com/learn/vvv-price-prediction/",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
   }
  ]
 }
