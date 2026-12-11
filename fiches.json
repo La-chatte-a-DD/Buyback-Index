@@ -1028,7 +1028,7 @@
     "fr": "ORE rachète de l'ORE avec une part du SOL misé par les mineurs ; ces revenus sont circulaires, car les mineurs paient surtout pour obtenir de l'ORE.",
     "en": "ORE buys back ORE with a share of the SOL wagered by miners; this revenue is circular, since miners mostly pay to obtain ORE."
    },
-   "score": 51,
+   "score": 50,
    "score_detail": [
     {
      "critere": "Origine de l'argent",
@@ -1068,11 +1068,11 @@
     },
     {
      "critere": "Destination",
-     "points": 5,
+     "points": 3.7,
      "max": 10,
      "raison": {
-      "fr": "Enterrés mais réémissibles, 10 % aux stakers",
-      "en": "Buried but can be reissued, 10% to stakers"
+      "fr": "90 % enterrés mais réémissibles (3), 10 % aux stakers (10) : moyenne pondérée",
+      "en": "90% buried but can be reissued (3), 10% to stakers (10): weighted average"
      }
     },
     {
@@ -1330,7 +1330,7 @@
     "fr": "Extended rachète et brûle du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration ; Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
     "en": "Extended buys back and burns XTEN within a $7.5M budget set by its board of directors; Circle additionally buys $7.5M of XTEN, locked for two years."
    },
-   "score": 23,
+   "score": 21,
    "score_detail": [
     {
      "critere": "Origine de l'argent",
@@ -1361,11 +1361,11 @@
     },
     {
      "critere": "Couverture des déblocages",
-     "points": 2,
+     "points": 0,
      "max": 15,
      "raison": {
-      "fr": "Déblocages des investisseurs à 12 mois, montant flou",
-      "en": "Investor unlocks at 12 months, amount unclear"
+      "fr": "Montant des déblocages des investisseurs introuvable : une information introuvable vaut 0",
+      "en": "Investor unlock amount not found: missing information scores 0"
      }
     },
     {
@@ -1800,7 +1800,7 @@
     "fr": "Depuis le 17 juin 2026, 99 % des frais quotidiens rachètent de l'ASTER, redistribué aux stakers veASTER ; une quantité égale est brûlée dans la réserve.",
     "en": "Since June 17, 2026, 99% of daily fees buy back ASTER, which is distributed to veASTER stakers; an equal amount is burned from the reserve."
    },
-   "score": 66,
+   "score": 71,
    "score_detail": [
     {
      "critere": "Origine de l'argent",
@@ -1840,11 +1840,11 @@
     },
     {
      "critere": "Destination",
-     "points": 5,
+     "points": 10,
      "max": 10,
      "raison": {
-      "fr": "Tokens rachetés versés aux stakers",
-      "en": "Repurchased tokens paid to stakers"
+      "fr": "Tokens rachetés versés aux stakers depuis un portefeuille public",
+      "en": "Repurchased tokens paid to stakers from a public wallet"
      }
     },
     {
@@ -2259,6 +2259,379 @@
      },
      "url": "https://www.rootdata.com/news/827308",
      "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "aero",
+   "gecko_id": "aero",
+   "nom": "Aero",
+   "symbole": "AERO",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": {
+    "fr": "Frais d'échange, capture du MEV, paiements de liquidité et de lancement (Base, OP Mainnet, Ethereum et 4 autres réseaux)",
+    "en": "Swap fees, MEV capture, liquidity and launch payments (Base, OP Mainnet, Ethereum and 4 other networks)"
+   },
+   "resume": {
+    "fr": "100 % des revenus de l'échange Aero sont versés en continu aux détenteurs d'AERO stakés (sAERO) qui dirigent les récompenses ; il n'y a ni rachat ni burn.",
+    "en": "100% of Aero's exchange revenue is paid continuously to staked AERO holders (sAERO) who direct rewards; there is no buyback or burn."
+   },
+   "score": 73,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais d'échange, qui forment l'essentiel des revenus",
+      "en": "Swap fees, which make up most of the revenue"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 14,
+     "max": 20,
+     "raison": {
+      "fr": "100 % des revenus de l'échange aux stakers (documentation), × 0,7",
+      "en": "100% of exchange revenue to stakers (documentation), × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 10.5,
+     "max": 15,
+     "raison": {
+      "fr": "Partage codé dans des contrats non modifiables selon la documentation : 15 × 0,7",
+      "en": "Split coded in immutable contracts according to the documentation: 15 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 1.25,
+     "max": 15,
+     "raison": {
+      "fr": "Versements ~0,8 fois les émissions sur 12 mois, chiffre d'un tableau de bord communautaire : 5 × 0,25",
+      "en": "Payouts ~0.8 times emissions over 12 months, figure from a community dashboard: 5 × 0.25"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Versés aux stakers sAERO, versements on-chain suivis par DefiLlama (code public)",
+      "en": "Paid to sAERO stakers, on-chain payouts tracked by DefiLlama (public code)"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Contrats publics et tableau de bord officiel des revenus et des émissions",
+      "en": "Public contracts and an official dashboard of revenue and emissions"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 6.9,
+     "max": 10,
+     "raison": {
+      "fr": "Une source principale : les échanges",
+      "en": "One main source: swaps"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,8 (émissions, à confirmer)",
+    "en": "~0.8 (emissions, to be confirmed)"
+   },
+   "stock_bloque": {
+    "fr": "Pas de tokens d'équipe ni d'investisseurs à débloquer ; émissions continues pour les fournisseurs de liquidité (plafond de 20 % par an), plus 5 % pour la Fondation",
+    "en": "No team or investor tokens left to unlock; ongoing emissions to liquidity providers (capped at 20% a year), plus 5% for the Foundation"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "Lancé sans capital-risque ni vente de tokens. Avant la fusion, Dromos Labs déclarait n'avoir aucun droit sur les revenus du protocole ; à confirmer pour Aero.",
+     "en": "Launched without venture capital or token sales. Before the merger, Dromos Labs stated it had no claim on protocol revenue; to be confirmed for Aero."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "aucun investisseur en capital-risque selon Aero ; actionnaires de Dromos Labs non publiés",
+     "en": "no venture investors according to Aero; Dromos Labs shareholders not disclosed"
+    }
+   },
+   "equipe": {
+    "fr": "Équipe publique (Dromos Labs, dirigée par Alexander Cutler)",
+    "en": "Public team (Dromos Labs, led by Alexander Cutler)"
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Nouveau modèle depuis le 21 oct. 2026 : peu d'historique",
+     "en": "New model since Oct. 21, 2026: little history"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Fusion d'Aerodrome et de Velodrome le 21 oct. 2026 : 1 AERO = 1 nouvel AERO, 1 VELO ≈ 0,044 AERO ; veAERO et veVELO convertis en sAERO",
+     "en": "Aerodrome and Velodrome merged on Oct. 21, 2026: 1 AERO = 1 new AERO, 1 VELO ≈ 0.044 AERO; veAERO and veVELO converted to sAERO"
+    },
+    {
+     "fr": "100 % des revenus de l'échange versés en continu aux stakers sAERO, selon les pools vers lesquels ils dirigent les récompenses",
+     "en": "100% of exchange revenue paid continuously to sAERO stakers, based on the pools they direct rewards to"
+    },
+    {
+     "fr": "Émissions plafonnées à 20 % par an, calées sur les revenus attendus de chaque pool ; 5 AERO de plus pour la Fondation pour 100 AERO réclamés",
+     "en": "Emissions capped at 20% a year and tied to each pool's expected revenue; 5 extra AERO for the Foundation for every 100 AERO claimed"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Nouveau contrat AERO (Base)",
+      "en": "New AERO contract (Base)"
+     },
+     "valeur": "0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Documentation Aero : AERO et sAERO",
+      "en": "Aero documentation: AERO and sAERO"
+     },
+     "url": "https://app.aero.xyz/docs/about/aero-and-saero/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Documentation Aero : émissions",
+      "en": "Aero documentation: emissions"
+     },
+     "url": "https://app.aero.xyz/docs/about/emissions/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Aero : revenus et émissions par semaine",
+      "en": "Aero: weekly revenue and emissions"
+     },
+     "url": "https://aero.xyz/economics/metrics/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus Aero",
+      "en": "DefiLlama: Aero revenue"
+     },
+     "url": "https://defillama.com/protocol/aero-protocol",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Kraken : migration vers le nouvel AERO",
+      "en": "Kraken: migration to the new AERO"
+     },
+     "url": "https://support.kraken.com/articles/aero-migration",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Aerostrategy : émissions et revenus sur 12 mois",
+      "en": "Aerostrategy: 12-month emissions and revenue"
+     },
+     "url": "https://www.aerostrategy.finance/learn/aero-inflation-vs-uniswap",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence (avant la fusion)",
+      "en": "Blockworks: transparency filing (before the merger)"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/aerodrome",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "curve",
+   "gecko_id": "curve-dao-token",
+   "nom": "Curve Finance",
+   "symbole": "CRV",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": {
+    "fr": "Part protocole des frais d'échange, intérêts des emprunts en crvUSD, incitations de vote (bribes)",
+    "en": "Protocol share of swap fees, crvUSD borrowing interest, vote incentives (bribes)"
+   },
+   "resume": {
+    "fr": "Chaque semaine, la part protocole des frais d'échange et une partie des intérêts du crvUSD sont versées en crvUSD aux détenteurs de CRV bloqués (veCRV) ; il n'y a ni rachat ni burn.",
+    "en": "Every week, the protocol share of swap fees and part of the crvUSD interest are paid in crvUSD to locked CRV holders (veCRV); there is no buyback or burn."
+   },
+   "score": 59,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 10,
+     "max": 20,
+     "raison": {
+      "fr": "Mixte : ~41 % de frais d'échange et d'intérêts, ~59 % de bribes (novembre 2026)",
+      "en": "Mixed: ~41% swap fees and interest, ~59% bribes (November 2026)"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 12.6,
+     "max": 20,
+     "raison": {
+      "fr": "~90 % de la part protocole hors bribes (DefiLlama), × 0,7",
+      "en": "~90% of the protocol share excluding bribes (DefiLlama), × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": {
+      "fr": "Modifiable seulement par vote des veCRV avec délai : 12 × 0,7",
+      "en": "Can only be changed by veCRV vote with a delay: 12 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 3.5,
+     "max": 15,
+     "raison": {
+      "fr": "Versements, bribes comprises, ~0,75 fois les émissions sur 12 mois (DefiLlama) : 5 × 0,7",
+      "en": "Payouts including bribes ~0.75 times emissions over 12 months (DefiLlama): 5 × 0.7"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Versés aux détenteurs de veCRV par un contrat public, suivis par DefiLlama",
+      "en": "Paid to veCRV holders through a public contract, tracked by DefiLlama"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Contrats publics et chiffres publiés chaque semaine",
+      "en": "Public contracts and figures published every week"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 4.4,
+     "max": 10,
+     "raison": {
+      "fr": "~41 % hors bribes ; deux sources : échanges et crvUSD",
+      "en": "~41% excluding bribes; two sources: swaps and crvUSD"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,75 bribes comprises, ~0,2 sans (émissions)",
+    "en": "~0.75 including bribes, ~0.2 without (emissions)"
+   },
+   "stock_bloque": {
+    "fr": "Allocations de l'équipe et des investisseurs entièrement débloquées (à vérifier) ; ~1,86 M CRV émis par semaine pour les fournisseurs de liquidité (inflation ~4 % par an), sous un plafond de 3,03 Md",
+    "en": "Team and investor allocations fully unlocked (to be verified); ~1.86M CRV emitted per week to liquidity providers (~4% inflation a year), below a 3.03B cap"
+   },
+   "equity": {
+    "niveau": 2,
+    "note": {
+     "fr": "Frais distribués par les contrats de la DAO, gouvernée par les détenteurs de veCRV. La société de développement (Swiss Stake) est distincte ; à vérifier.",
+     "en": "Fees distributed by DAO contracts, governed by veCRV holders. The development company (Swiss Stake) is separate; to be verified."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateur public (Michael Egorov)",
+    "en": "Public founder (Michael Egorov)"
+   },
+   "alertes": [
+    {
+     "fr": "59 % de la valeur reversée en novembre 2026 vient des bribes, payées pour orienter les émissions",
+     "en": "59% of the value returned in November 2026 came from bribes, paid to direct emissions"
+    },
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Incident du 10 nov. 2026 : ~38 200 $ de frais de la DAO dérobés, aucun fonds d'utilisateur touché",
+     "en": "Incident on Nov. 10, 2026: ~$38,200 of DAO fees stolen, no user funds affected"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Depuis 2020, 50 % des frais des pools (frais admin) reviennent aux détenteurs de veCRV ; versements hebdomadaires en crvUSD",
+     "en": "Since 2020, 50% of pool fees (admin fee) go to veCRV holders; weekly payouts in crvUSD"
+    },
+    {
+     "fr": "Une partie des intérêts du crvUSD est versée aux veCRV, une autre aux épargnants scrvUSD",
+     "en": "Part of the crvUSD interest goes to veCRV holders, another part to scrvUSD savers"
+    },
+    {
+     "fr": "Novembre 2026 : 1,46 M$ versés aux veCRV, dont 597 k$ de frais du protocole et 861 k$ de bribes",
+     "en": "November 2026: $1.46M paid to veCRV holders, including $597K of protocol fees and $861K of bribes"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat CRV (Ethereum)",
+      "en": "CRV contract (Ethereum)"
+     },
+     "valeur": "0xD533a949740bb3306d119CC777fa900bA034cd52"
+    },
+    {
+     "label": {
+      "fr": "Contrat veCRV (Ethereum)",
+      "en": "veCRV contract (Ethereum)"
+     },
+     "valeur": "0x5f3b5DfEb7B28CDbD7FAba78963EE202a494e2A2"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Curve : bilan de novembre 2026",
+      "en": "Curve: November 2026 recap"
+     },
+     "url": "https://news.curve.finance/curve-monthly-recap-november-2026/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Curve : chiffres de la semaine 50 (2026)",
+      "en": "Curve: week 50 metrics (2026)"
+     },
+     "url": "https://news.curve.finance/curve-best-yields-week-50-2026/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus Curve",
+      "en": "DefiLlama: Curve revenue"
+     },
+     "url": "https://defillama.com/protocol/curve-finance",
+     "type": "agrégateur"
     }
    ],
    "verifie_le": "2026-12-11",
