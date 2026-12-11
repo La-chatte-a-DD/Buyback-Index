@@ -288,7 +288,7 @@ const translations = {
     revenue:"Revenue sources", summary:"Summary", detail:"View details", program:"Buyback program", breakdown:"Score breakdown",
     criterion:"Criterion", points:"Points / max", reason:"Reason", locked:"Supply still locked", equityNote:"Equity",
     investors:"Investors with equity in addition to tokens", proof:"On-chain evidence", sources:"Sources",
-    thirdParty:"third-party source", verified:"Verified on", onchain:"Verified on-chain", chain:"Chain", contract:"Contract",
+    sourceTypes:{"officiel":"official source","agrégateur":"aggregator","tiers":"third-party source"}, verified:"Verified on", onchain:"Verified on-chain", chain:"Chain", contract:"Contract",
     supply:"Total supply read", burned:"Tokens at burn addresses", reduction:"Supply reduction since launch",
     readAt:"Read date and time", ethereum:"Ethereum", arc:"Arc", onchainError:"On-chain reading unavailable",
     lastRead:"Last successful reading",
@@ -332,7 +332,7 @@ const translations = {
     revenue:"Sources de revenus", summary:"Résumé", detail:"Voir le détail", program:"Programme de rachat", breakdown:"Détail du score",
     criterion:"Critère", points:"Points / max", reason:"Raison", locked:"Stock encore bloqué", equityNote:"Equity",
     investors:"Investisseurs avec equity en plus des tokens", proof:"Preuves on-chain", sources:"Sources",
-    thirdParty:"source tierce", verified:"Vérifié le", onchain:"Vérifié on-chain", chain:"Chaîne", contract:"Contrat",
+    sourceTypes:{"officiel":"source officielle","agrégateur":"agrégateur","tiers":"source tierce"}, verified:"Vérifié le", onchain:"Vérifié on-chain", chain:"Chaîne", contract:"Contrat",
     supply:"Offre totale lue", burned:"Tokens sur les adresses de burn", reduction:"Réduction de l’offre depuis l’origine",
     readAt:"Date et heure de lecture", ethereum:"Ethereum", arc:"Arc", onchainError:"Lecture on-chain indisponible",
     lastRead:"Dernière lecture réussie",
@@ -437,21 +437,32 @@ function bindLanguage(){
   });
 }
 
+function txt(value){
+  if(typeof value==="string")return value;
+  return (locale==="fr" ? value.fr ?? value.en : value.en ?? value.fr);
+}
+
 function validFiches(data){
+  const bilingual=value=>typeof value==="string" || (value && typeof value==="object" &&
+    ["fr","en"].some(key=>Object.hasOwn(value,key)) &&
+    ["fr","en"].every(key=>!Object.hasOwn(value,key)||typeof value[key]==="string"));
   const strings=(obj,keys)=>obj&&keys.every(key=>typeof obj[key]==="string");
   const listOf=(list,valid)=>Array.isArray(list)&&list.every(valid);
   const number=Number.isFinite;
   if(!Array.isArray(data?.fiches)||!data.fiches.length)return false;
   const ids=new Set();
   return data.fiches.every(f=>{
-    if(!strings(f,["id","nom","symbole","secteur","sources_revenus","resume","ratio_rachats_deblocages",
-      "stock_bloque","equipe","verifie_le"])||!/^[-a-z0-9]+$/.test(f.id)||ids.has(f.id))return false;
+    if(!strings(f,["id","nom","symbole","secteur","verifie_le"])||!/^[-a-z0-9]+$/.test(f.id)||ids.has(f.id))return false;
     ids.add(f.id);
     return (f.gecko_id===null||typeof f.gecko_id==="string")&&number(f.score)&&f.score>=0&&f.score<=100&&
-      strings(f.equity,["note","investisseurs_avec_equity"])&&(f.equity.niveau===null||number(f.equity.niveau))&&
-      listOf(f.alertes,v=>typeof v==="string")&&listOf(f.programme,v=>typeof v==="string")&&
-      f.score_detail?.length===7&&listOf(f.score_detail,v=>strings(v,["critere","raison"])&&number(v.points)&&number(v.max)&&v.max>0)&&
-      listOf(f.preuves,v=>strings(v,["label","valeur"]))&&listOf(f.sources,v=>strings(v,["label","url","type"]));
+      ["sources_revenus","resume","ratio_rachats_deblocages","stock_bloque","equipe"].every(key=>bilingual(f[key]))&&
+      f.equity&&bilingual(f.equity.note)&&bilingual(f.equity.investisseurs_avec_equity)&&
+      (f.equity.niveau===null||number(f.equity.niveau))&&
+      listOf(f.alertes,bilingual)&&listOf(f.programme,bilingual)&&
+      f.score_detail?.length===7&&listOf(f.score_detail,v=>strings(v,["critere"])&&bilingual(v.raison)&&
+        number(v.points)&&number(v.max)&&v.max>0)&&
+      listOf(f.preuves,v=>strings(v,["valeur"])&&bilingual(v.label))&&
+      listOf(f.sources,v=>strings(v,["url","type"])&&bilingual(v.label));
   });
 }
 
@@ -512,34 +523,36 @@ function renderFiche(f){
   const proofs=f.preuves.map(proof=>{
     const url=urlFor(proof.valeur);
     return url
-      ? '<a href="'+esc(url)+'">'+esc(proof.label)+'</a>'
-      : '<div class="fiche-proof">'+esc(proof.label)+'<code>'+esc(proof.valeur)+'</code>'+
+      ? '<a href="'+esc(url)+'">'+esc(txt(proof.label))+'</a>'
+      : '<div class="fiche-proof">'+esc(txt(proof.label))+'<code>'+esc(proof.valeur)+'</code>'+
         '<button type="button" data-copy="'+esc(proof.valeur)+'">'+T.copy+'</button></div>';
   });
   const sources=f.sources.flatMap(source=>{
     const url=urlFor(source.url);
-    return url?['<a href="'+esc(url)+'">'+esc(source.label)+'</a> ('+
-      esc(source.type==="tiers"?T.thirdParty:source.type)+')']:[];
+    return url?['<a href="'+esc(url)+'">'+esc(txt(source.label))+'</a> ('+
+      esc(Object.hasOwn(T.sourceTypes,source.type)?T.sourceTypes[source.type]:source.type)+')']:[];
   });
-  const breakdown=f.score_detail.map(({critere,points,max,raison})=>
-    '<tr><td>'+esc(critere)+'</td><td>'+precise(points)+' / '+precise(max)+
-    '<meter aria-label="'+esc(critere)+'" min="0" max="'+max+'" value="'+points+'"></meter></td><td>'+esc(raison)+'</td></tr>').join("");
+  const breakdown=f.score_detail.map(({critere,points,max,raison})=>{
+    const criterion=esc(T.criteria?.[critere] ?? critere);
+    return '<tr><td>'+criterion+'</td><td>'+precise(points)+' / '+precise(max)+
+    '<meter aria-label="'+criterion+'" min="0" max="'+max+'" value="'+points+'"></meter></td><td>'+esc(txt(raison))+'</td></tr>';
+  }).join("");
   const verified=new Date(f.verifie_le);
   const dateLabel=Number.isNaN(verified.getTime())?f.verifie_le:dateFormat(verified,{dateStyle:"long"});
   document.getElementById("ficheBody").innerHTML=
     '<header><span class="tag">'+T.beta+'</span><h2 id="ficheTitle">'+esc(f.nom)+' ('+esc(f.symbole)+')</h2>'+
-    '<p>'+esc(f.secteur)+'</p><p><strong>'+T.revenue+'</strong> · '+esc(f.sources_revenus)+'</p>'+
-    '<p><strong>'+T.equity+'</strong> · '+(f.equity.niveau??T.missing)+'<br><strong>'+T.team+'</strong> · '+esc(f.equipe)+'</p></header>'+
+    '<p>'+esc(sectorName(f.secteur))+'</p><p><strong>'+T.revenue+'</strong> · '+esc(txt(f.sources_revenus))+'</p>'+
+    '<p><strong>'+T.equity+'</strong> · '+(f.equity.niveau??T.missing)+'<br><strong>'+T.team+'</strong> · '+esc(txt(f.equipe))+'</p></header>'+
     '<div class="fiche-metrics"><span>'+T.score+'</span><strong class="big">'+f.score+' / 100</strong>'+
     '<small>'+T.fdv+' '+peF(peFdv)+' · '+T.mc+' '+peF(peMc)+(hasMarket?"":"<br>"+T.unavailable)+'</small></div>'+
-    '<h3>'+T.summary+'</h3><p>'+esc(f.resume)+'</p><h3>'+T.alerts+'</h3>'+listHtml(f.alertes.map(esc))+
+    '<h3>'+T.summary+'</h3><p>'+esc(txt(f.resume))+'</p><h3>'+T.alerts+'</h3>'+listHtml(f.alertes.map(value=>esc(txt(value))))+
     '<details><summary>'+T.detail+'</summary>'+
-    '<section class="fiche-onchain" id="ficheOnchain" aria-labelledby="ficheOnchainTitle" hidden></section><h3>'+T.program+'</h3>'+listHtml(f.programme.map(esc))+
+    '<section class="fiche-onchain" id="ficheOnchain" aria-labelledby="ficheOnchainTitle" hidden></section><h3>'+T.program+'</h3>'+listHtml(f.programme.map(value=>esc(txt(value))))+
     '<h3>'+T.breakdown+'</h3><table class="fiche-grid"><thead><tr><th scope="col">'+T.criterion+'</th>'+
     '<th scope="col">'+T.points+'</th><th scope="col">'+T.reason+'</th></tr></thead><tbody>'+breakdown+'</tbody></table>'+
-    '<h3>'+T.ratio+'</h3><p>'+esc(f.ratio_rachats_deblocages)+'</p><h3>'+T.locked+'</h3><p>'+esc(f.stock_bloque)+'</p>'+
-    '<h3>'+T.equityNote+'</h3><p>'+esc(f.equity.note)+'</p><p><strong>'+T.investors+'</strong> · '+
-    esc(f.equity.investisseurs_avec_equity)+'</p><h3>'+T.proof+'</h3>'+listHtml(proofs)+
+    '<h3>'+T.ratio+'</h3><p>'+esc(txt(f.ratio_rachats_deblocages))+'</p><h3>'+T.locked+'</h3><p>'+esc(txt(f.stock_bloque))+'</p>'+
+    '<h3>'+T.equityNote+'</h3><p>'+esc(txt(f.equity.note))+'</p><p><strong>'+T.investors+'</strong> · '+
+    esc(txt(f.equity.investisseurs_avec_equity))+'</p><h3>'+T.proof+'</h3>'+listHtml(proofs)+
     '<p id="copyStatus" role="status" hidden></p><h3>'+T.sources+'</h3>'+listHtml(sources)+
     '<p><strong>'+T.verified+'</strong> · <time datetime="'+esc(f.verifie_le)+'">'+esc(dateLabel)+'</time></p></details>';
   renderOnchain(f.id);
@@ -614,7 +627,7 @@ function bindFiches(){
     const fiche=ficheById.get(link.hash.slice(7));
     if(!fiche)return;
     hoveredLink=link;
-    tip.textContent=T.score+" "+fiche.score+" / 100 · "+fiche.resume;
+    tip.textContent=T.score+" "+fiche.score+" / 100 · "+txt(fiche.resume);
     tip.hidden=false;
     const rect=link.getBoundingClientRect();
     tip.style.left=Math.max(12,Math.min(rect.left,innerWidth-tip.offsetWidth-12))+"px";
@@ -659,8 +672,9 @@ function renderTop(){
 
 function renderScore(){
   const ranked = rankedFiches().map((f,i) => {
-    const ratio = f.ratio_rachats_deblocages.match(/^(?:~|supérieur à |inférieur à )?(\d+(?:,\d+)?)/);
-    return {...f,...marketMetrics(f),rank:i+1,niveau:f.equity.niveau,
+    const ratioText = f.ratio_rachats_deblocages;
+    const ratio = (typeof ratioText === "string" ? ratioText : ratioText.fr)?.match(/^(?:~|supérieur à |inférieur à )?(\d+(?:,\d+)?)/);
+    return {...f,...marketMetrics(f),rank:i+1,niveau:f.equity.niveau,equipe:txt(f.equipe),
       ratio:ratio ? Number(ratio[1].replace(",",".")) : null,alertCount:f.alertes.length};
   });
   const grouped = view === "sectors";
@@ -675,7 +689,7 @@ function renderScore(){
       rank:f.rank,nom:'<b>'+projectName(f.nom,f,f.symbole)+'</b>'+
         '<span class="score-sector-mobile">'+esc(sectorName(f.secteur))+'</span>',
       secteur:esc(sectorName(f.secteur)),score:f.score+" / 100",peFdv:peF(f.peFdv),peMc:peF(f.peMc),
-      ratio:esc(f.ratio_rachats_deblocages),niveau:f.niveau ?? T.missing,equipe:esc(f.equipe),alertCount:f.alertCount
+      ratio:esc(txt(f.ratio_rachats_deblocages)),niveau:f.niveau ?? T.missing,equipe:esc(f.equipe),alertCount:f.alertCount
     };
     return "<tr>"+scoreCols.map(([key]) => '<td class="'+scoreColumnClass(key)+' '+
       ({nom:"n",score:"pe",peFdv:"pe"}[key] ?? "")+'">'+cell[key]+"</td>").join("")+"</tr>";

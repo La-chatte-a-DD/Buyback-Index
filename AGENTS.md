@@ -28,7 +28,7 @@ marketcap, fdv, %circulation, %brûlé, rachats30j, rachats7j, rachats30jPrécé
 Format de `fiches.json` : `{"version", "maj", "grille", "fiches": [ {id, gecko_id, nom, symbole, secteur,
 sources_revenus, resume, score, score_detail[{critere, points, max, raison}], ratio_rachats_deblocages,
 stock_bloque, equity{niveau, note, investisseurs_avec_equity}, equipe, alertes[], programme[], preuves[{label, valeur}],
-sources[{label, url, type}], verifie_le, statut} ] }`. Le lien entre les deux fichiers se fait par `gecko_id` = `geckoId`.
+sources[{label, url, type}], verifie_le, statut} ] }`. Le lien entre les deux fichiers se fait par `gecko_id` = `geckoId`. Les champs `sources_revenus`, `resume`, `ratio_rachats_deblocages`, `stock_bloque`, `equipe`, `equity.note`, `equity.investisseurs_avec_equity`, `alertes[]`, `programme[]`, `score_detail[].raison`, `preuves[].label` et `sources[].label` acceptent un texte ou un objet `{"fr", "en"}`, avec repli sur l’autre langue si la langue d’affichage manque.
 
 ## Règles critiques (toujours)
 
