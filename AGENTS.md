@@ -5,7 +5,7 @@ Claude est chef de projet et relecteur ; Geoffrey décide ; tu exécutes.
 
 ## Le projet
 
-Buyback Index est un site gratuit qui classe les tokens crypto qui rachètent (et brûlent) leur propre token.
+Buyback Index est un site gratuit qui classe les tokens crypto dont une part mesurable des revenus revient aux détenteurs : rachat, burn, distribution aux stakers ou autre mécanisme vérifiable on-chain.
 Il affiche pour chaque projet un P/E (valorisation ÷ rachats annuels) et un « score de soutien du token » sur 100,
 calculé avec une grille publique. Devise du site : « Don't trust, verify ».
 
