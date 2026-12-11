@@ -235,6 +235,9 @@ body:has(#fiche[open]){overflow:hidden}
   </div>
   <section class="card reading" id="method" aria-labelledby="methodTitle" hidden>
     <h2 id="methodTitle" data-text="method"></h2>
+    <h3 data-text="entryTitle"></h3>
+    <p data-text="entryRule"></p>
+    <p data-text="sectorRule"></p>
     <h3 data-text="scoreTitle"></h3>
     <p data-text="gridIntro"></p>
     <ul id="criteria"></ul>
@@ -254,6 +257,7 @@ body:has(#fiche[open]){overflow:hidden}
   </section>
   <section class="card reading" id="about" aria-labelledby="aboutTitle" hidden>
     <h2 id="aboutTitle" data-text="about"></h2><p data-text="aboutCopy"></p>
+    <p data-text="entryRule"></p>
   </section>
 </main>
 <footer class="wrap" data-text="legal"></footer>
@@ -271,16 +275,19 @@ const translations = {
     navigation:"Main navigation", language:"Language", rankings:"Rankings", pe:"P/E", sectors:"Sectors",
     method:"Method", about:"About", bySector:"By sector", rankingMode:"Ranking view", valuation:"Valuation",
     badge:"Beta · updated every hour", headline:"The fundamentals to judge a token's quality.",
-    intro:"Most investors buy crypto without knowing what to look at. Buyback Index asks two simple questions: does the project earn real revenue? And does its token capture that value?",
+    intro:"Most investors buy crypto without knowing what to look at. Buyback Index asks two simple questions: does the project earn real revenue? And does its token capture that value, through buybacks, burns or distributions to holders?",
     seeScore:"See the score ranking", howScore:"How we score", top:"Top scores",
     scoreTitle:"Token Support Score",
-    scoreCopy:"Out of 100: where the buyback money comes from, what share of revenue goes to it, whether the program is guaranteed, whether bought tokens are really burned, and whether buybacks offset the tokens unlocked for the team and investors.",
-    peCopy:"The token's valuation divided by what the project buys back in a year. The lower it is, the cheaper the token relative to its buybacks.",
+    scoreCopy:"Out of 100: where the money returned to holders comes from, what share of revenue goes to it, whether the program is guaranteed, where the value ends up (burn, stakers, treasury), and whether it offsets the tokens unlocked for the team and investors.",
+    peCopy:"The token's valuation divided by the value the project returns to holders in a year (buybacks, burns or distributions). The lower it is, the cheaper the token relative to that value.",
     principles:"Our principles", verifyCopy:"Don't trust, verify. Every number has a source; burns are checked on-chain wherever possible.",
     neutralCopy:"Neutral. One public grid for every project; affiliate links never affect rankings.",
     adviceCopy:"Not investment advice. A tool to understand and compare.",
     legal:"Not investment advice: an overview tool for the crypto market. Affiliate links have no effect on rankings.",
-    aboutCopy:"Buyback Index is an independent, free tool that measures how much value crypto projects return to their token through buybacks and burns. Every score follows the same public grid, every figure links to its source, and burns are verified on-chain wherever possible. Scores are in beta while sources are being checked.",
+    aboutCopy:"Buyback Index is an independent, free tool that measures how much value crypto projects return to their token holders through buybacks, burns and distributions. Every score follows the same public grid, every figure links to its source, and burns are verified on-chain wherever possible. Scores are in beta while sources are being checked.",
+    entryTitle:"Who is listed",
+    entryRule:"A project is listed when a measurable share of its revenue goes back to token holders: buyback, burn, distribution to stakers or another mechanism that can be verified on-chain. The same rule applies to every project.",
+    sectorRule:"Each project is placed in the sector of its main activity, the one that funds the value returned to holders.",
     fallback:name=>name+" — translation coming soon. Showing English for now.",
     provisional:"Beta: scores are provisional while sources are being checked.",
     sectorNote:"Projects grouped by sector and ranked by score within each sector.",
@@ -299,7 +306,7 @@ const translations = {
     criteria:{"Origine de l'argent":"Source of funds","Part des revenus":"Share of revenue",
       "Engagement et contrôle":"Commitment and oversight","Couverture des déblocages":"Unlock coverage",
       Destination:"Destination",Transparence:"Transparency","Qualité des revenus":"Quality of revenue"},
-    formula:"P/E = market cap or fully diluted valuation (FDV) ÷ annualized buybacks. The last 30 days are multiplied by 365 ÷ 30.",
+    formula:"P/E = market cap or fully diluted valuation (FDV) ÷ annualized value returned to holders. The last 30 days are multiplied by 365 ÷ 30.",
     counted:"The calculation uses the value returned to token holders over 30 days, as reported by DefiLlama under Holders Revenue. Blockchain fee burns (ETH, TRX…) are excluded.",
     mechanisms:"Buyback + burn, buyback, burn, or distribution. Distributions return fees to stakers without buying back the token.",
     signals:"Signals", spotNote:"“One-off” means the last week was well below the monthly pace, often following an isolated buyback. The trend compares the latest 30 days with the previous 30.",
@@ -310,7 +317,7 @@ const translations = {
     circulating:"Circulating", burnColumn:"Burned", mechanism:"Mechanism", trend:"30-day trend", spot:"One-off",
     groups:{perp:"Perp DEX & derivatives",lend:"Lending / Borrowing",pred:"Prediction markets",launch:"Launchpads",dex:"DEXs & aggregators",other:"Other"},
     mechanismsByCode:{rb:"Buyback + burn",r:"Buyback",b:"Burn",d:"Distribution"},
-    sectorNames:{"DEX et agrégateur":"DEX & aggregator","Stablecoin et lending":"Stablecoin & lending","Minage":"Mining","DeFi et stablecoin":"DeFi & stablecoin"},
+    sectorNames:{"DEX et agrégateur":"DEX & aggregator","Stablecoins et lending":"Stablecoins & lending","Minage":"Mining"},
     close:"Close", pending:"Profile coming soon", unavailable:"Market data unavailable", beta:"Beta",
     score:"Score", project:"Project", sector:"Sector", fdv:"P/E FDV", mc:"P/E market cap",
     ratio:"Buyback / unlock ratio", equity:"Equity level", team:"Team", alerts:"Alerts",
@@ -328,16 +335,19 @@ const translations = {
     navigation:"Navigation principale", language:"Langue", rankings:"Classements", pe:"P/E", sectors:"Secteurs",
     method:"Méthode", about:"À propos", bySector:"Par secteur", rankingMode:"Vue du classement", valuation:"Valorisation",
     badge:"Bêta · mis à jour toutes les heures", headline:"Les fondamentaux pour évaluer la qualité d'un token.",
-    intro:"Beaucoup d'investisseurs achètent des cryptos sans savoir quoi regarder. Buyback Index pose deux questions simples : le projet génère-t-il de vrais revenus ? Et son token capte-t-il cette valeur ?",
+    intro:"Beaucoup d'investisseurs achètent des cryptos sans savoir quoi regarder. Buyback Index pose deux questions simples : le projet génère-t-il de vrais revenus ? Et son token capte-t-il cette valeur, par des rachats, des burns ou des distributions aux détenteurs ?",
     seeScore:"Voir le classement par score", howScore:"Comment on note", top:"Meilleurs scores",
     scoreTitle:"Score de soutien du token",
-    scoreCopy:"Sur 100 : d'où vient l'argent des rachats, quelle part des revenus y va, si le programme est garanti, si les tokens rachetés sont vraiment brûlés et si les rachats compensent les tokens débloqués pour l'équipe et les investisseurs.",
-    peCopy:"La valorisation du token divisée par ce que le projet rachète en un an. Plus il est bas, moins le token est cher par rapport à ses rachats.",
+    scoreCopy:"Sur 100 : d'où vient l'argent reversé aux détenteurs, quelle part des revenus y va, si le programme est garanti, où finit la valeur (burn, stakers, trésorerie) et si elle compense les tokens débloqués pour l'équipe et les investisseurs.",
+    peCopy:"La valorisation du token divisée par la valeur que le projet reverse aux détenteurs en un an (rachats, burns ou distributions). Plus il est bas, moins le token est cher par rapport à cette valeur.",
     principles:"Nos principes", verifyCopy:"Don't trust, verify. Chaque chiffre a une source ; les burns sont vérifiés on-chain dès que c'est possible.",
     neutralCopy:"Neutralité. La même grille publique pour tous ; les liens affiliés n'influencent jamais le classement.",
     adviceCopy:"Pas un conseil en investissement. Un outil pour comprendre et comparer.",
     legal:"Pas un conseil en investissement : un outil de vue d'ensemble du marché crypto. Les liens affiliés n'ont aucun effet sur le classement.",
-    aboutCopy:"Buyback Index est un outil indépendant et gratuit qui mesure la valeur que les projets crypto reversent à leur token par des rachats et des burns. Chaque score suit la même grille publique, chaque chiffre renvoie à sa source et les burns sont vérifiés on-chain dès que c'est possible. Les scores sont en bêta pendant la vérification des sources.",
+    aboutCopy:"Buyback Index est un outil indépendant et gratuit qui mesure la valeur que les projets crypto reversent aux détenteurs de leur token par des rachats, des burns et des distributions. Chaque score suit la même grille publique, chaque chiffre renvoie à sa source et les burns sont vérifiés on-chain dès que c'est possible. Les scores sont en bêta pendant la vérification des sources.",
+    entryTitle:"Qui est classé",
+    entryRule:"Un projet est classé quand une part mesurable de ses revenus revient aux détenteurs du token : rachat, burn, distribution aux stakers ou autre mécanisme vérifiable on-chain. La même règle s'applique à tous les projets.",
+    sectorRule:"Chaque projet est rangé dans le secteur de son activité principale, celle qui finance la valeur reversée aux détenteurs.",
     provisional:"Bêta : scores provisoires, en cours de vérification.",
     sectorNote:"Projets regroupés par secteur et classés par score dans chaque secteur.",
     peCapAmount:millions=>millions+" M$",
@@ -352,7 +362,7 @@ const translations = {
     peEmpty:"Aucun token n’atteint le seuil de market cap.",
     loading:"Chargement…", marketError:"Les données de marché sont indisponibles.", scoreError:"Les scores sont indisponibles.",
     gridIntro:"Points maximum pour chacun des sept critères de la grille sur 100.",
-    formula:"P/E = capitalisation ou valorisation entièrement diluée (FDV) ÷ rachats annualisés. Les 30 derniers jours sont multipliés par 365 ÷ 30.",
+    formula:"P/E = capitalisation ou valorisation entièrement diluée (FDV) ÷ valeur reversée aux détenteurs, annualisée. Les 30 derniers jours sont multipliés par 365 ÷ 30.",
     counted:"L'argent reversé aux détenteurs du token selon DefiLlama (« Holders Revenue ») sur 30 jours, annualisé. Les burns de frais de blockchain (ETH, TRX…) sont exclus.",
     mechanisms:"Rachat + burn, rachat, burn ou distribution. La distribution reverse des frais aux stakers sans racheter le token.",
     signals:"Les signaux d'alerte",

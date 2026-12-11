@@ -609,7 +609,7 @@
    "gecko_id": "aave",
    "nom": "Aave",
    "symbole": "AAVE",
-   "secteur": "Lending",
+   "secteur": "Stablecoins et lending",
    "sources_revenus": {
     "fr": "Intérêts des prêts, stablecoin GHO, autres produits Aave",
     "en": "Loan interest, GHO stablecoin, other Aave products"
@@ -878,7 +878,7 @@
    "gecko_id": "sky",
    "nom": "Sky",
    "symbole": "SKY",
-   "secteur": "Stablecoin et lending",
+   "secteur": "Stablecoins et lending",
    "sources_revenus": {
     "fr": "Intérêts des réserves et des prêts de l'écosystème USDS",
     "en": "Interest on reserves and loans in the USDS ecosystem"
@@ -1164,7 +1164,7 @@
    "gecko_id": "world-liberty-financial",
    "nom": "World Liberty Financial",
    "symbole": "WLFI",
-   "secteur": "DeFi et stablecoin",
+   "secteur": "Stablecoins et lending",
    "sources_revenus": {
     "fr": "Frais de la liquidité détenue par le protocole (surtout des échanges de WLFI)",
     "en": "Fees from protocol-owned liquidity (mostly WLFI trades)"
@@ -1944,7 +1944,7 @@
    "gecko_id": "near",
    "nom": "NEAR Protocol",
    "symbole": "NEAR",
-   "secteur": "Blockchain",
+   "secteur": "Infrastructure",
    "sources_revenus": {
     "fr": "Frais de NEAR Intents (échanges entre blockchains), frais de gas du réseau",
     "en": "NEAR Intents fees (cross-chain swaps), network gas fees"
@@ -2109,7 +2109,7 @@
    "gecko_id": "chainlink",
    "nom": "Chainlink",
    "symbole": "LINK",
-   "secteur": "Oracle",
+   "secteur": "Infrastructure",
    "sources_revenus": {
     "fr": "Revenus d'entreprises (hors chaîne) et frais des services on-chain (données, CCIP, SVR)",
     "en": "Enterprise revenue (off-chain) and fees from on-chain services (data, CCIP, SVR)"
