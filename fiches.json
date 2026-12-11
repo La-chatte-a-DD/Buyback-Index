@@ -3775,6 +3775,2497 @@
    ],
    "verifie_le": "2026-12-11",
    "statut": "beta"
+  },
+  {
+   "id": "derive",
+   "gecko_id": "derive",
+   "nom": "Derive",
+   "symbole": "DRV",
+   "secteur": "Perp DEX",
+   "sources_revenus": {
+    "fr": "Frais de trading d'options, de perps et de spot sur Derive",
+    "en": "Trading fees on Derive options, perps and spot"
+   },
+   "resume": {
+    "fr": "Chaque semaine, une part des frais du protocole (50 % depuis octobre 2026) sert à racheter du DRV, gardé dans la trésorerie de la DAO.",
+    "en": "Each week, a share of protocol fees (50% since October 2026) buys back DRV, which is kept in the DAO treasury."
+   },
+   "score": 51,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais de trading, un service réel",
+      "en": "Trading fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 7,
+     "max": 20,
+     "raison": {
+      "fr": "50 % des frais depuis le vote d'octobre 2026, × 0,7",
+      "en": "50% of fees since the October 2026 vote, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": {
+      "fr": "Part fixée par vote de la DAO, achats hebdomadaires exécutés par la structure de la fondation : 12 × 0,7",
+      "en": "Share set by DAO vote, weekly purchases run by the foundation entity: 12 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats ~16 M DRV par an contre ~110 M DRV entrés en circulation sur un an (estimation)",
+      "en": "Buybacks ~16M DRV per year against ~110M DRV added to circulation over a year (estimate)"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": {
+      "fr": "DRV gardés dans la trésorerie, revente possible",
+      "en": "DRV kept in the treasury, can be resold"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": {
+      "fr": "Rachats publiés chaque semaine (nombre de DRV, prix moyen)",
+      "en": "Buybacks published weekly (DRV amount, average price)"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; trading dominant",
+      "en": "Revenue from a real service; trading dominates"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,15 (estimation à partir de la hausse de l'offre en circulation)",
+    "en": "~0.15 (estimate based on the rise in circulating supply)"
+   },
+   "stock_bloque": {
+    "fr": "Offre totale 1,5 Md DRV, dont 500 M créés par le « strategic mint » proposé en septembre 2025 ; ~437 M DRV pas encore en circulation ; émissions hebdomadaires de staking (stDRV)",
+    "en": "Total supply 1.5B DRV, including 500M created by the strategic mint proposed in September 2025; ~437M DRV not yet circulating; weekly staking emissions (stDRV)"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Plateforme exploitée par une société ; protocole et trésorerie gouvernés par la DAO, transférés en janvier 2026 à une filiale BVI de la Derive Foundation. Lien avec l'equity à vérifier.",
+     "en": "Platform operated by a company; protocol and treasury governed by the DAO, transferred in January 2026 to a BVI subsidiary of the Derive Foundation. Equity link to be verified."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateur public (Nick Forster, ex-Lyra)",
+    "en": "Public founder (Nick Forster, formerly Lyra)"
+   },
+   "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
+     "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
+     "en": "Buyback rules changed several times since 2025"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Rachats hebdomadaires depuis le lancement du DRV : 25 % des frais au départ, 35 % après le vote d'avril 2026, 50 % depuis le vote d'octobre 2026",
+     "en": "Weekly buybacks since the DRV launch: 25% of fees at first, 35% after the April 2026 vote, 50% since the October 2026 vote"
+    },
+    {
+     "fr": "27,8 M DRV rachetés au total au 22 sept. 2026 (rachat hebdomadaire n° 85)",
+     "en": "27.8M DRV bought back in total as of Sept. 22, 2026 (weekly buyback #85)"
+    },
+    {
+     "fr": "Les DRV rachetés restent dans la trésorerie de la DAO ; une proposition de règle de burn (sept. 2025) n'est pas appliquée à ce jour",
+     "en": "Bought-back DRV stay in the DAO treasury; a proposed burn policy (Sept. 2025) is not applied to date"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "Derive : documentation du DRV",
+      "en": "Derive: DRV documentation"
+     },
+     "url": "https://docs.derive.xyz/docs/drv",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Derive : trésorerie",
+      "en": "Derive: treasury"
+     },
+     "url": "https://docs.derive.xyz/docs/treasury",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum Derive : propositions DIP",
+      "en": "Derive forum: DIP proposals"
+     },
+     "url": "https://forums.derive.xyz/c/dip/10",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : jeton DRV",
+      "en": "DefiLlama: DRV token"
+     },
+     "url": "https://defillama.com/token/DRV",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "AiCoin : passage à 50 % en octobre 2026",
+      "en": "AiCoin: move to 50% in October 2026"
+     },
+     "url": "https://www.aicoin.com/en/article/556290",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "debridge",
+   "gecko_id": "debridge",
+   "nom": "deBridge",
+   "symbole": "DBR",
+   "secteur": "Infrastructure",
+   "sources_revenus": {
+    "fr": "Frais des transferts et échanges entre blockchains (bridge deBridge)",
+    "en": "Fees on cross-chain transfers and swaps (deBridge bridge)"
+   },
+   "resume": {
+    "fr": "Depuis juin 2025, 100 % des revenus du protocole achètent du DBR chaque jour pour le Reserve Fund de la fondation.",
+    "en": "Since June 2025, 100% of protocol revenue buys DBR every day for the foundation's Reserve Fund."
+   },
+   "score": 57,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais de bridge, un service réel",
+      "en": "Bridge fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 14,
+     "max": 20,
+     "raison": {
+      "fr": "100 % des revenus du protocole, × 0,7",
+      "en": "100% of protocol revenue, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 2.8,
+     "max": 15,
+     "raison": {
+      "fr": "Achats décidés et exécutés par la fondation, sans vote ni contrat automatique connu : 4 × 0,7",
+      "en": "Purchases decided and run by the foundation, with no known vote or automatic contract: 4 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats ~350 M DBR par an contre ~2,5 Md DBR débloqués sur 12 mois (déblocages trimestriels)",
+      "en": "Buybacks ~350M DBR per year against ~2.5B DBR unlocked over 12 months (quarterly unlocks)"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": {
+      "fr": "DBR gardés dans le Reserve Fund, qui peut se diversifier dans d'autres actifs",
+      "en": "DBR held in the Reserve Fund, which may diversify into other assets"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Adresse du Reserve Fund publique (Solscan)",
+      "en": "Public Reserve Fund address (Solscan)"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; une source principale",
+      "en": "Revenue from a real service; one main source"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,14",
+    "en": "~0.14"
+   },
+   "stock_bloque": {
+    "fr": "~3,5 Md DBR encore bloqués sur 10 Md ; déblocages trimestriels (~640 M DBR) jusqu'en janvier 2028",
+    "en": "~3.5B DBR still locked out of 10B; quarterly unlocks (~640M DBR) until January 2028"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "La fondation déclare que 100 % des revenus du protocole vont au Reserve Fund (déclaration à DefiLlama), sans engagement juridique connu.",
+     "en": "The foundation states that 100% of protocol earnings go to the Reserve Fund (statement to DefiLlama), with no known legal commitment."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateur public (Alex Smirnov)",
+    "en": "Public founder (Alex Smirnov)"
+   },
+   "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Gros déblocage proche : 642 M DBR le 17 janv. 2027",
+     "en": "Large unlock coming soon: 642M DBR on Jan. 17, 2027"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Reserve Fund lancé en phase pilote en juin 2025, annoncé le 24 juillet 2025",
+     "en": "Reserve Fund piloted in June 2025, announced on July 24, 2025"
+    },
+    {
+     "fr": "Achats de DBR sur des DEX avec 100 % des revenus du protocole",
+     "en": "DBR bought on DEXs with 100% of protocol revenue"
+    },
+    {
+     "fr": "686 M DBR détenus fin septembre 2026 (~6,9 % de l'offre), selon RootData",
+     "en": "686M DBR held at the end of September 2026 (~6.9% of supply), according to RootData"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "deBridge Foundation : Reserve Fund",
+      "en": "deBridge Foundation: Reserve Fund"
+     },
+     "url": "https://debridge.foundation/blog/introducing-the-debridge-reserve-fund",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : droits du jeton DBR",
+      "en": "DefiLlama: DBR token rights"
+     },
+     "url": "https://defillama.com/protocol/token-rights/debridge",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : déblocages DBR",
+      "en": "DefiLlama: DBR unlocks"
+     },
+     "url": "https://defillama.com/unlocks/debridge",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "The Block : lancement du Reserve Fund",
+      "en": "The Block: Reserve Fund launch"
+     },
+     "url": "https://www.theblock.co/post/364097/debridge-dbr-token-buyback",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "meteora",
+   "gecko_id": "meteora",
+   "nom": "Meteora",
+   "symbole": "MET",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": {
+    "fr": "Frais d'échange des pools DLMM et DAMM, frais du launchpad DBC",
+    "en": "Swap fees on DLMM and DAMM pools, DBC launchpad fees"
+   },
+   "resume": {
+    "fr": "Depuis juillet 2026, 10 % des frais du protocole DLMM sont versés en USDC aux stakers de MET, par cycles mensuels.",
+    "en": "Since July 2026, 10% of DLMM protocol fees are paid in USDC to MET stakers, in monthly cycles."
+   },
+   "score": 47,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais d'échange, un service réel",
+      "en": "Swap fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 1.4,
+     "max": 20,
+     "raison": {
+      "fr": "10 % des frais du protocole DLMM aux stakers, × 0,7 (les 8 % et 2 % des parrainages rémunèrent l'apport de liquidité)",
+      "en": "10% of DLMM protocol fees to stakers, × 0.7 (the 8% and 2% referral shares pay for bringing liquidity)"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 2.8,
+     "max": 15,
+     "raison": {
+      "fr": "Programme par cycles fixé par l'équipe : 4 × 0,7",
+      "en": "Cycle-based program set by the team: 4 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "~4,5 M$ par an reversés contre ~14 M$ de MET débloqués par an pour l'équipe et la réserve (~0,3)",
+      "en": "~$4.5M per year paid out against ~$14M of MET unlocked per year for the team and reserve (~0.3)"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "USDC distribués et réclamés on-chain",
+      "en": "USDC distributed and claimed on-chain"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": {
+      "fr": "Montants publiés à chaque cycle",
+      "en": "Amounts published each cycle"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; DLMM dominant",
+      "en": "Revenue from a real service; DLMM dominates"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,3",
+    "en": "~0.3"
+   },
+   "stock_bloque": {
+    "fr": "~430 M MET encore bloqués sur 1 Md ; déblocage quotidien de ~237 000 MET (équipe et réserve) jusqu'en octobre 2031",
+    "en": "~430M MET still locked out of 1B; daily unlock of ~237,000 MET (team and reserve) until October 2031"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "Selon la déclaration du projet à DefiLlama, il n'y a pas d'equity, seulement le token MET.",
+     "en": "According to the project's statement to DefiLlama, there is no equity, only the MET token."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "non (déclaration du projet)",
+     "en": "no (project statement)"
+    }
+   },
+   "equipe": {
+    "fr": "Co-fondé par Meow (pseudonyme connu, fondateur de Jupiter)",
+    "en": "Co-founded by Meow (known pseudonym, Jupiter founder)"
+   },
+   "alertes": [
+    {
+     "fr": "Discrétionnaire",
+     "en": "Discretionary"
+    },
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Referral Staking depuis le 21 juillet 2026 : 10 % des frais du protocole DLMM aux stakers de MET, payés en USDC chaque cycle mensuel",
+     "en": "Referral Staking since July 21, 2026: 10% of DLMM protocol fees to MET stakers, paid in USDC each monthly cycle"
+    },
+    {
+     "fr": "Plafond de 0,1 USDC par MET staké et par cycle ; depuis le cycle 4, il faut aussi avoir généré 10 $ de frais DLMM",
+     "en": "Cap of 0.1 USDC per staked MET per cycle; since cycle 4, stakers must also have generated $10 in DLMM fees"
+    },
+    {
+     "fr": "Cycles 1 et 2 : ~336 000 $ puis plus de 700 000 $ distribués",
+     "en": "Cycles 1 and 2: ~$336,000 then over $700,000 distributed"
+    },
+    {
+     "fr": "Rachat ponctuel de 10 M$ (2,3 % de l'offre) au 4e trimestre 2025, sans suite depuis : non compté",
+     "en": "One-off $10M buyback (2.3% of supply) in Q4 2025, not repeated since: not counted"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Portefeuille de rachat (Solana)",
+      "en": "Buyback wallet (Solana)"
+     },
+     "valeur": "FzULv8pR9Rd7cyVKjVkzmJ1eqEmgwDnzjYyNUcEJtoG9"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Meteora : revenus du protocole",
+      "en": "Meteora: protocol revenues"
+     },
+     "url": "https://docs.meteora.ag/protocol/protocol-revenues",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : jeton MET",
+      "en": "DefiLlama: MET token"
+     },
+     "url": "https://defillama.com/token/MET",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : déblocages MET",
+      "en": "DefiLlama: MET unlocks"
+     },
+     "url": "https://defillama.com/protocol/unlocks/meteora",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Solana Compass : cycle 2 du Referral Staking",
+      "en": "Solana Compass: Referral Staking cycle 2"
+     },
+     "url": "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "spark",
+   "gecko_id": "spark-2",
+   "nom": "Spark",
+   "symbole": "SPK",
+   "secteur": "Stablecoins et lending",
+   "sources_revenus": {
+    "fr": "Marge des prêts SparkLend, écart de taux de Savings, allocation de capital du Liquidity Layer (écosystème Sky)",
+    "en": "SparkLend lending margin, Savings rate spread, Liquidity Layer capital allocation (Sky ecosystem)"
+   },
+   "resume": {
+    "fr": "Depuis mars 2026, une part du surplus du protocole (25 % du revenu net) rachète du SPK chaque mois ; les SPK restent dans la trésorerie.",
+    "en": "Since March 2026, a share of protocol surplus (25% of net revenue) buys back SPK each month; the SPK stay in the treasury."
+   },
+   "score": 49,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Revenus de prêt et d'allocation de capital, un service réel",
+      "en": "Lending and capital allocation revenue, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 3.5,
+     "max": 20,
+     "raison": {
+      "fr": "25 % du revenu net, × 0,7",
+      "en": "25% of net revenue, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": {
+      "fr": "Paramètres votés en gouvernance Sky (SAEP-09), exécutés avec délai : 12 × 0,7",
+      "en": "Parameters voted in Sky governance (SAEP-09), executed with a delay: 12 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Distributions de l'équipe (~300 M SPK par an) et récompenses de farming sur 12 mois non chiffrées au total : une information introuvable vaut 0",
+      "en": "Team distributions (~300M SPK per year) plus farming rewards over 12 months not totalled: missing information scores 0"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": {
+      "fr": "203,8 M SPK gardés dans la trésorerie, revente possible",
+      "en": "203.8M SPK kept in the treasury, can be resold"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": {
+      "fr": "Rapports trimestriels publiés",
+      "en": "Quarterly reports published"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": {
+      "fr": "Au moins deux sources pesant 10 % ou plus (SparkLend, Liquidity Layer)",
+      "en": "At least two sources weighing 10% or more (SparkLend, Liquidity Layer)"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "non chiffré",
+    "en": "not quantified"
+   },
+   "stock_bloque": {
+    "fr": "Offre 10 Md SPK, ~3,5 Md en circulation ; déblocage de l'équipe ~5,75 M SPK par semaine ; récompenses de farming versées aux stakers de SKY et aux déposants USDS",
+    "en": "Supply 10B SPK, ~3.5B circulating; team unlock ~5.75M SPK per week; farming rewards paid to SKY stakers and USDS depositors"
+   },
+   "equity": {
+    "niveau": 2,
+    "note": {
+     "fr": "Selon le dossier de transparence de Spark, tous les revenus vont à la trésorerie de la DAO ; Phoenix Labs et la Spark Foundation ne reçoivent que leurs frais de fonctionnement publiés et des SPK.",
+     "en": "According to Spark's transparency filing, all revenue goes to the DAO treasury; Phoenix Labs and the Spark Foundation only receive their published operating costs and SPK grants."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier (Phoenix Labs)",
+     "en": "to be verified (Phoenix Labs)"
+    }
+   },
+   "equipe": {
+    "fr": "Équipe publique (Sam MacPherson, Phoenix Labs)",
+    "en": "Public team (Sam MacPherson, Phoenix Labs)"
+   },
+   "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
+     "fr": "Vote en cours : SAEP-27 (burn de 203,8 M SPK, 70 % des rachats aux stakers, 30 % brûlés), vote exécutif prévu le 17 déc. 2026",
+     "en": "Vote pending: SAEP-27 (burn of 203.8M SPK, 70% of buybacks to stakers, 30% burned), executive vote set for Dec. 17, 2026"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "SAEP-09 (vote clos le 28 nov. 2025) : 10 % du surplus mensuel au-delà d'une réserve d'environ 35 M$, pendant 12 mois",
+     "en": "SAEP-09 (vote closed Nov. 28, 2025): 10% of the monthly surplus above a reserve of about $35M, for 12 months"
+    },
+    {
+     "fr": "Taux relevé ensuite à 25 % du revenu net ; premiers achats visibles on-chain en mars 2026",
+     "en": "Rate later raised to 25% of net revenue; first purchases visible on-chain in March 2026"
+    },
+    {
+     "fr": "203,8 M SPK rachetés pour plus de 4 M USDS au total, gardés dans la trésorerie",
+     "en": "203.8M SPK bought back for over 4M USDS in total, kept in the treasury"
+    },
+    {
+     "fr": "Si SAEP-27 est adopté : exécution au plus tôt le 21 déc. 2026",
+     "en": "If SAEP-27 passes: execution no earlier than Dec. 21, 2026"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "DefiLlama : droits du jeton SPK",
+      "en": "DefiLlama: SPK token rights"
+     },
+     "url": "https://defillama.com/protocol/token-rights/spark",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : déblocages SPK",
+      "en": "DefiLlama: SPK unlocks"
+     },
+     "url": "https://defillama.com/unlocks/spark",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : dossier de transparence Spark",
+      "en": "Blockworks: Spark transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/spark",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "TechFlow : proposition SAEP-27",
+      "en": "TechFlow: SAEP-27 proposal"
+     },
+     "url": "https://www.techflowpost.com/en-US/article/35890/techflow-spark-spk-2",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Phemex : calendrier du vote SAEP-27",
+      "en": "Phemex: SAEP-27 vote schedule"
+     },
+     "url": "https://phemex.com/news/article/spark-proposes-burning-2038m-spk-tokens-worth-23m-cuts-supply-by-2-105767",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "pendle",
+   "gecko_id": "pendle",
+   "nom": "Pendle",
+   "symbole": "PENDLE",
+   "secteur": "Marchés de rendement",
+   "sources_revenus": {
+    "fr": "Commission de 5 % sur le rendement des YT, frais d'échange de Pendle V2, frais de Boros",
+    "en": "5% fee on YT yield, Pendle V2 swap fees, Boros fees"
+   },
+   "resume": {
+    "fr": "Depuis janvier 2026, 80 % des revenus rachètent du PENDLE toutes les deux semaines, redistribué aux détenteurs actifs de sPENDLE.",
+    "en": "Since January 2026, 80% of revenue buys back PENDLE every two weeks, redistributed to active sPENDLE holders."
+   },
+   "score": 72,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais sur le rendement et les échanges, un service réel",
+      "en": "Yield and swap fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 11.2,
+     "max": 20,
+     "raison": {
+      "fr": "80 % des revenus (« jusqu'à 80 % » dans l'annonce), × 0,7",
+      "en": "80% of revenue (\"up to 80%\" in the announcement), × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 8.4,
+     "max": 15,
+     "raison": {
+      "fr": "Répartition des revenus votée par les détenteurs, distributions exécutées par l'équipe : 12 × 0,7",
+      "en": "Revenue split voted by holders, distributions run by the team: 12 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 3.75,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats ~4 fois les émissions d'incitations ; vesting de l'équipe et des investisseurs terminé : 15 × 0,25 (chiffre rapporté par la presse)",
+      "en": "Buybacks ~4 times incentive emissions; team and investor vesting complete: 15 × 0.25 (figure reported by the press)"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "PENDLE distribués aux détenteurs de sPENDLE, vérifiable on-chain",
+      "en": "PENDLE distributed to sPENDLE holders, verifiable on-chain"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Contrat de rachat public",
+      "en": "Public buyback contract"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": {
+      "fr": "Deux sources pesant 10 % ou plus (rendement, échanges)",
+      "en": "Two sources weighing 10% or more (yield, swaps)"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~4 (émissions d'incitations seulement)",
+    "en": "~4 (incentive emissions only)"
+   },
+   "stock_bloque": {
+    "fr": "Vesting de l'équipe et des investisseurs terminé en septembre 2024 ; seules restent les émissions d'incitations, réduites de 93 %",
+    "en": "Team and investor vesting completed in September 2024; only incentive emissions remain, cut by 93%"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "Pendle déclare que toute la valeur de Pendle et de Boros revient au seul PENDLE (déclaration à DefiLlama).",
+     "en": "Pendle states that all value from Pendle and Boros accrues to PENDLE alone (statement to DefiLlama)."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateurs publics (TN Lee)",
+    "en": "Public founders (TN Lee)"
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "sPENDLE remplace vePENDLE depuis le 20 janvier 2026 : staking liquide avec retrait en 14 jours (ou sortie immédiate avec 5 % de frais)",
+     "en": "sPENDLE replaced vePENDLE on January 20, 2026: liquid staking with a 14-day withdrawal (or instant exit with a 5% fee)"
+    },
+    {
+     "fr": "80 % des revenus aux rachats de PENDLE, 10 % à la trésorerie, 10 % aux opérations",
+     "en": "80% of revenue to PENDLE buybacks, 10% to the treasury, 10% to operations"
+    },
+    {
+     "fr": "Seuls les sPENDLE « actifs » (ayant voté sur les propositions en cours) reçoivent les rachats ; les PENDLE non stakés ne reçoivent rien",
+     "en": "Only \"active\" sPENDLE (having voted on live proposals) receive the buybacks; unstaked PENDLE receive nothing"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat de rachat (Ethereum)",
+      "en": "Buyback contract (Ethereum)"
+     },
+     "valeur": "0x9e08C5499f953C6297A7755BcBcEd383b606896b"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Pendle : présentation de sPENDLE",
+      "en": "Pendle: introducing sPENDLE"
+     },
+     "url": "https://medium.com/pendle/introducing-spendle-8479744dfdf8",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : droits du jeton PENDLE",
+      "en": "DefiLlama: PENDLE token rights"
+     },
+     "url": "https://defillama.com/protocol/token-rights/pendle",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Crypto Briefing : rachats ~4 fois les émissions",
+      "en": "Crypto Briefing: buybacks ~4x emissions"
+     },
+     "url": "https://cryptobriefing.com/pendle-buybacks-near-5-million-4x-emissions/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "The Block : fin de vePENDLE",
+      "en": "The Block: vePENDLE retired"
+     },
+     "url": "https://www.theblock.co/news/ecosystems/2026-01-20-pendle-retires-vependle-multi-year-lockups-as-spendle-staking-goes-live-386255",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "collector-crypt",
+   "gecko_id": "collector-crypt",
+   "nom": "Collector Crypt",
+   "symbole": "CARDS",
+   "secteur": "Objets de collection",
+   "sources_revenus": {
+    "fr": "Ventes de packs « gacha » de cartes à collectionner tokenisées, commissions du marché, frais de liquidité",
+    "en": "Sales of \"gacha\" packs of tokenized trading cards, marketplace fees, liquidity fees"
+   },
+   "resume": {
+    "fr": "Depuis avril 2026, une petite part des revenus du gacha (~2 %) rachète du CARDS, que l'équipe brûle.",
+    "en": "Since April 2026, a small share of gacha revenue (~2%) buys back CARDS, which the team burns."
+   },
+   "score": 41,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Ventes de packs de cartes, un service réel",
+      "en": "Card pack sales, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 0.4,
+     "max": 20,
+     "raison": {
+      "fr": "~2 % des revenus sur 30 jours (DefiLlama), part non publiée par l'équipe",
+      "en": "~2% of revenue over 30 days (DefiLlama), share not published by the team"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 1.6,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats décidés par l'équipe, sans règle chiffrée publiée : 4 × 0,4",
+      "en": "Buybacks decided by the team, with no published figures: 4 × 0.4"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Calendrier de déblocage de l'équipe et des investisseurs non chiffré : une information introuvable vaut 0",
+      "en": "Team and investor unlock schedule not quantified: missing information scores 0"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn on-chain (22,5 M CARDS le 29 août 2026)",
+      "en": "On-chain burn (22.5M CARDS on Aug. 29, 2026)"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 2,
+     "max": 10,
+     "raison": {
+      "fr": "Burns annoncés ; portefeuille de rachat non publié officiellement",
+      "en": "Burns announced; buyback wallet not officially published"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; gacha dominant",
+      "en": "Revenue from a real service; gacha dominates"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "non chiffré",
+    "en": "not quantified"
+   },
+   "stock_bloque": {
+    "fr": "~55 % de l'offre pas encore en circulation ; calendrier non vérifié",
+    "en": "~55% of supply not yet circulating; schedule not verified"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Lien entre la société et le token non documenté.",
+     "en": "Link between the company and the token not documented."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Non vérifié",
+    "en": "Not verified"
+   },
+   "alertes": [
+    {
+     "fr": "Discrétionnaire",
+     "en": "Discretionary"
+    },
+    {
+     "fr": "Revenus cycliques (activité du gacha)",
+     "en": "Cyclical revenue (gacha activity)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Rachats de CARDS avec les revenus du gacha depuis avril 2026, plus la part en CARDS des frais de liquidité de la trésorerie",
+     "en": "CARDS buybacks with gacha revenue since April 2026, plus the CARDS side of the treasury's liquidity fees"
+    },
+    {
+     "fr": "Burn de 22 485 689 CARDS le 29 août 2026, pour le premier anniversaire du token",
+     "en": "Burn of 22,485,689 CARDS on Aug. 29, 2026, for the token's first anniversary"
+    },
+    {
+     "fr": "Les revenus sont comptés après les rachats de cartes aux joueurs (85 à 90 % de la valeur, rachat instantané)",
+     "en": "Revenue is counted after card buybacks from players (85 to 90% of value, instant buyback)"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "DefiLlama : Collector Crypt",
+      "en": "DefiLlama: Collector Crypt"
+     },
+     "url": "https://defillama.com/protocol/collector-crypt",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Solana Compass : burn de 22,5 M CARDS",
+      "en": "Solana Compass: 22.5M CARDS burn"
+     },
+     "url": "https://solanacompass.com/news/cards-token-marks-one-year-with-225m-token-burn-and-11b-in-raydium-dex-volume",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : finances de Collector Crypt",
+      "en": "Blockworks: Collector Crypt financials"
+     },
+     "url": "https://blockworks.com/analytics/collector-crypt/collector-crypt-financials",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "layerzero",
+   "gecko_id": "layerzero",
+   "nom": "LayerZero",
+   "symbole": "ZRO",
+   "secteur": "Infrastructure",
+   "sources_revenus": {
+    "fr": "Frais du bridge Stargate, frais de la plateforme d'échange ATLAS",
+    "en": "Stargate bridge fees, ATLAS exchange fees"
+   },
+   "resume": {
+    "fr": "Chaque mois, les revenus de Stargate (nets des coûts) rachètent du ZRO ; 75 % des frais nets d'ATLAS rachètent du ZRO qui est brûlé.",
+    "en": "Each month, Stargate revenue (net of costs) buys back ZRO; 75% of ATLAS net fees buy back ZRO that is burned."
+   },
+   "score": 51,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais de bridge et d'échange, un service réel",
+      "en": "Bridge and exchange fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 8,
+     "max": 20,
+     "raison": {
+      "fr": "100 % des revenus de Stargate « nets des coûts d'exploitation », coûts non publiés : × 0,4",
+      "en": "100% of Stargate revenue \"net of operating costs\", costs not published: × 0.4"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 2.8,
+     "max": 15,
+     "raison": {
+      "fr": "Achats mensuels de la fondation, non automatiques : 4 × 0,7",
+      "en": "Monthly purchases by the foundation, not automatic: 4 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "~2,3 M ZRO rachetés par an contre plus de 200 M ZRO débloqués sur 12 mois",
+      "en": "~2.3M ZRO bought back per year against over 200M ZRO unlocked over 12 months"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 3,
+     "max": 10,
+     "raison": {
+      "fr": "Destination des ZRO achetés avec Stargate non précisée : comptés comme réutilisables",
+      "en": "Destination of ZRO bought with Stargate revenue not specified: counted as reusable"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Page publique des transactions de rachat",
+      "en": "Public page of buyback transactions"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; Stargate dominant",
+      "en": "Revenue from a real service; Stargate dominates"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,01",
+    "en": "~0.01"
+   },
+   "stock_bloque": {
+    "fr": "781 M ZRO débloqués sur 1 Md au 20 nov. 2026 ; vesting mensuel jusqu'au 20 juin 2027 ; émission de staking d'environ 1 % par an depuis le 30 nov. 2026",
+    "en": "781M ZRO unlocked out of 1B as of Nov. 20, 2026; monthly vesting until June 20, 2027; staking issuance of about 1% per year since Nov. 30, 2026"
+   },
+   "equity": {
+    "niveau": 3,
+    "note": {
+     "fr": "LayerZero déclare que toute la valeur créée par Zero, LayerZero et Stargate revient au ZRO, seul actif ; des institutions ont une participation dans LayerZero Labs.",
+     "en": "LayerZero states that all value created by Zero, LayerZero and Stargate flows back to ZRO, the only asset; institutions hold equity in LayerZero Labs."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "oui (LayerZero Labs)",
+     "en": "yes (LayerZero Labs)"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateur public (Bryan Pellegrino)",
+    "en": "Public founder (Bryan Pellegrino)"
+   },
+   "alertes": [
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Stargate rachetée en août 2025 : 50 % de ses revenus aux rachats pendant six mois, puis 100 % (nets des coûts)",
+     "en": "Stargate acquired in August 2025: 50% of its revenue to buybacks for six months, then 100% (net of costs)"
+    },
+    {
+     "fr": "~2,9 M ZRO rachetés avec Stargate depuis août 2025 (~4,2 M$)",
+     "en": "~2.9M ZRO bought back with Stargate revenue since August 2025 (~$4.2M)"
+    },
+    {
+     "fr": "ATLAS : 75 % des frais nets (après la part de la plateforme et du créateur de marché) rachètent et brûlent du ZRO, chaque semaine au lancement",
+     "en": "ATLAS: 75% of net fees (after the venue's and market creator's shares) buy and burn ZRO, weekly at launch"
+    },
+    {
+     "fr": "Frais du protocole (« fee switch ») : rejeté quatre fois faute de quorum malgré plus de 96 % de votes pour ; nouveau vote prévu en décembre 2026",
+     "en": "Protocol fee switch: failed four times for lack of quorum despite over 96% in favor; new vote planned for December 2026"
+    },
+    {
+     "fr": "Achat de 50 M ZRO (5 % de l'offre) auprès d'investisseurs en septembre 2025 : achat ponctuel, hors P/E",
+     "en": "Purchase of 50M ZRO (5% of supply) from investors in September 2025: one-off, excluded from the P/E"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "LayerZero : Reintroducing ZRO",
+      "en": "LayerZero: Reintroducing ZRO"
+     },
+     "url": "https://layerzero.network/blog/reintroducing-zro",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "LayerZero : rachats de ZRO",
+      "en": "LayerZero: ZRO buybacks"
+     },
+     "url": "https://layerzero.network/blog/understanding-zro-buybacks",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "LayerZero : le jeton ZRO",
+      "en": "LayerZero: the ZRO token"
+     },
+     "url": "https://layerzero.network/blog/the-zro-token",
+     "type": "officiel"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "kinetiq",
+   "gecko_id": "kinetiq",
+   "nom": "Kinetiq",
+   "symbole": "KNTQ",
+   "secteur": "Staking liquide",
+   "sources_revenus": {
+    "fr": "Commission sur les récompenses de staking du HYPE (kHYPE), frais des marchés HIP-3, codes builder",
+    "en": "Fee on HYPE staking rewards (kHYPE), HIP-3 market fees, builder codes"
+   },
+   "resume": {
+    "fr": "70 % de la commission de staking et 100 % des revenus des marchés rachètent du KNTQ, envoyé depuis septembre 2026 à l'Assistance Fund d'Hyperliquid, où il est bloqué.",
+    "en": "70% of the staking fee and 100% of market revenue buy back KNTQ, sent since September 2026 to the Hyperliquid Assistance Fund, where it is locked."
+   },
+   "score": 56,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Commission de staking et frais de marché, un service réel",
+      "en": "Staking fee and market fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 6.3,
+     "max": 20,
+     "raison": {
+      "fr": "~45 % des revenus (70 % de la commission de staking, 100 % des marchés), × 0,7",
+      "en": "~45% of revenue (70% of the staking fee, 100% of markets), × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 5.6,
+     "max": 15,
+     "raison": {
+      "fr": "Règles fixées par les propositions KIP de l'équipe (gouvernance pas encore ouverte) : 8 × 0,7",
+      "en": "Rules set by the team's KIP proposals (governance not yet open): 8 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats ~8 M KNTQ par an contre des déblocages réguliers de l'équipe et des investisseurs (12,9 M le 27 déc. 2026)",
+      "en": "Buybacks ~8M KNTQ per year against regular team and investor unlocks (12.9M on Dec. 27, 2026)"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "KNTQ envoyés à l'Assistance Fund, retirés définitivement du marché",
+      "en": "KNTQ sent to the Assistance Fund, permanently removed from the market"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": {
+      "fr": "Montants publiés par l'équipe ; portefeuilles suivis par DefiLlama",
+      "en": "Amounts published by the team; wallets tracked by DefiLlama"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": {
+      "fr": "Deux sources pesant 10 % ou plus (staking, codes builder)",
+      "en": "Two sources weighing 10% or more (staking, builder codes)"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "< 0,5",
+    "en": "< 0.5"
+   },
+   "stock_bloque": {
+    "fr": "~624 M KNTQ pas encore en circulation sur 1 Md ; allocations de la fondation et des récompenses sans calendrier publié",
+    "en": "~624M KNTQ not yet circulating out of 1B; foundation and rewards allocations without a published schedule"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Lien entre la société et le token non documenté.",
+     "en": "Link between the company and the token not documented."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Non vérifié",
+    "en": "Not verified"
+   },
+   "alertes": [
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Gros déblocage proche : 12,9 M KNTQ le 27 déc. 2026",
+     "en": "Large unlock coming soon: 12.9M KNTQ on Dec. 27, 2026"
+    },
+    {
+     "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
+     "en": "Buyback rules changed several times since 2025"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "KIP-2 (8 avril 2026) : commission de 10 % sur les récompenses de staking, dont 70 % aux rachats de KNTQ et 30 % à la trésorerie",
+     "en": "KIP-2 (April 8, 2026): 10% fee on staking rewards, 70% of it to KNTQ buybacks and 30% to the treasury"
+    },
+    {
+     "fr": "100 % des revenus disponibles des marchés HIP-3 et de Launch aux rachats",
+     "en": "100% of disposable HIP-3 market and Launch revenue to buybacks"
+    },
+    {
+     "fr": "KIP-5 (15 sept. 2026) : les KNTQ rachetés vont à l'Assistance Fund d'Hyperliquid au lieu des stakers de sKNTQ ; ~5,4 M KNTQ rachetés à cette date",
+     "en": "KIP-5 (Sept. 15, 2026): bought-back KNTQ go to the Hyperliquid Assistance Fund instead of sKNTQ stakers; ~5.4M KNTQ bought back by then"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "Kinetiq : documentation du KNTQ",
+      "en": "Kinetiq: KNTQ documentation"
+     },
+     "url": "https://kinetiq.xyz/docs/kntq",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Kinetiq : KIP-5",
+      "en": "Kinetiq: KIP-5"
+     },
+     "url": "https://kinetiq.xyz/blog/kip-5-kntq-buybacks-assistance-fund",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : Kinetiq kHYPE",
+      "en": "DefiLlama: Kinetiq kHYPE"
+     },
+     "url": "https://defillama.com/protocol/kinetiq-khype",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : déblocages KNTQ",
+      "en": "DefiLlama: KNTQ unlocks"
+     },
+     "url": "https://defillama.com/unlocks/kinetiq",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "pulsex",
+   "gecko_id": "pulsex",
+   "nom": "PulseX",
+   "symbole": "PLSX",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": {
+    "fr": "Frais d'échange sur PulseX (PulseChain)",
+    "en": "Swap fees on PulseX (PulseChain)"
+   },
+   "resume": {
+    "fr": "À chaque échange, une part des frais sert à racheter du PLSX, brûlé par un contrat que n'importe qui peut déclencher.",
+    "en": "On every swap, a share of fees buys back PLSX, burned by a contract that anyone can trigger."
+   },
+   "score": 73,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais d'échange, un service réel",
+      "en": "Swap fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 12,
+     "max": 20,
+     "raison": {
+      "fr": "~86 % de la part des frais revenant au protocole (DefiLlama), chiffres variables selon les sources : × 0,7",
+      "en": "~86% of the protocol's fee share (DefiLlama), figures vary between sources: × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 10.5,
+     "max": 15,
+     "raison": {
+      "fr": "Contrat automatique, sans vote : 15 × 0,7",
+      "en": "Automatic contract, no vote: 15 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 3.75,
+     "max": 15,
+     "raison": {
+      "fr": "Aucune émission de PLSX (les récompenses de farming sont en INC), selon des sources tierces : 15 × 0,25",
+      "en": "No PLSX emissions (farming rewards are paid in INC), according to third-party sources: 15 × 0.25"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn on-chain",
+      "en": "On-chain burn"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Contrats et adresse de burn publics",
+      "en": "Public contracts and burn address"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; une source",
+      "en": "Revenue from a real service; one source"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "aucun déblocage",
+    "en": "no unlocks"
+   },
+   "stock_bloque": {
+    "fr": "Aucun : offre entièrement émise au lancement (2023), en baisse avec les burns",
+    "en": "None: supply fully issued at launch (2023), declining through burns"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Aucune société identifiée derrière le token.",
+     "en": "No company identified behind the token."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "non connu",
+     "en": "not known"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateur public (Richard Heart)",
+    "en": "Public founder (Richard Heart)"
+   },
+   "alertes": [],
+   "programme": [
+    {
+     "fr": "Frais d'échange de 0,29 % ; 76 % aux fournisseurs de liquidité, 21 % au rachat et au burn de PLSX selon plusieurs sources (DefiLlama donne d'autres parts selon la version : ~86 % des frais en V1, ~20 % en V2)",
+     "en": "0.29% swap fee; 76% to liquidity providers, 21% to PLSX buy-and-burn according to several sources (DefiLlama gives other shares by version: ~86% of fees on V1, ~20% on V2)"
+    },
+    {
+     "fr": "Le contrat de rachat peut être déclenché par n'importe quelle adresse ; les PLSX achetés sont envoyés à une adresse de burn",
+     "en": "The buyback contract can be triggered by any address; bought PLSX are sent to a burn address"
+    },
+    {
+     "fr": "Mécanisme actif depuis le lancement de PulseX en mai 2023",
+     "en": "Mechanism active since PulseX launched in May 2023"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat PLSX (PulseChain)",
+      "en": "PLSX contract (PulseChain)"
+     },
+     "valeur": "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "DefiLlama : PulseX V1",
+      "en": "DefiLlama: PulseX V1"
+     },
+     "url": "https://preview.dl.llama.fi/protocol/pulsex-v1",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : PulseX",
+      "en": "DefiLlama: PulseX"
+     },
+     "url": "https://preview.dl.llama.fi/protocol/pulsex",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "RootData : mécanisme de burn",
+      "en": "RootData: burn mechanism"
+     },
+     "url": "https://www.rootdata.com/projects/detail/PulseX?k=Nzk1Nw%3D%3D",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "o1-exchange",
+   "gecko_id": "o1-exchange",
+   "nom": "o1.exchange",
+   "symbole": "O",
+   "secteur": "Launchpad",
+   "sources_revenus": {
+    "fr": "Frais du terminal de trading (1 %), frais du launchpad, frais des paires wstO",
+    "en": "Trading terminal fees (1%), launchpad fees, wstO pair fees"
+   },
+   "resume": {
+    "fr": "Sur les tokens lancés en paire avec wstO, les frais d'échange sont brûlés en wstO, ce qui augmente la quantité de O que chaque wstO permet de récupérer.",
+    "en": "On tokens launched paired with wstO, swap fees are burned as wstO, which raises the amount of O each remaining wstO can redeem."
+   },
+   "score": 59,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais d'échange sur un launchpad, un service réel",
+      "en": "Swap fees on a launchpad, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 5.6,
+     "max": 20,
+     "raison": {
+      "fr": "~28 % des revenus sur 30 jours (DefiLlama)",
+      "en": "~28% of revenue over 30 days (DefiLlama)"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 6,
+     "max": 15,
+     "raison": {
+      "fr": "Frais prélevés automatiquement dans les paires wstO, documentation à confirmer : 15 × 0,4",
+      "en": "Fees taken automatically in wstO pairs, documentation to be confirmed: 15 × 0.4"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "~1 M O reversés par an contre ~840 M O pas encore en circulation, débloqués progressivement",
+      "en": "~1M O paid out per year against ~840M O not yet circulating, unlocking gradually"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Valeur reversée aux détenteurs de wstO, vérifiable on-chain",
+      "en": "Value paid to wstO holders, verifiable on-chain"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Contrats du coffre wstO publics",
+      "en": "Public wstO vault contracts"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Une source : les paires wstO du launchpad",
+      "en": "One source: launchpad wstO pairs"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "< 0,1",
+    "en": "< 0.1"
+   },
+   "stock_bloque": {
+    "fr": "16 % de l'offre en circulation (160 M sur 1 Md) ; calendrier détaillé non vérifié",
+    "en": "16% of supply circulating (160M of 1B); detailed schedule not verified"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Lien entre la société et le token non documenté.",
+     "en": "Link between the company and the token not documented."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Non vérifié",
+    "en": "Not verified"
+   },
+   "alertes": [
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Nouveau modèle depuis 2026 : peu d'historique",
+     "en": "New model since 2026: little history"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Le O se stake en wstO (coffre) ; les tokens lancés sur le launchpad peuvent être appariés à wstO",
+     "en": "O is staked as wstO (vault); tokens launched on the launchpad can be paired with wstO"
+    },
+    {
+     "fr": "Chaque échange dans une paire wstO prélève des frais en wstO, brûlés : la part de O de chaque wstO restant augmente",
+     "en": "Each swap in a wstO pair takes a fee in wstO, which is burned: each remaining wstO's share of O rises"
+    },
+    {
+     "fr": "Les frais du terminal de trading (1 % par ordre) ne sont pas reversés aux détenteurs",
+     "en": "Trading terminal fees (1% per order) are not paid to holders"
+    },
+    {
+     "fr": "~90 % de la valeur reversée sur 30 jours vient de Robinhood Chain",
+     "en": "~90% of the value paid out over 30 days comes from Robinhood Chain"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "DefiLlama : o1.exchange",
+      "en": "DefiLlama: o1.exchange"
+     },
+     "url": "https://defillama.com/protocol/o1.exchange",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : jeton O",
+      "en": "DefiLlama: O token"
+     },
+     "url": "https://defillama.com/token/O",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockspot : frais et wstO",
+      "en": "Blockspot: fees and wstO"
+     },
+     "url": "https://blockspot.io/exchange/o1-exchange/",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "thorchain",
+   "gecko_id": "thorchain",
+   "nom": "THORChain",
+   "symbole": "RUNE",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": {
+    "fr": "Frais d'échange entre blockchains natives (BTC, ETH…)",
+    "en": "Swap fees between native blockchains (BTC, ETH…)"
+   },
+   "resume": {
+    "fr": "Une part des revenus du système (1 % depuis septembre 2026, 5 % avant) est brûlée en RUNE à chaque bloc.",
+    "en": "A share of system income (1% since September 2026, 5% before) is burned as RUNE at every block."
+   },
+   "score": 59,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais d'échange, un service réel",
+      "en": "Swap fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 0.2,
+     "max": 20,
+     "raison": {
+      "fr": "1 % des revenus du système, vérifié on-chain",
+      "en": "1% of system income, verified on-chain"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 12,
+     "max": 15,
+     "raison": {
+      "fr": "Codé dans le protocole, modifiable par vote des opérateurs de nœuds (ADR)",
+      "en": "Coded in the protocol, changeable by node operator vote (ADR)"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Émissions de RUNE versées depuis la réserve du protocole sur 12 mois non chiffrées : une information introuvable vaut 0",
+      "en": "RUNE emissions paid from the protocol reserve over 12 months not quantified: missing information scores 0"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn on-chain",
+      "en": "On-chain burn"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Offre et burns publics (rune.tools, Midgard)",
+      "en": "Public supply and burns (rune.tools, Midgard)"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; une source principale",
+      "en": "Revenue from a real service; one main source"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "non chiffré",
+    "en": "not quantified"
+   },
+   "stock_bloque": {
+    "fr": "Offre maximale ~360 M RUNE après le burn de 64,4 M RUNE de la réserve (ADR-023, 1er mai 2026) ; récompenses des nœuds payées depuis la réserve",
+    "en": "Max supply ~360M RUNE after burning 64.4M RUNE from the reserve (ADR-023, May 1, 2026); node rewards paid from the reserve"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Aucune société identifiée derrière le token.",
+     "en": "No company identified behind the token."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "non connu",
+     "en": "not known"
+    }
+   },
+   "equipe": {
+    "fr": "Équipe en grande partie sous pseudonyme ; fondateur public (JP Thorbjornsen)",
+    "en": "Team largely pseudonymous; public founder (JP Thorbjornsen)"
+   },
+   "alertes": [
+    {
+     "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
+     "en": "Buyback rules changed several times since 2025"
+    },
+    {
+     "fr": "Incident du 15 mai 2026 : ~10,7 M$ dérobés dans un vault, échanges suspendus jusqu'au 23 juin",
+     "en": "Incident of May 15, 2026: ~$10.7M stolen from a vault, swaps halted until June 23"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Burn de 5 % des revenus du système depuis novembre 2024 (V3)",
+     "en": "Burn of 5% of system income since November 2024 (V3)"
+    },
+    {
+     "fr": "Depuis le 12 sept. 2026 : burn ramené à 1 %, 20 % des revenus vers la liquidité possédée par le protocole (POL)",
+     "en": "Since Sept. 12, 2026: burn cut to 1%, 20% of income to protocol-owned liquidity (POL)"
+    },
+    {
+     "fr": "Le reste des frais rémunère les nœuds, les fournisseurs de liquidité, les affiliés et TCY",
+     "en": "The rest of the fees pays nodes, liquidity providers, affiliates and TCY"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "THORChain : rapport du 2e trimestre 2026",
+      "en": "THORChain: Q2 2026 report"
+     },
+     "url": "https://blog.thorchain.org/thorchain-quarterly-report-q2-2026",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "THORChain : rapport d'exploit n° 2",
+      "en": "THORChain: exploit report #2"
+     },
+     "url": "https://blog.thorchain.org/thorchain-exploit-report-2",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : THORChain DEX",
+      "en": "DefiLlama: THORChain DEX"
+     },
+     "url": "https://defillama.com/protocol/thorchain-dex",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "The Block : reprise des échanges",
+      "en": "The Block: swaps resumed"
+     },
+     "url": "https://www.theblock.co/news/ecosystems/2026-06-23-thorchain-resumes-trading-after-exploit-405767",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "aethir",
+   "gecko_id": "aethir",
+   "nom": "Aethir",
+   "symbole": "ATH",
+   "secteur": "DePIN",
+   "sources_revenus": {
+    "fr": "Location de GPU pour l'IA et le jeu (cloud décentralisé)",
+    "en": "GPU rental for AI and gaming (decentralized cloud)"
+   },
+   "resume": {
+    "fr": "Depuis le 11 novembre 2026, 25 % des frais du protocole servent chaque jour à brûler de l'ATH.",
+    "en": "Since November 11, 2026, 25% of protocol fees are used every day to burn ATH."
+   },
+   "score": 56,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Location de puissance de calcul, un service réel",
+      "en": "Compute rental, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 3.5,
+     "max": 20,
+     "raison": {
+      "fr": "25 % des frais du protocole, × 0,7",
+      "en": "25% of protocol fees, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 5.6,
+     "max": 15,
+     "raison": {
+      "fr": "Contrat de burn automatique (audité par CertiK), paramètres fixés par l'équipe : 8 × 0,7",
+      "en": "Automatic burn contract (audited by CertiK), parameters set by the team: 8 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Burns ~230 M ATH par an contre ~1,7 Md ATH par an débloqués pour l'équipe, hors récompenses des hébergeurs",
+      "en": "Burns ~230M ATH per year against ~1.7B ATH per year unlocked for the team, excluding host rewards"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn on-chain vers 0x…dEaD",
+      "en": "On-chain burn to 0x…dEaD"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Tableau de bord des burns et adresse publique",
+      "en": "Burn dashboard and public address"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; une source",
+      "en": "Revenue from a real service; one source"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "~0,1",
+    "en": "~0.1"
+   },
+   "stock_bloque": {
+    "fr": "~21,9 Md ATH pas encore en circulation sur 42 Md ; vesting linéaire jusqu'en 2028 et récompenses des hébergeurs jusqu'en 2032",
+    "en": "~21.9B ATH not yet circulating out of 42B; linear vesting until 2028 and host rewards until 2032"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Lien entre la société et le token non documenté.",
+     "en": "Link between the company and the token not documented."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateurs publics",
+    "en": "Public founders"
+   },
+   "alertes": [
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Nouveau modèle depuis le 11 nov. 2026 : peu d'historique",
+     "en": "New model since Nov. 11, 2026: little history"
+    },
+    {
+     "fr": "Incident du 9 avr. 2026 : ~400 000 $ dérobés (contrôle d'accès), selon DefiLlama",
+     "en": "Incident of Apr. 9, 2026: ~$400,000 stolen (access control), according to DefiLlama"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Annoncé le 21 oct. 2026 : burn quotidien d'une part des frais et frais de réseau variables (calculés par TWAP)",
+     "en": "Announced Oct. 21, 2026: daily burn of a share of fees and variable network fees (computed by TWAP)"
+    },
+    {
+     "fr": "Lancé le 11 nov. 2026 avec un tableau de bord public ; 4 364 413 ATH brûlés au lancement",
+     "en": "Launched Nov. 11, 2026 with a public dashboard; 4,364,413 ATH burned at launch"
+    },
+    {
+     "fr": "Quand le marché baisse, le taux de frais baisse et la part brûlée augmente",
+     "en": "When the market falls, the fee rate falls and the burned share rises"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat ATH (Ethereum)",
+      "en": "ATH contract (Ethereum)"
+     },
+     "valeur": "0xbe0ed4138121ecfc5c0e56b40517da27e6c5226b"
+    },
+    {
+     "label": {
+      "fr": "Adresse de burn",
+      "en": "Burn address"
+     },
+     "valeur": "0x000000000000000000000000000000000000dEaD"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Aethir : frais de service",
+      "en": "Aethir: service fees"
+     },
+     "url": "https://docs.aethir.com/staking-and-rewards-for-cloud-host-compute-providers/service-fees",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : Aethir",
+      "en": "DefiLlama: Aethir"
+     },
+     "url": "https://defillama.com/protocol/aethir",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : déblocages ATH",
+      "en": "DefiLlama: ATH unlocks"
+     },
+     "url": "https://defillama.com/unlocks/aethir",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "TechFlow : lancement des burns quotidiens",
+      "en": "TechFlow: daily burns launched"
+     },
+     "url": "https://techflowpost.com/en-US/newsletter/144141",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "sun",
+   "gecko_id": "sun-token",
+   "nom": "SUN",
+   "symbole": "SUN",
+   "secteur": "DEX et agrégateur",
+   "sources_revenus": {
+    "fr": "Frais d'échange de SunSwap, frais du launchpad SunPump et des perps SunX (TRON)",
+    "en": "SunSwap swap fees, SunPump launchpad and SunX perps fees (TRON)"
+   },
+   "resume": {
+    "fr": "Une part des revenus de SunSwap (1/6 des frais), SunPump et SunX rachète du SUN, brûlé à chaque période.",
+    "en": "A share of SunSwap (1/6 of fees), SunPump and SunX revenue buys back SUN, burned each period."
+   },
+   "score": 64,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais d'échange et de lancement, un service réel",
+      "en": "Swap and launch fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 2.3,
+     "max": 20,
+     "raison": {
+      "fr": "1/6 des frais de SunSwap, × 0,7",
+      "en": "1/6 of SunSwap fees, × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 2.8,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats exécutés par l'équipe à chaque période : 4 × 0,7",
+      "en": "Buybacks run by the team each period: 4 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 10.5,
+     "max": 15,
+     "raison": {
+      "fr": "Offre presque entièrement en circulation (96,6 %) : 15 × 0,7",
+      "en": "Supply almost fully circulating (96.6%): 15 × 0.7"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn on-chain vers une adresse « trou noir »",
+      "en": "On-chain burn to a blackhole address"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Adresse de burn et historique des rachats publics",
+      "en": "Public burn address and buyback history"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": {
+      "fr": "Deux sources pesant 10 % ou plus (SunSwap, SunPump)",
+      "en": "Two sources weighing 10% or more (SunSwap, SunPump)"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "offre presque entièrement en circulation",
+    "en": "supply almost fully circulating"
+   },
+   "stock_bloque": {
+    "fr": "~3,4 % de l'offre hors circulation",
+    "en": "~3.4% of supply not circulating"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Lien entre la société et le token non documenté.",
+     "en": "Link between the company and the token not documented."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Écosystème TRON (Justin Sun, public)",
+    "en": "TRON ecosystem (Justin Sun, public)"
+   },
+   "alertes": [],
+   "programme": [
+    {
+     "fr": "Rachats et burns depuis le 15 déc. 2021 ; 52e burn le 27 oct. 2026 (période du 25 juil. au 25 oct. 2026)",
+     "en": "Buybacks and burns since Dec. 15, 2021; 52nd burn on Oct. 27, 2026 (period July 25 to Oct. 25, 2026)"
+    },
+    {
+     "fr": "685,8 M SUN brûlés au total, dont 388 M grâce à SunSwap V2, 286 M grâce à SunPump et 12 M grâce à SunX",
+     "en": "685.8M SUN burned in total: 388M from SunSwap V2, 286M from SunPump and 12M from SunX"
+    },
+    {
+     "fr": "Tableau de bord public des rachats et des burns",
+     "en": "Public buyback and burn dashboard"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Adresse de burn (TRON)",
+      "en": "Burn address (TRON)"
+     },
+     "valeur": "T9yD14Nj9j7xAB4dbGeiX9h8unkKLxmGkn"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "SunSwap : annonces de rachat et de burn",
+      "en": "SunSwap: buyback and burn announcements"
+     },
+     "url": "https://sunswap.zendesk.com/hc/en-us/articles/41665555140505-Announcement-on-the-Phase-37th-SUN-Tokens-Buyback-Burning-Nov-28-2024-to-Dec-26-2024",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "CryptoSlate : 52e burn",
+      "en": "CryptoSlate: 52nd burn"
+     },
+     "url": "https://cryptoslate.com/sun-io-completes-52nd-buyback-and-burn-total-sun-burned-surpasses-685m-as-sunswap-accelerates-ecosystem-integrations/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : SUN",
+      "en": "DefiLlama: SUN"
+     },
+     "url": "https://defillama.com/protocol/sun",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "reserve-protocol",
+   "gecko_id": "reserve-rights-token",
+   "nom": "Reserve Protocol",
+   "symbole": "RSR",
+   "secteur": "Indices tokenisés",
+   "sources_revenus": {
+    "fr": "Frais de gestion et de création des indices tokenisés (Index DTF), rendement des Yield DTF",
+    "en": "Management and mint fees on tokenized indexes (Index DTFs), Yield DTF yields"
+   },
+   "resume": {
+    "fr": "La part « plateforme » des frais des indices rachète du RSR, qui est brûlé ; une partie des rendements des Yield DTF va aux stakers de RSR.",
+    "en": "The platform share of index fees buys back RSR, which is burned; part of Yield DTF yields goes to RSR stakers."
+   },
+   "score": 62,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais de gestion d'indices, un service réel",
+      "en": "Index management fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 8,
+     "max": 20,
+     "raison": {
+      "fr": "100 % des frais de plateforme, part sur l'ensemble des revenus non publiée : × 0,4",
+      "en": "100% of platform fees, share of total revenue not published: × 0.4"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 5.6,
+     "max": 15,
+     "raison": {
+      "fr": "Burn codé dans le protocole, registre des frais contrôlé par un multisig : 8 × 0,7",
+      "en": "Burn coded in the protocol, fee registry controlled by a multisig: 8 × 0.7"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 0,
+     "max": 15,
+     "raison": {
+      "fr": "Distributions de RSR (« slow wallet ») sur 12 mois non chiffrées : une information introuvable vaut 0",
+      "en": "RSR distributions (\"slow wallet\") over 12 months not quantified: missing information scores 0"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn on-chain et distribution aux stakers",
+      "en": "On-chain burn and distribution to stakers"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Contrats publics",
+      "en": "Public contracts"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 8.5,
+     "max": 10,
+     "raison": {
+      "fr": "Deux sources pesant 10 % ou plus (Index DTF, Yield DTF)",
+      "en": "Two sources weighing 10% or more (Index DTFs, Yield DTFs)"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "non chiffré",
+    "en": "not quantified"
+   },
+   "stock_bloque": {
+    "fr": "~37 Md RSR hors circulation sur 100 Md ; une proposition (RFC-1269, déc. 2025) prévoit d'en brûler environ 30 Md, résultat à vérifier",
+    "en": "~37B RSR not circulating out of 100B; a proposal (RFC-1269, Dec. 2025) plans to burn about 30B, outcome to be verified"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Lien entre la société et le token non documenté.",
+     "en": "Link between the company and the token not documented."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Fondateurs publics (Nevin Freeman, Matt Elder)",
+    "en": "Public founders (Nevin Freeman, Matt Elder)"
+   },
+   "alertes": [],
+   "programme": [
+    {
+     "fr": "Chaque Index DTF prélève des frais sur les créations et sur la valeur déposée ; la part plateforme achète du RSR sur le marché et le brûle",
+     "en": "Each Index DTF charges fees on mints and on value locked; the platform share buys RSR on the market and burns it"
+    },
+    {
+     "fr": "Le pourcentage qui va au burn est réglé on-chain ; le registre des frais est contrôlé par le multisig du propriétaire de la plateforme",
+     "en": "The burn percentage is set on-chain; the fee registry is controlled by the platform owner's multisig"
+    },
+    {
+     "fr": "Yield DTF : une partie du rendement est convertie en RSR et versée aux stakers, qui assurent la première perte",
+     "en": "Yield DTFs: part of the yield is converted to RSR and paid to stakers, who provide first-loss cover"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "Reserve : documentation du RSR",
+      "en": "Reserve: RSR documentation"
+     },
+     "url": "https://reserve-1.gitbook.io/docs/core-components/rsr-reserve-rights",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : Reserve Protocol",
+      "en": "DefiLlama: Reserve Protocol"
+     },
+     "url": "https://defillama.com/protocol/reserve-protocol",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : dossier de transparence RSR",
+      "en": "Blockworks: RSR transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/reserve-rights",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
+  },
+  {
+   "id": "edgex",
+   "gecko_id": "edgex",
+   "nom": "edgeX",
+   "symbole": "EDGE",
+   "secteur": "Perp DEX",
+   "sources_revenus": {
+    "fr": "Frais de trading de perps (crypto, actions, matières premières) et de spot",
+    "en": "Perps (crypto, stocks, commodities) and spot trading fees"
+   },
+   "resume": {
+    "fr": "Depuis avril 2026, une part des revenus de trading rachète de l'EDGE, brûlé ; les montants ont fortement baissé depuis l'été.",
+    "en": "Since April 2026, a share of trading revenue buys back EDGE, which is burned; amounts have fallen sharply since the summer."
+   },
+   "score": 53,
+   "score_detail": [
+    {
+     "critere": "Origine de l'argent",
+     "points": 20,
+     "max": 20,
+     "raison": {
+      "fr": "Frais de trading, un service réel",
+      "en": "Trading fees, a real service"
+     }
+    },
+    {
+     "critere": "Part des revenus",
+     "points": 3.5,
+     "max": 20,
+     "raison": {
+      "fr": "~25 % des revenus de septembre à novembre 2026 (DefiLlama), part non publiée : × 0,7",
+      "en": "~25% of revenue from September to November 2026 (DefiLlama), share not published: × 0.7"
+     }
+    },
+    {
+     "critere": "Engagement et contrôle",
+     "points": 3.2,
+     "max": 15,
+     "raison": {
+      "fr": "Rachats décidés par l'équipe, exécutés par un multisig : 8 × 0,4",
+      "en": "Buybacks decided by the team, run by a multisig: 8 × 0.4"
+     }
+    },
+    {
+     "critere": "Couverture des déblocages",
+     "points": 3.75,
+     "max": 15,
+     "raison": {
+      "fr": "Aucun déblocage depuis le lancement (mars 2026), selon DefiLlama : 15 × 0,25",
+      "en": "No unlocks since launch (March 2026), according to DefiLlama: 15 × 0.25"
+     }
+    },
+    {
+     "critere": "Destination",
+     "points": 10,
+     "max": 10,
+     "raison": {
+      "fr": "Burn (4,56 % de l'offre selon la page officielle)",
+      "en": "Burn (4.56% of supply according to the official page)"
+     }
+    },
+    {
+     "critere": "Transparence",
+     "points": 6,
+     "max": 10,
+     "raison": {
+      "fr": "Page officielle de suivi des burns",
+      "en": "Official burn tracking page"
+     }
+    },
+    {
+     "critere": "Qualité des revenus",
+     "points": 7,
+     "max": 10,
+     "raison": {
+      "fr": "Revenus d'un service réel ; trading dominant",
+      "en": "Revenue from a real service; trading dominates"
+     }
+    }
+   ],
+   "ratio_rachats_deblocages": {
+    "fr": "aucun déblocage sur 12 mois",
+    "en": "no unlocks over 12 months"
+   },
+   "stock_bloque": {
+    "fr": "65 % de l'offre bloquée ; prochain déblocage ~4,2 M EDGE le 30 mars 2027 ; 140 M EDGE de l'équipe bloqués volontairement un an",
+    "en": "65% of supply locked; next unlock ~4.2M EDGE on March 30, 2027; 140M EDGE of team tokens voluntarily locked for one year"
+   },
+   "equity": {
+    "niveau": null,
+    "note": {
+     "fr": "Lien entre la société et le token non documenté.",
+     "en": "Link between the company and the token not documented."
+    },
+    "investisseurs_avec_equity": {
+     "fr": "à vérifier",
+     "en": "to be verified"
+    }
+   },
+   "equipe": {
+    "fr": "Non vérifié",
+    "en": "Not verified"
+   },
+   "alertes": [
+    {
+     "fr": "Discrétionnaire",
+     "en": "Discretionary"
+    },
+    {
+     "fr": "Rachat ponctuel",
+     "en": "One-off buyback"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Rachats lancés en avril 2026, après la controverse sur la distribution du token",
+     "en": "Buybacks launched in April 2026, after the token distribution controversy"
+    },
+    {
+     "fr": "Avril et mai 2026 : rachats supérieurs aux revenus (~41,7 M$ contre ~16,1 M$), l'écart étant couvert par les réserves",
+     "en": "April and May 2026: buybacks above revenue (~$41.7M against ~$16.1M), the gap covered by reserves"
+    },
+    {
+     "fr": "Rachats en baisse : ~623 000 $ en septembre, ~638 000 $ en octobre, ~233 000 $ en novembre 2026",
+     "en": "Buybacks falling: ~$623,000 in September, ~$638,000 in October, ~$233,000 in November 2026"
+    }
+   ],
+   "preuves": [],
+   "sources": [
+    {
+     "label": {
+      "fr": "edgeX : tokenomics",
+      "en": "edgeX: tokenomics"
+     },
+     "url": "https://pro.edgex.exchange/en-US/tokenomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : edgeX",
+      "en": "DefiLlama: edgeX"
+     },
+     "url": "https://defillama.com/protocol/edgex",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : déblocages EDGE",
+      "en": "DefiLlama: EDGE unlocks"
+     },
+     "url": "https://defillama.com/unlocks/edgex",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-11",
+   "statut": "beta"
   }
  ]
 }
