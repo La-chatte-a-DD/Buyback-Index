@@ -75,6 +75,9 @@ th[aria-sort=ascending] button::after{content:" ↑"}
 th[aria-sort=descending] button::after{content:" ↓"}
 td.n b,td.n span,.market-unavailable{display:block}
 td.n span{font-size:12px;color:var(--mut)}
+td.circ{padding-block:4px}
+.circ-ring{display:block;width:36px;height:36px;overflow:visible}
+.circ-ring text{fill:var(--ink);font-size:11px}
 td.pe{font-weight:600;white-space:nowrap}
 td.n a{display:inline-flex;justify-content:center;align-items:flex-start;flex-direction:column;min-height:44px}
 td.n a span{font-weight:400;text-decoration:none}
@@ -129,6 +132,7 @@ body:has(#fiche[open]){overflow:hidden}
   .nav-wrap[data-more] .nav-more{visibility:visible}
 }
 @media(max-width:767px){
+  .circ-ring{width:32px;height:32px}
   .wrap{width:calc(100% - 24px)}
   .brand{font-size:19px}
   .nav .pill{padding-inline:10px}
@@ -221,6 +225,7 @@ body:has(#fiche[open]){overflow:hidden}
         <table id="tg" hidden></table>
       </div>
       <p class="table-note" id="peNote" role="status" hidden></p>
+      <p class="table-note" id="marketCapNote" data-text="marketCapNote" hidden></p>
     </section>
     <div class="cards" id="cards">
       <article class="card"><h3 data-text="scoreTitle"></h3><p data-text="scoreCopy"></p></article>
@@ -243,6 +248,7 @@ body:has(#fiche[open]){overflow:hidden}
     <h3 data-text="limits"></h3>
     <p data-text="limitCopy"></p>
     <p id="peLimit"></p>
+    <p><span data-text="marketCapNote"></span> <span data-text="circulationMethod"></span></p>
     <h3 data-text="sources"></h3>
     <p id="marketSources"></p>
   </section>
@@ -284,6 +290,9 @@ const translations = {
     peNote:(count,under,amount,show,base)=>count+" tokens · "+under+" under "+amount+" market cap "+
       (show ? "shown" : "hidden")+" · P/E based on "+base+". Select a column heading to sort.",
     peLimit:amount=>"The P/E tab only ranks tokens with a market cap of at least "+amount+" (CoinGecko), because valuations of very small tokens are often unreliable. The same rule applies to every token; a checkbox shows the others.",
+    circulationLabel:value=>value+" in circulation",
+    marketCapNote:"The market cap view leaves out tokens that are not yet in circulation: when a large share of the supply is not yet issued or unlocked, the P/E looks lower than in the FDV view.",
+    circulationMethod:"The ring in the Circulating column shows this share for every token.",
     peEmpty:"No tokens meet the market cap threshold.",
     loading:"Loading…", marketError:"Market data is unavailable.", scoreError:"Scores are unavailable.",
     gridIntro:"Maximum points for each of the seven criteria in the 100-point grid.",
@@ -337,6 +346,9 @@ const translations = {
     peNote:(count,under,amount,show,base)=>count+" tokens · "+under+" sous "+amount+" de market cap "+
       (show ? "affichés" : "masqués")+" · P/E calculé sur la "+base+". Sélectionnez un en-tête pour trier.",
     peLimit:amount=>"L'onglet P/E ne classe que les tokens dont la market cap atteint au moins "+amount+" (CoinGecko), car la valorisation des très petits tokens est souvent peu fiable. La règle est la même pour tous ; une case permet d'afficher les autres.",
+    circulationLabel:value=>value+" en circulation",
+    marketCapNote:"La vue market cap ne compte pas les tokens pas encore en circulation : quand une grande partie de l'offre n'est pas encore émise ou débloquée, le P/E paraît plus bas qu'en vue FDV.",
+    circulationMethod:"L'anneau de la colonne En circulation montre cette part pour chaque token.",
     peEmpty:"Aucun token n’atteint le seuil de market cap.",
     loading:"Chargement…", marketError:"Les données de marché sont indisponibles.", scoreError:"Les scores sont indisponibles.",
     gridIntro:"Points maximum pour chacun des sept critères de la grille sur 100.",
@@ -742,6 +754,18 @@ function renderScore(){
 const peCapAmount = () => T.peCapAmount(format(PE_MIN_MARKET_CAP / 1_000_000));
 const meetsPeCap = mc => Number.isFinite(mc) && mc >= PE_MIN_MARKET_CAP;
 
+function circulationRing(value){
+  if(!Number.isFinite(value))return T.missing;
+  const arc = Math.max(0,Math.min(100,value));
+  const label = format(value / 100,{style:"percent",maximumFractionDigits:0});
+  return `<svg class="circ-ring" width="36" height="36" role="img" aria-label="${esc(T.circulationLabel(label))}">
+    <circle cx="50%" cy="50%" r="44%" fill="none" stroke="var(--line)" stroke-width="2"></circle>
+    <circle cx="50%" cy="50%" r="44%" fill="none" stroke="var(--acc)" stroke-width="2"
+      pathLength="100" stroke-dasharray="${arc} 100" style="transform:rotate(-90deg);transform-origin:center"></circle>
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${esc(label)}</text>
+  </svg>`;
+}
+
 function renderMarket(){
   const showUnderCap = byId("showUnderCap").checked;
   const amount = peCapAmount();
@@ -763,7 +787,7 @@ function renderMarket(){
         (r.spot ? '<span>'+T.spot+'</span>' : "")+
         (!meetsPeCap(r.mc) ? '<span>'+T.peCapBadge(amount)+'</span>' : "")+(ficheById.size && !fiche ? '<span>'+T.pending+'</span>' : ""),
       g:esc(T.groups[r.g] ?? r.g)+(r.g === "other" ? '<br><small>'+esc(r.c)+'</small>' : ""),
-      pe:peF(r.pe),r30:usd(r.r30),yr:usd(r.yr),mc:usd(r.mc),fdv:usd(r.fdv),circ:pct(r.circ),burn:pct(r.burn),
+      pe:peF(r.pe),r30:usd(r.r30),yr:usd(r.yr),mc:usd(r.mc),fdv:usd(r.fdv),circ:circulationRing(r.circ),burn:pct(r.burn),
       mech:'<span class="tag" title="'+esc(r.me)+'">'+esc(T.mechanismsByCode[r.mech] ?? r.mech)+'</span>',trend
     };
     return "<tr>"+marketCols.map(([key]) => '<td class="'+key+'">'+cell[key]+"</td>").join("")+"</tr>";
@@ -804,6 +828,7 @@ function renderView(){
   scoreTable.hidden = showMarket;
   byId("tableNote").hidden = showMarket;
   byId("peNote").hidden = !showMarket;
+  byId("marketCapNote").hidden = !showMarket || base !== "mc";
   byId("tableNote").textContent = view === "sectors" ? T.sectorNote : T.provisional;
   if(showMarket)renderMarket();
   else renderScore();
