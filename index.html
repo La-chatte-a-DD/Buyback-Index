@@ -55,6 +55,7 @@ main{padding-block:26px 0}
 .top-name small{display:block;margin-top:3px;font-weight:400}
 .track{display:block;height:7px;background:var(--line);border-radius:999px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--acc);border-radius:inherit}
+.top-score.unscored{grid-column:3/-1}
 .top-score{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
 .ranking{margin-top:24px;scroll-margin-top:12px;min-width:0}
 .hero[hidden]+.ranking{margin-top:0}
@@ -79,6 +80,7 @@ td.circ{padding-block:4px}
 .circ-ring{display:block;width:36px;height:36px;overflow:visible}
 .circ-ring text{fill:var(--ink);font-size:11px}
 td.pe{font-weight:600;white-space:nowrap}
+#ts .score-col-score.unscored{max-width:0;white-space:normal;overflow-wrap:anywhere}
 td.n a{display:inline-flex;justify-content:center;align-items:flex-start;flex-direction:column;min-height:44px}
 td.n a span{font-weight:400;text-decoration:none}
 #ts .score-sector-mobile{display:none}
@@ -241,6 +243,7 @@ body:has(#fiche[open]){overflow:hidden}
     <h3 data-text="scoreTitle"></h3>
     <p data-text="gridIntro"></p>
     <ul id="criteria"></ul>
+    <p data-text="notScoredRule"></p>
     <h3 data-text="pe"></h3>
     <p data-text="formula"></p>
     <p data-text="counted"></p>
@@ -278,6 +281,8 @@ const translations = {
     intro:"Most investors buy crypto without knowing what to look at. Buyback Index asks two simple questions: does the project earn real revenue? And does its token capture that value, through buybacks, burns or distributions to holders?",
     seeScore:"See the score ranking", howScore:"How we score", top:"Top scores",
     scoreTitle:"Token Support Score",
+    notScored:"Not scored",
+    notScoredRule:"A \"Not scored\" project is shown for information, with its P/E, but is not scored until its data allow the scoring grid to be applied.",
     scoreCopy:"Out of 100: where the money returned to holders comes from, what share of revenue goes to it, whether the program is guaranteed, where the value ends up (burn, stakers, treasury), and whether it offsets the tokens unlocked for the team and investors.",
     peCopy:"The token's valuation divided by the value the project returns to holders in a year (buybacks, burns or distributions). The lower it is, the cheaper the token relative to that value.",
     principles:"Our principles", verifyCopy:"Don't trust, verify. Every number has a source; burns are checked on-chain wherever possible.",
@@ -338,6 +343,8 @@ const translations = {
     intro:"Beaucoup d'investisseurs achètent des cryptos sans savoir quoi regarder. Buyback Index pose deux questions simples : le projet génère-t-il de vrais revenus ? Et son token capte-t-il cette valeur, par des rachats, des burns ou des distributions aux détenteurs ?",
     seeScore:"Voir le classement par score", howScore:"Comment on note", top:"Meilleurs scores",
     scoreTitle:"Score de soutien du token",
+    notScored:"Hors notation",
+    notScoredRule:"Un projet \"Hors notation\" est affiché pour information, avec son P/E, mais n'est pas noté tant que ses données ne permettent pas d'appliquer la grille.",
     scoreCopy:"Sur 100 : d'où vient l'argent reversé aux détenteurs, quelle part des revenus y va, si le programme est garanti, où finit la valeur (burn, stakers, trésorerie) et si elle compense les tokens débloqués pour l'équipe et les investisseurs.",
     peCopy:"La valorisation du token divisée par la valeur que le projet reverse aux détenteurs en un an (rachats, burns ou distributions). Plus il est bas, moins le token est cher par rapport à cette valeur.",
     principles:"Nos principes", verifyCopy:"Don't trust, verify. Chaque chiffre a une source ; les burns sont vérifiés on-chain dès que c'est possible.",
@@ -527,7 +534,10 @@ function marketMetrics(fiche){
   return {peFdv:row?priceEarnings(row[9],yearly):null,peMc:row?priceEarnings(row[8],yearly):null,hasMarket:!!row};
 }
 
-const rankedFiches=()=>[...ficheById.values()].sort((a,b)=>b.score-a.score);
+const notScored = f => f?.statut === "hors_notation";
+const scoreLabel = f => notScored(f) ? T.notScored : f.score+" / 100";
+const statusOrder = (a,b) => Number(notScored(a))-Number(notScored(b));
+const rankedFiches=()=>[...ficheById.values()].sort((a,b)=>statusOrder(a,b)||b.score-a.score);
 
 function urlFor(value){
   try{
@@ -582,7 +592,7 @@ function renderFiche(f){
     return url?['<a href="'+esc(url)+'">'+esc(txt(source.label))+'</a> ('+
       esc(Object.hasOwn(T.sourceTypes,source.type)?T.sourceTypes[source.type]:source.type)+')']:[];
   });
-  const breakdown=f.score_detail.map(({critere,points,max,raison})=>{
+  const breakdown=notScored(f) ? "" : f.score_detail.map(({critere,points,max,raison})=>{
     const criterion=esc(T.criteria?.[critere] ?? critere);
     return '<tr><td>'+criterion+'</td><td>'+precise(points)+' / '+precise(max)+
     '<meter aria-label="'+criterion+'" min="0" max="'+max+'" value="'+points+'"></meter></td><td>'+esc(txt(raison))+'</td></tr>';
@@ -593,13 +603,13 @@ function renderFiche(f){
     '<header><span class="tag">'+T.beta+'</span><h2 id="ficheTitle">'+esc(f.nom)+' ('+esc(f.symbole)+')</h2>'+
     '<p>'+esc(sectorName(f.secteur))+'</p><p><strong>'+T.revenue+'</strong> · '+esc(txt(f.sources_revenus))+'</p>'+
     '<p><strong>'+T.equity+'</strong> · '+(f.equity.niveau??T.missing)+'<br><strong>'+T.team+'</strong> · '+esc(txt(f.equipe))+'</p></header>'+
-    '<div class="fiche-metrics"><span>'+T.score+'</span><strong class="big">'+f.score+' / 100</strong>'+
+    '<div class="fiche-metrics"><span>'+T.score+'</span><strong class="big">'+scoreLabel(f)+'</strong>'+
     '<small>'+T.fdv+' '+peF(peFdv)+' · '+T.mc+' '+peF(peMc)+(hasMarket?"":"<br>"+T.unavailable)+'</small></div>'+
     '<h3>'+T.summary+'</h3><p>'+esc(txt(f.resume))+'</p><h3>'+T.alerts+'</h3>'+listHtml(f.alertes.map(value=>esc(txt(value))))+
     '<details><summary>'+T.detail+'</summary>'+
     '<section class="fiche-onchain" id="ficheOnchain" aria-labelledby="ficheOnchainTitle" hidden></section><h3>'+T.program+'</h3>'+listHtml(f.programme.map(value=>esc(txt(value))))+
-    '<h3>'+T.breakdown+'</h3><table class="fiche-grid"><thead><tr><th scope="col">'+T.criterion+'</th>'+
-    '<th scope="col">'+T.points+'</th><th scope="col">'+T.reason+'</th></tr></thead><tbody>'+breakdown+'</tbody></table>'+
+    (breakdown ? '<h3>'+T.breakdown+'</h3><table class="fiche-grid"><thead><tr><th scope="col">'+T.criterion+'</th>'+
+    '<th scope="col">'+T.points+'</th><th scope="col">'+T.reason+'</th></tr></thead><tbody>'+breakdown+'</tbody></table>' : '')+
     '<h3>'+T.ratio+'</h3><p>'+esc(txt(f.ratio_rachats_deblocages))+'</p><h3>'+T.locked+'</h3><p>'+esc(txt(f.stock_bloque))+'</p>'+
     '<h3>'+T.equityNote+'</h3><p>'+esc(txt(f.equity.note))+'</p><p><strong>'+T.investors+'</strong> · '+
     esc(txt(f.equity.investisseurs_avec_equity))+'</p><h3>'+T.proof+'</h3>'+listHtml(proofs)+
@@ -677,7 +687,7 @@ function bindFiches(){
     const fiche=ficheById.get(link.hash.slice(7));
     if(!fiche)return;
     hoveredLink=link;
-    tip.textContent=T.score+" "+fiche.score+" / 100 · "+txt(fiche.resume);
+    tip.textContent=T.score+" "+scoreLabel(fiche)+" · "+txt(fiche.resume);
     tip.hidden=false;
     const rect=link.getBoundingClientRect();
     tip.style.left=Math.max(12,Math.min(rect.left,innerWidth-tip.offsetWidth-12))+"px";
@@ -713,10 +723,11 @@ const sectorName = name => T.sectorNames?.[name] ?? name;
 function renderTop(){
   const top = rankedFiches().slice(0,5);
   byId("topScores").innerHTML = top.length ? top.map((f,i) =>
-    '<a class="top-row fiche-link" href="#fiche-'+f.id+'"><span class="top-rank">'+(i+1)+'</span>'+
+    '<a class="top-row fiche-link" href="#fiche-'+f.id+'"><span class="top-rank">'+(notScored(f)?'':i+1)+'</span>'+
     '<span class="top-name">'+esc(f.nom)+'<small>'+esc(f.symbole)+'</small></span>'+
+    (notScored(f) ? '<span class="top-score unscored">'+T.notScored+'</span>' :
     '<span class="track" aria-hidden="true"><i style="width:'+f.score+'%"></i></span>'+
-    '<span class="top-score">'+f.score+'</span></a>').join("") :
+    '<span class="top-score">'+f.score+'</span>')+'</a>').join("") :
     '<p class="muted" role="status">'+T[ficheStatus]+'</p>';
 }
 
@@ -724,7 +735,7 @@ function renderScore(){
   const ranked = rankedFiches().map((f,i) => {
     const ratioText = f.ratio_rachats_deblocages;
     const ratio = (typeof ratioText === "string" ? ratioText : ratioText.fr)?.match(/^(?:~|supérieur à |inférieur à )?(\d+(?:,\d+)?)/);
-    return {...f,...marketMetrics(f),rank:i+1,niveau:f.equity.niveau,equipe:txt(f.equipe),
+    return {...f,...marketMetrics(f),rank:notScored(f)?"":i+1,niveau:f.equity.niveau,equipe:txt(f.equipe),
       ratio:ratio ? Number(ratio[1].replace(",",".")) : null,alertCount:f.alertes.length};
   });
   const grouped = view === "sectors";
@@ -738,11 +749,11 @@ function renderScore(){
     const cell = {
       rank:f.rank,nom:'<b>'+projectName(f.nom,f,f.symbole)+'</b>'+
         '<span class="score-sector-mobile">'+esc(sectorName(f.secteur))+'</span>',
-      secteur:esc(sectorName(f.secteur)),score:f.score+" / 100",peFdv:peF(f.peFdv),peMc:peF(f.peMc),
+      secteur:esc(sectorName(f.secteur)),score:scoreLabel(f),peFdv:peF(f.peFdv),peMc:peF(f.peMc),
       ratio:esc(txt(f.ratio_rachats_deblocages)),niveau:f.niveau ?? T.missing,equipe:esc(f.equipe),alertCount:f.alertCount
     };
     return "<tr>"+scoreCols.map(([key]) => '<td class="'+scoreColumnClass(key)+' '+
-      ({nom:"n",score:"pe",peFdv:"pe"}[key] ?? "")+'">'+cell[key]+"</td>").join("")+"</tr>";
+      ({nom:"n",score:notScored(f)?"pe unscored":"pe",peFdv:"pe"}[key] ?? "")+'">'+cell[key]+"</td>").join("")+"</tr>";
   };
   let body;
   if(grouped && ranked.length){
@@ -755,7 +766,7 @@ function renderScore(){
       .map(([sector,fiches]) => '<tbody><tr class="sector-heading"><th scope="rowgroup" colspan="'+
         scoreCols.length+'">'+esc(sectorName(sector))+'</th></tr>'+fiches.map(row).join("")+'</tbody>').join("");
   }else{
-    ranked.sort((a,b) => sortValues(a,b,scoreSort,scoreDir));
+    ranked.sort((a,b) => statusOrder(a,b)||sortValues(a,b,scoreSort,scoreDir));
     body = "<tbody>"+(ranked.length ? ranked.map(row).join("") : emptyTable(scoreCols,T[ficheStatus]))+"</tbody>";
   }
   scoreTable.innerHTML = "<thead><tr>"+head+"</tr></thead>"+body;
@@ -786,8 +797,10 @@ function renderMarket(){
       trend:rp > 0 ? (r30-rp)/rp*100 : null,spot:r30 > 0 && r7*30/7 < 0.35*r30};
   });
   rows.sort((a,b) => sortValues(a,b,"pe",1));
-  rows.forEach((row,i) => {row.rank = i+1});
+  let rank = 0;
+  for(const row of rows)row.rank = notScored(ficheByGecko.get(row.id)) ? "" : ++rank;
   if(marketSort !== "pe" || marketDir !== 1)rows.sort((a,b) => sortValues(a,b,marketSort,marketDir));
+  rows.sort((a,b) => statusOrder(ficheByGecko.get(a.id),ficheByGecko.get(b.id)));
   const head = marketCols.map(([key,label]) => heading(key,T[label] ?? label,marketSort,marketDir)).join("");
   const body = rows.map(r => {
     const fiche = ficheByGecko.get(r.id);
