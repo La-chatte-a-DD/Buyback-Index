@@ -6,6 +6,20 @@ import pilote_v3 as p
 
 
 class TestPilote(unittest.TestCase):
+    def test_evenements(self):
+        debut = date(2026, 1, 1)
+        offre = {debut + i * p.JOUR: v for i, v in
+                 [(0, 100), (1, 110), (30, 110), (31, 55), (61, 55), (62, 66)]}
+        brutes = p.alertes(offre)
+        premier, second = p.evenements(offre, brutes)
+        self.assertEqual(premier, {
+            "date": "2026-02-01", "avant": 110, "apres": 55, "variation_pct": -50,
+            "premiere_alerte": "2026-01-02", "derniere_alerte": "2026-02-01",
+            "nombre_alertes": 3,
+        })
+        self.assertEqual(second["nombre_alertes"], 1)
+        self.assertEqual(len(brutes), 4)
+
     def test_dilution(self):
         self.assertEqual(p.dilution(1000, 1250), 0.8)
 

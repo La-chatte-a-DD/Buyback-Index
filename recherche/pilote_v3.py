@@ -1,7 +1,7 @@
 """Pilote E2.1, sans écriture dans les fichiers du site."""
 import json
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -98,9 +98,10 @@ def circulation(ident, fin, anomalies):
         anomalies.append(f"{label} — circulation initiale introuvable jusqu’à J+3")
     if fin not in offre:
         anomalies.append(f"{label} — circulation absente le {fin}")
+    brutes = alertes(offre)
     return {"url": url, "circulation_debut": offre.get(debut),
             "date_debut_utilisee": str(debut) if debut else "introuvable",
-            "alertes": alertes(offre),
+            "alertes": brutes, "evenements": evenements(offre, brutes),
             "circulation_fin": offre.get(fin), "jours_manquants": 366 - len(offre),
             "facteur_dilution": dilution(offre.get(debut), offre.get(fin))}
 
@@ -113,6 +114,33 @@ def alertes(offre):
             if avant and abs(apres - avant) * 100 > seuil * avant:
                 resultat.append({"date": str(jour), "jours": n, "avant": avant,
                                  "apres": apres, "variation_pct": (apres - avant) * 100 / avant})
+    return resultat
+
+
+def evenements(offre, brutes):
+    """Les alertes sont chronologiques, plusieurs fenêtres peuvent coïncider."""
+    groupes = []
+    for alerte in brutes:
+        jour = date.fromisoformat(alerte["date"])
+        if not groupes or jour - groupes[-1][-1] > 30 * JOUR:
+            groupes.append([])
+        groupes[-1].append(jour)
+
+    resultat = []
+    for groupe in groupes:
+        variations = {}
+        for jour in sorted(set(groupe)):
+            avant = offre.get(jour - JOUR)
+            if avant:
+                variations[jour] = (offre[jour] - avant) * 100 / avant
+        pic = max(variations, key=lambda j: abs(variations[j]), default=None)
+        resultat.append({
+            "date": str(pic) if pic else None,
+            "avant": offre[pic - JOUR] if pic else None,
+            "apres": offre.get(pic), "variation_pct": variations.get(pic),
+            "premiere_alerte": str(groupe[0]), "derniere_alerte": str(groupe[-1]),
+            "nombre_alertes": len(groupe),
+        })
     return resultat
 
 
@@ -192,13 +220,17 @@ def markdown(rapport):
     lignes.append("")
     for comparaison, nombre in rapport["changements"].items():
         lignes.append(f"- Changements de rang {comparaison} — {nombre}")
-    lignes.extend(["", "## Alertes de circulation", "",
-                   "| Projet | Date UTC | Fenêtre | Avant | Après | Variation |",
-                   "|---|---|---:|---:|---:|---:|"])
+    lignes.extend(["", "## Événements de circulation", "",
+                   "Écart maximal entre alertes successives de 30 jours. "
+                   "Pic en valeur absolue parmi les jours d’alerte avec une veille disponible.", "",
+                   "| Projet | Pic UTC | Veille | Jour même | Variation 1 j | Première alerte | Dernière alerte | Alertes |",
+                   "|---|---|---:|---:|---:|---|---|---:|"])
     for p in rapport["projets"].values():
-        for a in p["coingecko"]["alertes"]:
-            lignes.append(f"| {p['nom']} | {a['date']} | {a['jours']} j | "
-                          f"{a['avant']:,.2f} | {a['apres']:,.2f} | {a['variation_pct']:+.2f} % |")
+        for a in p["coingecko"]["evenements"]:
+            pic = (f"{a['date']} | {a['avant']:,.2f} | {a['apres']:,.2f} | "
+                   f"{a['variation_pct']:+.2f} %" if a["date"] else "— | — | — | —")
+            lignes.append(f"| {p['nom']} | {pic} | {a['premiere_alerte']} | "
+                          f"{a['derniere_alerte']} | {a['nombre_alertes']} |")
     lignes.extend(["", "## Anomalies", ""])
     lignes.extend(f"- {a}" for a in rapport["anomalies"])
     return "\n".join(lignes) + "\n"

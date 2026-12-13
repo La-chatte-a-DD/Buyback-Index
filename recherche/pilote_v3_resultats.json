@@ -1,5 +1,5 @@
 {
-  "date_calcul": "2026-12-13T13:28:01.604133+00:00",
+  "date_calcul": "2026-12-13T14:12:54.840473+00:00",
   "date_fin": "2026-12-12",
   "date_debut_circulation": "2025-12-12",
   "projets": {
@@ -303,29 +303,62 @@
             "variation_pct": 7.624826745075829
           }
         ],
+        "evenements": [
+          {
+            "date": "2025-12-24",
+            "avant": 271228316.0813811,
+            "apres": 238185684.2495818,
+            "variation_pct": -12.182589306746625,
+            "premiere_alerte": "2025-12-24",
+            "derniere_alerte": "2026-01-22",
+            "nombre_alertes": 18
+          },
+          {
+            "date": "2026-05-27",
+            "avant": 238385315.95414138,
+            "apres": 222445714.07414138,
+            "variation_pct": -6.686486462558091,
+            "premiere_alerte": "2026-05-27",
+            "derniere_alerte": "2026-06-02",
+            "nombre_alertes": 8
+          },
+          {
+            "date": "2026-10-29",
+            "avant": 222445714.0741414,
+            "apres": 239406814.37414145,
+            "variation_pct": 7.624826745075829,
+            "premiere_alerte": "2026-10-29",
+            "derniere_alerte": "2026-11-04",
+            "nombre_alertes": 8
+          }
+        ],
         "circulation_fin": 237554828.43183815,
         "jours_manquants": 2,
         "facteur_dilution": 1
       },
       "retenu": {
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
-        "exclu_365j": null,
+        "retenu_365j": 721904233.0,
+        "retenu_90j": 257549011.0,
+        "retenu_30j": 97350687.0,
+        "exclu_365j": 0,
         "raison_exclusion": null,
-        "sources": []
+        "statut": "provisoire : mécanisme vérifié (Assistance Fund, adresse système 0xfefefefefefefefefefefefefefefefefefefefe sans clé privée, HYPE reconnus brûlés par vote des validateurs, 85 % pour, décembre 2025) ; montants = Holders Revenue DefiLlama ; contrôle on-chain du solde de l'adresse à faire",
+        "sources": [
+          "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/",
+          "https://www.theblock.co/news/defi/2025-12-17-hyper-foundation-proposes-removing-1-billion-hype-tokens-from-circulating-supply-by-zeroing-out-hyperliquids-assistance-fund-383091"
+        ]
       },
       "part_frais_365j": 0.7903083697026726,
       "taux_HR_365j": 1.0,
-      "taux_retenu_365j": "à compléter",
+      "taux_retenu_365j": 1.0,
       "part_frais_90j": 0.7846640100897059,
       "taux_HR_90j": 1.0,
-      "taux_retenu_90j": "à compléter",
+      "taux_retenu_90j": 1.0,
       "part_frais_30j": 0.763722022710132,
       "taux_HR_30j": 1.0,
-      "taux_retenu_30j": "à compléter",
+      "taux_retenu_30j": 1.0,
       "score_E2_brut": 100,
-      "score_E21": "à compléter"
+      "score_E21": 100
     },
     "uniswap": {
       "nom": "Uniswap",
@@ -388,29 +421,35 @@
         "circulation_debut": 599893866.0,
         "date_debut_utilisee": "2025-12-14",
         "alertes": [],
+        "evenements": [],
         "circulation_fin": 606069895.875979,
         "jours_manquants": 2,
         "facteur_dilution": 0.9898097069034382
       },
       "retenu": {
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
-        "exclu_365j": null,
-        "raison_exclusion": null,
-        "sources": []
+        "retenu_365j": 71159833.0,
+        "retenu_90j": 25492586.0,
+        "retenu_30j": 7302647.0,
+        "exclu_365j": 596000000,
+        "raison_exclusion": "Burn unique de 100 M UNI de la trésorerie le 27/12/2025 (valeur d'environ 596 M$ au moment du burn) : compensation rétroactive, non payée par les revenus de la période",
+        "statut": "provisoire : mécanisme vérifié (frais envoyés au TokenJar, UNI brûlés via Firepit vers 0x000000000000000000000000000000000000dEaD) ; montants = Holders Revenue DefiLlama ; contrôle on-chain des burns à faire",
+        "sources": [
+          "https://www.theblock.co/post/383742",
+          "https://finance.yahoo.com/news/uniswap-triggers-deflationary-loop-600-140000175.html",
+          "https://crypto.news/uniswap-fee-switch-defi-governance-2/"
+        ]
       },
       "part_frais_365j": 0.0786123074760793,
       "taux_HR_365j": 1.0,
-      "taux_retenu_365j": "à compléter",
+      "taux_retenu_365j": 1.0,
       "part_frais_90j": 0.0991544018962067,
       "taux_HR_90j": 1.0,
-      "taux_retenu_90j": "à compléter",
+      "taux_retenu_90j": 1.0,
       "part_frais_30j": 0.12992862459664292,
       "taux_HR_30j": 1.0,
-      "taux_retenu_30j": "à compléter",
+      "taux_retenu_30j": 1.0,
       "score_E2_brut": 98.98097069034381,
-      "score_E21": "à compléter"
+      "score_E21": 98.98097069034381
     },
     "pump-fun": {
       "nom": "Pump",
@@ -1146,29 +1185,62 @@
             "variation_pct": -22.969678832096392
           }
         ],
+        "evenements": [
+          {
+            "date": "2026-02-27",
+            "avant": 258540585206.0,
+            "apres": 268904877012.0,
+            "variation_pct": 4.0087678295235305,
+            "premiere_alerte": "2026-02-27",
+            "derniere_alerte": "2026-02-27",
+            "nombre_alertes": 1
+          },
+          {
+            "date": "2026-07-15",
+            "avant": 212385552724.0,
+            "apres": 269367677890.0,
+            "variation_pct": 26.8295674706507,
+            "premiere_alerte": "2026-07-15",
+            "derniere_alerte": "2026-10-14",
+            "nombre_alertes": 84
+          },
+          {
+            "date": "2026-11-20",
+            "avant": 334673652220.0,
+            "apres": 457416054230.3149,
+            "variation_pct": 36.67525100829549,
+            "premiere_alerte": "2026-11-20",
+            "derniere_alerte": "2026-11-27",
+            "nombre_alertes": 11
+          }
+        ],
         "circulation_fin": 349682334827.2019,
         "jours_manquants": 2,
         "facteur_dilution": 0.8608633092425316
       },
       "retenu": {
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
+        "retenu_365j": 275069271.0,
+        "retenu_90j": 66357311.0,
+        "retenu_30j": 14914819.0,
         "exclu_365j": null,
-        "raison_exclusion": null,
-        "sources": []
+        "raison_exclusion": "Le burn du 28/04/2026 (environ 370 M$, 36 % de la circulation) inclut aussi des PUMP rachetés entre juillet et le 13/12/2025, payés par des revenus hors période : exclus, montant exact à calculer",
+        "statut": "provisoire : rachats gardés en trésorerie jusqu'au 28/04/2026, puis tous brûlés ; depuis, 50 % du revenu net rachète et brûle automatiquement pendant un an ; règle appliquée : rachat compté à sa date d'achat une fois brûlé ; montants = Holders Revenue DefiLlama ; contrôle on-chain sur Solana à faire",
+        "sources": [
+          "https://www.coindesk.com/markets/2026/04/29/pump-fun-burns-36-of-pump-supply-in-usd370-million-wipe-locks-50-revenue-into-ongoing-buybacks",
+          "https://www.theblock.co/news/ecosystems/2026-04-28-pump-fun-burns-370-million-pump-399288"
+        ]
       },
       "part_frais_365j": 0.3911404986046996,
       "taux_HR_365j": 0.5680344280287032,
-      "taux_retenu_365j": "à compléter",
+      "taux_retenu_365j": 0.5680344280287032,
       "part_frais_90j": 0.36181733612777256,
       "taux_HR_90j": 0.45611689641748415,
-      "taux_retenu_90j": "à compléter",
+      "taux_retenu_90j": 0.45611689641748415,
       "part_frais_30j": 0.41896177382486993,
       "taux_HR_30j": 0.4255928573029053,
-      "taux_retenu_30j": "à compléter",
+      "taux_retenu_30j": 0.4255928573029053,
       "score_E2_brut": 48.89999974764781,
-      "score_E21": "à compléter"
+      "score_E21": 48.89999974764781
     },
     "thorchain": {
       "nom": "THORChain DEX",
@@ -1320,29 +1392,45 @@
             "variation_pct": -3.3649929634609057
           }
         ],
+        "evenements": [
+          {
+            "date": "2026-06-10",
+            "avant": 350133065.0,
+            "apres": 338351112.0,
+            "variation_pct": -3.3649929634609057,
+            "premiere_alerte": "2026-06-10",
+            "derniere_alerte": "2026-06-10",
+            "nombre_alertes": 1
+          }
+        ],
         "circulation_fin": 328653025.0,
         "jours_manquants": 2,
         "facteur_dilution": 1
       },
       "retenu": {
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
+        "retenu_365j": 540716.1,
+        "retenu_90j": 109990.4,
+        "retenu_30j": 50913.0,
         "exclu_365j": null,
-        "raison_exclusion": null,
-        "sources": []
+        "raison_exclusion": "Burn unique d'environ 64 M RUNE de la réserve en avril 2026 (v3.17), non payé par les revenus : exclu, valeur à calculer. La part des revenus versée aux stakers de TCY (autre token) n'est pas comptée pour RUNE",
+        "statut": "provisoire : burn de 5 % des frais de swap, puis 1 % depuis le 12/09/2026 (méthodologie DefiLlama) ; montants = Holders Revenue DefiLlama (thorchain-dex) ; contenu exact du Revenue DefiLlama à vérifier",
+        "sources": [
+          "https://defillama.com/protocol/thorchain-dex",
+          "https://blog.thorchain.org/state-of-the-network-april",
+          "https://blog.thorchain.org/thorchain-quarterly-report-q2-2026"
+        ]
       },
       "part_frais_365j": 0.20983533710883173,
       "taux_HR_365j": 0.10270815450918509,
-      "taux_retenu_365j": "à compléter",
+      "taux_retenu_365j": 0.10270815640866905,
       "part_frais_90j": 0.28097961753511597,
       "taux_HR_90j": 0.031048492950919267,
-      "taux_retenu_90j": "à compléter",
+      "taux_retenu_90j": 0.031048507065108803,
       "part_frais_30j": 0.27979105018102046,
       "taux_HR_30j": 0.031833696711712246,
-      "taux_retenu_30j": "à compléter",
+      "taux_retenu_30j": 0.031833696711712246,
       "score_E2_brut": 10.270815450918509,
-      "score_E21": "à compléter",
+      "score_E21": 10.270815640866905,
       "calculs_parent": {
         "part_frais_365j": 1.0,
         "taux_HR_365j": "non calculable",
@@ -1849,6 +1937,17 @@
             "variation_pct": 643.510112667589
           }
         ],
+        "evenements": [
+          {
+            "date": "2026-05-26",
+            "avant": 71304958.17135799,
+            "apres": 523053813.2840269,
+            "variation_pct": 633.5448006673523,
+            "premiere_alerte": "2026-02-10",
+            "derniere_alerte": "2026-06-24",
+            "nombre_alertes": 62
+          }
+        ],
         "circulation_fin": 572536346.562161,
         "jours_manquants": 2,
         "facteur_dilution": 0.8469559911607398
@@ -1859,7 +1958,12 @@
         "retenu_30j": null,
         "exclu_365j": null,
         "raison_exclusion": null,
-        "sources": []
+        "statut": "à compléter : les distributions USDC aux stakers (Referral Staking, cycles mensuels depuis le 21/07/2026) comptent ; les MET rachetés et gardés dans un wallet ne comptent pas. Le Holders Revenue DefiLlama (4,18 M$ sur 365 j) est trop élevé pour les seules distributions depuis juillet : détail jour par jour nécessaire",
+        "sources": [
+          "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1",
+          "https://solanacompass.com/news/meteora-posts-54b-in-august-volume-biggest-monthly-jump-since-january",
+          "https://cryptobriefing.com/met-token-buyback-value-growth"
+        ]
       },
       "part_frais_365j": 0.1231393388172161,
       "taux_HR_365j": 0.08245859782874232,
@@ -1902,9 +2006,11 @@
     "score_E2_brut → score_E21": "non calculable"
   },
   "anomalies": [
+    "uniswap / CoinGecko — HTTP Error 429: Too Many Requests",
     "thorchain / HoldersRevenue — HTTP Error 400: Bad Request",
     "thorchain / HoldersRevenue (365 j) — 365 j sans donnée",
     "thorchain / HoldersRevenue (90 j) — 90 j sans donnée",
-    "thorchain / HoldersRevenue (30 j) — 30 j sans donnée"
+    "thorchain / HoldersRevenue (30 j) — 30 j sans donnée",
+    "thorchain / CoinGecko — HTTP Error 429: Too Many Requests"
   ]
 }

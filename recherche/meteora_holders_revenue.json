@@ -1,0 +1,2169 @@
+{
+  "debut": "2025-12-13",
+  "fin": "2026-12-12",
+  "sources": {
+    "HoldersRevenue": "https://api.llama.fi/summary/fees/meteora?dataType=dailyHoldersRevenue",
+    "Revenue": "https://api.llama.fi/summary/fees/meteora?dataType=dailyRevenue"
+  },
+  "jours": [
+    {
+      "date": "2025-12-16",
+      "HoldersRevenue": 1456544,
+      "Revenue": 140497,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DAMM V1": 0,
+            "Meteora DLMM": 0,
+            "Meteora Dynamic Bonding Curve": 1456544
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DLMM": 21569,
+            "Meteora DAMM V2": 96372,
+            "Meteora Dynamic Bonding Curve": 22556
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-03-31",
+      "HoldersRevenue": 940043,
+      "Revenue": 50295,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 0,
+            "Meteora Dynamic Bonding Curve": 940043
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DLMM": 18061,
+            "Meteora DAMM V2": 27031,
+            "Meteora Dynamic Bonding Curve": 5203
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-05-14",
+      "HoldersRevenue": 50456,
+      "Revenue": 68351,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 0,
+            "Meteora Dynamic Bonding Curve": 50456
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DLMM": 33634,
+            "Meteora DAMM V2": 28981,
+            "Meteora Dynamic Bonding Curve": 5736
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "HoldersRevenue": 158619,
+      "Revenue": 184883,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 158619,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 600,
+            "Meteora DLMM": 152596,
+            "Meteora DAMM V2": 23839,
+            "Meteora Dynamic Bonding Curve": 7848
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "HoldersRevenue": 19217,
+      "Revenue": 416603,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 19217,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1526,
+            "Meteora DLMM": 356697,
+            "Meteora DAMM V2": 50273,
+            "Meteora Dynamic Bonding Curve": 8107
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-12",
+      "HoldersRevenue": 12438,
+      "Revenue": 253058,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 12438,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 818,
+            "Meteora DLMM": 207367,
+            "Meteora DAMM V2": 37229,
+            "Meteora Dynamic Bonding Curve": 7644
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "HoldersRevenue": 13204,
+      "Revenue": 213435,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 13204,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 958,
+            "Meteora DLMM": 166977,
+            "Meteora DAMM V2": 37800,
+            "Meteora Dynamic Bonding Curve": 7700
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "HoldersRevenue": 475,
+      "Revenue": 184426,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 475,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 616,
+            "Meteora DLMM": 147819,
+            "Meteora DAMM V2": 29604,
+            "Meteora Dynamic Bonding Curve": 6387
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "HoldersRevenue": 14178,
+      "Revenue": 187691,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 14178,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1060,
+            "Meteora DLMM": 149459,
+            "Meteora DAMM V2": 21382,
+            "Meteora Dynamic Bonding Curve": 15790
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "HoldersRevenue": 98,
+      "Revenue": 197884,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 98,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 775,
+            "Meteora DLMM": 168093,
+            "Meteora DAMM V2": 21870,
+            "Meteora Dynamic Bonding Curve": 7146
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "HoldersRevenue": 3155,
+      "Revenue": 227327,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3155,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 714,
+            "Meteora DLMM": 176252,
+            "Meteora DAMM V2": 36759,
+            "Meteora Dynamic Bonding Curve": 13602
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "HoldersRevenue": 2937,
+      "Revenue": 253927,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 2937,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 875,
+            "Meteora DLMM": 198742,
+            "Meteora DAMM V2": 45217,
+            "Meteora Dynamic Bonding Curve": 9093
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "HoldersRevenue": 1796,
+      "Revenue": 194380,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1796,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1061,
+            "Meteora DLMM": 164267,
+            "Meteora DAMM V2": 20091,
+            "Meteora Dynamic Bonding Curve": 8961
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "HoldersRevenue": 191,
+      "Revenue": 205981,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 191,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 550,
+            "Meteora DLMM": 176792,
+            "Meteora DAMM V2": 21471,
+            "Meteora Dynamic Bonding Curve": 7168
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "HoldersRevenue": 1677,
+      "Revenue": 318627,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1677,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1275,
+            "Meteora DLMM": 280313,
+            "Meteora DAMM V2": 28328,
+            "Meteora Dynamic Bonding Curve": 8711
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "HoldersRevenue": 1813,
+      "Revenue": 240194,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1813,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1002,
+            "Meteora DLMM": 193701,
+            "Meteora DAMM V2": 30267,
+            "Meteora Dynamic Bonding Curve": 15224
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "HoldersRevenue": 433056,
+      "Revenue": 261125,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 433056,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 3877,
+            "Meteora DLMM": 207830,
+            "Meteora DAMM V2": 37031,
+            "Meteora Dynamic Bonding Curve": 12387
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "HoldersRevenue": 57569,
+      "Revenue": 200429,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 57569,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 4464,
+            "Meteora DLMM": 138641,
+            "Meteora DAMM V2": 37138,
+            "Meteora Dynamic Bonding Curve": 20186
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "HoldersRevenue": 24000,
+      "Revenue": 210960,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 24000,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 2490,
+            "Meteora DLMM": 158041,
+            "Meteora DAMM V2": 34539,
+            "Meteora Dynamic Bonding Curve": 15890
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "HoldersRevenue": 26942,
+      "Revenue": 292936,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 26942,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1515,
+            "Meteora DLMM": 248895,
+            "Meteora DAMM V2": 30202,
+            "Meteora Dynamic Bonding Curve": 12324
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-27",
+      "HoldersRevenue": 14178,
+      "Revenue": 192217,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 14178,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 2767,
+            "Meteora DLMM": 160771,
+            "Meteora DAMM V2": 21310,
+            "Meteora Dynamic Bonding Curve": 7369
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "HoldersRevenue": 4667,
+      "Revenue": 206970,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 4667,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 2139,
+            "Meteora DLMM": 159345,
+            "Meteora DAMM V2": 27863,
+            "Meteora Dynamic Bonding Curve": 17623
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "HoldersRevenue": 2695,
+      "Revenue": 285452,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 2695,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1661,
+            "Meteora DLMM": 227448,
+            "Meteora DAMM V2": 24778,
+            "Meteora Dynamic Bonding Curve": 31565
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "HoldersRevenue": 1795,
+      "Revenue": 201642,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1795,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 2222,
+            "Meteora DLMM": 154787,
+            "Meteora DAMM V2": 24564,
+            "Meteora Dynamic Bonding Curve": 20069
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "HoldersRevenue": 3391,
+      "Revenue": 216172,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3391,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 2919,
+            "Meteora DLMM": 166191,
+            "Meteora DAMM V2": 24645,
+            "Meteora Dynamic Bonding Curve": 22417
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "HoldersRevenue": 895,
+      "Revenue": 264862,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 895,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1053,
+            "Meteora DLMM": 200081,
+            "Meteora DAMM V2": 40535,
+            "Meteora Dynamic Bonding Curve": 23193
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "HoldersRevenue": 947,
+      "Revenue": 175835,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 947,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 622,
+            "Meteora DLMM": 127883,
+            "Meteora DAMM V2": 26823,
+            "Meteora Dynamic Bonding Curve": 20507
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "HoldersRevenue": 1631,
+      "Revenue": 243106,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1631,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 800,
+            "Meteora DLMM": 185536,
+            "Meteora DAMM V2": 25276,
+            "Meteora Dynamic Bonding Curve": 31494
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "HoldersRevenue": 1677,
+      "Revenue": 194588,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1677,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 966,
+            "Meteora DLMM": 133272,
+            "Meteora DAMM V2": 24459,
+            "Meteora Dynamic Bonding Curve": 35891
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "HoldersRevenue": 34151,
+      "Revenue": 233649,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 34151,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 867,
+            "Meteora DLMM": 160263,
+            "Meteora DAMM V2": 26667,
+            "Meteora Dynamic Bonding Curve": 45852
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "HoldersRevenue": 36091,
+      "Revenue": 190597,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 36091,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1018,
+            "Meteora DLMM": 123278,
+            "Meteora DAMM V2": 32813,
+            "Meteora Dynamic Bonding Curve": 33488
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "HoldersRevenue": 11856,
+      "Revenue": 208436,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 11856,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1268,
+            "Meteora DLMM": 132799,
+            "Meteora DAMM V2": 44970,
+            "Meteora Dynamic Bonding Curve": 29399
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "HoldersRevenue": 253,
+      "Revenue": 195863,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 253,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 525,
+            "Meteora DLMM": 86301,
+            "Meteora DAMM V2": 79994,
+            "Meteora Dynamic Bonding Curve": 29043
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "HoldersRevenue": 368,
+      "Revenue": 128819,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 368,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 585,
+            "Meteora DLMM": 91975,
+            "Meteora DAMM V2": 23360,
+            "Meteora Dynamic Bonding Curve": 12899
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "HoldersRevenue": 361,
+      "Revenue": 120296,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 361,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 669,
+            "Meteora DLMM": 82793,
+            "Meteora DAMM V2": 18773,
+            "Meteora Dynamic Bonding Curve": 18061
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "HoldersRevenue": 3211,
+      "Revenue": 131318,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3211,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 2815,
+            "Meteora DLMM": 86853,
+            "Meteora DAMM V2": 21589,
+            "Meteora Dynamic Bonding Curve": 20061
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "HoldersRevenue": 1139,
+      "Revenue": 133100,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1139,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 730,
+            "Meteora DLMM": 66654,
+            "Meteora DAMM V2": 50075,
+            "Meteora Dynamic Bonding Curve": 15641
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "HoldersRevenue": 21296,
+      "Revenue": 139564,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 21296,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 472,
+            "Meteora DLMM": 68985,
+            "Meteora DAMM V2": 39954,
+            "Meteora Dynamic Bonding Curve": 30153
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "HoldersRevenue": 511,
+      "Revenue": 118940,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 511,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 994,
+            "Meteora DLMM": 79590,
+            "Meteora DAMM V2": 25447,
+            "Meteora Dynamic Bonding Curve": 12909
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "HoldersRevenue": 494,
+      "Revenue": 113144,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 494,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 794,
+            "Meteora DLMM": 83578,
+            "Meteora DAMM V2": 19193,
+            "Meteora Dynamic Bonding Curve": 9579
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "HoldersRevenue": 1971,
+      "Revenue": 84281,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1971,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 432,
+            "Meteora DLMM": 58245,
+            "Meteora DAMM V2": 19506,
+            "Meteora Dynamic Bonding Curve": 6098
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "HoldersRevenue": 402,
+      "Revenue": 79715,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 402,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 492,
+            "Meteora DLMM": 54091,
+            "Meteora DAMM V2": 16967,
+            "Meteora Dynamic Bonding Curve": 8165
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "HoldersRevenue": 262,
+      "Revenue": 96477,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 262,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 314,
+            "Meteora DLMM": 66857,
+            "Meteora DAMM V2": 15679,
+            "Meteora Dynamic Bonding Curve": 13627
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "HoldersRevenue": 163,
+      "Revenue": 118545,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 163,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 574,
+            "Meteora DLMM": 84321,
+            "Meteora DAMM V2": 21207,
+            "Meteora Dynamic Bonding Curve": 12443
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "HoldersRevenue": 2089,
+      "Revenue": 108291,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 2089,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1248,
+            "Meteora DLMM": 82235,
+            "Meteora DAMM V2": 16511,
+            "Meteora Dynamic Bonding Curve": 8297
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "HoldersRevenue": 5667,
+      "Revenue": 88370,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 5667,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 734,
+            "Meteora DLMM": 60546,
+            "Meteora DAMM V2": 19876,
+            "Meteora Dynamic Bonding Curve": 7214
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "HoldersRevenue": 3985,
+      "Revenue": 84741,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3985,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 435,
+            "Meteora DLMM": 54268,
+            "Meteora DAMM V2": 22903,
+            "Meteora Dynamic Bonding Curve": 7135
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "HoldersRevenue": 197,
+      "Revenue": 69083,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 197,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 675,
+            "Meteora DLMM": 45328,
+            "Meteora DAMM V2": 19719,
+            "Meteora Dynamic Bonding Curve": 3361
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-25",
+      "HoldersRevenue": 280,
+      "Revenue": 75897,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 280,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 483,
+            "Meteora DLMM": 55164,
+            "Meteora DAMM V2": 15567,
+            "Meteora Dynamic Bonding Curve": 4683
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "HoldersRevenue": 151,
+      "Revenue": 89201,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 151,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 451,
+            "Meteora DLMM": 53360,
+            "Meteora DAMM V2": 21712,
+            "Meteora Dynamic Bonding Curve": 13678
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "HoldersRevenue": 431,
+      "Revenue": 112349,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 431,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 701,
+            "Meteora DLMM": 48711,
+            "Meteora DAMM V2": 52249,
+            "Meteora Dynamic Bonding Curve": 10688
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "HoldersRevenue": 242739,
+      "Revenue": 87208,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 242739,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 414,
+            "Meteora DLMM": 51507,
+            "Meteora DAMM V2": 23007,
+            "Meteora Dynamic Bonding Curve": 12280
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "HoldersRevenue": 46185,
+      "Revenue": 114812,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 46185,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 674,
+            "Meteora DLMM": 87999,
+            "Meteora DAMM V2": 19735,
+            "Meteora Dynamic Bonding Curve": 6404
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "HoldersRevenue": 25119,
+      "Revenue": 63971,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 25119,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 421,
+            "Meteora DLMM": 40723,
+            "Meteora DAMM V2": 16490,
+            "Meteora Dynamic Bonding Curve": 6337
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "HoldersRevenue": 51991,
+      "Revenue": 58594,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 51991,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 214,
+            "Meteora DLMM": 35380,
+            "Meteora DAMM V2": 16285,
+            "Meteora Dynamic Bonding Curve": 6715
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "HoldersRevenue": 7629,
+      "Revenue": 47723,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 7629,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 298,
+            "Meteora DLMM": 28132,
+            "Meteora DAMM V2": 12483,
+            "Meteora Dynamic Bonding Curve": 6810
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "HoldersRevenue": 10808,
+      "Revenue": 303627,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 10808,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 444,
+            "Meteora DLMM": 41882,
+            "Meteora DAMM V2": 254887,
+            "Meteora Dynamic Bonding Curve": 6414
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "HoldersRevenue": 3446,
+      "Revenue": 84998,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3446,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 317,
+            "Meteora DLMM": 52553,
+            "Meteora DAMM V2": 25206,
+            "Meteora Dynamic Bonding Curve": 6922
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "HoldersRevenue": 2816,
+      "Revenue": 93159,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 2816,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 371,
+            "Meteora DLMM": 65175,
+            "Meteora DAMM V2": 21433,
+            "Meteora Dynamic Bonding Curve": 6180
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "HoldersRevenue": 3423,
+      "Revenue": 76709,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3423,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 512,
+            "Meteora DLMM": 51422,
+            "Meteora DAMM V2": 20446,
+            "Meteora Dynamic Bonding Curve": 4329
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "HoldersRevenue": 1325,
+      "Revenue": 69301,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1325,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 278,
+            "Meteora DLMM": 44679,
+            "Meteora DAMM V2": 20470,
+            "Meteora Dynamic Bonding Curve": 3874
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "HoldersRevenue": 535,
+      "Revenue": 85942,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 535,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 185,
+            "Meteora DLMM": 46348,
+            "Meteora DAMM V2": 13509,
+            "Meteora Dynamic Bonding Curve": 25900
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "HoldersRevenue": 6009,
+      "Revenue": 76314,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 6009,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 288,
+            "Meteora DLMM": 53435,
+            "Meteora DAMM V2": 16556,
+            "Meteora Dynamic Bonding Curve": 6035
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "HoldersRevenue": 4847,
+      "Revenue": 66812,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 4847,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 279,
+            "Meteora DLMM": 41684,
+            "Meteora DAMM V2": 16284,
+            "Meteora Dynamic Bonding Curve": 8565
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "HoldersRevenue": 19211,
+      "Revenue": 75390,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 19211,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 427,
+            "Meteora DLMM": 49330,
+            "Meteora DAMM V2": 16690,
+            "Meteora Dynamic Bonding Curve": 8943
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "HoldersRevenue": 3553,
+      "Revenue": 122489,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3553,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 231,
+            "Meteora DLMM": 105194,
+            "Meteora DAMM V2": 13181,
+            "Meteora Dynamic Bonding Curve": 3883
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "HoldersRevenue": 12243,
+      "Revenue": 82489,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 12243,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 231,
+            "Meteora DLMM": 66241,
+            "Meteora DAMM V2": 10632,
+            "Meteora Dynamic Bonding Curve": 5385
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "HoldersRevenue": 1736,
+      "Revenue": 73612,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1736,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 256,
+            "Meteora DLMM": 55328,
+            "Meteora DAMM V2": 14011,
+            "Meteora Dynamic Bonding Curve": 4017
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "HoldersRevenue": 536,
+      "Revenue": 55417,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 536,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 629,
+            "Meteora DLMM": 40631,
+            "Meteora DAMM V2": 11545,
+            "Meteora Dynamic Bonding Curve": 2612
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "HoldersRevenue": 447,
+      "Revenue": 40672,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 447,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 256,
+            "Meteora DLMM": 27438,
+            "Meteora DAMM V2": 9884,
+            "Meteora Dynamic Bonding Curve": 3094
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "HoldersRevenue": 909,
+      "Revenue": 69742,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 909,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 450,
+            "Meteora DLMM": 49878,
+            "Meteora DAMM V2": 12207,
+            "Meteora Dynamic Bonding Curve": 7207
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "HoldersRevenue": 442,
+      "Revenue": 63189,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 442,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 244,
+            "Meteora DLMM": 45236,
+            "Meteora DAMM V2": 10877,
+            "Meteora Dynamic Bonding Curve": 6832
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "HoldersRevenue": 44,
+      "Revenue": 106915,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 44,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 538,
+            "Meteora DLMM": 92000,
+            "Meteora DAMM V2": 11885,
+            "Meteora Dynamic Bonding Curve": 2492
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "HoldersRevenue": 667,
+      "Revenue": 106411,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 667,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 342,
+            "Meteora DLMM": 87671,
+            "Meteora DAMM V2": 13677,
+            "Meteora Dynamic Bonding Curve": 4721
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "HoldersRevenue": 18433,
+      "Revenue": 69623,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 18433,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 891,
+            "Meteora DLMM": 50224,
+            "Meteora DAMM V2": 15073,
+            "Meteora Dynamic Bonding Curve": 3435
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-21",
+      "HoldersRevenue": 604,
+      "Revenue": 39852,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 604,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 424,
+            "Meteora DLMM": 23900,
+            "Meteora DAMM V2": 13330,
+            "Meteora Dynamic Bonding Curve": 2198
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "HoldersRevenue": 588,
+      "Revenue": 35363,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 588,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 315,
+            "Meteora DLMM": 20860,
+            "Meteora DAMM V2": 11091,
+            "Meteora Dynamic Bonding Curve": 3097
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "HoldersRevenue": 117,
+      "Revenue": 58475,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 117,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 565,
+            "Meteora DLMM": 41058,
+            "Meteora DAMM V2": 13062,
+            "Meteora Dynamic Bonding Curve": 3790
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "HoldersRevenue": 1786,
+      "Revenue": 44067,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1786,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 862,
+            "Meteora DLMM": 28430,
+            "Meteora DAMM V2": 11977,
+            "Meteora Dynamic Bonding Curve": 2798
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "HoldersRevenue": 209789,
+      "Revenue": 54519,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 209789,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 499,
+            "Meteora DLMM": 40161,
+            "Meteora DAMM V2": 9781,
+            "Meteora Dynamic Bonding Curve": 4078
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "HoldersRevenue": 43180,
+      "Revenue": 36381,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 43180,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 534,
+            "Meteora DLMM": 21273,
+            "Meteora DAMM V2": 12660,
+            "Meteora Dynamic Bonding Curve": 1914
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "HoldersRevenue": 7251,
+      "Revenue": 32928,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 7251,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 254,
+            "Meteora DLMM": 20270,
+            "Meteora DAMM V2": 10593,
+            "Meteora Dynamic Bonding Curve": 1811
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "HoldersRevenue": 7672,
+      "Revenue": 30171,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 7672,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 201,
+            "Meteora DLMM": 17704,
+            "Meteora DAMM V2": 9470,
+            "Meteora Dynamic Bonding Curve": 2796
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "HoldersRevenue": 1227,
+      "Revenue": 34996,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1227,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 226,
+            "Meteora DLMM": 19033,
+            "Meteora DAMM V2": 14124,
+            "Meteora Dynamic Bonding Curve": 1613
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "HoldersRevenue": 15709,
+      "Revenue": 41308,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 15709,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 264,
+            "Meteora DLMM": 26010,
+            "Meteora DAMM V2": 13144,
+            "Meteora Dynamic Bonding Curve": 1890
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "HoldersRevenue": 1277,
+      "Revenue": 50316,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1277,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 440,
+            "Meteora DLMM": 34398,
+            "Meteora DAMM V2": 10823,
+            "Meteora Dynamic Bonding Curve": 4655
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "HoldersRevenue": 9848,
+      "Revenue": 60088,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 9848,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 328,
+            "Meteora DLMM": 41810,
+            "Meteora DAMM V2": 15778,
+            "Meteora Dynamic Bonding Curve": 2172
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "HoldersRevenue": 3203,
+      "Revenue": 92332,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3203,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 944,
+            "Meteora DLMM": 53101,
+            "Meteora DAMM V2": 30272,
+            "Meteora Dynamic Bonding Curve": 8015
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "HoldersRevenue": 3313,
+      "Revenue": 62570,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 3313,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 1178,
+            "Meteora DLMM": 44439,
+            "Meteora DAMM V2": 13408,
+            "Meteora Dynamic Bonding Curve": 3545
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "HoldersRevenue": 19666,
+      "Revenue": 52659,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 19666,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 655,
+            "Meteora DLMM": 35904,
+            "Meteora DAMM V2": 10808,
+            "Meteora Dynamic Bonding Curve": 5292
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "HoldersRevenue": 1447,
+      "Revenue": 33483,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1447,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 347,
+            "Meteora DLMM": 20878,
+            "Meteora DAMM V2": 10326,
+            "Meteora Dynamic Bonding Curve": 1932
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "HoldersRevenue": 2481,
+      "Revenue": 40358,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 2481,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 430,
+            "Meteora DLMM": 23955,
+            "Meteora DAMM V2": 11530,
+            "Meteora Dynamic Bonding Curve": 4443
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "HoldersRevenue": 4763,
+      "Revenue": 37609,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 4763,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 621,
+            "Meteora DLMM": 20871,
+            "Meteora DAMM V2": 12910,
+            "Meteora Dynamic Bonding Curve": 3207
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "HoldersRevenue": 818,
+      "Revenue": 36609,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 818,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 337,
+            "Meteora DLMM": 23290,
+            "Meteora DAMM V2": 8129,
+            "Meteora Dynamic Bonding Curve": 4853
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "HoldersRevenue": 1780,
+      "Revenue": 42298,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 1780,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 422,
+            "Meteora DLMM": 26555,
+            "Meteora DAMM V2": 12045,
+            "Meteora Dynamic Bonding Curve": 3276
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "HoldersRevenue": 189,
+      "Revenue": 47860,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 189,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 554,
+            "Meteora DLMM": 31417,
+            "Meteora DAMM V2": 10778,
+            "Meteora Dynamic Bonding Curve": 5111
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "HoldersRevenue": 314,
+      "Revenue": 33896,
+      "detail": {
+        "HoldersRevenue": {
+          "Solana": {
+            "Meteora DLMM": 314,
+            "Meteora DAMM V2": 0,
+            "Meteora Dynamic Bonding Curve": 0
+          }
+        },
+        "Revenue": {
+          "Solana": {
+            "Meteora DAMM V1": 273,
+            "Meteora DLMM": 21519,
+            "Meteora DAMM V2": 9124,
+            "Meteora Dynamic Bonding Curve": 2980
+          }
+        }
+      }
+    }
+  ],
+  "totaux_mensuels": {
+    "2025-12": {
+      "HoldersRevenue": 1456544,
+      "Revenue": 140497
+    },
+    "2026-03": {
+      "HoldersRevenue": 940043,
+      "Revenue": 50295
+    },
+    "2026-05": {
+      "HoldersRevenue": 50456,
+      "Revenue": 68351
+    },
+    "2026-09": {
+      "HoldersRevenue": 794700,
+      "Revenue": 4930147
+    },
+    "2026-10": {
+      "HoldersRevenue": 499904,
+      "Revenue": 4139824
+    },
+    "2026-11": {
+      "HoldersRevenue": 386982,
+      "Revenue": 2178594
+    },
+    "2026-12": {
+      "HoldersRevenue": 49099,
+      "Revenue": 590078
+    }
+  }
+}
