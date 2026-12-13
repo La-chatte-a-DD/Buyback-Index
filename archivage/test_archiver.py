@@ -10,6 +10,11 @@ from urllib.error import HTTPError
 import archiver
 
 
+def compte(owner, mint="test"):
+    info = {"owner": owner, "mint": mint, "tokenAmount": {"amount": "456", "decimals": 9}}
+    return {"data": {"parsed": {"info": info}}}
+
+
 class TestArchive(unittest.TestCase):
     def setUp(self):
         pause = patch("archiver.time.sleep")
@@ -41,11 +46,12 @@ class TestArchive(unittest.TestCase):
             if methode == "eth_call":
                 raise OSError("RPC indisponible")
             if methode == "getTokenSupply":
+                reponse.mint = params[0]
                 return {"value": {"amount": "9999999999999999999", "decimals": 9}}
             if methode == "getTokenLargestAccounts":
                 return {"value": [{"address": str(i), "amount": "123", "decimals": 9}
                                   for i in range(20)]}
-            return {"value": [{"data": {"parsed": {"info": {"owner": a}}}} for a in params[0]]}
+            return {"value": [compte(a, reponse.mint) for a in params[0]]}
 
         rpc.side_effect = reponse
         ouvrir.side_effect = [
@@ -89,32 +95,66 @@ class TestArchive(unittest.TestCase):
         self.assertEqual(self.pause.call_args_list, [call(5), call(15)])
         self.assertEqual(fiche["tokenDetails"]["erreur"], "3 essais - OSError : trois")
 
-    @patch("archiver.sys.stderr", new_callable=io.StringIO)
     @patch("archiver.rpc")
-    def test_secours_solana(self, rpc, journal):
-        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}},
-                           OSError(), OSError(), OSError(), {"value": []}]
+    def test_top20_solana(self, rpc):
+        adresses = [str(i) for i in range(20)]
+        rpc.side_effect = [{"value": {"amount": "10000", "decimals": 9}},
+                           {"value": [{"address": a, "amount": "123"} for a in adresses]},
+                           {"value": [compte(a) for a in adresses]}]
         fiche = {"contrat": "test"}
         archiver.solana(fiche)
         lecture = fiche["getTokenLargestAccounts"]
-        self.assertEqual(lecture["url"], "https://solana-rpc.publicnode.com")
-        self.assertEqual(lecture["comptes"], [])
-        self.assertNotIn("erreur", lecture)
+        self.assertEqual(lecture["url"], archiver.UNIBLOCK)
+        self.assertEqual(rpc.call_args_list, [
+            call(archiver.SOL, "getTokenSupply", ["test"]),
+            call(archiver.UNIBLOCK, "getTokenLargestAccounts", ["test"]),
+            call(archiver.SOL, "getMultipleAccounts", [adresses, {"encoding": "jsonParsed"}])])
+        self.assertEqual(lecture["comptes"], [
+            {"address": a, "owner": a, "mint": "test", "amount": "456",
+             "amount_liste": "123", "decimals": 9} for a in adresses])
+
+    @patch("archiver.sys.stderr", new_callable=io.StringIO)
+    @patch("archiver.rpc")
+    def test_secours_et_mint_different(self, rpc, journal):
+        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}},
+                           {"value": [{"address": a, "amount": "1"} for a in "ab"]},
+                           OSError(), OSError(), OSError(),
+                           {"value": [compte("a", "autre"), compte("b")]}]
+        fiche = {"contrat": "test"}
+        archiver.solana(fiche)
+        self.assertEqual(fiche["getMultipleAccounts"]["url"], archiver.SOL_SECOURS)
+        premier, second = fiche["getTokenLargestAccounts"]["comptes"]
+        self.assertIn("Mint différent", premier["erreur"])
+        self.assertNotIn("erreur", second)
+        self.assertEqual(second["amount"], "456")
+
+    @patch("archiver.sys.stderr", new_callable=io.StringIO)
+    @patch("archiver.rpc")
+    def test_echec_uniblock(self, rpc, journal):
+        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}},
+                           HTTPError("url", 429, "Too Many Requests", {}, None),
+                           OSError(), OSError("indisponible")]
+        fiche = {"contrat": "test"}
+        archiver.solana(fiche)
+        self.assertEqual(fiche["getTokenSupply"]["amount"], "10")
+        self.assertEqual(fiche["getTokenLargestAccounts"]["erreur"],
+                         "3 essais - OSError : indisponible")
         self.assertEqual(rpc.call_args_list[1:],
-                         [call(archiver.SOL, "getTokenLargestAccounts", ["test"])] * 3 +
-                         [call(lecture["url"], "getTokenLargestAccounts", ["test"])])
-        self.assertEqual(self.pause.call_args_list.count(call(1)), 5)
+                         [call(archiver.UNIBLOCK, "getTokenLargestAccounts", ["test"])] * 3)
+        self.assertEqual(self.pause.call_args_list,
+                         [call(1), call(6), call(30), call(6), call(15), call(6)])
 
     @patch("archiver.sys.stderr", new_callable=io.StringIO)
     @patch("archiver.rpc")
     def test_deux_noeuds_limites(self, rpc, journal):
-        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}}] + [
+        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}},
+                           {"value": [{"address": "a", "amount": "1"}]}] + [
             HTTPError("url", 429, "Too Many Requests", {}, io.BytesIO(str(i).encode()))
             for i in range(1, 7)
         ]
         fiche = {"contrat": "test"}
         archiver.solana(fiche)
-        lecture = fiche["getTokenLargestAccounts"]
+        lecture = fiche["getMultipleAccounts"]
         self.assertEqual(lecture["url"], archiver.SOL_SECOURS)
         self.assertIn("Too Many Requests 6 (6 essais au total)", lecture["erreur"])
         self.assertNotIn("Too Many Requests 3", lecture["erreur"])
