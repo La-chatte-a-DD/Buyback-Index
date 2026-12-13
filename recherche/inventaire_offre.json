@@ -1,5 +1,5 @@
 {
-  "date_calcul": "2026-12-13T13:28:57.361108+00:00",
+  "date_calcul": "2026-12-13T17:56:28.452822+00:00",
   "projets": [
     {
       "nom": "Hyperliquid",
@@ -7,9 +7,9 @@
       "gecko_id": "hyperliquid",
       "chaine": "hyperliquid",
       "multichaine": false,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "998565960.0079181194",
+      "ecart_pct": 5.147553684372959,
       "url": "https://api.coingecko.com/api/v3/coins/hyperliquid?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 237549180.73133016,
       "total_supply": 949680639.2713301,
@@ -19,7 +19,41 @@
       },
       "contrat": "0x0d01dc56dcaaca66ad901c959b4011ec",
       "rpc": "https://api.hyperliquid.xyz/info",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "tokenId": "0x0d01dc56dcaaca66ad901c959b4011ec",
+      "tokenDetails": {
+        "name": "HYPE",
+        "maxSupply": "1000000000.0",
+        "totalSupply": "998565960.0079181194",
+        "circulatingSupply": "300610822.9269722104",
+        "szDecimals": 2,
+        "weiDecimals": 8,
+        "midPx": "61.396",
+        "markPx": "61.393",
+        "prevDayPx": "59.43",
+        "deployer": null,
+        "deployGas": "0.0",
+        "deployTime": "2024-11-29T06:45:52.532",
+        "seededUsdc": "0.0",
+        "nonCirculatingUserBalances": [
+          [
+            "0x43e9abea1910387c4292bca4b94de81462f8a251",
+            "238557826.4914810359"
+          ],
+          [
+            "0xfefefefefefefefefefefefefefefefefefefefe",
+            "50248844.2247392312"
+          ],
+          [
+            "0x0000000000000000000000000000000000000000",
+            "1673.78676325"
+          ],
+          [
+            "0x000000000000000000000000000000000000dead",
+            "3.04648244"
+          ]
+        ],
+        "futureEmissions": "409146789.5314798355"
+      }
     },
     {
       "nom": "Pump.fun",
@@ -27,19 +61,18 @@
       "gecko_id": "pump-fun",
       "chaine": "solana",
       "multichaine": false,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "817186216115.041744",
+      "ecart_pct": -0.002041751953310325,
       "url": "https://api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 349358393773.55164,
-      "total_supply": 817217918692.2635,
+      "circulating_supply": 349343376452.5311,
+      "total_supply": 817202901371.243,
       "max_supply": 1000000000000.0,
       "platforms": {
         "solana": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"
       },
       "contrat": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "Lighter",
@@ -67,9 +100,9 @@
       "gecko_id": "jupiter-exchange-solana",
       "chaine": "solana",
       "multichaine": true,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "6861485326.006475",
+      "ecart_pct": -1.2710216337704879e-06,
       "url": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 3319369204.37,
       "total_supply": 6861485413.217439,
@@ -79,8 +112,7 @@
         "unichain": "0xbe51a5e8fa434f09663e8fb4cce79d0b2381afad"
       },
       "contrat": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "Aave",
@@ -92,7 +124,7 @@
       "offre_onchain": "16000000.000000000000000000",
       "ecart_pct": 0.0,
       "url": "https://api.coingecko.com/api/v3/coins/aave?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 15446330.389014784,
+      "circulating_supply": 15446341.183395153,
       "total_supply": 16000000.0,
       "max_supply": 16000000.0,
       "platforms": {
@@ -126,7 +158,7 @@
       "ecart_pct": "à vérifier",
       "url": "https://api.coingecko.com/api/v3/coins/gmx?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 10753644.00892094,
-      "total_supply": 10753644.00892094,
+      "total_supply": 10753673.68194429,
       "max_supply": 13250000.0,
       "platforms": {
         "arbitrum-one": "0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a",
@@ -146,7 +178,7 @@
       "offre_onchain": "23444661704.605966560979671451",
       "ecart_pct": -1.466867115371e-14,
       "url": "https://api.coingecko.com/api/v3/coins/sky?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 23247884310.896492,
+      "circulating_supply": 23247503223.52843,
       "total_supply": 23444661704.60597,
       "max_supply": 23462665147.3,
       "platforms": {
@@ -162,19 +194,18 @@
       "gecko_id": "ore",
       "chaine": "solana",
       "multichaine": false,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "529925.83389602616",
+      "ecart_pct": 0.0013047444644101016,
       "url": "https://api.coingecko.com/api/v3/coins/ore?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 529829.4634069041,
-      "total_supply": 529829.4634069041,
+      "circulating_supply": 529882.3435055761,
+      "total_supply": 529918.9198082541,
       "max_supply": 3000000.0,
       "platforms": {
         "solana": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp"
       },
       "contrat": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "World Liberty Financial",
@@ -259,7 +290,7 @@
       "offre_onchain": "introuvable",
       "ecart_pct": "à vérifier",
       "url": "https://api.coingecko.com/api/v3/coins/pancakeswap-token?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 365065918.5729976,
+      "circulating_supply": 365066037.3948224,
       "total_supply": 376388414.76971275,
       "max_supply": 400000000.0,
       "platforms": {
@@ -308,8 +339,8 @@
       "offre_onchain": "introuvable",
       "ecart_pct": "à vérifier",
       "url": "https://api.coingecko.com/api/v3/coins/near?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 1314265441.0,
-      "total_supply": 1314265456.0,
+      "circulating_supply": 1314265295.0,
+      "total_supply": 1314265293.0,
       "max_supply": "introuvable",
       "platforms": {
         "": ""
@@ -433,7 +464,7 @@
       "offre_onchain": "introuvable",
       "ecart_pct": "à vérifier",
       "url": "https://api.coingecko.com/api/v3/coins/aero?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 797532025.2166486,
+      "circulating_supply": 797495659.3729823,
       "total_supply": 2135578125.0,
       "max_supply": "introuvable",
       "platforms": {
@@ -450,11 +481,11 @@
       "chaine": "ethereum",
       "multichaine": true,
       "statut": "ok",
-      "offre_onchain": "2441992887.081611339606958559",
-      "ecart_pct": 6.911765639731566e-05,
+      "offre_onchain": "2441995751.256798689278070904",
+      "ecart_pct": 7.563206291044002e-05,
       "url": "https://api.coingecko.com/api/v3/coins/curve-dao-token?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 1594460164.0,
-      "total_supply": 2441991199.234525,
+      "circulating_supply": 1594462870.0,
+      "total_supply": 2441993904.3264327,
       "max_supply": 3030303031.0,
       "platforms": {
         "ethereum": "0xd533a949740bb3306d119cc777fa900ba034cd52",
@@ -502,8 +533,8 @@
       "offre_onchain": "introuvable",
       "ecart_pct": "à vérifier",
       "url": "https://api.coingecko.com/api/v3/coins/venice-token?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 49444252.75477919,
-      "total_supply": 81345051.74517034,
+      "circulating_supply": 49444872.35763078,
+      "total_supply": 81345732.38305889,
       "max_supply": "introuvable",
       "platforms": {
         "base": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf"
@@ -518,19 +549,18 @@
       "gecko_id": "raydium",
       "chaine": "solana",
       "multichaine": false,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "554997242.414787",
+      "ecart_pct": 0.0,
       "url": "https://api.coingecko.com/api/v3/coins/raydium?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 270088442.858644,
-      "total_supply": 554997242.491426,
+      "total_supply": 554997242.414787,
       "max_supply": 555000000.0,
       "platforms": {
         "solana": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
       },
       "contrat": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "Pyth Network",
@@ -538,11 +568,11 @@
       "gecko_id": "pyth-network",
       "chaine": "solana",
       "multichaine": true,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "9999957718.034630",
+      "ecart_pct": -0.0004228196537,
       "url": "https://api.coingecko.com/api/v3/coins/pyth-network?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 7874957718.034632,
+      "circulating_supply": 7874957718.03463,
       "total_supply": 10000000000.0,
       "max_supply": 10000000000.0,
       "platforms": {
@@ -551,8 +581,7 @@
         "manta-pacific": "0x90e95735378a31bfad2dcd87128fbb80ffeb6917"
       },
       "contrat": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "Geodnet",
@@ -602,8 +631,8 @@
       "chaine": "ethereum",
       "multichaine": true,
       "statut": "ok",
-      "offre_onchain": "1188833110.308218000000000000",
-      "ecart_pct": -20.744459312785466,
+      "offre_onchain": "1188833827.478218000000000000",
+      "ecart_pct": -20.744411501452134,
       "url": "https://api.coingecko.com/api/v3/coins/derive?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 1063275552.6008539,
       "total_supply": 1500000000.0,
@@ -625,9 +654,9 @@
       "gecko_id": "debridge",
       "chaine": "solana",
       "multichaine": false,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "9999944845.254280",
+      "ecart_pct": -0.0005515474572,
       "url": "https://api.coingecko.com/api/v3/coins/debridge?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 6532335749.0,
       "total_supply": 10000000000.0,
@@ -636,8 +665,7 @@
         "solana": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5"
       },
       "contrat": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "Meteora",
@@ -645,19 +673,18 @@
       "gecko_id": "meteora",
       "chaine": "solana",
       "multichaine": false,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "997722748.118206",
+      "ecart_pct": -1.764017111285882e-11,
       "url": "https://api.coingecko.com/api/v3/coins/meteora?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 572700678.260134,
-      "total_supply": 997722748.132092,
+      "total_supply": 997722748.118382,
       "max_supply": 1000000000.0,
       "platforms": {
         "solana": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL"
       },
       "contrat": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "Spark",
@@ -688,7 +715,7 @@
       "offre_onchain": "281527448.458531430459890761",
       "ecart_pct": -3.38869594821e-15,
       "url": "https://api.coingecko.com/api/v3/coins/pendle?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 174175643.50088978,
+      "circulating_supply": 174175668.54347146,
       "total_supply": 281527448.45853144,
       "max_supply": "introuvable",
       "platforms": {
@@ -712,19 +739,18 @@
       "gecko_id": "collector-crypt",
       "chaine": "solana",
       "multichaine": false,
-      "statut": "échec",
-      "offre_onchain": "introuvable",
-      "ecart_pct": "à vérifier",
+      "statut": "ok",
+      "offre_onchain": "1971164442.380544",
+      "ecart_pct": -8.437809463465868e-08,
       "url": "https://api.coingecko.com/api/v3/coins/collector-crypt?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 896453604.87343,
-      "total_supply": 1971164444.043776,
+      "circulating_supply": 896453604.8734291,
+      "total_supply": 1971164444.043775,
       "max_supply": 2000000000.0,
       "platforms": {
         "solana": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp"
       },
       "contrat": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
-      "rpc": "https://api.mainnet-beta.solana.com",
-      "erreur": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+      "rpc": "https://api.mainnet-beta.solana.com"
     },
     {
       "nom": "LayerZero",
@@ -733,8 +759,8 @@
       "chaine": "ethereum",
       "multichaine": true,
       "statut": "ok",
-      "offre_onchain": "725047182.163342000000000000",
-      "ecart_pct": -27.4952817836658,
+      "offre_onchain": "725047197.867881000000000000",
+      "ecart_pct": -27.4952802132119,
       "url": "https://api.coingecko.com/api/v3/coins/layerzero?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
       "circulating_supply": 655416178.3426692,
       "total_supply": 1000000000.0,
@@ -825,9 +851,9 @@
       "offre_onchain": "introuvable",
       "ecart_pct": "à vérifier",
       "url": "https://api.coingecko.com/api/v3/coins/thorchain?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
-      "circulating_supply": 328651201.0,
-      "total_supply": 353751877.0,
-      "max_supply": 353751824.0,
+      "circulating_supply": 328650276.0,
+      "total_supply": 353751205.0,
+      "max_supply": 353751206.0,
       "platforms": {
         "thorchain": ""
       },
