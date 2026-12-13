@@ -1,35 +1,53 @@
 {
   "hyperliquid": {
-    "retenu_365j": null,
-    "retenu_90j": null,
-    "retenu_30j": null,
-    "exclu_365j": null,
+    "retenu_365j": 721904233.0,
+    "retenu_90j": 257549011.0,
+    "retenu_30j": 97350687.0,
+    "exclu_365j": 0,
     "raison_exclusion": null,
-    "sources": []
+    "statut": "provisoire : mécanisme vérifié (Assistance Fund, adresse système 0xfefefefefefefefefefefefefefefefefefefefe sans clé privée, HYPE reconnus brûlés par vote des validateurs, 85 % pour, décembre 2025) ; montants = Holders Revenue DefiLlama ; contrôle on-chain du solde de l'adresse à faire",
+    "sources": [
+      "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/",
+      "https://www.theblock.co/news/defi/2025-12-17-hyper-foundation-proposes-removing-1-billion-hype-tokens-from-circulating-supply-by-zeroing-out-hyperliquids-assistance-fund-383091"
+    ]
   },
   "uniswap": {
-    "retenu_365j": null,
-    "retenu_90j": null,
-    "retenu_30j": null,
-    "exclu_365j": null,
-    "raison_exclusion": null,
-    "sources": []
+    "retenu_365j": 71159833.0,
+    "retenu_90j": 25492586.0,
+    "retenu_30j": 7302647.0,
+    "exclu_365j": 596000000,
+    "raison_exclusion": "Burn unique de 100 M UNI de la trésorerie le 27/12/2025 (valeur d'environ 596 M$ au moment du burn) : compensation rétroactive, non payée par les revenus de la période",
+    "statut": "provisoire : mécanisme vérifié (frais envoyés au TokenJar, UNI brûlés via Firepit vers 0x000000000000000000000000000000000000dEaD) ; montants = Holders Revenue DefiLlama ; contrôle on-chain des burns à faire",
+    "sources": [
+      "https://www.theblock.co/post/383742",
+      "https://finance.yahoo.com/news/uniswap-triggers-deflationary-loop-600-140000175.html",
+      "https://crypto.news/uniswap-fee-switch-defi-governance-2/"
+    ]
   },
   "pump-fun": {
-    "retenu_365j": null,
-    "retenu_90j": null,
-    "retenu_30j": null,
+    "retenu_365j": 275069271.0,
+    "retenu_90j": 66357311.0,
+    "retenu_30j": 14914819.0,
     "exclu_365j": null,
-    "raison_exclusion": null,
-    "sources": []
+    "raison_exclusion": "Le burn du 28/04/2026 (environ 370 M$, 36 % de la circulation) inclut aussi des PUMP rachetés entre juillet et le 13/12/2025, payés par des revenus hors période : exclus, montant exact à calculer",
+    "statut": "provisoire : rachats gardés en trésorerie jusqu'au 28/04/2026, puis tous brûlés ; depuis, 50 % du revenu net rachète et brûle automatiquement pendant un an ; règle appliquée : rachat compté à sa date d'achat une fois brûlé ; montants = Holders Revenue DefiLlama ; contrôle on-chain sur Solana à faire",
+    "sources": [
+      "https://www.coindesk.com/markets/2026/04/29/pump-fun-burns-36-of-pump-supply-in-usd370-million-wipe-locks-50-revenue-into-ongoing-buybacks",
+      "https://www.theblock.co/news/ecosystems/2026-04-28-pump-fun-burns-370-million-pump-399288"
+    ]
   },
   "thorchain": {
-    "retenu_365j": null,
-    "retenu_90j": null,
-    "retenu_30j": null,
+    "retenu_365j": 540716.1,
+    "retenu_90j": 109990.4,
+    "retenu_30j": 50913.0,
     "exclu_365j": null,
-    "raison_exclusion": null,
-    "sources": []
+    "raison_exclusion": "Burn unique d'environ 64 M RUNE de la réserve en avril 2026 (v3.17), non payé par les revenus : exclu, valeur à calculer. La part des revenus versée aux stakers de TCY (autre token) n'est pas comptée pour RUNE",
+    "statut": "provisoire : burn de 5 % des frais de swap, puis 1 % depuis le 12/09/2026 (méthodologie DefiLlama) ; montants = Holders Revenue DefiLlama (thorchain-dex) ; contenu exact du Revenue DefiLlama à vérifier",
+    "sources": [
+      "https://defillama.com/protocol/thorchain-dex",
+      "https://blog.thorchain.org/state-of-the-network-april",
+      "https://blog.thorchain.org/thorchain-quarterly-report-q2-2026"
+    ]
   },
   "meteora": {
     "retenu_365j": null,
@@ -37,6 +55,11 @@
     "retenu_30j": null,
     "exclu_365j": null,
     "raison_exclusion": null,
-    "sources": []
+    "statut": "à compléter : les distributions USDC aux stakers (Referral Staking, cycles mensuels depuis le 21/07/2026) comptent ; les MET rachetés et gardés dans un wallet ne comptent pas. Le Holders Revenue DefiLlama (4,18 M$ sur 365 j) est trop élevé pour les seules distributions depuis juillet : détail jour par jour nécessaire",
+    "sources": [
+      "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1",
+      "https://solanacompass.com/news/meteora-posts-54b-in-august-volume-biggest-monthly-jump-since-january",
+      "https://cryptobriefing.com/met-token-buyback-value-growth"
+    ]
   }
 }
