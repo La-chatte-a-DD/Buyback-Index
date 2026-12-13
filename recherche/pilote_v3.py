@@ -85,7 +85,7 @@ def llama(slug, fin, anomalies):
 
 def circulation(ident, fin, anomalies):
     url = (f"https://api.coingecko.com/api/v3/coins/{ident}/market_chart"
-           "?vs_currency=usd&days=366&interval=daily")
+           "?vs_currency=usd&days=365&interval=daily")
     label = f"{ident} / CoinGecko"
     data = obtenir(url, label, anomalies, gecko=True)
     prix = serie(data.get("prices", []), 1000)
@@ -93,17 +93,27 @@ def circulation(ident, fin, anomalies):
     debut = fin - 365 * JOUR
     offre = {j: caps[j] / p for j, p in prix.items()
              if debut <= j <= fin and p > 0 and caps.get(j, 0) > 0}
-    for j in (debut, fin):
-        if j not in offre:
-            anomalies.append(f"{label} — circulation absente le {j}")
-    for j in sorted(offre):
-        if j - JOUR in offre:
-            avant = offre[j - JOUR]
-            if abs(offre[j] - avant) > 0.2 * avant:
-                anomalies.append(f"{label} — variation supérieure à 20 % le {j}")
+    debut = next((debut + i * JOUR for i in range(4) if debut + i * JOUR in offre), None)
+    if debut is None:
+        anomalies.append(f"{label} — circulation initiale introuvable jusqu’à J+3")
+    if fin not in offre:
+        anomalies.append(f"{label} — circulation absente le {fin}")
     return {"url": url, "circulation_debut": offre.get(debut),
+            "date_debut_utilisee": str(debut) if debut else "introuvable",
+            "alertes": alertes(offre),
             "circulation_fin": offre.get(fin), "jours_manquants": 366 - len(offre),
             "facteur_dilution": dilution(offre.get(debut), offre.get(fin))}
+
+
+def alertes(offre):
+    resultat = []
+    for jour, apres in sorted(offre.items()):
+        for n, seuil in ((1, 3), (7, 5), (30, 10)):
+            avant = offre.get(jour - n * JOUR)
+            if avant and abs(apres - avant) * 100 > seuil * avant:
+                resultat.append({"date": str(jour), "jours": n, "avant": avant,
+                                 "apres": apres, "variation_pct": (apres - avant) * 100 / avant})
+    return resultat
 
 
 def calculs(mesures, retenu, facteur):
@@ -113,6 +123,8 @@ def calculs(mesures, retenu, facteur):
         revenu = mesures["Revenue"][cle]
         hr = mesures["HoldersRevenue"][cle]
         denom = None if revenu["jours_manquants"] else revenu["somme"]
+        frais = mesures["Fees"][cle]
+        resultat[f"part_frais_{cle}"] = taux(denom, None if frais["jours_manquants"] else frais["somme"])
         montant = None if hr["jours_manquants"] else hr["somme"]
         resultat[f"taux_HR_{cle}"] = taux(montant, denom)
         resultat[f"taux_retenu_{cle}"] = taux(retenu[f"retenu_{cle}"], denom, True)
@@ -152,16 +164,17 @@ def markdown(rapport):
     for ident, p in rapport["projets"].items():
         c = p["coingecko"]
         lignes.extend([f"## {p['nom']}", "",
-                       f"Circulation — {afficher(c['circulation_debut'])} → "
+                       f"Circulation ({c['date_debut_utilisee']}) — {afficher(c['circulation_debut'])} → "
                        f"{afficher(c['circulation_fin'])} · Dilution — {afficher(c['facteur_dilution'])}",
-                       "", "| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Taux HR | Retenu ($) | Taux retenu |",
-                       "|---|---:|---:|---:|---:|---:|---:|---:|"])
+                       "", "| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |",
+                       "|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
         for slug, mesures in p["defillama"].items():
             stats = p if slug == p["slug"] else p["calculs_parent"]
             for n in DUREES:
                 cle = f"{n}j"
                 valeurs = [afficher(mesures[m][cle]["somme"]) for m in MESURES]
-                valeurs.extend([afficher(stats[f"taux_HR_{cle}"], True),
+                valeurs.extend([afficher(stats[f"part_frais_{cle}"], True),
+                                afficher(stats[f"taux_HR_{cle}"], True),
                                 afficher(p["retenu"][f"retenu_{cle}"]) if slug == p["slug"] else "—",
                                 afficher(stats.get(f"taux_retenu_{cle}"), True)])
                 periode = "30 (actuel)" if n == 30 else str(n)
@@ -179,6 +192,13 @@ def markdown(rapport):
     lignes.append("")
     for comparaison, nombre in rapport["changements"].items():
         lignes.append(f"- Changements de rang {comparaison} — {nombre}")
+    lignes.extend(["", "## Alertes de circulation", "",
+                   "| Projet | Date UTC | Fenêtre | Avant | Après | Variation |",
+                   "|---|---|---:|---:|---:|---:|"])
+    for p in rapport["projets"].values():
+        for a in p["coingecko"]["alertes"]:
+            lignes.append(f"| {p['nom']} | {a['date']} | {a['jours']} j | "
+                          f"{a['avant']:,.2f} | {a['apres']:,.2f} | {a['variation_pct']:+.2f} % |")
     lignes.extend(["", "## Anomalies", ""])
     lignes.extend(f"- {a}" for a in rapport["anomalies"])
     return "\n".join(lignes) + "\n"
@@ -202,8 +222,6 @@ def main():
     chemin = ICI / "pilote_v3_retenu.json"
     vide = {"retenu_365j": None, "retenu_90j": None, "retenu_30j": None,
             "exclu_365j": None, "raison_exclusion": None, "sources": []}
-    if not chemin.exists():
-        ecrire(chemin, dict.fromkeys(IDS, vide), "x")
     retenus = lire(chemin)
     projets = {}
     anomalies = []
@@ -224,7 +242,7 @@ def main():
         if ident == "thorchain":
             parent = calculs(mesures["thorchain"], vide, facteur)
             projets[ident]["calculs_parent"] = {
-                k: v for k, v in parent.items() if k.startswith("taux_HR") or k == "score_E2_brut"}
+                k: v for k, v in parent.items() if k.startswith(("taux_HR", "part_frais")) or k == "score_E2_brut"}
     rangs, changements = classement(projets)
     rapport = {"date_calcul": instant.isoformat(), "date_fin": fin.isoformat(),
                "date_debut_circulation": (fin - 365 * JOUR).isoformat(),
