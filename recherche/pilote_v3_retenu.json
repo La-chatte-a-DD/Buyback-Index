@@ -50,16 +50,18 @@
     ]
   },
   "meteora": {
-    "retenu_365j": null,
-    "retenu_90j": null,
-    "retenu_30j": null,
-    "exclu_365j": null,
-    "raison_exclusion": null,
-    "statut": "à compléter : les distributions USDC aux stakers (Referral Staking, cycles mensuels depuis le 21/07/2026) comptent ; les MET rachetés et gardés dans un wallet ne comptent pas. Le Holders Revenue DefiLlama (4,18 M$ sur 365 j) est trop élevé pour les seules distributions depuis juillet : détail jour par jour nécessaire",
+    "retenu_365j": 1730685.0,
+    "retenu_90j": 1527207.0,
+    "retenu_30j": 360236.0,
+    "exclu_365j": 2447043.0,
+    "raison_exclusion": "Rachats de MET financés par la Dynamic Bonding Curve (16/12/2025 : 1 456 544 $ ; 31/03/2026 : 940 043 $ ; 14/05/2026 : 50 456 $), comptés en Holders Revenue par DefiLlama mais gardés dans le wallet de rachat, sans burn démontré",
+    "statut": "provisoire : retenu = Holders Revenue DefiLlama de Meteora DLMM, c'est-à-dire les USDC de la Referral Staking réclamés par les stakers et parrains de MET (comptés le jour de la réclamation, depuis le 10/09/2026) ; à vérifier : part éventuelle versée aux LP parrainés non stakers, et si le Revenue DefiLlama est déjà diminué de ces versements",
     "sources": [
-      "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1",
-      "https://solanacompass.com/news/meteora-posts-54b-in-august-volume-biggest-monthly-jump-since-january",
-      "https://cryptobriefing.com/met-token-buyback-value-growth"
+      "https://defillama.com/protocol/meteora-dlmm",
+      "https://defillama.com/protocol/meteora-dynamic-bonding-curve",
+      "https://github.com/DefiLlama/dimension-adapters/pull/10011",
+      "https://www.cryptotimes.io/2025/12/11/solana-based-dex-aggregator-meteora-unveils-10m-token-buyback/",
+      "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1"
     ]
   }
 }
