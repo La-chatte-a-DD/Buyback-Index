@@ -46,3 +46,27 @@ class TestPilote(unittest.TestCase):
         self.assertEqual(ouvrir.call_count, 4)
         self.assertEqual(pause.call_count, 3)
         pause.assert_called_with(60)
+
+    def test_alerte_jour(self):
+        debut = date(2026, 1, 1)
+        for valeur in (104, 96):
+            alertes = p.alertes({debut: 100, debut + p.JOUR: valeur})
+            self.assertEqual([a["jours"] for a in alertes], [1])
+            self.assertEqual(alertes[0]["variation_pct"], valeur - 100)
+
+    def test_alerte_mois(self):
+        offre = {date(2026, 1, 1) + i * p.JOUR: 100 * 1.004 ** i for i in range(31)}
+        self.assertEqual([a["jours"] for a in p.alertes(offre)], [30])
+
+    @patch("pilote_v3.obtenir")
+    def test_remplacement(self, obtenir):
+        fin = date(2026, 1, 1)
+        for decalage in (1, 2, 3, 4):
+            debut = fin - (365 - decalage) * p.JOUR
+            jours = [debut, debut + p.JOUR, fin]
+            ts = [(j - date(1970, 1, 1)).days * 86400000 for j in jours]
+            obtenir.return_value = {"prices": [(t, 1) for t in ts],
+                                    "market_caps": list(zip(ts, (100, 110, 125)))}
+            c = p.circulation("test", fin, [])
+            self.assertEqual(c["date_debut_utilisee"], str(debut) if decalage <= 3 else "introuvable")
+            self.assertEqual(c["facteur_dilution"], 0.8 if decalage <= 3 else p.NC)
