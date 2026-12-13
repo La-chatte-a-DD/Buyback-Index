@@ -2,6 +2,8 @@
 import argparse
 import json
 import sys
+import time
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -9,6 +11,8 @@ from urllib.request import Request, urlopen
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from recherche.inventaire_offre import EVM, HL, SOL, rpc
+
+SOL_SECOURS = 'https://solana-rpc.publicnode.com'
 
 
 def maintenant():
@@ -24,13 +28,42 @@ def requete(url, corps=None):
         return json.load(rep, parse_float=str, parse_int=str)
 
 
+def limite(exc):
+    if isinstance(exc, HTTPError):
+        return exc.code == 429
+    # Certains RPC renvoient le code dans une erreur JSON avec HTTP 200.
+    if isinstance(exc, ValueError):
+        try:
+            erreur = json.loads(str(exc))
+        except ValueError:
+            return False
+        return isinstance(erreur, dict) and str(erreur.get("code")) == "429"
+    return False
+
+
 def lire(fiche, methode, url, action):
     lecture = {"heure": maintenant().isoformat(), "url": url}
     fiche[methode] = lecture
-    try:
-        return action()
-    except Exception as exc:
-        lecture["erreur"] = f"{type(exc).__name__} : {exc}"
+    for essai in range(1, 4):
+        try:
+            return action()
+        except Exception as exc:
+            if essai < 3:
+                if isinstance(exc, HTTPError):
+                    exc.close()
+                time.sleep(30 if limite(exc) else (5 if essai == 1 else 15))
+                continue
+            message = f"{type(exc).__name__} : {exc}"
+            if isinstance(exc, HTTPError):
+                try:
+                    corps = exc.read().decode("utf-8", errors="replace")
+                except OSError:
+                    corps = ""
+                finally:
+                    exc.close()
+                if corps:
+                    message += " " + corps
+            lecture["erreur"] = f"{essai} essais - {message}"
 
 
 def marche(fiches):
@@ -68,7 +101,17 @@ def evm(f, config):
 
 def solana(f):
     def appel(methode, params, extraire):
-        return lire(f, methode, SOL, lambda: extraire(rpc(SOL, methode, params)["value"]))
+        def consulter():
+            time.sleep(1)
+            return extraire(rpc(url, methode, params)["value"])
+
+        for url in (SOL, SOL_SECOURS):
+            resultat = lire(f, methode, url, consulter)
+            if "erreur" not in f[methode]:
+                return resultat
+            # Conserver le diagnostic du premier noeud hors de l'archive.
+            print(f"{methode} {url} {f[methode]['erreur']}", file=sys.stderr, flush=True)
+        f[methode]["erreur"] += " (6 essais au total)"
 
     mint = [f["contrat"]]
     offre = appel("getTokenSupply", mint,
@@ -112,8 +155,8 @@ def archiver(sortie):
     chemin = sortie / (jour + ".json")
     if chemin.exists():
         return
-    fiches = json.loads((ICI / "sources.json").read_text())
-    config = json.loads((ICI.parent / "verifs.json").read_text())["rpc"]
+    fiches = json.loads((ICI / "sources.json").read_text(encoding="utf-8"))
+    config = json.loads((ICI.parent / "verifs.json").read_text(encoding="utf-8"))["rpc"]
     marche(fiches)
     for f in fiches:
         if not f["gecko_id"]:

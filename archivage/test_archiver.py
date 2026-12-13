@@ -4,13 +4,17 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
+from urllib.error import HTTPError
 
 import archiver
 
 
 class TestArchive(unittest.TestCase):
     def setUp(self):
+        pause = patch("archiver.time.sleep")
+        self.pause = pause.start()
+        self.addCleanup(pause.stop)
         dossier = tempfile.TemporaryDirectory()
         self.addCleanup(dossier.cleanup)
         self.sortie = Path(dossier.name)
@@ -66,3 +70,53 @@ class TestArchive(unittest.TestCase):
         archiver.evm(fiche, {})
         self.assertEqual(fiche["totalSupply"]["valeur"], str(2**256 - 1))
         self.assertEqual(fiche["decimals"]["valeur"], 18)
+
+    @patch("archiver.rpc")
+    def test_429_puis_succes(self, rpc):
+        rpc.side_effect = [HTTPError("url", 429, "Too Many Requests", {}, None), "0x2a", "0x12"]
+        fiche = {"chaine": "ethereum", "contrat": "test"}
+        archiver.evm(fiche, {})
+        self.assertEqual(fiche["totalSupply"]["valeur"], "42")
+        self.assertNotIn("erreur", fiche["totalSupply"])
+        self.pause.assert_called_once_with(30)
+
+    @patch("archiver.requete")
+    def test_trois_echecs(self, requete):
+        requete.side_effect = [OSError("un"), OSError("deux"), OSError("trois")]
+        fiche = {"contrat": "test"}
+        archiver.hyperliquid(fiche)
+        self.assertEqual(requete.call_count, 3)
+        self.assertEqual(self.pause.call_args_list, [call(5), call(15)])
+        self.assertEqual(fiche["tokenDetails"]["erreur"], "3 essais - OSError : trois")
+
+    @patch("archiver.sys.stderr", new_callable=io.StringIO)
+    @patch("archiver.rpc")
+    def test_secours_solana(self, rpc, journal):
+        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}},
+                           OSError(), OSError(), OSError(), {"value": []}]
+        fiche = {"contrat": "test"}
+        archiver.solana(fiche)
+        lecture = fiche["getTokenLargestAccounts"]
+        self.assertEqual(lecture["url"], "https://solana-rpc.publicnode.com")
+        self.assertEqual(lecture["comptes"], [])
+        self.assertNotIn("erreur", lecture)
+        self.assertEqual(rpc.call_args_list[1:],
+                         [call(archiver.SOL, "getTokenLargestAccounts", ["test"])] * 3 +
+                         [call(lecture["url"], "getTokenLargestAccounts", ["test"])])
+        self.assertEqual(self.pause.call_args_list.count(call(1)), 5)
+
+    @patch("archiver.sys.stderr", new_callable=io.StringIO)
+    @patch("archiver.rpc")
+    def test_deux_noeuds_limites(self, rpc, journal):
+        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}}] + [
+            HTTPError("url", 429, "Too Many Requests", {}, io.BytesIO(str(i).encode()))
+            for i in range(1, 7)
+        ]
+        fiche = {"contrat": "test"}
+        archiver.solana(fiche)
+        lecture = fiche["getTokenLargestAccounts"]
+        self.assertEqual(lecture["url"], archiver.SOL_SECOURS)
+        self.assertIn("Too Many Requests 6 (6 essais au total)", lecture["erreur"])
+        self.assertNotIn("Too Many Requests 3", lecture["erreur"])
+        self.assertIn("Too Many Requests 3", journal.getvalue())
+        self.assertEqual(self.pause.call_args_list.count(call(30)), 4)
