@@ -99,9 +99,10 @@ def circulation(ident, fin, anomalies):
     if fin not in offre:
         anomalies.append(f"{label} — circulation absente le {fin}")
     brutes = alertes(offre)
+    sauts, derives = evenements(brutes)
     return {"url": url, "circulation_debut": offre.get(debut),
             "date_debut_utilisee": str(debut) if debut else "introuvable",
-            "alertes": brutes, "evenements": evenements(offre, brutes),
+            "alertes": brutes, "evenements": sauts, "derives_lentes": derives,
             "circulation_fin": offre.get(fin), "jours_manquants": 366 - len(offre),
             "facteur_dilution": dilution(offre.get(debut), offre.get(fin))}
 
@@ -117,31 +118,38 @@ def alertes(offre):
     return resultat
 
 
-def evenements(offre, brutes):
-    """Les alertes sont chronologiques, plusieurs fenêtres peuvent coïncider."""
-    groupes = []
-    for alerte in brutes:
-        jour = date.fromisoformat(alerte["date"])
-        if not groupes or jour - groupes[-1][-1] > 30 * JOUR:
-            groupes.append([])
-        groupes[-1].append(jour)
+def evenements(brutes):
+    """Chaque fenêtre longue compte pour tous les sauts qu’elle contient."""
+    sauts = {date.fromisoformat(a["date"]): dict(a, alertes_7j=0, alertes_30j=0)
+             for a in brutes if a["jours"] == 1}
+    fenetres = []
+    for a in brutes:
+        n = a["jours"]
+        if n == 1:
+            continue
+        fin = date.fromisoformat(a["date"])
+        debut = fin - n * JOUR
+        inclus = [s for jour, s in sauts.items() if debut <= jour <= fin]
+        for saut in inclus:
+            saut[f"alertes_{n}j"] += 1
+        if not inclus:
+            fenetres.append((debut, fin, a))
 
-    resultat = []
-    for groupe in groupes:
-        variations = {}
-        for jour in sorted(set(groupe)):
-            avant = offre.get(jour - JOUR)
-            if avant:
-                variations[jour] = (offre[jour] - avant) * 100 / avant
-        pic = max(variations, key=lambda j: abs(variations[j]), default=None)
-        resultat.append({
-            "date": str(pic) if pic else None,
-            "avant": offre[pic - JOUR] if pic else None,
-            "apres": offre.get(pic), "variation_pct": variations.get(pic),
-            "premiere_alerte": str(groupe[0]), "derniere_alerte": str(groupe[-1]),
-            "nombre_alertes": len(groupe),
-        })
-    return resultat
+    derives = []
+    fin_groupe = None
+    for debut, fin, alerte in sorted(fenetres, key=lambda f: f[0]):
+        if fin_groupe is None or debut > fin_groupe:
+            derives.append({"premiere_alerte": alerte["date"], "derniere_alerte": alerte["date"],
+                            "variation_pct": alerte["variation_pct"], "nombre_alertes": 0})
+            fin_groupe = fin
+        groupe = derives[-1]
+        fin_groupe = max(fin_groupe, fin)
+        groupe["premiere_alerte"] = min(groupe["premiere_alerte"], alerte["date"])
+        groupe["derniere_alerte"] = str(fin_groupe)
+        groupe["nombre_alertes"] += 1
+        if abs(alerte["variation_pct"]) > abs(groupe["variation_pct"]):
+            groupe["variation_pct"] = alerte["variation_pct"]
+    return list(sauts.values()), derives
 
 
 def calculs(mesures, retenu, facteur):
@@ -220,17 +228,22 @@ def markdown(rapport):
     lignes.append("")
     for comparaison, nombre in rapport["changements"].items():
         lignes.append(f"- Changements de rang {comparaison} — {nombre}")
-    lignes.extend(["", "## Événements de circulation", "",
-                   "Écart maximal entre alertes successives de 30 jours. "
-                   "Pic en valeur absolue parmi les jours d’alerte avec une veille disponible.", "",
-                   "| Projet | Pic UTC | Veille | Jour même | Variation 1 j | Première alerte | Dernière alerte | Alertes |",
-                   "|---|---|---:|---:|---:|---|---|---:|"])
+    lignes.extend(["", "## Sauts sur 1 jour", "",
+                   "Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprises.", "",
+                   "| Projet | Date UTC | Veille | Jour même | Variation | Alertes 7 j | Alertes 30 j |",
+                   "|---|---|---:|---:|---:|---:|---:|"])
     for p in rapport["projets"].values():
         for a in p["coingecko"]["evenements"]:
-            pic = (f"{a['date']} | {a['avant']:,.2f} | {a['apres']:,.2f} | "
-                   f"{a['variation_pct']:+.2f} %" if a["date"] else "— | — | — | —")
-            lignes.append(f"| {p['nom']} | {pic} | {a['premiere_alerte']} | "
-                          f"{a['derniere_alerte']} | {a['nombre_alertes']} |")
+            lignes.append(f"| {p['nom']} | {a['date']} | {a['avant']:,.2f} | {a['apres']:,.2f} | "
+                          f"{a['variation_pct']:+.2f} % | {a['alertes_7j']} | {a['alertes_30j']} |")
+    lignes.extend(["", "## Dérives lentes", "",
+                   "Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolue.", "",
+                   "| Projet | Première alerte | Dernière alerte | Variation | Alertes |",
+                   "|---|---|---|---:|---:|"])
+    for p in rapport["projets"].values():
+        for d in p["coingecko"]["derives_lentes"]:
+            lignes.append(f"| {p['nom']} | {d['premiere_alerte']} | {d['derniere_alerte']} | "
+                          f"{d['variation_pct']:+.2f} % | {d['nombre_alertes']} |")
     lignes.extend(["", "## Anomalies", ""])
     lignes.extend(f"- {a}" for a in rapport["anomalies"])
     return "\n".join(lignes) + "\n"

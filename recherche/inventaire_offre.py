@@ -55,6 +55,7 @@ def hyperliquid(ligne):
         raise ValueError("tokenId " + (ABSENT if not ids else VERIFIER))
     ligne["tokenId"] = ids[0]
     details = requete(HL, {"type": "tokenDetails", "tokenId": ids[0]})
+    details.pop("genesis", None)
     ligne["tokenDetails"] = details
     return Decimal(str(details["totalSupply"]))
 

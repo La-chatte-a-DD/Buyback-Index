@@ -53,43 +53,57 @@ Circulation (2025-12-14) — 484 913 088.9 → 572 536 346.6 · Dilution — 0.8
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| meteora | 365 | 411 440 840.0 | 50 664 553.0 | 4 177 728.0 | 12.3% | 8.2% | — | à compléter |
-| meteora | 90 | 91 370 636.0 | 10 770 664.0 | 1 527 207.0 | 11.8% | 14.2% | — | à compléter |
-| meteora | 30 (actuel) | 13 510 059.0 | 1 583 719.0 | 360 236.0 | 11.7% | 22.7% | — | à compléter |
+| meteora | 365 | 411 440 840.0 | 50 664 553.0 | 4 177 728.0 | 12.3% | 8.2% | 1 730 685.0 | 3.4% |
+| meteora | 90 | 91 370 636.0 | 10 770 664.0 | 1 527 207.0 | 11.8% | 14.2% | 1 527 207.0 | 14.2% |
+| meteora | 30 (actuel) | 13 510 059.0 | 1 583 719.0 | 360 236.0 | 11.7% | 22.7% | 360 236.0 | 22.7% |
 
 ## Classement
 
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
-| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | à compléter |
-| Uniswap | 76.0 | 2 | 99.0 | 2 | 99.0 | à compléter |
-| Pump | 71.0 | 3 | 48.9 | 3 | 48.9 | à compléter |
-| THORChain DEX | 59.0 | 4 | 10.3 | 4 | 10.3 | à compléter |
-| Meteora | 47.0 | 5 | 7.0 | 5 | à compléter | à compléter |
+| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
+| Uniswap | 76.0 | 2 | 99.0 | 2 | 99.0 | 2 |
+| Pump | 71.0 | 3 | 48.9 | 3 | 48.9 | 3 |
+| THORChain DEX | 59.0 | 4 | 10.3 | 4 | 10.3 | 4 |
+| Meteora | 47.0 | 5 | 7.0 | 5 | 2.9 | 5 |
 
 - Changements de rang score_v2 → score_E2_brut — 0
-- Changements de rang score_E2_brut → score_E21 — non calculable
+- Changements de rang score_E2_brut → score_E21 — 0
 
-## Événements de circulation
+## Sauts sur 1 jour
 
-Écart maximal entre alertes successives de 30 jours. Pic en valeur absolue parmi les jours d’alerte avec une veille disponible.
+Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprises.
 
-| Projet | Pic UTC | Veille | Jour même | Variation 1 j | Première alerte | Dernière alerte | Alertes |
-|---|---|---:|---:|---:|---|---|---:|
-| Hyperliquid | 2025-12-24 | 271,228,316.08 | 238,185,684.25 | -12.18 % | 2025-12-24 | 2026-01-22 | 18 |
-| Hyperliquid | 2026-05-27 | 238,385,315.95 | 222,445,714.07 | -6.69 % | 2026-05-27 | 2026-06-02 | 8 |
-| Hyperliquid | 2026-10-29 | 222,445,714.07 | 239,406,814.37 | +7.62 % | 2026-10-29 | 2026-11-04 | 8 |
-| Pump | 2026-02-27 | 258,540,585,206.00 | 268,904,877,012.00 | +4.01 % | 2026-02-27 | 2026-02-27 | 1 |
-| Pump | 2026-07-15 | 212,385,552,724.00 | 269,367,677,890.00 | +26.83 % | 2026-07-15 | 2026-10-14 | 84 |
-| Pump | 2026-11-20 | 334,673,652,220.00 | 457,416,054,230.31 | +36.68 % | 2026-11-20 | 2026-11-27 | 11 |
-| THORChain DEX | 2026-06-10 | 350,133,065.00 | 338,351,112.00 | -3.36 % | 2026-06-10 | 2026-06-10 | 1 |
-| Meteora | 2026-05-26 | 71,304,958.17 | 523,053,813.28 | +633.54 % | 2026-02-10 | 2026-06-24 | 62 |
+| Projet | Date UTC | Veille | Jour même | Variation | Alertes 7 j | Alertes 30 j |
+|---|---|---:|---:|---:|---:|---:|
+| Hyperliquid | 2025-12-24 | 271,228,316.08 | 238,185,684.25 | -12.18 % | 7 | 10 |
+| Hyperliquid | 2026-05-27 | 238,385,315.95 | 222,445,714.07 | -6.69 % | 7 | 0 |
+| Hyperliquid | 2026-10-29 | 222,445,714.07 | 239,406,814.37 | +7.62 % | 7 | 0 |
+| Pump | 2026-02-27 | 258,540,585,206.00 | 268,904,877,012.00 | +4.01 % | 0 | 0 |
+| Pump | 2026-07-15 | 212,385,552,724.00 | 269,367,677,890.00 | +26.83 % | 7 | 30 |
+| Pump | 2026-08-27 | 265,412,269,476.00 | 284,115,841,566.00 | +7.05 % | 7 | 12 |
+| Pump | 2026-09-15 | 282,465,493,489.00 | 340,384,909,539.00 | +20.50 % | 7 | 30 |
+| Pump | 2026-11-20 | 334,673,652,220.00 | 457,416,054,230.31 | +36.68 % | 8 | 1 |
+| Pump | 2026-11-21 | 457,416,054,230.31 | 353,597,969,389.21 | -22.70 % | 7 | 0 |
+| THORChain DEX | 2026-06-10 | 350,133,065.00 | 338,351,112.00 | -3.36 % | 0 | 0 |
+| Meteora | 2026-02-10 | 499,402,310.29 | 997,735,643.62 | +99.79 % | 3 | 2 |
+| Meteora | 2026-02-12 | 997,735,633.23 | 499,402,309.85 | -49.95 % | 2 | 1 |
+| Meteora | 2026-03-12 | 506,624,508.66 | 997,735,617.01 | +96.94 % | 2 | 2 |
+| Meteora | 2026-03-13 | 997,735,617.01 | 506,624,505.90 | -49.22 % | 1 | 2 |
+| Meteora | 2026-05-05 | 513,845,332.91 | 546,067,554.79 | +6.27 % | 7 | 12 |
+| Meteora | 2026-05-14 | 546,067,544.96 | 70,483,071.18 | -87.09 % | 7 | 13 |
+| Meteora | 2026-05-26 | 71,304,958.17 | 523,053,813.28 | +633.54 % | 7 | 12 |
+
+## Dérives lentes
+
+Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolue.
+
+| Projet | Première alerte | Dernière alerte | Variation | Alertes |
+|---|---|---|---:|---:|
 
 ## Anomalies
 
-- uniswap / CoinGecko — HTTP Error 429: Too Many Requests
 - thorchain / HoldersRevenue — HTTP Error 400: Bad Request
 - thorchain / HoldersRevenue (365 j) — 365 j sans donnée
 - thorchain / HoldersRevenue (90 j) — 90 j sans donnée
 - thorchain / HoldersRevenue (30 j) — 30 j sans donnée
-- thorchain / CoinGecko — HTTP Error 429: Too Many Requests
