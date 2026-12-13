@@ -1,0 +1,122 @@
+import io
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import call, patch
+from urllib.error import HTTPError
+
+import archiver
+
+
+class TestArchive(unittest.TestCase):
+    def setUp(self):
+        pause = patch("archiver.time.sleep")
+        self.pause = pause.start()
+        self.addCleanup(pause.stop)
+        dossier = tempfile.TemporaryDirectory()
+        self.addCleanup(dossier.cleanup)
+        self.sortie = Path(dossier.name)
+        self.chemin = self.sortie / "2026-12-13.json"
+        horloge = patch.object(archiver, "maintenant", return_value=datetime(2026, 12, 13, tzinfo=timezone.utc))
+        horloge.start()
+        self.addCleanup(horloge.stop)
+
+    @patch("archiver.rpc")
+    @patch("archiver.requete")
+    def test_deja_present(self, requete, rpc):
+        self.chemin.write_text("inchangé")
+        avant = self.chemin.stat().st_mtime_ns
+        archiver.archiver(self.sortie)
+        self.assertEqual(self.chemin.read_text(), "inchangé")
+        self.assertEqual(self.chemin.stat().st_mtime_ns, avant)
+        requete.assert_not_called()
+        rpc.assert_not_called()
+
+    @patch("archiver.urlopen")
+    @patch("archiver.rpc")
+    def test_erreur_evm_et_autres_lectures(self, rpc, ouvrir):
+        def reponse(url, methode, params):
+            if methode == "eth_call":
+                raise OSError("RPC indisponible")
+            if methode == "getTokenSupply":
+                return {"value": {"amount": "9999999999999999999", "decimals": 9}}
+            if methode == "getTokenLargestAccounts":
+                return {"value": [{"address": str(i), "amount": "123", "decimals": 9}
+                                  for i in range(20)]}
+            return {"value": [{"data": {"parsed": {"info": {"owner": a}}}} for a in params[0]]}
+
+        rpc.side_effect = reponse
+        ouvrir.side_effect = [
+            io.BytesIO(b'[{"id":"lighter","circulating_supply":123456789.123456789,'
+                       b'"total_supply":9999999999999999999,"max_supply":null,"last_updated":"utc"}]'),
+            io.BytesIO(b'{"totalSupply":"123.456","genesis":{},"name":"HYPE"}')
+        ]
+        archiver.archiver(self.sortie)
+        fiches = {f["id"]: f for f in json.loads(self.chemin.read_text())["fiches"]}
+        self.assertEqual(len(fiches), 38)
+        self.assertEqual(ouvrir.call_count, 2)
+        self.assertIn("RPC indisponible", fiches["lighter"]["totalSupply"]["erreur"])
+        self.assertEqual(fiches["lighter"]["coingecko"]["circulating"], "123456789.123456789")
+        self.assertEqual(fiches["hyperliquid"]["tokenDetails"]["valeur"],
+                         {"totalSupply": "123.456", "name": "HYPE"})
+        self.assertEqual(fiches["ore"]["getTokenSupply"]["amount"], "9999999999999999999")
+        self.assertEqual(fiches["ore"]["getTokenLargestAccounts"]["comptes"][19]["owner"], "19")
+
+    @patch("archiver.rpc", side_effect=[hex(2**256 - 1), "0x12"])
+    def test_montant_evm_exact(self, rpc):
+        fiche = {"chaine": "ethereum", "contrat": "test"}
+        archiver.evm(fiche, {})
+        self.assertEqual(fiche["totalSupply"]["valeur"], str(2**256 - 1))
+        self.assertEqual(fiche["decimals"]["valeur"], 18)
+
+    @patch("archiver.rpc")
+    def test_429_puis_succes(self, rpc):
+        rpc.side_effect = [HTTPError("url", 429, "Too Many Requests", {}, None), "0x2a", "0x12"]
+        fiche = {"chaine": "ethereum", "contrat": "test"}
+        archiver.evm(fiche, {})
+        self.assertEqual(fiche["totalSupply"]["valeur"], "42")
+        self.assertNotIn("erreur", fiche["totalSupply"])
+        self.pause.assert_called_once_with(30)
+
+    @patch("archiver.requete")
+    def test_trois_echecs(self, requete):
+        requete.side_effect = [OSError("un"), OSError("deux"), OSError("trois")]
+        fiche = {"contrat": "test"}
+        archiver.hyperliquid(fiche)
+        self.assertEqual(requete.call_count, 3)
+        self.assertEqual(self.pause.call_args_list, [call(5), call(15)])
+        self.assertEqual(fiche["tokenDetails"]["erreur"], "3 essais - OSError : trois")
+
+    @patch("archiver.sys.stderr", new_callable=io.StringIO)
+    @patch("archiver.rpc")
+    def test_secours_solana(self, rpc, journal):
+        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}},
+                           OSError(), OSError(), OSError(), {"value": []}]
+        fiche = {"contrat": "test"}
+        archiver.solana(fiche)
+        lecture = fiche["getTokenLargestAccounts"]
+        self.assertEqual(lecture["url"], "https://solana-rpc.publicnode.com")
+        self.assertEqual(lecture["comptes"], [])
+        self.assertNotIn("erreur", lecture)
+        self.assertEqual(rpc.call_args_list[1:],
+                         [call(archiver.SOL, "getTokenLargestAccounts", ["test"])] * 3 +
+                         [call(lecture["url"], "getTokenLargestAccounts", ["test"])])
+        self.assertEqual(self.pause.call_args_list.count(call(1)), 5)
+
+    @patch("archiver.sys.stderr", new_callable=io.StringIO)
+    @patch("archiver.rpc")
+    def test_deux_noeuds_limites(self, rpc, journal):
+        rpc.side_effect = [{"value": {"amount": "10", "decimals": 9}}] + [
+            HTTPError("url", 429, "Too Many Requests", {}, io.BytesIO(str(i).encode()))
+            for i in range(1, 7)
+        ]
+        fiche = {"contrat": "test"}
+        archiver.solana(fiche)
+        lecture = fiche["getTokenLargestAccounts"]
+        self.assertEqual(lecture["url"], archiver.SOL_SECOURS)
+        self.assertIn("Too Many Requests 6 (6 essais au total)", lecture["erreur"])
+        self.assertNotIn("Too Many Requests 3", lecture["erreur"])
+        self.assertIn("Too Many Requests 3", journal.getvalue())
+        self.assertEqual(self.pause.call_args_list.count(call(30)), 4)
