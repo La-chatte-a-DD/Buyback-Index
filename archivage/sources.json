@@ -1,0 +1,268 @@
+[
+  {
+    "id": "hyperliquid",
+    "gecko_id": "hyperliquid",
+    "chaine": "hyperliquid",
+    "contrat": "0x0d01dc56dcaaca66ad901c959b4011ec",
+    "lecteur": "hyperliquid"
+  },
+  {
+    "id": "pump-fun",
+    "gecko_id": "pump-fun",
+    "chaine": "solana",
+    "contrat": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+    "lecteur": "solana"
+  },
+  {
+    "id": "lighter",
+    "gecko_id": "lighter",
+    "chaine": "ethereum",
+    "contrat": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+    "lecteur": "evm"
+  },
+  {
+    "id": "jupiter",
+    "gecko_id": "jupiter-exchange-solana",
+    "chaine": "solana",
+    "contrat": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "lecteur": "solana"
+  },
+  {
+    "id": "aave",
+    "gecko_id": "aave",
+    "chaine": "ethereum",
+    "contrat": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+    "lecteur": "evm"
+  },
+  {
+    "id": "gmx",
+    "gecko_id": "gmx",
+    "chaine": "arbitrum-one",
+    "contrat": "0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a",
+    "lecteur": "evm"
+  },
+  {
+    "id": "sky",
+    "gecko_id": "sky",
+    "chaine": "ethereum",
+    "contrat": "0x56072c95faa701256059aa122697b133aded9279",
+    "lecteur": "evm"
+  },
+  {
+    "id": "ore",
+    "gecko_id": "ore",
+    "chaine": "solana",
+    "contrat": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+    "lecteur": "solana"
+  },
+  {
+    "id": "world-liberty-financial",
+    "gecko_id": "world-liberty-financial",
+    "chaine": "ethereum",
+    "contrat": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+    "lecteur": "evm"
+  },
+  {
+    "id": "extended",
+    "gecko_id": null,
+    "chaine": "arc",
+    "contrat": "0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38",
+    "lecteur": "evm"
+  },
+  {
+    "id": "uniswap",
+    "gecko_id": "uniswap",
+    "chaine": "ethereum",
+    "contrat": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+    "lecteur": "evm"
+  },
+  {
+    "id": "pancakeswap",
+    "gecko_id": "pancakeswap-token",
+    "chaine": "binance-smart-chain",
+    "contrat": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+    "lecteur": "evm"
+  },
+  {
+    "id": "aster",
+    "gecko_id": "aster-2",
+    "chaine": "binance-smart-chain",
+    "contrat": "0x000ae314e2a2172a039b26378814c252734f556a",
+    "lecteur": "evm"
+  },
+  {
+    "id": "near",
+    "gecko_id": "near",
+    "chaine": "near",
+    "contrat": null,
+    "lecteur": "aucun"
+  },
+  {
+    "id": "chainlink",
+    "gecko_id": "chainlink",
+    "chaine": "ethereum",
+    "contrat": "0x514910771af9ca656af840dff83e8264ecf986ca",
+    "lecteur": "evm"
+  },
+  {
+    "id": "aero",
+    "gecko_id": "aero",
+    "chaine": "base",
+    "contrat": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+    "lecteur": "evm"
+  },
+  {
+    "id": "curve",
+    "gecko_id": "curve-dao-token",
+    "chaine": "ethereum",
+    "contrat": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+    "lecteur": "evm"
+  },
+  {
+    "id": "lido",
+    "gecko_id": "lido-dao",
+    "chaine": "ethereum",
+    "contrat": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+    "lecteur": "evm"
+  },
+  {
+    "id": "venice",
+    "gecko_id": "venice-token",
+    "chaine": "base",
+    "contrat": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
+    "lecteur": "evm"
+  },
+  {
+    "id": "raydium",
+    "gecko_id": "raydium",
+    "chaine": "solana",
+    "contrat": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+    "lecteur": "solana"
+  },
+  {
+    "id": "pyth",
+    "gecko_id": "pyth-network",
+    "chaine": "solana",
+    "contrat": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "lecteur": "solana"
+  },
+  {
+    "id": "geodnet",
+    "gecko_id": "geodnet",
+    "chaine": "polygon-pos",
+    "contrat": "0xac0f66379a6d7801d7726d5a943356a172549adb",
+    "lecteur": "evm"
+  },
+  {
+    "id": "render",
+    "gecko_id": "render-token",
+    "chaine": "ethereum",
+    "contrat": "0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24",
+    "lecteur": "evm"
+  },
+  {
+    "id": "derive",
+    "gecko_id": "derive",
+    "chaine": "ethereum",
+    "contrat": "0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be",
+    "lecteur": "evm"
+  },
+  {
+    "id": "debridge",
+    "gecko_id": "debridge",
+    "chaine": "solana",
+    "contrat": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+    "lecteur": "solana"
+  },
+  {
+    "id": "meteora",
+    "gecko_id": "meteora",
+    "chaine": "solana",
+    "contrat": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+    "lecteur": "solana"
+  },
+  {
+    "id": "spark",
+    "gecko_id": "spark-2",
+    "chaine": "ethereum",
+    "contrat": "0xc20059e0317de91738d13af027dfc4a50781b066",
+    "lecteur": "evm"
+  },
+  {
+    "id": "pendle",
+    "gecko_id": "pendle",
+    "chaine": "ethereum",
+    "contrat": "0x808507121b80c02388fad14726482e061b8da827",
+    "lecteur": "evm"
+  },
+  {
+    "id": "collector-crypt",
+    "gecko_id": "collector-crypt",
+    "chaine": "solana",
+    "contrat": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+    "lecteur": "solana"
+  },
+  {
+    "id": "layerzero",
+    "gecko_id": "layerzero",
+    "chaine": "ethereum",
+    "contrat": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+    "lecteur": "evm"
+  },
+  {
+    "id": "kinetiq",
+    "gecko_id": "kinetiq",
+    "chaine": "hyperevm",
+    "contrat": "0x000000000000780555bd0bca3791f89f9542c2d6",
+    "lecteur": "evm"
+  },
+  {
+    "id": "pulsex",
+    "gecko_id": "pulsex",
+    "chaine": "pulsechain",
+    "contrat": "0x95b303987a60c71504d99aa1b13b4da07b0790ab",
+    "lecteur": "evm"
+  },
+  {
+    "id": "o1-exchange",
+    "gecko_id": "o1-exchange",
+    "chaine": "base",
+    "contrat": "0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+    "lecteur": "evm"
+  },
+  {
+    "id": "thorchain",
+    "gecko_id": "thorchain",
+    "chaine": "thorchain",
+    "contrat": null,
+    "lecteur": "aucun"
+  },
+  {
+    "id": "aethir",
+    "gecko_id": "aethir",
+    "chaine": "ethereum",
+    "contrat": "0xbe0ed4138121ecfc5c0e56b40517da27e6c5226b",
+    "lecteur": "evm"
+  },
+  {
+    "id": "sun",
+    "gecko_id": "sun-token",
+    "chaine": "tron",
+    "contrat": "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S",
+    "lecteur": "aucun"
+  },
+  {
+    "id": "reserve-protocol",
+    "gecko_id": "reserve-rights-token",
+    "chaine": "ethereum",
+    "contrat": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
+    "lecteur": "evm"
+  },
+  {
+    "id": "edgex",
+    "gecko_id": "edgex",
+    "chaine": "ethereum",
+    "contrat": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
+    "lecteur": "evm"
+  }
+]

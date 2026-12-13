@@ -1,0 +1,38 @@
+name: Archivage quotidien
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency: archivage
+permissions:
+  contents: write
+
+jobs:
+  archivage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python archivage/archiver.py
+      - name: Publier l'archive du jour
+        run: |
+          git add archivage/jours
+          if git diff --cached --quiet -- archivage/jours; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive du jour" -- archivage/jours
+          for essai in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
