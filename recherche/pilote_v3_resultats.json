@@ -1,0 +1,542 @@
+{
+  "date_calcul": "2026-12-13T12:05:30.186041+00:00",
+  "date_fin": "2026-12-12",
+  "date_debut_circulation": "2025-12-12",
+  "projets": {
+    "hyperliquid": {
+      "nom": "Hyperliquid",
+      "slug": "hyperliquid",
+      "score_v2": 95,
+      "defillama": {
+        "hyperliquid": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 913446270.6899999,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 328228398,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 127468744,
+              "jours_manquants": 0
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 721904233,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 257549011,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 97350687,
+              "jours_manquants": 0
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 721904233,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 257549011,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 97350687,
+              "jours_manquants": 0
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/hyperliquid/market_chart?vs_currency=usd&days=366&interval=daily",
+        "circulation_debut": null,
+        "circulation_fin": null,
+        "jours_manquants": 366,
+        "facteur_dilution": "non calculable"
+      },
+      "retenu": {
+        "retenu_365j": null,
+        "retenu_90j": null,
+        "retenu_30j": null,
+        "exclu_365j": null,
+        "raison_exclusion": null,
+        "sources": []
+      },
+      "taux_HR_365j": 1.0,
+      "taux_retenu_365j": "à compléter",
+      "taux_HR_90j": 1.0,
+      "taux_retenu_90j": "à compléter",
+      "taux_HR_30j": 1.0,
+      "taux_retenu_30j": "à compléter",
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    },
+    "uniswap": {
+      "nom": "Uniswap",
+      "slug": "uniswap",
+      "score_v2": 76,
+      "defillama": {
+        "uniswap": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 905199647.29,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 257099891.81,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 56205066.61,
+              "jours_manquants": 0
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 71159833,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 25492586,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 7302647,
+              "jours_manquants": 0
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 71159833,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 25492586,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 7302647,
+              "jours_manquants": 0
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=366&interval=daily",
+        "circulation_debut": null,
+        "circulation_fin": null,
+        "jours_manquants": 366,
+        "facteur_dilution": "non calculable"
+      },
+      "retenu": {
+        "retenu_365j": null,
+        "retenu_90j": null,
+        "retenu_30j": null,
+        "exclu_365j": null,
+        "raison_exclusion": null,
+        "sources": []
+      },
+      "taux_HR_365j": 1.0,
+      "taux_retenu_365j": "à compléter",
+      "taux_HR_90j": 1.0,
+      "taux_retenu_90j": "à compléter",
+      "taux_HR_30j": 1.0,
+      "taux_retenu_30j": "à compléter",
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    },
+    "pump-fun": {
+      "nom": "Pump",
+      "slug": "pump",
+      "score_v2": 71,
+      "defillama": {
+        "pump": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/pump?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 1238039833.0,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 402089934.0,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 83646743.72,
+              "jours_manquants": 0
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/pump?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 484247492.0,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 145483082.0,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 35044763.72,
+              "jours_manquants": 0
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/pump?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 275069271,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 66357311,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 14914819,
+              "jours_manquants": 0
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/pump-fun/market_chart?vs_currency=usd&days=366&interval=daily",
+        "circulation_debut": null,
+        "circulation_fin": null,
+        "jours_manquants": 366,
+        "facteur_dilution": "non calculable"
+      },
+      "retenu": {
+        "retenu_365j": null,
+        "retenu_90j": null,
+        "retenu_30j": null,
+        "exclu_365j": null,
+        "raison_exclusion": null,
+        "sources": []
+      },
+      "taux_HR_365j": 0.5680344772957544,
+      "taux_retenu_365j": "à compléter",
+      "taux_HR_90j": 0.4561170280954043,
+      "taux_retenu_90j": "à compléter",
+      "taux_HR_30j": 0.42559336736198716,
+      "taux_retenu_30j": "à compléter",
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    },
+    "thorchain": {
+      "nom": "THORChain DEX",
+      "slug": "thorchain-dex",
+      "score_v2": 59,
+      "defillama": {
+        "thorchain-dex": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/thorchain-dex?dataType=dailyFees",
+            "methodology": {
+              "UserFees": "All swap, outbound and affiliate fees paid by users when swapping through THORChain (slashing is paid by nodes, not users).",
+              "Fees": "Slip-based liquidity (swap) fees paid by users on each chain's THORChain pools, gross outbound fees and slashing fees paid into the Reserve, and affiliate fees charged by interfaces/wallets (affiliate fees are attributed to the THORChain native chain). RUNE block-reward emissions and the native tx fee (counted in the THORChain chain fees adapter) are excluded.",
+              "Revenue": "The share of swap fees burned as RUNE (1% since 2026-09-12, 5% before) - value to all RUNE holders - plus protocol-kept income (outbound fees net of the gas reimbursed to nodes, slashing fees, developer fund, marketing fund and the 20% directed into protocol-owned liquidity). The node-bonder share of swap fees is treated as a security cost and the LP, affiliate and TCY shares as supplier payments, so none of those count as revenue.",
+              "ProtocolRevenue": "Income kept by the protocol: outbound fees net of the gas reimbursed to nodes, slashing fees paid into the Reserve, plus the 5% developer fund, 5% marketing fund and 20% protocol-owned liquidity taken from swap fees.",
+              "HoldersRevenue": "Value to RUNE holders: the share of swap fees burned as RUNE (1% since 2026-09-12, 5% before), permanently removed from supply - the only component that accrues to every RUNE holder.",
+              "SupplySideRevenue": "Value paid to suppliers: the node-operator (RUNE bonder) share of swap fees set by the Incentive Pendulum (a security cost), the liquidity-provider share of swap fees (LP side of the Incentive Pendulum), affiliate fees passed through to integrators, the 10% of swap fees paid to TCY stakers, and the outbound gas costs reimbursed from the Reserve to nodes."
+            },
+            "365j": {
+              "somme": 25089138,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 12607798,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 5716205,
+              "jours_manquants": 0
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/thorchain-dex?dataType=dailyRevenue",
+            "methodology": {
+              "UserFees": "All swap, outbound and affiliate fees paid by users when swapping through THORChain (slashing is paid by nodes, not users).",
+              "Fees": "Slip-based liquidity (swap) fees paid by users on each chain's THORChain pools, gross outbound fees and slashing fees paid into the Reserve, and affiliate fees charged by interfaces/wallets (affiliate fees are attributed to the THORChain native chain). RUNE block-reward emissions and the native tx fee (counted in the THORChain chain fees adapter) are excluded.",
+              "Revenue": "The share of swap fees burned as RUNE (1% since 2026-09-12, 5% before) - value to all RUNE holders - plus protocol-kept income (outbound fees net of the gas reimbursed to nodes, slashing fees, developer fund, marketing fund and the 20% directed into protocol-owned liquidity). The node-bonder share of swap fees is treated as a security cost and the LP, affiliate and TCY shares as supplier payments, so none of those count as revenue.",
+              "ProtocolRevenue": "Income kept by the protocol: outbound fees net of the gas reimbursed to nodes, slashing fees paid into the Reserve, plus the 5% developer fund, 5% marketing fund and 20% protocol-owned liquidity taken from swap fees.",
+              "HoldersRevenue": "Value to RUNE holders: the share of swap fees burned as RUNE (1% since 2026-09-12, 5% before), permanently removed from supply - the only component that accrues to every RUNE holder.",
+              "SupplySideRevenue": "Value paid to suppliers: the node-operator (RUNE bonder) share of swap fees set by the Incentive Pendulum (a security cost), the liquidity-provider share of swap fees (LP side of the Incentive Pendulum), affiliate fees passed through to integrators, the 10% of swap fees paid to TCY stakers, and the outbound gas costs reimbursed from the Reserve to nodes."
+            },
+            "365j": {
+              "somme": 5264587.73,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 3542534.2600000002,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 1599343,
+              "jours_manquants": 0
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/thorchain-dex?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "UserFees": "All swap, outbound and affiliate fees paid by users when swapping through THORChain (slashing is paid by nodes, not users).",
+              "Fees": "Slip-based liquidity (swap) fees paid by users on each chain's THORChain pools, gross outbound fees and slashing fees paid into the Reserve, and affiliate fees charged by interfaces/wallets (affiliate fees are attributed to the THORChain native chain). RUNE block-reward emissions and the native tx fee (counted in the THORChain chain fees adapter) are excluded.",
+              "Revenue": "The share of swap fees burned as RUNE (1% since 2026-09-12, 5% before) - value to all RUNE holders - plus protocol-kept income (outbound fees net of the gas reimbursed to nodes, slashing fees, developer fund, marketing fund and the 20% directed into protocol-owned liquidity). The node-bonder share of swap fees is treated as a security cost and the LP, affiliate and TCY shares as supplier payments, so none of those count as revenue.",
+              "ProtocolRevenue": "Income kept by the protocol: outbound fees net of the gas reimbursed to nodes, slashing fees paid into the Reserve, plus the 5% developer fund, 5% marketing fund and 20% protocol-owned liquidity taken from swap fees.",
+              "HoldersRevenue": "Value to RUNE holders: the share of swap fees burned as RUNE (1% since 2026-09-12, 5% before), permanently removed from supply - the only component that accrues to every RUNE holder.",
+              "SupplySideRevenue": "Value paid to suppliers: the node-operator (RUNE bonder) share of swap fees set by the Incentive Pendulum (a security cost), the liquidity-provider share of swap fees (LP side of the Incentive Pendulum), affiliate fees passed through to integrators, the 10% of swap fees paid to TCY stakers, and the outbound gas costs reimbursed from the Reserve to nodes."
+            },
+            "365j": {
+              "somme": 540716.0900000001,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 109990.35,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 50913,
+              "jours_manquants": 0
+            }
+          }
+        },
+        "thorchain": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/thorchain?dataType=dailyFees",
+            "methodology": {
+              "UserFees": "Gas fees paid by users",
+              "Fees": "THORChain's native L1 transaction fee (the NativeTransactionFee constant, 0.02 RUNE per native transaction), charged on native THORChain txs.",
+              "Revenue": "The native transaction fee accrues entirely to the THORChain Reserve, so revenue equals fees.",
+              "ProtocolRevenue": "The native transaction fee accrues entirely to the THORChain Reserve."
+            },
+            "365j": {
+              "somme": 124840.74,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 71537,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 28628,
+              "jours_manquants": 0
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/thorchain?dataType=dailyRevenue",
+            "methodology": {
+              "UserFees": "Gas fees paid by users",
+              "Fees": "THORChain's native L1 transaction fee (the NativeTransactionFee constant, 0.02 RUNE per native transaction), charged on native THORChain txs.",
+              "Revenue": "The native transaction fee accrues entirely to the THORChain Reserve, so revenue equals fees.",
+              "ProtocolRevenue": "The native transaction fee accrues entirely to the THORChain Reserve."
+            },
+            "365j": {
+              "somme": 124840.74,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 71537,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 28628,
+              "jours_manquants": 0
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/thorchain?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": null,
+              "jours_manquants": 365
+            },
+            "90j": {
+              "somme": null,
+              "jours_manquants": 90
+            },
+            "30j": {
+              "somme": null,
+              "jours_manquants": 30
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/thorchain/market_chart?vs_currency=usd&days=366&interval=daily",
+        "circulation_debut": null,
+        "circulation_fin": null,
+        "jours_manquants": 366,
+        "facteur_dilution": "non calculable"
+      },
+      "retenu": {
+        "retenu_365j": null,
+        "retenu_90j": null,
+        "retenu_30j": null,
+        "exclu_365j": null,
+        "raison_exclusion": null,
+        "sources": []
+      },
+      "taux_HR_365j": 0.10270815450918509,
+      "taux_retenu_365j": "à compléter",
+      "taux_HR_90j": 0.031048492950919267,
+      "taux_retenu_90j": "à compléter",
+      "taux_HR_30j": 0.031833696711712246,
+      "taux_retenu_30j": "à compléter",
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter",
+      "calculs_parent": {
+        "taux_HR_365j": "non calculable",
+        "taux_HR_90j": "non calculable",
+        "taux_HR_30j": "non calculable",
+        "score_E2_brut": "non calculable"
+      }
+    },
+    "meteora": {
+      "nom": "Meteora",
+      "slug": "meteora",
+      "score_v2": 47,
+      "defillama": {
+        "meteora": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/meteora?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 411440840,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 91370636,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 13510059,
+              "jours_manquants": 0
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/meteora?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 50664553,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 10770664,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 1583719,
+              "jours_manquants": 0
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/meteora?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 4177728,
+              "jours_manquants": 0
+            },
+            "90j": {
+              "somme": 1527207,
+              "jours_manquants": 0
+            },
+            "30j": {
+              "somme": 360236,
+              "jours_manquants": 0
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/meteora/market_chart?vs_currency=usd&days=366&interval=daily",
+        "circulation_debut": null,
+        "circulation_fin": null,
+        "jours_manquants": 366,
+        "facteur_dilution": "non calculable"
+      },
+      "retenu": {
+        "retenu_365j": null,
+        "retenu_90j": null,
+        "retenu_30j": null,
+        "exclu_365j": null,
+        "raison_exclusion": null,
+        "sources": []
+      },
+      "taux_HR_365j": 0.08245859782874232,
+      "taux_retenu_365j": "à compléter",
+      "taux_HR_90j": 0.14179320792107153,
+      "taux_retenu_90j": "à compléter",
+      "taux_HR_30j": 0.2274620687129472,
+      "taux_retenu_30j": "à compléter",
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    }
+  },
+  "rangs": {
+    "score_v2": {
+      "hyperliquid": 1,
+      "uniswap": 2,
+      "pump-fun": 3,
+      "thorchain": 4,
+      "meteora": 5
+    },
+    "score_E2_brut": {
+      "hyperliquid": "non calculable",
+      "uniswap": "non calculable",
+      "pump-fun": "non calculable",
+      "thorchain": "non calculable",
+      "meteora": "non calculable"
+    },
+    "score_E21": {
+      "hyperliquid": "à compléter",
+      "uniswap": "à compléter",
+      "pump-fun": "à compléter",
+      "thorchain": "à compléter",
+      "meteora": "à compléter"
+    }
+  },
+  "changements": {
+    "score_v2 → score_E2_brut": "non calculable",
+    "score_E2_brut → score_E21": "non calculable"
+  },
+  "anomalies": [
+    "hyperliquid / CoinGecko — HTTP Error 401: Unauthorized",
+    "hyperliquid / CoinGecko — circulation absente le 2025-12-12",
+    "hyperliquid / CoinGecko — circulation absente le 2026-12-12",
+    "uniswap / CoinGecko — HTTP Error 401: Unauthorized",
+    "uniswap / CoinGecko — circulation absente le 2025-12-12",
+    "uniswap / CoinGecko — circulation absente le 2026-12-12",
+    "pump-fun / CoinGecko — HTTP Error 401: Unauthorized",
+    "pump-fun / CoinGecko — circulation absente le 2025-12-12",
+    "pump-fun / CoinGecko — circulation absente le 2026-12-12",
+    "thorchain / HoldersRevenue — HTTP Error 400: Bad Request",
+    "thorchain / HoldersRevenue (365 j) — 365 j sans donnée",
+    "thorchain / HoldersRevenue (90 j) — 90 j sans donnée",
+    "thorchain / HoldersRevenue (30 j) — 30 j sans donnée",
+    "thorchain / CoinGecko — HTTP Error 401: Unauthorized",
+    "thorchain / CoinGecko — circulation absente le 2025-12-12",
+    "thorchain / CoinGecko — circulation absente le 2026-12-12",
+    "meteora / CoinGecko — HTTP Error 401: Unauthorized",
+    "meteora / CoinGecko — circulation absente le 2025-12-12",
+    "meteora / CoinGecko — circulation absente le 2026-12-12"
+  ]
+}
