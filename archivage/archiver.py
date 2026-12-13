@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from recherche.inventaire_offre import EVM, HL, SOL, rpc
 
+UNIBLOCK = "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana"
 SOL_SECOURS = 'https://solana-rpc.publicnode.com'
 
 
@@ -102,16 +103,18 @@ def evm(f, config):
 def solana(f):
     def appel(methode, params, extraire):
         def consulter():
-            time.sleep(1)
+            time.sleep(6 if url == UNIBLOCK else 1)
             return extraire(rpc(url, methode, params)["value"])
 
-        for url in (SOL, SOL_SECOURS):
+        urls = (UNIBLOCK,) if methode == "getTokenLargestAccounts" else (SOL, SOL_SECOURS)
+        for url in urls:
             resultat = lire(f, methode, url, consulter)
             if "erreur" not in f[methode]:
                 return resultat
             # Conserver le diagnostic du premier noeud hors de l'archive.
             print(f"{methode} {url} {f[methode]['erreur']}", file=sys.stderr, flush=True)
-        f[methode]["erreur"] += " (6 essais au total)"
+        if len(urls) > 1:
+            f[methode]["erreur"] += " (6 essais au total)"
 
     mint = [f["contrat"]]
     offre = appel("getTokenSupply", mint,
@@ -119,7 +122,7 @@ def solana(f):
     if offre:
         f["getTokenSupply"].update(offre)
     comptes = appel("getTokenLargestAccounts", mint, lambda valeurs: [
-        {"address": v["address"], "amount": str(v["amount"]), "decimals": v["decimals"]}
+        {"address": v["address"], "amount_liste": v["amount"]}
         for v in valeurs[:20]
     ])
     if comptes is None:
@@ -133,9 +136,14 @@ def solana(f):
         return
     for i, compte in enumerate(comptes):
         try:
-            compte["owner"] = valeurs[i]["data"]["parsed"]["info"]["owner"]
+            info = valeurs[i]["data"]["parsed"]["info"]
+            montant = info["tokenAmount"]
+            compte.update(owner=info["owner"], mint=info["mint"],
+                          amount=str(montant["amount"]), decimals=montant["decimals"])
+            if compte["mint"] != f["contrat"]:
+                compte["erreur"] = f"Mint différent du contrat : {compte['mint']}"
         except (IndexError, TypeError, KeyError) as exc:
-            compte["erreur"] = f"Propriétaire absent : {exc}"
+            compte["erreur"] = f"Données du compte absentes : {exc}"
 
 
 def hyperliquid(f):
