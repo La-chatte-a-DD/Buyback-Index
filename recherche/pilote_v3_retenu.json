@@ -1,0 +1,42 @@
+{
+  "hyperliquid": {
+    "retenu_365j": null,
+    "retenu_90j": null,
+    "retenu_30j": null,
+    "exclu_365j": null,
+    "raison_exclusion": null,
+    "sources": []
+  },
+  "uniswap": {
+    "retenu_365j": null,
+    "retenu_90j": null,
+    "retenu_30j": null,
+    "exclu_365j": null,
+    "raison_exclusion": null,
+    "sources": []
+  },
+  "pump-fun": {
+    "retenu_365j": null,
+    "retenu_90j": null,
+    "retenu_30j": null,
+    "exclu_365j": null,
+    "raison_exclusion": null,
+    "sources": []
+  },
+  "thorchain": {
+    "retenu_365j": null,
+    "retenu_90j": null,
+    "retenu_30j": null,
+    "exclu_365j": null,
+    "raison_exclusion": null,
+    "sources": []
+  },
+  "meteora": {
+    "retenu_365j": null,
+    "retenu_90j": null,
+    "retenu_30j": null,
+    "exclu_365j": null,
+    "raison_exclusion": null,
+    "sources": []
+  }
+}
