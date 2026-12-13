@@ -1,0 +1,956 @@
+{
+  "date": "2026-12-13",
+  "fiches": [
+    {
+      "id": "hyperliquid",
+      "gecko_id": "hyperliquid",
+      "chaine": "hyperliquid",
+      "contrat": "0x0d01dc56dcaaca66ad901c959b4011ec",
+      "lecteur": "hyperliquid",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "237549180.73133016",
+        "total": "949680639.2713301",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "tokenDetails": {
+        "heure": "2026-12-13T21:16:02.412921+00:00",
+        "url": "https://api.hyperliquid.xyz/info",
+        "valeur": {
+          "name": "HYPE",
+          "maxSupply": "1000000000.0",
+          "totalSupply": "998565867.8069688082",
+          "circulatingSupply": "300612373.3026829362",
+          "szDecimals": "2",
+          "weiDecimals": "8",
+          "midPx": "61.7565",
+          "markPx": "61.756",
+          "prevDayPx": "59.568",
+          "deployer": null,
+          "deployGas": "0.0",
+          "deployTime": "2024-11-29T06:45:52.532",
+          "seededUsdc": "0.0",
+          "nonCirculatingUserBalances": [
+            [
+              "0x43e9abea1910387c4292bca4b94de81462f8a251",
+              "238557826.4914810359"
+            ],
+            [
+              "0xfefefefefefefefefefefefefefefefefefefefe",
+              "50250922.3147392273"
+            ],
+            [
+              "0x0000000000000000000000000000000000000000",
+              "1673.78676325"
+            ],
+            [
+              "0x000000000000000000000000000000000000dead",
+              "3.04648244"
+            ]
+          ],
+          "futureEmissions": "409143068.8648198247"
+        }
+      }
+    },
+    {
+      "id": "pump-fun",
+      "gecko_id": "pump-fun",
+      "chaine": "solana",
+      "contrat": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "349310032257.7816",
+        "total": "817169557176.4935",
+        "max": "1000000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:16:03.328143+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "817154592226475345",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:17:07.776702+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 429: Too Many Requests {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32005,\"message\":\"Rate limit exceeded. To obtain higher limits, please request a personal token or a dedicated node: https://www.allnodes.com/publicnode\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "lighter",
+      "gecko_id": "lighter",
+      "chaine": "ethereum",
+      "contrat": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "250000000.0",
+        "total": "981909280.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:17:52.139328+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:17:52.267354+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "jupiter",
+      "gecko_id": "jupiter-exchange-solana",
+      "chaine": "solana",
+      "contrat": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "3319369204.37",
+        "total": "6861485413.217439",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:17:52.384707+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "6861485325994760",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:18:56.815076+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 403: Forbidden {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32602,\"message\":\"Request blocked\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "aave",
+      "gecko_id": "aave",
+      "chaine": "ethereum",
+      "contrat": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "15446341.983642759",
+        "total": "16000000.0",
+        "max": "16000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:19:29.379280+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "16000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:19:29.497685+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "gmx",
+      "gecko_id": "gmx",
+      "chaine": "arbitrum-one",
+      "contrat": "0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "10753673.68194429",
+        "total": "10753673.68194429",
+        "max": "13250000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:19:29.615951+00:00",
+        "url": "https://arbitrum-rpc.publicnode.com",
+        "valeur": "10985596280516719390000001"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:19:29.911938+00:00",
+        "url": "https://arbitrum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "sky",
+      "gecko_id": "sky",
+      "chaine": "ethereum",
+      "contrat": "0x56072c95faa701256059aa122697b133aded9279",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "23246818883.402897",
+        "total": "23444661704.60597",
+        "max": "23462665147.3",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:19:30.228237+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "23444661704605966560979671451"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:19:30.350543+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "ore",
+      "gecko_id": "ore",
+      "chaine": "solana",
+      "contrat": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "529955.1437783868",
+        "total": "529955.1437783868",
+        "max": "3000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:19:30.470409+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "52998617794295410",
+        "decimals": 11
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:20:34.892701+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 429: Too Many Requests {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32005,\"message\":\"Rate limit exceeded. To obtain higher limits, please request a personal token or a dedicated node: https://www.allnodes.com/publicnode\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "world-liberty-financial",
+      "gecko_id": "world-liberty-financial",
+      "chaine": "ethereum",
+      "contrat": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "26673099595.0",
+        "total": "96622743250.49991",
+        "max": "100000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:19.257274+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "96622743250499917757025574845"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:19.376155+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "extended",
+      "gecko_id": null,
+      "chaine": "arc",
+      "contrat": "0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38",
+      "lecteur": "evm",
+      "coingecko": {
+        "erreur": "Identifiant CoinGecko absent"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:19.507502+00:00",
+        "url": "https://rpc.mainnet.arc.io",
+        "valeur": "994522587058798"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:19.552272+00:00",
+        "url": "https://rpc.mainnet.arc.io",
+        "valeur": 6
+      }
+    },
+    {
+      "id": "uniswap",
+      "gecko_id": "uniswap",
+      "chaine": "ethereum",
+      "contrat": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "605959895.875979",
+        "total": "884220418.7861971",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:19.586649+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:19.706220+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "pancakeswap",
+      "gecko_id": "pancakeswap-token",
+      "chaine": "binance-smart-chain",
+      "contrat": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "365066045.3948224",
+        "total": "376388414.76971275",
+        "max": "400000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:19.828186+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": "6084723859751051201610995531"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:19.950464+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "aster",
+      "gecko_id": "aster-2",
+      "chaine": "binance-smart-chain",
+      "contrat": "0x000ae314e2a2172a039b26378814c252734f556a",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "2530177866.796115",
+        "total": "7735001907.776257",
+        "max": "8000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:20.065731+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": "8000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:20.183086+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "near",
+      "gecko_id": "near",
+      "chaine": "near",
+      "contrat": null,
+      "lecteur": "aucun",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "1314291522.0",
+        "total": "1314291538.0",
+        "max": null,
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      }
+    },
+    {
+      "id": "chainlink",
+      "gecko_id": "chainlink",
+      "chaine": "ethereum",
+      "contrat": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "766849970.424884",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:20.312674+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:20.435246+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "aero",
+      "gecko_id": "aero",
+      "chaine": "base",
+      "contrat": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "797493347.8082871",
+        "total": "2135578125.0",
+        "max": null,
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:20.560288+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "2170472850319653602820637291"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:20.694023+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "curve",
+      "gecko_id": "curve-dao-token",
+      "chaine": "ethereum",
+      "contrat": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "1594505559.0",
+        "total": "2442045191.551452",
+        "max": "3030303031.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:20.820919+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "2442050405341924241452179757"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:20.948826+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "lido",
+      "gecko_id": "lido-dao",
+      "chaine": "ethereum",
+      "contrat": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "822924517.8454174",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:21.111439+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:21.236384+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "venice",
+      "gecko_id": "venice-token",
+      "chaine": "base",
+      "contrat": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "49543164.78591919",
+        "total": "81346125.29476851",
+        "max": null,
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:21:21.353386+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "115368619848106970318840830"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:21:21.480493+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "raydium",
+      "gecko_id": "raydium",
+      "chaine": "solana",
+      "contrat": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "270088442.858644",
+        "total": "554997242.414736",
+        "max": "555000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:21:21.603542+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "554997242414736",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:22:26.026730+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 403: Forbidden {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32602,\"message\":\"Request blocked\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "pyth",
+      "gecko_id": "pyth-network",
+      "chaine": "solana",
+      "contrat": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "7874957718.03463",
+        "total": "10000000000.0",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:22:58.392860+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "9999957718034630",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:24:02.815445+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 429: Too Many Requests {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32005,\"message\":\"Rate limit exceeded. To obtain higher limits, please request a personal token or a dedicated node: https://www.allnodes.com/publicnode\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "geodnet",
+      "gecko_id": "geodnet",
+      "chaine": "polygon-pos",
+      "contrat": "0xac0f66379a6d7801d7726d5a943356a172549adb",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "753623398.5069898",
+        "total": "923646062.5069898",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:24:47.170129+00:00",
+        "url": "https://polygon-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 404: Not Found"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:25:07.867894+00:00",
+        "url": "https://polygon-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "id": "render",
+      "gecko_id": "render-token",
+      "chaine": "ethereum",
+      "contrat": "0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "556594351.6665838",
+        "total": "562323759.945672",
+        "max": "644168762.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:25:28.400597+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "533536414562691489893956121"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:25:28.524512+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "derive",
+      "gecko_id": "derive",
+      "chaine": "ethereum",
+      "contrat": "0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "1063275552.6008539",
+        "total": "1500000000.0",
+        "max": "1500000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:25:28.647560+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1188834256797921000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:25:28.763974+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "debridge",
+      "gecko_id": "debridge",
+      "chaine": "solana",
+      "contrat": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "6532335749.0",
+        "total": "10000000000.0",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:25:28.886220+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "9999944845254280",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:26:33.317734+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 429: Too Many Requests {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32005,\"message\":\"Rate limit exceeded. To obtain higher limits, please request a personal token or a dedicated node: https://www.allnodes.com/publicnode\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "meteora",
+      "gecko_id": "meteora",
+      "chaine": "solana",
+      "contrat": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "572700678.260134",
+        "total": "997722748.118206",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:27:17.666975+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "997722748088552",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:28:22.113284+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 429: Too Many Requests {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32005,\"message\":\"Rate limit exceeded. To obtain higher limits, please request a personal token or a dedicated node: https://www.allnodes.com/publicnode\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "spark",
+      "gecko_id": "spark-2",
+      "chaine": "ethereum",
+      "contrat": "0xc20059e0317de91738d13af027dfc4a50781b066",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "3586181844.0620975",
+        "total": "10000000000.0",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:29:06.465521+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "9991613906814487773041861786"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:29:06.595404+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "pendle",
+      "gecko_id": "pendle",
+      "chaine": "ethereum",
+      "contrat": "0x808507121b80c02388fad14726482e061b8da827",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "174175681.1990674",
+        "total": "281527448.45853144",
+        "max": null,
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:29:06.717293+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "281527448458531430459890761"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:29:06.968648+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "collector-crypt",
+      "gecko_id": "collector-crypt",
+      "chaine": "solana",
+      "contrat": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "896453603.2101979",
+        "total": "1971164442.380544",
+        "max": "2000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-13T21:29:07.098779+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "1971164442288397",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-13T21:30:11.528155+00:00",
+        "url": "https://solana-rpc.publicnode.com",
+        "erreur": "3 essais - HTTPError : HTTP Error 429: Too Many Requests {\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32005,\"message\":\"Rate limit exceeded. To obtain higher limits, please request a personal token or a dedicated node: https://www.allnodes.com/publicnode\"},\"id\":1} (6 essais au total)"
+      }
+    },
+    {
+      "id": "layerzero",
+      "gecko_id": "layerzero",
+      "chaine": "ethereum",
+      "contrat": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "655416178.3426692",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:30:55.874656+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "725047197867881000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:30:56.031650+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "kinetiq",
+      "gecko_id": "kinetiq",
+      "chaine": "hyperevm",
+      "contrat": "0x000000000000780555bd0bca3791f89f9542c2d6",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "376056286.7698617",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:30:56.146389+00:00",
+        "url": "https://hyperliquid-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:30:56.289584+00:00",
+        "url": "https://hyperliquid-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "pulsex",
+      "gecko_id": "pulsex",
+      "chaine": "pulsechain",
+      "contrat": "0x95b303987a60c71504d99aa1b13b4da07b0790ab",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "0.0",
+        "total": "143094505254529.56",
+        "max": null,
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:30:56.411083+00:00",
+        "url": "https://pulsechain-rpc.publicnode.com",
+        "valeur": "141322925490598557790121141807672"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:30:56.545509+00:00",
+        "url": "https://pulsechain-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "o1-exchange",
+      "gecko_id": "o1-exchange",
+      "chaine": "base",
+      "contrat": "0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "160000000.0",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:30:56.663511+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:30:56.798007+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "thorchain",
+      "gecko_id": "thorchain",
+      "chaine": "thorchain",
+      "contrat": null,
+      "lecteur": "aucun",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "328650091.0",
+        "total": "353751057.0",
+        "max": "353751057.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      }
+    },
+    {
+      "id": "aethir",
+      "gecko_id": "aethir",
+      "chaine": "ethereum",
+      "contrat": "0xbe0ed4138121ecfc5c0e56b40517da27e6c5226b",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "20128764593.0",
+        "total": "42000000000.0",
+        "max": "42000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:30:56.915539+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "42000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:30:57.047084+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "sun",
+      "gecko_id": "sun-token",
+      "chaine": "tron",
+      "contrat": "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S",
+      "lecteur": "aucun",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "19214949011.205658",
+        "total": "19900730000.000004",
+        "max": "19900730000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      }
+    },
+    {
+      "id": "reserve-protocol",
+      "gecko_id": "reserve-rights-token",
+      "chaine": "ethereum",
+      "contrat": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "62553174091.0",
+        "total": "100000000000.0",
+        "max": "100000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:30:57.164093+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "100000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:30:57.278383+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "edgex",
+      "gecko_id": "edgex",
+      "chaine": "ethereum",
+      "contrat": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-13T21:16:01.653225+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "350000000.0",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-13T21:15:53.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-13T21:30:57.682557+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-13T21:30:57.804159+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    }
+  ]
+}
