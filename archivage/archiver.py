@@ -14,17 +14,20 @@ from recherche.inventaire_offre import EVM, HL, SOL, rpc
 
 UNIBLOCK = "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana"
 SOL_SECOURS = 'https://solana-rpc.publicnode.com'
+# Points d'accès publics listés par dev.thorchain.org (« Connecting to THORChain »).
+THORNODE = ("https://gateway.liquify.com/chain/thorchain_api", "https://thornode.thorchain.network")
 
 
 def maintenant():
     return datetime.now(timezone.utc)
 
 
-def requete(url, corps=None):
+def requete(url, corps=None, entetes=None):
     # Le lecteur RPC de l'inventaire suffit pour les entiers hex et amount.
     # Pour les nombres JSON de CoinGecko et Hyperliquid, garder le texte exact.
     data = json.dumps(corps).encode() if corps else None
-    req = Request(url, data, {"Content-Type": "application/json", "User-Agent": "Buyback-Index/1.0"})
+    req = Request(url, data, {"Content-Type": "application/json", "User-Agent": "Buyback-Index/1.0",
+                              **(entetes or {})})
     with urlopen(req, timeout=20) as rep:
         return json.load(rep, parse_float=str, parse_int=str)
 
@@ -160,6 +163,33 @@ def hyperliquid(f):
         f["tokenDetails"]["valeur"] = valeur
 
 
+def thornode(f):
+    """Offre de RUNE et Réserve (non circulante selon THORChain), montants bruts."""
+    def rune(rep):
+        pieces = [c for c in rep.get("coins") or [] if c.get("denom") == f["contrat"]]
+        if len(pieces) != 1:
+            raise ValueError(f"Pièce {f['contrat']} absente ou en double dans la Réserve : {rep.get('coins')}")
+        return {"address": rep["address"], "amount": str(pieces[0]["amount"])}
+
+    lectures = (
+        ("offre_bank", "/cosmos/bank/v1beta1/supply/by_denom?denom=" + f["contrat"],
+         lambda rep: {"amount": str(rep["amount"]["amount"])}),
+        ("reserve", "/thorchain/balance/module/reserve", rune),
+        ("network", "/thorchain/network", lambda rep: {"valeur": rep}),
+    )
+    for nom, chemin, extraire in lectures:
+        for base in THORNODE:
+            url = base + chemin
+            valeur = lire(f, nom, url, lambda: extraire(requete(url, entetes={"x-client-id": "buyback-index"})))
+            if "erreur" not in f[nom]:
+                f[nom].update(valeur)
+                break
+            # Conserver le diagnostic du premier noeud hors de l'archive.
+            print(f"{nom} {url} {f[nom]['erreur']}", file=sys.stderr, flush=True)
+        else:
+            f[nom]["erreur"] += " (6 essais au total)"
+
+
 def archiver(sortie):
     jour = maintenant().date().isoformat()
     chemin = sortie / (jour + ".json")
@@ -183,6 +213,8 @@ def archiver(sortie):
                         a_reprendre.append(f)
                 elif f["lecteur"] == "hyperliquid":
                     hyperliquid(f)
+                elif f["lecteur"] == "thornode":
+                    thornode(f)
             except Exception as exc:
                 f["erreur"] = f"{type(exc).__name__} : {exc}"
 
