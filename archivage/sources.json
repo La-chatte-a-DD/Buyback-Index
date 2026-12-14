@@ -241,8 +241,8 @@
     "id": "thorchain",
     "gecko_id": "thorchain",
     "chaine": "thorchain",
-    "contrat": null,
-    "lecteur": "aucun"
+    "contrat": "rune",
+    "lecteur": "thornode"
   },
   {
     "id": "aethir",

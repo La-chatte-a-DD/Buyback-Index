@@ -54,15 +54,22 @@ class TestArchive(unittest.TestCase):
             return {"value": [compte(a, reponse.mint) for a in params[0]]}
 
         rpc.side_effect = reponse
-        ouvrir.side_effect = [
-            io.BytesIO(b'[{"id":"lighter","circulating_supply":123456789.123456789,'
-                       b'"total_supply":9999999999999999999,"max_supply":null,"last_updated":"utc"}]'),
-            io.BytesIO(b'{"totalSupply":"123.456","genesis":{},"name":"HYPE"}')
-        ]
+        corps = {
+            "coingecko": b'[{"id":"lighter","circulating_supply":123456789.123456789,'
+                         b'"total_supply":9999999999999999999,"max_supply":null,"last_updated":"utc"}]',
+            "hyperliquid": b'{"totalSupply":"123.456","genesis":{},"name":"HYPE"}',
+            "supply/by_denom": b'{"amount":{"denom":"rune","amount":"42512345678901234"}}',
+            "module/reserve": b'{"address":"thor1r","coins":[{"denom":"rune","amount":"68123"}]}',
+            "thorchain/network": b'{"total_reserve":"68123"}',
+        }
+        ouvrir.side_effect = lambda req, timeout: io.BytesIO(
+            next(v for k, v in corps.items() if k in req.full_url))
         archiver.archiver(self.sortie)
         fiches = {f["id"]: f for f in json.loads(self.chemin.read_text())["fiches"]}
         self.assertEqual(len(fiches), 38)
-        self.assertEqual(ouvrir.call_count, 2)
+        self.assertEqual(ouvrir.call_count, 5)
+        self.assertEqual(fiches["thorchain"]["offre_bank"]["amount"], "42512345678901234")
+        self.assertEqual(fiches["thorchain"]["reserve"]["amount"], "68123")
         self.assertIn("RPC indisponible", fiches["lighter"]["totalSupply"]["erreur"])
         self.assertEqual(fiches["lighter"]["coingecko"]["circulating"], "123456789.123456789")
         self.assertEqual(fiches["hyperliquid"]["tokenDetails"]["valeur"],
@@ -118,6 +125,45 @@ class TestArchive(unittest.TestCase):
         liste = self.reprise_geodnet(rpc, [OSError("indisponible")])
         self.assertIn('{"code":429}', liste["erreur"])
         self.assertNotIn("second_tour", liste)
+
+    @patch("archiver.requete")
+    def test_thornode(self, requete):
+        reserve = {"name": "reserve", "address": "thor1reserve",
+                   "coins": [{"denom": "tcy", "amount": "5"}, {"denom": "rune", "amount": "6812345678901234"}]}
+        requete.side_effect = [{"amount": {"denom": "rune", "amount": "42512345678901234"}},
+                               reserve, {"total_reserve": "6812345678901234"}]
+        fiche = {"contrat": "rune"}
+        archiver.thornode(fiche)
+        self.assertEqual(fiche["offre_bank"]["amount"], "42512345678901234")
+        self.assertEqual(fiche["offre_bank"]["url"], archiver.THORNODE[0]
+                         + "/cosmos/bank/v1beta1/supply/by_denom?denom=rune")
+        self.assertEqual(fiche["reserve"], {"heure": fiche["reserve"]["heure"], "url": archiver.THORNODE[0]
+                         + "/thorchain/balance/module/reserve", "address": "thor1reserve",
+                         "amount": "6812345678901234"})
+        self.assertEqual(fiche["network"]["valeur"]["total_reserve"], "6812345678901234")
+        self.assertEqual(requete.call_args.kwargs["entetes"], {"x-client-id": "buyback-index"})
+
+    @patch("archiver.requete")
+    def test_thornode_secours(self, requete):
+        requete.side_effect = [OSError("un"), OSError("deux"), OSError("trois"),
+                               {"amount": {"denom": "rune", "amount": "7"}},
+                               {"address": "a", "coins": [{"denom": "rune", "amount": "1"}]}, {}]
+        fiche = {"contrat": "rune"}
+        archiver.thornode(fiche)
+        self.assertEqual(fiche["offre_bank"]["amount"], "7")
+        self.assertTrue(fiche["offre_bank"]["url"].startswith(archiver.THORNODE[1]))
+        self.assertNotIn("erreur", fiche["offre_bank"])
+        self.assertTrue(fiche["reserve"]["url"].startswith(archiver.THORNODE[0]))
+
+    @patch("archiver.requete")
+    def test_thornode_rune_absente(self, requete):
+        sans_rune = {"address": "a", "coins": [{"denom": "tcy", "amount": "5"}]}
+        requete.side_effect = [{"amount": {"denom": "rune", "amount": "7"}}, *[sans_rune] * 6, {}]
+        fiche = {"contrat": "rune"}
+        archiver.thornode(fiche)
+        self.assertNotIn("amount", fiche["reserve"])
+        self.assertIn("Pièce rune absente", fiche["reserve"]["erreur"])
+        self.assertTrue(fiche["reserve"]["erreur"].endswith("(6 essais au total)"))
 
     @patch("archiver.rpc", side_effect=[hex(2**256 - 1), "0x12"])
     def test_montant_evm_exact(self, rpc):
