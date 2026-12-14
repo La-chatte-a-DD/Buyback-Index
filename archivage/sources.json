@@ -151,7 +151,14 @@
     "gecko_id": "geodnet",
     "chaine": "polygon-pos",
     "contrat": "0xac0f66379a6d7801d7726d5a943356a172549adb",
-    "lecteur": "evm"
+    "lecteur": "evm",
+    "autres_chaines": [
+      {
+        "chaine": "solana",
+        "contrat": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+        "lecteur": "solana"
+      }
+    ]
   },
   {
     "id": "render",
