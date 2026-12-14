@@ -70,6 +70,55 @@ class TestArchive(unittest.TestCase):
         self.assertEqual(fiches["ore"]["getTokenSupply"]["amount"], "9999999999999999999")
         self.assertEqual(fiches["ore"]["getTokenLargestAccounts"]["comptes"][19]["owner"], "19")
 
+    def archiver_geodnet(self):
+        def limiter(fiches):
+            fiches[:] = [f for f in fiches if f["id"] == "geodnet"]
+
+        with patch("archiver.marche", side_effect=limiter):
+            archiver.archiver(self.sortie)
+        return json.loads(self.chemin.read_text())["fiches"][0]
+
+    @patch("archiver.rpc")
+    def test_autre_chaine_separee(self, rpc):
+        mint = "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu"
+        rpc.side_effect = ["0x2a", "0x12", {"value": {"amount": "123", "decimals": 9}},
+                           {"value": [{"address": "a", "amount": "456"}]},
+                           {"value": [compte("proprietaire", mint)]}]
+        fiche = self.archiver_geodnet()
+        self.assertEqual(rpc.call_args_list[0].args[0], "https://polygon-bor-rpc.publicnode.com")
+        self.assertEqual(fiche["totalSupply"]["valeur"], "42")
+        self.assertNotIn("getTokenSupply", fiche)
+        autre, = fiche["autres_chaines"]
+        self.assertEqual((autre["chaine"], autre["contrat"]), ("solana", mint))
+        self.assertEqual(autre["getTokenSupply"]["amount"], "123")
+        self.assertEqual(autre["getTokenLargestAccounts"]["comptes"][0]["owner"], "proprietaire")
+        self.assertNotIn(call(60), self.pause.call_args_list)
+
+    def reprise_geodnet(self, rpc, suite):
+        rpc.side_effect = ["0x2a", "0x12", {"value": {"amount": "123", "decimals": 9}},
+                           *[ValueError('{"code":429}')] * 3, *suite]
+        autre = self.archiver_geodnet()["autres_chaines"][0]
+        self.assertEqual(self.pause.call_args_list.count(call(60)), 1)
+        methodes = [appel.args[1] for appel in rpc.call_args_list]
+        self.assertEqual(methodes.count("getTokenSupply"), 1)
+        self.assertEqual(methodes.count("getTokenLargestAccounts"), 4)
+        return autre["getTokenLargestAccounts"]
+
+    @patch("archiver.rpc")
+    def test_second_tour_reussi(self, rpc):
+        liste = self.reprise_geodnet(rpc, [
+            {"value": [{"address": "a", "amount": "456"}]},
+            {"value": [compte("proprietaire", "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu")]}])
+        self.assertNotIn("erreur", liste)
+        self.assertIs(liste["second_tour"], True)
+        self.assertEqual(liste["comptes"][0]["owner"], "proprietaire")
+
+    @patch("archiver.rpc")
+    def test_second_tour_rate(self, rpc):
+        liste = self.reprise_geodnet(rpc, [OSError("indisponible")])
+        self.assertIn('{"code":429}', liste["erreur"])
+        self.assertNotIn("second_tour", liste)
+
     @patch("archiver.rpc", side_effect=[hex(2**256 - 1), "0x12"])
     def test_montant_evm_exact(self, rpc):
         fiche = {"chaine": "ethereum", "contrat": "test"}

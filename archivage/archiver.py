@@ -42,14 +42,14 @@ def limite(exc):
     return False
 
 
-def lire(fiche, methode, url, action):
+def lire(fiche, methode, url, action, essais=3):
     lecture = {"heure": maintenant().isoformat(), "url": url}
     fiche[methode] = lecture
-    for essai in range(1, 4):
+    for essai in range(1, essais + 1):
         try:
             return action()
         except Exception as exc:
-            if essai < 3:
+            if essai < essais:
                 if isinstance(exc, HTTPError):
                     exc.close()
                 time.sleep(30 if limite(exc) else (5 if essai == 1 else 15))
@@ -64,7 +64,7 @@ def lire(fiche, methode, url, action):
                     exc.close()
                 if corps:
                     message += " " + corps
-            lecture["erreur"] = f"{essai} essais - {message}"
+            lecture["erreur"] = f"{essai} essais - {message}" if essais > 1 else message
 
 
 def marche(fiches):
@@ -100,7 +100,7 @@ def evm(f, config):
             f[methode]["valeur"] = str(valeur) if methode == "totalSupply" else valeur
 
 
-def solana(f):
+def solana(f, second_tour=False):
     def appel(methode, params, extraire):
         def consulter():
             time.sleep(6 if url == UNIBLOCK else 1)
@@ -108,7 +108,8 @@ def solana(f):
 
         urls = (UNIBLOCK,) if methode == "getTokenLargestAccounts" else (SOL, SOL_SECOURS)
         for url in urls:
-            resultat = lire(f, methode, url, consulter)
+            essais = 1 if second_tour and methode == "getTokenLargestAccounts" else 3
+            resultat = lire(f, methode, url, consulter, essais)
             if "erreur" not in f[methode]:
                 return resultat
             # Conserver le diagnostic du premier noeud hors de l'archive.
@@ -117,10 +118,11 @@ def solana(f):
             f[methode]["erreur"] += " (6 essais au total)"
 
     mint = [f["contrat"]]
-    offre = appel("getTokenSupply", mint,
-                  lambda v: {"amount": str(v["amount"]), "decimals": v["decimals"]})
-    if offre:
-        f["getTokenSupply"].update(offre)
+    if not second_tour:
+        offre = appel("getTokenSupply", mint,
+                      lambda v: {"amount": str(v["amount"]), "decimals": v["decimals"]})
+        if offre:
+            f["getTokenSupply"].update(offre)
     comptes = appel("getTokenLargestAccounts", mint, lambda valeurs: [
         {"address": v["address"], "amount_liste": v["amount"]}
         for v in valeurs[:20]
@@ -165,19 +167,34 @@ def archiver(sortie):
         return
     fiches = json.loads((ICI / "sources.json").read_text(encoding="utf-8"))
     config = json.loads((ICI.parent / "verifs.json").read_text(encoding="utf-8"))["rpc"]
+    config["polygon-pos"] = "https://polygon-bor-rpc.publicnode.com"
     marche(fiches)
-    for f in fiches:
-        if not f["gecko_id"]:
-            f["coingecko"] = {"erreur": "Identifiant CoinGecko absent"}
-        try:
-            if f["lecteur"] == "evm":
-                evm(f, config)
-            elif f["lecteur"] == "solana":
-                solana(f)
-            elif f["lecteur"] == "hyperliquid":
-                hyperliquid(f)
-        except Exception as exc:
-            f["erreur"] = f"{type(exc).__name__} : {exc}"
+    a_reprendre = []
+    for fiche in fiches:
+        if not fiche["gecko_id"]:
+            fiche["coingecko"] = {"erreur": "Identifiant CoinGecko absent"}
+        for f in [fiche, *fiche.get("autres_chaines", [])]:
+            try:
+                if f["lecteur"] == "evm":
+                    evm(f, config)
+                elif f["lecteur"] == "solana":
+                    solana(f)
+                    if "erreur" in f["getTokenLargestAccounts"]:
+                        a_reprendre.append(f)
+                elif f["lecteur"] == "hyperliquid":
+                    hyperliquid(f)
+            except Exception as exc:
+                f["erreur"] = f"{type(exc).__name__} : {exc}"
+
+    if a_reprendre:
+        time.sleep(60)
+        for f in a_reprendre:
+            reprise = {"contrat": f["contrat"]}
+            solana(reprise, second_tour=True)
+            liste = reprise["getTokenLargestAccounts"]
+            if "erreur" not in liste:
+                liste["second_tour"] = True
+                f.update(reprise)
 
     contenu = json.dumps({"date": jour, "fiches": fiches}, ensure_ascii=False, indent=2)
     sortie.mkdir(parents=True, exist_ok=True)
