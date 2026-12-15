@@ -1,0 +1,49 @@
+{
+  "a_propos": "Circulation officielle de HYPE reconstituée avec l'API d'Hyperliquid, sans les burns de la période (cas le moins favorable). Méthode : en-tête de recherche/circulation_hyperliquid.py.",
+  "calcule_le": "2026-12-15T21:51:19+00:00",
+  "date_debut": "2025-12-14",
+  "date_fin": "2026-12-12",
+  "debut": 301289787.13761234,
+  "fin": 300665309.3268487,
+  "facteur_dilution": 1,
+  "facteur_dilution_prudent": 1,
+  "variation_fenetre": {
+    "equipe": -2825521.437766522,
+    "assistance_fund": [
+      13128730.930795923,
+      12665017.880012572
+    ],
+    "emissions": [
+      9678731.682265762,
+      9605750.317847213,
+      9751713.046684312
+    ],
+    "estimation": -624477.8107636385,
+    "maximum": -87783.39556173794,
+    "ordre": "estimation, puis cas le moins favorable"
+  },
+  "assistance_fund_debut": [
+    37073481.33158189,
+    36631367.83006599,
+    37488484.33000383
+  ],
+  "releves_officiels": [
+    "archivage/jours/2026-12-13.json (2026-12-13T21:16 UTC)",
+    "archivage/jours/2026-12-14.json (2026-12-14T09:35 UTC)",
+    "archivage/jours/2026-12-15.json (2026-12-15T00:53 UTC)"
+  ],
+  "controles": {
+    "regle_api": {
+      "circulation_api": 300569283.783736,
+      "offre_moins_exclus_moins_emissions": 300569283.783736
+    },
+    "equipe_aujourdhui": {
+      "api": 238586427.32034743,
+      "reconstitue": 238586431.32034743
+    },
+    "emissions_futures": {
+      "genese": 428062211.29,
+      "aujourdhui": 409088869.7881826
+    }
+  }
+}
