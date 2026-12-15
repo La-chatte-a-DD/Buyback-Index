@@ -43,6 +43,8 @@ class TestArchive(unittest.TestCase):
     @patch("archiver.rpc")
     def test_erreur_evm_et_autres_lectures(self, rpc, ouvrir):
         def reponse(url, methode, params):
+            if methode == "eth_chainId":
+                return "0x1"
             if methode == "eth_call":
                 raise OSError("RPC indisponible")
             if methode == "getTokenSupply":
@@ -71,6 +73,7 @@ class TestArchive(unittest.TestCase):
         self.assertEqual(fiches["thorchain"]["offre_bank"]["amount"], "42512345678901234")
         self.assertEqual(fiches["thorchain"]["reserve"]["amount"], "68123")
         self.assertIn("RPC indisponible", fiches["lighter"]["totalSupply"]["erreur"])
+        self.assertEqual(fiches["lighter"]["eth_chainId"]["valeur"], "0x1")
         self.assertEqual(fiches["lighter"]["coingecko"]["circulating"], "123456789.123456789")
         self.assertEqual(fiches["hyperliquid"]["tokenDetails"]["valeur"],
                          {"totalSupply": "123.456", "name": "HYPE"})
@@ -88,11 +91,13 @@ class TestArchive(unittest.TestCase):
     @patch("archiver.rpc")
     def test_autre_chaine_separee(self, rpc):
         mint = "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu"
-        rpc.side_effect = ["0x2a", "0x12", {"value": {"amount": "123", "decimals": 9}},
+        rpc.side_effect = ["0x89", "0x2a", "0x12", {"value": {"amount": "123", "decimals": 9}},
                            {"value": [{"address": "a", "amount": "456"}]},
                            {"value": [compte("proprietaire", mint)]}]
         fiche = self.archiver_geodnet()
-        self.assertEqual(rpc.call_args_list[0].args[0], "https://polygon-bor-rpc.publicnode.com")
+        # Adresse lue dans verifs.json, plus écrite en dur dans archiver.py.
+        self.assertEqual(rpc.call_args_list[0], call("https://polygon-bor-rpc.publicnode.com", "eth_chainId", []))
+        self.assertEqual(fiche["eth_chainId"]["valeur"], "0x89")
         self.assertEqual(fiche["totalSupply"]["valeur"], "42")
         self.assertNotIn("getTokenSupply", fiche)
         autre, = fiche["autres_chaines"]
@@ -102,7 +107,7 @@ class TestArchive(unittest.TestCase):
         self.assertNotIn(call(60), self.pause.call_args_list)
 
     def reprise_geodnet(self, rpc, suite):
-        rpc.side_effect = ["0x2a", "0x12", {"value": {"amount": "123", "decimals": 9}},
+        rpc.side_effect = ["0x89", "0x2a", "0x12", {"value": {"amount": "123", "decimals": 9}},
                            *[ValueError('{"code":429}')] * 3, *suite]
         autre = self.archiver_geodnet()["autres_chaines"][0]
         self.assertEqual(self.pause.call_args_list.count(call(60)), 1)
@@ -118,6 +123,7 @@ class TestArchive(unittest.TestCase):
             {"value": [compte("proprietaire", "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu")]}])
         self.assertNotIn("erreur", liste)
         self.assertIs(liste["second_tour"], True)
+        self.assertNotIn("second_tour_rate", liste)
         self.assertEqual(liste["comptes"][0]["owner"], "proprietaire")
 
     @patch("archiver.rpc")
@@ -125,6 +131,10 @@ class TestArchive(unittest.TestCase):
         liste = self.reprise_geodnet(rpc, [OSError("indisponible")])
         self.assertIn('{"code":429}', liste["erreur"])
         self.assertNotIn("second_tour", liste)
+        rate = liste["second_tour_rate"]
+        self.assertEqual(rate["url"], archiver.UNIBLOCK)
+        self.assertEqual(rate["erreur"], "OSError : indisponible")
+        self.assertIn("heure", rate)
 
     @patch("archiver.requete")
     def test_thornode(self, requete):
@@ -165,7 +175,7 @@ class TestArchive(unittest.TestCase):
         self.assertIn("Pièce rune absente", fiche["reserve"]["erreur"])
         self.assertTrue(fiche["reserve"]["erreur"].endswith("(6 essais au total)"))
 
-    @patch("archiver.rpc", side_effect=[hex(2**256 - 1), "0x12"])
+    @patch("archiver.rpc", side_effect=["0x1", hex(2**256 - 1), "0x12"])
     def test_montant_evm_exact(self, rpc):
         fiche = {"chaine": "ethereum", "contrat": "test"}
         archiver.evm(fiche, {})
@@ -174,7 +184,7 @@ class TestArchive(unittest.TestCase):
 
     @patch("archiver.rpc")
     def test_429_puis_succes(self, rpc):
-        rpc.side_effect = [HTTPError("url", 429, "Too Many Requests", {}, None), "0x2a", "0x12"]
+        rpc.side_effect = ["0x1", HTTPError("url", 429, "Too Many Requests", {}, None), "0x2a", "0x12"]
         fiche = {"chaine": "ethereum", "contrat": "test"}
         archiver.evm(fiche, {})
         self.assertEqual(fiche["totalSupply"]["valeur"], "42")

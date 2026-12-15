@@ -1,4 +1,4 @@
-{"version":1,"rpc":{"ethereum":"https://ethereum-rpc.publicnode.com","arc":"https://rpc.mainnet.arc.io"},"tokens":[
+{"version":1,"rpc":{"ethereum":"https://ethereum-rpc.publicnode.com","arc":"https://rpc.mainnet.arc.io","polygon-pos":"https://polygon-bor-rpc.publicnode.com"},"tokens":[
 {"id":"lighter","chain":"ethereum","contract":"0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2","decimals":18,"offre_initiale":1000000000,"burn":["0x000000000000000000000000000000000000dEaD"],"multichaine":false},
 {"id":"world-liberty-financial","chain":"ethereum","contract":"0xdA5e1988097297dCdc1f90D4dFE7909e847CBeF6","decimals":18,"offre_initiale":100000000000,"burn":["0x000000000000000000000000000000000000dEaD"],"multichaine":false},
 {"id":"sky","chain":"ethereum","contract":"0x56072C95FAA701256059aa122697B133aDEd9279","decimals":18,"offre_initiale":null,"burn":["0x000000000000000000000000000000000000dEaD"],"multichaine":false},
