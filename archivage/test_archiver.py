@@ -63,13 +63,19 @@ class TestArchive(unittest.TestCase):
             "supply/by_denom": b'{"amount":{"denom":"rune","amount":"42512345678901234"}}',
             "module/reserve": b'{"address":"thor1r","coins":[{"denom":"rune","amount":"68123"}]}',
             "thorchain/network": b'{"total_reserve":"68123"}',
+            "near.drpc": b'{"jsonrpc":"2.0","id":1,"result":{"header":{"height":1,"hash":"h",'
+                         b'"total_supply":"1234567890123456789012345678901234"}}}',
+            "triggerconstantcontract": b'{"result":{"result":true},"constant_result":['
+                                       b'"0000000000000000000000000000000000000000000000000000000000000012"]}',
         }
         ouvrir.side_effect = lambda req, timeout: io.BytesIO(
             next(v for k, v in corps.items() if k in req.full_url))
         archiver.archiver(self.sortie)
         fiches = {f["id"]: f for f in json.loads(self.chemin.read_text())["fiches"]}
         self.assertEqual(len(fiches), 38)
-        self.assertEqual(ouvrir.call_count, 5)
+        self.assertEqual(ouvrir.call_count, 8)
+        self.assertEqual(fiches["near"]["block"]["total_supply"], "1234567890123456789012345678901234")
+        self.assertEqual(fiches["sun"]["totalSupply"]["valeur"], "18")
         self.assertEqual(fiches["thorchain"]["offre_bank"]["amount"], "42512345678901234")
         self.assertEqual(fiches["thorchain"]["reserve"]["amount"], "68123")
         self.assertIn("RPC indisponible", fiches["lighter"]["totalSupply"]["erreur"])
@@ -265,3 +271,49 @@ class TestArchive(unittest.TestCase):
         self.assertNotIn("Too Many Requests 3", lecture["erreur"])
         self.assertIn("Too Many Requests 3", journal.getvalue())
         self.assertEqual(self.pause.call_args_list.count(call(30)), 4)
+
+    @patch("archiver.requete")
+    def test_near(self, requete):
+        requete.return_value = {"result": {"header": {
+            "height": "180000000", "hash": "abc", "total_supply": "1300000000000000000000000000000000"}}}
+        fiche = {"contrat": None}
+        archiver.near(fiche)
+        self.assertEqual(fiche["block"], {
+            "heure": fiche["block"]["heure"], "url": archiver.NEAR[0],
+            "total_supply": "1300000000000000000000000000000000", "decimals": 24,
+            "hauteur": "180000000", "hash": "abc"})
+        self.assertEqual(requete.call_args.args[1]["params"], {"finality": "final"})
+
+    @patch("archiver.sys.stderr", new_callable=io.StringIO)
+    @patch("archiver.requete")
+    def test_near_secours_puis_echec(self, requete, journal):
+        requete.side_effect = [{"error": {"code": -32000}}] * 3 + [OSError("panne")] * 3
+        fiche = {"contrat": None}
+        archiver.near(fiche)
+        self.assertEqual(fiche["block"]["url"], archiver.NEAR[1])
+        self.assertNotIn("total_supply", fiche["block"])
+        self.assertEqual(fiche["block"]["erreur"], "3 essais - OSError : panne (6 essais au total)")
+        self.assertIn("-32000", journal.getvalue())
+
+    @patch("archiver.requete")
+    def test_tron(self, requete):
+        def reponse(url, corps):
+            valeur = hex(10**30)[2:] if corps["function_selector"] == "totalSupply()" else "12"
+            return {"result": {"result": True}, "constant_result": [valeur.zfill(64)]}
+
+        requete.side_effect = reponse
+        fiche = {"contrat": "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S"}
+        archiver.tron(fiche)
+        self.assertEqual(fiche["totalSupply"]["valeur"], str(10**30))
+        self.assertEqual(fiche["decimals"]["valeur"], 18)
+        self.assertEqual(fiche["totalSupply"]["url"], "https://api.trongrid.io/wallet/triggerconstantcontract")
+        corps = requete.call_args_list[0].args[1]
+        self.assertEqual((corps["contract_address"], corps["visible"]), (fiche["contrat"], True))
+
+    @patch("archiver.requete")
+    def test_tron_refus(self, requete):
+        requete.return_value = {"result": {"result": False, "message": "refus"}}
+        fiche = {"contrat": "T"}
+        archiver.tron(fiche)
+        self.assertNotIn("valeur", fiche["totalSupply"])
+        self.assertIn("refus", fiche["totalSupply"]["erreur"])

@@ -95,7 +95,7 @@
     "gecko_id": "near",
     "chaine": "near",
     "contrat": null,
-    "lecteur": "aucun"
+    "lecteur": "near"
   },
   {
     "id": "chainlink",
@@ -256,7 +256,7 @@
     "gecko_id": "sun-token",
     "chaine": "tron",
     "contrat": "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S",
-    "lecteur": "aucun"
+    "lecteur": "tron"
   },
   {
     "id": "reserve-protocol",
