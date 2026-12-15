@@ -16,6 +16,10 @@ UNIBLOCK = "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana"
 SOL_SECOURS = 'https://solana-rpc.publicnode.com'
 # Points d'accès publics listés par dev.thorchain.org (« Connecting to THORChain »).
 THORNODE = ("https://gateway.liquify.com/chain/thorchain_api", "https://thornode.thorchain.network")
+# Points d'accès publics listés par docs.near.org (« RPC Providers ») ; rpc.mainnet.near.org est abandonné.
+NEAR = ("https://near.drpc.org", "https://rpc.mainnet.fastnear.com")
+# Nœud officiel TronGrid (developers.tron.network, « triggerconstantcontract »).
+TRONGRID = "https://api.trongrid.io"
 
 
 def maintenant():
@@ -194,6 +198,46 @@ def thornode(f):
             f[nom]["erreur"] += " (6 essais au total)"
 
 
+def near(f):
+    """Offre totale de NEAR (jeton natif) lue dans l'en-tête du dernier bloc final, en yoctoNEAR."""
+    corps = {"jsonrpc": "2.0", "id": 1, "method": "block", "params": {"finality": "final"}}
+
+    def bloc(url):
+        rep = requete(url, corps)
+        if "error" in rep:
+            raise ValueError(json.dumps(rep["error"], ensure_ascii=False))
+        entete = rep["result"]["header"]
+        return {"total_supply": str(entete["total_supply"]), "decimals": 24,
+                "hauteur": str(entete["height"]), "hash": entete["hash"]}
+
+    for url in NEAR:
+        valeur = lire(f, "block", url, lambda: bloc(url))
+        if "erreur" not in f["block"]:
+            f["block"].update(valeur)
+            return
+        # Conserver le diagnostic du premier noeud hors de l'archive.
+        print(f"block {url} {f['block']['erreur']}", file=sys.stderr, flush=True)
+    f["block"]["erreur"] += " (6 essais au total)"
+
+
+def tron(f):
+    """totalSupply() et decimals() d'un jeton TRC-20, via un appel en lecture seule (rien n'est envoyé)."""
+    url = TRONGRID + "/wallet/triggerconstantcontract"
+
+    def appel(fonction):
+        corps = {"owner_address": f["contrat"], "contract_address": f["contrat"],
+                 "function_selector": fonction, "parameter": "", "visible": True}
+        rep = requete(url, corps)
+        if not (rep.get("result") or {}).get("result") or len(rep.get("constant_result") or []) != 1:
+            raise ValueError(json.dumps(rep, ensure_ascii=False)[:500])
+        return int(rep["constant_result"][0], 16)
+
+    for methode in ("totalSupply", "decimals"):
+        valeur = lire(f, methode, url, lambda: appel(methode + "()"))
+        if valeur is not None:
+            f[methode]["valeur"] = str(valeur) if methode == "totalSupply" else valeur
+
+
 def archiver(sortie):
     jour = maintenant().date().isoformat()
     chemin = sortie / (jour + ".json")
@@ -218,6 +262,10 @@ def archiver(sortie):
                     hyperliquid(f)
                 elif f["lecteur"] == "thornode":
                     thornode(f)
+                elif f["lecteur"] == "near":
+                    near(f)
+                elif f["lecteur"] == "tron":
+                    tron(f)
             except Exception as exc:
                 f["erreur"] = f"{type(exc).__name__} : {exc}"
 
