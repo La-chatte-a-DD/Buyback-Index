@@ -44,7 +44,11 @@ class TestNotesE21(unittest.TestCase):
         c = n.generer()["notes"]["hyperliquid"]["circulation"]
         self.assertEqual((c["source"], c["debut"], c["fin"], c["sauts"]),
                          ("api_officielle", officielle["debut"], officielle["fin"], []))
-        self.assertLessEqual(officielle["variation_fenetre"]["maximum"], 0)
+        # Baisse estimée ; dans le cas le moins favorable, la note doit rester la même au dixième.
+        self.assertLessEqual(officielle["variation_fenetre"]["estimation"], 0)
+        taux = n.lire(n.ICI / "pilote_v3_resultats.json")["projets"]["hyperliquid"]["taux_retenu_365j"]
+        self.assertEqual(n.affiche(n.pilote.score(taux, officielle["facteur_dilution_prudent"])),
+                         n.affiche(n.pilote.score(taux, officielle["facteur_dilution"])))
 
     def reconstitution_refusee(self, changer_saisie=None, changer_fichier=None):
         resultats, retenus, saisie, fiches = donnees()
