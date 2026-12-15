@@ -88,6 +88,11 @@ td.n a span{font-weight:400;text-decoration:none}
 .sector-heading th{background:var(--soft);font-size:14px;color:var(--ink)}
 .empty{text-align:center;color:var(--mut);padding:20px}
 .tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.flag{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--mut);white-space:normal}
+.fiche-status{display:block;margin-bottom:6px;color:var(--mut)}
+.fiche-e21 li{margin-block:6px}
+@media(min-width:360px){.fiche-e21 td{white-space:nowrap}}
+.fiche-e21 th{overflow-wrap:normal}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .cards article,.reading{padding:24px}
 .cards p,.cards ul,.reading p{margin-top:10px;color:var(--mut)}
@@ -191,6 +196,7 @@ body:has(#fiche[open]){overflow:hidden}
 </header>
 <main class="wrap">
   <p class="notice" id="languageNotice" role="status" hidden></p>
+  <p class="notice" id="gridNotice" role="status" hidden></p>
   <div id="rankingPage">
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
@@ -230,7 +236,7 @@ body:has(#fiche[open]){overflow:hidden}
       <p class="table-note" id="marketCapNote" data-text="marketCapNote" hidden></p>
     </section>
     <div class="cards" id="cards">
-      <article class="card"><h3 data-text="scoreTitle"></h3><p data-text="scoreCopy"></p></article>
+      <article class="card"><h3 data-text="scoreTitle"></h3><p data-text="scoreCopy" data-text-e21="scoreCopyE21"></p></article>
       <article class="card"><h3 data-text="pe"></h3><p data-text="peCopy"></p></article>
       <article class="card principles"><h3 data-text="principles"></h3><ul><li data-text="verifyCopy"></li><li data-text="neutralCopy"></li><li data-text="adviceCopy"></li></ul></article>
     </div>
@@ -241,9 +247,21 @@ body:has(#fiche[open]){overflow:hidden}
     <p data-text="entryRule"></p>
     <p data-text="sectorRule"></p>
     <h3 data-text="scoreTitle"></h3>
-    <p data-text="gridIntro"></p>
-    <ul id="criteria"></ul>
-    <p data-text="notScoredRule"></p>
+    <p data-text="gridIntro" data-grille="v2"></p>
+    <ul id="criteria" data-grille="v2"></ul>
+    <p data-text="notScoredRule" data-grille="v2"></p>
+    <div data-grille="e21" hidden>
+      <p id="e21Window"></p>
+      <p data-text="e21Intro"></p>
+      <p data-text="e21NotCounted"></p>
+      <p data-text="e21Dilution"></p>
+      <p data-text="e21Recent"></p>
+      <p data-text="e21Burn"></p>
+      <p data-text="e21SupplyRule"></p>
+      <p data-text="e21Review"></p>
+      <p data-text="e21Unscored"></p>
+      <p data-text="e21Data"></p>
+    </div>
     <h3 data-text="pe"></h3>
     <p data-text="formula"></p>
     <p data-text="counted"></p>
@@ -334,7 +352,31 @@ const translations = {
     readAt:"Read date and time", ethereum:"Ethereum", arc:"Arc", onchainError:"On-chain reading unavailable",
     lastRead:"Last successful reading",
     multichain:"This token circulates on multiple blockchains. The supply read here covers a single chain and does not prove a burn.",
-    copy:"Copy", copied:"Address copied.", copyError:"Copy unavailable.", none:"None", missing:"—"
+    copy:"Copy", copied:"Address copied.", copyError:"Copy unavailable.", none:"None", missing:"—",
+    scoreCopyE21:"Out of 100: the share of the protocol's revenue that went to token holders for good over the last 365 days (burn, verified distribution or proven irreversible lock), reduced if the circulating supply grew.",
+    notComputed:"Not yet calculated", underReview:"Under review", rangeLabel:range=>"Range: "+range,
+    rate90:"90-day rate", rate30:"30-day rate", dilution:"Dilution",
+    supplySources:{outil:"Our measurement",api_officielle:"Official API",coingecko:"CoinGecko"},
+    gridPreview:(count,total)=>"Preview of the E2.1 grid, not published yet: "+count+" of "+total+" projects calculated. The others show “Not yet calculated”.",
+    gridError:"E2.1 grid preview unavailable: notes_e21.json is missing or invalid.",
+    e21Window:(from,to)=>"E2.1 grid · period: "+from+" to "+to+".",
+    e21Intro:"The score measures the share of the protocol's revenue that went to token holders for good over the last 365 days: a buyback followed by a burn, a verified distribution or a proven irreversible lock. Example: $100M of revenue, of which $40M is used to buy back and burn tokens → 40 out of 100.",
+    e21NotCounted:"Not counted: money kept in a treasury that can be reused, a temporary lock or a mere announcement. These amounts are shown separately in the profile and do not enter the score.",
+    e21Dilution:"Dilution: if the circulating supply grew over the period, the score is multiplied by the old supply divided by the new one. Example: 25% more tokens in circulation → the score keeps 80% of its points (100 ÷ 125). If the supply fell, there is no bonus.",
+    e21Recent:"The 90-day and 30-day rates are shown next to the score to show the recent trend; they do not change the score.",
+    e21Burn:"Burn: tokens sent to an address with no private key and no withdrawal function count as burned. A buyback held and burned later counts on its purchase date.",
+    e21SupplyRule:"Circulating supply: our own measurement (supply read on-chain minus a public list of excluded addresses), or the project's official API when it publishes its excluded addresses. CoinGecko is only used as a check.",
+    e21Review:"“Under review”: score calculated with CoinGecko's circulating supply until our own measurement is ready. The project is ranked.",
+    e21Unscored:"“Not scored”: the score depends on unexplained jumps in circulating supply. We calculate the score without the unexplained rises, then without the unexplained drops; if the two differ (to a tenth of a point), we show the range without ranking the project, until a sourced explanation is found.",
+    e21Data:"Revenue and amounts returned: DefiLlama (Revenue and Holders Revenue), checked against official documentation and on-chain data.",
+    e21Title:"Score breakdown (E2.1 grid)", e21NotComputed:"This project has not yet been calculated with the E2.1 grid.",
+    e21Counted:"What is counted", e21Period:"Period", e21Revenue:"Protocol revenue", e21Returned:"Returned to holders", e21Rate:"Rate",
+    e21Days:days=>days+" days", e21Factor:"Dilution factor", e21Formula:"Score = 365-day rate × dilution factor.",
+    e21SupplyLine:(start,end,from,to,source)=>"Circulating supply: "+start+" → "+end+" ("+from+" → "+to+"), source: "+source+".",
+    e21Jumps:"Jumps in circulating supply", e21Explained:"explained", e21Unexplained:"not explained",
+    e21Range:(withoutRises,withoutDrops)=>"Score without the unexplained rises: "+withoutRises+" · without the unexplained drops: "+withoutDrops+".",
+    e21Excluded:"Excluded from the score, shown separately", e21ToCalculate:"amount still to be calculated",
+    e21Sources:"Sources of the score", e21Checked:"Score checked on"
   },
   fr: {
     navigation:"Navigation principale", language:"Langue", rankings:"Classements", pe:"P/E", sectors:"Secteurs",
@@ -392,7 +434,31 @@ const translations = {
     readAt:"Date et heure de lecture", ethereum:"Ethereum", arc:"Arc", onchainError:"Lecture on-chain indisponible",
     lastRead:"Dernière lecture réussie",
     multichain:"Ce token circule sur plusieurs blockchains : l'offre lue ici ne concerne qu'une seule chaîne et ne prouve pas un burn.",
-    copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—"
+    copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—",
+    scoreCopyE21:"Sur 100 : la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours (burn, distribution vérifiée ou blocage irréversible démontré), réduite si l'offre en circulation a augmenté.",
+    notComputed:"Pas encore calculé", underReview:"En vérification", rangeLabel:range=>"Fourchette : "+range,
+    rate90:"Taux 90 j", rate30:"Taux 30 j", dilution:"Dilution",
+    supplySources:{outil:"Notre mesure",api_officielle:"API officielle",coingecko:"CoinGecko"},
+    gridPreview:(count,total)=>"Aperçu de la grille E2.1, pas encore publiée : "+count+" projets calculés sur "+total+". Les autres affichent « Pas encore calculé ».",
+    gridError:"Aperçu de la grille E2.1 indisponible : notes_e21.json est absent ou invalide.",
+    e21Window:(from,to)=>"Grille E2.1 · période : du "+from+" au "+to+".",
+    e21Intro:"Le score mesure la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours : rachat suivi d'un burn, distribution vérifiée ou blocage irréversible démontré. Exemple : 100 M$ de revenus, dont 40 M$ servent à racheter et brûler des tokens → 40 sur 100.",
+    e21NotCounted:"Ne comptent pas : l'argent gardé dans une trésorerie réutilisable, un blocage temporaire ou une simple annonce. Ces montants sont affichés à part dans la fiche et n'entrent pas dans le score.",
+    e21Dilution:"Dilution : si l'offre en circulation a augmenté sur la période, le score est multiplié par l'ancienne offre divisée par la nouvelle. Exemple : 25 % de tokens en plus en circulation → le score garde 80 % de ses points (100 ÷ 125). Si l'offre a baissé, il n'y a pas de bonus.",
+    e21Recent:"Les taux sur 90 jours et sur 30 jours sont affichés à côté du score pour montrer l'évolution récente ; ils ne changent pas le score.",
+    e21Burn:"Burn : des tokens envoyés à une adresse sans clé privée et sans fonction de retrait comptent comme brûlés. Un rachat gardé puis brûlé compte à sa date d'achat.",
+    e21SupplyRule:"Offre en circulation : notre propre mesure (offre lue on-chain moins une liste publique d'adresses exclues), ou l'API officielle du projet quand elle publie ses adresses exclues. CoinGecko ne sert que de contrôle.",
+    e21Review:"« En vérification » : score calculé avec l'offre en circulation de CoinGecko, en attendant notre propre mesure. Le projet est classé.",
+    e21Unscored:"« Hors notation » : le score dépend de sauts de l'offre en circulation qui ne sont pas expliqués. On calcule le score sans les hausses non expliquées, puis sans les baisses non expliquées ; si les deux diffèrent (au dixième de point près), on affiche la fourchette sans classer le projet, jusqu'à une explication sourcée.",
+    e21Data:"Revenus et montants reversés : DefiLlama (Revenue et Holders Revenue), contrôlés avec la documentation officielle et les données on-chain.",
+    e21Title:"Détail du score (grille E2.1)", e21NotComputed:"Ce projet n'a pas encore été calculé avec la grille E2.1.",
+    e21Counted:"Ce qui est compté", e21Period:"Période", e21Revenue:"Revenus du protocole", e21Returned:"Reversé aux détenteurs", e21Rate:"Taux",
+    e21Days:days=>days+" j", e21Factor:"Facteur de dilution", e21Formula:"Score = taux sur 365 jours × facteur de dilution.",
+    e21SupplyLine:(start,end,from,to,source)=>"Offre en circulation : "+start+" → "+end+" (du "+from+" au "+to+"), source : "+source+".",
+    e21Jumps:"Sauts de l'offre en circulation", e21Explained:"expliqué", e21Unexplained:"non expliqué",
+    e21Range:(withoutRises,withoutDrops)=>"Score sans les hausses non expliquées : "+withoutRises+" · sans les baisses non expliquées : "+withoutDrops+".",
+    e21Excluded:"Exclu du score, affiché à part", e21ToCalculate:"montant à calculer",
+    e21Sources:"Sources du score", e21Checked:"Score vérifié le"
   }
 };
 const languages = {en:"English",zh:"中文",hi:"हिन्दी",es:"Español",ar:"العربية",fr:"Français",pt:"Português",
@@ -406,9 +472,17 @@ const format = (v,options={}) => new Intl.NumberFormat(locale,options).format(v)
 const usd = v => v == null ? T.missing : format(v,{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1});
 const pct = v => v == null ? T.missing : format(v)+" %";
 const peF = v => v == null ? T.missing : format(v,{minimumFractionDigits:v<10?1:0,maximumFractionDigits:v<10?1:0})+"x";
+const fmtScore = v => format(v,{minimumFractionDigits:1,maximumFractionDigits:1});
+const ratePct = v => v == null ? T.missing : format(v,{style:"percent",maximumFractionDigits:1});
+const factorF = v => v == null ? T.missing : "× "+format(v,{minimumFractionDigits:2,maximumFractionDigits:3});
+const rangeF = range => fmtScore(range[0])+" – "+fmtScore(range[1]);
+const tokenAmount = (v,symbol,signed=false) =>
+  format(v,{notation:"compact",maximumFractionDigits:1,signDisplay:signed?"exceptZero":"auto"})+" "+symbol;
+const previewE21 = new URLSearchParams(location.search).get("grille")?.toLowerCase() === "e21";
 
 let T = translations.en, locale = "en";
 let ITEMS = [], marketUpdated = null, marketStatus = "loading", ficheStatus = "loading", criteria = [];
+let e21 = null, gridStatus = null;
 let route = "rankings", view = "rankings";
 let base = "fdv", marketSort = "pe", marketDir = 1, scoreSort = "score", scoreDir = -1;
 let activeFiche = null, opener = null, hoveredLink = null;
@@ -417,6 +491,8 @@ const scoreTable = byId("ts"), marketTable = byId("tg");
 const dialog = byId("fiche"), closeButton = byId("ficheClose"), tip = byId("ficheTip");
 const scoreCols = [["rank","#"],["nom","project"],["secteur","sector"],["score","score"],["peFdv","fdv"],
   ["peMc","mc"],["ratio","ratio"],["niveau","equity"],["equipe","team"],["alertCount","alerts"]];
+const e21ScoreCols = [["rank","#"],["nom","project"],["secteur","sector"],["score","score"],["taux90","rate90"],
+  ["taux30","rate30"],["dilution","dilution"],["peFdv","fdv"],["peMc","mc"],["alertCount","alerts"]];
 const marketCols = [["rank","#"],["n","project"],["g","category"],["pe","pe"],["r30","buybacks30"],["yr","annualBuybacks"],
   ["mc","marketCap"],["fdv","fdvLabel"],["circ","circulating"],["burn","burnColumn"],["mech","mechanism"],["trend","trend"]];
 const mobileScoreCols = new Set(["rank","nom","score","peFdv"]);
@@ -437,7 +513,7 @@ function setLanguage(code){
   T = translations[locale];
   document.documentElement.lang = code;
   document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-text]").forEach(el => {el.textContent = T[el.dataset.text]});
+  applyTexts();
   document.querySelectorAll("[data-aria]").forEach(el => {el.setAttribute("aria-label",T[el.dataset.aria])});
   byId("languageCode").textContent = code.toUpperCase();
   byId("languageButton").setAttribute("aria-label",T.language+" · "+code.toUpperCase());
@@ -449,6 +525,7 @@ function setLanguage(code){
   notice.lang = "en";
   notice.dir = "ltr";
   notice.textContent = notice.hidden ? "" : translations.en.fallback(languages[code]);
+  applyGrid();
   renderTop();
   renderMethod();
   byId("showUnderCapLabel").textContent = T.peCapToggle(peCapAmount());
@@ -523,6 +600,49 @@ function validFiches(data){
   });
 }
 
+function validNotes(data){
+  const number=Number.isFinite;
+  const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T00:00:00Z"));
+  const text=v=>!!v&&typeof v==="object"&&typeof v.fr==="string"&&typeof v.en==="string"&&!!v.fr&&!!v.en;
+  const textOrNull=v=>v===null||text(v);
+  const amount=v=>number(v)&&v>=0;
+  const onScale=v=>number(v)&&v>=0&&v<=100;
+  const periods=obj=>!!obj&&typeof obj==="object"&&["365j","90j","30j"].every(key=>amount(obj[key]));
+  const links=list=>Array.isArray(list)&&list.every(s=>!!s&&text(s.label)&&typeof s.url==="string"&&s.url.startsWith("https://")&&!!urlFor(s.url));
+  const jump=s=>!!s&&Array.isArray(s.dates)&&s.dates.length>0&&s.dates.every(isDate)&&number(s.variation)&&
+    typeof s.explique==="boolean"&&textOrNull(s.texte)&&(!s.explique||text(s.texte))&&links(s.sources);
+  const rule=r=>r===null||(!!r&&["fin_sans_hausses","fin_sans_baisses"].every(key=>number(r[key])&&r[key]>0)&&
+    ["score_sans_hausses","score_sans_baisses"].every(key=>onScale(r[key])));
+  const supply=c=>!!c&&["outil","api_officielle","coingecko"].includes(c.source)&&isDate(c.date_debut)&&isDate(c.date_fin)&&
+    number(c.debut)&&c.debut>0&&number(c.fin)&&c.fin>0&&textOrNull(c.note)&&Array.isArray(c.sauts)&&c.sauts.every(jump)&&
+    rule(c.regle_transition);
+  if(data?.grille!=="E2.1"||typeof data.publie!=="boolean"||![data.maj,data.date_debut,data.date_fin].every(isDate)||
+    !data.notes||typeof data.notes!=="object"||Array.isArray(data.notes))return false;
+  return Object.entries(data.notes).every(([id,n])=>/^[-a-z0-9]+$/.test(id)&&!!n&&typeof n==="object"&&
+    ["note","en_verification","hors_notation"].includes(n.statut)&&
+    (n.statut==="hors_notation"
+      ? n.score===null&&Array.isArray(n.fourchette)&&n.fourchette.length===2&&n.fourchette.every(onScale)&&n.fourchette[0]<=n.fourchette[1]
+      : onScale(n.score)&&n.fourchette===null)&&
+    periods(n.taux)&&periods(n.revenus_usd)&&periods(n.retenu_usd)&&
+    number(n.facteur_dilution)&&n.facteur_dilution>0&&n.facteur_dilution<=1&&
+    (n.exclu_usd===null||amount(n.exclu_usd))&&textOrNull(n.raison_exclusion)&&text(n.mecanisme)&&
+    supply(n.circulation)&&links(n.sources)&&isDate(n.verifie_le));
+}
+
+function applyTexts(){
+  document.querySelectorAll("[data-text]").forEach(el => {el.textContent = T[(e21 && el.dataset.textE21) || el.dataset.text]});
+}
+
+function applyGrid(){
+  document.querySelectorAll("[data-grille]").forEach(el => {el.hidden = (el.dataset.grille === "e21") !== Boolean(e21)});
+  const notice = byId("gridNotice");
+  const text = e21 && !e21.publie
+    ? T.gridPreview([...ficheById.keys()].filter(id => Object.hasOwn(e21.notes,id)).length,ficheById.size)
+    : gridStatus === "error" ? T.gridError : "";
+  notice.hidden = !text;
+  notice.textContent = text;
+}
+
 function projectName(name,fiche,symbol){
   const label = esc(name)+"<span>"+esc(symbol)+"</span>";
   return fiche ? '<a class="fiche-link" href="#fiche-'+fiche.id+'">'+label+'</a>' : label;
@@ -534,10 +654,35 @@ function marketMetrics(fiche){
   return {peFdv:row?priceEarnings(row[9],yearly):null,peMc:row?priceEarnings(row[8],yearly):null,hasMarket:!!row};
 }
 
-const notScored = f => f?.statut === "hors_notation";
-const scoreLabel = f => notScored(f) ? T.notScored : f.score+" / 100";
-const statusOrder = (a,b) => Number(notScored(a))-Number(notScored(b));
-const rankedFiches=()=>[...ficheById.values()].sort((a,b)=>statusOrder(a,b)||b.score-a.score);
+// Grille E2.1 : la note vient de notes_e21.json ; sans note, le projet n'est ni noté ni classé.
+const noteOf = f => e21 && f && Object.hasOwn(e21.notes,f.id) ? e21.notes[f.id] : null;
+const notScored = f => e21 && f ? noteOf(f)?.statut !== "note" && noteOf(f)?.statut !== "en_verification" : f?.statut === "hors_notation";
+const statusRank = f => !(e21 && f) ? Number(f?.statut === "hors_notation") : !noteOf(f) ? 2 : Number(notScored(f));
+const statusOrder = (a,b) => statusRank(a)-statusRank(b);
+// Onglet P/E : seul « Hors notation » retire le rang ; un projet pas encore calculé en E2.1 garde le sien.
+const peUnranked = f => e21 && f ? noteOf(f)?.statut === "hors_notation" : notScored(f);
+const rankedFiches=()=>[...ficheById.values()].sort((a,b)=>statusOrder(a,b)||
+  (!e21 ? b.score-a.score : notScored(a) ? a.nom.localeCompare(b.nom,locale) : noteOf(b).score-noteOf(a).score));
+
+function scoreLabel(f){
+  if(!e21)return notScored(f) ? T.notScored : f.score+" / 100";
+  const n = noteOf(f);
+  if(!n)return T.notComputed;
+  if(n.statut === "hors_notation")return T.notScored+" · "+T.rangeLabel(rangeF(n.fourchette));
+  return fmtScore(n.score)+" / 100"+(n.statut === "en_verification" ? " · "+T.underReview : "");
+}
+
+function scoreCell(f){
+  const n = noteOf(f);
+  if(!n)return T.notComputed;
+  if(n.statut === "hors_notation")return T.notScored+'<span class="flag">'+rangeF(n.fourchette)+'</span>';
+  return fmtScore(n.score)+(n.statut === "en_verification" ? '<span class="flag">'+T.underReview+'</span>' : "");
+}
+
+function dilutionCell(f){
+  const n = noteOf(f);
+  return n ? factorF(n.facteur_dilution)+'<span class="flag">'+esc(T.supplySources[n.circulation.source])+'</span>' : T.missing;
+}
 
 function urlFor(value){
   try{
@@ -578,6 +723,53 @@ function renderOnchain(id){
   block.hidden=false;
 }
 
+const dayLabel = (day,style="medium") => dateFormat(new Date(day+"T00:00:00Z"),{dateStyle:style});
+
+function e21Score(f){
+  const n = noteOf(f);
+  if(!n)return '<strong class="big">'+T.notComputed+'</strong>';
+  if(n.statut === "hors_notation")
+    return '<strong class="big">'+T.notScored+'</strong><span class="fiche-status">'+T.rangeLabel(rangeF(n.fourchette))+'</span>';
+  return '<strong class="big">'+fmtScore(n.score)+' / 100</strong>'+
+    (n.statut === "en_verification" ? '<span class="fiche-status">'+T.underReview+'</span>' : "");
+}
+
+function e21Detail(f){
+  const n = noteOf(f);
+  if(!n)return '<h3>'+T.e21Title+'</h3><p>'+T.e21NotComputed+'</p>';
+  const c = n.circulation, symbol = esc(f.symbole);
+  const links = list => list.flatMap(source => {
+    const url = urlFor(source.url);
+    return url ? ['<a href="'+esc(url)+'">'+esc(txt(source.label))+'</a>'] : [];
+  });
+  const rows = [["365j",365],["90j",90],["30j",30]].map(([key,days]) =>
+    '<tr><td>'+T.e21Days(days)+'</td><td>'+usd(n.revenus_usd[key])+'</td><td>'+usd(n.retenu_usd[key])+'</td><td>'+
+    ratePct(n.taux[key])+'</td></tr>').join("");
+  const jumps = c.sauts.map(jump => {
+    const dates = jump.dates.length > 1 ? dayLabel(jump.dates[0])+" – "+dayLabel(jump.dates.at(-1)) : dayLabel(jump.dates[0]);
+    const proof = links(jump.sources);
+    return '<li><strong>'+dates+'</strong> · '+tokenAmount(jump.variation,symbol,true)+' · '+
+      (jump.explique ? T.e21Explained : T.e21Unexplained)+(jump.texte ? ' — '+esc(txt(jump.texte)) : "")+
+      (proof.length ? ' ('+proof.join(", ")+')' : "")+'</li>';
+  }).join("");
+  const rule = c.regle_transition;
+  const excluded = n.exclu_usd === 0 && !n.raison_exclusion ? T.none :
+    (n.exclu_usd == null ? T.e21ToCalculate : usd(n.exclu_usd))+(n.raison_exclusion ? ' — '+esc(txt(n.raison_exclusion)) : "");
+  return '<section class="fiche-e21" aria-labelledby="ficheE21Title"><h3 id="ficheE21Title">'+T.e21Title+'</h3>'+
+    '<p><strong>'+T.e21Counted+'</strong> · '+esc(txt(n.mecanisme))+'</p>'+
+    '<table class="fiche-grid"><thead><tr><th scope="col">'+T.e21Period+'</th><th scope="col">'+T.e21Revenue+'</th>'+
+    '<th scope="col">'+T.e21Returned+'</th><th scope="col">'+T.e21Rate+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<p><strong>'+T.e21Factor+'</strong> · '+factorF(n.facteur_dilution)+'. '+
+    T.e21SupplyLine(tokenAmount(c.debut,symbol),tokenAmount(c.fin,symbol),dayLabel(c.date_debut),dayLabel(c.date_fin),
+      esc(T.supplySources[c.source]))+'</p>'+
+    (c.note ? '<p>'+esc(txt(c.note))+'</p>' : "")+'<p>'+T.e21Formula+'</p>'+
+    (jumps ? '<h3>'+T.e21Jumps+'</h3><ul>'+jumps+'</ul>' : "")+
+    (rule ? '<p>'+T.e21Range(fmtScore(rule.score_sans_hausses),fmtScore(rule.score_sans_baisses))+'</p>' : "")+
+    '<p><strong>'+T.e21Excluded+'</strong> · '+excluded+'</p>'+
+    '<h3>'+T.e21Sources+'</h3>'+listHtml(links(n.sources))+
+    '<p><strong>'+T.e21Checked+'</strong> · <time datetime="'+esc(n.verifie_le)+'">'+esc(dayLabel(n.verifie_le,"long"))+'</time></p></section>';
+}
+
 function renderFiche(f){
   const {peFdv,peMc,hasMarket}=marketMetrics(f);
   const proofs=f.preuves.map(proof=>{
@@ -592,7 +784,7 @@ function renderFiche(f){
     return url?['<a href="'+esc(url)+'">'+esc(txt(source.label))+'</a> ('+
       esc(Object.hasOwn(T.sourceTypes,source.type)?T.sourceTypes[source.type]:source.type)+')']:[];
   });
-  const breakdown=notScored(f) ? "" : f.score_detail.map(({critere,points,max,raison})=>{
+  const breakdown=e21||notScored(f) ? "" : f.score_detail.map(({critere,points,max,raison})=>{
     const criterion=esc(T.criteria?.[critere] ?? critere);
     return '<tr><td>'+criterion+'</td><td>'+precise(points)+' / '+precise(max)+
     '<meter aria-label="'+criterion+'" min="0" max="'+max+'" value="'+points+'"></meter></td><td>'+esc(txt(raison))+'</td></tr>';
@@ -603,12 +795,12 @@ function renderFiche(f){
     '<header><span class="tag">'+T.beta+'</span><h2 id="ficheTitle">'+esc(f.nom)+' ('+esc(f.symbole)+')</h2>'+
     '<p>'+esc(sectorName(f.secteur))+'</p><p><strong>'+T.revenue+'</strong> · '+esc(txt(f.sources_revenus))+'</p>'+
     '<p><strong>'+T.equity+'</strong> · '+(f.equity.niveau??T.missing)+'<br><strong>'+T.team+'</strong> · '+esc(txt(f.equipe))+'</p></header>'+
-    '<div class="fiche-metrics"><span>'+T.score+'</span><strong class="big">'+scoreLabel(f)+'</strong>'+
+    '<div class="fiche-metrics"><span>'+T.score+'</span>'+(e21 ? e21Score(f) : '<strong class="big">'+scoreLabel(f)+'</strong>')+
     '<small>'+T.fdv+' '+peF(peFdv)+' · '+T.mc+' '+peF(peMc)+(hasMarket?"":"<br>"+T.unavailable)+'</small></div>'+
     '<h3>'+T.summary+'</h3><p>'+esc(txt(f.resume))+'</p><h3>'+T.alerts+'</h3>'+listHtml(f.alertes.map(value=>esc(txt(value))))+
     '<details><summary>'+T.detail+'</summary>'+
     '<section class="fiche-onchain" id="ficheOnchain" aria-labelledby="ficheOnchainTitle" hidden></section><h3>'+T.program+'</h3>'+listHtml(f.programme.map(value=>esc(txt(value))))+
-    (breakdown ? '<h3>'+T.breakdown+'</h3><table class="fiche-grid"><thead><tr><th scope="col">'+T.criterion+'</th>'+
+    (e21 ? e21Detail(f) : breakdown ? '<h3>'+T.breakdown+'</h3><table class="fiche-grid"><thead><tr><th scope="col">'+T.criterion+'</th>'+
     '<th scope="col">'+T.points+'</th><th scope="col">'+T.reason+'</th></tr></thead><tbody>'+breakdown+'</tbody></table>' : '')+
     '<h3>'+T.ratio+'</h3><p>'+esc(txt(f.ratio_rachats_deblocages))+'</p><h3>'+T.locked+'</h3><p>'+esc(txt(f.stock_bloque))+'</p>'+
     '<h3>'+T.equityNote+'</h3><p>'+esc(txt(f.equity.note))+'</p><p><strong>'+T.investors+'</strong> · '+
@@ -722,24 +914,31 @@ const sectorName = name => T.sectorNames?.[name] ?? name;
 
 function renderTop(){
   const top = rankedFiches().slice(0,5);
-  byId("topScores").innerHTML = top.length ? top.map((f,i) =>
-    '<a class="top-row fiche-link" href="#fiche-'+f.id+'"><span class="top-rank">'+(notScored(f)?'':i+1)+'</span>'+
-    '<span class="top-name">'+esc(f.nom)+'<small>'+esc(f.symbole)+'</small></span>'+
-    (notScored(f) ? '<span class="top-score unscored">'+T.notScored+'</span>' :
-    '<span class="track" aria-hidden="true"><i style="width:'+f.score+'%"></i></span>'+
-    '<span class="top-score">'+f.score+'</span>')+'</a>').join("") :
+  byId("topScores").innerHTML = top.length ? top.map((f,i) => {
+    const n = noteOf(f), score = e21 ? n?.score : f.score;
+    const flag = n?.statut === "en_verification" ? " · "+T.underReview : "";
+    return '<a class="top-row fiche-link" href="#fiche-'+f.id+'"><span class="top-rank">'+(notScored(f)?'':i+1)+'</span>'+
+    '<span class="top-name">'+esc(f.nom)+'<small>'+esc(f.symbole)+flag+'</small></span>'+
+    (notScored(f) ? '<span class="top-score unscored">'+(e21 && !n ? T.notComputed : T.notScored)+'</span>' :
+    '<span class="track" aria-hidden="true"><i style="width:'+score+'%"></i></span>'+
+    '<span class="top-score">'+(e21 ? fmtScore(score) : score)+'</span>')+'</a>';
+  }).join("") :
     '<p class="muted" role="status">'+T[ficheStatus]+'</p>';
 }
 
 function renderScore(){
+  const cols = e21 ? e21ScoreCols : scoreCols;
   const ranked = rankedFiches().map((f,i) => {
     const ratioText = f.ratio_rachats_deblocages;
     const ratio = (typeof ratioText === "string" ? ratioText : ratioText.fr)?.match(/^(?:~|supérieur à |inférieur à )?(\d+(?:,\d+)?)/);
+    const n = noteOf(f);
     return {...f,...marketMetrics(f),rank:notScored(f)?"":i+1,niveau:f.equity.niveau,equipe:txt(f.equipe),
-      ratio:ratio ? Number(ratio[1].replace(",",".")) : null,alertCount:f.alertes.length};
+      ratio:ratio ? Number(ratio[1].replace(",",".")) : null,alertCount:f.alertes.length,
+      ...(e21 ? {score:n?.score ?? null,taux90:n?.taux["90j"] ?? null,taux30:n?.taux["30j"] ?? null,
+        dilution:n?.facteur_dilution ?? null} : {})};
   });
   const grouped = view === "sectors";
-  const head = scoreCols.map(([key,label]) => {
+  const head = cols.map(([key,label]) => {
     const title = key === "score" ? T.score+" / 100" : T[label] ?? label;
     const cls = scoreColumnClass(key);
     return grouped ? '<th scope="col" class="'+cls+'">'+title+'</th>' :
@@ -749,10 +948,11 @@ function renderScore(){
     const cell = {
       rank:f.rank,nom:'<b>'+projectName(f.nom,f,f.symbole)+'</b>'+
         '<span class="score-sector-mobile">'+esc(sectorName(f.secteur))+'</span>',
-      secteur:esc(sectorName(f.secteur)),score:scoreLabel(f),peFdv:peF(f.peFdv),peMc:peF(f.peMc),
-      ratio:esc(txt(f.ratio_rachats_deblocages)),niveau:f.niveau ?? T.missing,equipe:esc(f.equipe),alertCount:f.alertCount
+      secteur:esc(sectorName(f.secteur)),score:e21 ? scoreCell(f) : scoreLabel(f),peFdv:peF(f.peFdv),peMc:peF(f.peMc),
+      ratio:esc(txt(f.ratio_rachats_deblocages)),niveau:f.niveau ?? T.missing,equipe:esc(f.equipe),alertCount:f.alertCount,
+      ...(e21 ? {taux90:ratePct(f.taux90),taux30:ratePct(f.taux30),dilution:dilutionCell(f)} : {})
     };
-    return "<tr>"+scoreCols.map(([key]) => '<td class="'+scoreColumnClass(key)+' '+
+    return "<tr>"+cols.map(([key]) => '<td class="'+scoreColumnClass(key)+' '+
       ({nom:"n",score:notScored(f)?"pe unscored":"pe",peFdv:"pe"}[key] ?? "")+'">'+cell[key]+"</td>").join("")+"</tr>";
   };
   let body;
@@ -764,10 +964,10 @@ function renderScore(){
     }
     body = [...groups].sort(([a],[b]) => sectorName(a).localeCompare(sectorName(b),locale))
       .map(([sector,fiches]) => '<tbody><tr class="sector-heading"><th scope="rowgroup" colspan="'+
-        scoreCols.length+'">'+esc(sectorName(sector))+'</th></tr>'+fiches.map(row).join("")+'</tbody>').join("");
+        cols.length+'">'+esc(sectorName(sector))+'</th></tr>'+fiches.map(row).join("")+'</tbody>').join("");
   }else{
     ranked.sort((a,b) => statusOrder(a,b)||sortValues(a,b,scoreSort,scoreDir));
-    body = "<tbody>"+(ranked.length ? ranked.map(row).join("") : emptyTable(scoreCols,T[ficheStatus]))+"</tbody>";
+    body = "<tbody>"+(ranked.length ? ranked.map(row).join("") : emptyTable(cols,T[ficheStatus]))+"</tbody>";
   }
   scoreTable.innerHTML = "<thead><tr>"+head+"</tr></thead>"+body;
 }
@@ -798,9 +998,9 @@ function renderMarket(){
   });
   rows.sort((a,b) => sortValues(a,b,"pe",1));
   let rank = 0;
-  for(const row of rows)row.rank = notScored(ficheByGecko.get(row.id)) ? "" : ++rank;
+  for(const row of rows)row.rank = peUnranked(ficheByGecko.get(row.id)) ? "" : ++rank;
   if(marketSort !== "pe" || marketDir !== 1)rows.sort((a,b) => sortValues(a,b,marketSort,marketDir));
-  rows.sort((a,b) => statusOrder(ficheByGecko.get(a.id),ficheByGecko.get(b.id)));
+  rows.sort((a,b) => Number(peUnranked(ficheByGecko.get(a.id)))-Number(peUnranked(ficheByGecko.get(b.id))));
   const head = marketCols.map(([key,label]) => heading(key,T[label] ?? label,marketSort,marketDir)).join("");
   const body = rows.map(r => {
     const fiche = ficheByGecko.get(r.id);
@@ -823,6 +1023,7 @@ function renderMarket(){
 
 function renderMethod(){
   byId("peLimit").textContent = T.peLimit(peCapAmount());
+  byId("e21Window").textContent = e21 ? T.e21Window(dayLabel(e21.date_debut,"long"),dayLabel(e21.date_fin,"long")) : "";
   byId("criteria").innerHTML = criteria.map(({critere,max}) =>
     '<li>'+esc(T.criteria?.[critere] ?? critere)+' · <strong>'+format(max)+'</strong></li>').join("");
   const sources = T.marketSources('<a href="https://defillama.com/holders-revenue">DefiLlama</a>',
@@ -969,14 +1170,22 @@ readJson("data.json").then(data => {
     dialog.querySelector("details").open = detailsOpen;
   }
 });
-readJson("fiches.json").then(data => {
+const fichesReady = readJson("fiches.json").then(data => {
   if(!validFiches(data))throw new Error("fiches.json");
   for(const fiche of data.fiches){
     ficheById.set(fiche.id,fiche);
     if(fiche.gecko_id)ficheByGecko.set(fiche.gecko_id,fiche);
   }
   criteria = data.fiches[0].score_detail;
-}).catch(() => {ficheStatus = "scoreError"}).finally(() => {
+}).catch(() => {ficheStatus = "scoreError"});
+// La grille E2.1 ne s'affiche que si notes_e21.json est publié, ou en aperçu avec ?grille=e21.
+const notesReady = readJson("notes_e21.json").then(data => {
+  if(!validNotes(data))throw new Error("notes_e21.json");
+  if(data.publie || previewE21)e21 = data;
+}).catch(() => {if(previewE21)gridStatus = "error"});
+Promise.all([fichesReady,notesReady]).then(() => {
+  applyTexts();
+  applyGrid();
   renderTop();
   renderMethod();
   renderView();
