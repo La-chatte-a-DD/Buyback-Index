@@ -1,0 +1,220 @@
+{
+  "a_propos": "Saisie à la main pour la grille E2.1 : source de la circulation, sauts expliqués ou non, textes bilingues, sources et date de vérification de chaque projet. Les montants et les calculs viennent de pilote_v3_resultats.json. Lancer python recherche/notes_e21.py pour régénérer notes_e21.json.",
+  "publie": false,
+  "projets": {
+    "hyperliquid": {
+      "pilote": "hyperliquid",
+      "mecanisme": {
+        "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
+        "en": "Platform fees fund the Assistance Fund, which buys back HYPE. These HYPE stay on a system address with no private key (0xfefe…fefe); in December 2025, validators voted to treat them as burned (85% in favour). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
+      },
+      "circulation": {
+        "source": "coingecko",
+        "note": {
+          "fr": "Facteur calculé sur la série de CoinGecko, faute d'historique de l'API officielle avant le 13/12/2026 (début de notre archive). Les deux sources ne mesurent pas la même chose : le 15/12/2026, CoinGecko compte 237,5 M HYPE en circulation et l'API officielle d'Hyperliquid 300,6 M. Le facteur reste à confirmer avec l'API officielle.",
+          "en": "Factor computed from CoinGecko's series, as there is no history of the official API before 13 Dec 2026 (start of our archive). The two sources do not measure the same thing: on 15 Dec 2026, CoinGecko counts 237.5M HYPE in circulation and Hyperliquid's official API 300.6M. The factor still has to be confirmed with the official API."
+        }
+      },
+      "sauts": [
+        {
+          "dates": ["2025-12-24"],
+          "explique": true,
+          "explication": {
+            "fr": "CoinGecko retire de la circulation les HYPE de l'Assistance Fund après le vote des validateurs qui les considère comme brûlés. Ces HYPE avaient été rachetés avant la période.",
+            "en": "CoinGecko removes the Assistance Fund's HYPE from circulation after the validator vote treating them as burned. These HYPE had been bought back before the period."
+          },
+          "sources": [
+            {"label": {"fr": "crypto.news : vote des validateurs sur l'Assistance Fund", "en": "crypto.news: validator vote on the Assistance Fund"}, "url": "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/"}
+          ]
+        },
+        {"dates": ["2026-05-27"], "explique": false},
+        {"dates": ["2026-10-29"], "explique": false}
+      ],
+      "exclusion": null,
+      "sources": [
+        {"label": {"fr": "The Block : proposition de retirer de la circulation les HYPE de l'Assistance Fund", "en": "The Block: proposal to remove the Assistance Fund's HYPE from circulation"}, "url": "https://www.theblock.co/news/defi/2025-12-17-hyper-foundation-proposes-removing-1-billion-hype-tokens-from-circulating-supply-by-zeroing-out-hyperliquids-assistance-fund-383091"},
+        {"label": {"fr": "crypto.news : vote des validateurs sur l'Assistance Fund", "en": "crypto.news: validator vote on the Assistance Fund"}, "url": "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/"},
+        {"label": {"fr": "Notre archive du 15/12/2026 (API officielle et CoinGecko)", "en": "Our archive of 15 Dec 2026 (official API and CoinGecko)"}, "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/archivage/jours/2026-12-15.json"}
+      ],
+      "verifie_le": "2026-12-15"
+    },
+    "uniswap": {
+      "pilote": "uniswap",
+      "mecanisme": {
+        "fr": "Depuis le vote « UNIfication » de décembre 2025, une part des frais des pools est envoyée au TokenJar ; pour retirer ces frais, il faut brûler des UNI via le Firepit (adresse 0x…dEaD). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
+        "en": "Since the \"UNIfication\" vote of December 2025, part of the pool fees is sent to the TokenJar; withdrawing those fees requires burning UNI through the Firepit (address 0x…dEaD). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
+      },
+      "circulation": {
+        "source": "coingecko",
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, sans saut sur la période. Notre propre mesure reste à construire.",
+          "en": "Circulating supply from CoinGecko, with no jump over the period. Our own measurement is still to be built."
+        }
+      },
+      "sauts": [],
+      "exclusion": {
+        "fr": "Burn unique de 100 M UNI de la trésorerie le 27/12/2025 (environ 596 M$ à ce moment), décidé par vote comme compensation rétroactive : il n'est pas payé par les revenus de la période.",
+        "en": "One-off burn of 100M UNI from the treasury on 27 Dec 2025 (about $596M at the time), approved by vote as a retroactive compensation: it is not paid for by the period's revenue."
+      },
+      "sources": [
+        {"label": {"fr": "The Block : vote « UNIfication » et burn de 100 M UNI", "en": "The Block: \"UNIfication\" vote and 100M UNI burn"}, "url": "https://www.theblock.co/post/383742"},
+        {"label": {"fr": "Yahoo Finance : le burn de 600 M$ d'UNI", "en": "Yahoo Finance: the $600M UNI burn"}, "url": "https://finance.yahoo.com/news/uniswap-triggers-deflationary-loop-600-140000175.html"},
+        {"label": {"fr": "crypto.news : vote du fee switch", "en": "crypto.news: fee switch vote"}, "url": "https://crypto.news/uniswap-fee-switch-defi-governance-2/"}
+      ],
+      "verifie_le": "2026-12-13"
+    },
+    "pump-fun": {
+      "pilote": "pump-fun",
+      "mecanisme": {
+        "fr": "Pump.fun rachète des PUMP avec une partie de ses revenus. Jusqu'au 28/04/2026, les PUMP rachetés étaient gardés, puis ils ont tous été brûlés ce jour-là ; depuis, 50 % du revenu net servent à racheter et brûler automatiquement, pendant un an. Un rachat gardé puis brûlé compte à sa date d'achat. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Pump.fun buys back PUMP with part of its revenue. Until 28 Apr 2026 the bought-back PUMP were held, then all burned that day; since then 50% of net revenue automatically buys back and burns, for one year. A buyback held and later burned counts on its purchase date. Counted: DefiLlama's Holders Revenue."
+      },
+      "circulation": {
+        "source": "coingecko",
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, qui retire les PUMP rachetés au fil des achats. Pump.fun n'a pas publié de calendrier officiel ; le déblocage mensuel connu de l'équipe et des investisseurs est d'environ 6,9 Md PUMP, bien moins que plusieurs hausses de la série.",
+          "en": "Circulating supply from CoinGecko, which removes bought-back PUMP as they are purchased. Pump.fun has not published an official schedule; the known monthly team and investor unlock is about 6.9B PUMP, far less than several rises in the series."
+        }
+      },
+      "sauts": [
+        {"dates": ["2026-02-27"], "explique": false},
+        {
+          "dates": ["2026-07-15"],
+          "explique": true,
+          "explication": {
+            "fr": "Fin du cliff d'un an de l'équipe et des investisseurs : 82,5 Md PUMP débloqués le 12/07/2026, dont 57,3 Md distribués à 121 portefeuilles le 15/07.",
+            "en": "End of the team and investors' one-year cliff: 82.5B PUMP unlocked on 12 Jul 2026, of which 57.3B were distributed to 121 wallets on 15 Jul."
+          },
+          "sources": [
+            {"label": {"fr": "crypto.news : 57,3 Md PUMP distribués à l'équipe et aux investisseurs", "en": "crypto.news: 57.3B PUMP distributed to the team and investors"}, "url": "https://crypto.news/pump-fun-unlocks-86m-in-pump-as-three-year-vesting-begins/"}
+          ]
+        },
+        {"dates": ["2026-08-27"], "explique": false},
+        {"dates": ["2026-09-15"], "explique": false},
+        {
+          "dates": ["2026-11-20", "2026-11-21"],
+          "explique": false,
+          "note": {
+            "fr": "Donnée fausse le 20/11 (+122,7 Md PUMP), corrigée le 21/11 (−103,8 Md) ; il reste une hausse non expliquée.",
+            "en": "Wrong data on 20 Nov (+122.7B PUMP), corrected on 21 Nov (−103.8B); an unexplained rise remains."
+          }
+        }
+      ],
+      "exclusion": {
+        "fr": "Le burn du 28/04/2026 (environ 370 M$) comprend aussi des PUMP rachetés de juillet au 13/12/2025, payés par des revenus antérieurs à la période : cette part est exclue du score ; son montant exact reste à calculer.",
+        "en": "The 28 Apr 2026 burn (about $370M) also includes PUMP bought back from July to 13 Dec 2025, paid for by revenue earned before the period: that part is excluded from the score; its exact amount is still to be calculated."
+      },
+      "sources": [
+        {"label": {"fr": "CoinDesk : burn de 36 % de l'offre de PUMP", "en": "CoinDesk: burn of 36% of the PUMP supply"}, "url": "https://www.coindesk.com/markets/2026/04/29/pump-fun-burns-36-of-pump-supply-in-usd370-million-wipe-locks-50-revenue-into-ongoing-buybacks"},
+        {"label": {"fr": "The Block : burn de 370 M$ de PUMP", "en": "The Block: $370M PUMP burn"}, "url": "https://www.theblock.co/news/ecosystems/2026-04-28-pump-fun-burns-370-million-pump-399288"},
+        {"label": {"fr": "Crypto Briefing : déblocage mensuel de 6,875 Md PUMP", "en": "Crypto Briefing: monthly unlock of 6.875B PUMP"}, "url": "https://cryptobriefing.com/pump-fun-pump-token-unlock-pressure/"}
+      ],
+      "verifie_le": "2026-12-15"
+    },
+    "thorchain": {
+      "pilote": "thorchain",
+      "mecanisme": {
+        "fr": "Une part des frais de swap est brûlée en RUNE : 5 % jusqu'au 11/09/2026, 1 % depuis le 12/09/2026. Compté : le Holders Revenue de DefiLlama (THORChain DEX). La part des frais versée aux stakers de TCY, un autre token, n'est pas comptée pour RUNE.",
+        "en": "A share of swap fees is burned as RUNE: 5% until 11 Sep 2026, 1% since 12 Sep 2026. Counted: DefiLlama's Holders Revenue (THORChain DEX). The share of fees paid to TCY stakers, another token, is not counted for RUNE."
+      },
+      "circulation": {
+        "source": "api_officielle",
+        "note": {
+          "fr": "Règle officielle : offre totale − Réserve (adresse thor1dheycdevq39qlkxs2a6wuuzyn4aqxhve4qxtxt). La série de CoinGecko applique cette règle : le 15/12/2026, notre lecture on-chain donne 328 638 600 RUNE en circulation et CoinGecko 328 638 744.",
+          "en": "Official rule: total supply − Reserve (address thor1dheycdevq39qlkxs2a6wuuzyn4aqxhve4qxtxt). CoinGecko's series applies this rule: on 15 Dec 2026, our on-chain reading gives 328,638,600 RUNE in circulation and CoinGecko 328,638,744."
+        }
+      },
+      "sauts": [
+        {
+          "dates": ["2026-06-10"],
+          "explique": true,
+          "explication": {
+            "fr": "Règlement du piratage (ADR-028, mise à jour v3.19.0 du 09/06/2026) : les RUNE retirés des pools sont pour moitié brûlés et pour moitié placés dans la Réserve. Ce burn absorbe une perte : il n'est pas payé par les revenus et ne compte pas dans le score.",
+            "en": "Hack settlement (ADR-028, v3.19.0 upgrade of 9 Jun 2026): the RUNE removed from the pools are half burned and half moved to the Reserve. This burn absorbs a loss: it is not paid for by revenue and does not count in the score."
+          },
+          "sources": [
+            {"label": {"fr": "Code de THORChain : Migrate15to16 (ADR-028, 1re étape)", "en": "THORChain code: Migrate15to16 (ADR-028, step 1)"}, "url": "https://gitlab.com/thorchain/thornode/-/blob/v3.20.0/x/thorchain/migrations_mainnet.go#L738"}
+          ]
+        },
+        {
+          "dates": ["2026-08-27"],
+          "variation": -7672027,
+          "explique": true,
+          "explication": {
+            "fr": "Seconde étape d'ADR-028 (mise à jour v3.20.0 du 25/08/2026) : suppression de la « profondeur fantôme » de 26 pools ; tous les RUNE libérés vont dans la Réserve, sans burn. CoinGecko ne l'enregistre que le 27/08, le réseau étant arrêté les 26 et 27/08.",
+            "en": "Second step of ADR-028 (v3.20.0 upgrade of 25 Aug 2026): removal of the \"phantom depth\" of 26 pools; all freed RUNE go to the Reserve, with no burn. CoinGecko only records it on 27 Aug, as the network was halted on 26–27 Aug."
+          },
+          "sources": [
+            {"label": {"fr": "Code de THORChain : Migrate17to18 (ADR-028, 2e étape)", "en": "THORChain code: Migrate17to18 (ADR-028, step 2)"}, "url": "https://gitlab.com/thorchain/thornode/-/blob/v3.20.0/x/thorchain/migrations_mainnet.go#L1807"}
+          ]
+        },
+        {"dates": ["2026-09-01", "2026-09-02", "2026-09-03"], "variation": -1755045, "explique": false}
+      ],
+      "exclusion": {
+        "fr": "Burns qui ne viennent pas des revenus, exclus du score : environ 64,9 M RUNE brûlés dans la Réserve avec la mise à jour v3.17.0, vers le 01/05/2026 (ADR-023, RUNE qui n'avaient jamais circulé), et environ 5,89 M RUNE brûlés le 09/06/2026 (ADR-028, absorption de la perte du piratage). Valeur en dollars à calculer.",
+        "en": "Burns that do not come from revenue, excluded from the score: about 64.9M RUNE burned in the Reserve with the v3.17.0 upgrade, around 1 May 2026 (ADR-023, RUNE that had never circulated), and about 5.89M RUNE burned on 9 Jun 2026 (ADR-028, absorbing the hack loss). Dollar value still to be calculated."
+      },
+      "sources": [
+        {"label": {"fr": "Blog THORChain : ADR-023, burn de la Réserve", "en": "THORChain blog: ADR-023, Reserve burn"}, "url": "https://blog.thorchain.org/adr023-changing-rune-fdv"},
+        {"label": {"fr": "Code de THORChain : Migrate13to14 (burn ADR-023)", "en": "THORChain code: Migrate13to14 (ADR-023 burn)"}, "url": "https://gitlab.com/thorchain/thornode/-/blob/v3.20.0/x/thorchain/migrations_mainnet.go#L496"},
+        {"label": {"fr": "Blog THORChain : State of the Network d'avril 2026", "en": "THORChain blog: State of the Network, April 2026"}, "url": "https://blog.thorchain.org/state-of-the-network-april"},
+        {"label": {"fr": "Blog THORChain : rapport du 2e trimestre 2026", "en": "THORChain blog: Q2 2026 report"}, "url": "https://blog.thorchain.org/thorchain-quarterly-report-q2-2026"},
+        {"label": {"fr": "Notre archive du 15/12/2026 (offre et Réserve lues on-chain)", "en": "Our archive of 15 Dec 2026 (supply and Reserve read on-chain)"}, "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/archivage/jours/2026-12-15.json"}
+      ],
+      "verifie_le": "2026-12-15"
+    },
+    "meteora": {
+      "pilote": "meteora",
+      "mecanisme": {
+        "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés dans le portefeuille de rachat ne sont pas comptés.",
+        "en": "Meteora pays a share of fees in USDC to MET stakers and referrers (Referral Staking), counted on the day it is claimed. Counted: DefiLlama's Holders Revenue for Meteora DLMM; MET buybacks kept in the buyback wallet are not counted."
+      },
+      "circulation": {
+        "source": "coingecko",
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, dont la série change de méthode en mai 2026 : paliers mensuels d'environ 7,2 M MET jusqu'au 04/05, saut de +32,2 M le 05/05, données fausses du 14 au 25/05, retour le 26/05 à un niveau inférieur de 23,8 M, puis hausses quotidiennes d'environ 0,08 M. Le saut du 05/05 et l'écart du 26/05 ne sont pas expliqués.",
+          "en": "Circulating supply from CoinGecko, whose series changes method in May 2026: monthly steps of about 7.2M MET until 4 May, a +32.2M jump on 5 May, wrong data from 14 to 25 May, a return on 26 May to a level 23.8M lower, then daily rises of about 0.08M. The 5 May jump and the 26 May gap are not explained."
+        }
+      },
+      "sauts": [
+        {
+          "dates": ["2026-02-10", "2026-02-12"],
+          "explique": true,
+          "explication": {
+            "fr": "Données fausses : la circulation double puis revient au niveau précédent.",
+            "en": "Wrong data: circulating supply doubles, then returns to its previous level."
+          }
+        },
+        {
+          "dates": ["2026-03-12", "2026-03-13"],
+          "explique": true,
+          "explication": {
+            "fr": "Données fausses : la circulation double puis revient au niveau précédent.",
+            "en": "Wrong data: circulating supply doubles, then returns to its previous level."
+          }
+        },
+        {"dates": ["2026-05-05"], "explique": false},
+        {
+          "dates": ["2026-05-14", "2026-05-26"],
+          "explique": false,
+          "note": {
+            "fr": "Données fausses du 14 au 25/05 ; au retour, le niveau est inférieur de 23,8 M MET à celui d'avant.",
+            "en": "Wrong data from 14 to 25 May; on its return, the level is 23.8M MET lower than before."
+          }
+        }
+      ],
+      "exclusion": {
+        "fr": "Rachats de MET financés par la Dynamic Bonding Curve (16/12/2025 : 1 456 544 $ ; 31/03/2026 : 940 043 $ ; 14/05/2026 : 50 456 $) : comptés par DefiLlama en Holders Revenue, mais gardés dans le portefeuille de rachat, sans burn démontré.",
+        "en": "MET buybacks funded by the Dynamic Bonding Curve (16 Dec 2025: $1,456,544; 31 Mar 2026: $940,043; 14 May 2026: $50,456): counted by DefiLlama as Holders Revenue, but kept in the buyback wallet with no proven burn."
+      },
+      "sources": [
+        {"label": {"fr": "DefiLlama : Meteora DLMM", "en": "DefiLlama: Meteora DLMM"}, "url": "https://defillama.com/protocol/meteora-dlmm"},
+        {"label": {"fr": "DefiLlama : Meteora Dynamic Bonding Curve", "en": "DefiLlama: Meteora Dynamic Bonding Curve"}, "url": "https://defillama.com/protocol/meteora-dynamic-bonding-curve"},
+        {"label": {"fr": "DefiLlama : adaptateur de Meteora (PR 10011)", "en": "DefiLlama: Meteora adapter (PR 10011)"}, "url": "https://github.com/DefiLlama/dimension-adapters/pull/10011"},
+        {"label": {"fr": "The Crypto Times : programme de rachat de 10 M$", "en": "The Crypto Times: $10M buyback programme"}, "url": "https://www.cryptotimes.io/2025/12/11/solana-based-dex-aggregator-meteora-unveils-10m-token-buyback/"},
+        {"label": {"fr": "Solana Compass : 2e cycle du Referral Staking", "en": "Solana Compass: Referral Staking cycle 2"}, "url": "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1"}
+      ],
+      "verifie_le": "2026-12-15"
+    }
+  }
+}
