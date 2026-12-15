@@ -96,6 +96,10 @@ def marche(fiches):
 def evm(f, config):
     nom = f["chaine"]
     url = config.get(nom) or f"https://{EVM[nom]}-rpc.publicnode.com"
+    # Numéro de la chaîne réellement servie par ce RPC (0x89 pour Polygon), gardé tel quel.
+    chaine = lire(f, "eth_chainId", url, lambda: str(rpc(url, "eth_chainId", [])))
+    if chaine is not None:
+        f["eth_chainId"]["valeur"] = chaine
     for methode, code in (("totalSupply", "0x18160ddd"), ("decimals", "0x313ce567")):
         params = [{"to": f["contrat"], "data": code}, "latest"]
         valeur = lire(f, methode, url, lambda: int(rpc(url, "eth_call", params), 16))
@@ -197,7 +201,6 @@ def archiver(sortie):
         return
     fiches = json.loads((ICI / "sources.json").read_text(encoding="utf-8"))
     config = json.loads((ICI.parent / "verifs.json").read_text(encoding="utf-8"))["rpc"]
-    config["polygon-pos"] = "https://polygon-bor-rpc.publicnode.com"
     marche(fiches)
     a_reprendre = []
     for fiche in fiches:
@@ -227,6 +230,10 @@ def archiver(sortie):
             if "erreur" not in liste:
                 liste["second_tour"] = True
                 f.update(reprise)
+            else:
+                # L'erreur du premier tour reste la principale ; on garde aussi celle du second.
+                f["getTokenLargestAccounts"]["second_tour_rate"] = {
+                    "heure": liste["heure"], "url": liste["url"], "erreur": liste["erreur"]}
 
     contenu = json.dumps({"date": jour, "fiches": fiches}, ensure_ascii=False, indent=2)
     sortie.mkdir(parents=True, exist_ok=True)
