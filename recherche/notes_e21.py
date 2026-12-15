@@ -322,7 +322,7 @@ def main(arguments):
             return 1
         print("notes_e21.json est à jour.")
         return 0
-    SORTIE.write_text(contenu, encoding="utf-8")
+    SORTIE.write_text(contenu, encoding="utf-8", newline="\n")  # mêmes fins de ligne sous Windows
     notes = json.loads(contenu)["notes"]
     for ident, n in notes.items():
         valeur = (f"{affiche(n['score'])}" if n["score"] is not None
