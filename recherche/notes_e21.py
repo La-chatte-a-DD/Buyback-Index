@@ -34,7 +34,11 @@ Règles appliquées (grille E2.1) :
 - token lancé pendant la période (date sourcée dans pilote_v3_projets.json) : dilution mesurée depuis
   son premier jour (calculée par le pilote), champ jeunesse pour le badge « Moins d'un an » ;
 - programme commencé pendant la période (date sourcée dans pilote_v3_retenu.json) : montant reversé
-  compté 0 avant cette date (calculé par le pilote), date affichée (champ debut_programme).
+  compté 0 avant cette date (calculé par le pilote), date affichée (champ debut_programme) ;
+- rachats gardés (réserve, trésorerie…) : champ garde de la saisie, facultatif, recopié tel quel après
+  contrôle du format : pour chaque adresse, qui peut retirer les tokens, délai, rôle de contournement,
+  verrou (code, declaration ou aucun), date de vérification et sources. Obligatoire quand une période
+  de rachats gardés tombe dans les 365 jours (periodes_gardees de pilote_v3_retenu.json).
 
 Format de notes_e21.json :
 {"grille": "E2.1", "publie": bool, "maj": date, "date_debut": date, "date_fin": date,
@@ -44,6 +48,8 @@ Format de notes_e21.json :
    "taux", "facteur_dilution", "revenus_usd", "retenu_usd" ({"365j", "90j", "30j"}),
    "exclu_usd" (ou null), "raison_exclusion" ({fr, en} ou null), "debut_programme" (date ou null),
    "jeunesse" ({"lancement", "depuis", "jours"} ou null), "mecanisme" ({fr, en}),
+   "garde" (null ou [{"adresse", "chaine", "lien", "contrat", "qui_peut_retirer", "delai" ({fr, en}),
+     "contournement" ({fr, en} ou null), "verrou", "verifie_le", "sources"}]),
    "circulation": {"source", "date_debut", "debut", "date_fin", "fin", "note", "sauts":
      [{"dates", "variation", "explique", "texte", "sources"}], "regle_transition"},
    "sources": [{"label": {fr, en}, "url"}], "verifie_le": date}}}
@@ -72,10 +78,16 @@ STATUT_PAR_SOURCE = {"outil": "note", "api_officielle": "note", "coingecko": "en
 MOTIFS_MANQUE = ("revenus", "montants_reverses", "circulation")  # dans l'ordre où on les cherche
 CHIFFRES = ("taux", "facteur_dilution", "revenus_usd", "retenu_usd", "exclu_usd", "raison_exclusion",
             "debut_programme", "jeunesse", "circulation")  # null quand une donnée manque
-CLES_NOTE = ("statut", "motif", "score", "fourchette", "motif_detail", *CHIFFRES[:8], "mecanisme",
+CLES_NOTE = ("statut", "motif", "score", "fourchette", "motif_detail", *CHIFFRES[:8], "mecanisme", "garde",
              "circulation", "sources", "verifie_le")
-SAISIE_NOTE = {"mecanisme", "circulation", "sauts", "exclusion", "sources", "verifie_le"}
-SAISIE_HORS_NOTATION = {"mecanisme", "hors_notation", "sources", "verifie_le"}
+SAISIE_NOTE = {"mecanisme", "garde", "circulation", "sauts", "exclusion", "sources", "verifie_le"}
+SAISIE_HORS_NOTATION = {"mecanisme", "garde", "hors_notation", "sources", "verifie_le"}
+# Garde des rachats gardés (réserve, trésorerie…) : qui peut retirer les tokens, vérifié on-chain.
+CLES_GARDE = ("adresse", "chaine", "lien", "contrat", "qui_peut_retirer", "delai", "contournement", "verrou",
+              "verifie_le", "sources")
+TEXTES_GARDE = ("contrat", "qui_peut_retirer", "delai")
+VERROUS = ("code", "declaration", "aucun")  # verrou écrit dans le code, simple déclaration, rien
+ADRESSE = re.compile(r"^[A-Za-z0-9._:-]{3,128}$")
 TOLERANCE = 1e-9
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -115,7 +127,10 @@ def chiffre(v):
 def verifier_date(valeur, ou):
     if not isinstance(valeur, str) or not DATE.match(valeur):
         raise ErreurNotes(f"{ou} : date attendue au format AAAA-MM-JJ, reçu {valeur!r}")
-    date.fromisoformat(valeur)
+    try:
+        date.fromisoformat(valeur)
+    except ValueError:
+        raise ErreurNotes(f"{ou} : date impossible {valeur!r}") from None
     return valeur
 
 
@@ -136,6 +151,38 @@ def verifier_sources(liste, ou):
         if not lien_valide(source.get("url")):
             raise ErreurNotes(f"{ou}[{i}] : lien https attendu")
     return [{"label": s["label"], "url": s["url"]} for s in liste]
+
+
+def verifier_garde(valeur, ou):
+    """Liste des adresses qui gardent des rachats, ou None (champ absent). Ton factuel : seulement ce
+    qui a été vérifié on-chain ou dans une source citée."""
+    if valeur is None:
+        return None
+    if not isinstance(valeur, list) or not valeur:
+        raise ErreurNotes(f"{ou} : liste non vide attendue (retirer le champ s'il n'y a rien à afficher)")
+    garde = []
+    for i, g in enumerate(valeur):
+        ici = f"{ou}[{i}]"
+        if not isinstance(g, dict) or set(g) != set(CLES_GARDE):
+            raise ErreurNotes(f"{ici} : champs attendus {', '.join(CLES_GARDE)}")
+        if not isinstance(g["adresse"], str) or not ADRESSE.match(g["adresse"]):
+            raise ErreurNotes(f"{ici} : adresse attendue (lettres, chiffres, . _ : -)")
+        if not isinstance(g["chaine"], str) or not g["chaine"].strip() or len(g["chaine"]) > 40:
+            raise ErreurNotes(f"{ici} : nom de la blockchain attendu")
+        if not lien_valide(g["lien"]):
+            raise ErreurNotes(f"{ici} : lien https vers l'adresse attendu")
+        if g["verrou"] not in VERROUS:
+            raise ErreurNotes(f"{ici} : verrou = {', '.join(VERROUS)}")
+        if not g["sources"]:
+            raise ErreurNotes(f"{ici} : au moins une source")
+        garde.append({
+            "adresse": g["adresse"], "chaine": g["chaine"], "lien": g["lien"],
+            **{k: verifier_texte(g[k], f"{ici} / {k}") for k in TEXTES_GARDE},
+            "contournement": verifier_texte(g["contournement"], f"{ici} / contournement", facultatif=True),
+            "verrou": g["verrou"],
+            "verifie_le": verifier_date(g["verifie_le"], f"{ici} / verifie_le"),
+            "sources": verifier_sources(g["sources"], f"{ici} / sources")})
+    return garde
 
 
 def variation(saut, evenements, ou):
@@ -271,10 +318,15 @@ def note_hors_notation(ident, saisie, p, gecko_id, motif, detail):
     if en_trop:
         raise ErreurNotes(f"{ident} : projet hors notation faute de données : la saisie ne garde que "
                           f"{', '.join(sorted(SAISIE_HORS_NOTATION))} (en trop : {', '.join(en_trop)})")
+    garde = verifier_garde(saisie.get("garde"), f"{ident} / garde")
+    if (p.get("retenu") or {}).get("periodes_365j") and garde is None:
+        raise ErreurNotes(f"{ident} : des rachats sont gardés pendant la période : indiquer qui peut les retirer "
+                          "(champ garde de la saisie), même hors notation")
     return dict(
         dict.fromkeys(CLES_NOTE), statut="hors_notation", motif=motif,
         motif_detail=verifier_texte(saisie["hors_notation"], f"{ident} / hors_notation"),
         mecanisme=verifier_texte(saisie.get("mecanisme"), f"{ident} / mecanisme"),
+        garde=garde,
         sources=sources_automatiques(p, gecko_id) + verifier_sources(saisie.get("sources", []), f"{ident} / sources"),
         verifie_le=verifier_date(saisie.get("verifie_le"), f"{ident} / verifie_le"))
 
@@ -336,6 +388,10 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
     if exclusion is not None and not exclut:
         raise ErreurNotes(f"{ident} : texte d'exclusion dans la saisie, mais rien n'est exclu dans les 365 jours "
                           "(pilote_v3_retenu.json) : retirer le texte ou ajouter l'exclusion")
+    garde = verifier_garde(saisie.get("garde"), f"{ident} / garde")
+    if gardees and garde is None:
+        raise ErreurNotes(f"{ident} : des rachats sont gardés pendant la période : indiquer qui peut les retirer "
+                          "(champ garde de la saisie)")
     automatiques = sources_automatiques(p, gecko_id)
     jeunesse = None
     if retenue.get("lancement"):
@@ -363,6 +419,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         "debut_programme": debut_programme,
         "jeunesse": jeunesse,
         "mecanisme": verifier_texte(saisie.get("mecanisme"), f"{ident} / mecanisme"),
+        "garde": garde,
         "circulation": {
             "source": source,
             "date_debut": verifier_date(retenue["date_debut"], f"{ident} / circulation"),
@@ -431,6 +488,15 @@ def valider(objet):
     def periodes(v):
         return isinstance(v, dict) and all(nombre(v.get(d)) and v[d] >= 0 for d in DUREES)
 
+    def garde(v):
+        return v is None or (isinstance(v, list) and len(v) > 0 and all(
+            isinstance(g, dict) and set(g) == set(CLES_GARDE)
+            and isinstance(g["adresse"], str) and ADRESSE.match(g["adresse"]) is not None
+            and isinstance(g["chaine"], str) and g["chaine"].strip() != "" and len(g["chaine"]) <= 40
+            and lien_valide(g["lien"]) and all(texte(g[k]) for k in TEXTES_GARDE)
+            and (g["contournement"] is None or texte(g["contournement"])) and g["verrou"] in VERROUS
+            and est_date(g["verifie_le"]) and liens(g["sources"]) and len(g["sources"]) > 0 for g in v))
+
     def note_sur_100(v):
         return nombre(v) and 0 <= v <= 100
 
@@ -448,6 +514,7 @@ def valider(objet):
         exiger(n["statut"] in ("note", "en_verification", "hors_notation"), f"{ou} : statut")
         exiger(texte(n["mecanisme"]), f"{ou} : mécanisme")
         exiger(liens(n["sources"]) and est_date(n["verifie_le"]), f"{ou} : sources ou date")
+        exiger(garde(n["garde"]), f"{ou} : garde")
         if n["motif"] in MOTIFS_MANQUE:  # donnée manquante : raison écrite, aucun chiffre
             exiger(n["statut"] == "hors_notation" and n["score"] is None and n["fourchette"] is None
                    and texte(n["motif_detail"]) and all(n[k] is None for k in CHIFFRES), f"{ou} : donnée manquante")

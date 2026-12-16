@@ -35,6 +35,7 @@
         "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
         "en": "Platform fees fund the Assistance Fund, which buys back HYPE. These HYPE stay on a system address with no private key (0xfefe…fefe); in December 2025, validators voted to treat them as burned (85% in favour). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
       },
+      "garde": null,
       "circulation": {
         "source": "api_officielle",
         "date_debut": "2025-12-14",
@@ -144,6 +145,7 @@
         "fr": "Pump.fun rachète des PUMP avec une partie de ses revenus. Jusqu'au 28/04/2026, les PUMP rachetés étaient gardés, puis ils ont tous été brûlés ce jour-là ; depuis, 50 % du revenu net servent à racheter et brûler automatiquement, pendant un an. Un rachat gardé puis brûlé compte à sa date d'achat. Compté : le Holders Revenue de DefiLlama.",
         "en": "Pump.fun buys back PUMP with part of its revenue. Until 28 Apr 2026 the bought-back PUMP were held, then all burned that day; since then 50% of net revenue automatically buys back and burns, for one year. A buyback held and later burned counts on its purchase date. Counted: DefiLlama's Holders Revenue."
       },
+      "garde": null,
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-14",
@@ -295,6 +297,7 @@
         "fr": "Depuis le vote « UNIfication » de décembre 2025, une part des frais des pools est envoyée au TokenJar ; pour retirer ces frais, il faut brûler des UNI via le Firepit (adresse 0x…dEaD). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
         "en": "Since the \"UNIfication\" vote of December 2025, part of the pool fees is sent to the TokenJar; withdrawing those fees requires burning UNI through the Firepit (address 0x…dEaD). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
       },
+      "garde": null,
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-14",
@@ -380,6 +383,7 @@
         "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés dans le portefeuille de rachat ne sont pas comptés.",
         "en": "Meteora pays a share of fees in USDC to MET stakers and referrers (Referral Staking), counted on the day it is claimed. Counted: DefiLlama's Holders Revenue for Meteora DLMM; MET buybacks kept in the buyback wallet are not counted."
       },
+      "garde": null,
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-14",
@@ -554,6 +558,7 @@
         "fr": "Une part des frais de swap est brûlée en RUNE : 5 % jusqu'au 11/09/2026, 1 % depuis le 12/09/2026. Compté : le Holders Revenue de DefiLlama (THORChain DEX). La part des frais versée aux stakers de TCY, un autre token, n'est pas comptée pour RUNE.",
         "en": "A share of swap fees is burned as RUNE: 5% until 11 Sep 2026, 1% since 12 Sep 2026. Counted: DefiLlama's Holders Revenue (THORChain DEX). The share of fees paid to TCY stakers, another token, is not counted for RUNE."
       },
+      "garde": null,
       "circulation": {
         "source": "api_officielle",
         "date_debut": "2025-12-14",
