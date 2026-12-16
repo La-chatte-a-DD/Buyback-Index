@@ -1,4 +1,6 @@
+import io
 import unittest
+from contextlib import redirect_stdout
 from datetime import date
 from unittest.mock import patch
 
@@ -160,27 +162,87 @@ class TestPiloteGeneralise(unittest.TestCase):
             with self.assertRaises(ValueError, msg=projets):
                 p.projets_a_calculer(fiches, {"projets": projets})
 
-    def test_montants_retenus_controles(self):
+    def test_regles_des_montants_retenus_controlees(self):
         liste = [("a", fiche("a"), {"defillama": "sa"}), ("b", fiche("b"), {"defillama": None})]
-        bon = {"retenu_365j": 10, "retenu_90j": 2.5, "retenu_30j": None, "exclu_365j": 0, "statut": "texte libre"}
-        self.assertEqual(p.verifier_retenus({"a": bon}, liste), {"a": bon})
+        exclusion = {"date": "2026-03-31", "montant": 940043, "dans_holders_revenue": True, "raison": "rachat gardé"}
+        regle = {"regle": "holders_revenue", "exclusions": [exclusion], "statut": "texte libre", "sources": []}
+        manuel = {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 10, "retenu_90j": 2.5,
+                  "retenu_30j": None, "exclu_365j": 0}
+        self.assertEqual(p.verifier_retenus({"projets": {"a": regle, "b": manuel}}, liste), {"a": regle, "b": manuel})
         mauvais = [
-            {"c": bon},  # identifiant inconnu (faute de frappe)
-            {"a": dict(bon, retenu_90j=-1)},
-            {"a": dict(bon, retenu_30j="12")},
-            {"a": dict(bon, exclu_365j=float("nan"))},
-            {"a": {k: v for k, v in bon.items() if k != "exclu_365j"}},
+            {"c": regle},  # identifiant inconnu (faute de frappe)
+            {"a": dict(regle, regle="revenue")},
+            {"a": dict(regle, exclusions=None)},
+            {"a": dict(regle, montant=12)},  # champ inconnu
+            {"a": dict(regle, exclusions=[dict(exclusion, date="31/03/2026")])},
+            {"a": dict(regle, exclusions=[dict(exclusion, montant=-1)])},
+            {"a": dict(regle, exclusions=[dict(exclusion, montant=float("nan"))])},
+            {"a": dict(regle, exclusions=[dict(exclusion, dans_holders_revenue="oui")])},
+            {"a": dict(regle, exclusions=[dict(exclusion, raison=" ")])},
+            {"a": dict(regle, exclusions=[{k: v for k, v in exclusion.items() if k != "raison"}])},
+            {"b": dict(manuel, retenu_90j=-1)},
+            {"b": dict(manuel, retenu_30j="12")},
+            {"b": {k: v for k, v in manuel.items() if k != "date_fin"}},
+            {"b": {k: v for k, v in manuel.items() if k != "exclu_365j"}},
             {"a": [10, 2.5, None, 0]},
-            [bon],
         ]
-        for retenus in mauvais:
-            with self.assertRaises(ValueError, msg=retenus):
-                p.verifier_retenus(retenus, liste)
+        for projets in mauvais:
+            with self.assertRaises(ValueError, msg=projets):
+                p.verifier_retenus({"projets": projets}, liste)
+        for fichier in ([regle], {"a": regle}):  # pas d'objet « projets »
+            with self.assertRaises(ValueError):
+                p.verifier_retenus(fichier, liste)
+
+    def test_retenu_selon_la_regle(self):
+        fin = date(2026, 12, 31)
+        hr = {f"{n}j": {"somme": 1000 * n, "jours_manquants": 0} for n in p.DUREES}
+
+        def exclusion(jour, montant, dedans):
+            return {"date": jour, "montant": montant, "dans_holders_revenue": dedans, "raison": "test"}
+
+        regle = {"regle": "holders_revenue", "exclusions": [
+            exclusion("2026-12-31", 7, True),     # dernier jour : dans les trois périodes
+            exclusion("2026-10-03", 20, True),    # dans 90 j (premier jour de la période), pas dans 30 j
+            exclusion("2026-10-02", 300, True),   # veille des 90 j : seulement dans 365 j
+            exclusion("2026-01-01", 4000, False), # premier jour des 365 j, hors Holders Revenue
+            exclusion("2025-12-31", 50000, True), # veille des 365 j : ignorée
+        ]}
+        r = p.retenu_calcule(regle, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"]),
+                         (365000 - 7 - 20 - 300, 90000 - 7 - 20, 30000 - 7))
+        self.assertEqual(r["exclu_365j"], 7 + 20 + 300 + 4000)
+        self.assertEqual(len(r["exclusions_365j"]), 4)
+        self.assertNotIn("erreur", r)
+        # exclusion pas encore chiffrée : montant exclu inconnu ; si elle est à retirer, retenu impossible
+        r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": [exclusion("2026-06-01", None, False)]}, hr, fin)
+        self.assertEqual((r["exclu_365j"], r["retenu_365j"]), (None, 365000))
+        r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": [exclusion("2026-06-01", None, True)]}, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"]), (None, 90000))
+        self.assertIn("non chiffrée", r["erreur"])
+        # exclusions plus grandes que le Holders Revenue, ou Holders Revenue incomplet
+        r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": [exclusion("2026-12-30", 40000, True)]}, hr, fin)
+        self.assertIsNone(r["retenu_30j"])
+        self.assertIn("plus grandes", r["erreur"])
+        incomplet = dict(hr, **{"30j": {"somme": 20000, "jours_manquants": 3}})
+        r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, incomplet, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_30j"]), (365000, None))
+        self.assertIn("incomplet", r["erreur"])
+        # montants écrits à la main : seulement pour leur fenêtre
+        manuel = {"regle": "manuel", "date_fin": "2026-12-31", "retenu_365j": 10, "retenu_90j": 5,
+                  "retenu_30j": None, "exclu_365j": 0}
+        self.assertEqual(p.retenu_calcule(manuel, hr, fin)["retenu_365j"], 10)
+        r = p.retenu_calcule(dict(manuel, date_fin="2026-12-30"), hr, fin)
+        self.assertIsNone(r["retenu_365j"])
+        self.assertIn("2026-12-30", r["erreur"])
+        # pas de règle : « à compléter »
+        r = p.retenu_calcule(None, hr, fin)
+        self.assertEqual(p.calculs(mesures(100, 50, 200), r, 1)["score_E21"], p.ATTENTE)
 
     def test_reglages_du_depot_complets(self):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
         self.assertEqual(len(liste), len(p.lire(p.RACINE / "fiches.json")["fiches"]))
-        p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
+        regles = p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
+        self.assertTrue(all(r["regle"] == "holders_revenue" for r in regles.values()))
 
     def test_reconstitution_controlee(self):
         def lecture(**changements):
@@ -225,9 +287,9 @@ class TestPiloteGeneralise(unittest.TestCase):
         donnees = {"a": {"defillama": {"sa": mesures(100, 50, 200), "pa": mesures(200, 50, 400)}, "coingecko": COINGECKO},
                    "b": {"defillama": {}, "coingecko": COINGECKO},
                    "c": {"defillama": {"sc": mesures(100, 50, 200)}, "coingecko": COINGECKO}}
-        retenu = {"retenu_365j": 50, "retenu_90j": 50, "retenu_30j": 50}
+        regle = {"regle": "holders_revenue", "exclusions": []}  # tout le Holders Revenue : 50 sur 100 de revenus
         with patch("pilote_v3.lire", return_value=RECONSTITUTION):
-            rapport = p.rapport_complet(donnees, liste, {"a": retenu, "c": retenu}, date(2026, 12, 31), "t", None, [])
+            rapport = p.rapport_complet(donnees, liste, {"a": regle, "c": regle}, date(2026, 12, 31), "t", None, [])
         projets = rapport["projets"]
         self.assertEqual(rapport["non_telecharges"], ["d"])
         self.assertEqual(projets["a"]["score_E21"], 40)  # 50 % des revenus × facteur 0,8
@@ -249,7 +311,8 @@ class TestPiloteGeneralise(unittest.TestCase):
         llama.side_effect = faux_llama
         liste = [(i, fiche(i), {"defillama": f"s{i}"}) for i in ("a", "b", "c")]
         anomalies = []
-        donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
+        with redirect_stdout(io.StringIO()):  # progression du téléchargement
+            donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
         self.assertEqual(list(donnees), ["a", "c"])
         self.assertTrue(any(a.startswith("b — téléchargement interrompu") for a in anomalies))
         rapport = p.rapport_complet(donnees, liste, {}, date(2026, 12, 31), "t", None, anomalies)
@@ -259,7 +322,8 @@ class TestPiloteGeneralise(unittest.TestCase):
     def test_recalcul_sans_reseau(self, _):
         ancien = p.lire(p.RESULTATS)
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
-        rapport = p.recalculer(ancien, liste, p.lire(p.ICI / "pilote_v3_retenu.json"), "2026-01-01T00:00:00+00:00")
+        regles = p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
+        rapport = p.recalculer(ancien, liste, regles, "2026-01-01T00:00:00+00:00")
         self.assertEqual((rapport["date_fin"], rapport["date_calcul"]), (ancien["date_fin"], ancien["date_calcul"]))
         for ident, projet in rapport["projets"].items():
             self.assertEqual(projet["score_E21"], ancien["projets"][ident]["score_E21"], ident)
@@ -272,5 +336,5 @@ class TestPiloteGeneralise(unittest.TestCase):
 
     def test_resultats_a_jour(self):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
-        self.assertTrue(p.a_jour(liste, p.lire(p.ICI / "pilote_v3_retenu.json")),
+        self.assertTrue(p.a_jour(liste, p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)),
                         "lancer python recherche/pilote_v3.py --recalculer")

@@ -4,7 +4,7 @@ Aucune requête réseau. Entrées :
 - recherche/pilote_v3_resultats.json : revenus DefiLlama, montants retenus, taux, sauts de la série
   CoinGecko et circulation retenue pour le facteur de dilution (série CoinGecko, ou circulation
   reconstituée nommée dans recherche/pilote_v3_projets.json), calculés par pilote_v3.py ;
-- recherche/pilote_v3_retenu.json : montants retenus à la main (doit être celui utilisé par
+- recherche/pilote_v3_retenu.json : règles des montants retenus (doivent être celles utilisées par
   pilote_v3_resultats.json, sinon relancer pilote_v3.py --recalculer) ;
 - les fichiers de circulation reconstituée (ex. recherche/circulation_hyperliquid.json), relus pour
   vérifier qu'ils n'ont pas changé depuis le calcul du pilote ;
@@ -147,9 +147,11 @@ def statut_et_score(source, score_mesure, regle):
 
 def controler(ident, p, retenu_saisi):
     """Vérifie que les chiffres du pilote sont cohérents entre eux avant de les publier."""
-    if p["retenu"] != retenu_saisi:
+    if p["retenu"]["regle"] != retenu_saisi:
         raise ErreurNotes(f"{ident} : pilote_v3_retenu.json a changé depuis le calcul ; "
                           "relancer python recherche/pilote_v3.py --recalculer")
+    if p["retenu"].get("erreur"):
+        raise ErreurNotes(f"{ident} : montant retenu : {p['retenu']['erreur']}")
     revenus = p["defillama"][p["slug"]]["Revenue"]
     for d in DUREES:
         revenu, retenu, taux = revenus[d]["somme"], p["retenu"][f"retenu_{d}"], p[f"taux_retenu_{d}"]
@@ -234,8 +236,12 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, date_fin):
     statut, score, fourchette = statut_et_score(source, score_mesure, regle)
     exclusion = verifier_texte(saisie.get("exclusion"), f"{ident} / exclusion", facultatif=True)
     exclu = p["retenu"]["exclu_365j"]
-    if exclu and exclusion is None:
+    datees = p["retenu"].get("exclusions_365j")  # absent pour une règle manuelle
+    if (exclu or datees) and exclusion is None:
         raise ErreurNotes(f"{ident} : un montant est exclu sans explication")
+    if exclusion is not None and datees == []:
+        raise ErreurNotes(f"{ident} : texte d'exclusion dans la saisie, mais aucune exclusion datée dans les "
+                          "365 jours (pilote_v3_retenu.json) : retirer le texte ou dater l'exclusion")
     automatiques = [
         {"label": {"fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
                    "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"},
@@ -372,7 +378,7 @@ def texte_json(objet):
 
 
 def generer():
-    return valider(construire(lire(ICI / "pilote_v3_resultats.json"), lire(ICI / "pilote_v3_retenu.json"),
+    return valider(construire(lire(ICI / "pilote_v3_resultats.json"), lire(ICI / "pilote_v3_retenu.json")["projets"],
                               lire(ICI / "notes_e21_saisie.json"), lire(RACINE / "fiches.json")))
 
 
