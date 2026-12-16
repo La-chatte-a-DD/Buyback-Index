@@ -132,6 +132,7 @@ def obtenir(url, label, anomalies, gecko=False):
                 return json.load(reponse)
         except HTTPError as erreur:
             anomalies.append(f"{label} — {erreur}")
+            erreur.close()  # libère la réponse d'erreur (sinon ResourceWarning avec Python 3.14)
             if (erreur.code == 429 or 500 <= erreur.code <= 599) and not dernier:
                 time.sleep(60 if gecko and erreur.code == 429 else 10)
                 continue

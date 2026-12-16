@@ -126,6 +126,13 @@ class TestPilote(unittest.TestCase):
             self.assertEqual(p.obtenir("https://example.org", "test", anomalies), {})
             self.assertEqual((ouvrir.call_count, pause.call_count, len(anomalies)), (1, 0, 1), code)
 
+    @patch("pilote_v3.urlopen")
+    def test_reponse_d_erreur_fermee(self, ouvrir):
+        corps = io.BytesIO(b"limite")
+        ouvrir.side_effect = p.HTTPError("https://example.org", 400, "refus", {}, corps)
+        p.obtenir("https://example.org", "test", [])
+        self.assertTrue(corps.closed)
+
 
 def fiche(ident, score=50):
     return {"id": ident, "nom": ident.upper(), "gecko_id": f"gecko-{ident}", "score": score}
