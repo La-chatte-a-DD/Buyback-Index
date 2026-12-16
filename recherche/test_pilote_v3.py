@@ -2,7 +2,7 @@ import io
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -569,3 +569,117 @@ class TestStatutsEtRegles(unittest.TestCase):
                         "B / circulation retenue — donnée manquante"):
             self.assertIn(morceau, texte)
         p.texte_json(rapport)
+
+
+def hr_jour_par_jour(fin, valeur=10, manquants=()):
+    """Holders Revenue de `valeur` $ par jour sur 365 jours, avec le détail jour par jour."""
+    par_jour = {str(fin - i * p.JOUR): valeur for i in range(365) if fin - i * p.JOUR not in manquants}
+    hr = {}
+    for n in p.DUREES:
+        jours = [fin - i * p.JOUR for i in range(n)]
+        absents = sum(j in manquants for j in jours)
+        hr[f"{n}j"] = {"somme": valeur * (n - absents), "jours_manquants": absents, "premier_jour": str(jours[-1])}
+    hr["par_jour"] = par_jour
+    return hr
+
+
+class TestPeriodesGardees(unittest.TestCase):
+    """Rachats gardés (ni brûlés ni distribués) pendant une période : Holders Revenue retiré jour par jour."""
+
+    def periode(self, du, au, raison="gardés en trésorerie"):
+        return {"du": du, "au": au, "raison": raison, "source": SOURCE}
+
+    def test_periodes_controlees(self):
+        liste = [("a", fiche("a"), {"defillama": "sa"})]
+        regle = {"regle": "holders_revenue", "exclusions": [],
+                 "periodes_gardees": [self.periode("2026-03-04", "2026-06-30"), self.periode("2026-10-01", None)]}
+        self.assertEqual(p.verifier_retenus({"projets": {"a": regle}}, liste), {"a": regle})
+        mauvaises = [
+            [],                                                                   # liste vide
+            [self.periode("2026-06-30", "2026-03-04")],                           # fin avant le début
+            [self.periode("2026-03-04", "2026-06-30"), self.periode("2026-06-30", None)],  # chevauchement d'un jour
+            [self.periode("2026-10-01", None), self.periode("2026-11-01", "2026-11-30")],  # après une période ouverte
+            [self.periode("2026-10-01", "2026-12-01"), self.periode("2026-03-01", "2026-03-31")],  # pas dans l'ordre
+            [self.periode("01/10/2026", None)],
+            [self.periode("2026-10-01", None, raison=" ")],
+            [dict(self.periode("2026-10-01", None), source="http://example.org")],
+            [dict(self.periode("2026-10-01", None), montant=3)],                  # champ inconnu
+            [{k: v for k, v in self.periode("2026-10-01", None).items() if k != "au"}],
+        ]
+        for periodes in mauvaises:
+            with self.assertRaises(ValueError, msg=periodes):
+                p.verifier_retenus({"projets": {"a": dict(regle, periodes_gardees=periodes)}}, liste)
+        manuel = {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 0, "retenu_90j": 0, "retenu_30j": 0,
+                  "exclu_365j": 0, "periodes_gardees": [self.periode("2026-10-01", None)]}
+        with self.assertRaises(ValueError):  # seulement avec la règle holders_revenue
+            p.verifier_retenus({"projets": {"a": manuel}}, liste)
+
+    def test_retenu_sans_les_jours_gardes(self):
+        fin = date(2026, 12, 15)
+        hr = hr_jour_par_jour(fin)
+        # gardé depuis le 1er octobre (76 jours, dans les 90 j et les 30 j)
+        regle = {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [self.periode("2026-10-01", None)]}
+        r = p.retenu_calcule(regle, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"]), (3650 - 760, 900 - 760, 0))
+        self.assertEqual(r["exclu_365j"], 760)
+        self.assertEqual(r["periodes_365j"], [{"indice": 0, "du": "2026-10-01", "au": "2026-12-15",
+                                               "montant": 760.0, "raison": "gardés en trésorerie"}])
+        self.assertNotIn("erreur", r)
+        # toute la fenêtre gardée (période commencée avant) : retenu 0, tout le Holders Revenue exclu
+        tout = dict(regle, periodes_gardees=[self.periode("2025-02-17", None)])
+        r = p.retenu_calcule(tout, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"], r["exclu_365j"]), (0, 0, 0, 3650))
+        # période fermée en cours de fenêtre, plus une exclusion datée retirée et une affichée à part
+        fermee = {"regle": "holders_revenue", "periodes_gardees": [self.periode("2026-03-04", "2026-03-13")],
+                  "exclusions": [{"date": "2026-12-01", "montant": 5, "dans_holders_revenue": True, "raison": "x"},
+                                 {"date": "2026-06-01", "montant": 1000, "dans_holders_revenue": False, "raison": "y"}]}
+        r = p.retenu_calcule(fermee, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"]), (3650 - 100 - 5, 900 - 5, 300 - 5))
+        self.assertEqual(r["exclu_365j"], 100 + 5 + 1000)
+        # période entièrement avant la fenêtre : sans effet
+        r = p.retenu_calcule(dict(regle, periodes_gardees=[self.periode("2025-01-01", "2025-06-30")]), hr, fin)
+        self.assertEqual((r["retenu_365j"], r["exclu_365j"], r["periodes_365j"]), (3650, 0, []))
+        # jours sans donnée : le Holders Revenue reste incomplet (donnée manquante), sans erreur
+        trou = hr_jour_par_jour(fin, manquants={date(2026, 11, 1)})
+        r = p.retenu_calcule(regle, trou, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_30j"]), (None, 0))
+        self.assertIn("incomplet", r["manque"])
+        self.assertNotIn("erreur", r)
+
+    def test_sans_detail_jour_par_jour(self):
+        fin = date(2026, 12, 15)
+        hr = {k: v for k, v in hr_jour_par_jour(fin).items() if k != "par_jour"}
+        regle = {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [self.periode("2026-10-01", None)]}
+        r = p.retenu_calcule(regle, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"], r["exclu_365j"]), (None, None, None, None))
+        self.assertIn("relancer", r["erreur"])
+        # sans période gardée, le détail n'est pas nécessaire
+        self.assertEqual(p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, hr, fin)["retenu_365j"], 3650)
+
+    def test_detail_telecharge_seulement_pour_les_fiches_concernees(self):
+        appels = []
+
+        def faux_llama(slug, fin, anomalies, par_jour=False):
+            appels.append((slug, par_jour))
+            return {m: {"url": "u", "methodology": None, **{f"{n}j": {"somme": 1, "jours_manquants": 0,
+                                                                    "premier_jour": None} for n in p.DUREES}}
+                    for m in p.MESURES}
+
+        liste = [("a", fiche("a"), {"defillama": "sa", "comparaison": ["ca"]}), ("b", fiche("b"), {"defillama": "sb"})]
+        with patch.object(p, "llama", side_effect=faux_llama), \
+                patch.object(p, "circulation", return_value={"url": "g"}), patch.object(p.time, "sleep"), \
+                redirect_stdout(io.StringIO()):
+            p.telecharger(liste, date(2026, 12, 15), [], frozenset({"a"}))
+        self.assertEqual(appels, [("sa", True), ("ca", False), ("sb", False)])
+
+    def test_jour_par_jour_garde_sur_365_jours(self):
+        fin = date(2026, 12, 15)
+        points = [[int(datetime(2025, 12, 1, tzinfo=timezone.utc).timestamp()) + 86400 * i, 2] for i in range(400)]
+        with patch.object(p, "obtenir", return_value={"totalDataChart": points, "methodology": None}):
+            m = p.llama("sa", fin, [], par_jour=True)
+            sans = p.llama("sa", fin, [])
+        jours = m["HoldersRevenue"]["par_jour"]
+        self.assertEqual((len(jours), min(jours), max(jours)), (365, "2025-12-16", "2026-12-15"))
+        self.assertEqual(sum(jours.values()), m["HoldersRevenue"]["365j"]["somme"])
+        self.assertNotIn("par_jour", m["Revenue"])
+        self.assertNotIn("par_jour", sans["HoldersRevenue"])

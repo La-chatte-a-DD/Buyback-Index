@@ -127,6 +127,25 @@ class TestNotesE21(unittest.TestCase):
         essai(manuel(596000000.0, True))()  # règle manuelle cohérente : acceptée
         essai(manuel(0.0, False))()
 
+        def garde(garder_texte):
+            # Uniswap sans exclusion datée, mais avec une période de rachats gardés dans les 365 jours
+            def changer(resultats, saisie):
+                retenu = resultats["projets"]["uniswap"]["retenu"]
+                retenu["regle"]["exclusions"], retenu["exclusions_365j"] = [], []
+                retenu["regle"]["periodes_gardees"] = [{"du": "2026-10-01", "au": None, "raison": "gardés",
+                                                        "source": "https://example.org/annonce"}]
+                retenu["periodes_365j"] = [{"indice": 0, "du": "2026-10-01", "au": resultats["date_fin"],
+                                            "montant": 0.0, "raison": "gardés"}]
+                retenu["exclu_365j"] = 0.0
+                if not garder_texte:
+                    saisie["projets"]["uniswap"]["exclusion"] = None
+            changer.__name__ = f"garde_{garder_texte}"
+            return changer
+
+        with self.assertRaises(n.ErreurNotes):
+            essai(garde(False))()  # rachats gardés sans explication
+        essai(garde(True))()
+
     def test_saut_coingecko_non_declare_refuse(self):
         def oublier(resultats, saisie):
             jour = resultats["projets"]["pump-fun"]["coingecko"]["evenements"][0]["date"]
