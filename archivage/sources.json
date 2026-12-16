@@ -64,7 +64,7 @@
   },
   {
     "id": "extended",
-    "gecko_id": null,
+    "gecko_id": "extended-2",
     "chaine": "arc",
     "contrat": "0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38",
     "lecteur": "evm"
