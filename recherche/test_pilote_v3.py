@@ -237,6 +237,24 @@ class TestPiloteGeneralise(unittest.TestCase):
         self.assertEqual(rapport["rangs"]["score_E21"], {"a": 2, "b": p.ATTENTE, "c": 1})
         p.markdown(rapport)  # le rapport s'écrit aussi pour un projet sans slug
 
+    @patch("pilote_v3.time.sleep")
+    @patch("pilote_v3.circulation", return_value=COINGECKO)
+    @patch("pilote_v3.llama")
+    def test_reponse_inattendue_sans_perdre_les_autres_fiches(self, llama, _, __):
+        def faux_llama(slug, fin, anomalies):
+            if slug == "sb":
+                raise AttributeError("'list' object has no attribute 'get'")
+            return mesures(100, 50, 200)
+
+        llama.side_effect = faux_llama
+        liste = [(i, fiche(i), {"defillama": f"s{i}"}) for i in ("a", "b", "c")]
+        anomalies = []
+        donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
+        self.assertEqual(list(donnees), ["a", "c"])
+        self.assertTrue(any(a.startswith("b — téléchargement interrompu") for a in anomalies))
+        rapport = p.rapport_complet(donnees, liste, {}, date(2026, 12, 31), "t", None, anomalies)
+        self.assertEqual(rapport["non_telecharges"], ["b"])
+
     @patch("pilote_v3.urlopen", side_effect=AssertionError("aucun appel réseau attendu"))
     def test_recalcul_sans_reseau(self, _):
         ancien = p.lire(p.RESULTATS)

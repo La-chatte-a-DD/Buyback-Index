@@ -286,14 +286,19 @@ def slugs(reglage):
 
 def telecharger(liste, fin, anomalies):
     """Données DefiLlama et CoinGecko de chaque fiche (environ 20 minutes pour 38 fiches, surtout à
-    cause des limites de CoinGecko)."""
+    cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche ne fait pas perdre
+    les autres : l'erreur est notée et la fiche reste à retélécharger (non_telecharges)."""
     donnees = {}
     for rang, (ident, fiche, reglage) in enumerate(liste):
         print(f"[{rang + 1}/{len(liste)}] {ident}", flush=True)
-        mesures = {slug: llama(slug, fin, anomalies) for slug in slugs(reglage)}
-        if rang:
-            time.sleep(6)
-        donnees[ident] = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies)}
+        try:
+            mesures = {slug: llama(slug, fin, anomalies) for slug in slugs(reglage)}
+            if rang:
+                time.sleep(6)
+            donnees[ident] = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies)}
+        except Exception as erreur:  # données externes de forme imprévue : on garde les autres fiches
+            anomalies.append(f"{ident} — téléchargement interrompu ({type(erreur).__name__} : {erreur}) : "
+                             "fiche à retélécharger")
     return donnees
 
 
