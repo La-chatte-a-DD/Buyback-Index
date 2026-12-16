@@ -55,7 +55,8 @@ class TestPilote(unittest.TestCase):
         anomalies = []
         points = {fin: 4, fin - 2 * p.JOUR: 0, fin - 3 * p.JOUR: 7}
         self.assertEqual(p.fenetre(points, fin, 3, "HR", anomalies),
-                         {"somme": 4, "jours_manquants": 1, "premier_jour": "2026-01-01"})
+                         {"somme": 4, "jours_manquants": 1, "premier_jour": "2026-01-01",
+                      "premier_non_nul": "2026-01-03"})
         self.assertEqual(len(anomalies), 1)
         self.assertIsNone(p.fenetre({}, fin, 1, "HR", anomalies)["somme"])
 
@@ -368,7 +369,8 @@ class TestPiloteGeneralise(unittest.TestCase):
         anomalies = []
         with patch("pilote_v3.obtenir", return_value=reponse):
             mesures_llama = p.llama("x", fin, anomalies)
-        self.assertEqual(mesures_llama["Revenue"]["30j"], {"somme": 5, "jours_manquants": 29, "premier_jour": "2026-12-30"})
+        self.assertEqual(mesures_llama["Revenue"]["30j"], {"somme": 5, "jours_manquants": 29, "premier_jour": "2026-12-30",
+                                                             "premier_non_nul": "2026-12-30"})
         p.texte_json(mesures_llama)  # l'écriture ne peut plus échouer sur une valeur non finie
 
     def test_telechargement_enregistre_avant_le_calcul(self):
@@ -492,9 +494,12 @@ class TestStatutsEtRegles(unittest.TestCase):
                              hr_programme(fin, lance), fin)
         self.assertIn("différent du premier jour", r["erreur"])
         # DefiLlama a des données dès le début de la période : la date déclarée ne correspond pas
-        complet = {f"{n}j": {"somme": 10 * n, "jours_manquants": 0, "premier_jour": str(fin - (n - 1) * p.JOUR)}
-                   for n in p.DUREES}
-        self.assertIn("différent du premier jour", p.retenu_calcule(regle, complet, fin)["erreur"])
+        complet = {f"{n}j": {"somme": 10 * n, "jours_manquants": 0, "premier_jour": str(fin - (n - 1) * p.JOUR),
+                             "premier_non_nul": str(fin - (n - 1) * p.JOUR)} for n in p.DUREES}
+        self.assertIn("non nul", p.retenu_calcule(regle, complet, fin)["erreur"])
+        # même cas, données téléchargées avant la prise en charge des jours à 0 : à retélécharger
+        sans_cle = {k: {c: v for c, v in d.items() if c != "premier_non_nul"} for k, d in complet.items()}
+        self.assertIn("relancer", p.retenu_calcule(regle, sans_cle, fin)["erreur"])
         # données téléchargées avant ce changement (sans premier_jour) : à retélécharger
         ancien = {k: {c: v for c, v in d.items() if c != "premier_jour"} for k, d in hr_programme(fin, lance).items()}
         self.assertIn("relancer", p.retenu_calcule(regle, ancien, fin)["erreur"])
@@ -503,6 +508,40 @@ class TestStatutsEtRegles(unittest.TestCase):
         r = p.retenu_calcule(avant, complet, fin)
         self.assertEqual(r["retenu_365j"], 3650)
         self.assertNotIn("debut_programme", r)
+
+    def test_programme_apres_des_jours_a_zero(self):
+        # Cas Aethir : série DefiLlama commencée le 26/01/2026 (jours d'avant sans donnée), valeurs à 0
+        # jusqu'au 02/11, burns depuis le 03/11/2026 (début du programme déclaré).
+        fin, serie, lance = date(2026, 12, 15), date(2026, 1, 26), date(2026, 11, 3)
+
+        def hr(non_nul=lance, trou=0):
+            resultat = {}
+            for n in p.DUREES:
+                debut = fin - (n - 1) * p.JOUR
+                premier = max(debut, serie)
+                jours_burn = (fin - max(debut, lance)).days + 1 if lance <= fin else 0
+                resultat[f"{n}j"] = {"somme": 10 * max(0, min(n, jours_burn)), "jours_manquants": (premier - debut).days + trou,
+                                     "premier_jour": str(premier), "premier_non_nul": str(max(debut, non_nul))}
+            return resultat
+        regle = {"regle": "holders_revenue", "exclusions": [],
+                 "debut_programme": {"date": str(lance), "source": SOURCE}}
+        r = p.retenu_calcule(regle, hr(), fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"]), (430, 430, 300))
+        self.assertEqual(r["debut_programme"], "2026-11-03")
+        self.assertNotIn("erreur", r)
+        self.assertNotIn("manque", r)
+        # un Holders Revenue non nul avant la date déclarée : erreur de saisie
+        self.assertIn("non nul", p.retenu_calcule(regle, hr(non_nul=date(2026, 10, 20)), fin)["erreur"])
+        # un premier burn après la date déclarée reste accepté (jours à 0 entre les deux)
+        self.assertNotIn("erreur", p.retenu_calcule(regle, hr(non_nul=date(2026, 11, 5)), fin))
+        # un jour sans donnée après le début des données : donnée manquante
+        r = p.retenu_calcule(regle, hr(trou=1), fin)
+        self.assertIsNone(r["retenu_365j"])
+        self.assertIn("après le début du programme", r["manque"])
+        # sans date de début : les jours sans donnée du début de série restent une donnée manquante
+        r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, hr(), fin)
+        self.assertIsNone(r["retenu_365j"])
+        self.assertIn("incomplet", r["manque"])
 
     def test_circulation_depuis_le_premier_jour(self):
         fin = date(2026, 12, 15)
