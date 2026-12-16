@@ -99,12 +99,32 @@ class TestNotesE21(unittest.TestCase):
         def retenu_en_erreur(resultats, saisie):
             resultats["projets"]["meteora"]["retenu"]["erreur"] = "Holders Revenue incomplet sur 30 j"
 
-        for changer in (texte_sans_exclusion, exclusion_sans_texte, retenu_en_erreur):
+        def manuel(exclu, garder_texte):
+            # Uniswap passé en règle manuelle (montants écrits à la main), sans exclusion datée
+            def changer(resultats, saisie):
+                retenu = resultats["projets"]["uniswap"]["retenu"]
+                retenu["regle"] = {"regle": "manuel", "date_fin": resultats["date_fin"], "exclu_365j": exclu,
+                                   **{k: retenu[k] for k in ("retenu_365j", "retenu_90j", "retenu_30j")}}
+                retenu["exclu_365j"] = exclu
+                del retenu["exclusions_365j"]
+                if not garder_texte:
+                    saisie["projets"]["uniswap"]["exclusion"] = None
+            changer.__name__ = f"manuel_{exclu}_{garder_texte}"
+            return changer
+
+        def essai(changer):
             resultats, retenus, saisie, fiches = donnees()
             changer(resultats, saisie)
             retenus["uniswap"] = resultats["projets"]["uniswap"]["retenu"]["regle"]
+            return lambda: n.construire(resultats, retenus, saisie, fiches)
+
+        for changer in (texte_sans_exclusion, exclusion_sans_texte, retenu_en_erreur,
+                        manuel(0.0, True),      # texte d'exclusion, mais rien d'exclu
+                        manuel(None, False)):   # montant exclu pas encore chiffré, sans texte
             with self.assertRaises(n.ErreurNotes, msg=changer.__name__):
-                n.construire(resultats, retenus, saisie, fiches)
+                essai(changer)()
+        essai(manuel(596000000.0, True))()  # règle manuelle cohérente : acceptée
+        essai(manuel(0.0, False))()
 
     def test_saut_coingecko_non_declare_refuse(self):
         def oublier(resultats, saisie):

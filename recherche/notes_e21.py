@@ -237,11 +237,14 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, date_fin):
     exclusion = verifier_texte(saisie.get("exclusion"), f"{ident} / exclusion", facultatif=True)
     exclu = p["retenu"]["exclu_365j"]
     datees = p["retenu"].get("exclusions_365j")  # absent pour une règle manuelle
-    if (exclu or datees) and exclusion is None:
+    # Quelque chose est exclu : une exclusion datée dans les 365 jours (règle holders_revenue), ou un
+    # montant exclu différent de 0 (règle manuelle ; null = montant exclu pas encore chiffré).
+    exclut = bool(datees) if datees is not None else exclu != 0
+    if exclut and exclusion is None:
         raise ErreurNotes(f"{ident} : un montant est exclu sans explication")
-    if exclusion is not None and datees == []:
-        raise ErreurNotes(f"{ident} : texte d'exclusion dans la saisie, mais aucune exclusion datée dans les "
-                          "365 jours (pilote_v3_retenu.json) : retirer le texte ou dater l'exclusion")
+    if exclusion is not None and not exclut:
+        raise ErreurNotes(f"{ident} : texte d'exclusion dans la saisie, mais rien n'est exclu dans les 365 jours "
+                          "(pilote_v3_retenu.json) : retirer le texte ou ajouter l'exclusion")
     automatiques = [
         {"label": {"fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
                    "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"},

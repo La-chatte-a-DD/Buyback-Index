@@ -50,6 +50,7 @@ VIDE = {"regle": None, "retenu_365j": None, "retenu_90j": None, "retenu_30j": No
 REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
 EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
+RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilote_v3_projets.json et pilote_v3_retenu.json
 
 
 def nombre(v):
@@ -270,7 +271,8 @@ def projets_a_calculer(fiches, reglages):
     site doit avoir un réglage et chaque réglage une fiche : aucun projet n'est oublié sans bruit."""
     par_id = {f["id"]: f for f in fiches["fiches"]}
     projets = reglages.get("projets") if isinstance(reglages, dict) else None
-    if not isinstance(projets, dict) or not all(isinstance(r, dict) for r in projets.values()):
+    if (not isinstance(projets, dict) or set(reglages) - RACINE_REGLAGES
+            or not all(isinstance(r, dict) for r in projets.values())):
         raise ValueError("pilote_v3_projets.json : un objet « projets » avec un objet de réglages par fiche est attendu")
     manquants = [i for i in par_id if i not in projets]
     inconnus = [i for i in projets if i not in par_id]
@@ -303,8 +305,9 @@ def verifier_retenus(retenus, liste):
     retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Champs libres : statut,
     sources. Renvoie les règles par fiche."""
     projets = retenus.get("projets") if isinstance(retenus, dict) else None
-    if not isinstance(projets, dict):
-        raise ValueError("pilote_v3_retenu.json : un objet « projets » avec la règle de chaque fiche est attendu")
+    if not isinstance(projets, dict) or set(retenus) - RACINE_REGLAGES:
+        raise ValueError("pilote_v3_retenu.json : un objet avec seulement « a_propos » et « projets » (la règle "
+                         "de chaque fiche) est attendu")
     inconnus = sorted(set(projets) - {i for i, _, _ in liste})
     if inconnus:
         raise ValueError(f"pilote_v3_retenu.json : fiches inconnues {inconnus}")
@@ -337,8 +340,9 @@ def retenu_calcule(regle, hr, fin):
       ou non par DefiLlama (null si l'une n'est pas encore chiffrée) ;
     - manuel : montants écrits à la main, valables seulement pour la fenêtre qui finit à date_fin.
     Sans règle, ou si le calcul est impossible (Holders Revenue incomplet, exclusion à retirer non
-    chiffrée, exclusions plus grandes que le Holders Revenue), le montant reste vide (« à compléter »)
-    et l'erreur est notée. Montants en dollars, en nombres à virgule comme les anciennes saisies."""
+    chiffrée, exclusions plus grandes que le Holders Revenue, somme des exclusions qui déborde), le
+    montant reste vide (« à compléter ») et l'erreur est notée. Montants en dollars, en nombres à
+    virgule comme les anciennes saisies ; aucun résultat infini n'est possible."""
     resultat = dict(VIDE, regle=regle)
     if regle is None:
         return resultat
@@ -352,22 +356,29 @@ def retenu_calcule(regle, hr, fin):
         debut = fin - (n - 1) * JOUR  # mêmes jours que fenetre() : de fin − (n − 1) jours à fin
         return [e for e in regle["exclusions"] if debut <= date.fromisoformat(e["date"]) <= fin]
 
+    def total(exclusions):
+        """Somme des montants, ou None si l'un n'est pas chiffré."""
+        return None if any(e["montant"] is None for e in exclusions) else sum(e["montant"] for e in exclusions)
+
     annee = dans(365)
     resultat["exclusions_365j"] = annee
-    if all(e["montant"] is not None for e in annee):
-        resultat["exclu_365j"] = float(sum(e["montant"] for e in annee))
     erreurs = []
+    exclu = total(annee)
+    if exclu is not None and fini(exclu):
+        resultat["exclu_365j"] = float(exclu)
+    elif exclu is not None:  # chaque montant est fini, mais leur somme déborde
+        erreurs.append("somme des exclusions trop grande sur 365 j")
     for n in DUREES:
         periode = hr[f"{n}j"]
-        a_retirer = [e for e in dans(n) if e["dans_holders_revenue"]]
+        retire = total([e for e in dans(n) if e["dans_holders_revenue"]])
         if periode["jours_manquants"] or periode["somme"] is None:
             erreurs.append(f"Holders Revenue incomplet sur {n} j")
-        elif any(e["montant"] is None for e in a_retirer):
+        elif retire is None:
             erreurs.append(f"exclusion à retirer du Holders Revenue non chiffrée sur {n} j")
-        elif periode["somme"] < sum(e["montant"] for e in a_retirer):
+        elif not fini(retire) or periode["somme"] < retire:
             erreurs.append(f"exclusions plus grandes que le Holders Revenue sur {n} j")
         else:
-            resultat[f"retenu_{n}j"] = float(periode["somme"] - sum(e["montant"] for e in a_retirer))
+            resultat[f"retenu_{n}j"] = float(periode["somme"] - retire)
     if erreurs:
         resultat["erreur"] = " ; ".join(erreurs)
     return resultat
@@ -503,6 +514,14 @@ def rapport_complet(donnees, liste, retenus, fin, date_calcul, date_recalcul, an
             "date_debut_circulation": (fin - 365 * JOUR).isoformat(), "projets": projets,
             "non_telecharges": [i for i, _, _ in liste if i not in projets],
             "rangs": rangs, "changements": changements, "anomalies": anomalies}
+
+
+def provisoire(donnees, fin, date_calcul, anomalies):
+    """Téléchargement seul, enregistré AVANT le calcul, au format lu par recalculer() : si le calcul ou
+    l'écriture des résultats échouait, les environ 20 minutes de téléchargement ne seraient pas perdues."""
+    return {"provisoire": "téléchargement enregistré avant le calcul : lancer python recherche/pilote_v3.py --recalculer",
+            "date_calcul": date_calcul, "date_recalcul": None, "date_fin": fin.isoformat(),
+            "projets": donnees, "anomalies": anomalies}
 
 
 def recalculer(ancien, liste, retenus, date_recalcul):
@@ -658,8 +677,13 @@ def main(arguments):
     else:
         fin = instant.date() - JOUR
         anomalies = []
-        rapport = rapport_complet(telecharger(liste, fin, anomalies), liste, retenus, fin,
-                                  instant.isoformat(), None, anomalies)
+        donnees = telecharger(liste, fin, anomalies)
+        if not donnees:  # réseau coupé par exemple : on ne remplace pas les résultats déjà enregistrés
+            print("Aucune fiche téléchargée : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
+            return 1
+        RESULTATS.write_text(texte_json(provisoire(donnees, fin, instant.isoformat(), anomalies)),
+                             encoding="utf-8", newline="\n")
+        rapport = rapport_complet(donnees, liste, retenus, fin, instant.isoformat(), None, anomalies)
     ecrire(rapport)
     for ident, p in rapport["projets"].items():
         print(f"{ident:24} E2.1 {afficher(p['score_E21']):>14}   E2 brut {afficher(p['score_E2_brut'])}")

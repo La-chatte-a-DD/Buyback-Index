@@ -1,7 +1,9 @@
 import io
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from datetime import date
+from pathlib import Path
 from unittest.mock import patch
 
 import pilote_v3 as p
@@ -168,6 +170,8 @@ class TestPiloteGeneralise(unittest.TestCase):
         for projets in mauvais:
             with self.assertRaises(ValueError, msg=projets):
                 p.projets_a_calculer(fiches, {"projets": projets})
+        with self.assertRaises(ValueError):  # clé inconnue à la racine
+            p.projets_a_calculer(fiches, dict(bons, projet={}))
 
     def test_regles_des_montants_retenus_controlees(self):
         liste = [("a", fiche("a"), {"defillama": "sa"}), ("b", fiche("b"), {"defillama": None})]
@@ -199,8 +203,9 @@ class TestPiloteGeneralise(unittest.TestCase):
         for projets in mauvais:
             with self.assertRaises(ValueError, msg=projets):
                 p.verifier_retenus({"projets": projets}, liste)
-        for fichier in ([regle], {"a": regle}):  # pas d'objet « projets »
-            with self.assertRaises(ValueError):
+        for fichier in ([regle], {"a": regle},  # pas d'objet « projets »
+                        {"a_propos": "x", "projets": {"a": regle}, "projet": {}}):  # clé inconnue à la racine
+            with self.assertRaises(ValueError, msg=fichier):
                 p.verifier_retenus(fichier, liste)
 
     def test_retenu_selon_la_regle(self):
@@ -237,6 +242,15 @@ class TestPiloteGeneralise(unittest.TestCase):
         r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, incomplet, fin)
         self.assertEqual((r["retenu_365j"], r["retenu_30j"]), (365000, None))
         self.assertIn("incomplet", r["erreur"])
+        # chaque montant est fini mais leur somme déborde (nombres à virgule ou entiers) : pas d'infini
+        for grand in (1e308, 10 ** 308):
+            for dedans in (False, True):
+                r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": [
+                    exclusion("2026-06-01", grand, dedans), exclusion("2026-06-02", grand, dedans)]}, hr, fin)
+                self.assertIsNone(r["exclu_365j"])
+                self.assertIn("trop grande", r["erreur"])
+                self.assertEqual(r["retenu_365j"], None if dedans else 365000)
+                p.texte_json(r)  # l'écriture ne peut pas échouer
         # montants écrits à la main : seulement pour leur fenêtre
         manuel = {"regle": "manuel", "date_fin": "2026-12-31", "retenu_365j": 10, "retenu_90j": 5,
                   "retenu_30j": None, "exclu_365j": 0}
@@ -355,6 +369,33 @@ class TestPiloteGeneralise(unittest.TestCase):
             mesures_llama = p.llama("x", fin, anomalies)
         self.assertEqual(mesures_llama["Revenue"]["30j"], {"somme": 5, "jours_manquants": 29})
         p.texte_json(mesures_llama)  # l'écriture ne peut plus échouer sur une valeur non finie
+
+    def test_telechargement_enregistre_avant_le_calcul(self):
+        donnees = {"uniswap": {"defillama": {"uniswap": mesures(100, 100, 200)},
+                               "coingecko": dict(COINGECKO, url=p.url_coingecko("uniswap"))}}
+        with tempfile.TemporaryDirectory() as dossier:
+            resultats = Path(dossier) / "pilote_v3_resultats.json"
+            with patch.object(p, "RESULTATS", resultats), patch.object(p, "RAPPORT", Path(dossier) / "rapport.md"), \
+                    patch("pilote_v3.telecharger", return_value=donnees), \
+                    patch("pilote_v3.rapport_complet", side_effect=RuntimeError("panne pendant le calcul")):
+                with self.assertRaises(RuntimeError):
+                    p.main([])
+            ancien = p.lire(resultats)  # le téléchargement est gardé malgré la panne
+        self.assertEqual(ancien["projets"], donnees)
+        liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
+        regles = p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
+        rapport = p.recalculer(ancien, liste, regles, "t")  # --recalculer repart de ce fichier
+        self.assertEqual(list(rapport["projets"]), ["uniswap"])
+        self.assertEqual(rapport["projets"]["uniswap"]["taux_retenu_365j"], 1)
+
+    def test_aucune_fiche_telechargee_rien_n_est_remplace(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            resultats = Path(dossier) / "pilote_v3_resultats.json"
+            resultats.write_text("ancien", encoding="utf-8")
+            with patch.object(p, "RESULTATS", resultats), patch.object(p, "RAPPORT", Path(dossier) / "rapport.md"), \
+                    patch("pilote_v3.telecharger", return_value={}), redirect_stdout(io.StringIO()):
+                self.assertEqual(p.main([]), 1)
+            self.assertEqual(resultats.read_text(encoding="utf-8"), "ancien")
 
     @patch("pilote_v3.urlopen", side_effect=AssertionError("aucun appel réseau attendu"))
     def test_recalcul_sans_reseau(self, _):
