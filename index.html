@@ -262,6 +262,7 @@ body:has(#fiche[open]){overflow:hidden}
       <p data-text="e21Burn"></p>
       <p data-text="e21SupplyRule"></p>
       <p data-text="e21Review"></p>
+      <p data-text="e21Held"></p>
       <p data-text="e21Unscored"></p>
       <p data-text="e21Young"></p>
       <p data-text="e21Start"></p>
@@ -360,6 +361,7 @@ const translations = {
     copy:"Copy", copied:"Address copied.", copyError:"Copy unavailable.", none:"None", missing:"—",
     scoreCopyE21:"Out of 100: the share of the protocol's revenue that went to token holders for good over the last 365 days (burn, verified distribution or proven irreversible lock), reduced if the circulating supply grew.",
     notComputed:"Not yet calculated", underReview:"Under review", rangeLabel:range=>"Range: "+range,
+    heldBuybacks:"Buybacks held", heldAmount:amount=>amount+" held over 365 days",
     rate90:"90-day rate", rate30:"30-day rate", dilution:"Dilution",
     supplySources:{outil:"Our measurement",api_officielle:"Official API",coingecko:"CoinGecko"},
     gridPreview:(count,total)=>"Preview of the E2.1 grid, not published yet: "+count+" of "+total+" projects calculated. The others show “Not yet calculated”.",
@@ -372,6 +374,7 @@ const translations = {
     e21Burn:"Burn: tokens sent to an address with no private key and no withdrawal function count as burned. A buyback held and burned later counts on its purchase date.",
     e21SupplyRule:"Circulating supply: our own measurement (supply read on-chain minus a public list of excluded addresses), or the project's official API when it publishes its excluded addresses. CoinGecko is only used as a check.",
     e21Review:"“Under review”: score calculated with CoinGecko's circulating supply until our own measurement is ready. The project is ranked.",
+    e21Held:"“Buybacks held”: when nothing is counted over 365 days because the period's buybacks are kept (in a reserve, a treasury or a wallet) instead of being burned or distributed, the project shows this status instead of a score of 0. It is listed without a rank, below the scored projects and apart from “Not scored” (which means missing data). The profile shows the amount bought back and held over 365 days, and who can withdraw it. A project that holds only part of its buybacks keeps its score. Tokens burned later count on their purchase date, and the project then returns to the ranking.",
     e21Unscored:"“Not scored”: the project is shown without a rank when a piece of data needed for the score is missing (protocol revenue, amounts returned or circulating supply; the reason is given in the profile), or when the score depends on unexplained jumps in circulating supply. In that second case, we calculate the score without the unexplained rises, then without the unexplained drops; if the two differ (to a tenth of a point), we show the range, until a sourced explanation is found.",
     e21Young:"Tokens less than a year old: the share of revenue is still measured over 365 days; dilution is measured from the token's first day, provided its launch date is confirmed by an official source. The “Less than a year” badge shows it.",
     e21Start:"Program started during the period: amounts returned count as 0 before it began, if the start date is confirmed by an official source and matches the first day of DefiLlama's data. A day without data after that start makes the project “Not scored”.",
@@ -388,6 +391,7 @@ const translations = {
     young:"Less than a year", e21Reason:"Why it is not scored",
     e21YoungLine:(from,days)=>"Less than a year old: history since "+from+" ("+days+" days). Dilution is measured from that first day.",
     e21ProgramStart:from=>"Program started on "+from+": the amount returned counts as 0 before that date.",
+    e21HeldLine:amount=>"Bought back and held over 365 days (not counted in the score, included in the excluded amount): "+amount+".",
     e21Custody:"Who can withdraw the held buybacks", e21CustodyContract:"Contract", e21CustodyWho:"Who can withdraw",
     e21CustodyDelay:"Delay before withdrawal", e21CustodyBypass:"Bypass role", e21CustodyLock:"Lock",
     e21CustodyChecked:"Checked on-chain on",
@@ -452,6 +456,7 @@ const translations = {
     copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—",
     scoreCopyE21:"Sur 100 : la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours (burn, distribution vérifiée ou blocage irréversible démontré), réduite si l'offre en circulation a augmenté.",
     notComputed:"Pas encore calculé", underReview:"En vérification", rangeLabel:range=>"Fourchette : "+range,
+    heldBuybacks:"Rachats gardés", heldAmount:amount=>amount+" gardés sur 365 j",
     rate90:"Taux 90 j", rate30:"Taux 30 j", dilution:"Dilution",
     supplySources:{outil:"Notre mesure",api_officielle:"API officielle",coingecko:"CoinGecko"},
     gridPreview:(count,total)=>"Aperçu de la grille E2.1, pas encore publiée : "+count+" projets calculés sur "+total+". Les autres affichent « Pas encore calculé ».",
@@ -464,6 +469,7 @@ const translations = {
     e21Burn:"Burn : des tokens envoyés à une adresse sans clé privée et sans fonction de retrait comptent comme brûlés. Un rachat gardé puis brûlé compte à sa date d'achat.",
     e21SupplyRule:"Offre en circulation : notre propre mesure (offre lue on-chain moins une liste publique d'adresses exclues), ou l'API officielle du projet quand elle publie ses adresses exclues. CoinGecko ne sert que de contrôle.",
     e21Review:"« En vérification » : score calculé avec l'offre en circulation de CoinGecko, en attendant notre propre mesure. Le projet est classé.",
+    e21Held:"« Rachats gardés » : quand rien n'est compté sur 365 jours parce que les rachats de la période sont gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués, le projet affiche ce statut au lieu d'une note de 0. Il est présenté sans rang, sous les projets notés et à part des « Hors notation » (qui signifie : donnée manquante). La fiche indique le montant racheté et gardé sur 365 jours, et qui peut le retirer. Un projet qui ne garde qu'une partie de ses rachats garde sa note. Des tokens brûlés plus tard comptent à leur date d'achat, et le projet revient alors dans le classement.",
     e21Unscored:"« Hors notation » : le projet est affiché sans rang quand une donnée nécessaire au score manque (revenus du protocole, montants reversés ou offre en circulation ; la raison est indiquée dans la fiche), ou quand le score dépend de sauts de l'offre en circulation qui ne sont pas expliqués. Dans ce second cas, on calcule le score sans les hausses non expliquées, puis sans les baisses non expliquées ; si les deux diffèrent (au dixième de point près), on affiche la fourchette, jusqu'à une explication sourcée.",
     e21Young:"Token de moins d'un an : la part des revenus est quand même mesurée sur 365 jours ; la dilution est mesurée depuis le premier jour du token, à condition que sa date de lancement soit confirmée par une source officielle. Le badge « Moins d'un an » le signale.",
     e21Start:"Programme lancé en cours de période : les montants reversés comptent pour 0 avant son début, si la date de début est confirmée par une source officielle et correspond au premier jour des données de DefiLlama. Un jour sans donnée après ce début rend le projet « Hors notation ».",
@@ -480,6 +486,7 @@ const translations = {
     young:"Moins d'un an", e21Reason:"Pourquoi il n'est pas noté",
     e21YoungLine:(from,days)=>"Moins d'un an : historique depuis le "+from+" ("+days+" jours). La dilution est mesurée depuis ce premier jour.",
     e21ProgramStart:from=>"Programme commencé le "+from+" : le montant reversé compte pour 0 avant cette date.",
+    e21HeldLine:amount=>"Racheté et gardé sur 365 jours (non compté dans le score, inclus dans le montant exclu) : "+amount+".",
     e21Custody:"Qui peut retirer les rachats gardés", e21CustodyContract:"Contrat", e21CustodyWho:"Qui peut retirer",
     e21CustodyDelay:"Délai avant retrait", e21CustodyBypass:"Rôle de contournement", e21CustodyLock:"Verrou",
     e21CustodyChecked:"Vérifié on-chain le",
@@ -655,16 +662,20 @@ function validNotes(data){
   if(data?.grille!=="E2.1"||typeof data.publie!=="boolean"||![data.maj,data.date_debut,data.date_fin].every(isDate)||
     !data.notes||typeof data.notes!=="object"||Array.isArray(data.notes))return false;
   // Donnée manquante (motif revenus, montants_reverses ou circulation) : raison écrite, aucun chiffre.
-  const figures=["taux","facteur_dilution","revenus_usd","retenu_usd","exclu_usd","raison_exclusion","debut_programme","jeunesse","circulation"];
+  const figures=["taux","facteur_dilution","revenus_usd","retenu_usd","exclu_usd","garde_usd","raison_exclusion","debut_programme","jeunesse","circulation"];
   const daysBetween=(from,to)=>Math.round((Date.parse(to+"T00:00:00Z")-Date.parse(from+"T00:00:00Z"))/86400000);
   const young=(j,c)=>j===null||(!!j&&typeof j==="object"&&isDate(j.lancement)&&j.depuis===c.date_debut&&
     data.date_debut<=j.lancement&&j.lancement<=j.depuis&&j.depuis<=c.date_fin&&Number.isInteger(j.jours)&&j.jours===daysBetween(j.depuis,c.date_fin)+1);
   return Object.entries(data.notes).every(([id,n])=>/^[-a-z0-9]+$/.test(id)&&!!n&&typeof n==="object"&&
-    ["note","en_verification","hors_notation"].includes(n.statut)&&text(n.mecanisme)&&links(n.sources)&&isDate(n.verifie_le)&&custody(n.garde)&&
+    ["note","en_verification","rachats_gardes","hors_notation"].includes(n.statut)&&text(n.mecanisme)&&links(n.sources)&&isDate(n.verifie_le)&&custody(n.garde)&&
     (Object.hasOwn(unscoredReasonKeys,n.motif)
       ? n.statut==="hors_notation"&&n.score===null&&n.fourchette===null&&text(n.motif_detail)&&figures.every(key=>n[key]===null)
-      : n.motif_detail===null&&
-        (n.statut==="hors_notation"
+      : n.motif_detail===null&&(n.garde_usd===null||amount(n.garde_usd))&&
+        // Rachats gardés : rien de compté sur 365 j et des rachats gardés ; jamais un 0 nu dans ce cas.
+        (n.statut==="rachats_gardes")===(n.retenu_usd?.["365j"]===0&&n.garde_usd>0)&&
+        (n.statut==="rachats_gardes"
+          ? n.motif===null&&n.score===null&&n.fourchette===null&&n.garde!==null
+          : n.statut==="hors_notation"
           ? n.motif==="sauts"&&n.score===null&&Array.isArray(n.fourchette)&&n.fourchette.length===2&&n.fourchette.every(onScale)&&
             n.fourchette[0]<=n.fourchette[1]&&!!n.circulation?.regle_transition
           : n.motif===null&&onScale(n.score)&&n.fourchette===null)&&
@@ -703,7 +714,9 @@ function marketMetrics(fiche){
 // Grille E2.1 : la note vient de notes_e21.json ; sans note, le projet n'est ni noté ni classé.
 const noteOf = f => e21 && f && Object.hasOwn(e21.notes,f.id) ? e21.notes[f.id] : null;
 const notScored = f => e21 && f ? noteOf(f)?.statut !== "note" && noteOf(f)?.statut !== "en_verification" : f?.statut === "hors_notation";
-const statusRank = f => !(e21 && f) ? Number(f?.statut === "hors_notation") : !noteOf(f) ? 2 : Number(notScored(f));
+// Ordre des groupes E2.1 : notés, « Rachats gardés », « Hors notation », pas encore calculés.
+const statusRank = f => !(e21 && f) ? Number(f?.statut === "hors_notation") : !noteOf(f) ? 3 :
+  !notScored(f) ? 0 : noteOf(f).statut === "rachats_gardes" ? 1 : 2;
 const statusOrder = (a,b) => statusRank(a)-statusRank(b);
 // Onglet P/E : seul « Hors notation » retire le rang ; un projet pas encore calculé en E2.1 garde le sien.
 const peUnranked = f => e21 && f ? noteOf(f)?.statut === "hors_notation" : notScored(f);
@@ -715,6 +728,7 @@ function scoreLabel(f){
   const n = noteOf(f);
   if(!n)return T.notComputed;
   if(n.statut === "hors_notation")return T.notScored+" · "+unscoredDetail(n);
+  if(n.statut === "rachats_gardes")return T.heldBuybacks+" · "+T.heldAmount(usd(n.garde_usd));
   return fmtScore(n.score)+" / 100"+scoreFlags(n).map(flag => " · "+flag).join("");
 }
 
@@ -726,6 +740,7 @@ function scoreCell(f){
   const n = noteOf(f);
   if(!n)return T.notComputed;
   if(n.statut === "hors_notation")return T.notScored+'<span class="flag">'+(n.fourchette ? rangeF(n.fourchette) : T.unscoredReasons[n.motif])+'</span>';
+  if(n.statut === "rachats_gardes")return T.heldBuybacks+'<span class="flag">'+T.heldAmount(usd(n.garde_usd))+'</span>';
   return fmtScore(n.score)+scoreFlags(n).map(flag => '<span class="flag">'+flag+'</span>').join("");
 }
 
@@ -780,6 +795,8 @@ function e21Score(f){
   if(!n)return '<strong class="big">'+T.notComputed+'</strong>';
   if(n.statut === "hors_notation")
     return '<strong class="big">'+T.notScored+'</strong><span class="fiche-status">'+unscoredDetail(n)+'</span>';
+  if(n.statut === "rachats_gardes")
+    return '<strong class="big">'+T.heldBuybacks+'</strong><span class="fiche-status">'+T.heldAmount(usd(n.garde_usd))+'</span>';
   return '<strong class="big">'+fmtScore(n.score)+' / 100</strong>'+
     scoreFlags(n).map(flag => '<span class="fiche-status">'+flag+'</span>').join("");
 }
@@ -827,6 +844,7 @@ function e21Detail(f){
     '<table class="fiche-grid"><thead><tr><th scope="col">'+T.e21Period+'</th><th scope="col">'+T.e21Revenue+'</th>'+
     '<th scope="col">'+T.e21Returned+'</th><th scope="col">'+T.e21Rate+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (n.debut_programme ? '<p>'+T.e21ProgramStart(dayLabel(n.debut_programme,"long"))+'</p>' : "")+
+    (n.garde_usd ? '<p>'+T.e21HeldLine(usd(n.garde_usd))+'</p>' : "")+
     '<p><strong>'+T.e21Factor+'</strong> · '+factorF(n.facteur_dilution)+'. '+
     T.e21SupplyLine(tokenAmount(c.debut,symbol),tokenAmount(c.fin,symbol),dayLabel(c.date_debut),dayLabel(c.date_fin),
       esc(T.supplySources[c.source]))+'</p>'+
@@ -986,7 +1004,8 @@ function renderTop(){
     const flag = n && !notScored(f) ? scoreFlags(n).map(label => " · "+label).join("") : "";
     return '<a class="top-row fiche-link" href="#fiche-'+f.id+'"><span class="top-rank">'+(notScored(f)?'':i+1)+'</span>'+
     '<span class="top-name">'+esc(f.nom)+'<small>'+esc(f.symbole)+flag+'</small></span>'+
-    (notScored(f) ? '<span class="top-score unscored">'+(e21 && !n ? T.notComputed : T.notScored)+'</span>' :
+    (notScored(f) ? '<span class="top-score unscored">'+(e21 && !n ? T.notComputed :
+      n?.statut === "rachats_gardes" ? T.heldBuybacks : T.notScored)+'</span>' :
     '<span class="track" aria-hidden="true"><i style="width:'+score+'%"></i></span>'+
     '<span class="top-score">'+(e21 ? fmtScore(score) : score)+'</span>')+'</a>';
   }).join("") :

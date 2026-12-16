@@ -443,5 +443,65 @@ class TestGarde(unittest.TestCase):
                 n.valider(essai)
 
 
+class TestRachatsGardes(unittest.TestCase):
+    """Statut « rachats_gardes » : rien de compté sur 365 jours et des rachats gardés pendant la période."""
+
+    MONTANT = 58_000_000.0
+
+    def construire(self, part_retenue=0.0, garde=True, montant=MONTANT):
+        """Uniswap modifié : une partie du Holders Revenue (part_retenue) est comptée, le reste gardé."""
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        p = resultats["projets"]["uniswap"]
+        for d in n.DUREES:
+            p["retenu"][f"retenu_{d}"] *= part_retenue
+            p[f"taux_retenu_{d}"] *= part_retenue
+        p["score_E21"] = n.pilote.score(p["taux_retenu_365j"], p["circulation_retenue"]["facteur_dilution"])
+        p["retenu"]["periodes_365j"] = [] if montant is None else [
+            {"indice": 0, "du": "2025-12-17", "au": "2026-12-15", "montant": montant, "raison": "gardés"}]
+        if garde:
+            saisie["projets"]["uniswap"]["garde"] = copy.deepcopy(GARDE)
+        return n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"]["uniswap"]
+
+    def test_statut_sans_note(self):
+        note = self.construire()
+        self.assertEqual((note["statut"], note["motif"], note["score"], note["fourchette"]),
+                         ("rachats_gardes", None, None, None))
+        self.assertEqual((note["retenu_usd"]["365j"], note["garde_usd"], note["garde"]), (0, self.MONTANT, GARDE))
+        self.assertEqual(list(note), list(n.CLES_NOTE))
+
+    def test_garde_obligatoire(self):
+        with self.assertRaises(n.ErreurNotes):
+            self.construire(garde=False)
+
+    def test_partiellement_garde_reste_note(self):
+        note = self.construire(part_retenue=0.5)
+        self.assertEqual(note["statut"], "en_verification")
+        self.assertGreater(note["score"], 0)
+        self.assertEqual(note["garde_usd"], self.MONTANT)
+
+    def test_zero_sans_rachats_gardes_reste_note(self):
+        note = self.construire(garde=False, montant=None)
+        self.assertEqual((note["statut"], note["score"], note["garde_usd"]), ("en_verification", 0, None))
+        note = self.construire(montant=0.0)  # période gardée sans aucun rachat : rien à afficher
+        self.assertEqual((note["statut"], note["score"]), ("en_verification", 0))
+
+    def test_fichier_refuse(self):
+        bon = n.generer()
+        bon["notes"]["uniswap"] = self.construire()
+        n.valider(bon)
+        for modifier in (lambda o: o.update(score=0), lambda o: o.update(statut="en_verification"),
+                         lambda o: o.update(garde=None), lambda o: o.update(garde_usd=0),
+                         lambda o: o.update(garde_usd=-1), lambda o: o.update(motif="sauts"),
+                         lambda o: o["retenu_usd"].update({"365j": 10})):
+            essai = copy.deepcopy(bon)
+            modifier(essai["notes"]["uniswap"])
+            with self.assertRaises(n.ErreurNotes):
+                n.valider(essai)
+        essai = copy.deepcopy(bon)  # un projet noté à 0 avec des rachats gardés doit prendre le statut
+        essai["notes"]["uniswap"].update(statut="en_verification", score=0)
+        with self.assertRaises(n.ErreurNotes):
+            n.valider(essai)
+
+
 if __name__ == "__main__":
     unittest.main()
