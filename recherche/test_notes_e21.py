@@ -180,6 +180,22 @@ class TestNotesE21(unittest.TestCase):
         self.assertEqual((regle["score_sans_hausses"], regle["score_sans_baisses"]), (50, 40))
         self.assertEqual(n.statut_et_score("outil", 40, regle), ("hors_notation", "sauts", None, [40, 50]))
 
+    def test_hausses_plus_grandes_que_l_offre(self):
+        # Exemple : offre 100 → 125, dont +200 non expliqués et −190 non expliqués (aller-retour non regroupé).
+        regle = n.regle_transition(100, 125, 0.5, [{"variation": 200, "explique": False},
+                                                   {"variation": -190, "explique": False}])
+        self.assertIsNone(regle["fin_sans_hausses"])
+        self.assertEqual(regle["score_sans_hausses"], 50)  # facteur 1 : aucune dilution mesurable
+        self.assertAlmostEqual(regle["score_sans_baisses"], 0.5 * 100 * 100 / 315)
+        self.assertEqual(n.statut_et_score("coingecko", 40, regle)[:2], ("hors_notation", "sauts"))
+        bon = n.generer()
+        bon["notes"]["pump-fun"]["circulation"]["regle_transition"]["fin_sans_hausses"] = None
+        n.valider(bon)
+        for valeur in (0, -5, "x"):
+            bon["notes"]["pump-fun"]["circulation"]["regle_transition"]["fin_sans_hausses"] = valeur
+            with self.assertRaises(n.ErreurNotes):
+                n.valider(bon)
+
     def test_notes_identiques_au_dixieme(self):
         # La baisse non expliquée ne change la note qu'au centième : le statut normal reste.
         regle = n.regle_transition(1000, 1000, 0.5, [{"variation": -0.4, "explique": False}])

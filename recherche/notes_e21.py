@@ -29,7 +29,9 @@ Règles appliquées (grille E2.1) :
 - règle de transition (règle 7) : s'il reste des sauts de circulation non expliqués, la note
   est recalculée sans les hausses non expliquées, puis sans les baisses non expliquées ; si
   les deux notes, arrondies au dixième comme sur le site, diffèrent, le projet passe
-  « hors_notation » avec la fourchette ;
+  « hors_notation » avec la fourchette. Si les hausses non expliquées dépassent l'offre de fin (offre
+  nulle ou négative une fois retirées), la borne « sans les hausses » ne mesure plus aucune dilution :
+  elle prend le facteur 1, le plafond de la grille (fin_sans_hausses = null) ;
 - circulation reconstituée : source api_officielle, pas de sauts CoinGecko, et la note doit
   rester la même au dixième avec le facteur prudent (sinon arrêt, à trancher à la main) ;
 - donnée manquante d'après le pilote (revenus du protocole, montant reversé ou circulation, dans cet
@@ -57,7 +59,9 @@ Format de notes_e21.json :
    "garde" (null ou [{"adresse", "chaine", "lien", "contrat", "qui_peut_retirer", "delai" ({fr, en}),
      "contournement" ({fr, en} ou null), "verrou", "verifie_le", "sources"}]),
    "circulation": {"source", "date_debut", "debut", "date_fin", "fin", "note", "sauts":
-     [{"dates", "variation", "explique", "texte", "sources"}], "regle_transition"},
+     [{"dates", "variation", "explique", "texte", "sources"}], "regle_transition" (null, ou
+     {"fin_sans_hausses" (null si l'offre serait nulle ou négative), "fin_sans_baisses",
+      "score_sans_hausses", "score_sans_baisses"})},
    "sources": [{"label": {fr, en}, "url"}], "verifie_le": date}}}
 Statut « rachats_gardes » : score, fourchette et motif null, retenu_usd["365j"] = 0, garde_usd > 0, garde
 renseignée ; les autres chiffres sont présents comme pour un projet noté.
@@ -215,12 +219,13 @@ def regle_transition(debut, fin, taux, sauts):
         return None
     fin_sans_hausses = fin - sum(v for v in non_expliques if v > 0)
     fin_sans_baisses = fin - sum(v for v in non_expliques if v < 0)
-    if fin_sans_hausses <= 0:
-        raise ErreurNotes("circulation négative une fois les hausses retirées")
+    # Hausses non expliquées plus grandes que l'offre de fin : sans elles, plus aucune dilution mesurable,
+    # la borne prend le facteur 1 (plafond de la grille) au lieu d'une offre nulle ou négative.
+    positive = fin_sans_hausses > 0
     return {
-        "fin_sans_hausses": fin_sans_hausses,
+        "fin_sans_hausses": fin_sans_hausses if positive else None,
         "fin_sans_baisses": fin_sans_baisses,
-        "score_sans_hausses": pilote.score(taux, pilote.dilution(debut, fin_sans_hausses)),
+        "score_sans_hausses": pilote.score(taux, pilote.dilution(debut, fin_sans_hausses) if positive else 1),
         "score_sans_baisses": pilote.score(taux, pilote.dilution(debut, fin_sans_baisses)),
     }
 
@@ -576,7 +581,8 @@ def valider(objet):
                              and j["jours"] == jours_entre(j["depuis"], c["date_fin"]) + 1), f"{ou} : jeunesse")
         r = c.get("regle_transition")
         exiger(r is None or (isinstance(r, dict)
-                             and all(nombre(r.get(k)) and r[k] > 0 for k in ("fin_sans_hausses", "fin_sans_baisses"))
+                             and (r.get("fin_sans_hausses") is None or (nombre(r["fin_sans_hausses"]) and r["fin_sans_hausses"] > 0))
+                             and nombre(r.get("fin_sans_baisses")) and r["fin_sans_baisses"] > 0
                              and all(note_sur_100(r.get(k)) for k in ("score_sans_hausses", "score_sans_baisses"))),
                f"{ou} : règle de transition")
     return objet
