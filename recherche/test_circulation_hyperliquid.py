@@ -56,10 +56,30 @@ class TestCirculationHyperliquid(unittest.TestCase):
             with mock.patch.object(c, "appel", lambda corps, limite=limite: api(corps, limite)):
                 self.assertEqual(c.historique({"type": "x"}, 0), elements)
 
+    def test_historique_plus_d_une_page_au_meme_instant(self):
+        # 100 éléments avant, 600 au même instant, 50 après
+        elements = ([{"time": i, "id": i} for i in range(100)] + [{"time": 500, "id": 1000 + i} for i in range(600)]
+                    + [{"time": 600 + i, "id": 2000 + i} for i in range(50)])
+
+        def api(corps, limite):
+            return [e for e in elements if e["time"] >= corps["startTime"]][:limite]
+
+        with mock.patch.object(c, "appel", lambda corps: api(corps, 500)):
+            with self.assertRaises(ValueError):
+                c.historique({"type": "x"}, 0)
+        with mock.patch.object(c, "appel", lambda corps: api(corps, 2000)):
+            self.assertEqual(c.historique({"type": "x"}, 0), elements)
+        # peu d'éléments au même instant : pas d'arrêt
+        petits = [{"time": 7, "id": 1}, {"time": 7, "id": 2}]
+        with mock.patch.object(c, "appel", lambda corps: [e for e in petits if e["time"] >= corps["startTime"]]):
+            self.assertEqual(c.historique({"type": "x"}, 0), petits)
+
     def test_recompenses_controlees(self):
         jour = [{"time": J, "source": "delegation", "totalAmount": "1"},
                 {"time": 2 * J, "source": "delegation", "totalAmount": "1"}]
         self.assertEqual(c.recompenses_de_delegation(list(reversed(jour))), jour)
+        with self.assertRaises(ValueError):
+            c.recompenses_de_delegation([])
         with self.assertRaises(ValueError):
             c.recompenses_de_delegation(jour + [{"time": 3 * J, "source": "commission", "totalAmount": "1"}])
         with self.assertRaises(ValueError):

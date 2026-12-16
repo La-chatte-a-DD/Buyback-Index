@@ -63,6 +63,7 @@ JOUR_MS = 86_400_000
 UNITE_STAKE = 100_000_000  # validatorSummaries donne le stake en cent-millionièmes de HYPE
 TOLERANCE_HYPE = 0.001  # écart admis entre une valeur reconstituée et celle de l'API
 TOLERANCE_MODELE = 0.03  # écart relatif admis entre le total émis prédit et le total réel
+MIN_LIMITE_API = 500  # plus petite limite d'éléments par appel indiquée par la documentation
 
 
 def ms(jour):
@@ -86,10 +87,14 @@ def historique(corps, depuis_ms):
     """Tous les éléments d'une requête à plage de temps (opérations, exécutions d'ordres). L'API
     en renvoie un nombre limité par appel (500 ou 2000 selon la requête) : on repart de l'instant
     du dernier élément reçu et on s'arrête seulement quand un appel n'apporte plus rien de
-    nouveau, quelle que soit la limite."""
-    tout, vus, debut = [], set(), depuis_ms
+    nouveau, quelle que soit la limite.
+    Cas impossible à paginer : un lot plein (au moins 500 éléments, autant que le plus gros lot
+    reçu) dont tous les éléments sont du même instant et déjà vus. La limite tombe alors au
+    milieu d'un même instant et startTime ne permet pas de demander la suite : arrêt."""
+    tout, vus, debut, plus_gros = [], set(), depuis_ms, 0
     while True:
         lot = appel({**corps, "startTime": debut})
+        plus_gros = max(plus_gros, len(lot))
         nouveaux = []
         for o in lot:
             cle = json.dumps(o, sort_keys=True)
@@ -97,6 +102,9 @@ def historique(corps, depuis_ms):
                 vus.add(cle)
                 nouveaux.append(o)
         if not nouveaux:
+            if len(lot) >= MIN_LIMITE_API and len(lot) == plus_gros and all(o["time"] == debut for o in lot):
+                raise ValueError(f"{corps.get('type')} : plus de {len(lot)} éléments au même instant ({debut}), "
+                                 "suite impossible à demander : à traiter à la main")
             return sorted(tout, key=lambda o: o["time"])
         tout += nouveaux
         debut = max(o["time"] for o in lot)
@@ -105,7 +113,12 @@ def historique(corps, depuis_ms):
 def recompenses_de_delegation(recompenses):
     """Récompenses de staking de l'équipe, triées, une par jour sans trou. L'API distingue les
     récompenses de délégation et de commission (réservées aux validateurs) : une autre source
-    que la délégation n'est pas prévue pour l'équipe, d'où un arrêt pour la traiter à la main."""
+    que la délégation n'est pas prévue pour l'équipe, d'où un arrêt pour la traiter à la main.
+    Une liste vide est aussi un arrêt. Des jours manquants au début ou à la fin ne laissent pas
+    de trou : ils sont détectés par construire(), car le solde et le stake délégué reconstitués
+    ne seraient plus égaux à ceux de l'API (les récompenses y sont comptées)."""
+    if not recompenses:
+        raise ValueError("aucune récompense de staking reçue de l'API pour l'équipe")
     autres = sorted({str(r.get("source")) for r in recompenses} - {"delegation"})
     if autres:
         raise ValueError(f"récompenses de source inattendue ({', '.join(autres)}) : à traiter à la main")
