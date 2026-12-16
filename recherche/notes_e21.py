@@ -57,6 +57,7 @@ import json
 import math
 import re
 import sys
+from urllib.parse import urlsplit
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -77,6 +78,15 @@ SAISIE_NOTE = {"mecanisme", "circulation", "sauts", "exclusion", "sources", "ver
 SAISIE_HORS_NOTATION = {"mecanisme", "hors_notation", "sources", "verifie_le"}
 TOLERANCE = 1e-9
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def lien_valide(url):
+    """Lien https complet (avec un nom de site, sans espace), comme l'exige urlFor() dans index.html."""
+    try:
+        return (isinstance(url, str) and url.startswith("https://") and not any(c.isspace() for c in url)
+                and bool(urlsplit(url).hostname))
+    except ValueError:
+        return False
 
 
 class ErreurNotes(ValueError):
@@ -121,7 +131,7 @@ def verifier_sources(liste, ou):
         raise ErreurNotes(f"{ou} : liste de sources attendue")
     for i, source in enumerate(liste):
         verifier_texte(source.get("label"), f"{ou}[{i}].label")
-        if not str(source.get("url", "")).startswith("https://"):
+        if not lien_valide(source.get("url")):
             raise ErreurNotes(f"{ou}[{i}] : lien https attendu")
     return [{"label": s["label"], "url": s["url"]} for s in liste]
 
@@ -403,15 +413,15 @@ def valider(objet):
     def nombre(v):
         return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
-    def est_date(v):
-        return isinstance(v, str) and bool(DATE.match(v))
+    def est_date(v):  # vraie date du calendrier (2026-99-99 refusée), comme isDate() dans index.html
+        return isinstance(v, str) and bool(DATE.match(v)) and pilote.date_valide(v)
 
     def texte(v):
         return isinstance(v, dict) and all(isinstance(v.get(k), str) and v[k] for k in ("fr", "en"))
 
     def liens(v):
         return isinstance(v, list) and all(
-            isinstance(s, dict) and texte(s.get("label")) and str(s.get("url", "")).startswith("https://")
+            isinstance(s, dict) and texte(s.get("label")) and lien_valide(s.get("url"))
             for s in v)
 
     def periodes(v):
