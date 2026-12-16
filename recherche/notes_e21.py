@@ -81,10 +81,12 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def lien_valide(url):
-    """Lien https complet (avec un nom de site, sans espace), comme l'exige urlFor() dans index.html."""
+    """Lien https complet (avec un nom de site, sans espace ni numéro de port), plus strict que urlFor()
+    dans index.html : tout lien accepté ici l'est aussi par la page."""
     try:
-        return (isinstance(url, str) and url.startswith("https://") and not any(c.isspace() for c in url)
-                and bool(urlsplit(url).hostname))
+        morceaux = urlsplit(url) if isinstance(url, str) else None
+        return (morceaux is not None and url.startswith("https://") and not any(c.isspace() for c in url)
+                and bool(morceaux.hostname) and morceaux.port is None)
     except ValueError:
         return False
 

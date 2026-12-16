@@ -210,6 +210,8 @@ class TestNotesE21(unittest.TestCase):
                          # refusés aussi par index.html (relecture Codex du 16/12, point f)
                          lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://"),
                          lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://a b.org"),
+                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://example.org:99999"),
+                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://example.org:443"),
                          lambda o: o.update(maj="2026-99-99"),
                          lambda o: o["notes"]["uniswap"].update(verifie_le="2026-02-30")):
             objet = copy.deepcopy(bon)
