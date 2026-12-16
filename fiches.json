@@ -1318,7 +1318,7 @@
   },
   {
    "id": "extended",
-   "gecko_id": null,
+   "gecko_id": "extended-2",
    "nom": "Extended",
    "symbole": "XTEN",
    "secteur": "Perp DEX",
