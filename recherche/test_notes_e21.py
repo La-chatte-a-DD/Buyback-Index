@@ -6,8 +6,9 @@ import notes_e21 as n
 
 
 def donnees():
+    fiches = n.lire(n.RACINE / "fiches.json")
     return (n.lire(n.ICI / "pilote_v3_resultats.json"), n.lire(n.ICI / "pilote_v3_retenu.json")["projets"],
-            n.lire(n.ICI / "notes_e21_saisie.json"), n.lire(n.RACINE / "fiches.json"))
+            n.lire(n.ICI / "notes_e21_saisie.json"), fiches, n.reglages_du_depot(fiches))
 
 
 class TestNotesE21(unittest.TestCase):
@@ -55,7 +56,7 @@ class TestNotesE21(unittest.TestCase):
                          n.affiche(n.pilote.score(taux, officielle["facteur_dilution"])))
 
     def reconstitution_refusee(self, changer_saisie=None, changer_fichier=None):
-        resultats, retenus, saisie, fiches = donnees()
+        resultats, retenus, saisie, fiches, reglages = donnees()
         if changer_saisie:
             changer_saisie(saisie["projets"]["hyperliquid"])
         fichier = n.lire(n.ICI / "circulation_hyperliquid.json")
@@ -65,7 +66,7 @@ class TestNotesE21(unittest.TestCase):
         n.pilote.lire = lambda chemin: fichier if chemin.name == "circulation_hyperliquid.json" else original(chemin)
         try:
             with self.assertRaises(n.ErreurNotes):
-                n.construire(resultats, retenus, saisie, fiches)
+                n.construire(resultats, retenus, saisie, fiches, reglages)
         finally:
             n.pilote.lire = original
 
@@ -82,10 +83,10 @@ class TestNotesE21(unittest.TestCase):
             reconstitution="circulation_hyperliquid.json"))
 
     def refuse(self, changer):
-        resultats, retenus, saisie, fiches = donnees()
+        resultats, retenus, saisie, fiches, reglages = donnees()
         changer(resultats, saisie)
         with self.assertRaises(n.ErreurNotes):
-            n.construire(resultats, retenus, saisie, fiches)
+            n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_exclusions_et_texte_coherents(self):
         def texte_sans_exclusion(resultats, saisie):
@@ -113,10 +114,10 @@ class TestNotesE21(unittest.TestCase):
             return changer
 
         def essai(changer):
-            resultats, retenus, saisie, fiches = donnees()
+            resultats, retenus, saisie, fiches, reglages = donnees()
             changer(resultats, saisie)
             retenus["uniswap"] = resultats["projets"]["uniswap"]["retenu"]["regle"]
-            return lambda: n.construire(resultats, retenus, saisie, fiches)
+            return lambda: n.construire(resultats, retenus, saisie, fiches, reglages)
 
         for changer in (texte_sans_exclusion, exclusion_sans_texte, retenu_en_erreur,
                         manuel(0.0, True),      # texte d'exclusion, mais rien d'exclu
@@ -148,19 +149,19 @@ class TestNotesE21(unittest.TestCase):
 
     def test_sans_saut_non_explique(self):
         self.assertIsNone(n.regle_transition(100, 125, 0.5, [{"variation": 20, "explique": True}]))
-        self.assertEqual(n.statut_et_score("coingecko", 40, None), ("en_verification", 40, None))
+        self.assertEqual(n.statut_et_score("coingecko", 40, None), ("en_verification", None, 40, None))
 
     def test_hausse_non_expliquee_change_la_note(self):
         # +25 % de circulation, dont 25 non expliqués : 40 avec le saut, 50 sans.
         regle = n.regle_transition(100, 125, 0.5, [{"variation": 25, "explique": False}])
         self.assertEqual((regle["score_sans_hausses"], regle["score_sans_baisses"]), (50, 40))
-        self.assertEqual(n.statut_et_score("outil", 40, regle), ("hors_notation", None, [40, 50]))
+        self.assertEqual(n.statut_et_score("outil", 40, regle), ("hors_notation", "sauts", None, [40, 50]))
 
     def test_notes_identiques_au_dixieme(self):
         # La baisse non expliquée ne change la note qu'au centième : le statut normal reste.
         regle = n.regle_transition(1000, 1000, 0.5, [{"variation": -0.4, "explique": False}])
         self.assertEqual(str(n.affiche(regle["score_sans_baisses"])), "50.0")
-        self.assertEqual(n.statut_et_score("api_officielle", 50, regle), ("note", 50, None))
+        self.assertEqual(n.statut_et_score("api_officielle", 50, regle), ("note", None, 50, None))
 
     def test_statut_selon_la_source(self):
         self.assertEqual(n.statut_et_score("outil", 10, None)[0], "note")
@@ -170,34 +171,34 @@ class TestNotesE21(unittest.TestCase):
             n.statut_et_score("coinmarketcap", 10, None)
 
     def test_publication_exige_toutes_les_fiches(self):
-        resultats, retenus, saisie, fiches = donnees()
+        resultats, retenus, saisie, fiches, reglages = donnees()
         saisie["publie"] = True
         with self.assertRaises(n.ErreurNotes):
-            n.construire(resultats, retenus, saisie, fiches)
+            n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_taux_incoherent_refuse(self):
-        resultats, retenus, saisie, fiches = donnees()
+        resultats, retenus, saisie, fiches, reglages = donnees()
         resultats["projets"]["uniswap"]["taux_retenu_90j"] = 0.5
         with self.assertRaises(n.ErreurNotes):
-            n.construire(resultats, retenus, saisie, fiches)
+            n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_retenu_modifie_sans_recalcul_refuse(self):
-        resultats, retenus, saisie, fiches = donnees()
+        resultats, retenus, saisie, fiches, reglages = donnees()
         retenus["meteora"]["exclusions"][0]["montant"] = 1
         with self.assertRaises(n.ErreurNotes):
-            n.construire(resultats, retenus, saisie, fiches)
+            n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_saut_inconnu_sans_variation_refuse(self):
-        resultats, retenus, saisie, fiches = donnees()
+        resultats, retenus, saisie, fiches, reglages = donnees()
         saisie["projets"]["uniswap"]["sauts"] = [{"dates": ["2026-01-01"], "explique": False}]
         with self.assertRaises(n.ErreurNotes):
-            n.construire(resultats, retenus, saisie, fiches)
+            n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_saut_explique_sans_explication_refuse(self):
-        resultats, retenus, saisie, fiches = donnees()
+        resultats, retenus, saisie, fiches, reglages = donnees()
         saisie["projets"]["thorchain"]["sauts"][0].pop("explication")
         with self.assertRaises(n.ErreurNotes):
-            n.construire(resultats, retenus, saisie, fiches)
+            n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_format_refuse_les_erreurs(self):
         bon = n.generer()
@@ -205,11 +206,142 @@ class TestNotesE21(unittest.TestCase):
                          lambda o: o["notes"]["uniswap"].update(score=101),
                          lambda o: o["notes"]["meteora"].update(fourchette=[3, 2]),
                          lambda o: o["notes"]["thorchain"]["circulation"].update(source="cmc"),
-                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="javascript:alert(1)")):
+                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="javascript:alert(1)"),
+                         # refusés aussi par index.html (relecture Codex du 16/12, point f)
+                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://"),
+                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://a b.org"),
+                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://example.org:99999"),
+                         lambda o: o["notes"]["hyperliquid"]["sources"][0].update(url="https://example.org:443"),
+                         lambda o: o.update(maj="2026-99-99"),
+                         lambda o: o["notes"]["uniswap"].update(verifie_le="2026-02-30")):
             objet = copy.deepcopy(bon)
             modifier(objet)
             with self.assertRaises(n.ErreurNotes):
                 n.valider(objet)
+
+
+
+SOURCE = "https://example.org/annonce-officielle"
+RAISON = {"fr": "Raison écrite à la main.", "en": "Reason written by hand."}
+
+
+class TestStatutsEtRegles(unittest.TestCase):
+    """Hors notation faute de données, token de moins d'un an, programme commencé pendant la période."""
+
+    def hors_notation(self, changer, saisie_projet=None, ident="uniswap"):
+        """Modifie les résultats du pilote pour `ident` (la circulation retenue est recalculée comme le
+        ferait le pilote), puis renvoie la note générée avec une saisie réduite à la raison."""
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        p = resultats["projets"][ident]
+        changer(p, reglages[ident])
+        p["circulation_retenue"] = n.pilote.circulation_retenue(reglages[ident], p["coingecko"], resultats["date_fin"])
+        ancienne = saisie["projets"][ident]
+        saisie["projets"][ident] = saisie_projet if saisie_projet is not None else {
+            "mecanisme": ancienne["mecanisme"], "hors_notation": RAISON, "sources": [], "verifie_le": "2026-12-16"}
+        objet = n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))
+        return objet["notes"][ident]
+
+    def sans_slug(self, p, reglage):
+        p["slug"], p["defillama"], reglage["defillama"] = None, {}, None
+
+    def test_revenus_absents(self):
+        note = self.hors_notation(self.sans_slug)
+        self.assertEqual((note["statut"], note["motif"], note["score"], note["fourchette"], note["motif_detail"]),
+                         ("hors_notation", "revenus", None, None, RAISON))
+        self.assertTrue(all(note[k] is None for k in n.CHIFFRES))
+        self.assertEqual(list(note), list(n.CLES_NOTE))
+        self.assertEqual([s["url"] for s in note["sources"]], ["https://www.coingecko.com/en/coins/uniswap"])
+
+    def test_raison_obligatoire_et_saisie_reduite(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        mecanisme = saisie["projets"]["uniswap"]["mecanisme"]
+        for saisie_projet in ({"mecanisme": mecanisme, "sources": [], "verifie_le": "2026-12-16"},  # pas de raison
+                              {"mecanisme": mecanisme, "hors_notation": RAISON, "verifie_le": "2026-12-16",
+                               "sauts": []},  # champ en trop
+                              {"mecanisme": mecanisme, "hors_notation": {"fr": "x"}, "verifie_le": "2026-12-16"}):
+            with self.assertRaises(n.ErreurNotes, msg=saisie_projet):
+                self.hors_notation(self.sans_slug, saisie_projet)
+
+    def test_raison_refusee_si_rien_ne_manque(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        saisie["projets"]["uniswap"]["hors_notation"] = RAISON
+        with self.assertRaises(n.ErreurNotes):
+            n.construire(resultats, retenus, saisie, fiches, reglages)
+        del saisie["projets"]["uniswap"]["hors_notation"]
+        saisie["projets"]["uniswap"]["statut"] = "hors_notation"  # champ inconnu : pas de statut choisi à la main
+        with self.assertRaises(n.ErreurNotes):
+            n.construire(resultats, retenus, saisie, fiches, reglages)
+
+    def test_motif_selon_la_donnee_qui_manque(self):
+        def revenu_incomplet(p, reglage):
+            p["defillama"]["uniswap"]["Revenue"]["365j"]["jours_manquants"] = 3
+
+        def reverse_incomplet(p, reglage):
+            p["retenu"]["manque"] = "Holders Revenue incomplet sur 365 j"
+
+        def circulation_absente(p, reglage):
+            p["coingecko"].update(circulation_debut=None, facteur_dilution=n.pilote.NC)
+
+        def tout_manque(p, reglage):
+            reverse_incomplet(p, reglage)
+            circulation_absente(p, reglage)
+
+        for changer, motif in ((revenu_incomplet, "revenus"), (reverse_incomplet, "montants_reverses"),
+                               (circulation_absente, "circulation"), (tout_manque, "montants_reverses")):
+            self.assertEqual(self.hors_notation(changer)["motif"], motif, changer.__name__)
+
+    def test_erreur_de_saisie_jamais_masquee(self):
+        def erreur(p, reglage):
+            self.sans_slug(p, reglage)
+            p["retenu"]["erreur"] = "exclusion à retirer du Holders Revenue non chiffrée sur 30 j"
+        with self.assertRaises(n.ErreurNotes):
+            self.hors_notation(erreur)
+
+    def test_token_de_moins_d_un_an(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        p = resultats["projets"]["uniswap"]
+        p["coingecko"].update(premier_jour="2026-04-01", circulation_premier_jour=p["coingecko"]["circulation_fin"] * 0.8)
+        reglages["uniswap"]["lancement"] = {"date": "2026-03-31", "source": SOURCE}
+        with self.assertRaises(n.ErreurNotes):  # réglage ajouté sans relancer le pilote
+            n.construire(resultats, retenus, saisie, fiches, reglages)
+        p["circulation_retenue"] = n.pilote.circulation_retenue(reglages["uniswap"], p["coingecko"], resultats["date_fin"])
+        p["score_E21"] = n.pilote.score(p["taux_retenu_365j"], p["circulation_retenue"]["facteur_dilution"])
+        note = n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"]["uniswap"]
+        self.assertEqual(note["jeunesse"], {"lancement": "2026-03-31", "depuis": "2026-04-01", "jours": 256})
+        self.assertEqual((note["statut"], note["circulation"]["date_debut"]), ("en_verification", "2026-04-01"))
+        self.assertAlmostEqual(note["facteur_dilution"], 0.8)
+        self.assertIn(SOURCE, [s["url"] for s in note["sources"]])
+
+    def test_programme_commence_pendant_la_periode(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        retenus["uniswap"]["debut_programme"] = {"date": "2026-05-10", "source": SOURCE}
+        p = resultats["projets"]["uniswap"]
+        p["retenu"]["regle"] = retenus["uniswap"]
+        p["retenu"]["debut_programme"] = "2026-05-10"
+        note = n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"]["uniswap"]
+        self.assertEqual(note["debut_programme"], "2026-05-10")
+        self.assertIn(SOURCE, [s["url"] for s in note["sources"]])
+
+    def test_format_des_nouveaux_champs(self):
+        bon = n.generer()
+        objet = copy.deepcopy(bon)
+        objet["notes"]["extended"] = self.hors_notation(self.sans_slug)
+        n.valider(objet)
+        for modifier in (lambda o: o["notes"]["extended"].update(score=50),
+                         lambda o: o["notes"]["extended"].update(motif_detail=None),
+                         lambda o: o["notes"]["extended"].update(taux={"365j": 1, "90j": 1, "30j": 1}),
+                         lambda o: o["notes"]["extended"].update(motif="autre"),
+                         lambda o: o["notes"]["uniswap"].update(motif="sauts"),
+                         lambda o: o["notes"]["uniswap"].update(motif_detail=RAISON),
+                         lambda o: o["notes"]["uniswap"].update(champ="x"),
+                         lambda o: o["notes"]["pump-fun"].update(motif=None),
+                         lambda o: o["notes"]["uniswap"].update(debut_programme="2020-01-01"),
+                         lambda o: o["notes"]["uniswap"].update(jeunesse={"lancement": "2026-03-31", "depuis": "2026-04-01",
+                                                                          "jours": 256})):  # depuis ≠ début de la circulation
+            essai = copy.deepcopy(objet)
+            modifier(essai)
+            with self.assertRaises(n.ErreurNotes):
+                n.valider(essai)
 
 
 if __name__ == "__main__":

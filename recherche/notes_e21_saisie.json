@@ -1,5 +1,5 @@
 {
-  "a_propos": "Saisie à la main pour la grille E2.1 : source de la circulation, sauts expliqués ou non, textes bilingues, sources et date de vérification de chaque projet. Les montants et les calculs viennent de pilote_v3_resultats.json. Lancer python recherche/notes_e21.py pour régénérer notes_e21.json.",
+  "a_propos": "Saisie à la main pour la grille E2.1 : source de la circulation, sauts expliqués ou non, textes bilingues, sources et date de vérification de chaque projet. Les montants et les calculs viennent de pilote_v3_resultats.json. Quand une donnée manque d'après le pilote (revenus, montant reversé ou circulation), le projet est « Hors notation » : la saisie ne garde que mecanisme, hors_notation (la raison, {fr, en}), sources et verifie_le. Lancer python recherche/notes_e21.py pour régénérer notes_e21.json.",
   "publie": false,
   "projets": {
     "hyperliquid": {
