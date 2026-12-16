@@ -16,12 +16,17 @@ L'API ne donne que la valeur du jour ; chaque morceau est reconstitué avec ses 
   total staké, donc l'émission du jour est proportionnelle à 1 ÷ taux. Le taux est mesuré sur
   l'équipe : récompenses de délégation ÷ HYPE réellement délégués ce jour-là (delegatorHistory),
   ramené au taux avant commission avec la commission de chaque validateur (validatorSummaries).
+  La commission ne change pas ce que verse la réserve : la réserve verse le même taux sur tous
+  les HYPE stakés et chaque validateur prend sa commission sur la part de ses délégateurs. Elle
+  sert seulement à retrouver ce que la réserve a versé à partir de ce que l'équipe a reçu
+  (exemple : 97 HYPE reçus chez un validateur à 3 % = 100 HYPE versés par la réserve).
   Contrôles : le stake délégué reconstitué doit égaler celui de l'API aujourd'hui, et le modèle,
   calé sur le total staké d'aujourd'hui, doit retrouver le total réellement émis (à 3 % près).
-  Bornes : l'API ne donne que les commissions d'aujourd'hui. On refait le calcul avec les deux
-  cas extrêmes : commissions nulles dans la fenêtre et au plus haut (la plus haute commission
-  des validateurs de l'équipe aujourd'hui) en dehors, ce qui met le plus d'émissions possible
-  dans la fenêtre, puis l'inverse ;
+  Bornes : l'API ne donne que les commissions d'aujourd'hui, on ne sait donc pas exactement
+  comment lire les récompenses passées. On refait le calcul avec les deux lectures extrêmes :
+  commissions nulles dans la fenêtre et au plus haut (la plus haute commission des validateurs
+  de l'équipe aujourd'hui) en dehors, ce qui donne l'estimation la plus haute des émissions de
+  la fenêtre, puis l'inverse ;
 - offre totale : les burns ne sont pas publiés jour par jour. Ils ne font que baisser la
   circulation ; on compte donc la variation de circulation SANS les burns de la période, ce qui
   est le cas le moins favorable au projet.
@@ -238,9 +243,9 @@ def emis_entre(jours, debut, fin):
 
 def emissions_fenetre(jours, total_emis, debut, fin, commission_max):
     """(modèle, minimum, maximum) des émissions entre debut et fin. Les commissions passées des
-    validateurs sont inconnues : les bornes prennent les deux cas extrêmes, commissions nulles
-    dans la fenêtre et à commission_max en dehors (le plus d'émissions dans la fenêtre), puis
-    l'inverse."""
+    validateurs sont inconnues : les bornes prennent les deux lectures extrêmes des récompenses
+    de l'équipe, commissions nulles dans la fenêtre et à commission_max en dehors (estimation la
+    plus haute des émissions de la fenêtre), puis l'inverse."""
     def cas(dedans, dehors):
         return lambda t, c: dedans if debut <= t - JOUR_MS / 2 <= fin else dehors
 
