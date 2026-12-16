@@ -7,8 +7,10 @@
   "notes": {
     "hyperliquid": {
       "statut": "note",
+      "motif": null,
       "score": 100,
       "fourchette": null,
+      "motif_detail": null,
       "taux": {
         "365j": 1.0,
         "90j": 1.0,
@@ -27,6 +29,8 @@
       },
       "exclu_usd": 0.0,
       "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
       "mecanisme": {
         "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
         "en": "Platform fees fund the Assistance Fund, which buys back HYPE. These HYPE stay on a system address with no private key (0xfefe…fefe); in December 2025, validators voted to treat them as burned (85% in favour). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
@@ -106,11 +110,13 @@
     },
     "pump-fun": {
       "statut": "hors_notation",
+      "motif": "sauts",
       "score": null,
       "fourchette": [
         48.89999974764781,
         56.80344280287032
       ],
+      "motif_detail": null,
       "taux": {
         "365j": 0.5680344280287032,
         "90j": 0.45611689641748415,
@@ -132,6 +138,8 @@
         "fr": "Le burn du 28/04/2026 (environ 370 M$) comprend aussi des PUMP rachetés de juillet au 13/12/2025, payés par des revenus antérieurs à la période : cette part est exclue du score ; son montant exact reste à calculer.",
         "en": "The 28 Apr 2026 burn (about $370M) also includes PUMP bought back from July to 13 Dec 2025, paid for by revenue earned before the period: that part is excluded from the score; its exact amount is still to be calculated."
       },
+      "debut_programme": null,
+      "jeunesse": null,
       "mecanisme": {
         "fr": "Pump.fun rachète des PUMP avec une partie de ses revenus. Jusqu'au 28/04/2026, les PUMP rachetés étaient gardés, puis ils ont tous été brûlés ce jour-là ; depuis, 50 % du revenu net servent à racheter et brûler automatiquement, pendant un an. Un rachat gardé puis brûlé compte à sa date d'achat. Compté : le Holders Revenue de DefiLlama.",
         "en": "Pump.fun buys back PUMP with part of its revenue. Until 28 Apr 2026 the bought-back PUMP were held, then all burned that day; since then 50% of net revenue automatically buys back and burns, for one year. A buyback held and later burned counts on its purchase date. Counted: DefiLlama's Holders Revenue."
@@ -256,8 +264,10 @@
     },
     "uniswap": {
       "statut": "en_verification",
+      "motif": null,
       "score": 98.98097069034381,
       "fourchette": null,
+      "motif_detail": null,
       "taux": {
         "365j": 1.0,
         "90j": 1.0,
@@ -279,6 +289,8 @@
         "fr": "Burn unique de 100 M UNI de la trésorerie le 27/12/2025 (environ 596 M$ à ce moment), décidé par vote comme compensation rétroactive : il n'est pas payé par les revenus de la période.",
         "en": "One-off burn of 100M UNI from the treasury on 27 Dec 2025 (about $596M at the time), approved by vote as a retroactive compensation: it is not paid for by the period's revenue."
       },
+      "debut_programme": null,
+      "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le vote « UNIfication » de décembre 2025, une part des frais des pools est envoyée au TokenJar ; pour retirer ces frais, il faut brûler des UNI via le Firepit (adresse 0x…dEaD). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
         "en": "Since the \"UNIfication\" vote of December 2025, part of the pool fees is sent to the TokenJar; withdrawing those fees requires burning UNI through the Firepit (address 0x…dEaD). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
@@ -337,8 +349,10 @@
     },
     "meteora": {
       "statut": "en_verification",
+      "motif": null,
       "score": 2.8931747005880517,
       "fourchette": null,
+      "motif_detail": null,
       "taux": {
         "365j": 0.034159681621981346,
         "90j": 0.14179320792107153,
@@ -360,6 +374,8 @@
         "fr": "Rachats de MET financés par la Dynamic Bonding Curve (16/12/2025 : 1 456 544 $ ; 31/03/2026 : 940 043 $ ; 14/05/2026 : 50 456 $) : comptés par DefiLlama en Holders Revenue, mais gardés dans le portefeuille de rachat, sans burn démontré.",
         "en": "MET buybacks funded by the Dynamic Bonding Curve (16 Dec 2025: $1,456,544; 31 Mar 2026: $940,043; 14 May 2026: $50,456): counted by DefiLlama as Holders Revenue, but kept in the buyback wallet with no proven burn."
       },
+      "debut_programme": null,
+      "jeunesse": null,
       "mecanisme": {
         "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés dans le portefeuille de rachat ne sont pas comptés.",
         "en": "Meteora pays a share of fees in USDC to MET stakers and referrers (Referral Staking), counted on the day it is claimed. Counted: DefiLlama's Holders Revenue for Meteora DLMM; MET buybacks kept in the buyback wallet are not counted."
@@ -507,8 +523,10 @@
     },
     "thorchain": {
       "statut": "note",
+      "motif": null,
       "score": 10.270815450918509,
       "fourchette": null,
+      "motif_detail": null,
       "taux": {
         "365j": 0.10270815450918509,
         "90j": 0.031048492950919267,
@@ -530,6 +548,8 @@
         "fr": "Burns qui ne viennent pas des revenus, exclus du score : environ 64,9 M RUNE brûlés dans la Réserve avec la mise à jour v3.17.0, vers le 01/05/2026 (ADR-023, RUNE qui n'avaient jamais circulé), et environ 5,89 M RUNE brûlés le 09/06/2026 (ADR-028, absorption de la perte du piratage). Valeur en dollars à calculer.",
         "en": "Burns that do not come from revenue, excluded from the score: about 64.9M RUNE burned in the Reserve with the v3.17.0 upgrade, around 1 May 2026 (ADR-023, RUNE that had never circulated), and about 5.89M RUNE burned on 9 Jun 2026 (ADR-028, absorbing the hack loss). Dollar value still to be calculated."
       },
+      "debut_programme": null,
+      "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais de swap est brûlée en RUNE : 5 % jusqu'au 11/09/2026, 1 % depuis le 12/09/2026. Compté : le Holders Revenue de DefiLlama (THORChain DEX). La part des frais versée aux stakers de TCY, un autre token, n'est pas comptée pour RUNE.",
         "en": "A share of swap fees is burned as RUNE: 5% until 11 Sep 2026, 1% since 12 Sep 2026. Counted: DefiLlama's Holders Revenue (THORChain DEX). The share of fees paid to TCY stakers, another token, is not counted for RUNE."

@@ -55,7 +55,7 @@ class TestPilote(unittest.TestCase):
         anomalies = []
         points = {fin: 4, fin - 2 * p.JOUR: 0, fin - 3 * p.JOUR: 7}
         self.assertEqual(p.fenetre(points, fin, 3, "HR", anomalies),
-                         {"somme": 4, "jours_manquants": 1})
+                         {"somme": 4, "jours_manquants": 1, "premier_jour": "2026-01-01"})
         self.assertEqual(len(anomalies), 1)
         self.assertIsNone(p.fenetre({}, fin, 1, "HR", anomalies)["somme"])
 
@@ -241,7 +241,8 @@ class TestPiloteGeneralise(unittest.TestCase):
         incomplet = dict(hr, **{"30j": {"somme": 20000, "jours_manquants": 3}})
         r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, incomplet, fin)
         self.assertEqual((r["retenu_365j"], r["retenu_30j"]), (365000, None))
-        self.assertIn("incomplet", r["erreur"])
+        self.assertIn("incomplet", r["manque"])  # donnée manquante, pas une erreur de saisie
+        self.assertNotIn("erreur", r)
         # chaque montant est fini mais leur somme déborde (nombres à virgule ou entiers) : pas d'infini
         for grand in (1e308, 10 ** 308):
             for dedans in (False, True):
@@ -367,7 +368,7 @@ class TestPiloteGeneralise(unittest.TestCase):
         anomalies = []
         with patch("pilote_v3.obtenir", return_value=reponse):
             mesures_llama = p.llama("x", fin, anomalies)
-        self.assertEqual(mesures_llama["Revenue"]["30j"], {"somme": 5, "jours_manquants": 29})
+        self.assertEqual(mesures_llama["Revenue"]["30j"], {"somme": 5, "jours_manquants": 29, "premier_jour": "2026-12-30"})
         p.texte_json(mesures_llama)  # l'écriture ne peut plus échouer sur une valeur non finie
 
     def test_telechargement_enregistre_avant_le_calcul(self):
@@ -417,3 +418,154 @@ class TestPiloteGeneralise(unittest.TestCase):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
         self.assertTrue(p.a_jour(liste, p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)),
                         "lancer python recherche/pilote_v3.py --recalculer")
+
+
+SOURCE = "https://example.org/annonce-officielle"
+
+
+def hr_programme(fin, lance, trou=0, premier=None):
+    """Holders Revenue d'un programme commencé le jour `lance` : rien avant, 10 $ par jour ensuite,
+    `trou` jours sans donnée en plus après le début."""
+    resultat = {}
+    for n in p.DUREES:
+        debut = fin - (n - 1) * p.JOUR
+        avant = max(0, (lance - debut).days)
+        resultat[f"{n}j"] = {"somme": 10 * (n - avant - trou), "jours_manquants": avant + trou,
+                             "premier_jour": premier or str(max(debut, lance))}
+    return resultat
+
+
+class TestStatutsEtRegles(unittest.TestCase):
+    """Tokens de moins d'un an, programme commencé pendant la période, données manquantes (16/12/2026)."""
+
+    def test_lancement_dans_les_reglages(self):
+        fiches = {"fiches": [fiche("a")]}
+        bon = {"defillama": "sa", "lancement": {"date": "2026-03-31", "source": SOURCE}}
+        self.assertEqual(p.projets_a_calculer(fiches, {"projets": {"a": bon}})[0][2], bon)
+        for lancement in ({"date": "31/03/2026", "source": SOURCE}, {"date": "2026-03-31"},
+                          {"date": "2026-03-31", "source": "http://example.org"},
+                          {"date": "2026-03-31", "source": "https://"}, {"date": "2026-03-31", "source": "https://a b"},
+                          {"date": "2026-03-31", "source": SOURCE, "note": "x"}, "2026-03-31", None):
+            with self.assertRaises(ValueError, msg=lancement):
+                p.projets_a_calculer(fiches, {"projets": {"a": dict(bon, lancement=lancement)}})
+        with self.assertRaises(ValueError):  # pas encore prévu avec une circulation reconstituée
+            p.projets_a_calculer(fiches, {"projets": {"a": dict(bon, reconstitution="a.json")}})
+
+    def test_debut_programme_dans_la_regle(self):
+        liste = [("a", fiche("a"), {"defillama": "sa"})]
+        regle = {"regle": "holders_revenue", "exclusions": [],
+                 "debut_programme": {"date": "2026-05-10", "source": SOURCE}}
+        self.assertEqual(p.verifier_retenus({"projets": {"a": regle}}, liste)["a"], regle)
+        exclusion = {"date": "2026-05-09", "montant": 5, "dans_holders_revenue": True, "raison": "x"}
+        mauvais = [dict(regle, debut_programme={"date": "2026-05-10"}),
+                   dict(regle, debut_programme="2026-05-10"),
+                   dict(regle, exclusions=[exclusion]),  # comptée par DefiLlama avant le début : impossible
+                   {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 1, "retenu_90j": 1,
+                    "retenu_30j": 1, "exclu_365j": 0, "debut_programme": regle["debut_programme"]}]
+        for r in mauvais:
+            with self.assertRaises(ValueError, msg=r):
+                p.verifier_retenus({"projets": {"a": r}}, liste)
+        # exclusion hors Holders Revenue avant le début : permise (affichée à part)
+        p.verifier_retenus({"projets": {"a": dict(regle, exclusions=[dict(exclusion, dans_holders_revenue=False)])}}, liste)
+
+    def test_programme_commence_pendant_la_periode(self):
+        fin, lance = date(2026, 12, 15), date(2026, 10, 1)  # dans les 365 j et les 90 j, pas dans les 30 j
+        regle = {"regle": "holders_revenue", "exclusions": [],
+                 "debut_programme": {"date": str(lance), "source": SOURCE}}
+        r = p.retenu_calcule(regle, hr_programme(fin, lance), fin)
+        jours = (fin - lance).days + 1  # 76 jours de programme
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"]), (10 * jours, 10 * jours, 300))
+        self.assertEqual(r["debut_programme"], "2026-10-01")
+        self.assertNotIn("erreur", r)
+        self.assertNotIn("manque", r)
+        # sans date de début : les jours sans donnée sont une donnée manquante
+        r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, hr_programme(fin, lance), fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_30j"]), (None, 300))
+        self.assertIn("incomplet", r["manque"])
+        # un jour sans donnée après le début : donnée manquante
+        r = p.retenu_calcule(regle, hr_programme(fin, lance, trou=1), fin)
+        self.assertIsNone(r["retenu_365j"])
+        self.assertIn("après le début du programme", r["manque"])
+        self.assertNotIn("erreur", r)
+        # date qui ne correspond pas au premier jour de DefiLlama : erreur de saisie
+        r = p.retenu_calcule(dict(regle, debut_programme={"date": "2026-09-30", "source": SOURCE}),
+                             hr_programme(fin, lance), fin)
+        self.assertIn("différent du premier jour", r["erreur"])
+        # DefiLlama a des données dès le début de la période : la date déclarée ne correspond pas
+        complet = {f"{n}j": {"somme": 10 * n, "jours_manquants": 0, "premier_jour": str(fin - (n - 1) * p.JOUR)}
+                   for n in p.DUREES}
+        self.assertIn("différent du premier jour", p.retenu_calcule(regle, complet, fin)["erreur"])
+        # données téléchargées avant ce changement (sans premier_jour) : à retélécharger
+        ancien = {k: {c: v for c, v in d.items() if c != "premier_jour"} for k, d in hr_programme(fin, lance).items()}
+        self.assertIn("relancer", p.retenu_calcule(regle, ancien, fin)["erreur"])
+        # programme commencé avant la période : sans effet, la période doit être complète
+        avant = dict(regle, debut_programme={"date": "2025-01-01", "source": SOURCE})
+        r = p.retenu_calcule(avant, complet, fin)
+        self.assertEqual(r["retenu_365j"], 3650)
+        self.assertNotIn("debut_programme", r)
+
+    def test_circulation_depuis_le_premier_jour(self):
+        fin = date(2026, 12, 15)
+        for decalage in (0, 3, 4):
+            jours = [date(2026, 3, 31) + (decalage + i) * p.JOUR for i in range(3)] + [fin]
+            ts = [(j - date(1970, 1, 1)).days * 86400000 for j in jours]
+            with patch("pilote_v3.obtenir", return_value={"prices": [(t, 1) for t in ts],
+                                                         "market_caps": list(zip(ts, (100, 110, 120, 125)))}):
+                c = p.circulation("jeune", fin, [])
+            self.assertEqual((c["date_debut_utilisee"], c["premier_jour"], c["circulation_premier_jour"]),
+                             ("introuvable", str(jours[0]), 100))
+            reglage = {"defillama": "x", "lancement": {"date": "2026-03-31", "source": SOURCE}}
+            r = p.circulation_retenue(reglage, c, str(fin))
+            if decalage <= 3:
+                self.assertEqual((r["lancement"], r["date_debut"], r["debut"], r["facteur_dilution"]),
+                                 ("2026-03-31", str(jours[0]), 100, 0.8))
+                self.assertNotIn("manque", r)
+            else:  # CoinGecko commence plus de 3 jours après le lancement
+                self.assertEqual(r["facteur_dilution"], p.NC)
+                self.assertIn("plus de 3 jours", r["manque"])
+            # sans date de lancement : début introuvable, donnée manquante
+            r = p.circulation_retenue({"defillama": "x"}, c, str(fin))
+            self.assertEqual(r["facteur_dilution"], p.NC)
+            self.assertIn("introuvable", r["manque"])
+
+    def test_date_de_lancement_controlee(self):
+        fin = "2026-12-15"
+        jeune = dict(COINGECKO, date_debut_utilisee="introuvable", circulation_debut=None, facteur_dilution=p.NC,
+                     premier_jour="2026-04-01", circulation_premier_jour=100.0)
+
+        def retenue(date_lancement, c=jeune):
+            return p.circulation_retenue({"defillama": "x", "lancement": {"date": date_lancement, "source": SOURCE}},
+                                         c, fin)
+
+        self.assertIn("avant la date de lancement", retenue("2026-04-02")["erreur"])  # données avant le lancement
+        sans_champ = {k: v for k, v in jeune.items() if k not in ("premier_jour", "circulation_premier_jour")}
+        self.assertIn("relancer", retenue("2026-04-01", sans_champ)["erreur"])  # téléchargé avant ce changement
+        self.assertIn("aucune circulation", retenue("2026-04-01", dict(jeune, premier_jour=None))["manque"])
+        self.assertIn("absente le", retenue("2026-04-01", dict(jeune, circulation_fin=None))["manque"])
+        # token de plus d'un an : la date de lancement est sans effet
+        r = p.circulation_retenue({"defillama": "x", "lancement": {"date": "2025-12-15", "source": SOURCE}},
+                                  COINGECKO, fin)
+        self.assertEqual(r, p.circulation_retenue({"defillama": "x"}, COINGECKO, fin))
+        self.assertNotIn("lancement", r)
+
+    def test_rapport_avec_les_nouveaux_cas(self):
+        fin, lance = date(2026, 12, 15), date(2026, 10, 1)
+        jeune = dict(COINGECKO, date_debut_utilisee="introuvable", circulation_debut=None, facteur_dilution=p.NC,
+                     premier_jour="2026-04-01", circulation_premier_jour=100.0)
+        mes = mesures(100, 50, 200)
+        mes["HoldersRevenue"] = hr_programme(fin, lance)
+        liste = [("a", fiche("a"), {"defillama": "sa", "lancement": {"date": "2026-04-01", "source": SOURCE}}),
+                 ("b", fiche("b"), {"defillama": "sb"})]
+        donnees = {"a": {"defillama": {"sa": mes}, "coingecko": jeune},
+                   "b": {"defillama": {"sb": mesures(100, 50, 200)},
+                         "coingecko": dict(COINGECKO, circulation_debut=None, facteur_dilution=p.NC)}}
+        regle = {"regle": "holders_revenue", "exclusions": [], "debut_programme": {"date": str(lance), "source": SOURCE}}
+        rapport = p.rapport_complet(donnees, liste, {"a": regle, "b": {"regle": "holders_revenue", "exclusions": []}},
+                                    fin, "t", None, [])
+        self.assertEqual(rapport["projets"]["a"]["score_E21"], 80)  # taux plafonné à 100 % × facteur 0,8
+        self.assertEqual(rapport["projets"]["b"]["score_E21"], p.NC)
+        texte = p.markdown(rapport)
+        for morceau in ("Token lancé le 2026-04-01", "Début du programme — 2026-10-01",
+                        "B / circulation retenue — donnée manquante"):
+            self.assertIn(morceau, texte)
+        p.texte_json(rapport)

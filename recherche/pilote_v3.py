@@ -3,16 +3,24 @@
 Entrées :
 - fiches.json : projets du site (identifiant, nom, identifiant CoinGecko, note v2) ;
 - recherche/pilote_v3_projets.json : réglages de chaque fiche (slug DefiLlama, slugs calculés pour
-  comparaison, circulation reconstituée), une entrée obligatoire par fiche ;
+  comparaison, circulation reconstituée, date de lancement d'un token de moins d'un an), une entrée
+  obligatoire par fiche ;
 - recherche/pilote_v3_retenu.json : règle du montant retenu de chaque fiche (Holders Revenue de
-  DefiLlama moins des exclusions datées, ou montants écrits à la main pour une fenêtre) ; le pilote
-  calcule le montant sur chaque période, fiche sans règle = « à compléter » ;
+  DefiLlama moins des exclusions datées, avec la date de début du programme s'il a commencé pendant la
+  période, ou montants écrits à la main pour une fenêtre) ; le pilote calcule le montant sur chaque
+  période, fiche sans règle = « à compléter » ;
 - les fichiers de circulation reconstituée nommés dans les réglages (ex. circulation_hyperliquid.json).
 
 Formules (grille E2.1) : taux = montant ÷ revenus de la période ; facteur de dilution = circulation du
 début ÷ circulation de la fin, au plus 1 ; note = taux (au plus 100 %) × 100 × facteur. Circulation :
 série CoinGecko, ou circulation reconstituée si les réglages en nomment une (CoinGecko reste alors un
 contrôle). Fenêtre : 365 jours finissant la veille du téléchargement (UTC).
+Token lancé pendant la fenêtre (date de lancement sourcée dans les réglages) : la circulation du début
+est celle de son premier jour chez CoinGecko. Programme commencé pendant la fenêtre (date de début
+sourcée dans la règle) : les jours sans Holders Revenue avant cette date comptent pour 0.
+Donnée manquante (circulation introuvable, Holders Revenue incomplet) : champ « manque » ; saisie
+incohérente : champ « erreur ». notes_e21.py met le projet « Hors notation » dans le premier cas et
+s'arrête dans le second.
 
 Usage :
   python recherche/pilote_v3.py               télécharge les données de toutes les fiches, puis calcule
@@ -45,12 +53,14 @@ NC = "non calculable"
 ATTENTE = "à compléter"
 JOUR = timedelta(days=1)
 TOLERANCE = 1e-9
-REGLAGES = {"defillama", "comparaison", "reconstitution", "note"}
+REGLAGES = {"defillama", "comparaison", "reconstitution", "lancement", "note"}
 VIDE = {"regle": None, "retenu_365j": None, "retenu_90j": None, "retenu_30j": None, "exclu_365j": None}
 REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
 EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
+DATE_SOURCEE = {"date", "source"}  # lancement (pilote_v3_projets.json), debut_programme (pilote_v3_retenu.json)
 RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilote_v3_projets.json et pilote_v3_retenu.json
+TOLERANCE_DEBUT = 3  # jours : la circulation du début peut être prise jusqu'à 3 jours après le premier jour voulu
 
 
 def nombre(v):
@@ -86,6 +96,14 @@ def date_valide(v):
         return False
 
 
+def date_sourcee(v):
+    """{"date": "AAAA-MM-JJ", "source": "https://…"} : date de lancement d'un token ou de début d'un
+    programme, avec le lien de la source officielle qui la confirme."""
+    return (isinstance(v, dict) and set(v) == DATE_SOURCEE and date_valide(v["date"])
+            and isinstance(v["source"], str) and v["source"].startswith("https://")
+            and len(v["source"]) > len("https://") and not any(c.isspace() for c in v["source"]))
+
+
 def dilution(debut, fin):
     if not debut or not fin:
         return NC
@@ -110,12 +128,15 @@ def score(ratio, facteur):
 
 
 def fenetre(points, fin, duree, label, anomalies):
+    """Somme d'une période de `duree` jours finissant à `fin`, nombre de jours sans donnée et premier
+    jour qui a une donnée (pour vérifier la date de début d'un programme)."""
     valeurs = [points.get(fin - i * JOUR) for i in range(duree)]
     manque = valeurs.count(None)
     if manque:
         anomalies.append(f"{label} ({duree} j) — {manque} j sans donnée")
     total = sum(v for v in valeurs if v is not None) if manque < duree else None
-    return {"somme": total, "jours_manquants": manque}
+    premier = next((fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i] is not None), None)
+    return {"somme": total, "jours_manquants": manque, "premier_jour": str(premier) if premier else None}
 
 
 def obtenir(url, label, anomalies, gecko=False):
@@ -185,15 +206,17 @@ def circulation(ident, fin, anomalies):
     debut = fin - 365 * JOUR
     offre = {j: caps[j] / p for j, p in prix.items()
              if debut <= j <= fin and p > 0 and caps.get(j, 0) > 0}
-    debut = next((debut + i * JOUR for i in range(4) if debut + i * JOUR in offre), None)
+    debut = next((debut + i * JOUR for i in range(TOLERANCE_DEBUT + 1) if debut + i * JOUR in offre), None)
     if debut is None:
         anomalies.append(f"{label} — circulation initiale introuvable jusqu’à J+3")
     if fin not in offre:
         anomalies.append(f"{label} — circulation absente le {fin}")
     brutes = alertes(offre)
     sauts, derives = evenements(brutes)
+    premier = min(offre) if offre else None  # premier jour de la série (token lancé pendant la fenêtre)
     return {"url": url, "circulation_debut": offre.get(debut),
             "date_debut_utilisee": str(debut) if debut else "introuvable",
+            "premier_jour": str(premier) if premier else None, "circulation_premier_jour": offre.get(premier),
             "alertes": brutes, "evenements": sauts, "derives_lentes": derives,
             "circulation_fin": offre.get(fin), "jours_manquants": 366 - len(offre),
             "facteur_dilution": dilution(offre.get(debut), offre.get(fin))}
@@ -263,7 +286,7 @@ def calculs(mesures, retenu, facteur):
 
 def mesures_absentes():
     """Mesures d'un projet sans slug DefiLlama : aucun jour de donnée, donc taux non calculables."""
-    return {m: {f"{n}j": {"somme": None, "jours_manquants": n} for n in DUREES} for m in MESURES}
+    return {m: {f"{n}j": {"somme": None, "jours_manquants": n, "premier_jour": None} for n in DUREES} for m in MESURES}
 
 
 def projets_a_calculer(fiches, reglages):
@@ -291,6 +314,10 @@ def projets_a_calculer(fiches, reglages):
         if fichier is not None and not (isinstance(fichier, str) and fichier.endswith(".json")
                                         and Path(fichier).name == fichier):
             erreurs.append("reconstitution : nom d'un fichier .json de recherche/ attendu")
+        if "lancement" in r and not date_sourcee(r["lancement"]):
+            erreurs.append("lancement : {date (AAAA-MM-JJ), source (lien https officiel)} attendu")
+        if "lancement" in r and fichier is not None:
+            erreurs.append("lancement avec une circulation reconstituée : pas encore prévu")
         if erreurs:
             raise ValueError(f"pilote_v3_projets.json / {ident} : {' ; '.join(erreurs)}")
     return [(i, par_id[i], projets[i]) for i in projets]
@@ -301,9 +328,10 @@ def verifier_retenus(retenus, liste):
     20 minutes) pour qu'une faute de saisie n'arrête pas le calcul après coup. Seulement des fiches
     connues (une faute dans un identifiant laisserait sinon la fiche « à compléter » sans prévenir).
     Par fiche : regle = holders_revenue avec exclusions [{date, montant (positif ou null = à
-    chiffrer), dans_holders_revenue (vrai ou faux), raison}], ou regle = manuel avec date_fin et
-    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Champs libres : statut,
-    sources. Renvoie les règles par fiche."""
+    chiffrer), dans_holders_revenue (vrai ou faux), raison}] et, si le programme a commencé pendant la
+    période, debut_programme {date, source} (aucune exclusion comptée dans le Holders Revenue avant
+    cette date) ; ou regle = manuel avec date_fin et retenu_365j, retenu_90j, retenu_30j, exclu_365j
+    (positifs ou null). Champs libres : statut, sources. Renvoie les règles par fiche."""
     projets = retenus.get("projets") if isinstance(retenus, dict) else None
     if not isinstance(projets, dict) or set(retenus) - RACINE_REGLAGES:
         raise ValueError("pilote_v3_retenu.json : un objet avec seulement « a_propos » et « projets » (la règle "
@@ -320,16 +348,48 @@ def verifier_retenus(retenus, liste):
             if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
                 raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
         else:
-            permis = {"regle", "exclusions", "statut", "sources"}
+            permis = {"regle", "exclusions", "debut_programme", "statut", "sources"}
             exclusions = r.get("exclusions")
             if not isinstance(exclusions, list) or not all(
                     isinstance(e, dict) and set(e) == EXCLUSION and date_valide(e["date"])
                     and montant_ou_null(e["montant"]) and isinstance(e["dans_holders_revenue"], bool)
                     and isinstance(e["raison"], str) and e["raison"].strip() for e in exclusions):
                 raise ValueError(f"{ou} : exclusions = liste de {{{', '.join(sorted(EXCLUSION))}}} attendue")
+            if "debut_programme" in r:
+                if not date_sourcee(r["debut_programme"]):
+                    raise ValueError(f"{ou} : debut_programme = {{date (AAAA-MM-JJ), source (lien https officiel)}} attendu")
+                avant = [e["date"] for e in exclusions
+                         if e["dans_holders_revenue"] and e["date"] < r["debut_programme"]["date"]]
+                if avant:
+                    raise ValueError(f"{ou} : exclusions comptées dans le Holders Revenue avant le début du "
+                                     f"programme ({', '.join(avant)}) : impossible, DefiLlama n'a pas de donnée avant")
         if set(r) - permis:
             raise ValueError(f"{ou} : champs inconnus {sorted(set(r) - permis)}")
     return projets
+
+
+def periode_complete(periode, n, fin, lance, erreurs, manques):
+    """Vrai si le Holders Revenue de la période de n jours est utilisable. Programme commencé dans la
+    période (lance, date officielle) : DefiLlama doit commencer exactement ce jour-là (sinon erreur de
+    saisie) et ne manquer aucun jour ensuite (sinon donnée manquante) ; les jours d'avant comptent pour 0.
+    Sans début de programme dans la période, chaque jour sans donnée est une donnée manquante."""
+    debut = fin - (n - 1) * JOUR
+    if lance is None or not debut < lance <= fin:
+        if periode["jours_manquants"] or periode["somme"] is None:
+            manques.append(f"Holders Revenue incomplet sur {n} j")
+            return False
+        return True
+    if "premier_jour" not in periode:
+        erreurs.append(f"début du programme : données DefiLlama téléchargées avant sa prise en charge (sur {n} j), "
+                       "relancer python recherche/pilote_v3.py")
+    elif periode["premier_jour"] != lance.isoformat():
+        erreurs.append(f"début du programme ({lance}) différent du premier jour de Holders Revenue chez DefiLlama "
+                       f"({periode['premier_jour'] or 'aucun'}) sur {n} j")
+    elif periode["jours_manquants"] != (lance - debut).days:
+        manques.append(f"Holders Revenue : jours sans donnée après le début du programme ({lance}) sur {n} j")
+    else:
+        return True
+    return False
 
 
 def retenu_calcule(regle, hr, fin):
@@ -337,12 +397,16 @@ def retenu_calcule(regle, hr, fin):
     - holders_revenue : Holders Revenue de DefiLlama de la période, moins les exclusions datées dans
       la période que DefiLlama a comptées dans ce Holders Revenue (dans_holders_revenue). Le montant
       exclu affiché à part (exclu_365j) = toutes les exclusions datées dans les 365 jours, comptées
-      ou non par DefiLlama (null si l'une n'est pas encore chiffrée) ;
+      ou non par DefiLlama (null si l'une n'est pas encore chiffrée). Programme commencé pendant la
+      période (debut_programme) : les jours sans donnée avant son début comptent pour 0, voir
+      periode_complete() ; sa date est alors recopiée (debut_programme) ;
     - manuel : montants écrits à la main, valables seulement pour la fenêtre qui finit à date_fin.
-    Sans règle, ou si le calcul est impossible (Holders Revenue incomplet, exclusion à retirer non
-    chiffrée, exclusions plus grandes que le Holders Revenue, somme des exclusions qui déborde), le
-    montant reste vide (« à compléter ») et l'erreur est notée. Montants en dollars, en nombres à
-    virgule comme les anciennes saisies ; aucun résultat infini n'est possible."""
+    Sans règle, le montant reste vide (« à compléter »). Si le calcul est impossible, le montant reste
+    vide et la raison est notée : « manque » pour une donnée manquante (Holders Revenue incomplet),
+    « erreur » pour une saisie à corriger (exclusion à retirer non chiffrée, exclusions plus grandes
+    que le Holders Revenue, somme des exclusions qui déborde, début du programme qui ne correspond pas
+    aux données). Montants en dollars, en nombres à virgule comme les anciennes saisies ; aucun
+    résultat infini n'est possible."""
     resultat = dict(VIDE, regle=regle)
     if regle is None:
         return resultat
@@ -360,9 +424,13 @@ def retenu_calcule(regle, hr, fin):
         """Somme des montants, ou None si l'un n'est pas chiffré."""
         return None if any(e["montant"] is None for e in exclusions) else sum(e["montant"] for e in exclusions)
 
+    programme = regle.get("debut_programme")
+    lance = date.fromisoformat(programme["date"]) if programme else None
     annee = dans(365)
     resultat["exclusions_365j"] = annee
-    erreurs = []
+    if lance and fin - 364 * JOUR < lance <= fin:
+        resultat["debut_programme"] = lance.isoformat()
+    erreurs, manques = [], []
     exclu = total(annee)
     if exclu is not None and fini(exclu):
         resultat["exclu_365j"] = float(exclu)
@@ -371,9 +439,9 @@ def retenu_calcule(regle, hr, fin):
     for n in DUREES:
         periode = hr[f"{n}j"]
         retire = total([e for e in dans(n) if e["dans_holders_revenue"]])
-        if periode["jours_manquants"] or periode["somme"] is None:
-            erreurs.append(f"Holders Revenue incomplet sur {n} j")
-        elif retire is None:
+        if not periode_complete(periode, n, fin, lance, erreurs, manques):
+            continue
+        if retire is None:
             erreurs.append(f"exclusion à retirer du Holders Revenue non chiffrée sur {n} j")
         elif not fini(retire) or periode["somme"] < retire:
             erreurs.append(f"exclusions plus grandes que le Holders Revenue sur {n} j")
@@ -381,6 +449,8 @@ def retenu_calcule(regle, hr, fin):
             resultat[f"retenu_{n}j"] = float(periode["somme"] - retire)
     if erreurs:
         resultat["erreur"] = " ; ".join(erreurs)
+    if manques:
+        resultat["manque"] = " ; ".join(manques)
     return resultat
 
 
@@ -443,15 +513,55 @@ def lire_reconstitution(fichier, date_debut, date_fin):
     return {k: r[k] for k in ("date_debut", "date_fin", "debut", "fin", "facteur_dilution", "facteur_dilution_prudent")}
 
 
+def depuis_lancement(lance, c, date_fin):
+    """Circulation d'un token lancé pendant la fenêtre (date officielle `lance`) : celle de son premier
+    jour chez CoinGecko, qui doit tomber entre le lancement et 3 jours après. Des données avant le
+    lancement contredisent la date déclarée (erreur) ; une série qui commence plus tard, ou qui manque
+    le dernier jour, est une donnée manquante."""
+    retenue = {"serie": "coingecko", "lancement": lance.isoformat(), "date_debut": None, "debut": None,
+               "fin": c["circulation_fin"], "facteur_dilution": NC, "facteur_dilution_prudent": None}
+    if "premier_jour" not in c:
+        return dict(retenue, erreur="date de lancement : données CoinGecko téléchargées avant sa prise en charge, "
+                                    "relancer python recherche/pilote_v3.py")
+    premier = date.fromisoformat(c["premier_jour"]) if c["premier_jour"] else None
+    manques = []
+    if premier is None:
+        manques.append("aucune circulation CoinGecko sur la période")
+    elif premier < lance:
+        return dict(retenue, erreur=f"CoinGecko a une circulation dès le {premier}, avant la date de lancement "
+                                    f"déclarée ({lance}) : date à corriger")
+    elif premier > lance + TOLERANCE_DEBUT * JOUR:
+        manques.append(f"première circulation CoinGecko le {premier}, plus de {TOLERANCE_DEBUT} jours après "
+                       f"le lancement ({lance})")
+    if c["circulation_fin"] is None:
+        manques.append(f"circulation CoinGecko absente le {date_fin}")
+    if manques:
+        return dict(retenue, manque=" ; ".join(manques))
+    return dict(retenue, date_debut=str(premier), debut=c["circulation_premier_jour"],
+                facteur_dilution=dilution(c["circulation_premier_jour"], c["circulation_fin"]))
+
+
 def circulation_retenue(reglage, c, date_fin):
-    """Circulation qui sert au facteur de dilution : série CoinGecko par défaut, ou circulation
+    """Circulation qui sert au facteur de dilution : série CoinGecko par défaut (depuis le premier jour
+    du token s'il a été lancé pendant la fenêtre, voir depuis_lancement()), ou circulation
     reconstituée nommée dans les réglages. Un fichier absent ou incohérent n'arrête pas le pilote
-    (le téléchargement serait perdu) : l'erreur est notée et la note devient non calculable."""
+    (le téléchargement serait perdu) : l'erreur est notée et la note devient non calculable. Une
+    circulation CoinGecko introuvable au début ou à la fin est notée comme donnée manquante (manque)."""
     fichier = reglage.get("reconstitution")
     if not fichier:
-        return {"serie": "coingecko", "date_debut": c["date_debut_utilisee"], "debut": c["circulation_debut"],
-                "fin": c["circulation_fin"], "facteur_dilution": c["facteur_dilution"],
-                "facteur_dilution_prudent": None}
+        lancement = reglage.get("lancement")
+        lance = date.fromisoformat(lancement["date"]) if lancement else None
+        if lance and lance > date.fromisoformat(date_fin) - 365 * JOUR:
+            return depuis_lancement(lance, c, date_fin)
+        retenue = {"serie": "coingecko", "date_debut": c["date_debut_utilisee"], "debut": c["circulation_debut"],
+                   "fin": c["circulation_fin"], "facteur_dilution": c["facteur_dilution"],
+                   "facteur_dilution_prudent": None}
+        manques = []
+        if c["circulation_debut"] is None:
+            manques.append(f"circulation CoinGecko introuvable au début de la période (jusqu'à {TOLERANCE_DEBUT} jours après)")
+        if c["circulation_fin"] is None:
+            manques.append(f"circulation CoinGecko absente le {date_fin}")
+        return dict(retenue, manque=" ; ".join(manques)) if manques else retenue
     try:
         r = lire_reconstitution(fichier, c["date_debut_utilisee"], date_fin)
     except (OSError, ValueError) as erreur:
@@ -552,6 +662,11 @@ def lignes_retenu(retenu):
         lignes = ["", f"Montant retenu — écrit à la main pour la fenêtre finissant le {regle['date_fin']}"]
     else:
         lignes = ["", "Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient"]
+        if "debut_programme" in regle:
+            effet = ("jours sans donnée avant cette date comptés pour 0" if retenu.get("debut_programme")
+                     else "avant la période, sans effet")
+            lignes.extend(["", f"Début du programme — {regle['debut_programme']['date']} ({effet}) · "
+                               f"source : {regle['debut_programme']['source']}"])
         if regle["exclusions"]:
             lignes.append("")
         for e in regle["exclusions"]:
@@ -560,6 +675,8 @@ def lignes_retenu(retenu):
             lignes.append(f"- {e['date']} — {afficher(e['montant'])} $ ({effet} ; {dedans}) : {e['raison']}")
     if retenu.get("erreur"):
         lignes.extend(["", f"Montant retenu — erreur : {retenu['erreur']}"])
+    if retenu.get("manque"):
+        lignes.extend(["", f"Montant retenu — donnée manquante : {retenu['manque']}"])
     return lignes
 
 
@@ -571,12 +688,20 @@ def markdown(rapport):
         lignes.extend([f"## {p['nom']}", "",
                        f"Circulation CoinGecko ({c['date_debut_utilisee']}) — {afficher(c['circulation_debut'])} → "
                        f"{afficher(c['circulation_fin'])} · Dilution — {facteur_txt(c['facteur_dilution'])}"])
+        if r.get("lancement"):
+            lignes.append(f"\nToken lancé le {r['lancement']} : circulation retenue depuis son premier jour chez "
+                          f"CoinGecko ({r['date_debut'] or '—'}) — {afficher(r['debut'])} → {afficher(r['fin'])} · "
+                          f"Dilution — {facteur_txt(r['facteur_dilution'])}")
         if r["serie"] != "coingecko" and "erreur" in r:
             lignes.append(f"\nCirculation retenue ({r['serie']}) — erreur : {r['erreur']}")
         elif r["serie"] != "coingecko":
             lignes.append(f"\nCirculation retenue ({r['serie']}, {r['date_debut']}) — {afficher(r['debut'])} → "
                           f"{afficher(r['fin'])} · Dilution — {facteur_txt(r['facteur_dilution'])} (prudent — "
                           f"{facteur_txt(r['facteur_dilution_prudent'])}) · CoinGecko sert de contrôle")
+        elif "erreur" in r:
+            lignes.append(f"\nCirculation retenue — erreur : {r['erreur']}")
+        if "manque" in r:
+            lignes.append(f"\nCirculation retenue — donnée manquante : {r['manque']}")
         if not p["defillama"]:
             lignes.extend(["", "Pas de slug DefiLlama : revenus non calculables.", ""])
             continue
@@ -631,8 +756,12 @@ def markdown(rapport):
     for p in rapport["projets"].values():
         if "erreur" in p["circulation_retenue"]:
             lignes.append(f"- {p['nom']} / circulation retenue — {p['circulation_retenue']['erreur']}")
+        if "manque" in p["circulation_retenue"]:
+            lignes.append(f"- {p['nom']} / circulation retenue — donnée manquante : {p['circulation_retenue']['manque']}")
         if p["retenu"].get("erreur"):
             lignes.append(f"- {p['nom']} / montant retenu — {p['retenu']['erreur']}")
+        if p["retenu"].get("manque"):
+            lignes.append(f"- {p['nom']} / montant retenu — donnée manquante : {p['retenu']['manque']}")
     if rapport["non_telecharges"]:
         lignes.append("- Pas de données téléchargées valables pour les réglages actuels (lancer python "
                       f"recherche/pilote_v3.py) — {', '.join(rapport['non_telecharges'])}")
