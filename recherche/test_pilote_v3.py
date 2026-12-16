@@ -1,4 +1,6 @@
+import io
 import unittest
+from contextlib import redirect_stdout
 from datetime import date
 from unittest.mock import patch
 
@@ -40,8 +42,8 @@ class TestPilote(unittest.TestCase):
         self.assertEqual(p.score(p.taux(150, 100), 0.8), 80)
 
     def test_revenu_nul_ou_absent(self):
-        for revenu in (0, None):
-            self.assertEqual(p.taux(5, revenu), "non calculable")
+        for revenu in (0, None, 1e-320):  # 1e-320 : la division déborde (infini)
+            self.assertEqual(p.taux(5e10, revenu), "non calculable")
 
     def test_retenu_absent(self):
         self.assertEqual(p.score(p.taux(None, 100, True), 1), "à compléter")
@@ -169,6 +171,8 @@ class TestPiloteGeneralise(unittest.TestCase):
             {"a": dict(bon, retenu_90j=-1)},
             {"a": dict(bon, retenu_30j="12")},
             {"a": dict(bon, exclu_365j=float("nan"))},
+            {"a": dict(bon, retenu_365j=float("inf"))},
+            {"a": dict(bon, retenu_90j=10 ** 400)},  # trop grand pour un nombre à virgule
             {"a": {k: v for k, v in bon.items() if k != "exclu_365j"}},
             {"a": [10, 2.5, None, 0]},
             [bon],
@@ -249,11 +253,40 @@ class TestPiloteGeneralise(unittest.TestCase):
         llama.side_effect = faux_llama
         liste = [(i, fiche(i), {"defillama": f"s{i}"}) for i in ("a", "b", "c")]
         anomalies = []
-        donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
+        with redirect_stdout(io.StringIO()):  # progression du téléchargement
+            donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
         self.assertEqual(list(donnees), ["a", "c"])
         self.assertTrue(any(a.startswith("b — téléchargement interrompu") for a in anomalies))
         rapport = p.rapport_complet(donnees, liste, {}, date(2026, 12, 31), "t", None, anomalies)
         self.assertEqual(rapport["non_telecharges"], ["b"])
+        self.assertEqual(list(rapport["projets"]), ["a", "c"])  # aucune note calculée pour b
+
+    @patch("pilote_v3.time.sleep")
+    @patch("pilote_v3.llama", return_value=mesures(100, 50, 200))
+    def test_valeur_non_finie_restee_ecarte_la_fiche(self, _, __):
+        liste = [(i, fiche(i), {"defillama": f"s{i}"}) for i in ("a", "b")]
+        circulations = {"gecko-a": COINGECKO, "gecko-b": dict(COINGECKO, circulation_fin=float("inf"))}
+        anomalies = []
+        with patch("pilote_v3.circulation", side_effect=lambda ident, fin, anomalies: circulations[ident]), \
+                redirect_stdout(io.StringIO()):
+            donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
+        self.assertEqual(list(donnees), ["a"])
+        self.assertTrue(any(a.startswith("b — téléchargement interrompu") and "non finie" in a for a in anomalies))
+        p.texte_json(p.rapport_complet(donnees, liste, {}, date(2026, 12, 31), "t", None, anomalies))
+
+    def test_valeurs_non_finies_comptees_comme_jours_sans_donnee(self):
+        un_jour = 86400
+        self.assertEqual(p.serie([(0, 1.5), (un_jour, float("nan")), (2 * un_jour, float("inf")),
+                                  (3 * un_jour, "12"), (4 * un_jour, None), (5 * un_jour, True)]),
+                         {date(1970, 1, 1): 1.5})
+        fin = date(2026, 12, 31)
+        secondes = (fin - date(1970, 1, 1)).days * un_jour
+        reponse = {"totalDataChart": [[secondes, float("nan")], [secondes - un_jour, 5]]}
+        anomalies = []
+        with patch("pilote_v3.obtenir", return_value=reponse):
+            mesures_llama = p.llama("x", fin, anomalies)
+        self.assertEqual(mesures_llama["Revenue"]["30j"], {"somme": 5, "jours_manquants": 29})
+        p.texte_json(mesures_llama)  # l'écriture ne peut plus échouer sur une valeur non finie
 
     @patch("pilote_v3.urlopen", side_effect=AssertionError("aucun appel réseau attendu"))
     def test_recalcul_sans_reseau(self, _):
