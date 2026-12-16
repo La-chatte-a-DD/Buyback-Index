@@ -361,6 +361,35 @@ class TestStatutsEtRegles(unittest.TestCase):
         self.assertAlmostEqual(note["facteur_dilution"], 0.8)
         self.assertIn(SOURCE, [s["url"] for s in note["sources"]])
 
+    def test_debut_de_circulation_choisi(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        p = resultats["projets"]["uniswap"]
+        raison = {"fr": "Premier chiffre fiable.", "en": "First reliable figure."}
+        reglages["uniswap"]["debut_circulation"] = {"date": "2026-04-02", "source": SOURCE, "raison": raison}
+        p["coingecko"]["circulation_jour"] = {"date": "2026-04-02", "valeur": p["coingecko"]["circulation_fin"] * 0.9}
+        p["coingecko"]["evenements"].append({"date": "2026-04-02", "jours": 1, "avant": 1.0, "apres": 2.0})  # sans effet
+        p["circulation_retenue"] = n.pilote.circulation_retenue(reglages["uniswap"], p["coingecko"], resultats["date_fin"])
+        p["score_E21"] = n.pilote.score(p["taux_retenu_365j"], p["circulation_retenue"]["facteur_dilution"])
+        note = n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"]["uniswap"]
+        self.assertEqual(note["circulation"]["debut_choisi"], {"date": "2026-04-02", "raison": raison, "source": SOURCE})
+        self.assertEqual(note["circulation"]["date_debut"], "2026-04-02")
+        self.assertAlmostEqual(note["facteur_dilution"], 0.9)
+        self.assertIn(SOURCE, [s["url"] for s in note["sources"]])
+        # un saut après la date choisie doit toujours être déclaré
+        p["coingecko"]["evenements"].append({"date": "2026-04-03", "jours": 1, "avant": 1.0, "apres": 2.0})
+        with self.assertRaises(n.ErreurNotes):
+            n.construire(resultats, retenus, saisie, fiches, reglages)
+        # fichier : date différente du début de la circulation, ou raison absente → refusé
+        bon = n.generer()
+        bon["notes"]["uniswap"] = note
+        n.valider(bon)
+        for modifier in (lambda d: d.update(date="2026-04-03"), lambda d: d.update(raison=None),
+                         lambda d: d.update(source="javascript:x"), lambda d: d.update(x=1)):
+            essai = copy.deepcopy(bon)
+            modifier(essai["notes"]["uniswap"]["circulation"]["debut_choisi"])
+            with self.assertRaises(n.ErreurNotes):
+                n.valider(essai)
+
     def test_programme_commence_pendant_la_periode(self):
         resultats, retenus, saisie, fiches, reglages = donnees()
         retenus["uniswap"]["debut_programme"] = {"date": "2026-05-10", "source": SOURCE}

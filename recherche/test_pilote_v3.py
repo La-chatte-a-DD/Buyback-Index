@@ -351,7 +351,7 @@ class TestPiloteGeneralise(unittest.TestCase):
         liste = [(i, fiche(i), {"defillama": f"s{i}"}) for i in ("a", "b")]
         circulations = {"gecko-a": COINGECKO, "gecko-b": dict(COINGECKO, circulation_fin=float("inf"))}
         anomalies = []
-        with patch("pilote_v3.circulation", side_effect=lambda ident, fin, anomalies: circulations[ident]), \
+        with patch("pilote_v3.circulation", side_effect=lambda ident, fin, anomalies, jour=None: circulations[ident]), \
                 redirect_stdout(io.StringIO()):
             donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
         self.assertEqual(list(donnees), ["a"])
@@ -542,6 +542,42 @@ class TestStatutsEtRegles(unittest.TestCase):
         r = p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, hr(), fin)
         self.assertIsNone(r["retenu_365j"])
         self.assertIn("incomplet", r["manque"])
+
+    def test_debut_de_circulation_choisi(self):
+        # Cas edgeX : lancé le 31/03/2026, correction de CoinGecko le 02/04 (210 M → 350 M) :
+        # la circulation est mesurée à partir du 02/04, le badge garde la date de lancement.
+        fin = "2026-12-15"
+        choisi = {"date": "2026-04-02", "source": SOURCE, "raison": {"fr": "Premier chiffre fiable.", "en": "First reliable figure."}}
+        lancement = {"date": "2026-03-31", "source": SOURCE}
+        reglage = {"defillama": "s", "lancement": lancement, "debut_circulation": choisi}
+        c = dict(COINGECKO, circulation_fin=420.0, circulation_jour={"date": "2026-04-02", "valeur": 350.0})
+        r = p.circulation_retenue(reglage, c, fin)
+        self.assertEqual((r["date_debut"], r["debut"], r["lancement"], r["debut_circulation"]),
+                         ("2026-04-02", 350.0, "2026-03-31", "2026-04-02"))
+        self.assertAlmostEqual(r["facteur_dilution"], 350 / 420)
+        self.assertNotIn("erreur", r)
+        # sans lancement dans la fenêtre : pas de clé lancement
+        r = p.circulation_retenue({"defillama": "s", "debut_circulation": choisi}, c, fin)
+        self.assertNotIn("lancement", r)
+        # données téléchargées sans ce jour, ou pour un autre jour : à retélécharger
+        for autre in (COINGECKO, dict(c, circulation_jour={"date": "2026-04-03", "valeur": 351.0})):
+            self.assertIn("relancer", p.circulation_retenue(reglage, autre, fin)["erreur"])
+        # circulation absente ce jour-là : donnée manquante
+        r = p.circulation_retenue(reglage, dict(c, circulation_jour={"date": "2026-04-02", "valeur": None}), fin)
+        self.assertIn("absente le 2026-04-02", r["manque"])
+        # jour hors de la fenêtre : erreur de saisie
+        hors = dict(reglage, debut_circulation=dict(choisi, date="2025-12-16"), lancement=None)
+        del hors["lancement"]
+        self.assertIn("hors de la période", p.circulation_retenue(hors, c, fin)["erreur"])
+        # réglage contrôlé : raison bilingue, date après le lancement, pas avec une reconstitution
+        fiches = {"fiches": [{"id": "a", "gecko_id": "ga"}]}
+        p.projets_a_calculer(fiches, {"projets": {"a": reglage}})
+        for mauvais in (dict(reglage, debut_circulation=dict(choisi, raison="x")),
+                        dict(reglage, debut_circulation=dict(choisi, date="2026-03-31")),
+                        dict(reglage, debut_circulation={"date": "2026-04-02", "source": SOURCE}),
+                        {"defillama": "s", "reconstitution": "x.json", "debut_circulation": choisi}):
+            with self.assertRaises(ValueError, msg=mauvais):
+                p.projets_a_calculer(fiches, {"projets": {"a": mauvais}})
 
     def test_circulation_depuis_le_premier_jour(self):
         fin = date(2026, 12, 15)

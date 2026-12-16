@@ -16,7 +16,10 @@ début ÷ circulation de la fin, au plus 1 ; note = taux (au plus 100 %) × 100 
 série CoinGecko, ou circulation reconstituée si les réglages en nomment une (CoinGecko reste alors un
 contrôle). Fenêtre : 365 jours finissant la veille du téléchargement (UTC).
 Token lancé pendant la fenêtre (date de lancement sourcée dans les réglages) : la circulation du début
-est celle de son premier jour chez CoinGecko. Programme commencé pendant la fenêtre (date de début
+est celle de son premier jour chez CoinGecko. Début de mesure choisi (debut_circulation : date, raison
+bilingue et source dans les réglages, ex. edgeX : premier chiffre fiable après une correction de
+CoinGecko) : la circulation du début est celle de ce jour-là, le badge garde la date de lancement.
+Programme commencé pendant la fenêtre (date de début
 sourcée dans la règle) : les jours sans Holders Revenue avant cette date comptent pour 0.
 Donnée manquante (circulation introuvable, Holders Revenue incomplet) : champ « manque » ; saisie
 incohérente : champ « erreur ». notes_e21.py met le projet « Hors notation » dans le premier cas et
@@ -53,7 +56,7 @@ NC = "non calculable"
 ATTENTE = "à compléter"
 JOUR = timedelta(days=1)
 TOLERANCE = 1e-9
-REGLAGES = {"defillama", "comparaison", "reconstitution", "lancement", "note"}
+REGLAGES = {"defillama", "comparaison", "reconstitution", "lancement", "debut_circulation", "note"}
 VIDE = {"regle": None, "retenu_365j": None, "retenu_90j": None, "retenu_30j": None, "exclu_365j": None}
 REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
@@ -103,6 +106,19 @@ def date_sourcee(v):
     return (isinstance(v, dict) and set(v) == DATE_SOURCEE and date_valide(v["date"])
             and isinstance(v["source"], str) and v["source"].startswith("https://")
             and len(v["source"]) > len("https://") and not any(c.isspace() for c in v["source"]))
+
+
+def texte_bilingue(v):
+    return (isinstance(v, dict) and set(v) == {"fr", "en"}
+            and all(isinstance(v[k], str) and v[k].strip() for k in ("fr", "en")))
+
+
+def debut_circulation_valide(v, lancement):
+    """{"date", "source", "raison": {fr, en}} : jour à partir duquel la circulation est mesurée (premier
+    chiffre fiable), forcément après le lancement s'il y en a un."""
+    return (isinstance(v, dict) and set(v) == DATE_SOURCEE | {"raison"}
+            and date_sourcee({k: v[k] for k in DATE_SOURCEE}) and texte_bilingue(v["raison"])
+            and (not date_sourcee(lancement) or v["date"] > lancement["date"]))
 
 
 def lien_https(v):
@@ -229,7 +245,7 @@ def url_coingecko(ident):
             "?vs_currency=usd&days=365&interval=daily")
 
 
-def circulation(ident, fin, anomalies):
+def circulation(ident, fin, anomalies, jour=None):
     url = url_coingecko(ident)
     label = f"{ident} / CoinGecko"
     data = obtenir(url, label, anomalies, gecko=True)
@@ -251,7 +267,8 @@ def circulation(ident, fin, anomalies):
             "premier_jour": str(premier) if premier else None, "circulation_premier_jour": offre.get(premier),
             "alertes": brutes, "evenements": sauts, "derives_lentes": derives,
             "circulation_fin": offre.get(fin), "jours_manquants": 366 - len(offre),
-            "facteur_dilution": dilution(offre.get(debut), offre.get(fin))}
+            "facteur_dilution": dilution(offre.get(debut), offre.get(fin)),
+            **({"circulation_jour": {"date": str(jour), "valeur": offre.get(jour)}} if jour else {})}
 
 
 def alertes(offre):
@@ -350,6 +367,11 @@ def projets_a_calculer(fiches, reglages):
             erreurs.append("lancement : {date (AAAA-MM-JJ), source (lien https officiel)} attendu")
         if "lancement" in r and fichier is not None:
             erreurs.append("lancement avec une circulation reconstituée : pas encore prévu")
+        if "debut_circulation" in r and not debut_circulation_valide(r["debut_circulation"], r.get("lancement")):
+            erreurs.append("debut_circulation : {date (AAAA-MM-JJ, après le lancement), source (lien https), "
+                           "raison {fr, en}} attendu")
+        if "debut_circulation" in r and fichier is not None:
+            erreurs.append("debut_circulation avec une circulation reconstituée : pas prévu")
         if erreurs:
             raise ValueError(f"pilote_v3_projets.json / {ident} : {' ; '.join(erreurs)}")
     return [(i, par_id[i], projets[i]) for i in projets]
@@ -566,7 +588,9 @@ def telecharger(liste, fin, anomalies, journaliers=frozenset()):
                        for rang_slug, slug in enumerate(slugs(reglage))}
             if rang:
                 time.sleep(6)
-            projet = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies)}
+            choisi = reglage.get("debut_circulation")
+            jour = date.fromisoformat(choisi["date"]) if choisi else None
+            projet = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies, jour)}
             if not tout_fini(projet):
                 raise ValueError("valeur non finie (NaN ou infini) dans les données reçues")
             donnees[ident] = projet
@@ -636,6 +660,32 @@ def depuis_lancement(lance, c, date_fin):
                 facteur_dilution=dilution(c["circulation_premier_jour"], c["circulation_fin"]))
 
 
+def depuis_debut_choisi(jour, lance, c, date_fin):
+    """Circulation mesurée à partir d'un jour choisi (debut_circulation, sourcé) : celle de ce jour-là
+    chez CoinGecko. Le jour doit tomber dans la fenêtre ; une circulation absente ce jour-là ou le dernier
+    jour est une donnée manquante."""
+    fin = date.fromisoformat(date_fin)
+    retenue = {"serie": "coingecko", "debut_circulation": jour, "date_debut": None, "debut": None,
+               "fin": c["circulation_fin"], "facteur_dilution": NC, "facteur_dilution_prudent": None}
+    if lance and lance > fin - 365 * JOUR:
+        retenue = {"serie": "coingecko", "lancement": lance.isoformat(), **{k: v for k, v in retenue.items() if k != "serie"}}
+    if not fin - 364 * JOUR < date.fromisoformat(jour) <= fin:
+        return dict(retenue, erreur=f"debut_circulation ({jour}) hors de la période (après le premier jour, "
+                                    f"au plus tard le {date_fin})")
+    lu = c.get("circulation_jour")
+    if not lu or lu.get("date") != jour:
+        return dict(retenue, erreur="debut_circulation : données CoinGecko téléchargées sans ce jour, "
+                                    "relancer python recherche/pilote_v3.py")
+    manques = []
+    if lu["valeur"] is None:
+        manques.append(f"circulation CoinGecko absente le {jour} (début de mesure choisi)")
+    if c["circulation_fin"] is None:
+        manques.append(f"circulation CoinGecko absente le {date_fin}")
+    if manques:
+        return dict(retenue, manque=" ; ".join(manques))
+    return dict(retenue, date_debut=jour, debut=lu["valeur"], facteur_dilution=dilution(lu["valeur"], c["circulation_fin"]))
+
+
 def circulation_retenue(reglage, c, date_fin):
     """Circulation qui sert au facteur de dilution : série CoinGecko par défaut (depuis le premier jour
     du token s'il a été lancé pendant la fenêtre, voir depuis_lancement()), ou circulation
@@ -646,6 +696,8 @@ def circulation_retenue(reglage, c, date_fin):
     if not fichier:
         lancement = reglage.get("lancement")
         lance = date.fromisoformat(lancement["date"]) if lancement else None
+        if reglage.get("debut_circulation"):
+            return depuis_debut_choisi(reglage["debut_circulation"]["date"], lance, c, date_fin)
         if lance and lance > date.fromisoformat(date_fin) - 365 * JOUR:
             return depuis_lancement(lance, c, date_fin)
         retenue = {"serie": "coingecko", "date_debut": c["date_debut_utilisee"], "debut": c["circulation_debut"],
@@ -791,7 +843,10 @@ def markdown(rapport):
         lignes.extend([f"## {p['nom']}", "",
                        f"Circulation CoinGecko ({c['date_debut_utilisee']}) — {afficher(c['circulation_debut'])} → "
                        f"{afficher(c['circulation_fin'])} · Dilution — {facteur_txt(c['facteur_dilution'])}"])
-        if r.get("lancement"):
+        if r.get("debut_circulation"):
+            lignes.append(f"\nCirculation mesurée à partir du {r['debut_circulation']} (début choisi, voir réglages) — "
+                          f"{afficher(r['debut'])} → {afficher(r['fin'])} · Dilution — {facteur_txt(r['facteur_dilution'])}")
+        elif r.get("lancement"):
             lignes.append(f"\nToken lancé le {r['lancement']} : circulation retenue depuis son premier jour chez "
                           f"CoinGecko ({r['date_debut'] or '—'}) — {afficher(r['debut'])} → {afficher(r['fin'])} · "
                           f"Dilution — {facteur_txt(r['facteur_dilution'])}")
