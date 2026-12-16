@@ -376,7 +376,7 @@ const translations = {
     e21Review:"“Under review”: score calculated with CoinGecko's circulating supply until our own measurement is ready. The project is ranked.",
     e21Held:"“Buybacks held”: when nothing is counted over 365 days because the period's buybacks are kept (in a reserve, a treasury or a wallet) instead of being burned or distributed, the project shows this status instead of a score of 0. It is listed without a rank, below the scored projects and apart from “Not scored” (which means missing data). The profile shows the amount bought back and held over 365 days, and who can withdraw it. A project that holds only part of its buybacks keeps its score. Tokens burned later count on their purchase date, and the project then returns to the ranking.",
     e21Unscored:"“Not scored”: the project is shown without a rank when a piece of data needed for the score is missing (protocol revenue, amounts returned or circulating supply; the reason is given in the profile), or when the score depends on unexplained jumps in circulating supply. In that second case, we calculate the score without the unexplained rises, then without the unexplained drops; if the two differ (to a tenth of a point), we show the range, until a sourced explanation is found.",
-    e21Young:"Tokens less than a year old: the share of revenue is still measured over 365 days; dilution is measured from the token's first day, provided its launch date is confirmed by an official source. The “Less than a year” badge shows it.",
+    e21Young:"Tokens less than a year old: the share of revenue is still measured over 365 days; dilution is measured from the token's first day, provided its launch date is confirmed by an official source. The “Less than a year” badge shows it. If the first circulating supply figures are corrected afterwards (for example by CoinGecko a few days after launch), dilution is measured from the first reliable figure; the profile gives that date, the reason and the source.",
     e21Start:"Program started during the period: amounts returned count as 0 before it began, if the start date is confirmed by an official source and matches the first day of DefiLlama's data, or if DefiLlama shows 0 every day before that date. A day without data after DefiLlama's first day makes the project “Not scored”.",
     e21Data:"Revenue and amounts returned: DefiLlama (Revenue and Holders Revenue), checked against official documentation and on-chain data.",
     e21Title:"Score breakdown (E2.1 grid)", e21NotComputed:"This project has not yet been calculated with the E2.1 grid.",
@@ -393,6 +393,7 @@ const translations = {
     e21YoungLine:(from,days)=>"Less than a year old: history since "+from+" ("+days+" days). Dilution is measured from that first day.",
     e21ProgramStart:from=>"Program started on "+from+": the amount returned counts as 0 before that date.",
     e21HeldLine:amount=>"Bought back and held over 365 days (not counted in the score, included in the excluded amount): "+amount+".",
+    e21SupplyStart:from=>"Circulating supply measured from "+from+":", e21StartSource:"source",
     e21Custody:"Who can withdraw the held buybacks", e21CustodyContract:"Contract", e21CustodyWho:"Who can withdraw",
     e21CustodyDelay:"Delay before withdrawal", e21CustodyBypass:"Bypass role", e21CustodyLock:"Lock",
     e21CustodyChecked:"Checked on-chain on",
@@ -472,7 +473,7 @@ const translations = {
     e21Review:"« En vérification » : score calculé avec l'offre en circulation de CoinGecko, en attendant notre propre mesure. Le projet est classé.",
     e21Held:"« Rachats gardés » : quand rien n'est compté sur 365 jours parce que les rachats de la période sont gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués, le projet affiche ce statut au lieu d'une note de 0. Il est présenté sans rang, sous les projets notés et à part des « Hors notation » (qui signifie : donnée manquante). La fiche indique le montant racheté et gardé sur 365 jours, et qui peut le retirer. Un projet qui ne garde qu'une partie de ses rachats garde sa note. Des tokens brûlés plus tard comptent à leur date d'achat, et le projet revient alors dans le classement.",
     e21Unscored:"« Hors notation » : le projet est affiché sans rang quand une donnée nécessaire au score manque (revenus du protocole, montants reversés ou offre en circulation ; la raison est indiquée dans la fiche), ou quand le score dépend de sauts de l'offre en circulation qui ne sont pas expliqués. Dans ce second cas, on calcule le score sans les hausses non expliquées, puis sans les baisses non expliquées ; si les deux diffèrent (au dixième de point près), on affiche la fourchette, jusqu'à une explication sourcée.",
-    e21Young:"Token de moins d'un an : la part des revenus est quand même mesurée sur 365 jours ; la dilution est mesurée depuis le premier jour du token, à condition que sa date de lancement soit confirmée par une source officielle. Le badge « Moins d'un an » le signale.",
+    e21Young:"Token de moins d'un an : la part des revenus est quand même mesurée sur 365 jours ; la dilution est mesurée depuis le premier jour du token, à condition que sa date de lancement soit confirmée par une source officielle. Le badge « Moins d'un an » le signale. Si les premiers chiffres de l'offre en circulation sont corrigés ensuite (par exemple par CoinGecko quelques jours après le lancement), la dilution est mesurée à partir du premier chiffre fiable ; la fiche indique cette date, la raison et la source.",
     e21Start:"Programme lancé en cours de période : les montants reversés comptent pour 0 avant son début, si la date de début est confirmée par une source officielle et correspond au premier jour des données de DefiLlama, ou si DefiLlama affiche 0 chaque jour avant cette date. Un jour sans donnée après le premier jour de DefiLlama rend le projet « Hors notation ».",
     e21Data:"Revenus et montants reversés : DefiLlama (Revenue et Holders Revenue), contrôlés avec la documentation officielle et les données on-chain.",
     e21Title:"Détail du score (grille E2.1)", e21NotComputed:"Ce projet n'a pas encore été calculé avec la grille E2.1.",
@@ -489,6 +490,7 @@ const translations = {
     e21YoungLine:(from,days)=>"Moins d'un an : historique depuis le "+from+" ("+days+" jours). La dilution est mesurée depuis ce premier jour.",
     e21ProgramStart:from=>"Programme commencé le "+from+" : le montant reversé compte pour 0 avant cette date.",
     e21HeldLine:amount=>"Racheté et gardé sur 365 jours (non compté dans le score, inclus dans le montant exclu) : "+amount+".",
+    e21SupplyStart:from=>"Offre en circulation mesurée à partir du "+from+" :", e21StartSource:"source",
     e21Custody:"Qui peut retirer les rachats gardés", e21CustodyContract:"Contrat", e21CustodyWho:"Qui peut retirer",
     e21CustodyDelay:"Délai avant retrait", e21CustodyBypass:"Rôle de contournement", e21CustodyLock:"Verrou",
     e21CustodyChecked:"Vérifié on-chain le",
@@ -660,7 +662,10 @@ function validNotes(data){
     ["contrat","qui_peut_retirer","delai"].every(key=>text(g[key]))&&textOrNull(g.contournement)&&
     ["code","declaration","aucun"].includes(g.verrou)&&isDate(g.verifie_le)&&links(g.sources)&&g.sources.length>0));
   const supply=c=>!!c&&["outil","api_officielle","coingecko"].includes(c.source)&&isDate(c.date_debut)&&isDate(c.date_fin)&&
-    number(c.debut)&&c.debut>0&&number(c.fin)&&c.fin>0&&textOrNull(c.note)&&Array.isArray(c.sauts)&&c.sauts.every(jump)&&
+    number(c.debut)&&c.debut>0&&number(c.fin)&&c.fin>0&&textOrNull(c.note)&&
+    (c.debut_choisi===null||(!!c.debut_choisi&&typeof c.debut_choisi==="object"&&Object.keys(c.debut_choisi).length===3&&
+      c.debut_choisi.date===c.date_debut&&text(c.debut_choisi.raison)&&typeof c.debut_choisi.source==="string"&&
+      c.debut_choisi.source.startsWith("https://")&&!!urlFor(c.debut_choisi.source)))&&Array.isArray(c.sauts)&&c.sauts.every(jump)&&
     rule(c.regle_transition);
   if(data?.grille!=="E2.1"||typeof data.publie!=="boolean"||![data.maj,data.date_debut,data.date_fin].every(isDate)||
     !data.notes||typeof data.notes!=="object"||Array.isArray(data.notes))return false;
@@ -851,6 +856,8 @@ function e21Detail(f){
     '<p><strong>'+T.e21Factor+'</strong> · '+factorF(n.facteur_dilution)+'. '+
     T.e21SupplyLine(tokenAmount(c.debut,symbol),tokenAmount(c.fin,symbol),dayLabel(c.date_debut),dayLabel(c.date_fin),
       esc(T.supplySources[c.source]))+'</p>'+
+    (c.debut_choisi ? '<p>'+T.e21SupplyStart(dayLabel(c.debut_choisi.date,"long"))+' '+esc(txt(c.debut_choisi.raison))+
+      (urlFor(c.debut_choisi.source) ? ' (<a href="'+esc(urlFor(c.debut_choisi.source))+'">'+T.e21StartSource+'</a>)' : "")+'</p>' : "")+
     (n.jeunesse ? '<p>'+T.e21YoungLine(dayLabel(n.jeunesse.depuis,"long"),format(n.jeunesse.jours))+'</p>' : "")+
     (c.note ? '<p>'+esc(txt(c.note))+'</p>' : "")+'<p>'+T.e21Formula+'</p>'+
     (jumps ? '<h3>'+T.e21Jumps+'</h3><ul>'+jumps+'</ul>' : "")+

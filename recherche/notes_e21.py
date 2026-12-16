@@ -40,6 +40,10 @@ Règles appliquées (grille E2.1) :
   écrite alors que rien ne manque, ou une donnée manquante sans raison écrite, arrête le script ;
 - token lancé pendant la période (date sourcée dans pilote_v3_projets.json) : dilution mesurée depuis
   son premier jour (calculée par le pilote), champ jeunesse pour le badge « Moins d'un an » ;
+- début de mesure de la circulation choisi (debut_circulation dans pilote_v3_projets.json : date,
+  raison {fr, en}, source ; ex. premier chiffre fiable après une correction de CoinGecko) : dilution
+  mesurée depuis ce jour (calculée par le pilote), sauts de ce jour ou d'avant sans effet donc non
+  déclarés, raison et source affichées (circulation.debut_choisi) ;
 - programme commencé pendant la période (date sourcée dans pilote_v3_retenu.json, premier jour de DefiLlama ou précédée de jours à 0) : montant reversé
   compté 0 avant cette date (calculé par le pilote), date affichée (champ debut_programme) ;
 - rachats gardés (réserve, trésorerie…) : champ garde de la saisie, facultatif, recopié tel quel après
@@ -58,7 +62,8 @@ Format de notes_e21.json :
    "jeunesse" ({"lancement", "depuis", "jours"} ou null), "mecanisme" ({fr, en}),
    "garde" (null ou [{"adresse", "chaine", "lien", "contrat", "qui_peut_retirer", "delai" ({fr, en}),
      "contournement" ({fr, en} ou null), "verrou", "verifie_le", "sources"}]),
-   "circulation": {"source", "date_debut", "debut", "date_fin", "fin", "note", "sauts":
+   "circulation": {"source", "date_debut", "debut", "debut_choisi" (null ou {"date" = date_debut,
+     "raison" {fr, en}, "source"}), "date_fin", "fin", "note", "sauts":
      [{"dates", "variation", "explique", "texte", "sources"}], "regle_transition" (null, ou
      {"fin_sans_hausses" (null si l'offre serait nulle ou négative), "fin_sans_baisses",
       "score_sans_hausses", "score_sans_baisses"})},
@@ -300,7 +305,9 @@ def verifier_circulation(ident, p, source, sauts):
     c = p["circulation_retenue"]
     if c["serie"] == "coingecko":
         declares = {jour for s in sauts for jour in s["dates"]}
-        oublies = sorted(e["date"] for e in p["coingecko"]["evenements"] if e["date"] not in declares)
+        # Début de mesure choisi : les sauts de ce jour-là ou d'avant ne comptent pas dans la mesure.
+        avant = c["date_debut"] if c.get("debut_circulation") else ""
+        oublies = sorted(e["date"] for e in p["coingecko"]["evenements"] if e["date"] not in declares and e["date"] > avant)
         if oublies:
             raise ErreurNotes(f"{ident} : sauts de circulation CoinGecko non déclarés dans la saisie "
                               f"({', '.join(oublies)}) : les déclarer, expliqués ou non")
@@ -418,6 +425,13 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
                     "jours": (date.fromisoformat(date_fin) - date.fromisoformat(depuis)).days + 1}
         automatiques.append({"label": {"fr": "Date de lancement du token", "en": "Token launch date"},
                              "url": reglage["lancement"]["source"]})
+    debut_choisi = None
+    if retenue.get("debut_circulation"):
+        choisi = reglage["debut_circulation"]
+        debut_choisi = {"date": retenue["date_debut"], "raison": verifier_texte(choisi["raison"], f"{ident} / debut_circulation"),
+                        "source": choisi["source"]}
+        automatiques.append({"label": {"fr": "Début de la mesure de l'offre en circulation",
+                                       "en": "Start of the circulating supply measurement"}, "url": choisi["source"]})
     debut_programme = p["retenu"].get("debut_programme")
     if debut_programme:
         automatiques.append({"label": {"fr": "Date de début du programme", "en": "Program start date"},
@@ -443,6 +457,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
             "source": source,
             "date_debut": verifier_date(retenue["date_debut"], f"{ident} / circulation"),
             "debut": retenue["debut"],
+            "debut_choisi": debut_choisi,
             "date_fin": date_fin,
             "fin": retenue["fin"],
             "note": verifier_texte(saisie["circulation"].get("note"), f"{ident} / circulation", facultatif=True),
@@ -568,6 +583,9 @@ def valider(objet):
                and nombre(c.get("debut")) and c["debut"] > 0 and nombre(c.get("fin")) and c["fin"] > 0,
                f"{ou} : circulation")
         exiger(c.get("note") is None or texte(c["note"]), f"{ou} : note de circulation")
+        d = c.get("debut_choisi", False)
+        exiger(d is None or (isinstance(d, dict) and set(d) == {"date", "raison", "source"} and d["date"] == c["date_debut"]
+                             and texte(d["raison"]) and lien_valide(d["source"])), f"{ou} : début de mesure choisi")
         exiger(isinstance(c.get("sauts"), list), f"{ou} : sauts")
         for s in c["sauts"]:
             exiger(isinstance(s.get("dates"), list) and s["dates"] and all(est_date(j) for j in s["dates"])

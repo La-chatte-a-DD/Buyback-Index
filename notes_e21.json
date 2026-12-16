@@ -41,6 +41,7 @@
         "source": "api_officielle",
         "date_debut": "2025-12-14",
         "debut": 301272341.3526252,
+        "debut_choisi": null,
         "date_fin": "2026-12-12",
         "fin": 300665309.3268487,
         "note": {
@@ -152,6 +153,7 @@
         "source": "coingecko",
         "date_debut": "2025-12-14",
         "debut": 301028691943.0,
+        "debut_choisi": null,
         "date_fin": "2026-12-12",
         "fin": 349682334827.2019,
         "note": {
@@ -305,6 +307,7 @@
         "source": "coingecko",
         "date_debut": "2025-12-14",
         "debut": 599893866.0,
+        "debut_choisi": null,
         "date_fin": "2026-12-12",
         "fin": 606069895.875979,
         "note": {
@@ -392,6 +395,7 @@
         "source": "coingecko",
         "date_debut": "2025-12-14",
         "debut": 484913088.87810385,
+        "debut_choisi": null,
         "date_fin": "2026-12-12",
         "fin": 572536346.562161,
         "note": {
@@ -568,6 +572,7 @@
         "source": "api_officielle",
         "date_debut": "2025-12-14",
         "debut": 351172584.51523274,
+        "debut_choisi": null,
         "date_fin": "2026-12-12",
         "fin": 328653025.0,
         "note": {
