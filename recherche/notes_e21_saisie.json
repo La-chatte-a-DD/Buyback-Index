@@ -3,14 +3,12 @@
   "publie": false,
   "projets": {
     "hyperliquid": {
-      "pilote": "hyperliquid",
       "mecanisme": {
         "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
         "en": "Platform fees fund the Assistance Fund, which buys back HYPE. These HYPE stay on a system address with no private key (0xfefe…fefe); in December 2025, validators voted to treat them as burned (85% in favour). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
       },
       "circulation": {
         "source": "api_officielle",
-        "reconstitution": "circulation_hyperliquid.json",
         "note": {
           "fr": "Règle de l'API officielle d'Hyperliquid : offre totale − HYPE de l'équipe et de l'Assistance Fund − émissions futures. L'API ne donnant que la valeur du jour, la circulation du début est reconstituée avec ses autres données : équipe exacte (opérations, ventes et récompenses ; même solde que l'API aujourd'hui), Assistance Fund d'après sa valeur en dollars et le prix du HYPE, émissions futures d'après la genèse et le taux de récompense du staking. Les burns de la période ne sont pas comptés (cas le moins favorable) : la circulation a baissé d'environ 0,6 M HYPE, d'où un facteur de 1. Avec toutes les bornes les moins favorables, elle aurait monté d'au plus 0,09 M HYPE (0,03 %), ce qui donne la même note au dixième. CoinGecko compte environ 63 M HYPE de moins, car il retire aussi les adresses qui ont reçu 6 % et 0,3 % de l'offre à la genèse (Hyper Foundation et subventions) ; il ne sert que de contrôle.",
           "en": "Rule of Hyperliquid's official API: total supply − HYPE held by the team and the Assistance Fund − future emissions. As the API only gives today's value, the starting supply is rebuilt from its other data: team exact (transfers, sales and rewards; same balance as the API today), Assistance Fund from its dollar value and the HYPE price, future emissions from genesis and the staking reward rate. Burns during the period are left out (least favourable case): circulating supply fell by about 0.6M HYPE, hence a factor of 1. With all the least favourable bounds, it would have risen by at most 0.09M HYPE (0.03%), which gives the same score to one decimal. CoinGecko counts about 63M fewer HYPE, as it also removes the addresses that received 6% and 0.3% of the supply at genesis (Hyper Foundation and grants); it is only used as a check."
@@ -29,7 +27,6 @@
       "verifie_le": "2026-12-15"
     },
     "uniswap": {
-      "pilote": "uniswap",
       "mecanisme": {
         "fr": "Depuis le vote « UNIfication » de décembre 2025, une part des frais des pools est envoyée au TokenJar ; pour retirer ces frais, il faut brûler des UNI via le Firepit (adresse 0x…dEaD). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
         "en": "Since the \"UNIfication\" vote of December 2025, part of the pool fees is sent to the TokenJar; withdrawing those fees requires burning UNI through the Firepit (address 0x…dEaD). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
@@ -54,7 +51,6 @@
       "verifie_le": "2026-12-13"
     },
     "pump-fun": {
-      "pilote": "pump-fun",
       "mecanisme": {
         "fr": "Pump.fun rachète des PUMP avec une partie de ses revenus. Jusqu'au 28/04/2026, les PUMP rachetés étaient gardés, puis ils ont tous été brûlés ce jour-là ; depuis, 50 % du revenu net servent à racheter et brûler automatiquement, pendant un an. Un rachat gardé puis brûlé compte à sa date d'achat. Compté : le Holders Revenue de DefiLlama.",
         "en": "Pump.fun buys back PUMP with part of its revenue. Until 28 Apr 2026 the bought-back PUMP were held, then all burned that day; since then 50% of net revenue automatically buys back and burns, for one year. A buyback held and later burned counts on its purchase date. Counted: DefiLlama's Holders Revenue."
@@ -102,7 +98,6 @@
       "verifie_le": "2026-12-15"
     },
     "thorchain": {
-      "pilote": "thorchain",
       "mecanisme": {
         "fr": "Une part des frais de swap est brûlée en RUNE : 5 % jusqu'au 11/09/2026, 1 % depuis le 12/09/2026. Compté : le Holders Revenue de DefiLlama (THORChain DEX). La part des frais versée aux stakers de TCY, un autre token, n'est pas comptée pour RUNE.",
         "en": "A share of swap fees is burned as RUNE: 5% until 11 Sep 2026, 1% since 12 Sep 2026. Counted: DefiLlama's Holders Revenue (THORChain DEX). The share of fees paid to TCY stakers, another token, is not counted for RUNE."
@@ -154,7 +149,6 @@
       "verifie_le": "2026-12-15"
     },
     "meteora": {
-      "pilote": "meteora",
       "mecanisme": {
         "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés dans le portefeuille de rachat ne sont pas comptés.",
         "en": "Meteora pays a share of fees in USDC to MET stakers and referrers (Referral Staking), counted on the day it is claimed. Counted: DefiLlama's Holders Revenue for Meteora DLMM; MET buybacks kept in the buyback wallet are not counted."

@@ -1,11 +1,13 @@
 {
   "date_calcul": "2026-12-13T18:02:24.180828+00:00",
+  "date_recalcul": "2026-12-16T06:28:13.288942+00:00",
   "date_fin": "2026-12-12",
   "date_debut_circulation": "2025-12-12",
   "projets": {
     "hyperliquid": {
       "nom": "Hyperliquid",
       "slug": "hyperliquid",
+      "gecko_id": "hyperliquid",
       "score_v2": 95,
       "defillama": {
         "hyperliquid": {
@@ -337,6 +339,14 @@
         "jours_manquants": 2,
         "facteur_dilution": 1
       },
+      "circulation_retenue": {
+        "serie": "circulation_hyperliquid.json",
+        "date_debut": "2025-12-14",
+        "debut": 301272341.3526252,
+        "fin": 300665309.3268487,
+        "facteur_dilution": 1,
+        "facteur_dilution_prudent": 0.9997008836560409
+      },
       "retenu": {
         "retenu_365j": 721904233.0,
         "retenu_90j": 257549011.0,
@@ -364,6 +374,7 @@
     "uniswap": {
       "nom": "Uniswap",
       "slug": "uniswap",
+      "gecko_id": "uniswap",
       "score_v2": 76,
       "defillama": {
         "uniswap": {
@@ -428,6 +439,14 @@
         "jours_manquants": 2,
         "facteur_dilution": 0.9898097069034382
       },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-14",
+        "debut": 599893866.0,
+        "fin": 606069895.875979,
+        "facteur_dilution": 0.9898097069034382,
+        "facteur_dilution_prudent": null
+      },
       "retenu": {
         "retenu_365j": 71159833.0,
         "retenu_90j": 25492586.0,
@@ -454,8 +473,9 @@
       "score_E21": 98.98097069034381
     },
     "pump-fun": {
-      "nom": "Pump",
+      "nom": "Pump.fun",
       "slug": "pump",
+      "gecko_id": "pump-fun",
       "score_v2": 71,
       "defillama": {
         "pump": {
@@ -1248,6 +1268,14 @@
         "jours_manquants": 2,
         "facteur_dilution": 0.8608633092425316
       },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-14",
+        "debut": 301028691943.0,
+        "fin": 349682334827.2019,
+        "facteur_dilution": 0.8608633092425316,
+        "facteur_dilution_prudent": null
+      },
       "retenu": {
         "retenu_365j": 275069271.0,
         "retenu_90j": 66357311.0,
@@ -1273,8 +1301,9 @@
       "score_E21": 48.89999974764781
     },
     "thorchain": {
-      "nom": "THORChain DEX",
+      "nom": "THORChain",
       "slug": "thorchain-dex",
+      "gecko_id": "thorchain",
       "score_v2": 59,
       "defillama": {
         "thorchain-dex": {
@@ -1438,6 +1467,14 @@
         "jours_manquants": 2,
         "facteur_dilution": 1
       },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-14",
+        "debut": 351172584.51523274,
+        "fin": 328653025.0,
+        "facteur_dilution": 1,
+        "facteur_dilution_prudent": null
+      },
       "retenu": {
         "retenu_365j": 540716.1,
         "retenu_90j": 109990.4,
@@ -1462,19 +1499,22 @@
       "taux_retenu_30j": 0.031833696711712246,
       "score_E2_brut": 10.270815450918509,
       "score_E21": 10.270815640866905,
-      "calculs_parent": {
-        "part_frais_365j": 1.0,
-        "taux_HR_365j": "non calculable",
-        "part_frais_90j": 1.0,
-        "taux_HR_90j": "non calculable",
-        "part_frais_30j": 1.0,
-        "taux_HR_30j": "non calculable",
-        "score_E2_brut": "non calculable"
+      "comparaisons": {
+        "thorchain": {
+          "part_frais_365j": 1.0,
+          "taux_HR_365j": "non calculable",
+          "part_frais_90j": 1.0,
+          "taux_HR_90j": "non calculable",
+          "part_frais_30j": 1.0,
+          "taux_HR_30j": "non calculable",
+          "score_E2_brut": "non calculable"
+        }
       }
     },
     "meteora": {
       "nom": "Meteora",
       "slug": "meteora",
+      "gecko_id": "meteora",
       "score_v2": 47,
       "defillama": {
         "meteora": {
@@ -2038,6 +2078,14 @@
         "jours_manquants": 2,
         "facteur_dilution": 0.8469559911607398
       },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-14",
+        "debut": 484913088.87810385,
+        "fin": 572536346.562161,
+        "facteur_dilution": 0.8469559911607398,
+        "facteur_dilution_prudent": null
+      },
       "retenu": {
         "retenu_365j": 1730685.0,
         "retenu_90j": 1527207.0,
@@ -2066,6 +2114,41 @@
       "score_E21": 2.8931747005880517
     }
   },
+  "non_telecharges": [
+    "pancakeswap",
+    "aero",
+    "pulsex",
+    "render",
+    "pendle",
+    "aster",
+    "lighter",
+    "jupiter",
+    "aave",
+    "gmx",
+    "sun",
+    "reserve-protocol",
+    "curve",
+    "raydium",
+    "o1-exchange",
+    "sky",
+    "geodnet",
+    "debridge",
+    "kinetiq",
+    "aethir",
+    "pyth",
+    "near",
+    "edgex",
+    "venice",
+    "world-liberty-financial",
+    "derive",
+    "layerzero",
+    "ore",
+    "spark",
+    "chainlink",
+    "collector-crypt",
+    "lido",
+    "extended"
+  ],
   "rangs": {
     "score_v2": {
       "hyperliquid": 1,
@@ -2090,8 +2173,14 @@
     }
   },
   "changements": {
-    "score_v2 → score_E2_brut": 0,
-    "score_E2_brut → score_E21": 0
+    "score_v2 → score_E2_brut": {
+      "projets_compares": 5,
+      "changements": 0
+    },
+    "score_E2_brut → score_E21": {
+      "projets_compares": 5,
+      "changements": 0
+    }
   },
   "anomalies": [
     "thorchain / HoldersRevenue — HTTP Error 400: Bad Request",

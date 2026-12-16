@@ -60,15 +60,28 @@ class TestPilote(unittest.TestCase):
                    for i in range(1, 6)}
         rangs, changements = p.classement(projets)
         self.assertEqual(rangs["score_v2"][5], 1)
-        self.assertEqual(list(changements.values()), [4, p.NC])
+        self.assertEqual(rangs["score_E21"][5], p.ATTENTE)
+        self.assertEqual(list(changements.values()), [{"projets_compares": 5, "changements": 4},
+                                                      {"projets_compares": 0, "changements": 0}])
+
+    def test_rangs_parmi_les_projets_chiffres(self):
+        # un projet non calculable n'efface plus les rangs des autres
+        projets = {"a": {"score_v2": 50, "score_E2_brut": 30, "score_E21": 30},
+                   "b": {"score_v2": 60, "score_E2_brut": p.NC, "score_E21": p.ATTENTE},
+                   "c": {"score_v2": 40, "score_E2_brut": 70, "score_E21": 20}}
+        rangs, changements = p.classement(projets)
+        self.assertEqual(rangs["score_E2_brut"], {"a": 2, "b": p.NC, "c": 1})
+        self.assertEqual(rangs["score_E21"], {"a": 1, "b": p.ATTENTE, "c": 2})
+        self.assertEqual(changements["score_v2 → score_E2_brut"], {"projets_compares": 2, "changements": 2})
+        self.assertEqual(changements["score_E2_brut → score_E21"], {"projets_compares": 2, "changements": 2})
 
     @patch("pilote_v3.time.sleep")
     @patch("pilote_v3.urlopen")
     def test_limite_gecko(self, ouvrir, pause):
         ouvrir.side_effect = p.HTTPError("https://example.org", 429, "limite", {}, None)
         self.assertEqual(p.obtenir("https://example.org", "test", [], True), {})
-        self.assertEqual(ouvrir.call_count, 4)
-        self.assertEqual(pause.call_count, 3)
+        self.assertEqual(ouvrir.call_count, 6)
+        self.assertEqual(pause.call_count, 5)
         pause.assert_called_with(60)
 
     def test_alerte_jour(self):
@@ -94,3 +107,124 @@ class TestPilote(unittest.TestCase):
             c = p.circulation("test", fin, [])
             self.assertEqual(c["date_debut_utilisee"], str(debut) if decalage <= 3 else "introuvable")
             self.assertEqual(c["facteur_dilution"], 0.8 if decalage <= 3 else p.NC)
+
+    @patch("pilote_v3.time.sleep")
+    @patch("pilote_v3.urlopen")
+    def test_nouvel_essai_seulement_sur_erreur_passagere(self, ouvrir, pause):
+        ouvrir.side_effect = p.HTTPError("https://example.org", 503, "panne", {}, None)
+        self.assertEqual(p.obtenir("https://example.org", "test", []), {})
+        self.assertEqual(ouvrir.call_count, 4)
+        pause.assert_called_with(10)
+        ouvrir.reset_mock()
+        pause.reset_mock()
+        ouvrir.side_effect = p.HTTPError("https://example.org", 400, "pas de données", {}, None)
+        anomalies = []
+        self.assertEqual(p.obtenir("https://example.org", "test", anomalies), {})
+        self.assertEqual((ouvrir.call_count, pause.call_count, len(anomalies)), (1, 0, 1))
+
+
+def fiche(ident, score=50):
+    return {"id": ident, "nom": ident.upper(), "gecko_id": f"gecko-{ident}", "score": score}
+
+
+def mesures(revenu, hr, frais):
+    def periode(somme):
+        return {f"{n}j": {"somme": somme, "jours_manquants": 0} for n in p.DUREES}
+    return {"Fees": periode(frais), "Revenue": periode(revenu), "HoldersRevenue": periode(hr)}
+
+
+COINGECKO = {"url": "u", "date_debut_utilisee": "2026-01-01", "circulation_debut": 100.0,
+             "circulation_fin": 125.0, "facteur_dilution": 0.8, "evenements": [], "derives_lentes": []}
+RECONSTITUTION = {"date_debut": "2026-01-01", "date_fin": "2026-12-31", "debut": 125.0, "fin": 125.0,
+                  "facteur_dilution": 1, "facteur_dilution_prudent": 0.99}
+
+
+class TestPiloteGeneralise(unittest.TestCase):
+    def test_une_entree_par_fiche(self):
+        fiches = {"fiches": [fiche("a"), fiche("b")]}
+        bons = {"projets": {"b": {"defillama": None}, "a": {"defillama": "sa", "comparaison": ["pa"]}}}
+        self.assertEqual([i for i, _, _ in p.projets_a_calculer(fiches, bons)], ["b", "a"])
+        mauvais = [
+            {"a": {"defillama": "sa"}},  # fiche b oubliée
+            {"a": {"defillama": "sa"}, "b": {"defillama": None}, "c": {"defillama": "sc"}},  # pas de fiche c
+            {"a": {"defillama": "sa", "slug": "x"}, "b": {"defillama": None}},  # champ inconnu
+            {"a": {}, "b": {"defillama": None}},  # slug absent
+            {"a": {"defillama": "sa", "comparaison": ["sa"]}, "b": {"defillama": None}},
+            {"a": {"defillama": "sa"}, "b": {"defillama": None, "comparaison": ["pb"]}},
+            {"a": {"defillama": "sa", "reconstitution": "../a.json"}, "b": {"defillama": None}},
+        ]
+        for projets in mauvais:
+            with self.assertRaises(ValueError, msg=projets):
+                p.projets_a_calculer(fiches, {"projets": projets})
+
+    def test_reglages_du_depot_complets(self):
+        liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
+        self.assertEqual(len(liste), len(p.lire(p.RACINE / "fiches.json")["fiches"]))
+
+    def test_reconstitution_controlee(self):
+        def lecture(**changements):
+            with patch("pilote_v3.lire", return_value=dict(RECONSTITUTION, **changements)):
+                return p.lire_reconstitution("x.json", "2026-01-01", "2026-12-31")
+
+        self.assertEqual(lecture()["facteur_dilution_prudent"], 0.99)
+        for changements in ({"date_debut": "2026-01-02"}, {"date_fin": "2026-12-30"}, {"debut": None},
+                            {"fin": 0}, {"facteur_dilution": 0.9}, {"facteur_dilution_prudent": 0},
+                            {"debut": 100.0, "facteur_dilution": 0.8, "facteur_dilution_prudent": 0.9}):
+            with self.assertRaises(ValueError, msg=changements):
+                lecture(**changements)
+
+    def test_circulation_retenue(self):
+        r = p.circulation_retenue({"defillama": "x"}, COINGECKO, "2026-12-31")
+        self.assertEqual((r["serie"], r["debut"], r["facteur_dilution"], r["facteur_dilution_prudent"]),
+                         ("coingecko", 100.0, 0.8, None))
+        reglage = {"defillama": "x", "reconstitution": "x.json"}
+        with patch("pilote_v3.lire", return_value=RECONSTITUTION):
+            r = p.circulation_retenue(reglage, COINGECKO, "2026-12-31")
+        self.assertEqual((r["serie"], r["debut"], r["facteur_dilution"], r["facteur_dilution_prudent"]),
+                         ("x.json", 125.0, 1, 0.99))
+        # fichier absent ou sur une autre fenêtre : pas d'arrêt, mais note non calculable et erreur notée
+        for lecture in ({"side_effect": FileNotFoundError("absent")}, {"return_value": RECONSTITUTION}):
+            with patch("pilote_v3.lire", **lecture):
+                r = p.circulation_retenue(reglage, COINGECKO, "2026-12-30" if "return_value" in lecture else "2026-12-31")
+            self.assertEqual(r["facteur_dilution"], p.NC)
+            self.assertTrue(r["erreur"])
+
+    def test_calcul_des_projets(self):
+        liste = [("a", fiche("a"), {"defillama": "sa", "comparaison": ["pa"]}),
+                 ("b", fiche("b"), {"defillama": None}),
+                 ("c", fiche("c"), {"defillama": "sc", "reconstitution": "c.json"}),
+                 ("d", fiche("d"), {"defillama": "sd"})]
+        donnees = {"a": {"defillama": {"sa": mesures(100, 50, 200), "pa": mesures(200, 50, 400)}, "coingecko": COINGECKO},
+                   "b": {"defillama": {}, "coingecko": COINGECKO},
+                   "c": {"defillama": {"sc": mesures(100, 50, 200)}, "coingecko": COINGECKO}}
+        retenu = {"retenu_365j": 50, "retenu_90j": 50, "retenu_30j": 50}
+        with patch("pilote_v3.lire", return_value=RECONSTITUTION):
+            rapport = p.rapport_complet(donnees, liste, {"a": retenu, "c": retenu}, date(2026, 12, 31), "t", None, [])
+        projets = rapport["projets"]
+        self.assertEqual(rapport["non_telecharges"], ["d"])
+        self.assertEqual(projets["a"]["score_E21"], 40)  # 50 % des revenus × facteur 0,8
+        self.assertEqual(projets["a"]["comparaisons"]["pa"]["score_E2_brut"], 20)  # 25 % × 0,8
+        self.assertEqual((projets["b"]["score_E21"], projets["b"]["score_E2_brut"]), (p.ATTENTE, p.NC))
+        self.assertEqual(projets["c"]["score_E21"], 50)  # circulation reconstituée stable : facteur 1
+        self.assertEqual(rapport["rangs"]["score_E21"], {"a": 2, "b": p.ATTENTE, "c": 1})
+        p.markdown(rapport)  # le rapport s'écrit aussi pour un projet sans slug
+
+    @patch("pilote_v3.urlopen", side_effect=AssertionError("aucun appel réseau attendu"))
+    def test_recalcul_sans_reseau(self, _):
+        ancien = p.lire(p.RESULTATS)
+        liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
+        rapport = p.recalculer(ancien, liste, p.lire(p.ICI / "pilote_v3_retenu.json"), "2026-01-01T00:00:00+00:00")
+        self.assertEqual((rapport["date_fin"], rapport["date_calcul"]), (ancien["date_fin"], ancien["date_calcul"]))
+        for ident, projet in rapport["projets"].items():
+            self.assertEqual(projet["score_E21"], ancien["projets"][ident]["score_E21"], ident)
+        # slug changé dans les réglages : les données enregistrées ne valent plus, fiche à retélécharger
+        ident = next(iter(rapport["projets"]))
+        changee = [(i, f, dict(r, defillama="autre") if i == ident else r) for i, f, r in liste]
+        rapport = p.recalculer(ancien, changee, {}, None)
+        self.assertNotIn(ident, rapport["projets"])
+        self.assertIn(ident, rapport["non_telecharges"])
+
+    def test_resultats_a_jour(self):
+        liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
+        self.assertTrue(p.a_jour(liste, p.lire(p.ICI / "pilote_v3_retenu.json")),
+                        "lancer python recherche/pilote_v3.py --recalculer")

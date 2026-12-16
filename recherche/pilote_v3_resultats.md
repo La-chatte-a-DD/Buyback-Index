@@ -1,10 +1,12 @@
 # Pilote E2.1
 
-Fin incluse (UTC) — 2026-12-12
+Fin incluse (UTC) — 2026-12-12 · Téléchargé le 2026-12-13T18:02 UTC
 
 ## Hyperliquid
 
-Circulation (2025-12-14) — 270 647 666.8 → 237 554 828.4 · Dilution — 1.0
+Circulation CoinGecko (2025-12-14) — 270 647 666.8 → 237 554 828.4 · Dilution — 1.0000
+
+Circulation retenue (circulation_hyperliquid.json, 2025-12-14) — 301 272 341.4 → 300 665 309.3 · Dilution — 1.0000 (prudent — 0.9997) · CoinGecko sert de contrôle
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -14,7 +16,7 @@ Circulation (2025-12-14) — 270 647 666.8 → 237 554 828.4 · Dilution — 1.0
 
 ## Uniswap
 
-Circulation (2025-12-14) — 599 893 866.0 → 606 069 895.9 · Dilution — 1.0
+Circulation CoinGecko (2025-12-14) — 599 893 866.0 → 606 069 895.9 · Dilution — 0.9898
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -22,9 +24,9 @@ Circulation (2025-12-14) — 599 893 866.0 → 606 069 895.9 · Dilution — 1.0
 | uniswap | 90 | 257 099 891.8 | 25 492 586.0 | 25 492 586.0 | 9.9% | 100.0% | 25 492 586.0 | 100.0% |
 | uniswap | 30 (actuel) | 56 205 066.6 | 7 302 647.0 | 7 302 647.0 | 13.0% | 100.0% | 7 302 647.0 | 100.0% |
 
-## Pump
+## Pump.fun
 
-Circulation (2025-12-14) — 301 028 691 943.0 → 349 682 334 827.2 · Dilution — 0.9
+Circulation CoinGecko (2025-12-14) — 301 028 691 943.0 → 349 682 334 827.2 · Dilution — 0.8609
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -32,9 +34,9 @@ Circulation (2025-12-14) — 301 028 691 943.0 → 349 682 334 827.2 · Dilution
 | pump | 90 | 402 089 976.0 | 145 483 124.0 | 66 357 311.0 | 36.2% | 45.6% | 66 357 311.0 | 45.6% |
 | pump | 30 (actuel) | 83 646 785.7 | 35 044 805.7 | 14 914 819.0 | 41.9% | 42.6% | 14 914 819.0 | 42.6% |
 
-## THORChain DEX
+## THORChain
 
-Circulation (2025-12-14) — 351 172 584.5 → 328 653 025.0 · Dilution — 1.0
+Circulation CoinGecko (2025-12-14) — 351 172 584.5 → 328 653 025.0 · Dilution — 1.0000
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -45,11 +47,11 @@ Circulation (2025-12-14) — 351 172 584.5 → 328 653 025.0 · Dilution — 1.0
 | thorchain | 90 | 71 537.0 | 71 537.0 | — | 100.0% | non calculable | — | — |
 | thorchain | 30 (actuel) | 28 628.0 | 28 628.0 | — | 100.0% | non calculable | — | — |
 
-E2 brut du parent — non calculable
+E2 brut de thorchain (comparaison) — non calculable
 
 ## Meteora
 
-Circulation (2025-12-14) — 484 913 088.9 → 572 536 346.6 · Dilution — 0.8
+Circulation CoinGecko (2025-12-14) — 484 913 088.9 → 572 536 346.6 · Dilution — 0.8470
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -59,16 +61,18 @@ Circulation (2025-12-14) — 484 913 088.9 → 572 536 346.6 · Dilution — 0.8
 
 ## Classement
 
+Rangs parmi les projets chiffrés dans chaque colonne.
+
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
 | Uniswap | 76.0 | 2 | 99.0 | 2 | 99.0 | 2 |
-| Pump | 71.0 | 3 | 48.9 | 3 | 48.9 | 3 |
-| THORChain DEX | 59.0 | 4 | 10.3 | 4 | 10.3 | 4 |
+| Pump.fun | 71.0 | 3 | 48.9 | 3 | 48.9 | 3 |
+| THORChain | 59.0 | 4 | 10.3 | 4 | 10.3 | 4 |
 | Meteora | 47.0 | 5 | 7.0 | 5 | 2.9 | 5 |
 
-- Changements de rang score_v2 → score_E2_brut — 0
-- Changements de rang score_E2_brut → score_E21 — 0
+- Changements de rang score_v2 → score_E2_brut — 0 (sur 5 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 0 (sur 5 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -79,13 +83,13 @@ Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprise
 | Hyperliquid | 2025-12-24 | 271,228,316.08 | 238,185,684.25 | -12.18 % | 7 | 10 |
 | Hyperliquid | 2026-05-27 | 238,385,315.95 | 222,445,714.07 | -6.69 % | 7 | 0 |
 | Hyperliquid | 2026-10-29 | 222,445,714.07 | 239,406,814.37 | +7.62 % | 7 | 0 |
-| Pump | 2026-02-27 | 258,540,585,206.00 | 268,904,877,012.00 | +4.01 % | 0 | 0 |
-| Pump | 2026-07-15 | 212,385,552,724.00 | 269,367,677,890.00 | +26.83 % | 7 | 30 |
-| Pump | 2026-08-27 | 265,412,269,476.00 | 284,115,841,566.00 | +7.05 % | 7 | 12 |
-| Pump | 2026-09-15 | 282,465,493,489.00 | 340,384,909,539.00 | +20.50 % | 7 | 30 |
-| Pump | 2026-11-20 | 334,673,652,220.00 | 457,416,054,230.31 | +36.68 % | 8 | 1 |
-| Pump | 2026-11-21 | 457,416,054,230.31 | 353,597,969,389.21 | -22.70 % | 7 | 0 |
-| THORChain DEX | 2026-06-10 | 350,133,065.00 | 338,351,112.00 | -3.36 % | 0 | 0 |
+| Pump.fun | 2026-02-27 | 258,540,585,206.00 | 268,904,877,012.00 | +4.01 % | 0 | 0 |
+| Pump.fun | 2026-07-15 | 212,385,552,724.00 | 269,367,677,890.00 | +26.83 % | 7 | 30 |
+| Pump.fun | 2026-08-27 | 265,412,269,476.00 | 284,115,841,566.00 | +7.05 % | 7 | 12 |
+| Pump.fun | 2026-09-15 | 282,465,493,489.00 | 340,384,909,539.00 | +20.50 % | 7 | 30 |
+| Pump.fun | 2026-11-20 | 334,673,652,220.00 | 457,416,054,230.31 | +36.68 % | 8 | 1 |
+| Pump.fun | 2026-11-21 | 457,416,054,230.31 | 353,597,969,389.21 | -22.70 % | 7 | 0 |
+| THORChain | 2026-06-10 | 350,133,065.00 | 338,351,112.00 | -3.36 % | 0 | 0 |
 | Meteora | 2026-02-10 | 499,402,310.29 | 997,735,643.62 | +99.79 % | 3 | 2 |
 | Meteora | 2026-02-12 | 997,735,633.23 | 499,402,309.85 | -49.95 % | 2 | 1 |
 | Meteora | 2026-03-12 | 506,624,508.66 | 997,735,617.01 | +96.94 % | 2 | 2 |
@@ -107,3 +111,4 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - thorchain / HoldersRevenue (365 j) — 365 j sans donnée
 - thorchain / HoldersRevenue (90 j) — 90 j sans donnée
 - thorchain / HoldersRevenue (30 j) — 30 j sans donnée
+- Pas de données téléchargées valables pour les réglages actuels (lancer python recherche/pilote_v3.py) — pancakeswap, aero, pulsex, render, pendle, aster, lighter, jupiter, aave, gmx, sun, reserve-protocol, curve, raydium, o1-exchange, sky, geodnet, debridge, kinetiq, aethir, pyth, near, edgex, venice, world-liberty-financial, derive, layerzero, ore, spark, chainlink, collector-crypt, lido, extended

@@ -125,6 +125,58 @@ class TestCirculationHyperliquid(unittest.TestCase):
         releves = [{"instant": 10, "x": 100.0}, {"instant": 20, "x": 90.0}]
         self.assertEqual(c.a_la_date(releves, "x", 0), (110.0, 10.0))
 
+    @staticmethod
+    def donnees_coherentes(k=0.001, jours=8):
+        """Réponses d'API minimales et cohérentes entre elles : l'équipe reçoit 1 000 HYPE à la genèse,
+        les délègue le 01/01/2026 à un validateur sans commission, puis reçoit chaque jour k × ce
+        qu'elle a délégué la veille (récompenses redéléguées). Elle est seule à staker : tout ce qui
+        est émis lui revient. Fenêtre du 02/01 au 06/01/2026."""
+        base, debut = c.ms("2026-01-01"), c.ms("2026-01-02")
+        recompenses, delegue = [], 1000.0
+        for i in range(1, jours + 1):
+            montant = delegue * k
+            recompenses.append({"time": base + i * J, "source": "delegation", "totalAmount": repr(montant)})
+            delegue += montant
+        details = {
+            "heure": "2026-01-12T00:00:00+00:00",
+            "tokenDetails": {"nonCirculatingUserBalances": [[c.EQUIPE, repr(delegue)], [c.FONDS, "100"]],
+                             "futureEmissions": repr(10_000 - (delegue - 1000)),
+                             "totalSupply": "20000", "circulatingSupply": "5000"},
+            "operations_equipe": [{"time": base - 10 * J,
+                                   "delta": {"type": "spotGenesis", "token": "HYPE", "amount": "1000"}}],
+            "executions_equipe": [],
+            "paires": {},
+            "recompenses_equipe": recompenses,
+            "delegations_equipe": [{"time": base, "delta": {"delegate": {"validator": "0xV", "amount": "1000",
+                                                                         "isUndelegate": False}}}],
+            "resume_staking_equipe": {"delegated": repr(delegue)},
+            "validateurs": [{"validator": "0xv", "commission": "0", "stake": delegue * c.UNITE_STAKE}],
+            "operations_emissions": [{"time": base - 10 * J,
+                                      "delta": {"type": "spotGenesis", "token": "HYPE", "amount": "10000"}}],
+            "valeur_fonds": [(debut - J, "1000"), (debut + J, "1000")],
+            "bougies": [[{"t": debut - 2 * J, "T": debut + 2 * J, "o": "10", "c": "10", "l": "9", "h": "11"}]],
+        }
+        releves = [{"instant": c.ms("2026-01-07"), "circulation": 5000.0, "fonds": 100.0, "source": "a"},
+                   {"instant": c.ms("2026-01-08"), "circulation": 5000.0, "fonds": 100.0, "source": "b"}]
+        return details, releves
+
+    def test_jours_de_recompenses_manquants_au_debut_ou_a_la_fin(self):
+        # Un trou au milieu est refusé par recompenses_de_delegation ; au début ou à la fin, il n'y a
+        # pas de trou : ce sont les contrôles du solde et du stake délégué de construire() qui arrêtent.
+        details, releves = self.donnees_coherentes()
+        self.assertEqual(c.construire("2026-01-02", "2026-01-06", details, releves)["fin"], 5000.0)
+        for garder in (slice(1, None), slice(None, -1)):  # premier jour manquant, puis dernier
+            details, releves = self.donnees_coherentes()
+            gardees = details["recompenses_equipe"][garder]
+            details["recompenses_equipe"] = gardees
+            with self.assertRaisesRegex(ValueError, "solde de l'équipe"):
+                c.construire("2026-01-02", "2026-01-06", details, releves)
+            # même si le solde de l'API collait, le stake délégué reconstitué ne collerait plus
+            solde = 1000 + sum(float(r["totalAmount"]) for r in gardees)
+            details["tokenDetails"]["nonCirculatingUserBalances"][0][1] = repr(solde)
+            with self.assertRaisesRegex(ValueError, "stake délégué"):
+                c.construire("2026-01-02", "2026-01-06", details, releves)
+
     def test_fichier_coherent(self):
         r = json.loads(c.SORTIE.read_text(encoding="utf-8"))
         v = r["variation_fenetre"]
