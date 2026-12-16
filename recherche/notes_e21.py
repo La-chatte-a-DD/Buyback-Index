@@ -40,7 +40,7 @@ Règles appliquées (grille E2.1) :
   écrite alors que rien ne manque, ou une donnée manquante sans raison écrite, arrête le script ;
 - token lancé pendant la période (date sourcée dans pilote_v3_projets.json) : dilution mesurée depuis
   son premier jour (calculée par le pilote), champ jeunesse pour le badge « Moins d'un an » ;
-- programme commencé pendant la période (date sourcée dans pilote_v3_retenu.json) : montant reversé
+- programme commencé pendant la période (date sourcée dans pilote_v3_retenu.json, premier jour de DefiLlama ou précédée de jours à 0) : montant reversé
   compté 0 avant cette date (calculé par le pilote), date affichée (champ debut_programme) ;
 - rachats gardés (réserve, trésorerie…) : champ garde de la saisie, facultatif, recopié tel quel après
   contrôle du format : pour chaque adresse, qui peut retirer les tokens, délai, rôle de contournement,

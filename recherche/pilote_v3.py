@@ -152,15 +152,18 @@ def score(ratio, facteur):
 
 
 def fenetre(points, fin, duree, label, anomalies):
-    """Somme d'une période de `duree` jours finissant à `fin`, nombre de jours sans donnée et premier
-    jour qui a une donnée (pour vérifier la date de début d'un programme)."""
+    """Somme d'une période de `duree` jours finissant à `fin`, nombre de jours sans donnée, premier
+    jour qui a une donnée et premier jour qui a une donnée non nulle (pour vérifier la date de début
+    d'un programme)."""
     valeurs = [points.get(fin - i * JOUR) for i in range(duree)]
     manque = valeurs.count(None)
     if manque:
         anomalies.append(f"{label} ({duree} j) — {manque} j sans donnée")
     total = sum(v for v in valeurs if v is not None) if manque < duree else None
     premier = next((fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i] is not None), None)
-    return {"somme": total, "jours_manquants": manque, "premier_jour": str(premier) if premier else None}
+    non_nul = next((fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i]), None)
+    return {"somme": total, "jours_manquants": manque, "premier_jour": str(premier) if premier else None,
+            "premier_non_nul": str(non_nul) if non_nul else None}
 
 
 def obtenir(url, label, anomalies, gecko=False):
@@ -408,8 +411,10 @@ def verifier_retenus(retenus, liste):
 
 def periode_complete(periode, n, fin, lance, erreurs, manques):
     """Vrai si le Holders Revenue de la période de n jours est utilisable. Programme commencé dans la
-    période (lance, date officielle) : DefiLlama doit commencer exactement ce jour-là (sinon erreur de
-    saisie) et ne manquer aucun jour ensuite (sinon donnée manquante) ; les jours d'avant comptent pour 0.
+    période (lance, date officielle) : DefiLlama doit commencer exactement ce jour-là, ou plus tôt avec
+    des valeurs toutes à 0 jusqu'à ce jour (cas Aethir : série commencée en janvier, burns depuis
+    novembre) ; sinon erreur de saisie. Ensuite, aucun jour ne doit manquer après le premier jour de
+    données (sinon donnée manquante) ; les jours sans donnée d'avant comptent pour 0.
     Sans début de programme dans la période, chaque jour sans donnée est une donnée manquante."""
     debut = fin - (n - 1) * JOUR
     if lance is None or not debut < lance <= fin:
@@ -420,11 +425,18 @@ def periode_complete(periode, n, fin, lance, erreurs, manques):
     if "premier_jour" not in periode:
         erreurs.append(f"début du programme : données DefiLlama téléchargées avant sa prise en charge (sur {n} j), "
                        "relancer python recherche/pilote_v3.py")
-    elif periode["premier_jour"] != lance.isoformat():
+    elif periode["premier_jour"] is None or periode["premier_jour"] > lance.isoformat():
         erreurs.append(f"début du programme ({lance}) différent du premier jour de Holders Revenue chez DefiLlama "
                        f"({periode['premier_jour'] or 'aucun'}) sur {n} j")
-    elif periode["jours_manquants"] != (lance - debut).days:
-        manques.append(f"Holders Revenue : jours sans donnée après le début du programme ({lance}) sur {n} j")
+    elif periode["premier_jour"] < lance.isoformat() and "premier_non_nul" not in periode:
+        erreurs.append(f"début du programme : données DefiLlama téléchargées avant la prise en charge des jours à 0 "
+                       f"(sur {n} j), relancer python recherche/pilote_v3.py")
+    elif periode["premier_jour"] < lance.isoformat() and (periode["premier_non_nul"] or "9999") < lance.isoformat():
+        erreurs.append(f"début du programme ({lance}) : DefiLlama a déjà un Holders Revenue non nul le "
+                       f"{periode['premier_non_nul']} sur {n} j, avant la date déclarée")
+    elif periode["jours_manquants"] != (date.fromisoformat(periode["premier_jour"]) - debut).days:
+        manques.append(f"Holders Revenue : jours sans donnée après le début du programme ou des données "
+                       f"({periode['premier_jour']}) sur {n} j")
     else:
         return True
     return False
