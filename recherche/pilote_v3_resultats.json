@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-13T18:02:24.180828+00:00",
-  "date_recalcul": "2026-12-16T06:28:13.288942+00:00",
+  "date_recalcul": "2026-12-16T08:24:08.322214+00:00",
   "date_fin": "2026-12-12",
   "date_debut_circulation": "2025-12-12",
   "projets": {
@@ -348,16 +348,20 @@
         "facteur_dilution_prudent": 0.9997008836560409
       },
       "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [],
+          "statut": "provisoire : mécanisme vérifié (Assistance Fund, adresse système 0xfefefefefefefefefefefefefefefefefefefefe sans clé privée, HYPE reconnus brûlés par vote des validateurs, 85 % pour, décembre 2025) ; montants = Holders Revenue DefiLlama ; contrôle on-chain du solde de l'adresse à faire",
+          "sources": [
+            "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/",
+            "https://www.theblock.co/news/defi/2025-12-17-hyper-foundation-proposes-removing-1-billion-hype-tokens-from-circulating-supply-by-zeroing-out-hyperliquids-assistance-fund-383091"
+          ]
+        },
         "retenu_365j": 721904233.0,
         "retenu_90j": 257549011.0,
         "retenu_30j": 97350687.0,
-        "exclu_365j": 0,
-        "raison_exclusion": null,
-        "statut": "provisoire : mécanisme vérifié (Assistance Fund, adresse système 0xfefefefefefefefefefefefefefefefefefefefe sans clé privée, HYPE reconnus brûlés par vote des validateurs, 85 % pour, décembre 2025) ; montants = Holders Revenue DefiLlama ; contrôle on-chain du solde de l'adresse à faire",
-        "sources": [
-          "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/",
-          "https://www.theblock.co/news/defi/2025-12-17-hyper-foundation-proposes-removing-1-billion-hype-tokens-from-circulating-supply-by-zeroing-out-hyperliquids-assistance-fund-383091"
-        ]
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
       },
       "part_frais_365j": 0.7903083697026726,
       "taux_HR_365j": 1.0,
@@ -448,16 +452,34 @@
         "facteur_dilution_prudent": null
       },
       "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [
+            {
+              "date": "2025-12-27",
+              "montant": 596000000,
+              "dans_holders_revenue": false,
+              "raison": "Burn unique de 100 M UNI de la trésorerie (valeur d'environ 596 M$ au moment du burn) : compensation rétroactive, non payée par les revenus de la période"
+            }
+          ],
+          "statut": "provisoire : mécanisme vérifié (frais envoyés au TokenJar, UNI brûlés via Firepit vers 0x000000000000000000000000000000000000dEaD) ; montants = Holders Revenue DefiLlama ; contrôle on-chain des burns à faire",
+          "sources": [
+            "https://www.theblock.co/post/383742",
+            "https://finance.yahoo.com/news/uniswap-triggers-deflationary-loop-600-140000175.html",
+            "https://crypto.news/uniswap-fee-switch-defi-governance-2/"
+          ]
+        },
         "retenu_365j": 71159833.0,
         "retenu_90j": 25492586.0,
         "retenu_30j": 7302647.0,
-        "exclu_365j": 596000000,
-        "raison_exclusion": "Burn unique de 100 M UNI de la trésorerie le 27/12/2025 (valeur d'environ 596 M$ au moment du burn) : compensation rétroactive, non payée par les revenus de la période",
-        "statut": "provisoire : mécanisme vérifié (frais envoyés au TokenJar, UNI brûlés via Firepit vers 0x000000000000000000000000000000000000dEaD) ; montants = Holders Revenue DefiLlama ; contrôle on-chain des burns à faire",
-        "sources": [
-          "https://www.theblock.co/post/383742",
-          "https://finance.yahoo.com/news/uniswap-triggers-deflationary-loop-600-140000175.html",
-          "https://crypto.news/uniswap-fee-switch-defi-governance-2/"
+        "exclu_365j": 596000000.0,
+        "exclusions_365j": [
+          {
+            "date": "2025-12-27",
+            "montant": 596000000,
+            "dans_holders_revenue": false,
+            "raison": "Burn unique de 100 M UNI de la trésorerie (valeur d'environ 596 M$ au moment du burn) : compensation rétroactive, non payée par les revenus de la période"
+          }
         ]
       },
       "part_frais_365j": 0.0786123074760793,
@@ -1277,15 +1299,33 @@
         "facteur_dilution_prudent": null
       },
       "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [
+            {
+              "date": "2026-04-28",
+              "montant": null,
+              "dans_holders_revenue": false,
+              "raison": "Le burn du 28/04/2026 (environ 370 M$, 36 % de la circulation) inclut aussi des PUMP rachetés entre juillet et le 13/12/2025, payés par des revenus hors période : exclus, montant exact à calculer"
+            }
+          ],
+          "statut": "provisoire : rachats gardés en trésorerie jusqu'au 28/04/2026, puis tous brûlés ; depuis, 50 % du revenu net rachète et brûle automatiquement pendant un an ; règle appliquée : rachat compté à sa date d'achat une fois brûlé ; montants = Holders Revenue DefiLlama ; contrôle on-chain sur Solana à faire",
+          "sources": [
+            "https://www.coindesk.com/markets/2026/04/29/pump-fun-burns-36-of-pump-supply-in-usd370-million-wipe-locks-50-revenue-into-ongoing-buybacks",
+            "https://www.theblock.co/news/ecosystems/2026-04-28-pump-fun-burns-370-million-pump-399288"
+          ]
+        },
         "retenu_365j": 275069271.0,
         "retenu_90j": 66357311.0,
         "retenu_30j": 14914819.0,
         "exclu_365j": null,
-        "raison_exclusion": "Le burn du 28/04/2026 (environ 370 M$, 36 % de la circulation) inclut aussi des PUMP rachetés entre juillet et le 13/12/2025, payés par des revenus hors période : exclus, montant exact à calculer",
-        "statut": "provisoire : rachats gardés en trésorerie jusqu'au 28/04/2026, puis tous brûlés ; depuis, 50 % du revenu net rachète et brûle automatiquement pendant un an ; règle appliquée : rachat compté à sa date d'achat une fois brûlé ; montants = Holders Revenue DefiLlama ; contrôle on-chain sur Solana à faire",
-        "sources": [
-          "https://www.coindesk.com/markets/2026/04/29/pump-fun-burns-36-of-pump-supply-in-usd370-million-wipe-locks-50-revenue-into-ongoing-buybacks",
-          "https://www.theblock.co/news/ecosystems/2026-04-28-pump-fun-burns-370-million-pump-399288"
+        "exclusions_365j": [
+          {
+            "date": "2026-04-28",
+            "montant": null,
+            "dans_holders_revenue": false,
+            "raison": "Le burn du 28/04/2026 (environ 370 M$, 36 % de la circulation) inclut aussi des PUMP rachetés entre juillet et le 13/12/2025, payés par des revenus hors période : exclus, montant exact à calculer"
+          }
         ]
       },
       "part_frais_365j": 0.3911404986046996,
@@ -1476,29 +1516,59 @@
         "facteur_dilution_prudent": null
       },
       "retenu": {
-        "retenu_365j": 540716.1,
-        "retenu_90j": 109990.4,
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [
+            {
+              "date": "2026-05-01",
+              "montant": null,
+              "dans_holders_revenue": false,
+              "raison": "Burn d'environ 64,9 M RUNE de la Réserve avec la mise à jour v3.17.0 (ADR-023, RUNE qui n'avaient jamais circulé ; date approximative), non payé par les revenus : valeur en dollars à calculer"
+            },
+            {
+              "date": "2026-06-09",
+              "montant": null,
+              "dans_holders_revenue": false,
+              "raison": "Burn d'environ 5,89 M RUNE (ADR-028, absorption de la perte du piratage), non payé par les revenus : valeur en dollars à calculer"
+            }
+          ],
+          "statut": "provisoire : burn de 5 % des frais de swap, puis 1 % depuis le 12/09/2026 (méthodologie DefiLlama) ; montants = Holders Revenue DefiLlama (thorchain-dex) ; contenu exact du Revenue DefiLlama à vérifier ; la part des revenus versée aux stakers de TCY (autre token) n'est pas comptée pour RUNE",
+          "sources": [
+            "https://defillama.com/protocol/thorchain-dex",
+            "https://blog.thorchain.org/state-of-the-network-april",
+            "https://blog.thorchain.org/thorchain-quarterly-report-q2-2026"
+          ]
+        },
+        "retenu_365j": 540716.0900000001,
+        "retenu_90j": 109990.35,
         "retenu_30j": 50913.0,
         "exclu_365j": null,
-        "raison_exclusion": "Burn unique d'environ 64 M RUNE de la réserve en avril 2026 (v3.17), non payé par les revenus : exclu, valeur à calculer. La part des revenus versée aux stakers de TCY (autre token) n'est pas comptée pour RUNE",
-        "statut": "provisoire : burn de 5 % des frais de swap, puis 1 % depuis le 12/09/2026 (méthodologie DefiLlama) ; montants = Holders Revenue DefiLlama (thorchain-dex) ; contenu exact du Revenue DefiLlama à vérifier",
-        "sources": [
-          "https://defillama.com/protocol/thorchain-dex",
-          "https://blog.thorchain.org/state-of-the-network-april",
-          "https://blog.thorchain.org/thorchain-quarterly-report-q2-2026"
+        "exclusions_365j": [
+          {
+            "date": "2026-05-01",
+            "montant": null,
+            "dans_holders_revenue": false,
+            "raison": "Burn d'environ 64,9 M RUNE de la Réserve avec la mise à jour v3.17.0 (ADR-023, RUNE qui n'avaient jamais circulé ; date approximative), non payé par les revenus : valeur en dollars à calculer"
+          },
+          {
+            "date": "2026-06-09",
+            "montant": null,
+            "dans_holders_revenue": false,
+            "raison": "Burn d'environ 5,89 M RUNE (ADR-028, absorption de la perte du piratage), non payé par les revenus : valeur en dollars à calculer"
+          }
         ]
       },
       "part_frais_365j": 0.20983533710883173,
       "taux_HR_365j": 0.10270815450918509,
-      "taux_retenu_365j": 0.10270815640866905,
+      "taux_retenu_365j": 0.10270815450918509,
       "part_frais_90j": 0.28097961753511597,
       "taux_HR_90j": 0.031048492950919267,
-      "taux_retenu_90j": 0.031048507065108803,
+      "taux_retenu_90j": 0.031048492950919267,
       "part_frais_30j": 0.27979105018102046,
       "taux_HR_30j": 0.031833696711712246,
       "taux_retenu_30j": 0.031833696711712246,
       "score_E2_brut": 10.270815450918509,
-      "score_E21": 10.270815640866905,
+      "score_E21": 10.270815450918509,
       "comparaisons": {
         "thorchain": {
           "part_frais_365j": 1.0,
@@ -2087,18 +2157,60 @@
         "facteur_dilution_prudent": null
       },
       "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [
+            {
+              "date": "2025-12-16",
+              "montant": 1456544,
+              "dans_holders_revenue": true,
+              "raison": "Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré"
+            },
+            {
+              "date": "2026-03-31",
+              "montant": 940043,
+              "dans_holders_revenue": true,
+              "raison": "Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré"
+            },
+            {
+              "date": "2026-05-14",
+              "montant": 50456,
+              "dans_holders_revenue": true,
+              "raison": "Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré"
+            }
+          ],
+          "statut": "provisoire : retenu = Holders Revenue DefiLlama de Meteora DLMM, c'est-à-dire les USDC de la Referral Staking réclamés par les stakers et parrains de MET (comptés le jour de la réclamation, depuis le 10/09/2026) ; à vérifier : part éventuelle versée aux LP parrainés non stakers, et si le Revenue DefiLlama est déjà diminué de ces versements",
+          "sources": [
+            "https://defillama.com/protocol/meteora-dlmm",
+            "https://defillama.com/protocol/meteora-dynamic-bonding-curve",
+            "https://github.com/DefiLlama/dimension-adapters/pull/10011",
+            "https://www.cryptotimes.io/2025/12/11/solana-based-dex-aggregator-meteora-unveils-10m-token-buyback/",
+            "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1"
+          ]
+        },
         "retenu_365j": 1730685.0,
         "retenu_90j": 1527207.0,
         "retenu_30j": 360236.0,
         "exclu_365j": 2447043.0,
-        "raison_exclusion": "Rachats de MET financés par la Dynamic Bonding Curve (16/12/2025 : 1 456 544 $ ; 31/03/2026 : 940 043 $ ; 14/05/2026 : 50 456 $), comptés en Holders Revenue par DefiLlama mais gardés dans le wallet de rachat, sans burn démontré",
-        "statut": "provisoire : retenu = Holders Revenue DefiLlama de Meteora DLMM, c'est-à-dire les USDC de la Referral Staking réclamés par les stakers et parrains de MET (comptés le jour de la réclamation, depuis le 10/09/2026) ; à vérifier : part éventuelle versée aux LP parrainés non stakers, et si le Revenue DefiLlama est déjà diminué de ces versements",
-        "sources": [
-          "https://defillama.com/protocol/meteora-dlmm",
-          "https://defillama.com/protocol/meteora-dynamic-bonding-curve",
-          "https://github.com/DefiLlama/dimension-adapters/pull/10011",
-          "https://www.cryptotimes.io/2025/12/11/solana-based-dex-aggregator-meteora-unveils-10m-token-buyback/",
-          "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1"
+        "exclusions_365j": [
+          {
+            "date": "2025-12-16",
+            "montant": 1456544,
+            "dans_holders_revenue": true,
+            "raison": "Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré"
+          },
+          {
+            "date": "2026-03-31",
+            "montant": 940043,
+            "dans_holders_revenue": true,
+            "raison": "Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré"
+          },
+          {
+            "date": "2026-05-14",
+            "montant": 50456,
+            "dans_holders_revenue": true,
+            "raison": "Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré"
+          }
         ]
       },
       "part_frais_365j": 0.1231393388172161,

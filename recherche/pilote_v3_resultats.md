@@ -14,6 +14,8 @@ Circulation retenue (circulation_hyperliquid.json, 2025-12-14) — 301 272 341.4
 | hyperliquid | 90 | 328 228 398.0 | 257 549 011.0 | 257 549 011.0 | 78.5% | 100.0% | 257 549 011.0 | 100.0% |
 | hyperliquid | 30 (actuel) | 127 468 744.0 | 97 350 687.0 | 97 350 687.0 | 76.4% | 100.0% | 97 350 687.0 | 100.0% |
 
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
 ## Uniswap
 
 Circulation CoinGecko (2025-12-14) — 599 893 866.0 → 606 069 895.9 · Dilution — 0.9898
@@ -24,6 +26,10 @@ Circulation CoinGecko (2025-12-14) — 599 893 866.0 → 606 069 895.9 · Diluti
 | uniswap | 90 | 257 099 891.8 | 25 492 586.0 | 25 492 586.0 | 9.9% | 100.0% | 25 492 586.0 | 100.0% |
 | uniswap | 30 (actuel) | 56 205 066.6 | 7 302 647.0 | 7 302 647.0 | 13.0% | 100.0% | 7 302 647.0 | 100.0% |
 
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2025-12-27 — 596 000 000.0 $ (hors Holders Revenue, affichée à part ; dans les 365 j) : Burn unique de 100 M UNI de la trésorerie (valeur d'environ 596 M$ au moment du burn) : compensation rétroactive, non payée par les revenus de la période
+
 ## Pump.fun
 
 Circulation CoinGecko (2025-12-14) — 301 028 691 943.0 → 349 682 334 827.2 · Dilution — 0.8609
@@ -33,6 +39,10 @@ Circulation CoinGecko (2025-12-14) — 301 028 691 943.0 → 349 682 334 827.2 �
 | pump | 365 | 1 238 039 875.0 | 484 247 534.0 | 275 069 271.0 | 39.1% | 56.8% | 275 069 271.0 | 56.8% |
 | pump | 90 | 402 089 976.0 | 145 483 124.0 | 66 357 311.0 | 36.2% | 45.6% | 66 357 311.0 | 45.6% |
 | pump | 30 (actuel) | 83 646 785.7 | 35 044 805.7 | 14 914 819.0 | 41.9% | 42.6% | 14 914 819.0 | 42.6% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2026-04-28 — — $ (hors Holders Revenue, affichée à part ; dans les 365 j) : Le burn du 28/04/2026 (environ 370 M$, 36 % de la circulation) inclut aussi des PUMP rachetés entre juillet et le 13/12/2025, payés par des revenus hors période : exclus, montant exact à calculer
 
 ## THORChain
 
@@ -49,6 +59,11 @@ Circulation CoinGecko (2025-12-14) — 351 172 584.5 → 328 653 025.0 · Diluti
 
 E2 brut de thorchain (comparaison) — non calculable
 
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2026-05-01 — — $ (hors Holders Revenue, affichée à part ; dans les 365 j) : Burn d'environ 64,9 M RUNE de la Réserve avec la mise à jour v3.17.0 (ADR-023, RUNE qui n'avaient jamais circulé ; date approximative), non payé par les revenus : valeur en dollars à calculer
+- 2026-06-09 — — $ (hors Holders Revenue, affichée à part ; dans les 365 j) : Burn d'environ 5,89 M RUNE (ADR-028, absorption de la perte du piratage), non payé par les revenus : valeur en dollars à calculer
+
 ## Meteora
 
 Circulation CoinGecko (2025-12-14) — 484 913 088.9 → 572 536 346.6 · Dilution — 0.8470
@@ -58,6 +73,12 @@ Circulation CoinGecko (2025-12-14) — 484 913 088.9 → 572 536 346.6 · Diluti
 | meteora | 365 | 411 440 840.0 | 50 664 553.0 | 4 177 728.0 | 12.3% | 8.2% | 1 730 685.0 | 3.4% |
 | meteora | 90 | 91 370 636.0 | 10 770 664.0 | 1 527 207.0 | 11.8% | 14.2% | 1 527 207.0 | 14.2% |
 | meteora | 30 (actuel) | 13 510 059.0 | 1 583 719.0 | 360 236.0 | 11.7% | 22.7% | 360 236.0 | 22.7% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2025-12-16 — 1 456 544.0 $ (retirée du Holders Revenue ; dans les 365 j) : Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré
+- 2026-03-31 — 940 043.0 $ (retirée du Holders Revenue ; dans les 365 j) : Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré
+- 2026-05-14 — 50 456.0 $ (retirée du Holders Revenue ; dans les 365 j) : Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré
 
 ## Classement
 

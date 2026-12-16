@@ -25,7 +25,7 @@
         "90j": 257549011.0,
         "30j": 97350687.0
       },
-      "exclu_usd": 0,
+      "exclu_usd": 0.0,
       "raison_exclusion": null,
       "mecanisme": {
         "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
@@ -274,7 +274,7 @@
         "90j": 25492586.0,
         "30j": 7302647.0
       },
-      "exclu_usd": 596000000,
+      "exclu_usd": 596000000.0,
       "raison_exclusion": {
         "fr": "Burn unique de 100 M UNI de la trésorerie le 27/12/2025 (environ 596 M$ à ce moment), décidé par vote comme compensation rétroactive : il n'est pas payé par les revenus de la période.",
         "en": "One-off burn of 100M UNI from the treasury on 27 Dec 2025 (about $596M at the time), approved by vote as a retroactive compensation: it is not paid for by the period's revenue."
@@ -507,11 +507,11 @@
     },
     "thorchain": {
       "statut": "note",
-      "score": 10.270815640866905,
+      "score": 10.270815450918509,
       "fourchette": null,
       "taux": {
-        "365j": 0.10270815640866905,
-        "90j": 0.031048507065108803,
+        "365j": 0.10270815450918509,
+        "90j": 0.031048492950919267,
         "30j": 0.031833696711712246
       },
       "facteur_dilution": 1,
@@ -521,8 +521,8 @@
         "30j": 1599343
       },
       "retenu_usd": {
-        "365j": 540716.1,
-        "90j": 109990.4,
+        "365j": 540716.0900000001,
+        "90j": 109990.35,
         "30j": 50913.0
       },
       "exclu_usd": null,
@@ -600,8 +600,8 @@
         "regle_transition": {
           "fin_sans_hausses": 328653025.0,
           "fin_sans_baisses": 330408070.0,
-          "score_sans_hausses": 10.270815640866905,
-          "score_sans_baisses": 10.270815640866905
+          "score_sans_hausses": 10.270815450918509,
+          "score_sans_baisses": 10.270815450918509
         }
       },
       "sources": [

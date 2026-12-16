@@ -6,7 +6,7 @@ import notes_e21 as n
 
 
 def donnees():
-    return (n.lire(n.ICI / "pilote_v3_resultats.json"), n.lire(n.ICI / "pilote_v3_retenu.json"),
+    return (n.lire(n.ICI / "pilote_v3_resultats.json"), n.lire(n.ICI / "pilote_v3_retenu.json")["projets"],
             n.lire(n.ICI / "notes_e21_saisie.json"), n.lire(n.RACINE / "fiches.json"))
 
 
@@ -87,6 +87,25 @@ class TestNotesE21(unittest.TestCase):
         with self.assertRaises(n.ErreurNotes):
             n.construire(resultats, retenus, saisie, fiches)
 
+    def test_exclusions_et_texte_coherents(self):
+        def texte_sans_exclusion(resultats, saisie):
+            # règle sans exclusion pour Uniswap, mais texte d'exclusion resté dans la saisie
+            retenu = resultats["projets"]["uniswap"]["retenu"]
+            retenu["regle"]["exclusions"], retenu["exclusions_365j"], retenu["exclu_365j"] = [], [], 0.0
+
+        def exclusion_sans_texte(resultats, saisie):
+            saisie["projets"]["thorchain"]["exclusion"] = None  # exclusions datées, montant encore inconnu
+
+        def retenu_en_erreur(resultats, saisie):
+            resultats["projets"]["meteora"]["retenu"]["erreur"] = "Holders Revenue incomplet sur 30 j"
+
+        for changer in (texte_sans_exclusion, exclusion_sans_texte, retenu_en_erreur):
+            resultats, retenus, saisie, fiches = donnees()
+            changer(resultats, saisie)
+            retenus["uniswap"] = resultats["projets"]["uniswap"]["retenu"]["regle"]
+            with self.assertRaises(n.ErreurNotes, msg=changer.__name__):
+                n.construire(resultats, retenus, saisie, fiches)
+
     def test_saut_coingecko_non_declare_refuse(self):
         def oublier(resultats, saisie):
             jour = resultats["projets"]["pump-fun"]["coingecko"]["evenements"][0]["date"]
@@ -144,7 +163,7 @@ class TestNotesE21(unittest.TestCase):
 
     def test_retenu_modifie_sans_recalcul_refuse(self):
         resultats, retenus, saisie, fiches = donnees()
-        retenus["meteora"]["retenu_365j"] = 1
+        retenus["meteora"]["exclusions"][0]["montant"] = 1
         with self.assertRaises(n.ErreurNotes):
             n.construire(resultats, retenus, saisie, fiches)
 

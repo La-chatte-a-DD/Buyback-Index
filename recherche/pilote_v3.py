@@ -4,7 +4,9 @@ Entrées :
 - fiches.json : projets du site (identifiant, nom, identifiant CoinGecko, note v2) ;
 - recherche/pilote_v3_projets.json : réglages de chaque fiche (slug DefiLlama, slugs calculés pour
   comparaison, circulation reconstituée), une entrée obligatoire par fiche ;
-- recherche/pilote_v3_retenu.json : montants retenus à la main (fiche absente = « à compléter ») ;
+- recherche/pilote_v3_retenu.json : règle du montant retenu de chaque fiche (Holders Revenue de
+  DefiLlama moins des exclusions datées, ou montants écrits à la main pour une fenêtre) ; le pilote
+  calcule le montant sur chaque période, fiche sans règle = « à compléter » ;
 - les fichiers de circulation reconstituée nommés dans les réglages (ex. circulation_hyperliquid.json).
 
 Formules (grille E2.1) : taux = montant ÷ revenus de la période ; facteur de dilution = circulation du
@@ -44,8 +46,10 @@ ATTENTE = "à compléter"
 JOUR = timedelta(days=1)
 TOLERANCE = 1e-9
 REGLAGES = {"defillama", "comparaison", "reconstitution", "note"}
-VIDE = {"retenu_365j": None, "retenu_90j": None, "retenu_30j": None,
-        "exclu_365j": None, "raison_exclusion": None, "sources": []}
+VIDE = {"regle": None, "retenu_365j": None, "retenu_90j": None, "retenu_30j": None, "exclu_365j": None}
+REGLES = ("holders_revenue", "manuel")
+MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
+EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
 
 
 def nombre(v):
@@ -68,6 +72,17 @@ def tout_fini(objet):
     if isinstance(objet, list):
         return all(tout_fini(v) for v in objet)
     return not nombre(objet) or fini(objet)
+
+
+def montant_ou_null(v):
+    return v is None or fini(v) and v >= 0
+
+
+def date_valide(v):
+    try:
+        return isinstance(v, str) and date.fromisoformat(v).isoformat() == v
+    except ValueError:
+        return False
 
 
 def dilution(debut, fin):
@@ -279,20 +294,82 @@ def projets_a_calculer(fiches, reglages):
 
 
 def verifier_retenus(retenus, liste):
-    """Montants retenus saisis à la main, contrôlés AVANT le téléchargement (environ 20 minutes) pour
-    qu'une faute de saisie n'arrête pas le calcul après coup : seulement des fiches connues (une
-    faute dans un identifiant laisserait sinon la fiche « à compléter » sans prévenir), et pour
-    chacune retenu_365j, retenu_90j, retenu_30j et exclu_365j : nombre positif ou null."""
-    if not isinstance(retenus, dict):
-        raise ValueError("pilote_v3_retenu.json : un objet avec les montants de chaque fiche est attendu")
-    inconnus = sorted(set(retenus) - {i for i, _, _ in liste})
+    """Règles des montants retenus (pilote_v3_retenu.json), contrôlées AVANT le téléchargement (environ
+    20 minutes) pour qu'une faute de saisie n'arrête pas le calcul après coup. Seulement des fiches
+    connues (une faute dans un identifiant laisserait sinon la fiche « à compléter » sans prévenir).
+    Par fiche : regle = holders_revenue avec exclusions [{date, montant (positif ou null = à
+    chiffrer), dans_holders_revenue (vrai ou faux), raison}], ou regle = manuel avec date_fin et
+    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Champs libres : statut,
+    sources. Renvoie les règles par fiche."""
+    projets = retenus.get("projets") if isinstance(retenus, dict) else None
+    if not isinstance(projets, dict):
+        raise ValueError("pilote_v3_retenu.json : un objet « projets » avec la règle de chaque fiche est attendu")
+    inconnus = sorted(set(projets) - {i for i, _, _ in liste})
     if inconnus:
         raise ValueError(f"pilote_v3_retenu.json : fiches inconnues {inconnus}")
-    cles = [f"retenu_{n}j" for n in DUREES] + ["exclu_365j"]
-    for ident, r in retenus.items():
-        if not isinstance(r, dict) or not all(c in r and (r[c] is None or fini(r[c]) and r[c] >= 0) for c in cles):
-            raise ValueError(f"pilote_v3_retenu.json / {ident} : {', '.join(cles)} attendus (nombre positif ou null)")
-    return retenus
+    for ident, r in projets.items():
+        ou = f"pilote_v3_retenu.json / {ident}"
+        if not isinstance(r, dict) or r.get("regle") not in REGLES:
+            raise ValueError(f"{ou} : regle {' ou '.join(REGLES)} attendue")
+        if r["regle"] == "manuel":
+            permis = {"regle", "date_fin", *MONTANTS_MANUELS, "statut", "sources"}
+            if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
+                raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
+        else:
+            permis = {"regle", "exclusions", "statut", "sources"}
+            exclusions = r.get("exclusions")
+            if not isinstance(exclusions, list) or not all(
+                    isinstance(e, dict) and set(e) == EXCLUSION and date_valide(e["date"])
+                    and montant_ou_null(e["montant"]) and isinstance(e["dans_holders_revenue"], bool)
+                    and isinstance(e["raison"], str) and e["raison"].strip() for e in exclusions):
+                raise ValueError(f"{ou} : exclusions = liste de {{{', '.join(sorted(EXCLUSION))}}} attendue")
+        if set(r) - permis:
+            raise ValueError(f"{ou} : champs inconnus {sorted(set(r) - permis)}")
+    return projets
+
+
+def retenu_calcule(regle, hr, fin):
+    """Montant retenu d'une fiche sur 365, 90 et 30 jours, d'après sa règle :
+    - holders_revenue : Holders Revenue de DefiLlama de la période, moins les exclusions datées dans
+      la période que DefiLlama a comptées dans ce Holders Revenue (dans_holders_revenue). Le montant
+      exclu affiché à part (exclu_365j) = toutes les exclusions datées dans les 365 jours, comptées
+      ou non par DefiLlama (null si l'une n'est pas encore chiffrée) ;
+    - manuel : montants écrits à la main, valables seulement pour la fenêtre qui finit à date_fin.
+    Sans règle, ou si le calcul est impossible (Holders Revenue incomplet, exclusion à retirer non
+    chiffrée, exclusions plus grandes que le Holders Revenue), le montant reste vide (« à compléter »)
+    et l'erreur est notée. Montants en dollars, en nombres à virgule comme les anciennes saisies."""
+    resultat = dict(VIDE, regle=regle)
+    if regle is None:
+        return resultat
+    if regle["regle"] == "manuel":
+        if regle["date_fin"] != fin.isoformat():
+            return dict(resultat, erreur=f"montants manuels saisis pour la fenêtre finissant le {regle['date_fin']}, "
+                                         f"à refaire pour celle du {fin.isoformat()}")
+        return dict(resultat, **{c: None if regle[c] is None else float(regle[c]) for c in MONTANTS_MANUELS})
+
+    def dans(n):
+        debut = fin - (n - 1) * JOUR  # mêmes jours que fenetre() : de fin − (n − 1) jours à fin
+        return [e for e in regle["exclusions"] if debut <= date.fromisoformat(e["date"]) <= fin]
+
+    annee = dans(365)
+    resultat["exclusions_365j"] = annee
+    if all(e["montant"] is not None for e in annee):
+        resultat["exclu_365j"] = float(sum(e["montant"] for e in annee))
+    erreurs = []
+    for n in DUREES:
+        periode = hr[f"{n}j"]
+        a_retirer = [e for e in dans(n) if e["dans_holders_revenue"]]
+        if periode["jours_manquants"] or periode["somme"] is None:
+            erreurs.append(f"Holders Revenue incomplet sur {n} j")
+        elif any(e["montant"] is None for e in a_retirer):
+            erreurs.append(f"exclusion à retirer du Holders Revenue non chiffrée sur {n} j")
+        elif periode["somme"] < sum(e["montant"] for e in a_retirer):
+            erreurs.append(f"exclusions plus grandes que le Holders Revenue sur {n} j")
+        else:
+            resultat[f"retenu_{n}j"] = float(periode["somme"] - sum(e["montant"] for e in a_retirer))
+    if erreurs:
+        resultat["erreur"] = " ; ".join(erreurs)
+    return resultat
 
 
 def slugs(reglage):
@@ -380,11 +457,12 @@ def calculer(donnees, liste, retenus, fin):
         slug = reglage["defillama"]
         retenue = circulation_retenue(reglage, d["coingecko"], fin.isoformat())
         facteur = retenue["facteur_dilution"]
-        retenu = retenus.get(ident, VIDE)
+        mesures = d["defillama"][slug] if slug else mesures_absentes()
+        retenu = retenu_calcule(retenus.get(ident), mesures["HoldersRevenue"], fin)
         projets[ident] = {
             "nom": fiche["nom"], "slug": slug, "gecko_id": fiche["gecko_id"], "score_v2": fiche["score"],
             "defillama": d["defillama"], "coingecko": d["coingecko"], "circulation_retenue": retenue,
-            "retenu": retenu, **calculs(d["defillama"][slug] if slug else mesures_absentes(), retenu, facteur),
+            "retenu": retenu, **calculs(mesures, retenu, facteur),
         }
         comparaisons = {}
         for autre in reglage.get("comparaison", []):
@@ -445,6 +523,26 @@ def facteur_txt(v):
     return f"{v:.4f}" if nombre(v) else afficher(v)
 
 
+def lignes_retenu(retenu):
+    """Règle du montant retenu, exclusions et erreur éventuelle, pour le rapport."""
+    regle = retenu["regle"]
+    if regle is None:
+        lignes = ["", "Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)"]
+    elif regle["regle"] == "manuel":
+        lignes = ["", f"Montant retenu — écrit à la main pour la fenêtre finissant le {regle['date_fin']}"]
+    else:
+        lignes = ["", "Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient"]
+        if regle["exclusions"]:
+            lignes.append("")
+        for e in regle["exclusions"]:
+            effet = "retirée du Holders Revenue" if e["dans_holders_revenue"] else "hors Holders Revenue, affichée à part"
+            dedans = "dans les 365 j" if e in retenu.get("exclusions_365j", []) else "hors des 365 j"
+            lignes.append(f"- {e['date']} — {afficher(e['montant'])} $ ({effet} ; {dedans}) : {e['raison']}")
+    if retenu.get("erreur"):
+        lignes.extend(["", f"Montant retenu — erreur : {retenu['erreur']}"])
+    return lignes
+
+
 def markdown(rapport):
     lignes = ["# Pilote E2.1", "",
               f"Fin incluse (UTC) — {rapport['date_fin']} · Téléchargé le {rapport['date_calcul'][:16]} UTC", ""]
@@ -477,6 +575,7 @@ def markdown(rapport):
                 lignes.append("| " + " | ".join([slug, periode, *valeurs]) + " |")
         for autre, stats in p.get("comparaisons", {}).items():
             lignes.append(f"\nE2 brut de {autre} (comparaison) — {afficher(stats['score_E2_brut'])}")
+        lignes.extend(lignes_retenu(p["retenu"]))
         lignes.append("")
     lignes.extend(["## Classement", "",
                    "Rangs parmi les projets chiffrés dans chaque colonne.", "",
@@ -512,6 +611,8 @@ def markdown(rapport):
     for p in rapport["projets"].values():
         if "erreur" in p["circulation_retenue"]:
             lignes.append(f"- {p['nom']} / circulation retenue — {p['circulation_retenue']['erreur']}")
+        if p["retenu"].get("erreur"):
+            lignes.append(f"- {p['nom']} / montant retenu — {p['retenu']['erreur']}")
     if rapport["non_telecharges"]:
         lignes.append("- Pas de données téléchargées valables pour les réglages actuels (lancer python "
                       f"recherche/pilote_v3.py) — {', '.join(rapport['non_telecharges'])}")
