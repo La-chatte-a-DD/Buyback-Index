@@ -23,12 +23,12 @@ class TestNotesE21(unittest.TestCase):
 
     def test_pilotes(self):
         notes = n.generer()["notes"]
-        attendu = {"hyperliquid": ("en_verification", "100.0"), "uniswap": ("en_verification", "99.0"),
-                   "thorchain": ("note", "10.3")}
+        attendu = {"hyperliquid": ("note", "100.0"), "uniswap": ("en_verification", "99.0"),
+                   "thorchain": ("note", "10.3"), "meteora": ("en_verification", "2.9")}
         for ident, (statut, valeur) in attendu.items():
             self.assertEqual(notes[ident]["statut"], statut, ident)
             self.assertEqual(str(n.affiche(notes[ident]["score"])), valeur, ident)
-        for ident, (bas, haut) in {"pump-fun": ("48.9", "56.8"), "meteora": ("2.8", "3.1")}.items():
+        for ident, (bas, haut) in {"pump-fun": ("48.9", "56.8")}.items():
             self.assertEqual(notes[ident]["statut"], "hors_notation", ident)
             self.assertIsNone(notes[ident]["score"])
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], [bas, haut], ident)
@@ -36,8 +36,42 @@ class TestNotesE21(unittest.TestCase):
     def test_score_repris_du_pilote(self):
         resultats = donnees()[0]
         notes = n.generer()["notes"]
-        for ident in ("hyperliquid", "uniswap", "thorchain"):
+        for ident in ("hyperliquid", "uniswap", "thorchain", "meteora"):
             self.assertEqual(notes[ident]["score"], resultats["projets"][ident]["score_E21"])
+
+    def test_circulation_officielle_hyperliquid(self):
+        officielle = n.lire(n.ICI / "circulation_hyperliquid.json")
+        c = n.generer()["notes"]["hyperliquid"]["circulation"]
+        self.assertEqual((c["source"], c["debut"], c["fin"], c["sauts"]),
+                         ("api_officielle", officielle["debut"], officielle["fin"], []))
+        # Baisse estimée ; dans le cas le moins favorable, la note doit rester la même au dixième.
+        self.assertLessEqual(officielle["variation_fenetre"]["estimation"], 0)
+        taux = n.lire(n.ICI / "pilote_v3_resultats.json")["projets"]["hyperliquid"]["taux_retenu_365j"]
+        self.assertEqual(n.affiche(n.pilote.score(taux, officielle["facteur_dilution_prudent"])),
+                         n.affiche(n.pilote.score(taux, officielle["facteur_dilution"])))
+
+    def reconstitution_refusee(self, changer_saisie=None, changer_fichier=None):
+        resultats, retenus, saisie, fiches = donnees()
+        if changer_saisie:
+            changer_saisie(saisie["projets"]["hyperliquid"])
+        fichier = n.lire(n.ICI / "circulation_hyperliquid.json")
+        if changer_fichier:
+            changer_fichier(fichier)
+        original = n.lire
+        n.lire = lambda chemin: fichier if chemin.name == "circulation_hyperliquid.json" else original(chemin)
+        try:
+            with self.assertRaises(n.ErreurNotes):
+                n.construire(resultats, retenus, saisie, fiches)
+        finally:
+            n.lire = original
+
+    def test_reconstitution_controlee(self):
+        self.reconstitution_refusee(changer_fichier=lambda f: f.update(date_debut="2025-12-01"))
+        self.reconstitution_refusee(changer_fichier=lambda f: f.update(facteur_dilution=0.9))
+        self.reconstitution_refusee(changer_fichier=lambda f: f.update(facteur_dilution_prudent=0.98))
+        self.reconstitution_refusee(changer_saisie=lambda s: s["circulation"].update(source="coingecko"))
+        self.reconstitution_refusee(changer_saisie=lambda s: s.update(
+            sauts=[{"dates": ["2026-05-27"], "explique": False}]))
 
     def test_sans_saut_non_explique(self):
         self.assertIsNone(n.regle_transition(100, 125, 0.5, [{"variation": 20, "explique": True}]))

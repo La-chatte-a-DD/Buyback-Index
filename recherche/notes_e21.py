@@ -5,6 +5,8 @@ Aucune requête réseau. Entrées :
   dilution et sauts de circulation CoinGecko, calculés par pilote_v3.py ;
 - recherche/pilote_v3_retenu.json : montants retenus à la main (doit être celui utilisé par
   pilote_v3_resultats.json, sinon relancer pilote_v3.py) ;
+- recherche/circulation_hyperliquid.json (et autres fichiers nommés dans la saisie) : circulation
+  officielle reconstituée, qui remplace alors la série CoinGecko pour le facteur de dilution ;
 - recherche/notes_e21_saisie.json : ce qui est établi à la main pour chaque projet (source de
   la circulation, sauts expliqués ou non, textes bilingues, sources, date de vérification) ;
 - fiches.json : identifiants des projets du site.
@@ -152,6 +154,32 @@ def controler(ident, p, retenu_saisi):
         raise ErreurNotes(f"{ident} : score E2.1 incohérent avec taux × facteur")
 
 
+def circulation_reconstituee(ident, circulation, c, date_fin, sauts):
+    """Circulation officielle reconstituée par un script de recherche (ex. circulation_hyperliquid.py) :
+    elle remplace la série CoinGecko pour le facteur de dilution. Contrôles : même fenêtre que le
+    pilote, facteur = début ÷ fin (au plus 1), facteur prudent ≤ facteur, pas de sauts CoinGecko."""
+    fichier = circulation.get("reconstitution")
+    if fichier is None:
+        return None
+    if circulation.get("source") != "api_officielle":
+        raise ErreurNotes(f"{ident} : une circulation reconstituée exige la source api_officielle")
+    if sauts:
+        raise ErreurNotes(f"{ident} : pas de sauts CoinGecko avec une circulation reconstituée")
+    r = lire(ICI / fichier)
+    if r.get("date_debut") != c["date_debut_utilisee"] or r.get("date_fin") != date_fin:
+        raise ErreurNotes(f"{ident} : {fichier} ne porte pas sur la fenêtre du pilote ; relancer son script")
+    if not all(isinstance(r.get(k), (int, float)) and r[k] > 0 for k in ("debut", "fin")):
+        raise ErreurNotes(f"{ident} : {fichier} : circulation de début ou de fin manquante")
+    if not all(isinstance(r.get(k), (int, float)) and 0 < r[k] <= 1
+               for k in ("facteur_dilution", "facteur_dilution_prudent")):
+        raise ErreurNotes(f"{ident} : {fichier} : facteur de dilution manquant")
+    if not proche(pilote.dilution(r["debut"], r["fin"]), r["facteur_dilution"]):
+        raise ErreurNotes(f"{ident} : {fichier} : facteur incohérent avec début ÷ fin")
+    if r["facteur_dilution_prudent"] > r["facteur_dilution"] + TOLERANCE:
+        raise ErreurNotes(f"{ident} : {fichier} : facteur prudent plus élevé que l'estimation")
+    return r
+
+
 def note_projet(ident, saisie, p, gecko_id, retenu_saisi, date_fin):
     controler(ident, p, retenu_saisi)
     c = p["coingecko"]
@@ -170,7 +198,17 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, date_fin):
                       "sources": verifier_sources(s.get("sources", []), f"{ou} / sources")})
     regle = regle_transition(c["circulation_debut"], c["circulation_fin"], p["taux_retenu_365j"], sauts)
     source = saisie["circulation"]["source"]
-    statut, score, fourchette = statut_et_score(source, p["score_E21"], regle)
+    debut, fin, facteur, score_mesure = (c["circulation_debut"], c["circulation_fin"],
+                                         c["facteur_dilution"], p["score_E21"])
+    officielle = circulation_reconstituee(ident, saisie["circulation"], c, date_fin, sauts)
+    if officielle:
+        debut, fin, facteur = officielle["debut"], officielle["fin"], officielle["facteur_dilution"]
+        score_mesure = pilote.score(p["taux_retenu_365j"], facteur)
+        prudent = pilote.score(p["taux_retenu_365j"], officielle["facteur_dilution_prudent"])
+        if affiche(prudent) != affiche(score_mesure):
+            raise ErreurNotes(f"{ident} : le facteur prudent donne une autre note au dixième "
+                              f"({affiche(prudent)} au lieu de {affiche(score_mesure)}) : à trancher à la main")
+    statut, score, fourchette = statut_et_score(source, score_mesure, regle)
     exclusion = verifier_texte(saisie.get("exclusion"), f"{ident} / exclusion", facultatif=True)
     exclu = p["retenu"]["exclu_365j"]
     if exclu and exclusion is None:
@@ -187,7 +225,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, date_fin):
         "score": score,
         "fourchette": fourchette,
         "taux": {d: p[f"taux_retenu_{d}"] for d in DUREES},
-        "facteur_dilution": c["facteur_dilution"],
+        "facteur_dilution": facteur,
         "revenus_usd": {d: p["defillama"][p["slug"]]["Revenue"][d]["somme"] for d in DUREES},
         "retenu_usd": {d: p["retenu"][f"retenu_{d}"] for d in DUREES},
         "exclu_usd": exclu,
@@ -196,9 +234,9 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, date_fin):
         "circulation": {
             "source": source,
             "date_debut": verifier_date(c["date_debut_utilisee"], f"{ident} / circulation"),
-            "debut": c["circulation_debut"],
+            "debut": debut,
             "date_fin": date_fin,
-            "fin": c["circulation_fin"],
+            "fin": fin,
             "note": verifier_texte(saisie["circulation"].get("note"), f"{ident} / circulation", facultatif=True),
             "sauts": sauts,
             "regle_transition": regle,

@@ -6,7 +6,7 @@
   "date_fin": "2026-12-12",
   "notes": {
     "hyperliquid": {
-      "statut": "en_verification",
+      "statut": "note",
       "score": 100,
       "fourchette": null,
       "taux": {
@@ -32,61 +32,17 @@
         "en": "Platform fees fund the Assistance Fund, which buys back HYPE. These HYPE stay on a system address with no private key (0xfefe…fefe); in December 2025, validators voted to treat them as burned (85% in favour). Counted: DefiLlama's Holders Revenue, which equals all of the protocol's revenue."
       },
       "circulation": {
-        "source": "coingecko",
+        "source": "api_officielle",
         "date_debut": "2025-12-14",
-        "debut": 270647666.7682948,
+        "debut": 301272341.3526252,
         "date_fin": "2026-12-12",
-        "fin": 237554828.43183815,
+        "fin": 300665309.3268487,
         "note": {
-          "fr": "Facteur calculé sur la série de CoinGecko, faute d'historique de l'API officielle avant le 13/12/2026 (début de notre archive). Les deux sources ne mesurent pas la même chose : le 15/12/2026, CoinGecko compte 237,5 M HYPE en circulation et l'API officielle d'Hyperliquid 300,6 M. Le facteur reste à confirmer avec l'API officielle.",
-          "en": "Factor computed from CoinGecko's series, as there is no history of the official API before 13 Dec 2026 (start of our archive). The two sources do not measure the same thing: on 15 Dec 2026, CoinGecko counts 237.5M HYPE in circulation and Hyperliquid's official API 300.6M. The factor still has to be confirmed with the official API."
+          "fr": "Règle de l'API officielle d'Hyperliquid : offre totale − HYPE de l'équipe et de l'Assistance Fund − émissions futures. L'API ne donnant que la valeur du jour, la circulation du début est reconstituée avec ses autres données : équipe exacte (opérations, ventes et récompenses ; même solde que l'API aujourd'hui), Assistance Fund d'après sa valeur en dollars et le prix du HYPE, émissions futures d'après la genèse et le taux de récompense du staking. Les burns de la période ne sont pas comptés (cas le moins favorable) : la circulation a baissé d'environ 0,6 M HYPE, d'où un facteur de 1. Avec toutes les bornes les moins favorables, elle aurait monté d'au plus 0,09 M HYPE (0,03 %), ce qui donne la même note au dixième. CoinGecko compte environ 63 M HYPE de moins, car il retire aussi les adresses qui ont reçu 6 % et 0,3 % de l'offre à la genèse (Hyper Foundation et subventions) ; il ne sert que de contrôle.",
+          "en": "Rule of Hyperliquid's official API: total supply − HYPE held by the team and the Assistance Fund − future emissions. As the API only gives today's value, the starting supply is rebuilt from its other data: team exact (transfers, sales and rewards; same balance as the API today), Assistance Fund from its dollar value and the HYPE price, future emissions from genesis and the staking reward rate. Burns during the period are left out (least favourable case): circulating supply fell by about 0.6M HYPE, hence a factor of 1. With all the least favourable bounds, it would have risen by at most 0.09M HYPE (0.03%), which gives the same score to one decimal. CoinGecko counts about 63M fewer HYPE, as it also removes the addresses that received 6% and 0.3% of the supply at genesis (Hyper Foundation and grants); it is only used as a check."
         },
-        "sauts": [
-          {
-            "dates": [
-              "2025-12-24"
-            ],
-            "variation": -33042631.83179927,
-            "explique": true,
-            "texte": {
-              "fr": "CoinGecko retire de la circulation les HYPE de l'Assistance Fund après le vote des validateurs qui les considère comme brûlés. Ces HYPE avaient été rachetés avant la période.",
-              "en": "CoinGecko removes the Assistance Fund's HYPE from circulation after the validator vote treating them as burned. These HYPE had been bought back before the period."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "crypto.news : vote des validateurs sur l'Assistance Fund",
-                  "en": "crypto.news: validator vote on the Assistance Fund"
-                },
-                "url": "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/"
-              }
-            ]
-          },
-          {
-            "dates": [
-              "2026-05-27"
-            ],
-            "variation": -15939601.879999995,
-            "explique": false,
-            "texte": null,
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-10-29"
-            ],
-            "variation": 16961100.30000004,
-            "explique": false,
-            "texte": null,
-            "sources": []
-          }
-        ],
-        "regle_transition": {
-          "fin_sans_hausses": 220593728.1318381,
-          "fin_sans_baisses": 253494430.31183815,
-          "score_sans_hausses": 100,
-          "score_sans_baisses": 100
-        }
+        "sauts": [],
+        "regle_transition": null
       },
       "sources": [
         {
@@ -119,10 +75,31 @@
         },
         {
           "label": {
-            "fr": "Notre archive du 15/12/2026 (API officielle et CoinGecko)",
-            "en": "Our archive of 15 Dec 2026 (official API and CoinGecko)"
+            "fr": "Hyperliquid : documentation de l'API (tokenDetails)",
+            "en": "Hyperliquid: API documentation (tokenDetails)"
           },
-          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/archivage/jours/2026-12-15.json"
+          "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/spot"
+        },
+        {
+          "label": {
+            "fr": "Hyperliquid : documentation du staking (récompenses payées par les émissions futures)",
+            "en": "Hyperliquid: staking documentation (rewards paid from future emissions)"
+          },
+          "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking"
+        },
+        {
+          "label": {
+            "fr": "Notre script de reconstitution de la circulation officielle",
+            "en": "Our script rebuilding the official circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_hyperliquid.py"
+        },
+        {
+          "label": {
+            "fr": "Notre archive du 13/12/2026 (valeurs officielles de l'API)",
+            "en": "Our archive of 13 Dec 2026 (official API values)"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/archivage/jours/2026-12-13.json"
         }
       ],
       "verifie_le": "2026-12-15"
@@ -359,12 +336,9 @@
       "verifie_le": "2026-12-13"
     },
     "meteora": {
-      "statut": "hors_notation",
-      "score": null,
-      "fourchette": [
-        2.7775411481473156,
-        3.065712328053769
-      ],
+      "statut": "en_verification",
+      "score": 2.8931747005880517,
+      "fourchette": null,
       "taux": {
         "365j": 0.034159681621981346,
         "90j": 0.14179320792107153,
@@ -397,8 +371,8 @@
         "date_fin": "2026-12-12",
         "fin": 572536346.562161,
         "note": {
-          "fr": "Circulation tirée de CoinGecko, dont la série change de méthode en mai 2026 : paliers mensuels d'environ 7,2 M MET jusqu'au 04/05, saut de +32,2 M le 05/05, données fausses du 14 au 25/05, retour le 26/05 à un niveau inférieur de 23,8 M, puis hausses quotidiennes d'environ 0,08 M. Le saut du 05/05 et l'écart du 26/05 ne sont pas expliqués.",
-          "en": "Circulating supply from CoinGecko, whose series changes method in May 2026: monthly steps of about 7.2M MET until 4 May, a +32.2M jump on 5 May, wrong data from 14 to 25 May, a return on 26 May to a level 23.8M lower, then daily rises of about 0.08M. The 5 May jump and the 26 May gap are not explained."
+          "fr": "Circulation tirée de CoinGecko. Calendrier officiel : 7 222 222 MET débloqués chaque mois (2,5 M pour l'équipe, 4,72 M pour la réserve de l'écosystème). En mai 2026, l'équipe place un an de ses tokens (30 M) dans Jupiter Lock, qui les libère en continu jusqu'au 28/02/2027. CoinGecko les compte d'abord à tort comme libres (05/05), puis lit Jupiter Lock à partir du 26/05 : depuis, la série suit le calendrier officiel (82 192 MET par jour pour l'équipe, 4,72 M par mois pour la réserve).",
+          "en": "Circulating supply from CoinGecko. Official schedule: 7,222,222 MET unlocked each month (2.5M for the team, 4.72M for the ecosystem reserve). In May 2026, the team moves one year of its tokens (30M) into Jupiter Lock, which releases them continuously until 28 Feb 2027. CoinGecko first counts them as free by mistake (5 May), then reads Jupiter Lock from 26 May: since then, the series follows the official schedule (82,192 MET per day for the team, 4.72M per month for the reserve)."
         },
         "sauts": [
           {
@@ -432,9 +406,20 @@
               "2026-05-05"
             ],
             "variation": 32222221.88617313,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "explique": true,
+            "texte": {
+              "fr": "+32 222 222 MET = déblocage d'avril de la réserve de l'écosystème (4 722 222, au calendrier) + 27 500 000 MET de l'équipe placés dans Jupiter Lock, comptés à tort comme libres (un an de tokens, 30 M, moins les 2,5 M de mars déjà comptés).",
+              "en": "+32,222,222 MET = April unlock of the ecosystem reserve (4,722,222, on schedule) + 27,500,000 team MET moved into Jupiter Lock and counted as free by mistake (one year of tokens, 30M, minus the 2.5M of March already counted)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Meteora : rapport aux détenteurs du 1er semestre 2026 (Jupiter Lock, déblocages mensuels)",
+                  "en": "Meteora: H1 2026 token holder report (Jupiter Lock, monthly unlocks)"
+                },
+                "url": "https://ir.meteora.ag/assets/Meteora_H1_2026_Token_Holder_Report.pdf"
+              }
+            ]
           },
           {
             "dates": [
@@ -442,20 +427,23 @@
               "2026-05-26"
             ],
             "variation": -23835618.67250198,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Données fausses du 14 au 25/05 ; au retour, le niveau est inférieur de 23,8 M MET à celui d'avant.",
-              "en": "Wrong data from 14 to 25 May; on its return, the level is 23.8M MET lower than before."
+              "fr": "Données fausses du 14 au 25/05. Le 26/05, CoinGecko lit Jupiter Lock et ne compte plus que les tokens de l'équipe déjà libérés (30 M sur 365 jours, soit 82 192 MET par jour) : le niveau retombe sur le calendrier officiel, à 43 MET près.",
+              "en": "Wrong data from 14 to 25 May. On 26 May, CoinGecko reads Jupiter Lock and only counts the team tokens already released (30M over 365 days, i.e. 82,192 MET per day): the level falls back onto the official schedule, within 43 MET."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Meteora : rapport aux détenteurs du 1er semestre 2026 (Jupiter Lock, déblocages mensuels)",
+                  "en": "Meteora: H1 2026 token holder report (Jupiter Lock, monthly unlocks)"
+                },
+                "url": "https://ir.meteora.ag/assets/Meteora_H1_2026_Token_Holder_Report.pdf"
+              }
+            ]
           }
         ],
-        "regle_transition": {
-          "fin_sans_hausses": 540314124.6759878,
-          "fin_sans_baisses": 596371965.234663,
-          "score_sans_hausses": 3.065712328053769,
-          "score_sans_baisses": 2.7775411481473156
-        }
+        "regle_transition": null
       },
       "sources": [
         {
@@ -506,6 +494,13 @@
             "en": "Solana Compass: Referral Staking cycle 2"
           },
           "url": "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1"
+        },
+        {
+          "label": {
+            "fr": "Meteora : rapport aux détenteurs du 1er semestre 2026 (Jupiter Lock, déblocages mensuels)",
+            "en": "Meteora: H1 2026 token holder report (Jupiter Lock, monthly unlocks)"
+          },
+          "url": "https://ir.meteora.ag/assets/Meteora_H1_2026_Token_Holder_Report.pdf"
         }
       ],
       "verifie_le": "2026-12-15"
