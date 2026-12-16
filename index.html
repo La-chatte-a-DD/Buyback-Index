@@ -93,6 +93,9 @@ td.n a span{font-weight:400;text-decoration:none}
 .fiche-e21 li{margin-block:6px}
 @media(min-width:360px){.fiche-e21 td{white-space:nowrap}}
 .fiche-e21 th{overflow-wrap:normal}
+.fiche-e21 dl{margin-block:6px}
+.fiche-e21 dt{font-weight:600}
+.fiche-e21 dd{margin:0 0 6px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .cards article,.reading{padding:24px}
 .cards p,.cards ul,.reading p{margin-top:10px;color:var(--mut)}
@@ -363,7 +366,7 @@ const translations = {
     gridError:"E2.1 grid preview unavailable: notes_e21.json is missing or invalid.",
     e21Window:(from,to)=>"E2.1 grid · period: "+from+" to "+to+".",
     e21Intro:"The score measures the share of the protocol's revenue that went to token holders for good over the last 365 days: a buyback followed by a burn, a verified distribution or a proven irreversible lock. Example: $100M of revenue, of which $40M is used to buy back and burn tokens → 40 out of 100.",
-    e21NotCounted:"Not counted: money kept in a treasury that can be reused, a temporary lock or a mere announcement. These amounts are shown separately in the profile and do not enter the score.",
+    e21NotCounted:"Not counted: money kept in a treasury that can be reused, a temporary lock or a mere announcement. These amounts are shown separately in the profile and do not enter the score. For held buybacks, the profile also shows who can withdraw them, as checked on-chain: address, type of contract, delay, any bypass role, and whether a lock is written in the code or only announced.",
     e21Dilution:"Dilution: if the circulating supply grew over the period, the score is multiplied by the old supply divided by the new one. Example: 25% more tokens in circulation → the score keeps 80% of its points (100 ÷ 125). If the supply fell, there is no bonus.",
     e21Recent:"The 90-day and 30-day rates are shown next to the score to show the recent trend; they do not change the score.",
     e21Burn:"Burn: tokens sent to an address with no private key and no withdrawal function count as burned. A buyback held and burned later counts on its purchase date.",
@@ -384,7 +387,11 @@ const translations = {
     unscoredReasons:{revenus:"Revenue not available",montants_reverses:"Returned amounts incomplete",circulation:"Circulating supply not available"},
     young:"Less than a year", e21Reason:"Why it is not scored",
     e21YoungLine:(from,days)=>"Less than a year old: history since "+from+" ("+days+" days). Dilution is measured from that first day.",
-    e21ProgramStart:from=>"Program started on "+from+": the amount returned counts as 0 before that date."
+    e21ProgramStart:from=>"Program started on "+from+": the amount returned counts as 0 before that date.",
+    e21Custody:"Who can withdraw the held buybacks", e21CustodyContract:"Contract", e21CustodyWho:"Who can withdraw",
+    e21CustodyDelay:"Delay before withdrawal", e21CustodyBypass:"Bypass role", e21CustodyLock:"Lock",
+    e21CustodyChecked:"Checked on-chain on",
+    custodyLocks:{code:"written in the contract code",declaration:"none in the code: commitment only announced",aucun:"none, and no announced commitment"}
   },
   fr: {
     navigation:"Navigation principale", language:"Langue", rankings:"Classements", pe:"P/E", sectors:"Secteurs",
@@ -451,7 +458,7 @@ const translations = {
     gridError:"Aperçu de la grille E2.1 indisponible : notes_e21.json est absent ou invalide.",
     e21Window:(from,to)=>"Grille E2.1 · période : du "+from+" au "+to+".",
     e21Intro:"Le score mesure la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours : rachat suivi d'un burn, distribution vérifiée ou blocage irréversible démontré. Exemple : 100 M$ de revenus, dont 40 M$ servent à racheter et brûler des tokens → 40 sur 100.",
-    e21NotCounted:"Ne comptent pas : l'argent gardé dans une trésorerie réutilisable, un blocage temporaire ou une simple annonce. Ces montants sont affichés à part dans la fiche et n'entrent pas dans le score.",
+    e21NotCounted:"Ne comptent pas : l'argent gardé dans une trésorerie réutilisable, un blocage temporaire ou une simple annonce. Ces montants sont affichés à part dans la fiche et n'entrent pas dans le score. Pour les rachats gardés, la fiche indique aussi qui peut les retirer, d'après une vérification on-chain : adresse, type de contrat, délai, éventuel rôle de contournement, et si un verrou est inscrit dans le code ou seulement annoncé.",
     e21Dilution:"Dilution : si l'offre en circulation a augmenté sur la période, le score est multiplié par l'ancienne offre divisée par la nouvelle. Exemple : 25 % de tokens en plus en circulation → le score garde 80 % de ses points (100 ÷ 125). Si l'offre a baissé, il n'y a pas de bonus.",
     e21Recent:"Les taux sur 90 jours et sur 30 jours sont affichés à côté du score pour montrer l'évolution récente ; ils ne changent pas le score.",
     e21Burn:"Burn : des tokens envoyés à une adresse sans clé privée et sans fonction de retrait comptent comme brûlés. Un rachat gardé puis brûlé compte à sa date d'achat.",
@@ -472,7 +479,11 @@ const translations = {
     unscoredReasons:{revenus:"Revenus non disponibles",montants_reverses:"Montants reversés incomplets",circulation:"Offre en circulation non disponible"},
     young:"Moins d'un an", e21Reason:"Pourquoi il n'est pas noté",
     e21YoungLine:(from,days)=>"Moins d'un an : historique depuis le "+from+" ("+days+" jours). La dilution est mesurée depuis ce premier jour.",
-    e21ProgramStart:from=>"Programme commencé le "+from+" : le montant reversé compte pour 0 avant cette date."
+    e21ProgramStart:from=>"Programme commencé le "+from+" : le montant reversé compte pour 0 avant cette date.",
+    e21Custody:"Qui peut retirer les rachats gardés", e21CustodyContract:"Contrat", e21CustodyWho:"Qui peut retirer",
+    e21CustodyDelay:"Délai avant retrait", e21CustodyBypass:"Rôle de contournement", e21CustodyLock:"Verrou",
+    e21CustodyChecked:"Vérifié on-chain le",
+    custodyLocks:{code:"inscrit dans le code du contrat",declaration:"aucun dans le code : engagement seulement annoncé",aucun:"aucun, ni engagement annoncé"}
   }
 };
 const languages = {en:"English",zh:"中文",hi:"हिन्दी",es:"Español",ar:"العربية",fr:"Français",pt:"Português",
@@ -615,6 +626,7 @@ function validFiches(data){
 }
 
 const unscoredReasonKeys = {revenus:1,montants_reverses:1,circulation:1};
+const CUSTODY_KEYS = ["adresse","chaine","lien","contrat","qui_peut_retirer","delai","contournement","verrou","verifie_le","sources"];
 function validNotes(data){
   const number=Number.isFinite;
   const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T00:00:00Z"));
@@ -628,6 +640,13 @@ function validNotes(data){
     typeof s.explique==="boolean"&&textOrNull(s.texte)&&(!s.explique||text(s.texte))&&links(s.sources);
   const rule=r=>r===null||(!!r&&["fin_sans_hausses","fin_sans_baisses"].every(key=>number(r[key])&&r[key]>0)&&
     ["score_sans_hausses","score_sans_baisses"].every(key=>onScale(r[key])));
+  const custody=list=>list===null||(Array.isArray(list)&&list.length>0&&list.every(g=>!!g&&typeof g==="object"&&
+    Object.keys(g).length===CUSTODY_KEYS.length&&CUSTODY_KEYS.every(key=>Object.hasOwn(g,key))&&
+    typeof g.adresse==="string"&&/^[A-Za-z0-9._:-]{3,128}$/.test(g.adresse)&&
+    typeof g.chaine==="string"&&!!g.chaine.trim()&&g.chaine.length<=40&&
+    typeof g.lien==="string"&&g.lien.startsWith("https://")&&!!urlFor(g.lien)&&
+    ["contrat","qui_peut_retirer","delai"].every(key=>text(g[key]))&&textOrNull(g.contournement)&&
+    ["code","declaration","aucun"].includes(g.verrou)&&isDate(g.verifie_le)&&links(g.sources)&&g.sources.length>0));
   const supply=c=>!!c&&["outil","api_officielle","coingecko"].includes(c.source)&&isDate(c.date_debut)&&isDate(c.date_fin)&&
     number(c.debut)&&c.debut>0&&number(c.fin)&&c.fin>0&&textOrNull(c.note)&&Array.isArray(c.sauts)&&c.sauts.every(jump)&&
     rule(c.regle_transition);
@@ -639,7 +658,7 @@ function validNotes(data){
   const young=(j,c)=>j===null||(!!j&&typeof j==="object"&&isDate(j.lancement)&&j.depuis===c.date_debut&&
     data.date_debut<=j.lancement&&j.lancement<=j.depuis&&j.depuis<=c.date_fin&&Number.isInteger(j.jours)&&j.jours===daysBetween(j.depuis,c.date_fin)+1);
   return Object.entries(data.notes).every(([id,n])=>/^[-a-z0-9]+$/.test(id)&&!!n&&typeof n==="object"&&
-    ["note","en_verification","hors_notation"].includes(n.statut)&&text(n.mecanisme)&&links(n.sources)&&isDate(n.verifie_le)&&
+    ["note","en_verification","hors_notation"].includes(n.statut)&&text(n.mecanisme)&&links(n.sources)&&isDate(n.verifie_le)&&custody(n.garde)&&
     (Object.hasOwn(unscoredReasonKeys,n.motif)
       ? n.statut==="hors_notation"&&n.score===null&&n.fourchette===null&&text(n.motif_detail)&&figures.every(key=>n[key]===null)
       : n.motif_detail===null&&
@@ -771,7 +790,19 @@ function e21Detail(f){
     const url = urlFor(source.url);
     return url ? ['<a href="'+esc(url)+'">'+esc(txt(source.label))+'</a>'] : [];
   });
-  const footer = '<h3>'+T.e21Sources+'</h3>'+listHtml(links(n.sources))+
+  // Rachats gardés : qui peut retirer les tokens (vérifié on-chain), affiché tel que saisi.
+  const custody = (n.garde || []).map(g => {
+    const url = urlFor(g.lien), address = '<code>'+esc(g.adresse)+'</code>';
+    const fields = [[T.e21CustodyContract,esc(txt(g.contrat))],[T.e21CustodyWho,esc(txt(g.qui_peut_retirer))],
+      [T.e21CustodyDelay,esc(txt(g.delai))],[T.e21CustodyBypass,g.contournement ? esc(txt(g.contournement)) : T.none],
+      [T.e21CustodyLock,esc(T.custodyLocks[g.verrou])]];
+    return '<li><strong>'+(url ? '<a href="'+esc(url)+'">'+address+'</a>' : address)+'</strong> · '+esc(g.chaine)+
+      '<dl>'+fields.map(([label,value]) => '<dt>'+label+'</dt><dd>'+value+'</dd>').join("")+'</dl>'+
+      '<p>'+T.e21CustodyChecked+' <time datetime="'+esc(g.verifie_le)+'">'+esc(dayLabel(g.verifie_le,"long"))+'</time> · '+
+      links(g.sources).join(", ")+'</p></li>';
+  }).join("");
+  const footer = (custody ? '<h3>'+T.e21Custody+'</h3><ul>'+custody+'</ul>' : "")+
+    '<h3>'+T.e21Sources+'</h3>'+listHtml(links(n.sources))+
     '<p><strong>'+T.e21Checked+'</strong> · <time datetime="'+esc(n.verifie_le)+'">'+esc(dayLabel(n.verifie_le,"long"))+'</time></p></section>';
   if(!c)return '<section class="fiche-e21" aria-labelledby="ficheE21Title"><h3 id="ficheE21Title">'+T.e21Title+'</h3>'+
     '<p><strong>'+T.e21Reason+'</strong> · '+esc(T.unscoredReasons[n.motif])+'. '+esc(txt(n.motif_detail))+'</p>'+

@@ -127,7 +127,7 @@ class TestNotesE21(unittest.TestCase):
         essai(manuel(596000000.0, True))()  # règle manuelle cohérente : acceptée
         essai(manuel(0.0, False))()
 
-        def garde(garder_texte):
+        def garde(garder_texte, avec_garde=True):
             # Uniswap sans exclusion datée, mais avec une période de rachats gardés dans les 365 jours
             def changer(resultats, saisie):
                 retenu = resultats["projets"]["uniswap"]["retenu"]
@@ -139,11 +139,15 @@ class TestNotesE21(unittest.TestCase):
                 retenu["exclu_365j"] = 0.0
                 if not garder_texte:
                     saisie["projets"]["uniswap"]["exclusion"] = None
-            changer.__name__ = f"garde_{garder_texte}"
+                if avec_garde:
+                    saisie["projets"]["uniswap"]["garde"] = copy.deepcopy(GARDE)
+            changer.__name__ = f"garde_{garder_texte}_{avec_garde}"
             return changer
 
         with self.assertRaises(n.ErreurNotes):
             essai(garde(False))()  # rachats gardés sans explication
+        with self.assertRaises(n.ErreurNotes):
+            essai(garde(True, avec_garde=False))()  # rachats gardés sans dire qui peut les retirer
         essai(garde(True))()
 
     def test_saut_coingecko_non_declare_refuse(self):
@@ -241,6 +245,16 @@ class TestNotesE21(unittest.TestCase):
 
 
 SOURCE = "https://example.org/annonce-officielle"
+GARDE = [{"adresse": "0x9A709B7B69EA42D5eeb1ceBC48674C69E1569eC6", "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x9A709B7B69EA42D5eeb1ceBC48674C69E1569eC6",
+          "contrat": {"fr": "Contrat à délai (timelock).", "en": "Timelock contract."},
+          "qui_peut_retirer": {"fr": "Un multisig de l'équipe.", "en": "A team multisig."},
+          "delai": {"fr": "2 jours minimum.", "en": "2 days minimum."},
+          "contournement": {"fr": "Un second multisig peut exécuter sans délai.",
+                            "en": "A second multisig can execute with no delay."},
+          "verrou": "declaration", "verifie_le": "2026-12-16",
+          "sources": [{"label": {"fr": "Code du contrat", "en": "Contract code"},
+                       "url": "https://etherscan.io/address/0x9A709B7B69EA42D5eeb1ceBC48674C69E1569eC6#code"}]}]
 RAISON = {"fr": "Raison écrite à la main.", "en": "Reason written by hand."}
 
 
@@ -359,6 +373,59 @@ class TestStatutsEtRegles(unittest.TestCase):
                                                                           "jours": 256})):  # depuis ≠ début de la circulation
             essai = copy.deepcopy(objet)
             modifier(essai)
+            with self.assertRaises(n.ErreurNotes):
+                n.valider(essai)
+
+
+class TestGarde(unittest.TestCase):
+    """Qui peut retirer les rachats gardés : recopié tel quel, format contrôlé à la saisie et dans le fichier."""
+
+    def construire(self, garde, ident="uniswap"):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        saisie["projets"][ident]["garde"] = garde
+        return n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"][ident]
+
+    def test_absent_par_defaut(self):
+        self.assertTrue(all(note["garde"] is None for note in n.generer()["notes"].values()))
+
+    def test_recopie_tel_quel(self):
+        self.assertEqual(self.construire(copy.deepcopy(GARDE))["garde"], GARDE)
+        sans = copy.deepcopy(GARDE)
+        sans[0]["contournement"] = None
+        self.assertIsNone(self.construire(sans)["garde"][0]["contournement"])
+
+    def test_projet_hors_notation(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        mecanisme = saisie["projets"]["uniswap"]["mecanisme"]
+        note = TestStatutsEtRegles().hors_notation(
+            TestStatutsEtRegles().sans_slug,
+            {"mecanisme": mecanisme, "hors_notation": RAISON, "garde": copy.deepcopy(GARDE),
+             "sources": [], "verifie_le": "2026-12-16"})
+        self.assertEqual(note["garde"], GARDE)
+
+    def test_saisie_refusee(self):
+        def changer(**champs):
+            g = copy.deepcopy(GARDE)
+            g[0].update(champs)
+            return g
+        sans_delai = copy.deepcopy(GARDE)
+        del sans_delai[0]["delai"]
+        for garde in ([], {"adresse": "x"}, sans_delai, changer(champ="x"),
+                      changer(verrou="verrouille"), changer(sources=[]), changer(lien="http://etherscan.io"),
+                      changer(adresse="0x 12"), changer(chaine=""), changer(delai={"fr": "2 jours"}),
+                      changer(contournement="aucun"), changer(verifie_le="2026-13-01")):
+            with self.assertRaises(n.ErreurNotes, msg=garde):
+                self.construire(garde)
+
+    def test_fichier_refuse(self):
+        bon = n.generer()
+        bon["notes"]["uniswap"]["garde"] = copy.deepcopy(GARDE)
+        n.valider(bon)
+        for modifier in (lambda g: g.clear(), lambda g: g[0].update(verrou="x"),
+                         lambda g: g[0].update(lien="javascript:alert(1)"), lambda g: g[0].pop("sources"),
+                         lambda g: g[0].update(qui_peut_retirer=None), lambda g: g[0].update(adresse="<b>")):
+            essai = copy.deepcopy(bon)
+            modifier(essai["notes"]["uniswap"]["garde"])
             with self.assertRaises(n.ErreurNotes):
                 n.valider(essai)
 
