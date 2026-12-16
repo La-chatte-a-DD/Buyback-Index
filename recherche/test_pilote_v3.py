@@ -609,6 +609,14 @@ class TestPeriodesGardees(unittest.TestCase):
         for periodes in mauvaises:
             with self.assertRaises(ValueError, msg=periodes):
                 p.verifier_retenus({"projets": {"a": dict(regle, periodes_gardees=periodes)}}, liste)
+        # exclusion retirée du Holders Revenue pendant une période gardée : retirée deux fois, refusée
+        dedans = {"date": "2026-11-05", "montant": 10, "dans_holders_revenue": True, "raison": "x"}
+        for periodes in ([self.periode("2026-10-01", None)], [self.periode("2026-11-05", "2026-11-05")]):
+            with self.assertRaises(ValueError, msg=periodes):
+                p.verifier_retenus({"projets": {"a": dict(regle, periodes_gardees=periodes, exclusions=[dedans])}}, liste)
+        # hors Holders Revenue (affichée à part) ou hors période : acceptée
+        for exclusion in (dict(dedans, dans_holders_revenue=False), dict(dedans, date="2026-09-30")):
+            p.verifier_retenus({"projets": {"a": dict(regle, exclusions=[exclusion])}}, liste)
         manuel = {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 0, "retenu_90j": 0, "retenu_30j": 0,
                   "exclu_365j": 0, "periodes_gardees": [self.periode("2026-10-01", None)]}
         with self.assertRaises(ValueError):  # seulement avec la règle holders_revenue

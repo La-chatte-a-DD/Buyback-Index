@@ -388,6 +388,11 @@ def verifier_retenus(retenus, liste):
             if "periodes_gardees" in r and not periodes_valides(r["periodes_gardees"]):
                 raise ValueError(f"{ou} : periodes_gardees = liste non vide de {{du, au (date ou null), raison, "
                                  "source (lien https)}}, dans l'ordre des dates et sans chevauchement, attendue")
+            doubles = [e["date"] for e in exclusions if e["dans_holders_revenue"] and any(
+                g["du"] <= e["date"] and (g["au"] is None or e["date"] <= g["au"]) for g in r.get("periodes_gardees", []))]
+            if doubles:
+                raise ValueError(f"{ou} : exclusions comptées dans le Holders Revenue pendant une période gardée "
+                                 f"({', '.join(doubles)}) : ces jours sont déjà retirés, le montant le serait deux fois")
             if "debut_programme" in r:
                 if not date_sourcee(r["debut_programme"]):
                     raise ValueError(f"{ou} : debut_programme = {{date (AAAA-MM-JJ), source (lien https officiel)}} attendu")
