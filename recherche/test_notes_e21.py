@@ -76,6 +76,11 @@ class TestNotesE21(unittest.TestCase):
         # fichier régénéré après le calcul du pilote (ici, facteur prudent différent)
         self.reconstitution_refusee(changer_fichier=lambda f: f.update(facteur_dilution_prudent=0.98))
         self.reconstitution_refusee(changer_saisie=lambda s: s["circulation"].update(source="coingecko"))
+        # source outil (notre lecture on-chain, ex. PulseX) : acceptée comme api_officielle
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        saisie["projets"]["hyperliquid"]["circulation"]["source"] = "outil"
+        note = n.construire(resultats, retenus, saisie, fiches, reglages)["notes"]["hyperliquid"]
+        self.assertEqual((note["statut"], note["circulation"]["source"]), ("note", "outil"))
         self.reconstitution_refusee(changer_saisie=lambda s: s.update(
             sauts=[{"dates": ["2026-05-27"], "explique": False}]))
         # la circulation reconstituée se règle dans pilote_v3_projets.json, plus dans la saisie

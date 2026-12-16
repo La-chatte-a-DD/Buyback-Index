@@ -611,6 +611,14 @@ def donnees_enregistrees(ancien, liste):
     return donnees
 
 
+def debut_attendu(c, date_fin):
+    """Premier jour d'une circulation reconstituée : celui que CoinGecko a utilisé, ou, si CoinGecko n'a
+    aucune circulation au début (ex. PulseX), le premier jour théorique de la fenêtre (fin − 365 jours)."""
+    if c.get("date_debut_utilisee") not in (None, "introuvable"):
+        return c["date_debut_utilisee"]
+    return str(date.fromisoformat(date_fin) - 365 * JOUR)
+
+
 def lire_reconstitution(fichier, date_debut, date_fin):
     """Circulation reconstituée (ex. circulation_hyperliquid.json), contrôlée : même fenêtre que le
     pilote (début CoinGecko utilisé et fin), circulations positives, facteur = début ÷ fin (au plus 1),
@@ -710,7 +718,7 @@ def circulation_retenue(reglage, c, date_fin):
             manques.append(f"circulation CoinGecko absente le {date_fin}")
         return dict(retenue, manque=" ; ".join(manques)) if manques else retenue
     try:
-        r = lire_reconstitution(fichier, c["date_debut_utilisee"], date_fin)
+        r = lire_reconstitution(fichier, debut_attendu(c, date_fin), date_fin)
     except (OSError, ValueError) as erreur:
         return {"serie": fichier, "erreur": str(erreur), "facteur_dilution": NC}
     return {"serie": fichier, **{k: r[k] for k in ("date_debut", "debut", "fin", "facteur_dilution",
