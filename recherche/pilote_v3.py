@@ -1,5 +1,33 @@
-"""Pilote E2.1, sans écriture dans les fichiers du site."""
+"""Pilote E2.1 : revenus DefiLlama et circulation de chaque fiche, sans écriture dans les fichiers du site.
+
+Entrées :
+- fiches.json : projets du site (identifiant, nom, identifiant CoinGecko, note v2) ;
+- recherche/pilote_v3_projets.json : réglages de chaque fiche (slug DefiLlama, slugs calculés pour
+  comparaison, circulation reconstituée), une entrée obligatoire par fiche ;
+- recherche/pilote_v3_retenu.json : règle du montant retenu de chaque fiche (Holders Revenue de
+  DefiLlama moins des exclusions datées, ou montants écrits à la main pour une fenêtre) ; le pilote
+  calcule le montant sur chaque période, fiche sans règle = « à compléter » ;
+- les fichiers de circulation reconstituée nommés dans les réglages (ex. circulation_hyperliquid.json).
+
+Formules (grille E2.1) : taux = montant ÷ revenus de la période ; facteur de dilution = circulation du
+début ÷ circulation de la fin, au plus 1 ; note = taux (au plus 100 %) × 100 × facteur. Circulation :
+série CoinGecko, ou circulation reconstituée si les réglages en nomment une (CoinGecko reste alors un
+contrôle). Fenêtre : 365 jours finissant la veille du téléchargement (UTC).
+
+Usage :
+  python recherche/pilote_v3.py               télécharge les données de toutes les fiches, puis calcule
+  python recherche/pilote_v3.py --recalculer  recalcule sans réseau, avec les données déjà téléchargées
+  python recherche/pilote_v3.py --verifier    vérifie que les résultats enregistrés sont à jour
+Après un téléchargement, la fenêtre a changé : lancer python recherche/circulation_hyperliquid.py, puis
+pilote_v3.py --recalculer, puis python recherche/notes_e21.py.
+
+Sorties : recherche/pilote_v3_resultats.json et .md. Dans le JSON : date_calcul = téléchargement,
+date_recalcul = dernier recalcul sans réseau (null sinon), anomalies = anomalies du téléchargement,
+non_telecharges = fiches sans données téléchargées valables pour les réglages actuels.
+"""
 import json
+import math
+import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -7,12 +35,55 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ICI = Path(__file__).resolve().parent
-IDS = ("hyperliquid", "uniswap", "pump-fun", "thorchain", "meteora")
+RACINE = ICI.parent
+RESULTATS = ICI / "pilote_v3_resultats.json"
+RAPPORT = ICI / "pilote_v3_resultats.md"
 DUREES = (365, 90, 30)
 MESURES = ("Fees", "Revenue", "HoldersRevenue")
+COLONNES = ("score_v2", "score_E2_brut", "score_E21")
 NC = "non calculable"
 ATTENTE = "à compléter"
 JOUR = timedelta(days=1)
+TOLERANCE = 1e-9
+REGLAGES = {"defillama", "comparaison", "reconstitution", "note"}
+VIDE = {"regle": None, "retenu_365j": None, "retenu_90j": None, "retenu_30j": None, "exclu_365j": None}
+REGLES = ("holders_revenue", "manuel")
+MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
+EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
+RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilote_v3_projets.json et pilote_v3_retenu.json
+
+
+def nombre(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def fini(v):
+    """Nombre utilisable : ni NaN ni infini (json.load accepte NaN et Infinity), ni entier trop grand."""
+    try:
+        return nombre(v) and math.isfinite(v)
+    except OverflowError:
+        return False
+
+
+def tout_fini(objet):
+    """Vrai si tous les nombres de l'objet (dictionnaires et listes compris) sont finis : sinon
+    l'écriture des résultats (allow_nan=False) échouerait."""
+    if isinstance(objet, dict):
+        return all(tout_fini(v) for v in objet.values())
+    if isinstance(objet, list):
+        return all(tout_fini(v) for v in objet)
+    return not nombre(objet) or fini(objet)
+
+
+def montant_ou_null(v):
+    return v is None or fini(v) and v >= 0
+
+
+def date_valide(v):
+    try:
+        return isinstance(v, str) and date.fromisoformat(v).isoformat() == v
+    except ValueError:
+        return False
 
 
 def dilution(debut, fin):
@@ -26,7 +97,8 @@ def taux(montant, revenu, retenu=False):
         return ATTENTE
     if not revenu or montant is None:
         return NC
-    return montant / revenu
+    resultat = montant / revenu
+    return resultat if fini(resultat) else NC  # débordement (revenu quasi nul) : non calculable
 
 
 def score(ratio, facteur):
@@ -47,26 +119,42 @@ def fenetre(points, fin, duree, label, anomalies):
 
 
 def obtenir(url, label, anomalies, gecko=False):
+    """Réponse JSON, ou {} après une erreur (chaque erreur est notée dans anomalies). Nouvel essai en
+    cas de « trop de requêtes » (429), de panne passagère du serveur (5xx) ou de coupure réseau :
+    6 essais en tout pour CoinGecko (60 s d'attente après un 429 : le 16/12/2026, sur 38 fiches,
+    deux téléchargements n'ont réussi qu'au 4e essai), 4 sinon (10 s d'attente). Les autres erreurs
+    (ex. 400, pas de données) ne sont pas réessayées."""
     requete = Request(url, headers={"User-Agent": "buyback-pilote/1.0"})
-    for tentative in range(4):
+    essais = 6 if gecko else 4
+    for tentative in range(essais):
+        dernier = tentative == essais - 1
         try:
             with urlopen(requete, timeout=30) as reponse:
                 return json.load(reponse)
         except HTTPError as erreur:
             anomalies.append(f"{label} — {erreur}")
-            if gecko and erreur.code == 429 and tentative < 3:
-                time.sleep(60)
+            erreur.close()  # libère la réponse d'erreur (sinon ResourceWarning avec Python 3.14)
+            if (erreur.code == 429 or 500 <= erreur.code <= 599) and not dernier:
+                time.sleep(60 if gecko and erreur.code == 429 else 10)
                 continue
             break
-        except (OSError, ValueError) as erreur:
+        except ValueError as erreur:  # réponse qui n'est pas du JSON
             anomalies.append(f"{label} — {erreur}")
+            break
+        except OSError as erreur:  # coupure réseau, délai dépassé
+            anomalies.append(f"{label} — {erreur}")
+            if not dernier:
+                time.sleep(10)
+                continue
             break
     return {}
 
 
 def serie(points, unite=1):
+    """Série {jour: valeur}. Une valeur absente ou inutilisable (NaN, infini, texte) compte comme un
+    jour sans donnée."""
     return {datetime.fromtimestamp(ts / unite, timezone.utc).date(): v
-            for ts, v in points if v is not None}
+            for ts, v in points if fini(v)}
 
 
 def llama(slug, fin, anomalies):
@@ -83,9 +171,13 @@ def llama(slug, fin, anomalies):
     return mesures
 
 
+def url_coingecko(ident):
+    return (f"https://api.coingecko.com/api/v3/coins/{ident}/market_chart"
+            "?vs_currency=usd&days=365&interval=daily")
+
+
 def circulation(ident, fin, anomalies):
-    url = (f"https://api.coingecko.com/api/v3/coins/{ident}/market_chart"
-           "?vs_currency=usd&days=365&interval=daily")
+    url = url_coingecko(ident)
     label = f"{ident} / CoinGecko"
     data = obtenir(url, label, anomalies, gecko=True)
     prix = serie(data.get("prices", []), 1000)
@@ -169,22 +261,273 @@ def calculs(mesures, retenu, facteur):
     return resultat
 
 
-def classement(projets):
-    rangs = {}
-    for cle in ("score_v2", "score_E2_brut", "score_E21"):
-        valeurs = [p[cle] for p in projets.values()]
-        if all(isinstance(v, (int, float)) for v in valeurs):
-            rangs[cle] = {i: 1 + sum(v > p[cle] for v in valeurs)
-                          for i, p in projets.items()}
+def mesures_absentes():
+    """Mesures d'un projet sans slug DefiLlama : aucun jour de donnée, donc taux non calculables."""
+    return {m: {f"{n}j": {"somme": None, "jours_manquants": n} for n in DUREES} for m in MESURES}
+
+
+def projets_a_calculer(fiches, reglages):
+    """Fiches à calculer, dans l'ordre des réglages : [(identifiant, fiche, réglage)]. Chaque fiche du
+    site doit avoir un réglage et chaque réglage une fiche : aucun projet n'est oublié sans bruit."""
+    par_id = {f["id"]: f for f in fiches["fiches"]}
+    projets = reglages.get("projets") if isinstance(reglages, dict) else None
+    if (not isinstance(projets, dict) or set(reglages) - RACINE_REGLAGES
+            or not all(isinstance(r, dict) for r in projets.values())):
+        raise ValueError("pilote_v3_projets.json : un objet « projets » avec un objet de réglages par fiche est attendu")
+    manquants = [i for i in par_id if i not in projets]
+    inconnus = [i for i in projets if i not in par_id]
+    if manquants or inconnus:
+        raise ValueError(f"pilote_v3_projets.json : fiches sans réglage {manquants}, réglages sans fiche {inconnus}")
+    for ident, r in projets.items():
+        slug, comparaison, fichier = r.get("defillama", ""), r.get("comparaison", []), r.get("reconstitution")
+        erreurs = []
+        if set(r) - REGLAGES:
+            erreurs.append(f"champs inconnus {sorted(set(r) - REGLAGES)}")
+        if not (slug is None or isinstance(slug, str) and slug):
+            erreurs.append("defillama : slug ou null attendu")
+        if (not isinstance(comparaison, list) or not all(isinstance(s, str) and s for s in comparaison)
+                or (comparaison and not slug) or slug in comparaison or len(set(comparaison)) != len(comparaison)):
+            erreurs.append("comparaison : liste de slugs différents, sans le slug principal")
+        if fichier is not None and not (isinstance(fichier, str) and fichier.endswith(".json")
+                                        and Path(fichier).name == fichier):
+            erreurs.append("reconstitution : nom d'un fichier .json de recherche/ attendu")
+        if erreurs:
+            raise ValueError(f"pilote_v3_projets.json / {ident} : {' ; '.join(erreurs)}")
+    return [(i, par_id[i], projets[i]) for i in projets]
+
+
+def verifier_retenus(retenus, liste):
+    """Règles des montants retenus (pilote_v3_retenu.json), contrôlées AVANT le téléchargement (environ
+    20 minutes) pour qu'une faute de saisie n'arrête pas le calcul après coup. Seulement des fiches
+    connues (une faute dans un identifiant laisserait sinon la fiche « à compléter » sans prévenir).
+    Par fiche : regle = holders_revenue avec exclusions [{date, montant (positif ou null = à
+    chiffrer), dans_holders_revenue (vrai ou faux), raison}], ou regle = manuel avec date_fin et
+    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Champs libres : statut,
+    sources. Renvoie les règles par fiche."""
+    projets = retenus.get("projets") if isinstance(retenus, dict) else None
+    if not isinstance(projets, dict) or set(retenus) - RACINE_REGLAGES:
+        raise ValueError("pilote_v3_retenu.json : un objet avec seulement « a_propos » et « projets » (la règle "
+                         "de chaque fiche) est attendu")
+    inconnus = sorted(set(projets) - {i for i, _, _ in liste})
+    if inconnus:
+        raise ValueError(f"pilote_v3_retenu.json : fiches inconnues {inconnus}")
+    for ident, r in projets.items():
+        ou = f"pilote_v3_retenu.json / {ident}"
+        if not isinstance(r, dict) or r.get("regle") not in REGLES:
+            raise ValueError(f"{ou} : regle {' ou '.join(REGLES)} attendue")
+        if r["regle"] == "manuel":
+            permis = {"regle", "date_fin", *MONTANTS_MANUELS, "statut", "sources"}
+            if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
+                raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
         else:
-            rangs[cle] = dict.fromkeys(projets, ATTENTE if ATTENTE in valeurs else NC)
+            permis = {"regle", "exclusions", "statut", "sources"}
+            exclusions = r.get("exclusions")
+            if not isinstance(exclusions, list) or not all(
+                    isinstance(e, dict) and set(e) == EXCLUSION and date_valide(e["date"])
+                    and montant_ou_null(e["montant"]) and isinstance(e["dans_holders_revenue"], bool)
+                    and isinstance(e["raison"], str) and e["raison"].strip() for e in exclusions):
+                raise ValueError(f"{ou} : exclusions = liste de {{{', '.join(sorted(EXCLUSION))}}} attendue")
+        if set(r) - permis:
+            raise ValueError(f"{ou} : champs inconnus {sorted(set(r) - permis)}")
+    return projets
+
+
+def retenu_calcule(regle, hr, fin):
+    """Montant retenu d'une fiche sur 365, 90 et 30 jours, d'après sa règle :
+    - holders_revenue : Holders Revenue de DefiLlama de la période, moins les exclusions datées dans
+      la période que DefiLlama a comptées dans ce Holders Revenue (dans_holders_revenue). Le montant
+      exclu affiché à part (exclu_365j) = toutes les exclusions datées dans les 365 jours, comptées
+      ou non par DefiLlama (null si l'une n'est pas encore chiffrée) ;
+    - manuel : montants écrits à la main, valables seulement pour la fenêtre qui finit à date_fin.
+    Sans règle, ou si le calcul est impossible (Holders Revenue incomplet, exclusion à retirer non
+    chiffrée, exclusions plus grandes que le Holders Revenue, somme des exclusions qui déborde), le
+    montant reste vide (« à compléter ») et l'erreur est notée. Montants en dollars, en nombres à
+    virgule comme les anciennes saisies ; aucun résultat infini n'est possible."""
+    resultat = dict(VIDE, regle=regle)
+    if regle is None:
+        return resultat
+    if regle["regle"] == "manuel":
+        if regle["date_fin"] != fin.isoformat():
+            return dict(resultat, erreur=f"montants manuels saisis pour la fenêtre finissant le {regle['date_fin']}, "
+                                         f"à refaire pour celle du {fin.isoformat()}")
+        return dict(resultat, **{c: None if regle[c] is None else float(regle[c]) for c in MONTANTS_MANUELS})
+
+    def dans(n):
+        debut = fin - (n - 1) * JOUR  # mêmes jours que fenetre() : de fin − (n − 1) jours à fin
+        return [e for e in regle["exclusions"] if debut <= date.fromisoformat(e["date"]) <= fin]
+
+    def total(exclusions):
+        """Somme des montants, ou None si l'un n'est pas chiffré."""
+        return None if any(e["montant"] is None for e in exclusions) else sum(e["montant"] for e in exclusions)
+
+    annee = dans(365)
+    resultat["exclusions_365j"] = annee
+    erreurs = []
+    exclu = total(annee)
+    if exclu is not None and fini(exclu):
+        resultat["exclu_365j"] = float(exclu)
+    elif exclu is not None:  # chaque montant est fini, mais leur somme déborde
+        erreurs.append("somme des exclusions trop grande sur 365 j")
+    for n in DUREES:
+        periode = hr[f"{n}j"]
+        retire = total([e for e in dans(n) if e["dans_holders_revenue"]])
+        if periode["jours_manquants"] or periode["somme"] is None:
+            erreurs.append(f"Holders Revenue incomplet sur {n} j")
+        elif retire is None:
+            erreurs.append(f"exclusion à retirer du Holders Revenue non chiffrée sur {n} j")
+        elif not fini(retire) or periode["somme"] < retire:
+            erreurs.append(f"exclusions plus grandes que le Holders Revenue sur {n} j")
+        else:
+            resultat[f"retenu_{n}j"] = float(periode["somme"] - retire)
+    if erreurs:
+        resultat["erreur"] = " ; ".join(erreurs)
+    return resultat
+
+
+def slugs(reglage):
+    """Slugs DefiLlama à télécharger : le slug principal d'abord, puis ceux de comparaison."""
+    return [reglage["defillama"], *reglage.get("comparaison", [])] if reglage["defillama"] else []
+
+
+def telecharger(liste, fin, anomalies):
+    """Données DefiLlama et CoinGecko de chaque fiche (environ 20 minutes pour 38 fiches, surtout à
+    cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche, ou une valeur non
+    finie restée dans ses données, ne fait pas perdre les autres : l'erreur est notée et la fiche
+    reste à retélécharger (non_telecharges)."""
+    donnees = {}
+    for rang, (ident, fiche, reglage) in enumerate(liste):
+        print(f"[{rang + 1}/{len(liste)}] {ident}", flush=True)
+        try:
+            mesures = {slug: llama(slug, fin, anomalies) for slug in slugs(reglage)}
+            if rang:
+                time.sleep(6)
+            projet = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies)}
+            if not tout_fini(projet):
+                raise ValueError("valeur non finie (NaN ou infini) dans les données reçues")
+            donnees[ident] = projet
+        except Exception as erreur:  # données externes de forme imprévue : on garde les autres fiches
+            anomalies.append(f"{ident} — téléchargement interrompu ({type(erreur).__name__} : {erreur}) : "
+                             "fiche à retélécharger")
+    return donnees
+
+
+def donnees_enregistrees(ancien, liste):
+    """Données d'un précédent téléchargement encore valables pour les réglages actuels : mêmes slugs
+    DefiLlama et même identifiant CoinGecko. Les autres fiches sont à retélécharger."""
+    donnees = {}
+    for ident, fiche, reglage in liste:
+        p = ancien["projets"].get(ident)
+        if p and list(p["defillama"]) == slugs(reglage) and p["coingecko"]["url"] == url_coingecko(fiche["gecko_id"]):
+            donnees[ident] = {"defillama": p["defillama"], "coingecko": p["coingecko"]}
+    return donnees
+
+
+def lire_reconstitution(fichier, date_debut, date_fin):
+    """Circulation reconstituée (ex. circulation_hyperliquid.json), contrôlée : même fenêtre que le
+    pilote (début CoinGecko utilisé et fin), circulations positives, facteur = début ÷ fin (au plus 1),
+    facteur prudent entre 0 et le facteur. Lève ValueError sinon."""
+    r = lire(ICI / fichier)
+    if not isinstance(r, dict):
+        raise ValueError(f"{fichier} : objet JSON attendu, reçu {type(r).__name__}")
+    if r.get("date_debut") != date_debut or r.get("date_fin") != date_fin:
+        raise ValueError(f"{fichier} porte sur {r.get('date_debut')} → {r.get('date_fin')}, pas sur la fenêtre du "
+                         f"pilote ({date_debut} → {date_fin}) : relancer son script, puis pilote_v3.py --recalculer")
+    if not all(fini(r.get(k)) and r[k] > 0 for k in ("debut", "fin")):
+        raise ValueError(f"{fichier} : circulation de début ou de fin manquante")
+    if not all(fini(r.get(k)) and 0 < r[k] <= 1 for k in ("facteur_dilution", "facteur_dilution_prudent")):
+        raise ValueError(f"{fichier} : facteur de dilution manquant")
+    if abs(dilution(r["debut"], r["fin"]) - r["facteur_dilution"]) > TOLERANCE:
+        raise ValueError(f"{fichier} : facteur incohérent avec début ÷ fin")
+    if r["facteur_dilution_prudent"] > r["facteur_dilution"] + TOLERANCE:
+        raise ValueError(f"{fichier} : facteur prudent plus élevé que l'estimation")
+    return {k: r[k] for k in ("date_debut", "date_fin", "debut", "fin", "facteur_dilution", "facteur_dilution_prudent")}
+
+
+def circulation_retenue(reglage, c, date_fin):
+    """Circulation qui sert au facteur de dilution : série CoinGecko par défaut, ou circulation
+    reconstituée nommée dans les réglages. Un fichier absent ou incohérent n'arrête pas le pilote
+    (le téléchargement serait perdu) : l'erreur est notée et la note devient non calculable."""
+    fichier = reglage.get("reconstitution")
+    if not fichier:
+        return {"serie": "coingecko", "date_debut": c["date_debut_utilisee"], "debut": c["circulation_debut"],
+                "fin": c["circulation_fin"], "facteur_dilution": c["facteur_dilution"],
+                "facteur_dilution_prudent": None}
+    try:
+        r = lire_reconstitution(fichier, c["date_debut_utilisee"], date_fin)
+    except (OSError, ValueError) as erreur:
+        return {"serie": fichier, "erreur": str(erreur), "facteur_dilution": NC}
+    return {"serie": fichier, **{k: r[k] for k in ("date_debut", "debut", "fin", "facteur_dilution",
+                                                    "facteur_dilution_prudent")}}
+
+
+def calculer(donnees, liste, retenus, fin):
+    projets = {}
+    for ident, fiche, reglage in liste:
+        if ident not in donnees:
+            continue
+        d = donnees[ident]
+        slug = reglage["defillama"]
+        retenue = circulation_retenue(reglage, d["coingecko"], fin.isoformat())
+        facteur = retenue["facteur_dilution"]
+        mesures = d["defillama"][slug] if slug else mesures_absentes()
+        retenu = retenu_calcule(retenus.get(ident), mesures["HoldersRevenue"], fin)
+        projets[ident] = {
+            "nom": fiche["nom"], "slug": slug, "gecko_id": fiche["gecko_id"], "score_v2": fiche["score"],
+            "defillama": d["defillama"], "coingecko": d["coingecko"], "circulation_retenue": retenue,
+            "retenu": retenu, **calculs(mesures, retenu, facteur),
+        }
+        comparaisons = {}
+        for autre in reglage.get("comparaison", []):
+            resultat = calculs(d["defillama"][autre], VIDE, facteur)
+            comparaisons[autre] = {k: v for k, v in resultat.items()
+                                   if k.startswith(("taux_HR", "part_frais")) or k == "score_E2_brut"}
+        if comparaisons:
+            projets[ident]["comparaisons"] = comparaisons
+    return projets
+
+
+def rangs_parmi(valeurs):
+    return {i: 1 + sum(w > v for w in valeurs.values()) for i, v in valeurs.items()}
+
+
+def classement(projets):
+    """Rangs parmi les projets chiffrés ; les autres gardent leur mention (non calculable, à compléter).
+    Les changements de rang se comptent sur les projets chiffrés dans les deux colonnes."""
+    rangs = {}
+    for cle in COLONNES:
+        chiffres = rangs_parmi({i: p[cle] for i, p in projets.items() if nombre(p[cle])})
+        rangs[cle] = {i: chiffres.get(i, p[cle]) for i, p in projets.items()}
     changements = {}
     for a, b in (("score_v2", "score_E2_brut"), ("score_E2_brut", "score_E21")):
-        couples = [(rangs[a][i], rangs[b][i]) for i in projets]
-        changements[f"{a} → {b}"] = (
-            sum(x != y for x, y in couples)
-            if all(isinstance(v, int) for paire in couples for v in paire) else NC)
+        communs = [i for i, p in projets.items() if nombre(p[a]) and nombre(p[b])]
+        avant = rangs_parmi({i: projets[i][a] for i in communs})
+        apres = rangs_parmi({i: projets[i][b] for i in communs})
+        changements[f"{a} → {b}"] = {"projets_compares": len(communs),
+                                     "changements": sum(avant[i] != apres[i] for i in communs)}
     return rangs, changements
+
+
+def rapport_complet(donnees, liste, retenus, fin, date_calcul, date_recalcul, anomalies):
+    projets = calculer(donnees, liste, retenus, fin)
+    rangs, changements = classement(projets)
+    return {"date_calcul": date_calcul, "date_recalcul": date_recalcul, "date_fin": fin.isoformat(),
+            "date_debut_circulation": (fin - 365 * JOUR).isoformat(), "projets": projets,
+            "non_telecharges": [i for i, _, _ in liste if i not in projets],
+            "rangs": rangs, "changements": changements, "anomalies": anomalies}
+
+
+def provisoire(donnees, fin, date_calcul, anomalies):
+    """Téléchargement seul, enregistré AVANT le calcul, au format lu par recalculer() : si le calcul ou
+    l'écriture des résultats échouait, les environ 20 minutes de téléchargement ne seraient pas perdues."""
+    return {"provisoire": "téléchargement enregistré avant le calcul : lancer python recherche/pilote_v3.py --recalculer",
+            "date_calcul": date_calcul, "date_recalcul": None, "date_fin": fin.isoformat(),
+            "projets": donnees, "anomalies": anomalies}
+
+
+def recalculer(ancien, liste, retenus, date_recalcul):
+    """Même calcul qu'après un téléchargement, avec les données déjà téléchargées (aucun appel réseau)."""
+    return rapport_complet(donnees_enregistrees(ancien, liste), liste, retenus, date.fromisoformat(ancien["date_fin"]),
+                           ancien["date_calcul"], date_recalcul, ancien["anomalies"])
 
 
 def afficher(v, pourcent=False):
@@ -195,17 +538,52 @@ def afficher(v, pourcent=False):
     return f"{v:.1%}" if pourcent else f"{v:,.1f}".replace(",", " ")
 
 
+def facteur_txt(v):
+    """Facteur de dilution à 4 décimales (0.9997 ne doit pas s'afficher 1.0)."""
+    return f"{v:.4f}" if nombre(v) else afficher(v)
+
+
+def lignes_retenu(retenu):
+    """Règle du montant retenu, exclusions et erreur éventuelle, pour le rapport."""
+    regle = retenu["regle"]
+    if regle is None:
+        lignes = ["", "Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)"]
+    elif regle["regle"] == "manuel":
+        lignes = ["", f"Montant retenu — écrit à la main pour la fenêtre finissant le {regle['date_fin']}"]
+    else:
+        lignes = ["", "Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient"]
+        if regle["exclusions"]:
+            lignes.append("")
+        for e in regle["exclusions"]:
+            effet = "retirée du Holders Revenue" if e["dans_holders_revenue"] else "hors Holders Revenue, affichée à part"
+            dedans = "dans les 365 j" if e in retenu.get("exclusions_365j", []) else "hors des 365 j"
+            lignes.append(f"- {e['date']} — {afficher(e['montant'])} $ ({effet} ; {dedans}) : {e['raison']}")
+    if retenu.get("erreur"):
+        lignes.extend(["", f"Montant retenu — erreur : {retenu['erreur']}"])
+    return lignes
+
+
 def markdown(rapport):
-    lignes = ["# Pilote E2.1", "", f"Fin incluse (UTC) — {rapport['date_fin']}", ""]
+    lignes = ["# Pilote E2.1", "",
+              f"Fin incluse (UTC) — {rapport['date_fin']} · Téléchargé le {rapport['date_calcul'][:16]} UTC", ""]
     for ident, p in rapport["projets"].items():
-        c = p["coingecko"]
+        c, r = p["coingecko"], p["circulation_retenue"]
         lignes.extend([f"## {p['nom']}", "",
-                       f"Circulation ({c['date_debut_utilisee']}) — {afficher(c['circulation_debut'])} → "
-                       f"{afficher(c['circulation_fin'])} · Dilution — {afficher(c['facteur_dilution'])}",
-                       "", "| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |",
+                       f"Circulation CoinGecko ({c['date_debut_utilisee']}) — {afficher(c['circulation_debut'])} → "
+                       f"{afficher(c['circulation_fin'])} · Dilution — {facteur_txt(c['facteur_dilution'])}"])
+        if r["serie"] != "coingecko" and "erreur" in r:
+            lignes.append(f"\nCirculation retenue ({r['serie']}) — erreur : {r['erreur']}")
+        elif r["serie"] != "coingecko":
+            lignes.append(f"\nCirculation retenue ({r['serie']}, {r['date_debut']}) — {afficher(r['debut'])} → "
+                          f"{afficher(r['fin'])} · Dilution — {facteur_txt(r['facteur_dilution'])} (prudent — "
+                          f"{facteur_txt(r['facteur_dilution_prudent'])}) · CoinGecko sert de contrôle")
+        if not p["defillama"]:
+            lignes.extend(["", "Pas de slug DefiLlama : revenus non calculables.", ""])
+            continue
+        lignes.extend(["", "| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |",
                        "|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
         for slug, mesures in p["defillama"].items():
-            stats = p if slug == p["slug"] else p["calculs_parent"]
+            stats = p if slug == p["slug"] else p["comparaisons"][slug]
             for n in DUREES:
                 cle = f"{n}j"
                 valeurs = [afficher(mesures[m][cle]["somme"]) for m in MESURES]
@@ -215,19 +593,23 @@ def markdown(rapport):
                                 afficher(stats.get(f"taux_retenu_{cle}"), True)])
                 periode = "30 (actuel)" if n == 30 else str(n)
                 lignes.append("| " + " | ".join([slug, periode, *valeurs]) + " |")
-        if "calculs_parent" in p:
-            lignes.append(f"\nE2 brut du parent — {afficher(p['calculs_parent']['score_E2_brut'])}")
+        for autre, stats in p.get("comparaisons", {}).items():
+            lignes.append(f"\nE2 brut de {autre} (comparaison) — {afficher(stats['score_E2_brut'])}")
+        lignes.extend(lignes_retenu(p["retenu"]))
         lignes.append("")
-    lignes.extend(["## Classement", "", "| Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |",
+    lignes.extend(["## Classement", "",
+                   "Rangs parmi les projets chiffrés dans chaque colonne.", "",
+                   "| Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |",
                    "|---|---:|---:|---:|---:|---:|---:|"])
     for ident, p in rapport["projets"].items():
         ligne = [p["nom"]]
         for cle, rang in rapport["rangs"].items():
-            ligne.extend([afficher(p[cle]), str(rang[ident])])
+            ligne.extend([afficher(p[cle]), "—" if rang[ident] is None else str(rang[ident])])
         lignes.append("| " + " | ".join(ligne) + " |")
     lignes.append("")
-    for comparaison, nombre in rapport["changements"].items():
-        lignes.append(f"- Changements de rang {comparaison} — {nombre}")
+    for comparaison, compte in rapport["changements"].items():
+        lignes.append(f"- Changements de rang {comparaison} — {compte['changements']} "
+                      f"(sur {compte['projets_compares']} projets chiffrés dans les deux colonnes)")
     lignes.extend(["", "## Sauts sur 1 jour", "",
                    "Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprises.", "",
                    "| Projet | Date UTC | Veille | Jour même | Variation | Alertes 7 j | Alertes 30 j |",
@@ -246,6 +628,14 @@ def markdown(rapport):
                           f"{d['variation_pct']:+.2f} % | {d['nombre_alertes']} |")
     lignes.extend(["", "## Anomalies", ""])
     lignes.extend(f"- {a}" for a in rapport["anomalies"])
+    for p in rapport["projets"].values():
+        if "erreur" in p["circulation_retenue"]:
+            lignes.append(f"- {p['nom']} / circulation retenue — {p['circulation_retenue']['erreur']}")
+        if p["retenu"].get("erreur"):
+            lignes.append(f"- {p['nom']} / montant retenu — {p['retenu']['erreur']}")
+    if rapport["non_telecharges"]:
+        lignes.append("- Pas de données téléchargées valables pour les réglages actuels (lancer python "
+                      f"recherche/pilote_v3.py) — {', '.join(rapport['non_telecharges'])}")
     return "\n".join(lignes) + "\n"
 
 
@@ -253,49 +643,54 @@ def lire(chemin):
     return json.loads(chemin.read_text(encoding="utf-8"))
 
 
-def ecrire(chemin, objet, mode="w"):
-    with chemin.open(mode, encoding="utf-8") as fichier:
-        json.dump(objet, fichier, indent=2, ensure_ascii=False, allow_nan=False)
-        fichier.write("\n")
+def texte_json(objet):
+    return json.dumps(objet, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
 
-def main():
+def ecrire(rapport):
+    # newline="\n" : mêmes fins de ligne sous Windows
+    RESULTATS.write_text(texte_json(rapport), encoding="utf-8", newline="\n")
+    RAPPORT.write_text(markdown(rapport), encoding="utf-8", newline="\n")
+
+
+def a_jour(liste, retenus):
+    """Les résultats enregistrés sont-ils ceux que donne le calcul avec le code et les entrées
+    d'aujourd'hui ? Compare le JSON et le rapport, sans réseau."""
+    ancien = lire(RESULTATS)
+    rapport = recalculer(ancien, liste, retenus, ancien.get("date_recalcul"))
+    return (RESULTATS.read_text(encoding="utf-8") == texte_json(rapport)
+            and RAPPORT.read_text(encoding="utf-8") == markdown(rapport))
+
+
+def main(arguments):
+    liste = projets_a_calculer(lire(RACINE / "fiches.json"), lire(ICI / "pilote_v3_projets.json"))
+    retenus = verifier_retenus(lire(ICI / "pilote_v3_retenu.json"), liste)
+    if "--verifier" in arguments:
+        if a_jour(liste, retenus):
+            print("pilote_v3_resultats.json et .md sont à jour.")
+            return 0
+        print("Résultats du pilote pas à jour : lancer python recherche/pilote_v3.py --recalculer")
+        return 1
     instant = datetime.now(timezone.utc)
-    fin = instant.date() - JOUR
-    items = {x[4]: x for x in lire(ICI.parent / "data.json")["items"]}
-    fiches = {x["gecko_id"]: x for x in lire(ICI.parent / "fiches.json")["fiches"]}
-    chemin = ICI / "pilote_v3_retenu.json"
-    vide = {"retenu_365j": None, "retenu_90j": None, "retenu_30j": None,
-            "exclu_365j": None, "raison_exclusion": None, "sources": []}
-    retenus = lire(chemin)
-    projets = {}
-    anomalies = []
-    for ident in IDS:
-        nom, slug = items[ident][0], items[ident][5]
-        mesures = {slug: llama(slug, fin, anomalies)}
-        if ident == "thorchain":
-            mesures["thorchain"] = llama("thorchain", fin, anomalies)
-        if projets:
-            time.sleep(6)
-        c = circulation(ident, fin, anomalies)
-        facteur = c["facteur_dilution"]
-        projets[ident] = {
-            "nom": nom, "slug": slug, "score_v2": fiches[ident]["score"],
-            "defillama": mesures, "coingecko": c, "retenu": retenus[ident],
-            **calculs(mesures[slug], retenus[ident], facteur),
-        }
-        if ident == "thorchain":
-            parent = calculs(mesures["thorchain"], vide, facteur)
-            projets[ident]["calculs_parent"] = {
-                k: v for k, v in parent.items() if k.startswith(("taux_HR", "part_frais")) or k == "score_E2_brut"}
-    rangs, changements = classement(projets)
-    rapport = {"date_calcul": instant.isoformat(), "date_fin": fin.isoformat(),
-               "date_debut_circulation": (fin - 365 * JOUR).isoformat(),
-               "projets": projets, "rangs": rangs, "changements": changements,
-               "anomalies": anomalies}
-    ecrire(ICI / "pilote_v3_resultats.json", rapport)
-    (ICI / "pilote_v3_resultats.md").write_text(markdown(rapport), encoding="utf-8")
+    if "--recalculer" in arguments:
+        rapport = recalculer(lire(RESULTATS), liste, retenus, instant.isoformat())
+    else:
+        fin = instant.date() - JOUR
+        anomalies = []
+        donnees = telecharger(liste, fin, anomalies)
+        if not donnees:  # réseau coupé par exemple : on ne remplace pas les résultats déjà enregistrés
+            print("Aucune fiche téléchargée : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
+            return 1
+        RESULTATS.write_text(texte_json(provisoire(donnees, fin, instant.isoformat(), anomalies)),
+                             encoding="utf-8", newline="\n")
+        rapport = rapport_complet(donnees, liste, retenus, fin, instant.isoformat(), None, anomalies)
+    ecrire(rapport)
+    for ident, p in rapport["projets"].items():
+        print(f"{ident:24} E2.1 {afficher(p['score_E21']):>14}   E2 brut {afficher(p['score_E2_brut'])}")
+    if rapport["non_telecharges"]:
+        print(f"Pas de données téléchargées : {', '.join(rapport['non_telecharges'])}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))
