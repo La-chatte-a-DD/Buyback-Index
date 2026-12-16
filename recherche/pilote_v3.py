@@ -58,6 +58,7 @@ VIDE = {"regle": None, "retenu_365j": None, "retenu_90j": None, "retenu_30j": No
 REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
 EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
+PERIODE_GARDEE = {"du", "au", "raison", "source"}  # rachats gardés (ni brûlés ni distribués) pendant une période
 DATE_SOURCEE = {"date", "source"}  # lancement (pilote_v3_projets.json), debut_programme (pilote_v3_retenu.json)
 RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilote_v3_projets.json et pilote_v3_retenu.json
 TOLERANCE_DEBUT = 3  # jours : la circulation du début peut être prise jusqu'à 3 jours après le premier jour voulu
@@ -102,6 +103,29 @@ def date_sourcee(v):
     return (isinstance(v, dict) and set(v) == DATE_SOURCEE and date_valide(v["date"])
             and isinstance(v["source"], str) and v["source"].startswith("https://")
             and len(v["source"]) > len("https://") and not any(c.isspace() for c in v["source"]))
+
+
+def lien_https(v):
+    return isinstance(v, str) and v.startswith("https://") and len(v) > len("https://") and not any(c.isspace() for c in v)
+
+
+def periodes_valides(periodes):
+    """periodes_gardees = [{du, au (date ou null = jusqu'à la fin de la fenêtre), raison, source}],
+    dans l'ordre des dates et sans chevauchement (un jour ne peut être retiré deux fois)."""
+    if not isinstance(periodes, list) or not periodes:
+        return False
+    precedent = None
+    for g in periodes:
+        if not (isinstance(g, dict) and set(g) == PERIODE_GARDEE and date_valide(g["du"])
+                and (g["au"] is None or date_valide(g["au"])) and isinstance(g["raison"], str)
+                and g["raison"].strip() and lien_https(g["source"])):
+            return False
+        if g["au"] is not None and g["au"] < g["du"]:
+            return False
+        if precedent is not None and (precedent["au"] is None or g["du"] <= precedent["au"]):
+            return False
+        precedent = g
+    return True
 
 
 def dilution(debut, fin):
@@ -178,7 +202,9 @@ def serie(points, unite=1):
             for ts, v in points if fini(v)}
 
 
-def llama(slug, fin, anomalies):
+def llama(slug, fin, anomalies, par_jour=False):
+    """Fees, Revenue et Holders Revenue de DefiLlama sur 365, 90 et 30 jours. par_jour : garde aussi le
+    Holders Revenue jour par jour des 365 jours (fiches qui ont des périodes de rachats gardés)."""
     mesures = {}
     for nom in MESURES:
         url = f"https://api.llama.fi/summary/fees/{slug}?dataType=daily{nom}"
@@ -189,6 +215,9 @@ def llama(slug, fin, anomalies):
             "url": url, "methodology": data.get("methodology"),
             **{f"{n}j": fenetre(points, fin, n, label, anomalies) for n in DUREES},
         }
+        if par_jour and nom == "HoldersRevenue":
+            debut = fin - 364 * JOUR
+            mesures[nom]["par_jour"] = {str(j): v for j, v in sorted(points.items()) if debut <= j <= fin}
     return mesures
 
 
@@ -330,8 +359,9 @@ def verifier_retenus(retenus, liste):
     Par fiche : regle = holders_revenue avec exclusions [{date, montant (positif ou null = à
     chiffrer), dans_holders_revenue (vrai ou faux), raison}] et, si le programme a commencé pendant la
     période, debut_programme {date, source} (aucune exclusion comptée dans le Holders Revenue avant
-    cette date) ; ou regle = manuel avec date_fin et retenu_365j, retenu_90j, retenu_30j, exclu_365j
-    (positifs ou null). Champs libres : statut, sources. Renvoie les règles par fiche."""
+    cette date), et si des rachats comptés par DefiLlama sont gardés (ni brûlés ni distribués),
+    periodes_gardees [{du, au (ou null), raison, source}] ; ou regle = manuel avec date_fin et
+    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Champs libres : statut, sources. Renvoie les règles par fiche."""
     projets = retenus.get("projets") if isinstance(retenus, dict) else None
     if not isinstance(projets, dict) or set(retenus) - RACINE_REGLAGES:
         raise ValueError("pilote_v3_retenu.json : un objet avec seulement « a_propos » et « projets » (la règle "
@@ -348,13 +378,21 @@ def verifier_retenus(retenus, liste):
             if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
                 raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
         else:
-            permis = {"regle", "exclusions", "debut_programme", "statut", "sources"}
+            permis = {"regle", "exclusions", "debut_programme", "periodes_gardees", "statut", "sources"}
             exclusions = r.get("exclusions")
             if not isinstance(exclusions, list) or not all(
                     isinstance(e, dict) and set(e) == EXCLUSION and date_valide(e["date"])
                     and montant_ou_null(e["montant"]) and isinstance(e["dans_holders_revenue"], bool)
                     and isinstance(e["raison"], str) and e["raison"].strip() for e in exclusions):
                 raise ValueError(f"{ou} : exclusions = liste de {{{', '.join(sorted(EXCLUSION))}}} attendue")
+            if "periodes_gardees" in r and not periodes_valides(r["periodes_gardees"]):
+                raise ValueError(f"{ou} : periodes_gardees = liste non vide de {{du, au (date ou null), raison, "
+                                 "source (lien https)}}, dans l'ordre des dates et sans chevauchement, attendue")
+            doubles = [e["date"] for e in exclusions if e["dans_holders_revenue"] and any(
+                g["du"] <= e["date"] and (g["au"] is None or e["date"] <= g["au"]) for g in r.get("periodes_gardees", []))]
+            if doubles:
+                raise ValueError(f"{ou} : exclusions comptées dans le Holders Revenue pendant une période gardée "
+                                 f"({', '.join(doubles)}) : ces jours sont déjà retirés, le montant le serait deux fois")
             if "debut_programme" in r:
                 if not date_sourcee(r["debut_programme"]):
                     raise ValueError(f"{ou} : debut_programme = {{date (AAAA-MM-JJ), source (lien https officiel)}} attendu")
@@ -399,7 +437,10 @@ def retenu_calcule(regle, hr, fin):
       exclu affiché à part (exclu_365j) = toutes les exclusions datées dans les 365 jours, comptées
       ou non par DefiLlama (null si l'une n'est pas encore chiffrée). Programme commencé pendant la
       période (debut_programme) : les jours sans donnée avant son début comptent pour 0, voir
-      periode_complete() ; sa date est alors recopiée (debut_programme) ;
+      periode_complete() ; sa date est alors recopiée (debut_programme). Rachats gardés
+      (periodes_gardees) : le Holders Revenue des jours de chaque période gardée est aussi retiré et
+      compté dans le montant exclu ; il faut pour cela le Holders Revenue jour par jour (par_jour),
+      téléchargé seulement pour les fiches qui ont des périodes gardées ;
     - manuel : montants écrits à la main, valables seulement pour la fenêtre qui finit à date_fin.
     Sans règle, le montant reste vide (« à compléter »). Si le calcul est impossible, le montant reste
     vide et la raison est notée : « manque » pour une donnée manquante (Holders Revenue incomplet),
@@ -436,9 +477,20 @@ def retenu_calcule(regle, hr, fin):
         resultat["exclu_365j"] = float(exclu)
     elif exclu is not None:  # chaque montant est fini, mais leur somme déborde
         erreurs.append("somme des exclusions trop grande sur 365 j")
+    gardes = periodes_gardees(regle, hr, fin, erreurs)
+    if regle.get("periodes_gardees") and gardes is None:
+        resultat["exclu_365j"] = None  # montant gardé inconnu sans le Holders Revenue jour par jour
+    if gardes is not None:
+        resultat["periodes_365j"] = gardes["365j"]
+        if resultat["exclu_365j"] is not None:  # sinon : exclusion datée non chiffrée, ou somme qui déborde (déjà notée)
+            resultat["exclu_365j"] = float(resultat["exclu_365j"] + sum(g["montant"] for g in gardes["365j"]))
     for n in DUREES:
         periode = hr[f"{n}j"]
         retire = total([e for e in dans(n) if e["dans_holders_revenue"]])
+        if regle.get("periodes_gardees"):
+            if gardes is None:
+                continue
+            retire = None if retire is None else retire + sum(g["montant"] for g in gardes[f"{n}j"])
         if not periode_complete(periode, n, fin, lance, erreurs, manques):
             continue
         if retire is None:
@@ -454,12 +506,41 @@ def retenu_calcule(regle, hr, fin):
     return resultat
 
 
+def periodes_gardees(regle, hr, fin, erreurs):
+    """Holders Revenue des jours gardés, par période de 365, 90 et 30 jours : {"365j": [{indice (rang
+    dans periodes_gardees), du, au, montant, raison}], ...}, seulement pour les périodes qui touchent
+    la fenêtre (du et au = premier et dernier jours comptés).
+    None s'il n'y a pas de période gardée, ou si le Holders Revenue jour par jour manque (erreur)."""
+    periodes = regle.get("periodes_gardees")
+    if not periodes:
+        return None
+    par_jour = hr.get("par_jour")
+    if not isinstance(par_jour, dict):
+        erreurs.append("périodes gardées : Holders Revenue jour par jour absent (données téléchargées avant "
+                       "que la fiche ait des périodes gardées) : relancer python recherche/pilote_v3.py")
+        return None
+    resultat = {}
+    for n in DUREES:
+        debut = fin - (n - 1) * JOUR
+        liste = []
+        for indice, g in enumerate(periodes):
+            du = max(date.fromisoformat(g["du"]), debut)
+            au = min(date.fromisoformat(g["au"]), fin) if g["au"] else fin
+            if du > au:
+                continue
+            montant = sum(v for jour, v in par_jour.items() if du <= date.fromisoformat(jour) <= au)
+            liste.append({"indice": indice, "du": du.isoformat(), "au": au.isoformat(),
+                          "montant": float(montant), "raison": g["raison"]})
+        resultat[f"{n}j"] = liste
+    return resultat
+
+
 def slugs(reglage):
     """Slugs DefiLlama à télécharger : le slug principal d'abord, puis ceux de comparaison."""
     return [reglage["defillama"], *reglage.get("comparaison", [])] if reglage["defillama"] else []
 
 
-def telecharger(liste, fin, anomalies):
+def telecharger(liste, fin, anomalies, journaliers=frozenset()):
     """Données DefiLlama et CoinGecko de chaque fiche (environ 20 minutes pour 38 fiches, surtout à
     cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche, ou une valeur non
     finie restée dans ses données, ne fait pas perdre les autres : l'erreur est notée et la fiche
@@ -468,7 +549,9 @@ def telecharger(liste, fin, anomalies):
     for rang, (ident, fiche, reglage) in enumerate(liste):
         print(f"[{rang + 1}/{len(liste)}] {ident}", flush=True)
         try:
-            mesures = {slug: llama(slug, fin, anomalies) for slug in slugs(reglage)}
+            mesures = {slug: (llama(slug, fin, anomalies, par_jour=True) if ident in journaliers and rang_slug == 0
+                              else llama(slug, fin, anomalies))
+                       for rang_slug, slug in enumerate(slugs(reglage))}
             if rang:
                 time.sleep(6)
             projet = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies)}
@@ -673,6 +756,14 @@ def lignes_retenu(retenu):
             effet = "retirée du Holders Revenue" if e["dans_holders_revenue"] else "hors Holders Revenue, affichée à part"
             dedans = "dans les 365 j" if e in retenu.get("exclusions_365j", []) else "hors des 365 j"
             lignes.append(f"- {e['date']} — {afficher(e['montant'])} $ ({effet} ; {dedans}) : {e['raison']}")
+        if regle.get("periodes_gardees"):
+            lignes.extend(["", "Rachats gardés (Holders Revenue retiré jour par jour) :"])
+            comptes = {c["indice"]: c for c in retenu.get("periodes_365j", [])}
+            for indice, g in enumerate(regle["periodes_gardees"]):
+                vu = comptes.get(indice)
+                montant = f"{afficher(vu['montant'])} $ du {vu['du']} au {vu['au']}" if vu else "hors des 365 j"
+                lignes.append(f"- du {g['du']} au {g['au'] or 'fin de la fenêtre'} — {montant} : {g['raison']} · "
+                              f"source : {g['source']}")
     if retenu.get("erreur"):
         lignes.extend(["", f"Montant retenu — erreur : {retenu['erreur']}"])
     if retenu.get("manque"):
@@ -806,7 +897,8 @@ def main(arguments):
     else:
         fin = instant.date() - JOUR
         anomalies = []
-        donnees = telecharger(liste, fin, anomalies)
+        journaliers = frozenset(i for i, r in retenus.items() if r.get("periodes_gardees"))
+        donnees = telecharger(liste, fin, anomalies, journaliers)
         if not donnees:  # réseau coupé par exemple : on ne remplace pas les résultats déjà enregistrés
             print("Aucune fiche téléchargée : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
             return 1

@@ -326,9 +326,11 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
     exclusion = verifier_texte(saisie.get("exclusion"), f"{ident} / exclusion", facultatif=True)
     exclu = p["retenu"]["exclu_365j"]
     datees = p["retenu"].get("exclusions_365j")  # absent pour une règle manuelle
-    # Quelque chose est exclu : une exclusion datée dans les 365 jours (règle holders_revenue), ou un
-    # montant exclu différent de 0 (règle manuelle ; null = montant exclu pas encore chiffré).
-    exclut = bool(datees) if datees is not None else exclu != 0
+    gardees = p["retenu"].get("periodes_365j") or []  # rachats gardés pendant une période (holders_revenue)
+    # Quelque chose est exclu : une exclusion datée ou une période de rachats gardés dans les 365 jours
+    # (règle holders_revenue), ou un montant exclu différent de 0 (règle manuelle ; null = montant exclu
+    # pas encore chiffré).
+    exclut = bool(datees) or bool(gardees) if datees is not None else exclu != 0
     if exclut and exclusion is None:
         raise ErreurNotes(f"{ident} : un montant est exclu sans explication")
     if exclusion is not None and not exclut:
