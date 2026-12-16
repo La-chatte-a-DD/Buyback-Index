@@ -57,8 +57,21 @@ def nombre(v):
 
 
 def fini(v):
-    """Nombre utilisable : ni NaN ni infini (json.loads accepte NaN et Infinity)."""
-    return nombre(v) and math.isfinite(v)
+    """Nombre utilisable : ni NaN ni infini (json.load accepte NaN et Infinity), ni entier trop grand."""
+    try:
+        return nombre(v) and math.isfinite(v)
+    except OverflowError:
+        return False
+
+
+def tout_fini(objet):
+    """Vrai si tous les nombres de l'objet (dictionnaires et listes compris) sont finis : sinon
+    l'écriture des résultats (allow_nan=False) échouerait."""
+    if isinstance(objet, dict):
+        return all(tout_fini(v) for v in objet.values())
+    if isinstance(objet, list):
+        return all(tout_fini(v) for v in objet)
+    return not nombre(objet) or fini(objet)
 
 
 def montant_ou_null(v):
@@ -83,7 +96,8 @@ def taux(montant, revenu, retenu=False):
         return ATTENTE
     if not revenu or montant is None:
         return NC
-    return montant / revenu
+    resultat = montant / revenu
+    return resultat if fini(resultat) else NC  # débordement (revenu quasi nul) : non calculable
 
 
 def score(ratio, facteur):
@@ -135,8 +149,10 @@ def obtenir(url, label, anomalies, gecko=False):
 
 
 def serie(points, unite=1):
+    """Série {jour: valeur}. Une valeur absente ou inutilisable (NaN, infini, texte) compte comme un
+    jour sans donnée."""
     return {datetime.fromtimestamp(ts / unite, timezone.utc).date(): v
-            for ts, v in points if v is not None}
+            for ts, v in points if fini(v)}
 
 
 def llama(slug, fin, anomalies):
@@ -363,8 +379,9 @@ def slugs(reglage):
 
 def telecharger(liste, fin, anomalies):
     """Données DefiLlama et CoinGecko de chaque fiche (environ 20 minutes pour 38 fiches, surtout à
-    cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche ne fait pas perdre
-    les autres : l'erreur est notée et la fiche reste à retélécharger (non_telecharges)."""
+    cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche, ou une valeur non
+    finie restée dans ses données, ne fait pas perdre les autres : l'erreur est notée et la fiche
+    reste à retélécharger (non_telecharges)."""
     donnees = {}
     for rang, (ident, fiche, reglage) in enumerate(liste):
         print(f"[{rang + 1}/{len(liste)}] {ident}", flush=True)
@@ -372,7 +389,10 @@ def telecharger(liste, fin, anomalies):
             mesures = {slug: llama(slug, fin, anomalies) for slug in slugs(reglage)}
             if rang:
                 time.sleep(6)
-            donnees[ident] = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies)}
+            projet = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies)}
+            if not tout_fini(projet):
+                raise ValueError("valeur non finie (NaN ou infini) dans les données reçues")
+            donnees[ident] = projet
         except Exception as erreur:  # données externes de forme imprévue : on garde les autres fiches
             anomalies.append(f"{ident} — téléchargement interrompu ({type(erreur).__name__} : {erreur}) : "
                              "fiche à retélécharger")
