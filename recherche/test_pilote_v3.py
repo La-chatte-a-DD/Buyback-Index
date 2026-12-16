@@ -117,10 +117,12 @@ class TestPilote(unittest.TestCase):
         pause.assert_called_with(10)
         ouvrir.reset_mock()
         pause.reset_mock()
-        ouvrir.side_effect = p.HTTPError("https://example.org", 400, "pas de données", {}, None)
-        anomalies = []
-        self.assertEqual(p.obtenir("https://example.org", "test", anomalies), {})
-        self.assertEqual((ouvrir.call_count, pause.call_count, len(anomalies)), (1, 0, 1))
+        for code in (400, 600):  # ni une limite de débit, ni une panne 5xx : pas de nouvel essai
+            ouvrir.reset_mock()
+            ouvrir.side_effect = p.HTTPError("https://example.org", code, "refus", {}, None)
+            anomalies = []
+            self.assertEqual(p.obtenir("https://example.org", "test", anomalies), {})
+            self.assertEqual((ouvrir.call_count, pause.call_count, len(anomalies)), (1, 0, 1), code)
 
 
 def fiche(ident, score=50):
@@ -152,14 +154,33 @@ class TestPiloteGeneralise(unittest.TestCase):
             {"a": {"defillama": "sa", "comparaison": ["sa"]}, "b": {"defillama": None}},
             {"a": {"defillama": "sa"}, "b": {"defillama": None, "comparaison": ["pb"]}},
             {"a": {"defillama": "sa", "reconstitution": "../a.json"}, "b": {"defillama": None}},
+            {"a": "sa", "b": {"defillama": None}},  # réglage qui n'est pas un objet
         ]
         for projets in mauvais:
             with self.assertRaises(ValueError, msg=projets):
                 p.projets_a_calculer(fiches, {"projets": projets})
 
+    def test_montants_retenus_controles(self):
+        liste = [("a", fiche("a"), {"defillama": "sa"}), ("b", fiche("b"), {"defillama": None})]
+        bon = {"retenu_365j": 10, "retenu_90j": 2.5, "retenu_30j": None, "exclu_365j": 0, "statut": "texte libre"}
+        self.assertEqual(p.verifier_retenus({"a": bon}, liste), {"a": bon})
+        mauvais = [
+            {"c": bon},  # identifiant inconnu (faute de frappe)
+            {"a": dict(bon, retenu_90j=-1)},
+            {"a": dict(bon, retenu_30j="12")},
+            {"a": dict(bon, exclu_365j=float("nan"))},
+            {"a": {k: v for k, v in bon.items() if k != "exclu_365j"}},
+            {"a": [10, 2.5, None, 0]},
+            [bon],
+        ]
+        for retenus in mauvais:
+            with self.assertRaises(ValueError, msg=retenus):
+                p.verifier_retenus(retenus, liste)
+
     def test_reglages_du_depot_complets(self):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
         self.assertEqual(len(liste), len(p.lire(p.RACINE / "fiches.json")["fiches"]))
+        p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
 
     def test_reconstitution_controlee(self):
         def lecture(**changements):
@@ -169,9 +190,13 @@ class TestPiloteGeneralise(unittest.TestCase):
         self.assertEqual(lecture()["facteur_dilution_prudent"], 0.99)
         for changements in ({"date_debut": "2026-01-02"}, {"date_fin": "2026-12-30"}, {"debut": None},
                             {"fin": 0}, {"facteur_dilution": 0.9}, {"facteur_dilution_prudent": 0},
-                            {"debut": 100.0, "facteur_dilution": 0.8, "facteur_dilution_prudent": 0.9}):
+                            {"debut": 100.0, "facteur_dilution": 0.8, "facteur_dilution_prudent": 0.9},
+                            {"debut": float("inf")}, {"facteur_dilution_prudent": float("nan")}):
             with self.assertRaises(ValueError, msg=changements):
                 lecture(**changements)
+        for contenu in (None, [], "texte"):  # JSON valide mais pas un objet (relecture Codex du 16/12)
+            with patch("pilote_v3.lire", return_value=contenu), self.assertRaises(ValueError, msg=contenu):
+                p.lire_reconstitution("x.json", "2026-01-01", "2026-12-31")
 
     def test_circulation_retenue(self):
         r = p.circulation_retenue({"defillama": "x"}, COINGECKO, "2026-12-31")
@@ -183,9 +208,12 @@ class TestPiloteGeneralise(unittest.TestCase):
         self.assertEqual((r["serie"], r["debut"], r["facteur_dilution"], r["facteur_dilution_prudent"]),
                          ("x.json", 125.0, 1, 0.99))
         # fichier absent ou sur une autre fenêtre : pas d'arrêt, mais note non calculable et erreur notée
-        for lecture in ({"side_effect": FileNotFoundError("absent")}, {"return_value": RECONSTITUTION}):
+        # fichier absent, sur une autre fenêtre ou qui n'est pas un objet JSON : pas d'arrêt du pilote
+        for lecture, fin in (({"side_effect": FileNotFoundError("absent")}, "2026-12-31"),
+                             ({"return_value": RECONSTITUTION}, "2026-12-30"),
+                             ({"return_value": None}, "2026-12-31"), ({"return_value": []}, "2026-12-31")):
             with patch("pilote_v3.lire", **lecture):
-                r = p.circulation_retenue(reglage, COINGECKO, "2026-12-30" if "return_value" in lecture else "2026-12-31")
+                r = p.circulation_retenue(reglage, COINGECKO, fin)
             self.assertEqual(r["facteur_dilution"], p.NC)
             self.assertTrue(r["erreur"])
 

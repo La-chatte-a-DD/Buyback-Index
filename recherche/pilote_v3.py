@@ -24,6 +24,7 @@ date_recalcul = dernier recalcul sans réseau (null sinon), anomalies = anomalie
 non_telecharges = fiches sans données téléchargées valables pour les réglages actuels.
 """
 import json
+import math
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -49,6 +50,11 @@ VIDE = {"retenu_365j": None, "retenu_90j": None, "retenu_30j": None,
 
 def nombre(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def fini(v):
+    """Nombre utilisable : ni NaN ni infini (json.loads accepte NaN et Infinity)."""
+    return nombre(v) and math.isfinite(v)
 
 
 def dilution(debut, fin):
@@ -97,7 +103,7 @@ def obtenir(url, label, anomalies, gecko=False):
                 return json.load(reponse)
         except HTTPError as erreur:
             anomalies.append(f"{label} — {erreur}")
-            if (erreur.code == 429 or erreur.code >= 500) and not dernier:
+            if (erreur.code == 429 or 500 <= erreur.code <= 599) and not dernier:
                 time.sleep(60 if gecko and erreur.code == 429 else 10)
                 continue
             break
@@ -231,7 +237,9 @@ def projets_a_calculer(fiches, reglages):
     """Fiches à calculer, dans l'ordre des réglages : [(identifiant, fiche, réglage)]. Chaque fiche du
     site doit avoir un réglage et chaque réglage une fiche : aucun projet n'est oublié sans bruit."""
     par_id = {f["id"]: f for f in fiches["fiches"]}
-    projets = reglages["projets"]
+    projets = reglages.get("projets") if isinstance(reglages, dict) else None
+    if not isinstance(projets, dict) or not all(isinstance(r, dict) for r in projets.values()):
+        raise ValueError("pilote_v3_projets.json : un objet « projets » avec un objet de réglages par fiche est attendu")
     manquants = [i for i in par_id if i not in projets]
     inconnus = [i for i in projets if i not in par_id]
     if manquants or inconnus:
@@ -252,6 +260,23 @@ def projets_a_calculer(fiches, reglages):
         if erreurs:
             raise ValueError(f"pilote_v3_projets.json / {ident} : {' ; '.join(erreurs)}")
     return [(i, par_id[i], projets[i]) for i in projets]
+
+
+def verifier_retenus(retenus, liste):
+    """Montants retenus saisis à la main, contrôlés AVANT le téléchargement (environ 20 minutes) pour
+    qu'une faute de saisie n'arrête pas le calcul après coup : seulement des fiches connues (une
+    faute dans un identifiant laisserait sinon la fiche « à compléter » sans prévenir), et pour
+    chacune retenu_365j, retenu_90j, retenu_30j et exclu_365j : nombre positif ou null."""
+    if not isinstance(retenus, dict):
+        raise ValueError("pilote_v3_retenu.json : un objet avec les montants de chaque fiche est attendu")
+    inconnus = sorted(set(retenus) - {i for i, _, _ in liste})
+    if inconnus:
+        raise ValueError(f"pilote_v3_retenu.json : fiches inconnues {inconnus}")
+    cles = [f"retenu_{n}j" for n in DUREES] + ["exclu_365j"]
+    for ident, r in retenus.items():
+        if not isinstance(r, dict) or not all(c in r and (r[c] is None or fini(r[c]) and r[c] >= 0) for c in cles):
+            raise ValueError(f"pilote_v3_retenu.json / {ident} : {', '.join(cles)} attendus (nombre positif ou null)")
+    return retenus
 
 
 def slugs(reglage):
@@ -288,12 +313,14 @@ def lire_reconstitution(fichier, date_debut, date_fin):
     pilote (début CoinGecko utilisé et fin), circulations positives, facteur = début ÷ fin (au plus 1),
     facteur prudent entre 0 et le facteur. Lève ValueError sinon."""
     r = lire(ICI / fichier)
+    if not isinstance(r, dict):
+        raise ValueError(f"{fichier} : objet JSON attendu, reçu {type(r).__name__}")
     if r.get("date_debut") != date_debut or r.get("date_fin") != date_fin:
         raise ValueError(f"{fichier} porte sur {r.get('date_debut')} → {r.get('date_fin')}, pas sur la fenêtre du "
                          f"pilote ({date_debut} → {date_fin}) : relancer son script, puis pilote_v3.py --recalculer")
-    if not all(nombre(r.get(k)) and r[k] > 0 for k in ("debut", "fin")):
+    if not all(fini(r.get(k)) and r[k] > 0 for k in ("debut", "fin")):
         raise ValueError(f"{fichier} : circulation de début ou de fin manquante")
-    if not all(nombre(r.get(k)) and 0 < r[k] <= 1 for k in ("facteur_dilution", "facteur_dilution_prudent")):
+    if not all(fini(r.get(k)) and 0 < r[k] <= 1 for k in ("facteur_dilution", "facteur_dilution_prudent")):
         raise ValueError(f"{fichier} : facteur de dilution manquant")
     if abs(dilution(r["debut"], r["fin"]) - r["facteur_dilution"]) > TOLERANCE:
         raise ValueError(f"{fichier} : facteur incohérent avec début ÷ fin")
@@ -491,7 +518,7 @@ def a_jour(liste, retenus):
 
 def main(arguments):
     liste = projets_a_calculer(lire(RACINE / "fiches.json"), lire(ICI / "pilote_v3_projets.json"))
-    retenus = lire(ICI / "pilote_v3_retenu.json")
+    retenus = verifier_retenus(lire(ICI / "pilote_v3_retenu.json"), liste)
     if "--verifier" in arguments:
         if a_jour(liste, retenus):
             print("pilote_v3_resultats.json et .md sont à jour.")
