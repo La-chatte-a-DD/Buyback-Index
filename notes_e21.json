@@ -28,6 +28,7 @@
         "30j": 97350687.0
       },
       "exclu_usd": 0.0,
+      "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
       "jeunesse": null,
@@ -135,6 +136,7 @@
         "30j": 14914819.0
       },
       "exclu_usd": null,
+      "garde_usd": null,
       "raison_exclusion": {
         "fr": "Le burn du 28/04/2026 (environ 370 M$) comprend aussi des PUMP rachetés de juillet au 13/12/2025, payés par des revenus antérieurs à la période : cette part est exclue du score ; son montant exact reste à calculer.",
         "en": "The 28 Apr 2026 burn (about $370M) also includes PUMP bought back from July to 13 Dec 2025, paid for by revenue earned before the period: that part is excluded from the score; its exact amount is still to be calculated."
@@ -287,6 +289,7 @@
         "30j": 7302647.0
       },
       "exclu_usd": 596000000.0,
+      "garde_usd": null,
       "raison_exclusion": {
         "fr": "Burn unique de 100 M UNI de la trésorerie le 27/12/2025 (environ 596 M$ à ce moment), décidé par vote comme compensation rétroactive : il n'est pas payé par les revenus de la période.",
         "en": "One-off burn of 100M UNI from the treasury on 27 Dec 2025 (about $596M at the time), approved by vote as a retroactive compensation: it is not paid for by the period's revenue."
@@ -373,6 +376,7 @@
         "30j": 360236.0
       },
       "exclu_usd": 2447043.0,
+      "garde_usd": null,
       "raison_exclusion": {
         "fr": "Rachats de MET financés par la Dynamic Bonding Curve (16/12/2025 : 1 456 544 $ ; 31/03/2026 : 940 043 $ ; 14/05/2026 : 50 456 $) : comptés par DefiLlama en Holders Revenue, mais gardés dans le portefeuille de rachat, sans burn démontré.",
         "en": "MET buybacks funded by the Dynamic Bonding Curve (16 Dec 2025: $1,456,544; 31 Mar 2026: $940,043; 14 May 2026: $50,456): counted by DefiLlama as Holders Revenue, but kept in the buyback wallet with no proven burn."
@@ -548,6 +552,7 @@
         "30j": 50913.0
       },
       "exclu_usd": null,
+      "garde_usd": null,
       "raison_exclusion": {
         "fr": "Burns qui ne viennent pas des revenus, exclus du score : environ 64,9 M RUNE brûlés dans la Réserve avec la mise à jour v3.17.0, vers le 01/05/2026 (ADR-023, RUNE qui n'avaient jamais circulé), et environ 5,89 M RUNE brûlés le 09/06/2026 (ADR-028, absorption de la perte du piratage). Valeur en dollars à calculer.",
         "en": "Burns that do not come from revenue, excluded from the score: about 64.9M RUNE burned in the Reserve with the v3.17.0 upgrade, around 1 May 2026 (ADR-023, RUNE that had never circulated), and about 5.89M RUNE burned on 9 Jun 2026 (ADR-028, absorbing the hack loss). Dollar value still to be calculated."

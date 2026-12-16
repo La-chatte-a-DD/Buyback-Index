@@ -19,6 +19,11 @@ Règles appliquées (grille E2.1) :
   pilote_v3_resultats.json, après contrôle de cohérence ;
 - statut « note » si la circulation vient de notre outil ou d'une API officielle,
   « en_verification » si elle vient de CoinGecko ;
+- rachats gardés sans rien de compté (décision du 16/12/2026) : si le montant retenu sur 365 jours vaut
+  0 et que des rachats ont été gardés pendant ces 365 jours (montant gardé > 0), le projet prend le
+  statut « rachats_gardes » : pas de note affichée (score null), le calcul ne change pas ; le montant
+  gardé (garde_usd) et le bloc « qui peut retirer » (garde, obligatoire) sont affichés. Un projet
+  partiellement gardé (montant retenu > 0) garde sa note ;
 - quand la série CoinGecko sert au facteur de dilution, chacun de ses sauts détectés par le pilote
   doit être déclaré dans la saisie, expliqué ou non (sinon arrêt) ;
 - règle de transition (règle 7) : s'il reste des sauts de circulation non expliqués, la note
@@ -46,14 +51,17 @@ Format de notes_e21.json :
    "score" (ou null), "fourchette" ([min, max] si motif = sauts, sinon null),
    "motif_detail" ({fr, en} si une donnée manque, sinon null),
    "taux", "facteur_dilution", "revenus_usd", "retenu_usd" ({"365j", "90j", "30j"}),
-   "exclu_usd" (ou null), "raison_exclusion" ({fr, en} ou null), "debut_programme" (date ou null),
+   "exclu_usd" (ou null), "garde_usd" (rachats gardés sur 365 jours, inclus dans exclu_usd ; null
+   s'il n'y a pas de période gardée), "raison_exclusion" ({fr, en} ou null), "debut_programme" (date ou null),
    "jeunesse" ({"lancement", "depuis", "jours"} ou null), "mecanisme" ({fr, en}),
    "garde" (null ou [{"adresse", "chaine", "lien", "contrat", "qui_peut_retirer", "delai" ({fr, en}),
      "contournement" ({fr, en} ou null), "verrou", "verifie_le", "sources"}]),
    "circulation": {"source", "date_debut", "debut", "date_fin", "fin", "note", "sauts":
      [{"dates", "variation", "explique", "texte", "sources"}], "regle_transition"},
    "sources": [{"label": {fr, en}, "url"}], "verifie_le": date}}}
-Quand une donnée manque, taux, facteur_dilution, revenus_usd, retenu_usd, exclu_usd, raison_exclusion,
+Statut « rachats_gardes » : score, fourchette et motif null, retenu_usd["365j"] = 0, garde_usd > 0, garde
+renseignée ; les autres chiffres sont présents comme pour un projet noté.
+Quand une donnée manque, taux, facteur_dilution, revenus_usd, retenu_usd, exclu_usd, garde_usd, raison_exclusion,
 debut_programme, jeunesse et circulation valent null.
 
 Usage : python recherche/notes_e21.py              écrit notes_e21.json
@@ -76,9 +84,10 @@ SORTIE = RACINE / "notes_e21.json"
 DUREES = ("365j", "90j", "30j")
 STATUT_PAR_SOURCE = {"outil": "note", "api_officielle": "note", "coingecko": "en_verification"}
 MOTIFS_MANQUE = ("revenus", "montants_reverses", "circulation")  # dans l'ordre où on les cherche
-CHIFFRES = ("taux", "facteur_dilution", "revenus_usd", "retenu_usd", "exclu_usd", "raison_exclusion",
+CHIFFRES = ("taux", "facteur_dilution", "revenus_usd", "retenu_usd", "exclu_usd", "garde_usd", "raison_exclusion",
             "debut_programme", "jeunesse", "circulation")  # null quand une donnée manque
-CLES_NOTE = ("statut", "motif", "score", "fourchette", "motif_detail", *CHIFFRES[:8], "mecanisme", "garde",
+STATUTS = ("note", "en_verification", "rachats_gardes", "hors_notation")
+CLES_NOTE = ("statut", "motif", "score", "fourchette", "motif_detail", *CHIFFRES[:-1], "mecanisme", "garde",
              "circulation", "sources", "verifie_le")
 SAISIE_NOTE = {"mecanisme", "garde", "circulation", "sauts", "exclusion", "sources", "verifie_le"}
 SAISIE_HORS_NOTATION = {"mecanisme", "garde", "hors_notation", "sources", "verifie_le"}
@@ -392,6 +401,10 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
     if gardees and garde is None:
         raise ErreurNotes(f"{ident} : des rachats sont gardés pendant la période : indiquer qui peut les retirer "
                           "(champ garde de la saisie)")
+    garde_usd = float(sum(g["montant"] for g in gardees)) if gardees else None
+    if p["retenu"]["retenu_365j"] == 0 and garde_usd:
+        # Rien n'est compté et des rachats sont gardés : statut « Rachats gardés » au lieu d'un 0 nu.
+        statut, motif, score, fourchette = "rachats_gardes", None, None, None
     automatiques = sources_automatiques(p, gecko_id)
     jeunesse = None
     if retenue.get("lancement"):
@@ -415,6 +428,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         "revenus_usd": {d: p["defillama"][p["slug"]]["Revenue"][d]["somme"] for d in DUREES},
         "retenu_usd": {d: p["retenu"][f"retenu_{d}"] for d in DUREES},
         "exclu_usd": exclu,
+        "garde_usd": garde_usd,
         "raison_exclusion": exclusion,
         "debut_programme": debut_programme,
         "jeunesse": jeunesse,
@@ -511,7 +525,7 @@ def valider(objet):
         ou = f"note {ident}"
         exiger(re.fullmatch(r"[-a-z0-9]+", ident) is not None, f"{ou} : identifiant")
         exiger(isinstance(n, dict) and set(n) == set(CLES_NOTE), f"{ou} : champs")
-        exiger(n["statut"] in ("note", "en_verification", "hors_notation"), f"{ou} : statut")
+        exiger(n["statut"] in STATUTS, f"{ou} : statut")
         exiger(texte(n["mecanisme"]), f"{ou} : mécanisme")
         exiger(liens(n["sources"]) and est_date(n["verifie_le"]), f"{ou} : sources ou date")
         exiger(garde(n["garde"]), f"{ou} : garde")
@@ -520,7 +534,16 @@ def valider(objet):
                    and texte(n["motif_detail"]) and all(n[k] is None for k in CHIFFRES), f"{ou} : donnée manquante")
             continue
         exiger(n["motif_detail"] is None, f"{ou} : raison sans donnée manquante")
-        if n["statut"] == "hors_notation":
+        g = n.get("garde_usd")
+        exiger(g is None or (nombre(g) and g >= 0), f"{ou} : montant gardé")
+        retenu = n.get("retenu_usd")
+        tout_garde = isinstance(retenu, dict) and retenu.get("365j") == 0 and g is not None and g > 0
+        exiger((n["statut"] == "rachats_gardes") == tout_garde,
+               f"{ou} : statut rachats_gardes ⇔ montant retenu nul sur 365 j et rachats gardés")
+        if n["statut"] == "rachats_gardes":
+            exiger(n["motif"] is None and n["score"] is None and n["fourchette"] is None and n["garde"] is not None,
+                   f"{ou} : rachats gardés")
+        elif n["statut"] == "hors_notation":
             f = n["fourchette"]
             exiger(n["motif"] == "sauts" and n["score"] is None and isinstance(f, list) and len(f) == 2
                    and all(note_sur_100(v) for v in f) and f[0] <= f[1], f"{ou} : fourchette")
@@ -585,6 +608,7 @@ def main(arguments):
     notes = json.loads(contenu)["notes"]
     for ident, n in notes.items():
         valeur = (f"{affiche(n['score'])}" if n["score"] is not None
+                  else f"gardé : {n['garde_usd']:,.0f} $" if n["statut"] == "rachats_gardes"
                   else f"{affiche(n['fourchette'][0])} à {affiche(n['fourchette'][1])}" if n["fourchette"]
                   else f"motif : {n['motif']}")
         print(f"{ident:12} {n['statut']:16} {valeur}")
