@@ -32,7 +32,8 @@ Règles appliquées (grille E2.1) :
   « hors_notation » avec la fourchette. Si les hausses non expliquées dépassent l'offre de fin (offre
   nulle ou négative une fois retirées), la borne « sans les hausses » ne mesure plus aucune dilution :
   elle prend le facteur 1, le plafond de la grille (fin_sans_hausses = null) ;
-- circulation reconstituée : source api_officielle, pas de sauts CoinGecko, et la note doit
+- circulation reconstituée : source api_officielle (API du projet) ou outil (notre lecture on-chain,
+  ex. offre totale non créable de PulseX), pas de sauts CoinGecko, et la note doit
   rester la même au dixième avec le facteur prudent (sinon arrêt, à trancher à la main) ;
 - donnée manquante d'après le pilote (revenus du protocole, montant reversé ou circulation, dans cet
   ordre) : « hors_notation » avec ce motif, sans note ni fourchette ; la raison est écrite à la main
@@ -300,8 +301,8 @@ def controler(ident, p):
 def verifier_circulation(ident, p, source, sauts):
     """Série CoinGecko : chacun de ses sauts détectés par le pilote doit être déclaré dans la saisie
     (expliqué ou non), pour qu'aucun saut ne soit ignoré sans bruit. Circulation reconstituée (fichier
-    nommé dans pilote_v3_projets.json, relu par verifier_calcul) : source api_officielle et pas de
-    sauts CoinGecko."""
+    nommé dans pilote_v3_projets.json, relu par verifier_calcul) : source api_officielle ou outil, et pas
+    de sauts CoinGecko."""
     c = p["circulation_retenue"]
     if c["serie"] == "coingecko":
         declares = {jour for s in sauts for jour in s["dates"]}
@@ -312,8 +313,8 @@ def verifier_circulation(ident, p, source, sauts):
             raise ErreurNotes(f"{ident} : sauts de circulation CoinGecko non déclarés dans la saisie "
                               f"({', '.join(oublies)}) : les déclarer, expliqués ou non")
         return c
-    if source != "api_officielle":
-        raise ErreurNotes(f"{ident} : une circulation reconstituée exige la source api_officielle")
+    if source not in ("api_officielle", "outil"):
+        raise ErreurNotes(f"{ident} : une circulation reconstituée exige la source api_officielle ou outil")
     if sauts:
         raise ErreurNotes(f"{ident} : pas de sauts CoinGecko avec une circulation reconstituée")
     return c
