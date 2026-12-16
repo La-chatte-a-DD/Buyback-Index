@@ -382,6 +382,7 @@ const translations = {
     e21SupplyLine:(start,end,from,to,source)=>"Circulating supply: "+start+" → "+end+" ("+from+" → "+to+"), source: "+source+".",
     e21Jumps:"Jumps in circulating supply", e21Explained:"explained", e21Unexplained:"not explained",
     e21Range:(withoutRises,withoutDrops)=>"Score without the unexplained rises: "+withoutRises+" · without the unexplained drops: "+withoutDrops+".",
+    e21RangeNoSupply:"The unexplained rises are larger than the final circulating supply: without them, no dilution can be measured, so that score uses a dilution factor of 1 (the grid's maximum).",
     e21Excluded:"Excluded from the score, shown separately", e21ToCalculate:"amount still to be calculated",
     e21Sources:"Sources of the score", e21Checked:"Score checked on",
     unscoredReasons:{revenus:"Revenue not available",montants_reverses:"Returned amounts incomplete",circulation:"Circulating supply not available"},
@@ -474,6 +475,7 @@ const translations = {
     e21SupplyLine:(start,end,from,to,source)=>"Offre en circulation : "+start+" → "+end+" (du "+from+" au "+to+"), source : "+source+".",
     e21Jumps:"Sauts de l'offre en circulation", e21Explained:"expliqué", e21Unexplained:"non expliqué",
     e21Range:(withoutRises,withoutDrops)=>"Score sans les hausses non expliquées : "+withoutRises+" · sans les baisses non expliquées : "+withoutDrops+".",
+    e21RangeNoSupply:"Les hausses non expliquées dépassent l'offre en circulation de fin : sans elles, aucune dilution n'est mesurable, ce score prend donc un facteur de dilution de 1 (le maximum de la grille).",
     e21Excluded:"Exclu du score, affiché à part", e21ToCalculate:"montant à calculer",
     e21Sources:"Sources du score", e21Checked:"Score vérifié le",
     unscoredReasons:{revenus:"Revenus non disponibles",montants_reverses:"Montants reversés incomplets",circulation:"Offre en circulation non disponible"},
@@ -640,7 +642,8 @@ function validNotes(data){
   const links=list=>Array.isArray(list)&&list.every(s=>!!s&&text(s.label)&&typeof s.url==="string"&&s.url.startsWith("https://")&&!!urlFor(s.url));
   const jump=s=>!!s&&Array.isArray(s.dates)&&s.dates.length>0&&s.dates.every(isDate)&&number(s.variation)&&
     typeof s.explique==="boolean"&&textOrNull(s.texte)&&(!s.explique||text(s.texte))&&links(s.sources);
-  const rule=r=>r===null||(!!r&&["fin_sans_hausses","fin_sans_baisses"].every(key=>number(r[key])&&r[key]>0)&&
+  const rule=r=>r===null||(!!r&&(r.fin_sans_hausses===null||(number(r.fin_sans_hausses)&&r.fin_sans_hausses>0))&&
+    number(r.fin_sans_baisses)&&r.fin_sans_baisses>0&&
     ["score_sans_hausses","score_sans_baisses"].every(key=>onScale(r[key])));
   const custody=list=>list===null||(Array.isArray(list)&&list.length>0&&list.every(g=>!!g&&typeof g==="object"&&
     Object.keys(g).length===CUSTODY_KEYS.length&&CUSTODY_KEYS.every(key=>Object.hasOwn(g,key))&&
@@ -833,7 +836,8 @@ function e21Detail(f){
     (n.jeunesse ? '<p>'+T.e21YoungLine(dayLabel(n.jeunesse.depuis,"long"),format(n.jeunesse.jours))+'</p>' : "")+
     (c.note ? '<p>'+esc(txt(c.note))+'</p>' : "")+'<p>'+T.e21Formula+'</p>'+
     (jumps ? '<h3>'+T.e21Jumps+'</h3><ul>'+jumps+'</ul>' : "")+
-    (rule ? '<p>'+T.e21Range(fmtScore(rule.score_sans_hausses),fmtScore(rule.score_sans_baisses))+'</p>' : "")+
+    (rule ? '<p>'+T.e21Range(fmtScore(rule.score_sans_hausses),fmtScore(rule.score_sans_baisses))+
+      (rule.fin_sans_hausses === null ? ' '+T.e21RangeNoSupply : "")+'</p>' : "")+
     '<p><strong>'+T.e21Excluded+'</strong> · '+excluded+'</p>'+footer;
 }
 
