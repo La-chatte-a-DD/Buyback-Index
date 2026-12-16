@@ -318,11 +318,15 @@ def note_hors_notation(ident, saisie, p, gecko_id, motif, detail):
     if en_trop:
         raise ErreurNotes(f"{ident} : projet hors notation faute de données : la saisie ne garde que "
                           f"{', '.join(sorted(SAISIE_HORS_NOTATION))} (en trop : {', '.join(en_trop)})")
+    garde = verifier_garde(saisie.get("garde"), f"{ident} / garde")
+    if (p.get("retenu") or {}).get("periodes_365j") and garde is None:
+        raise ErreurNotes(f"{ident} : des rachats sont gardés pendant la période : indiquer qui peut les retirer "
+                          "(champ garde de la saisie), même hors notation")
     return dict(
         dict.fromkeys(CLES_NOTE), statut="hors_notation", motif=motif,
         motif_detail=verifier_texte(saisie["hors_notation"], f"{ident} / hors_notation"),
         mecanisme=verifier_texte(saisie.get("mecanisme"), f"{ident} / mecanisme"),
-        garde=verifier_garde(saisie.get("garde"), f"{ident} / garde"),
+        garde=garde,
         sources=sources_automatiques(p, gecko_id) + verifier_sources(saisie.get("sources", []), f"{ident} / sources"),
         verifie_le=verifier_date(saisie.get("verifie_le"), f"{ident} / verifie_le"))
 

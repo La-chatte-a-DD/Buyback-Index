@@ -629,7 +629,9 @@ const unscoredReasonKeys = {revenus:1,montants_reverses:1,circulation:1};
 const CUSTODY_KEYS = ["adresse","chaine","lien","contrat","qui_peut_retirer","delai","contournement","verrou","verifie_le","sources"];
 function validNotes(data){
   const number=Number.isFinite;
-  const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T00:00:00Z"));
+  // Date réelle seulement : Date.parse corrige 2026-02-31 en 3 mars, d'où la comparaison aller-retour.
+  const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T00:00:00Z"))&&
+    new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v;
   const text=v=>!!v&&typeof v==="object"&&typeof v.fr==="string"&&typeof v.en==="string"&&!!v.fr&&!!v.en;
   const textOrNull=v=>v===null||text(v);
   const amount=v=>number(v)&&v>=0;

@@ -403,6 +403,19 @@ class TestGarde(unittest.TestCase):
              "sources": [], "verifie_le": "2026-12-16"})
         self.assertEqual(note["garde"], GARDE)
 
+    def test_obligatoire_hors_notation_si_rachats_gardes(self):
+        statuts = TestStatutsEtRegles()
+
+        def gardes(p, reglage):
+            statuts.sans_slug(p, reglage)
+            p["retenu"]["periodes_365j"] = [{"debut": "2026-03-01", "fin": "2026-04-01"}]
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        base = {"mecanisme": saisie["projets"]["uniswap"]["mecanisme"], "hors_notation": RAISON,
+                "sources": [], "verifie_le": "2026-12-16"}
+        with self.assertRaises(n.ErreurNotes):
+            statuts.hors_notation(gardes, dict(base))
+        self.assertEqual(statuts.hors_notation(gardes, {**base, "garde": copy.deepcopy(GARDE)})["garde"], GARDE)
+
     def test_saisie_refusee(self):
         def changer(**champs):
             g = copy.deepcopy(GARDE)
