@@ -38,7 +38,12 @@ class TestNotesE21(unittest.TestCase):
         resultats = donnees()[0]
         notes = n.generer()["notes"]
         for ident in ("hyperliquid", "uniswap", "thorchain", "meteora"):
-            self.assertEqual(notes[ident]["score"], resultats["projets"][ident]["score_E21"])
+            p = resultats["projets"][ident]
+            prudent = p["circulation_retenue"].get("facteur_dilution_prudent")
+            attendu = p["score_E21"]
+            if prudent is not None and n.affiche(n.pilote.score(p["taux_retenu_365j"], prudent)) != n.affiche(attendu):
+                attendu = n.pilote.score(p["taux_retenu_365j"], prudent)  # borne prudente retenue
+            self.assertEqual(notes[ident]["score"], attendu, ident)
 
     def test_circulation_officielle_hyperliquid(self):
         officielle = n.lire(n.ICI / "circulation_hyperliquid.json")
@@ -49,11 +54,32 @@ class TestNotesE21(unittest.TestCase):
         retenue = donnees()[0]["projets"]["hyperliquid"]["circulation_retenue"]
         self.assertEqual((retenue["serie"], retenue["facteur_dilution"]),
                          ("circulation_hyperliquid.json", officielle["facteur_dilution"]))
-        # Baisse estimée ; dans le cas le moins favorable, la note doit rester la même au dixième.
+        # Baisse estimée ; la note affichée est celle du facteur prudent dès qu'il la change au dixième.
         self.assertLessEqual(officielle["variation_fenetre"]["estimation"], 0)
         taux = n.lire(n.ICI / "pilote_v3_resultats.json")["projets"]["hyperliquid"]["taux_retenu_365j"]
-        self.assertEqual(n.affiche(n.pilote.score(taux, officielle["facteur_dilution_prudent"])),
-                         n.affiche(n.pilote.score(taux, officielle["facteur_dilution"])))
+        note = n.generer()["notes"]["hyperliquid"]
+        prudent = n.pilote.score(taux, officielle["facteur_dilution_prudent"])
+        if n.affiche(prudent) != n.affiche(n.pilote.score(taux, officielle["facteur_dilution"])):
+            self.assertEqual((note["score"], note["facteur_dilution"]), (prudent, officielle["facteur_dilution_prudent"]))
+        else:
+            self.assertEqual(note["facteur_dilution"], officielle["facteur_dilution"])
+
+    def test_borne_prudente_retenue(self):
+        # Facteur prudent qui change la note au dixième : la note et le facteur affichés prennent la borne
+        # prudente (décision du 17/12/2026), sans arrêt du calcul.
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        p = resultats["projets"]["hyperliquid"]
+        fichier = n.lire(n.ICI / "circulation_hyperliquid.json")
+        fichier["facteur_dilution_prudent"] = p["circulation_retenue"]["facteur_dilution_prudent"] = 0.95
+        original = n.pilote.lire
+        n.pilote.lire = lambda chemin: fichier if chemin.name == "circulation_hyperliquid.json" else original(chemin)
+        try:
+            note = n.construire(resultats, retenus, saisie, fiches, reglages)["notes"]["hyperliquid"]
+        finally:
+            n.pilote.lire = original
+        self.assertEqual((note["statut"], note["facteur_dilution"]), ("note", 0.95))
+        self.assertEqual(note["score"], n.pilote.score(p["taux_retenu_365j"], 0.95))
+        self.assertNotEqual(n.affiche(note["score"]), n.affiche(p["score_E21"]))
 
     def reconstitution_refusee(self, changer_saisie=None, changer_fichier=None):
         resultats, retenus, saisie, fiches, reglages = donnees()
