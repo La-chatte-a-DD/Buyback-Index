@@ -1,7 +1,7 @@
 {
   "grille": "E2.1",
   "publie": false,
-  "maj": "2026-12-15",
+  "maj": "2026-12-17",
   "date_debut": "2025-12-16",
   "date_fin": "2026-12-15",
   "notes": {
@@ -268,6 +268,162 @@
       ],
       "verifie_le": "2026-12-15"
     },
+    "sky": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 31.191324647497318,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.3163021371319695,
+        "90j": 0.556686031339934,
+        "30j": 0.8057313985721553
+      },
+      "facteur_dilution": 0.9861243724219128,
+      "revenus_usd": {
+        "365j": 182147198,
+        "90j": 41865755,
+        "30j": 14845312
+      },
+      "retenu_usd": {
+        "365j": 57613548.0,
+        "90j": 23306081.0,
+        "30j": 11961334.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Le Smart Burn Engine rachète des SKY avec l'excédent du protocole et les brûle ; une autre part des revenus est versée en USDS aux stakers de SKY. Le rachat ponctuel de 5,25 M USDS du 19/11/2026 (tout brûlé) est compté. Les SKY distribués aux détenteurs d'USDS augmentent l'offre : ils pèsent dans la dilution. Compté : le Holders Revenue de DefiLlama (rachats + récompenses des stakers).",
+        "en": "The Smart Burn Engine buys back SKY with the protocol surplus and burns it; another part of revenue is paid in USDS to SKY stakers. The one-off 5.25M USDS buyback of 19 Nov 2026 (all burned) is counted. SKY distributed to USDS holders increases supply: it weighs in the dilution. Counted: DefiLlama's Holders Revenue (buybacks + staker rewards)."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 22928956503.399014,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 23251586863.313904,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, sans saut sur la période (+1,4 %). Notre propre mesure reste à construire.",
+          "en": "Circulating supply from CoinGecko, with no jump over the period (+1.4%). Our own measurement is still to be built."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/sky"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/sky"
+        },
+        {
+          "label": {
+            "fr": "DefiLlama : méthodologie de Sky Lending (rachats + récompenses des stakers)",
+            "en": "DefiLlama: Sky Lending methodology (buybacks + staker rewards)"
+          },
+          "url": "https://defillama.com/protocol/sky-lending"
+        },
+        {
+          "label": {
+            "fr": "Coinranking : rachat ponctuel de 5,25 M USDS, tout brûlé",
+            "en": "Coinranking: one-off 5.25M USDS buyback, all burned"
+          },
+          "url": "https://coinranking.com/news/sky-core-council-starts-one-off-5-25-million-usds-buyback"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "ore": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 77.52187045911654,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9889043998153777,
+        "90j": 0.9861222101350271,
+        "30j": 0.9743272139146381
+      },
+      "facteur_dilution": 0.7839167312188053,
+      "revenus_usd": {
+        "365j": 35700998,
+        "90j": 10085972,
+        "30j": 2495444
+      },
+      "retenu_usd": {
+        "365j": 35304874.0,
+        "90j": 9946001.0,
+        "30j": 2431379.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "À chaque tour de minage, une part du SOL engagé va à la trésorerie, qui achète des ORE sur le marché : 90 % sont « enterrés » (terme du projet : « buried », retirés de la circulation, mais qui peuvent être réémis tant que l'offre est sous le plafond de 3 M) et 10 % sont distribués aux stakers. Depuis septembre 2026, une part du SOL (jusqu'à 15 %) va au gestionnaire de liquidité. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Every mining round, part of the SOL deployed goes to the treasury, which buys ORE on the market: 90% is \"buried\" (the project's term: removed from circulation, but it can be reissued while supply is below the 3M cap) and 10% is distributed to stakers. Since September 2026, part of the SOL (up to 15%) goes to the liquidity manager. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 415797.97807173856,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 530410.8989041105,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, sans saut sur la période : +27,6 % (nouveaux ORE minés, nets des ORE enterrés), d'où un facteur de 0,78. Une réémission d'ORE enterrés apparaîtrait aussi dans cette hausse.",
+          "en": "Circulating supply from CoinGecko, with no jump over the period: +27.6% (newly mined ORE, net of buried ORE), hence a factor of 0.78. A reissue of buried ORE would also show up in this rise."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/ore-protocol"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/ore"
+        },
+        {
+          "label": {
+            "fr": "Blockworks : rapport de transparence d'ORE (90 % enterrés, 10 % aux stakers)",
+            "en": "Blockworks: ORE transparency filing (90% buried, 10% to stakers)"
+          },
+          "url": "https://blockworks.com/token-transparency/filing/ore-protocol"
+        },
+        {
+          "label": {
+            "fr": "Blockworks : tableau de bord d'ORE (ORE enterrés réémissibles sous le plafond)",
+            "en": "Blockworks: ORE dashboard (buried ORE can be reissued below the cap)"
+          },
+          "url": "https://blockworks.com/insights/ore-dashboard-primer"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
     "uniswap": {
       "statut": "en_verification",
       "motif": null,
@@ -355,6 +511,1009 @@
         }
       ],
       "verifie_le": "2026-12-13"
+    },
+    "pancakeswap": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 65.74238767464311,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.6574238767464311,
+        "90j": 0.6515938719714659,
+        "30j": 0.6399822284369788
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 52269103.9,
+        "90j": 11559199.44,
+        "30j": 3083127.8
+      },
+      "retenu_usd": {
+        "365j": 34362956.92,
+        "90j": 7531903.5200000005,
+        "30j": 1973147.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Chaque semaine, PancakeSwap rachète et brûle des CAKE avec une part des frais de ses produits (doc officielle : 15 à 23 % des frais d'échange, 20 % des profits des contrats perpétuels, 100 % des frais de CAKE.PAD, 20 % de la loterie). Les burns des émissions non distribuées ne sont pas payés par les revenus : ils ne sont pas comptés. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Every week, PancakeSwap buys back and burns CAKE with part of its products' fees (official docs: 15 to 23% of swap fees, 20% of perpetuals profits, 100% of CAKE.PAD fees, 20% of the lottery). Burns of undistributed emissions are not paid for by revenue: they are not counted. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 336131372.8226676,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 322262608.6067937,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko (offre totale moins l'adresse de burn). Elle monte et redescend à chaque cycle hebdomadaire d'émission ; la fin de la période (15/12/2026) tombe juste après un burn. Les 31 sauts détectés forment 14 allers-retours, net −18,7 M CAKE (les burns).",
+          "en": "Circulating supply from CoinGecko (total supply minus the burn address). It rises and falls with each weekly emission cycle; the end of the period (15 Dec 2026) falls just after a burn. The 31 detected jumps form 14 round trips, net −18.7M CAKE (the burns)."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-04-01",
+              "2026-04-07"
+            ],
+            "variation": -594913.0132319927,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-06-12",
+              "2026-06-16"
+            ],
+            "variation": -411198.0427902937,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-09-14",
+              "2026-09-15"
+            ],
+            "variation": -760846.8549916744,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-09-18",
+              "2026-09-20",
+              "2026-09-22"
+            ],
+            "variation": -7085051.477758706,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-09-28",
+              "2026-09-29"
+            ],
+            "variation": -318728.5783010721,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-09-30",
+              "2026-10-06"
+            ],
+            "variation": -381351.0140399337,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-10-10",
+              "2026-10-13"
+            ],
+            "variation": -373072.4751485586,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-10-30",
+              "2026-11-03"
+            ],
+            "variation": -8567995.209707439,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-11-04",
+              "2026-11-10",
+              "2026-11-11"
+            ],
+            "variation": 153769.4816763997,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-11-13",
+              "2026-11-17"
+            ],
+            "variation": -4590241.338006496,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-11-18",
+              "2026-11-24"
+            ],
+            "variation": -816509.6147451997,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-11-28",
+              "2026-12-01"
+            ],
+            "variation": -201387.1128771901,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-12-06",
+              "2026-12-08"
+            ],
+            "variation": -197968.6132810712,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-12-11",
+              "2026-12-13",
+              "2026-12-15"
+            ],
+            "variation": 5449615.858578384,
+            "explique": true,
+            "texte": {
+              "fr": "Aller-retour du cycle d'émission : des CAKE sont créés par lots par le contrat MasterChef (propriétaire du contrat CAKE), puis la part non distribuée est brûlée quelques jours plus tard. La circulation revient au même niveau (écart net inférieur à 1 % de l'offre).",
+              "en": "Round trip of the emission cycle: CAKE is minted in batches by the MasterChef contract (owner of the CAKE contract), then the undistributed part is burned a few days later. Circulating supply returns to the same level (net change under 1% of supply)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "PancakeSwap : tokenomics de CAKE (circulation = offre totale − adresse de burn)",
+                  "en": "PancakeSwap: CAKE tokenomics (circulating = total supply − burn address)"
+                },
+                "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+              },
+              {
+                "label": {
+                  "fr": "BscScan : contrat CAKE (créations et burns)",
+                  "en": "BscScan: CAKE contract (mints and burns)"
+                },
+                "url": "https://bscscan.com/token/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+              }
+            ]
+          }
+        ],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/pancakeswap"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/pancakeswap-token"
+        },
+        {
+          "label": {
+            "fr": "PancakeSwap : tokenomics de CAKE",
+            "en": "PancakeSwap: CAKE tokenomics"
+          },
+          "url": "https://docs.pancake.xyz/protocol/cake-tokenomics"
+        },
+        {
+          "label": {
+            "fr": "CoinMarketCap Academy : le modèle déflationniste de PancakeSwap",
+            "en": "CoinMarketCap Academy: PancakeSwap's deflationary model"
+          },
+          "url": "https://coinmarketcap.com/academy/article/deflationary-by-design-pancakeswaps-second-act-deserves-a-second-look"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "aster": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "DefiLlama ne publie pas les revenus d'Aster : la part reversée ne peut pas être calculée.",
+        "en": "DefiLlama does not publish Aster's revenue: the share returned cannot be calculated."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis le 17/06/2026, 99 % des frais quotidiens rachètent des ASTER distribués aux stakers veASTER ; un burn de même taille est pris sur les réserves (non payé par les revenus). Avant : programmes de rachat « Stage 5 » (décembre 2025) et « Stage 6 » (février 2026), dont une part gardée en réserve.",
+        "en": "Since 17 Jun 2026, 99% of daily fees buy back ASTER distributed to veASTER stakers; a burn of the same size is taken from reserves (not paid for by revenue). Before: \"Stage 5\" (December 2025) and \"Stage 6\" (February 2026) buyback programs, part of which was kept in reserve."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/aster"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/aster-2"
+        },
+        {
+          "label": {
+            "fr": "Aster : tokenomics (documentation officielle)",
+            "en": "Aster: tokenomics (official docs)"
+          },
+          "url": "https://docs.asterdex.com/usdaster-token/tokenomics"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "chainlink": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.9079006601025159,
+      "revenus_usd": {
+        "365j": 58611717,
+        "90j": 14243199,
+        "30j": 4550821
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 58611717.0,
+      "garde_usd": 58611717.0,
+      "raison_exclusion": {
+        "fr": "Tous les LINK achetés pendant la période sont gardés dans la Chainlink Reserve, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All LINK bought during the period are kept in the Chainlink Reserve, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Les revenus en dehors de la chaîne (entreprises) et une part des frais des services on-chain sont convertis en LINK et envoyés à la Chainlink Reserve. Ces LINK ne sont ni brûlés ni distribués : la réserve détenait 7 214 030 LINK le 17/12/2026. Chainlink annonce aucun retrait pendant plusieurs années, mais ce n'est pas inscrit dans le contrat.",
+        "en": "Off-chain (enterprise) revenue and part of on-chain service fees are converted into LINK and sent to the Chainlink Reserve. These LINK are neither burned nor distributed: the reserve held 7,214,030 LINK on 17 Dec 2026. Chainlink states there will be no withdrawals for several years, but this is not written into the contract."
+      },
+      "garde": [
+        {
+          "adresse": "0x9A709B7B69EA42D5eeb1ceBC48674C69E1569eC6",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x9A709B7B69EA42D5eeb1ceBC48674C69E1569eC6",
+          "contrat": {
+            "fr": "Contrat à délai (RBACTimelock) de la Chainlink Reserve.",
+            "en": "Timelock contract (RBACTimelock) of the Chainlink Reserve."
+          },
+          "qui_peut_retirer": {
+            "fr": "Un retrait est proposé par le multisig 0x20d64e2a787f8264238c2bccba81dc19665cca62 : 22 signataires répartis en 4 groupes, accord de 3 groupes exigé. Trois multisigs peuvent annuler. Identités des signataires non publiées.",
+            "en": "A withdrawal is proposed by the multisig 0x20d64e2a787f8264238c2bccba81dc19665cca62: 22 signers in 4 groups, approval of 3 groups required. Three multisigs can cancel. Signer identities not published."
+          },
+          "delai": {
+            "fr": "2 jours minimum (172 800 secondes, lu dans le contrat).",
+            "en": "2 days minimum (172,800 seconds, read from the contract)."
+          },
+          "contournement": {
+            "fr": "Le multisig 0x177a2884d8d3f78d9b4c758a7ea7f86d42920c2d (rôle BYPASSER, 22 signataires en groupes) peut exécuter un retrait sans délai.",
+            "en": "The multisig 0x177a2884d8d3f78d9b4c758a7ea7f86d42920c2d (BYPASSER role, 22 signers in groups) can execute a withdrawal with no delay."
+          },
+          "verrou": "declaration",
+          "verifie_le": "2026-12-17",
+          "sources": [
+            {
+              "label": {
+                "fr": "Code du contrat (Etherscan)",
+                "en": "Contract code (Etherscan)"
+              },
+              "url": "https://etherscan.io/address/0x9A709B7B69EA42D5eeb1ceBC48674C69E1569eC6#code"
+            },
+            {
+              "label": {
+                "fr": "Blog Chainlink : annonce de la Chainlink Reserve (aucun retrait prévu pendant plusieurs années)",
+                "en": "Chainlink blog: Chainlink Reserve announcement (no withdrawals expected for multiple years)"
+              },
+              "url": "https://blog.chain.link/chainlink-reserve-strategic-link-reserve/"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 696223594.348347,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 766849970.424884,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-04-02"
+            ],
+            "variation": 39999999.97232723,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 726849970.4525567,
+          "fin_sans_baisses": 766849970.424884,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/chainlink"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/chainlink"
+        },
+        {
+          "label": {
+            "fr": "Blog Chainlink : la Chainlink Reserve",
+            "en": "Chainlink blog: the Chainlink Reserve"
+          },
+          "url": "https://blog.chain.link/chainlink-reserve-strategic-link-reserve/"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "aero": {
+      "statut": "hors_notation",
+      "motif": "circulation",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Circulation non mesurable : fusion d'Aerodrome et de Velodrome le 21/10/2026 (1 VELO = 0,044 nouvel AERO). CoinGecko n'a le nouveau token que depuis le 23/10/2026, et ses chiffres ne se raccordent pas à l'ancien comptage.",
+        "en": "Circulating supply not measurable: Aerodrome and Velodrome merged on 21 Oct 2026 (1 VELO = 0.044 new AERO). CoinGecko only has the new token since 23 Oct 2026, and its figures do not connect to the old count."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Les frais d'échange vont aux votants qui bloquent leurs tokens (veAERO, devenus sAERO après la fusion) : c'est une distribution, comptée. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Swap fees go to voters who lock their tokens (veAERO, which became sAERO after the merger): this is a distribution, counted. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/aero-protocol"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/aero"
+        },
+        {
+          "label": {
+            "fr": "Aero : annonce officielle de la fusion",
+            "en": "Aero: official merger announcement"
+          },
+          "url": "https://aero.xyz/aero-upgrade/"
+        },
+        {
+          "label": {
+            "fr": "The Block : fusion d'Aerodrome et Velodrome",
+            "en": "The Block: Aerodrome and Velodrome merger"
+          },
+          "url": "https://www.theblock.co/news/defi/2026-10-21-aerodrome-velodrome-merge-aero-421514"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "curve": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 87.43165227564356,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9711949153285253,
+        "90j": 0.9540503760002542,
+        "30j": 0.9449140526732259
+      },
+      "facteur_dilution": 0.9002482498177837,
+      "revenus_usd": {
+        "365j": 23439456.53,
+        "90j": 5212480.52,
+        "30j": 1526823.5199999998
+      },
+      "retenu_usd": {
+        "365j": 22764281.0,
+        "90j": 4972969.0,
+        "30j": 1442717.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Chaque semaine, la part des frais des pools gardée par le protocole (en général la moitié des frais) et une part des intérêts de crvUSD sont distribuées aux détenteurs de veCRV (CRV bloqués) ; environ 10 % vont à la trésorerie de la DAO. DefiLlama compte aussi les primes (bribes) versées par des tiers aux votants veCRV, dans les revenus comme dans la part reversée. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Every week, the protocol's share of pool fees (usually half of the fee) and part of crvUSD interest are distributed to veCRV holders (locked CRV); about 10% goes to the DAO treasury. DefiLlama also counts bribes paid by third parties to veCRV voters, in revenue as well as in the share returned. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 1435693234.2567334,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 1594774813.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, sans saut sur la période : +11 % (émissions de CRV), d'où un facteur de 0,90. Notre propre mesure reste à construire.",
+          "en": "Circulating supply from CoinGecko, with no jump over the period: +11% (CRV emissions), hence a factor of 0.90. Our own measurement is still to be built."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/curve-finance"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/curve-dao-token"
+        },
+        {
+          "label": {
+            "fr": "DefiLlama : méthodologie de Curve DEX (part des veCRV)",
+            "en": "DefiLlama: Curve DEX methodology (veCRV share)"
+          },
+          "url": "https://defillama.com/protocol/curve-dex"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "geodnet": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        40.092225407102276,
+        79.99989982187937
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.7999989982187937,
+        "90j": 0.7999994182816622,
+        "30j": 0.7999970359290994
+      },
+      "facteur_dilution": 0.5823435294374468,
+      "revenus_usd": {
+        "365j": 10181864,
+        "90j": 2750472,
+        "30j": 877172
+      },
+      "retenu_usd": {
+        "365j": 8145481.0,
+        "90j": 2200376.0,
+        "30j": 701735.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "D'après la méthodologie de DefiLlama, 80 % des revenus du réseau rachètent et brûlent des GEOD. Compté : le Holders Revenue de DefiLlama.",
+        "en": "According to DefiLlama's methodology, 80% of network revenue buys back and burns GEOD. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 438765799.6355524,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 753448398.5069898,
+        "note": {
+          "fr": "Série CoinGecko faite de marches de comptage (−122 M le 01/01, +104 M le 10/03, aller-retour de 514 M les 27–28/06, +283 M le 30/10/2026), qu'aucun calendrier officiel publié n'explique ; DefiLlama et CoinGecko donnent des circulations très différentes.",
+          "en": "CoinGecko series made of counting steps (−122M on 1 Jan, +104M on 10 Mar, a 514M round trip on 27–28 Jun, +283M on 30 Oct 2026) that no published official schedule explains; DefiLlama and CoinGecko give very different circulating supplies."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-01"
+            ],
+            "variation": -122063490.88523287,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-10"
+            ],
+            "variation": 103839419.618101,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-27",
+              "2026-06-28"
+            ],
+            "variation": 1930000.0,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour : +514,0 M puis −512,1 M.",
+              "en": "Round trip: +514.0M then −512.1M."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-10-30"
+            ],
+            "variation": 282775000.081,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 364903978.80788887,
+          "fin_sans_baisses": 875511889.3922226,
+          "score_sans_hausses": 79.99989982187937,
+          "score_sans_baisses": 40.092225407102276
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/geodnet"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/geodnet"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "render": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        88.46089255937048,
+        94.88916171096194
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.950005970229636,
+        "90j": 0.9500002706931369,
+        "30j": 0.9500123159957538
+      },
+      "facteur_dilution": 0.9311614382590424,
+      "revenus_usd": {
+        "365j": 2822337,
+        "90j": 1477688,
+        "30j": 458753
+      },
+      "retenu_usd": {
+        "365j": 2681237.0,
+        "90j": 1403804.0,
+        "30j": 435821.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Burn-Mint Equilibrium : chaque travail de rendu payé brûle des RENDER (95 % du prix ; 5 % de frais vont à OTOY). Les émissions de l'année sont fixées par vote (environ 5,9 M RENDER du 20/12/2025 au 19/12/2026). Compté : le Holders Revenue de DefiLlama.",
+        "en": "Burn-Mint Equilibrium: each paid rendering job burns RENDER (95% of the price; a 5% fee goes to OTOY). The year's emissions are set by vote (about 5.9M RENDER from 20 Dec 2025 to 19 Dec 2026). Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 518261311.00688165,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 556575143.377775,
+        "note": {
+          "fr": "CoinGecko est resté presque plat pendant dix mois, puis a monté en deux marches (+14,8 M le 01/11, +22,9 M le 12/11/2026) qu'aucune émission connue n'explique. L'offre totale sur Solana était de 487,2 M au 20/11/2026, contre 556,5 M en circulation chez CoinGecko (RNDR non migrés comptés ?).",
+          "en": "CoinGecko stayed almost flat for ten months, then rose in two steps (+14.8M on 1 Nov, +22.9M on 12 Nov 2026) that no known emission explains. Total supply on Solana was 487.2M on 20 Nov 2026, against 556.5M circulating at CoinGecko (unmigrated RNDR counted?)."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-11-01"
+            ],
+            "variation": 14760173.28,
+            "explique": false,
+            "texte": {
+              "fr": "Changement de comptage probable de CoinGecko : l'offre totale qu'il affiche monte aussi, alors que l'émission votée pour l'année n'est que d'environ 5,9 M RENDER (RNP-022). Non confirmé par une source officielle.",
+              "en": "Probable CoinGecko counting change: the total supply it shows also rises, while the emission voted for the year is only about 5.9M RENDER (RNP-022). Not confirmed by an official source."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-11-12"
+            ],
+            "variation": 22945026.76820129,
+            "explique": false,
+            "texte": {
+              "fr": "Changement de comptage probable de CoinGecko : l'offre totale qu'il affiche monte aussi, alors que l'émission votée pour l'année n'est que d'environ 5,9 M RENDER (RNP-022). Non confirmé par une source officielle.",
+              "en": "Probable CoinGecko counting change: the total supply it shows also rises, while the emission voted for the year is only about 5.9M RENDER (RNP-022). Not confirmed by an official source."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 518869943.32957363,
+          "fin_sans_baisses": 556575143.377775,
+          "score_sans_hausses": 94.88916171096194,
+          "score_sans_baisses": 88.46089255937048
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/render-network-bme"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/render-token"
+        },
+        {
+          "label": {
+            "fr": "Render Network : Burn-Mint Equilibrium",
+            "en": "Render Network: Burn-Mint Equilibrium"
+          },
+          "url": "https://know.rendernetwork.com/basics/burn-mint-equilibrium"
+        },
+        {
+          "label": {
+            "fr": "Coinpaprika : offre de RENDER sur Solana et chez les agrégateurs",
+            "en": "Coinpaprika: RENDER supply on Solana and at aggregators"
+          },
+          "url": "https://coinpaprika.com/education/render-network"
+        }
+      ],
+      "verifie_le": "2026-12-17"
     },
     "meteora": {
       "statut": "en_verification",
@@ -533,6 +1692,237 @@
       ],
       "verifie_le": "2026-12-15"
     },
+    "pendle": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 69.30381320658569,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.734799267048413,
+        "90j": 0.6874956444392635,
+        "30j": 0.6844147239703229
+      },
+      "facteur_dilution": 0.9431666077317893,
+      "revenus_usd": {
+        "365j": 10914227,
+        "90j": 1578442,
+        "30j": 502609
+      },
+      "retenu_usd": {
+        "365j": 8019766.0,
+        "90j": 1085172.0,
+        "30j": 343993.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Jusqu'au 20/01/2026, les revenus allaient aux détenteurs de vePENDLE ; depuis le lancement de sPENDLE, jusqu'à 80 % des revenus rachètent des PENDLE distribués aux stakers sPENDLE (10 % trésorerie, 10 % fonctionnement). Une distribution aux stakers compte comme valeur reversée. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Until 20 Jan 2026, revenue went to vePENDLE holders; since sPENDLE launched, up to 80% of revenue buys back PENDLE distributed to sPENDLE stakers (10% treasury, 10% operations). A distribution to stakers counts as value returned. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 164277542.6297316,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 174176589.03849533,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : +6,1 % sur la période, alors que Pendle annonce une inflation d'environ 0,2 % par an. Écart non expliqué ; le chiffre de CoinGecko, le moins favorable, est gardé.",
+          "en": "Circulating supply from CoinGecko: +6.1% over the period, while Pendle states inflation of about 0.2% a year. Unexplained gap; CoinGecko's figure, the less favourable one, is kept."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-03-28",
+              "2026-03-29"
+            ],
+            "variation": 21899.55235761404,
+            "explique": false,
+            "texte": {
+              "fr": "Donnée fausse le 28/03 (+7,12 M PENDLE), corrigée le 29/03 (−7,10 M) ; il reste +0,02 M non expliqués.",
+              "en": "Wrong data on 28 Mar (+7.12M PENDLE), corrected on 29 Mar (−7.10M); +0.02M remain unexplained."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 174154689.48613772,
+          "fin_sans_baisses": 174176589.03849533,
+          "score_sans_hausses": 69.31252800198038,
+          "score_sans_baisses": 69.30381320658569
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/pendle"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/pendle"
+        },
+        {
+          "label": {
+            "fr": "Pendle : lancement de sPENDLE",
+            "en": "Pendle: sPENDLE launch"
+          },
+          "url": "https://medium.com/pendle/introducing-spendle-8479744dfdf8"
+        },
+        {
+          "label": {
+            "fr": "Pendle : tokenomics (documentation)",
+            "en": "Pendle: tokenomics (docs)"
+          },
+          "url": "https://docs.pendle.finance/ProtocolMechanics/Mechanisms/Tokenomics"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "pulsex": {
+      "statut": "note",
+      "motif": null,
+      "score": 85.60910805540965,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.8560910805540966,
+        "90j": 0.8560910947993052,
+        "30j": 0.8560856638907183
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 2422666.86,
+        "90j": 429989.86,
+        "30j": 81175.86
+      },
+      "retenu_usd": {
+        "365j": 2074023.49,
+        "90j": 368110.49,
+        "30j": 69493.49
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Chaque échange paie 0,29 % de frais ; d'après le site officiel, environ 76 % vont aux fournisseurs de liquidité, 21 % peuvent racheter et brûler des PLSX et 0,01 % du montant échangé va à une adresse. DefiLlama compte 85,6 % du revenu du protocole comme rachat-burn. Pour PulseX v1 (environ 80 % du montant compté), DefiLlama compte toute la commission comme revenu : les montants en dollars seraient alors surestimés, sans changer la part reversée. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Each swap pays a 0.29% fee; according to the official site, about 76% goes to liquidity providers, 21% can buy back and burn PLSX and 0.01% of the traded amount goes to an address. DefiLlama counts 85.6% of protocol revenue as buy-and-burn. For PulseX v1 (about 80% of the counted amount), DefiLlama counts the whole fee as revenue: dollar amounts would then be overstated, without changing the share returned. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "outil",
+        "date_debut": "2025-12-15",
+        "debut": 141322844630819.22,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 141322844630819.22,
+        "note": {
+          "fr": "CoinGecko n'a pas de circulation pour PLSX. Notre outil lit l'offre totale on-chain : le propriétaire du contrat PLSX est l'adresse zéro depuis le 12/05/2023 (renonciation), personne ne peut plus créer de PLSX, l'offre ne peut que baisser : aucune dilution (facteur 1).",
+          "en": "CoinGecko has no circulating supply for PLSX. Our tool reads the on-chain total supply: the PLSX contract owner has been the zero address since 12 May 2023 (renounced), nobody can mint PLSX any more, supply can only fall: no dilution (factor 1)."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/pulsex"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/pulsex"
+        },
+        {
+          "label": {
+            "fr": "PulseX : site officiel (répartition des frais)",
+            "en": "PulseX: official site (fee split)"
+          },
+          "url": "https://pulsex.com/"
+        },
+        {
+          "label": {
+            "fr": "DefiLlama : code de l'adaptateur (répartition des frais de PulseX)",
+            "en": "DefiLlama: adapter code (PulseX fee split)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/factory/uniV2.ts"
+        },
+        {
+          "label": {
+            "fr": "PulseChain : transaction de renonciation du contrat PLSX (12/05/2023)",
+            "en": "PulseChain: PLSX contract renouncement transaction (12 May 2023)"
+          },
+          "url": "https://scan.pulsechain.com/tx/0x7a37feea3601fa7875768a138d32fb5de90e4f7bb7c4c4812732bcb254d27a44"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "o1-exchange": {
+      "statut": "hors_notation",
+      "motif": "montants_reverses",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Montants reversés incomplets : DefiLlama n'a pas de Holders Revenue pour une partie de la période, et aucun programme de rachat n'est publié.",
+        "en": "Amounts returned incomplete: DefiLlama has no Holders Revenue for part of the period, and no buyback program is published."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "La documentation officielle du token O indique qu'aucun rachat n'est garanti, et aucun programme de rachat n'est publié. DefiLlama compte un petit Holders Revenue seulement depuis octobre 2026.",
+        "en": "The official O token docs state that no buyback is guaranteed, and no buyback program is published. DefiLlama counts a small Holders Revenue only since October 2026."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/o1.exchange"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/o1-exchange"
+        },
+        {
+          "label": {
+            "fr": "o1.exchange : avertissement officiel sur le token (aucune garantie de rachat)",
+            "en": "o1.exchange: official token disclosure (no buyback guarantee)"
+          },
+          "url": "https://docs.o1.exchange/token/disclosure"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
     "thorchain": {
       "statut": "note",
       "motif": null,
@@ -691,6 +2081,277 @@
         }
       ],
       "verifie_le": "2026-12-15"
+    },
+    "aethir": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 0.49882223783177554,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.00640931299825681,
+        "90j": 0.03948134974562539,
+        "30j": 1.0422952362498963
+      },
+      "facteur_dilution": 0.778277231845978,
+      "revenus_usd": {
+        "365j": 10837979.05,
+        "90j": 1759413,
+        "30j": 36127
+      },
+      "retenu_usd": {
+        "365j": 69464.0,
+        "90j": 69464.0,
+        "30j": 37655.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": "2026-11-03",
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis novembre 2026, une part des frais du réseau (payés par les clients qui réservent de la puissance de calcul) sert chaque jour à brûler des ATH, envoyés à l'adresse 0x…dEaD (contrat de burn 0xf8ec…f531 sur Arbitrum). Aucun rachat avant. Le 03/11/2026 est le premier burn compté par DefiLlama ; le blog officiel annonce seulement « novembre », et son bilan du 11/11/2026 (4 364 413 ATH brûlés au total) correspond aux burns comptés par DefiLlama du 03/11 au 11/11 (environ 4,33 M ATH au prix du jour) : aucun burn avant le 03/11. Avant cette date, le montant compté est 0. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Since November 2026, part of the network fees (paid by customers who book compute) burns ATH every day, sent to the 0x…dEaD address (burn contract 0xf8ec…f531 on Arbitrum). No buyback before. 3 Nov 2026 is the first burn counted by DefiLlama; the official blog only announces \"November\", and its 11 Nov 2026 update (4,364,413 ATH burned in total) matches the burns DefiLlama counts from 3 to 11 Nov (about 4.33M ATH at each day's price): no burn before 3 Nov. Before that date, the amount counted is 0. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 15665759187.919374,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 20128764593.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 15,67 Md → 20,13 Md ATH, avec cinq déblocages mensuels de 880,5 M (janvier à mai 2026), puis plus de hausse. Le tableau de bord officiel affiche 25,54 Md ATH en circulation le 17/12/2026 : CoinGecko semble sous-estimer la hausse, ce qui rendrait la note encore plus basse.",
+          "en": "Circulating supply from CoinGecko: 15.67B → 20.13B ATH, with five monthly unlocks of 880.5M (January to May 2026), then no further rise. The official dashboard shows 25.54B ATH circulating on 17 Dec 2026: CoinGecko seems to understate the rise, which would make the score even lower."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-12"
+            ],
+            "variation": 880538024.9999962,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage mensuel du 12 (jour anniversaire du lancement du 12/06/2024), cohérent avec le calendrier officiel de vesting (équipe : 18 mois de blocage puis 36 mois linéaires ; investisseurs : 12 mois puis 24 mois). La documentation officielle ne détaille pas le montant mensuel (880,5 M) : la hausse est comptée en entier comme dilution.",
+              "en": "Monthly unlock on the 12th (anniversary of the 12 Jun 2024 launch), consistent with the official vesting schedule (team: 18-month cliff then 36 months linear; investors: 12 months then 24 months). The official docs do not detail the monthly amount (880.5M): the rise is counted in full as dilution."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Aethir : calendrier de vesting (documentation officielle)",
+                  "en": "Aethir: vesting schedule (official docs)"
+                },
+                "url": "https://docs.aethir.com/aethir-tokenomics/token-vesting.md"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-02-12"
+            ],
+            "variation": 880538025.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage mensuel du 12 (jour anniversaire du lancement du 12/06/2024), cohérent avec le calendrier officiel de vesting (équipe : 18 mois de blocage puis 36 mois linéaires ; investisseurs : 12 mois puis 24 mois). La documentation officielle ne détaille pas le montant mensuel (880,5 M) : la hausse est comptée en entier comme dilution.",
+              "en": "Monthly unlock on the 12th (anniversary of the 12 Jun 2024 launch), consistent with the official vesting schedule (team: 18-month cliff then 36 months linear; investors: 12 months then 24 months). The official docs do not detail the monthly amount (880.5M): the rise is counted in full as dilution."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Aethir : calendrier de vesting (documentation officielle)",
+                  "en": "Aethir: vesting schedule (official docs)"
+                },
+                "url": "https://docs.aethir.com/aethir-tokenomics/token-vesting.md"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-03-13"
+            ],
+            "variation": 880538024.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage mensuel du 12 (jour anniversaire du lancement du 12/06/2024), cohérent avec le calendrier officiel de vesting (équipe : 18 mois de blocage puis 36 mois linéaires ; investisseurs : 12 mois puis 24 mois). La documentation officielle ne détaille pas le montant mensuel (880,5 M) : la hausse est comptée en entier comme dilution.",
+              "en": "Monthly unlock on the 12th (anniversary of the 12 Jun 2024 launch), consistent with the official vesting schedule (team: 18-month cliff then 36 months linear; investors: 12 months then 24 months). The official docs do not detail the monthly amount (880.5M): the rise is counted in full as dilution."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Aethir : calendrier de vesting (documentation officielle)",
+                  "en": "Aethir: vesting schedule (official docs)"
+                },
+                "url": "https://docs.aethir.com/aethir-tokenomics/token-vesting.md"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-04-12"
+            ],
+            "variation": 880538025.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage mensuel du 12 (jour anniversaire du lancement du 12/06/2024), cohérent avec le calendrier officiel de vesting (équipe : 18 mois de blocage puis 36 mois linéaires ; investisseurs : 12 mois puis 24 mois). La documentation officielle ne détaille pas le montant mensuel (880,5 M) : la hausse est comptée en entier comme dilution.",
+              "en": "Monthly unlock on the 12th (anniversary of the 12 Jun 2024 launch), consistent with the official vesting schedule (team: 18-month cliff then 36 months linear; investors: 12 months then 24 months). The official docs do not detail the monthly amount (880.5M): the rise is counted in full as dilution."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Aethir : calendrier de vesting (documentation officielle)",
+                  "en": "Aethir: vesting schedule (official docs)"
+                },
+                "url": "https://docs.aethir.com/aethir-tokenomics/token-vesting.md"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-05-12"
+            ],
+            "variation": 880538025.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage mensuel du 12 (jour anniversaire du lancement du 12/06/2024), cohérent avec le calendrier officiel de vesting (équipe : 18 mois de blocage puis 36 mois linéaires ; investisseurs : 12 mois puis 24 mois). La documentation officielle ne détaille pas le montant mensuel (880,5 M) : la hausse est comptée en entier comme dilution.",
+              "en": "Monthly unlock on the 12th (anniversary of the 12 Jun 2024 launch), consistent with the official vesting schedule (team: 18-month cliff then 36 months linear; investors: 12 months then 24 months). The official docs do not detail the monthly amount (880.5M): the rise is counted in full as dilution."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Aethir : calendrier de vesting (documentation officielle)",
+                  "en": "Aethir: vesting schedule (official docs)"
+                },
+                "url": "https://docs.aethir.com/aethir-tokenomics/token-vesting.md"
+              }
+            ]
+          }
+        ],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/aethir"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/aethir"
+        },
+        {
+          "label": {
+            "fr": "Date de début du programme",
+            "en": "Program start date"
+          },
+          "url": "https://aethir.com/blog-posts/aethirs-tokenomics-update-ath-burns-tied-to-real-activity"
+        },
+        {
+          "label": {
+            "fr": "Aethir : mise à jour de la tokenomics (21/10/2026, burns quotidiens à partir de novembre)",
+            "en": "Aethir: tokenomics update (21 Oct 2026, daily burns from November)"
+          },
+          "url": "https://aethir.com/blog-posts/aethirs-tokenomics-update-ath-burns-tied-to-real-activity"
+        },
+        {
+          "label": {
+            "fr": "Aethir : tableau de bord des burns en ligne (11/11/2026, 4 364 413 ATH brûlés)",
+            "en": "Aethir: burn dashboard live (11 Nov 2026, 4,364,413 ATH burned)"
+          },
+          "url": "https://aethir.com/blog-posts/aethir-tokenomics-update-ath-burns-dashboard-go-live"
+        },
+        {
+          "label": {
+            "fr": "Aethir : tableau de bord officiel (burns, circulation)",
+            "en": "Aethir: official dashboard (burns, circulating supply)"
+          },
+          "url": "https://dashboard.aethir.com/protocol/onchain-metric"
+        },
+        {
+          "label": {
+            "fr": "DefiLlama : code de l'adaptateur Aethir (contrat de burn)",
+            "en": "DefiLlama: Aethir adapter code (burn contract)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/aethir/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-17"
+    },
+    "reserve-protocol": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 99.05812229661082,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 1.0,
+        "90j": 1.0,
+        "30j": 1.0
+      },
+      "facteur_dilution": 0.9905812229661082,
+      "revenus_usd": {
+        "365j": 546999.97,
+        "90j": 102742.73000000001,
+        "30j": 22618
+      },
+      "retenu_usd": {
+        "365j": 546999.97,
+        "90j": 102742.73000000001,
+        "30j": 22618.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Une part des frais des Index DTF (frais de plateforme) sert à racheter et brûler des RSR, et une part des rendements des Yield DTF est versée aux stakers de RSR (qui couvrent les pertes en cas de défaut). Les RSR de la trésorerie brûlés à la suite du vote du 25/09/2026 ne sont pas payés par les revenus : non comptés. Compté : le Holders Revenue de DefiLlama, égal ici à tout le revenu du protocole.",
+        "en": "Part of Index DTF fees (platform fees) buys back and burns RSR, and part of Yield DTF yields is paid to RSR stakers (who cover losses in case of default). Treasury RSR burned after the 25 Sep 2026 vote are not paid for by revenue: not counted. Counted: DefiLlama's Holders Revenue, here equal to all protocol revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 61963999691.474655,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 62553174091.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, sans saut sur la période (+0,9 %). Notre propre mesure reste à construire.",
+          "en": "Circulating supply from CoinGecko, with no jump over the period (+0.9%). Our own measurement is still to be built."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/reserve-protocol"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/reserve-rights-token"
+        },
+        {
+          "label": {
+            "fr": "Reserve : documentation de RSR (rachat et burn par les frais des Index DTF)",
+            "en": "Reserve: RSR docs (buy and burn from Index DTF fees)"
+          },
+          "url": "https://reserve-1.gitbook.io/docs/core-components/rsr-reserve-rights"
+        }
+      ],
+      "verifie_le": "2026-12-17"
     }
   }
 }
