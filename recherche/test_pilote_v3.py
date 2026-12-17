@@ -712,6 +712,16 @@ class TestPeriodesGardees(unittest.TestCase):
         tout = dict(regle, periodes_gardees=[self.periode("2025-02-17", None)])
         r = p.retenu_calcule(tout, hr, fin)
         self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"], r["exclu_365j"]), (0, 0, 0, 3650))
+        # même chose avec des montants à virgule : l'addition jour par jour, faite dans un autre ordre,
+        # peut dépasser la somme de la période d'un arrondi (cas réel de Jupiter) : retenu 0, pas d'erreur
+        virgule = hr_jour_par_jour(fin, valeur=0.1)
+        virgule["365j"]["somme"] = sum(virgule["par_jour"].values()) - 1e-9
+        r = p.retenu_calcule(tout, virgule, fin)
+        self.assertEqual(r["retenu_365j"], 0)
+        self.assertNotIn("erreur", r)
+        # un vrai dépassement reste une erreur
+        virgule["365j"]["somme"] = sum(virgule["par_jour"].values()) - 1
+        self.assertIn("plus grandes", p.retenu_calcule(tout, virgule, fin)["erreur"])
         # période fermée en cours de fenêtre, plus une exclusion datée retirée et une affichée à part
         fermee = {"regle": "holders_revenue", "periodes_gardees": [self.periode("2026-03-04", "2026-03-13")],
                   "exclusions": [{"date": "2026-12-01", "montant": 5, "dans_holders_revenue": True, "raison": "x"},
