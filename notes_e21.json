@@ -2,13 +2,13 @@
   "grille": "E2.1",
   "publie": false,
   "maj": "2026-12-15",
-  "date_debut": "2025-12-13",
-  "date_fin": "2026-12-12",
+  "date_debut": "2025-12-16",
+  "date_fin": "2026-12-15",
   "notes": {
     "hyperliquid": {
       "statut": "note",
       "motif": null,
-      "score": 100,
+      "score": 99.88044033118601,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
@@ -16,16 +16,16 @@
         "90j": 1.0,
         "30j": 1.0
       },
-      "facteur_dilution": 1,
+      "facteur_dilution": 0.9988044033118602,
       "revenus_usd": {
-        "365j": 721904233,
-        "90j": 257549011,
-        "30j": 97350687
+        "365j": 724818571,
+        "90j": 254649856,
+        "30j": 92637276
       },
       "retenu_usd": {
-        "365j": 721904233.0,
-        "90j": 257549011.0,
-        "30j": 97350687.0
+        "365j": 724818571.0,
+        "90j": 254649856.0,
+        "30j": 92637276.0
       },
       "exclu_usd": 0.0,
       "garde_usd": null,
@@ -39,14 +39,14 @@
       "garde": null,
       "circulation": {
         "source": "api_officielle",
-        "date_debut": "2025-12-14",
-        "debut": 301272341.3526252,
+        "date_debut": "2025-12-18",
+        "debut": 300998267.66458976,
         "debut_choisi": null,
-        "date_fin": "2026-12-12",
-        "fin": 300665309.3268487,
+        "date_fin": "2026-12-15",
+        "fin": 300576213.0031874,
         "note": {
-          "fr": "Règle de l'API officielle d'Hyperliquid : offre totale − HYPE de l'équipe et de l'Assistance Fund − émissions futures. L'API ne donnant que la valeur du jour, la circulation du début est reconstituée avec ses autres données : équipe exacte (opérations, ventes et récompenses ; même solde que l'API aujourd'hui), Assistance Fund d'après sa valeur en dollars et le prix du HYPE, émissions futures d'après la genèse et le taux de récompense du staking. Les burns de la période ne sont pas comptés (cas le moins favorable) : la circulation a baissé d'environ 0,6 M HYPE, d'où un facteur de 1. Avec toutes les bornes les moins favorables, elle aurait monté d'au plus 0,09 M HYPE (0,03 %), ce qui donne la même note au dixième. CoinGecko compte environ 63 M HYPE de moins, car il retire aussi les adresses qui ont reçu 6 % et 0,3 % de l'offre à la genèse (Hyper Foundation et subventions) ; il ne sert que de contrôle.",
-          "en": "Rule of Hyperliquid's official API: total supply − HYPE held by the team and the Assistance Fund − future emissions. As the API only gives today's value, the starting supply is rebuilt from its other data: team exact (transfers, sales and rewards; same balance as the API today), Assistance Fund from its dollar value and the HYPE price, future emissions from genesis and the staking reward rate. Burns during the period are left out (least favourable case): circulating supply fell by about 0.6M HYPE, hence a factor of 1. With all the least favourable bounds, it would have risen by at most 0.09M HYPE (0.03%), which gives the same score to one decimal. CoinGecko counts about 63M fewer HYPE, as it also removes the addresses that received 6% and 0.3% of the supply at genesis (Hyper Foundation and grants); it is only used as a check."
+          "fr": "Règle de l'API officielle d'Hyperliquid : offre totale − HYPE de l'équipe et de l'Assistance Fund − émissions futures. L'API ne donnant que la valeur du jour, la circulation du début est reconstituée avec ses autres données : équipe exacte (opérations, ventes et récompenses ; même solde que l'API aujourd'hui), Assistance Fund d'après sa valeur en dollars et le prix du HYPE, émissions futures d'après la genèse et le taux de récompense du staking. Les burns de la période ne sont pas comptés (cas le moins favorable) : la circulation a baissé d'environ 0,42 M HYPE, d'où un facteur de 1. Avec toutes les bornes les moins favorables, elle aurait monté d'au plus 0,36 M HYPE (0,12 %), soit un facteur de 0,9988 : comme cette borne change la note au dixième (99,9 au lieu de 100,0), c'est elle qui est retenue. CoinGecko compte environ 63 M HYPE de moins, car il retire aussi les adresses qui ont reçu 6 % et 0,3 % de l'offre à la genèse (Hyper Foundation et subventions) ; il ne sert que de contrôle.",
+          "en": "Rule of Hyperliquid's official API: total supply − HYPE held by the team and the Assistance Fund − future emissions. As the API only gives today's value, the starting supply is rebuilt from its other data: team exact (transfers, sales and rewards; same balance as the API today), Assistance Fund from its dollar value and the HYPE price, future emissions from genesis and the staking reward rate. Burns during the period are left out (least favourable case): circulating supply fell by about 0.42M HYPE, hence a factor of 1. With all the least favourable bounds, it would have risen by at most 0.36M HYPE (0.12%), a factor of 0.9988: as this bound changes the score at the first decimal (99.9 instead of 100.0), it is the one used. CoinGecko counts about 63M fewer HYPE, as it also removes the addresses that received 6% and 0.3% of the supply at genesis (Hyper Foundation and grants); it is only used as a check."
         },
         "sauts": [],
         "regle_transition": null
@@ -116,25 +116,25 @@
       "motif": "sauts",
       "score": null,
       "fourchette": [
-        48.89999974764781,
-        56.80344280287032
+        48.35011947367926,
+        56.34213183107044
       ],
       "motif_detail": null,
       "taux": {
-        "365j": 0.5680344280287032,
-        "90j": 0.45611689641748415,
-        "30j": 0.4255928573029053
+        "365j": 0.5634213183107044,
+        "90j": 0.451366052458102,
+        "30j": 0.41752523340137465
       },
-      "facteur_dilution": 0.8608633092425316,
+      "facteur_dilution": 0.8581521128566189,
       "revenus_usd": {
-        "365j": 484247534.0,
-        "90j": 145483124.0,
-        "30j": 35044805.72
+        "365j": 485677639.64,
+        "90j": 145164492.64,
+        "30j": 35130971.32
       },
       "retenu_usd": {
-        "365j": 275069271.0,
-        "90j": 66357311.0,
-        "30j": 14914819.0
+        "365j": 273641136.0,
+        "90j": 65522324.0,
+        "30j": 14668067.0
       },
       "exclu_usd": null,
       "garde_usd": null,
@@ -151,11 +151,11 @@
       "garde": null,
       "circulation": {
         "source": "coingecko",
-        "date_debut": "2025-12-14",
-        "debut": 301028691943.0,
+        "date_debut": "2025-12-18",
+        "debut": 299587447441.0,
         "debut_choisi": null,
-        "date_fin": "2026-12-12",
-        "fin": 349682334827.2019,
+        "date_fin": "2026-12-15",
+        "fin": 349107626669.7434,
         "note": {
           "fr": "Circulation tirée de CoinGecko, qui retire les PUMP rachetés au fil des achats. Pump.fun n'a pas publié de calendrier officiel ; le déblocage mensuel connu de l'équipe et des investisseurs est d'environ 6,9 Md PUMP, bien moins que plusieurs hausses de la série.",
           "en": "Circulating supply from CoinGecko, which removes bought-back PUMP as they are purchased. Pump.fun has not published an official schedule; the known monthly team and investor unlock is about 6.9B PUMP, far less than several rises in the series."
@@ -223,10 +223,10 @@
           }
         ],
         "regle_transition": {
-          "fin_sans_hausses": 243770737711.9946,
-          "fin_sans_baisses": 349682334827.2019,
-          "score_sans_hausses": 56.80344280287032,
-          "score_sans_baisses": 48.89999974764781
+          "fin_sans_hausses": 243196029554.5361,
+          "fin_sans_baisses": 349107626669.7434,
+          "score_sans_hausses": 56.34213183107044,
+          "score_sans_baisses": 48.35011947367926
         }
       },
       "sources": [
@@ -271,7 +271,7 @@
     "uniswap": {
       "statut": "en_verification",
       "motif": null,
-      "score": 98.98097069034381,
+      "score": 99.00792679598793,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
@@ -279,16 +279,16 @@
         "90j": 1.0,
         "30j": 1.0
       },
-      "facteur_dilution": 0.9898097069034382,
+      "facteur_dilution": 0.9900792679598793,
       "revenus_usd": {
-        "365j": 71159833,
-        "90j": 25492586,
-        "30j": 7302647
+        "365j": 71547419,
+        "90j": 24420370,
+        "30j": 6816923
       },
       "retenu_usd": {
-        "365j": 71159833.0,
-        "90j": 25492586.0,
-        "30j": 7302647.0
+        "365j": 71547419.0,
+        "90j": 24420370.0,
+        "30j": 6816923.0
       },
       "exclu_usd": 596000000.0,
       "garde_usd": null,
@@ -305,11 +305,11 @@
       "garde": null,
       "circulation": {
         "source": "coingecko",
-        "date_debut": "2025-12-14",
-        "debut": 599893866.0,
+        "date_debut": "2025-12-18",
+        "debut": 599896846.0,
         "debut_choisi": null,
-        "date_fin": "2026-12-12",
-        "fin": 606069895.875979,
+        "date_fin": "2026-12-15",
+        "fin": 605907895.875979,
         "note": {
           "fr": "Circulation tirée de CoinGecko, sans saut sur la période. Notre propre mesure reste à construire.",
           "en": "Circulating supply from CoinGecko, with no jump over the period. Our own measurement is still to be built."
@@ -359,24 +359,24 @@
     "meteora": {
       "statut": "en_verification",
       "motif": null,
-      "score": 2.8931747005880517,
+      "score": 2.914467254145685,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.034159681621981346,
-        "90j": 0.14179320792107153,
-        "30j": 0.2274620687129472
+        "365j": 0.034404222191683924,
+        "90j": 0.14696458305816862,
+        "30j": 0.23549840539096645
       },
-      "facteur_dilution": 0.8469559911607398,
+      "facteur_dilution": 0.847124878425579,
       "revenus_usd": {
-        "365j": 50664553,
-        "90j": 10770664,
-        "30j": 1583719
+        "365j": 50457586,
+        "90j": 10327148,
+        "30j": 1540503
       },
       "retenu_usd": {
-        "365j": 1730685.0,
-        "90j": 1527207.0,
-        "30j": 360236.0
+        "365j": 1735954.0,
+        "90j": 1517725.0,
+        "30j": 362786.0
       },
       "exclu_usd": 2447043.0,
       "garde_usd": null,
@@ -393,11 +393,11 @@
       "garde": null,
       "circulation": {
         "source": "coingecko",
-        "date_debut": "2025-12-14",
-        "debut": 484913088.87810385,
+        "date_debut": "2025-12-18",
+        "debut": 485218618.9926007,
         "debut_choisi": null,
-        "date_fin": "2026-12-12",
-        "fin": 572536346.562161,
+        "date_fin": "2026-12-15",
+        "fin": 572782869.857868,
         "note": {
           "fr": "Circulation tirée de CoinGecko. Calendrier officiel : 7 222 222 MET débloqués chaque mois (2,5 M pour l'équipe, 4,72 M pour la réserve de l'écosystème). En mai 2026, l'équipe place un an de ses tokens (30 M) dans Jupiter Lock, qui les libère en continu jusqu'au 28/02/2027. CoinGecko les compte d'abord à tort comme libres (05/05), puis lit Jupiter Lock à partir du 26/05 : depuis, la série suit le calendrier officiel (82 192 MET par jour pour l'équipe, 4,72 M par mois pour la réserve).",
           "en": "Circulating supply from CoinGecko. Official schedule: 7,222,222 MET unlocked each month (2.5M for the team, 4.72M for the ecosystem reserve). In May 2026, the team moves one year of its tokens (30M) into Jupiter Lock, which releases them continuously until 28 Feb 2027. CoinGecko first counts them as free by mistake (5 May), then reads Jupiter Lock from 26 May: since then, the series follows the official schedule (82,192 MET per day for the team, 4.72M per month for the reserve)."
@@ -536,24 +536,24 @@
     "thorchain": {
       "statut": "note",
       "motif": null,
-      "score": 10.270815450918509,
+      "score": 9.80442465047455,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.10270815450918509,
-        "90j": 0.031048492950919267,
-        "30j": 0.031833696711712246
+        "365j": 0.0980442465047455,
+        "90j": 0.03110092194017988,
+        "30j": 0.03190280662259355
       },
       "facteur_dilution": 1,
       "revenus_usd": {
-        "365j": 5264587.73,
-        "90j": 3542534.2600000002,
-        "30j": 1599343
+        "365j": 5378378.73,
+        "90j": 3700255.2600000002,
+        "30j": 1703079
       },
       "retenu_usd": {
-        "365j": 540716.0900000001,
-        "90j": 109990.35,
-        "30j": 50913.0
+        "365j": 527319.0900000001,
+        "90j": 115081.35,
+        "30j": 54333.0
       },
       "exclu_usd": null,
       "garde_usd": null,
@@ -570,11 +570,11 @@
       "garde": null,
       "circulation": {
         "source": "api_officielle",
-        "date_debut": "2025-12-14",
-        "debut": 351172584.51523274,
+        "date_debut": "2025-12-18",
+        "debut": 351051890.45852023,
         "debut_choisi": null,
-        "date_fin": "2026-12-12",
-        "fin": 328653025.0,
+        "date_fin": "2026-12-15",
+        "fin": 328639445.0,
         "note": {
           "fr": "Règle officielle : offre totale − Réserve (adresse thor1dheycdevq39qlkxs2a6wuuzyn4aqxhve4qxtxt). La série de CoinGecko applique cette règle : le 15/12/2026, notre lecture on-chain donne 328 638 600 RUNE en circulation et CoinGecko 328 638 744.",
           "en": "Official rule: total supply − Reserve (address thor1dheycdevq39qlkxs2a6wuuzyn4aqxhve4qxtxt). CoinGecko's series applies this rule: on 15 Dec 2026, our on-chain reading gives 328,638,600 RUNE in circulation and CoinGecko 328,638,744."
@@ -633,10 +633,10 @@
           }
         ],
         "regle_transition": {
-          "fin_sans_hausses": 328653025.0,
-          "fin_sans_baisses": 330408070.0,
-          "score_sans_hausses": 10.270815450918509,
-          "score_sans_baisses": 10.270815450918509
+          "fin_sans_hausses": 328639445.0,
+          "fin_sans_baisses": 330394490.0,
+          "score_sans_hausses": 9.80442465047455,
+          "score_sans_baisses": 9.80442465047455
         }
       },
       "sources": [
