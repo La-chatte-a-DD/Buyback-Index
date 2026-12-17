@@ -34,7 +34,7 @@ Règles appliquées (grille E2.1) :
   elle prend le facteur 1, le plafond de la grille (fin_sans_hausses = null) ;
 - circulation reconstituée : source api_officielle (API du projet) ou outil (notre lecture on-chain,
   ex. offre totale non créable de PulseX), pas de sauts CoinGecko, et la note doit
-  rester la même au dixième avec le facteur prudent (sinon arrêt, à trancher à la main) ;
+  prendre le facteur prudent (borne la moins favorable) s'il change la note au dixième ;
 - donnée manquante d'après le pilote (revenus du protocole, montant reversé ou circulation, dans cet
   ordre) : « hors_notation » avec ce motif, sans note ni fourchette ; la raison est écrite à la main
   (champ hors_notation de la saisie). Le motif vient des données, jamais d'un choix : une raison
@@ -390,12 +390,13 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
     source = saisie["circulation"]["source"]
     retenue = verifier_circulation(ident, p, source, sauts)
     regle = regle_transition(retenue["debut"], retenue["fin"], p["taux_retenu_365j"], sauts)
-    score_mesure = p["score_E21"]
+    score_mesure, facteur = p["score_E21"], retenue["facteur_dilution"]
     if retenue["facteur_dilution_prudent"] is not None:
         prudent = pilote.score(p["taux_retenu_365j"], retenue["facteur_dilution_prudent"])
         if affiche(prudent) != affiche(score_mesure):
-            raise ErreurNotes(f"{ident} : le facteur prudent donne une autre note au dixième "
-                              f"({affiche(prudent)} au lieu de {affiche(score_mesure)}) : à trancher à la main")
+            # Décision du 17/12/2026 : la note prend la borne la moins favorable de la reconstitution
+            # (exemple : Hyperliquid, 100,0 avec l'estimation centrale, 99,9 avec la borne prudente).
+            score_mesure, facteur = prudent, retenue["facteur_dilution_prudent"]
     statut, motif, score, fourchette = statut_et_score(source, score_mesure, regle)
     exclusion = verifier_texte(saisie.get("exclusion"), f"{ident} / exclusion", facultatif=True)
     exclu = p["retenu"]["exclu_365j"]
@@ -444,7 +445,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         "fourchette": fourchette,
         "motif_detail": None,
         "taux": {d: p[f"taux_retenu_{d}"] for d in DUREES},
-        "facteur_dilution": retenue["facteur_dilution"],
+        "facteur_dilution": facteur,
         "revenus_usd": {d: p["defillama"][p["slug"]]["Revenue"][d]["somme"] for d in DUREES},
         "retenu_usd": {d: p["retenu"][f"retenu_{d}"] for d in DUREES},
         "exclu_usd": exclu,
