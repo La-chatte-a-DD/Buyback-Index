@@ -64,6 +64,10 @@ EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
 PERIODE_GARDEE = {"du", "au", "raison", "source"}  # rachats gardés (ni brûlés ni distribués) pendant une période
 DATE_SOURCEE = {"date", "source"}  # lancement (pilote_v3_projets.json), debut_programme (pilote_v3_retenu.json)
 RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilote_v3_projets.json et pilote_v3_retenu.json
+# Écart relatif toléré entre deux sommes des mêmes jours additionnés dans un ordre différent (Holders
+# Revenue de la période et Holders Revenue des jours gardés, quand toute la période est gardée) :
+# exemple réel, Jupiter le 17/12/2026, 36 240 751,54 $ contre 36 240 751,54000001 $.
+ARRONDI = 1e-9
 TOLERANCE_DEBUT = 3  # jours : la circulation du début peut être prise jusqu'à 3 jours après le premier jour voulu
 
 
@@ -529,10 +533,10 @@ def retenu_calcule(regle, hr, fin):
             continue
         if retire is None:
             erreurs.append(f"exclusion à retirer du Holders Revenue non chiffrée sur {n} j")
-        elif not fini(retire) or periode["somme"] < retire:
+        elif not fini(retire) or retire - periode["somme"] > ARRONDI * max(1.0, abs(periode["somme"])):
             erreurs.append(f"exclusions plus grandes que le Holders Revenue sur {n} j")
-        else:
-            resultat[f"retenu_{n}j"] = float(periode["somme"] - retire)
+        else:  # écart d'arrondi (mêmes jours additionnés dans un autre ordre) : retenu 0, jamais négatif
+            resultat[f"retenu_{n}j"] = float(max(0.0, periode["somme"] - retire))
     if erreurs:
         resultat["erreur"] = " ; ".join(erreurs)
     if manques:
