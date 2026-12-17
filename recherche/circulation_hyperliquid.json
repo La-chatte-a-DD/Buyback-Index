@@ -1,59 +1,58 @@
 {
   "a_propos": "Circulation officielle de HYPE reconstituée avec l'API d'Hyperliquid, sans les burns de la période (cas le moins favorable). Méthode : en-tête de recherche/circulation_hyperliquid.py.",
-  "calcule_le": "2026-12-15T22:19:48+00:00",
-  "date_debut": "2025-12-14",
-  "date_fin": "2026-12-12",
-  "debut": 301272341.3526252,
-  "fin": 300665309.3268487,
+  "calcule_le": "2026-12-17T09:12:50+00:00",
+  "date_debut": "2025-12-18",
+  "date_fin": "2026-12-15",
+  "debut": 300998267.66458976,
+  "fin": 300576213.0031874,
   "facteur_dilution": 1,
-  "facteur_dilution_prudent": 0.9997008836560409,
+  "facteur_dilution_prudent": 0.9988044033118602,
   "variation_fenetre": {
-    "equipe": -2825524.437766522,
+    "equipe": -2840688.4141626656,
     "assistance_fund": [
-      13128730.930795923,
-      12665017.880012572
+      12925517.0145671,
+      12377903.499501184
     ],
     "emissions": [
-      9696174.46725288,
-      9443133.014717102,
-      9929427.350327216
+      9662773.939002099,
+      9409191.325670552,
+      9896583.01013875
     ],
-    "estimation": -607032.0257765204,
-    "maximum": 89933.90808116645,
+    "estimation": -422054.6614023354,
+    "maximum": 359367.92480023205,
     "ordre": "estimation, puis cas le moins favorable ; émissions : modèle, minimum, maximum"
   },
   "assistance_fund_debut": [
-    37073481.33158189,
-    36631367.83006599,
-    37488484.33000383
+    37358736.82604691,
+    36902524.090545155,
+    37876291.0969876
   ],
   "releves_officiels": [
-    "archivage/jours/2026-12-13.json (2026-12-13T21:16 UTC)",
-    "archivage/jours/2026-12-14.json (2026-12-14T09:35 UTC)",
-    "archivage/jours/2026-12-15.json (2026-12-15T00:53 UTC)"
+    "archivage/jours/2026-12-16.json (2026-12-16T00:53 UTC)",
+    "archivage/jours/2026-12-17.json (2026-12-17T00:24 UTC)"
   ],
   "controles": {
     "regle_api": {
-      "circulation_api": 300569451.239087,
-      "offre_moins_exclus_moins_emissions": 300569451.2390869
+      "circulation_api": 300531385.40410364,
+      "offre_moins_exclus_moins_emissions": 300531385.4041036
     },
     "equipe_aujourdhui": {
-      "api": 238586427.32034743,
-      "reconstitue": 238586427.32034743
+      "api": 238615018.43133777,
+      "reconstitue": 238615018.43133777
     },
     "stake_delegue_equipe_aujourdhui": {
-      "api": 238586427.31707415,
-      "reconstitue": 238586427.31707427
+      "api": 238615018.42806447,
+      "reconstitue": 238615018.4280646
     },
     "emissions_futures": {
       "genese": 428062211.29,
-      "aujourdhui": 409088348.80053943
+      "aujourdhui": 409049417.83448786
     },
     "modele_emissions": {
-      "total_emis_depuis_genese": 18973862.489460588,
-      "total_predit": 19122577.34429112,
-      "ecart": 0.007837879868326292,
-      "stake_total_aujourdhui": 435598262.8287828,
+      "total_emis_depuis_genese": 19012793.455512166,
+      "total_predit": 19138970.948141724,
+      "ecart": 0.006636452077639188,
+      "stake_total_aujourdhui": 435157809.5438724,
       "commission_max_validateurs_equipe": 0.05
     }
   }

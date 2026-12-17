@@ -1,0 +1,28 @@
+{
+  "a_propos": "Circulation de PLSX = offre totale on-chain, qui ne peut plus augmenter (propriétaire du contrat = adresse zéro). Début et fin notés égaux à l'offre lue après la fenêtre : facteur 1. Méthode : en-tête de recherche/circulation_pulsex.py.",
+  "calcule_le": "2026-12-17T09:13:11+00:00",
+  "date_debut": "2025-12-15",
+  "date_fin": "2026-12-15",
+  "debut": 141322844630819.22,
+  "fin": 141322844630819.22,
+  "facteur_dilution": 1,
+  "facteur_dilution_prudent": 1,
+  "lecture": {
+    "bloc": 28329337,
+    "horodatage": 1797498785,
+    "offre_totale_brute": "141322844630819223825582346388915",
+    "proprietaire": "0x0000000000000000000000000000000000000000",
+    "lu_le": "2026-12-17T09:13:05+00:00",
+    "rpc": "https://pulsechain-rpc.publicnode.com",
+    "contrat": "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab"
+  },
+  "controles": {
+    "proprietaire_adresse_zero": true,
+    "renonciation": {
+      "date": "2023-05-12",
+      "bloc": 17239342,
+      "transaction": "0x7a37feea3601fa7875768a138d32fb5de90e4f7bb7c4c4812732bcb254d27a44"
+    },
+    "creation_impossible": "mint réservé au propriétaire (adresse zéro depuis la renonciation)"
+  }
+}

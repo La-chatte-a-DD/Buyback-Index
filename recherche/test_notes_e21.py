@@ -24,12 +24,12 @@ class TestNotesE21(unittest.TestCase):
 
     def test_pilotes(self):
         notes = n.generer()["notes"]
-        attendu = {"hyperliquid": ("note", "100.0"), "uniswap": ("en_verification", "99.0"),
-                   "thorchain": ("note", "10.3"), "meteora": ("en_verification", "2.9")}
+        attendu = {"hyperliquid": ("note", "99.9"), "uniswap": ("en_verification", "99.0"),
+                   "thorchain": ("note", "9.8"), "meteora": ("en_verification", "2.9")}
         for ident, (statut, valeur) in attendu.items():
             self.assertEqual(notes[ident]["statut"], statut, ident)
             self.assertEqual(str(n.affiche(notes[ident]["score"])), valeur, ident)
-        for ident, (bas, haut) in {"pump-fun": ("48.9", "56.8")}.items():
+        for ident, (bas, haut) in {"pump-fun": ("48.4", "56.3")}.items():
             self.assertEqual(notes[ident]["statut"], "hors_notation", ident)
             self.assertIsNone(notes[ident]["score"])
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], [bas, haut], ident)
@@ -387,7 +387,8 @@ class TestStatutsEtRegles(unittest.TestCase):
         p["circulation_retenue"] = n.pilote.circulation_retenue(reglages["uniswap"], p["coingecko"], resultats["date_fin"])
         p["score_E21"] = n.pilote.score(p["taux_retenu_365j"], p["circulation_retenue"]["facteur_dilution"])
         note = n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"]["uniswap"]
-        self.assertEqual(note["jeunesse"], {"lancement": "2026-03-31", "depuis": "2026-04-01", "jours": 256})
+        jours = (n.date.fromisoformat(resultats["date_fin"]) - n.date(2026, 4, 1)).days + 1  # 256 si fin au 12/12
+        self.assertEqual(note["jeunesse"], {"lancement": "2026-03-31", "depuis": "2026-04-01", "jours": jours})
         self.assertEqual((note["statut"], note["circulation"]["date_debut"]), ("en_verification", "2026-04-01"))
         self.assertAlmostEqual(note["facteur_dilution"], 0.8)
         self.assertIn(SOURCE, [s["url"] for s in note["sources"]])
