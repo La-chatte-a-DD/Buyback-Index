@@ -25,11 +25,13 @@ class TestNotesE21(unittest.TestCase):
     def test_pilotes(self):
         notes = n.generer()["notes"]
         attendu = {"hyperliquid": ("note", "99.9"), "uniswap": ("en_verification", "99.0"),
-                   "thorchain": ("note", "9.8"), "meteora": ("en_verification", "2.9")}
+                   "thorchain": ("note", "9.8"), "meteora": ("en_verification", "2.9"),
+                   "pancakeswap": ("en_verification", "65.7"), "pulsex": ("note", "85.6"),
+                   "pendle": ("en_verification", "69.3"), "aethir": ("en_verification", "0.5")}
         for ident, (statut, valeur) in attendu.items():
             self.assertEqual(notes[ident]["statut"], statut, ident)
             self.assertEqual(str(n.affiche(notes[ident]["score"])), valeur, ident)
-        for ident, (bas, haut) in {"pump-fun": ("48.4", "56.3")}.items():
+        for ident, (bas, haut) in {"pump-fun": ("48.4", "56.3"), "render": ("88.5", "94.9")}.items():
             self.assertEqual(notes[ident]["statut"], "hors_notation", ident)
             self.assertIsNone(notes[ident]["score"])
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], [bas, haut], ident)
@@ -463,7 +465,10 @@ class TestGarde(unittest.TestCase):
         return n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"][ident]
 
     def test_absent_par_defaut(self):
-        self.assertTrue(all(note["garde"] is None for note in n.generer()["notes"].values()))
+        # Garde seulement pour les projets à rachats gardés (montant gardé sur 365 j) ; absente ailleurs.
+        notes = n.generer()["notes"]
+        self.assertTrue(all(note["garde"] is None for note in notes.values() if not note["garde_usd"]))
+        self.assertIsNotNone(notes["chainlink"]["garde"])
 
     def test_recopie_tel_quel(self):
         self.assertEqual(self.construire(copy.deepcopy(GARDE))["garde"], GARDE)

@@ -36,11 +36,11 @@ Circulation CoinGecko (2025-12-18) — 336 131 372.8 → 322 262 608.6 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| pancakeswap | 365 | 155 102 409.5 | 52 269 103.9 | 34 362 956.9 | 33.7% | 65.7% | — | à compléter |
-| pancakeswap | 90 | 34 666 062.4 | 11 559 199.4 | 7 531 903.5 | 33.3% | 65.2% | — | à compléter |
-| pancakeswap | 30 (actuel) | 9 405 053.2 | 3 083 127.8 | 1 973 147.0 | 32.8% | 64.0% | — | à compléter |
+| pancakeswap | 365 | 155 102 409.5 | 52 269 103.9 | 34 362 956.9 | 33.7% | 65.7% | 34 362 956.9 | 65.7% |
+| pancakeswap | 90 | 34 666 062.4 | 11 559 199.4 | 7 531 903.5 | 33.3% | 65.2% | 7 531 903.5 | 65.2% |
+| pancakeswap | 30 (actuel) | 9 405 053.2 | 3 083 127.8 | 1 973 147.0 | 32.8% | 64.0% | 1 973 147.0 | 64.0% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Aero
 
@@ -50,11 +50,11 @@ Circulation retenue — donnée manquante : circulation CoinGecko introuvable au
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| aero-protocol | 365 | 119 772 040.7 | 85 611 721.8 | 85 171 107.3 | 71.5% | 99.5% | — | à compléter |
-| aero-protocol | 90 | 32 821 321.1 | 24 318 031.1 | 23 877 416.7 | 74.1% | 98.2% | — | à compléter |
-| aero-protocol | 30 (actuel) | 10 592 711.0 | 8 235 621.8 | 8 086 491.4 | 77.7% | 98.2% | — | à compléter |
+| aero-protocol | 365 | 119 772 040.7 | 85 611 721.8 | 85 171 107.3 | 71.5% | 99.5% | 85 171 107.3 | 99.5% |
+| aero-protocol | 90 | 32 821 321.1 | 24 318 031.1 | 23 877 416.7 | 74.1% | 98.2% | 23 877 416.7 | 98.2% |
+| aero-protocol | 30 (actuel) | 10 592 711.0 | 8 235 621.8 | 8 086 491.4 | 77.7% | 98.2% | 8 086 491.4 | 98.2% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## PulseX
 
@@ -64,11 +64,11 @@ Circulation retenue (circulation_pulsex.json, 2025-12-15) — 141 322 844 630 81
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| pulsex | 365 | 3 772 237.7 | 2 422 666.9 | 2 074 023.5 | 64.2% | 85.6% | — | à compléter |
-| pulsex | 90 | 680 939.7 | 429 989.9 | 368 110.5 | 63.1% | 85.6% | — | à compléter |
-| pulsex | 30 (actuel) | 126 978.7 | 81 175.9 | 69 493.5 | 63.9% | 85.6% | — | à compléter |
+| pulsex | 365 | 3 772 237.7 | 2 422 666.9 | 2 074 023.5 | 64.2% | 85.6% | 2 074 023.5 | 85.6% |
+| pulsex | 90 | 680 939.7 | 429 989.9 | 368 110.5 | 63.1% | 85.6% | 368 110.5 | 85.6% |
+| pulsex | 30 (actuel) | 126 978.7 | 81 175.9 | 69 493.5 | 63.9% | 85.6% | 69 493.5 | 85.6% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Render Network
 
@@ -76,11 +76,11 @@ Circulation CoinGecko (2025-12-18) — 518 261 311.0 → 556 575 143.4 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| render-network-bme | 365 | 2 822 337.0 | 2 822 337.0 | 2 681 237.0 | 100.0% | 95.0% | — | à compléter |
-| render-network-bme | 90 | 1 477 688.0 | 1 477 688.0 | 1 403 804.0 | 100.0% | 95.0% | — | à compléter |
-| render-network-bme | 30 (actuel) | 458 753.0 | 458 753.0 | 435 821.0 | 100.0% | 95.0% | — | à compléter |
+| render-network-bme | 365 | 2 822 337.0 | 2 822 337.0 | 2 681 237.0 | 100.0% | 95.0% | 2 681 237.0 | 95.0% |
+| render-network-bme | 90 | 1 477 688.0 | 1 477 688.0 | 1 403 804.0 | 100.0% | 95.0% | 1 403 804.0 | 95.0% |
+| render-network-bme | 30 (actuel) | 458 753.0 | 458 753.0 | 435 821.0 | 100.0% | 95.0% | 435 821.0 | 95.0% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Pendle
 
@@ -88,11 +88,11 @@ Circulation CoinGecko (2025-12-18) — 164 277 542.6 → 174 176 589.0 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| pendle | 365 | 11 050 406.0 | 10 914 227.0 | 8 019 766.0 | 98.8% | 73.5% | — | à compléter |
-| pendle | 90 | 1 596 540.0 | 1 578 442.0 | 1 085 172.0 | 98.9% | 68.7% | — | à compléter |
-| pendle | 30 (actuel) | 507 633.0 | 502 609.0 | 343 993.0 | 99.0% | 68.4% | — | à compléter |
+| pendle | 365 | 11 050 406.0 | 10 914 227.0 | 8 019 766.0 | 98.8% | 73.5% | 8 019 766.0 | 73.5% |
+| pendle | 90 | 1 596 540.0 | 1 578 442.0 | 1 085 172.0 | 98.9% | 68.7% | 1 085 172.0 | 68.7% |
+| pendle | 30 (actuel) | 507 633.0 | 502 609.0 | 343 993.0 | 99.0% | 68.4% | 343 993.0 | 68.4% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Pump.fun
 
@@ -115,10 +115,12 @@ Circulation CoinGecko (2025-12-18) — 2 375 786 233.9 → 2 530 177 866.8 · Di
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | aster | 365 | 114 171 891.0 | — | 33 781 793.0 | non calculable | non calculable | — | à compléter |
-| aster | 90 | 14 695 785.0 | — | 9 275 156.0 | non calculable | non calculable | — | à compléter |
-| aster | 30 (actuel) | 5 600 606.0 | — | 3 367 170.0 | non calculable | non calculable | — | à compléter |
+| aster | 90 | 14 695 785.0 | — | 9 275 156.0 | non calculable | non calculable | 9 275 156.0 | non calculable |
+| aster | 30 (actuel) | 5 600 606.0 | — | 3 367 170.0 | non calculable | non calculable | 3 367 170.0 | non calculable |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 
 ## Lighter
 
@@ -200,11 +202,11 @@ Circulation CoinGecko (2025-12-18) — 61 963 999 691.5 → 62 553 174 091.0 · 
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| reserve-protocol | 365 | 2 269 112.6 | 547 000.0 | 547 000.0 | 24.1% | 100.0% | — | à compléter |
-| reserve-protocol | 90 | 246 196.0 | 102 742.7 | 102 742.7 | 41.7% | 100.0% | — | à compléter |
-| reserve-protocol | 30 (actuel) | 47 106.0 | 22 618.0 | 22 618.0 | 48.0% | 100.0% | — | à compléter |
+| reserve-protocol | 365 | 2 269 112.6 | 547 000.0 | 547 000.0 | 24.1% | 100.0% | 547 000.0 | 100.0% |
+| reserve-protocol | 90 | 246 196.0 | 102 742.7 | 102 742.7 | 41.7% | 100.0% | 102 742.7 | 100.0% |
+| reserve-protocol | 30 (actuel) | 47 106.0 | 22 618.0 | 22 618.0 | 48.0% | 100.0% | 22 618.0 | 100.0% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Curve Finance
 
@@ -212,11 +214,11 @@ Circulation CoinGecko (2025-12-18) — 1 435 693 234.3 → 1 594 774 813.0 · Di
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| curve-finance | 365 | 56 088 385.8 | 23 439 456.5 | 22 764 281.0 | 41.8% | 97.1% | — | à compléter |
-| curve-finance | 90 | 14 763 133.8 | 5 212 480.5 | 4 972 969.0 | 35.3% | 95.4% | — | à compléter |
-| curve-finance | 30 (actuel) | 6 029 619.8 | 1 526 823.5 | 1 442 717.0 | 25.3% | 94.5% | — | à compléter |
+| curve-finance | 365 | 56 088 385.8 | 23 439 456.5 | 22 764 281.0 | 41.8% | 97.1% | 22 764 281.0 | 97.1% |
+| curve-finance | 90 | 14 763 133.8 | 5 212 480.5 | 4 972 969.0 | 35.3% | 95.4% | 4 972 969.0 | 95.4% |
+| curve-finance | 30 (actuel) | 6 029 619.8 | 1 526 823.5 | 1 442 717.0 | 25.3% | 94.5% | 1 442 717.0 | 94.5% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Raydium
 
@@ -242,10 +244,12 @@ Token lancé le 2026-06-17 : circulation retenue depuis son premier jour chez Co
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | o1.exchange | 365 | 11 515 311.4 | 7 224 242.4 | 62 684.8 | 62.7% | non calculable | — | à compléter |
-| o1.exchange | 90 | 1 584 063.4 | 940 264.4 | 62 684.8 | 59.4% | 6.7% | — | à compléter |
-| o1.exchange | 30 (actuel) | 452 381.4 | 276 524.5 | 61 178.9 | 61.1% | 22.1% | — | à compléter |
+| o1.exchange | 90 | 1 584 063.4 | 940 264.4 | 62 684.8 | 59.4% | 6.7% | 62 684.8 | 6.7% |
+| o1.exchange | 30 (actuel) | 452 381.4 | 276 524.5 | 61 178.9 | 61.1% | 22.1% | 61 178.9 | 22.1% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 
 ## THORChain
 
@@ -273,11 +277,11 @@ Circulation CoinGecko (2025-12-18) — 22 928 956 503.4 → 23 251 586 863.3 · 
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| sky | 365 | 374 381 769.0 | 182 147 198.0 | 57 613 548.0 | 48.7% | 31.6% | — | à compléter |
-| sky | 90 | 82 570 684.0 | 41 865 755.0 | 23 306 081.0 | 50.7% | 55.7% | — | à compléter |
-| sky | 30 (actuel) | 27 133 216.0 | 14 845 312.0 | 11 961 334.0 | 54.7% | 80.6% | — | à compléter |
+| sky | 365 | 374 381 769.0 | 182 147 198.0 | 57 613 548.0 | 48.7% | 31.6% | 57 613 548.0 | 31.6% |
+| sky | 90 | 82 570 684.0 | 41 865 755.0 | 23 306 081.0 | 50.7% | 55.7% | 23 306 081.0 | 55.7% |
+| sky | 30 (actuel) | 27 133 216.0 | 14 845 312.0 | 11 961 334.0 | 54.7% | 80.6% | 11 961 334.0 | 80.6% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Geodnet
 
@@ -285,11 +289,11 @@ Circulation CoinGecko (2025-12-18) — 438 765 799.6 → 753 448 398.5 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| geodnet | 365 | 10 181 864.0 | 10 181 864.0 | 8 145 481.0 | 100.0% | 80.0% | — | à compléter |
-| geodnet | 90 | 2 750 472.0 | 2 750 472.0 | 2 200 376.0 | 100.0% | 80.0% | — | à compléter |
-| geodnet | 30 (actuel) | 877 172.0 | 877 172.0 | 701 735.0 | 100.0% | 80.0% | — | à compléter |
+| geodnet | 365 | 10 181 864.0 | 10 181 864.0 | 8 145 481.0 | 100.0% | 80.0% | 8 145 481.0 | 80.0% |
+| geodnet | 90 | 2 750 472.0 | 2 750 472.0 | 2 200 376.0 | 100.0% | 80.0% | 2 200 376.0 | 80.0% |
+| geodnet | 30 (actuel) | 877 172.0 | 877 172.0 | 701 735.0 | 100.0% | 80.0% | 701 735.0 | 80.0% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## deBridge
 
@@ -312,11 +316,11 @@ Circulation CoinGecko (2025-12-18) — 270 386 991.3 → 376 056 286.8 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| kinetiq | 365 | 20 732 519.7 | 2 893 848.2 | 1 260 408.6 | 14.0% | 43.6% | — | à compléter |
-| kinetiq | 90 | 4 613 100.9 | 772 745.8 | 446 313.1 | 16.8% | 57.8% | — | à compléter |
-| kinetiq | 30 (actuel) | 1 115 482.5 | 174 050.3 | 111 873.1 | 15.6% | 64.3% | — | à compléter |
+| kinetiq | 365 | 20 732 519.7 | 2 893 848.2 | 1 260 408.6 | 14.0% | 43.6% | 1 260 408.6 | 43.6% |
+| kinetiq | 90 | 4 613 100.9 | 772 745.8 | 446 313.1 | 16.8% | 57.8% | 446 313.1 | 57.8% |
+| kinetiq | 30 (actuel) | 1 115 482.5 | 174 050.3 | 111 873.1 | 15.6% | 64.3% | 111 873.1 | 64.3% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Aethir
 
@@ -409,11 +413,11 @@ Circulation CoinGecko (2025-12-18) — 857 332 546.1 → 1 063 275 552.6 · Dilu
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| derive | 365 | 4 798 890.7 | 3 709 299.9 | 1 943 461.0 | 77.3% | 52.4% | — | à compléter |
-| derive | 90 | 2 198 632.7 | 1 743 372.9 | 1 038 049.0 | 79.3% | 59.5% | — | à compléter |
-| derive | 30 (actuel) | 901 934.9 | 704 739.3 | 552 375.0 | 78.1% | 78.4% | — | à compléter |
+| derive | 365 | 4 798 890.7 | 3 709 299.9 | 1 943 461.0 | 77.3% | 52.4% | 1 943 461.0 | 52.4% |
+| derive | 90 | 2 198 632.7 | 1 743 372.9 | 1 038 049.0 | 79.3% | 59.5% | 1 038 049.0 | 59.5% |
+| derive | 30 (actuel) | 901 934.9 | 704 739.3 | 552 375.0 | 78.1% | 78.4% | 552 375.0 | 78.4% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## LayerZero
 
@@ -421,11 +425,11 @@ Circulation CoinGecko (2025-12-18) — 202 630 728.1 → 655 416 178.3 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| layerzero | 365 | 2 607 762.6 | 2 338 771.0 | 2 338 771.0 | 89.7% | 100.0% | — | à compléter |
-| layerzero | 90 | 1 076 836.0 | 133 690.0 | 133 690.0 | 12.4% | 100.0% | — | à compléter |
-| layerzero | 30 (actuel) | 367 442.0 | 133 690.0 | 133 690.0 | 36.4% | 100.0% | — | à compléter |
+| layerzero | 365 | 2 607 762.6 | 2 338 771.0 | 2 338 771.0 | 89.7% | 100.0% | 2 338 771.0 | 100.0% |
+| layerzero | 90 | 1 076 836.0 | 133 690.0 | 133 690.0 | 12.4% | 100.0% | 133 690.0 | 100.0% |
+| layerzero | 30 (actuel) | 367 442.0 | 133 690.0 | 133 690.0 | 36.4% | 100.0% | 133 690.0 | 100.0% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## ORE
 
@@ -433,11 +437,11 @@ Circulation CoinGecko (2025-12-18) — 415 798.0 → 530 410.9 · Dilution — 0
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ore-protocol | 365 | 35 700 998.0 | 35 700 998.0 | 35 304 874.0 | 100.0% | 98.9% | — | à compléter |
-| ore-protocol | 90 | 10 085 972.0 | 10 085 972.0 | 9 946 001.0 | 100.0% | 98.6% | — | à compléter |
-| ore-protocol | 30 (actuel) | 2 495 444.0 | 2 495 444.0 | 2 431 379.0 | 100.0% | 97.4% | — | à compléter |
+| ore-protocol | 365 | 35 700 998.0 | 35 700 998.0 | 35 304 874.0 | 100.0% | 98.9% | 35 304 874.0 | 98.9% |
+| ore-protocol | 90 | 10 085 972.0 | 10 085 972.0 | 9 946 001.0 | 100.0% | 98.6% | 9 946 001.0 | 98.6% |
+| ore-protocol | 30 (actuel) | 2 495 444.0 | 2 495 444.0 | 2 431 379.0 | 100.0% | 97.4% | 2 431 379.0 | 97.4% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Spark
 
@@ -445,11 +449,11 @@ Circulation CoinGecko (2025-12-18) — 2 125 494 198.4 → 3 586 198 856.4 · Di
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| spark | 365 | 171 676 543.0 | 6 443 799.0 | 4 522 459.0 | 3.8% | 70.2% | — | à compléter |
-| spark | 90 | 55 039 095.0 | 2 818 215.0 | 1 157 305.0 | 5.1% | 41.1% | — | à compléter |
-| spark | 30 (actuel) | 15 880 759.0 | 919 338.0 | 250 900.0 | 5.8% | 27.3% | — | à compléter |
+| spark | 365 | 171 676 543.0 | 6 443 799.0 | 4 522 459.0 | 3.8% | 70.2% | 4 522 459.0 | 70.2% |
+| spark | 90 | 55 039 095.0 | 2 818 215.0 | 1 157 305.0 | 5.1% | 41.1% | 1 157 305.0 | 41.1% |
+| spark | 30 (actuel) | 15 880 759.0 | 919 338.0 | 250 900.0 | 5.8% | 27.3% | 250 900.0 | 27.3% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Meteora
 
@@ -488,11 +492,11 @@ Circulation CoinGecko (2025-12-18) — 245 734 397.7 → 896 453 567.5 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| collector-crypt | 365 | 110 990 242.0 | 110 990 242.0 | 634 870.0 | 100.0% | 0.6% | — | à compléter |
-| collector-crypt | 90 | 36 742 488.0 | 36 742 488.0 | 634 870.0 | 100.0% | 1.7% | — | à compléter |
-| collector-crypt | 30 (actuel) | 7 431 521.0 | 7 431 521.0 | 180 394.0 | 100.0% | 2.4% | — | à compléter |
+| collector-crypt | 365 | 110 990 242.0 | 110 990 242.0 | 634 870.0 | 100.0% | 0.6% | 634 870.0 | 0.6% |
+| collector-crypt | 90 | 36 742 488.0 | 36 742 488.0 | 634 870.0 | 100.0% | 1.7% | 634 870.0 | 1.7% |
+| collector-crypt | 30 (actuel) | 7 431 521.0 | 7 431 521.0 | 180 394.0 | 100.0% | 2.4% | 180 394.0 | 2.4% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Lido
 
@@ -524,46 +528,46 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
-| Uniswap | 76.0 | 2 | 99.0 | 3 | 99.0 | 2 |
-| PancakeSwap | 74.0 | 3 | 65.7 | 13 | à compléter | à compléter |
-| Aero | 73.0 | 4 | non calculable | non calculable | à compléter | à compléter |
-| PulseX | 73.0 | 4 | 85.6 | 9 | à compléter | à compléter |
-| Render Network | 72.0 | 6 | 88.5 | 6 | à compléter | à compléter |
-| Pendle | 72.0 | 6 | 69.3 | 12 | à compléter | à compléter |
-| Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 4 |
+| Uniswap | 76.0 | 2 | 99.0 | 3 | 99.0 | 3 |
+| PancakeSwap | 74.0 | 3 | 65.7 | 13 | 65.7 | 9 |
+| Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
+| PulseX | 73.0 | 4 | 85.6 | 9 | 85.6 | 6 |
+| Render Network | 72.0 | 6 | 88.5 | 6 | 88.5 | 4 |
+| Pendle | 72.0 | 6 | 69.3 | 12 | 69.3 | 8 |
+| Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 11 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 3 |
-| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 10 |
-| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 10 |
-| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 5 |
+| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 10 |
+| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 24 |
+| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 24 |
+| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 18 |
 | SUN | 64.0 | 13 | 23.8 | 28 | à compléter | à compléter |
-| Reserve Protocol | 62.0 | 15 | 99.1 | 2 | à compléter | à compléter |
-| Curve Finance | 59.0 | 16 | 87.4 | 8 | à compléter | à compléter |
-| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 10 |
+| Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
+| Curve Finance | 59.0 | 16 | 87.4 | 8 | 87.4 | 5 |
+| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 24 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 6 |
-| Sky | 58.0 | 20 | 31.2 | 25 | à compléter | à compléter |
-| Geodnet | 57.0 | 21 | 46.6 | 20 | à compléter | à compléter |
-| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 10 |
-| Kinetiq | 56.0 | 23 | 31.3 | 24 | à compléter | à compléter |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 9 |
-| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 10 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 10 |
+| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 19 |
+| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 16 |
+| Geodnet | 57.0 | 21 | 46.6 | 20 | 46.6 | 12 |
+| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 24 |
+| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 15 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 22 |
+| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 24 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 24 |
 | edgeX | 53.0 | 26 | 49.1 | 18 | à compléter | à compléter |
 | Venice | 52.0 | 28 | 85.0 | 10 | à compléter | à compléter |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 5.2 | 7 |
-| Derive | 51.0 | 29 | 42.2 | 21 | à compléter | à compléter |
-| LayerZero | 51.0 | 29 | 30.9 | 26 | à compléter | à compléter |
-| ORE | 50.0 | 32 | 77.5 | 11 | à compléter | à compléter |
-| Spark | 49.0 | 33 | 41.6 | 22 | à compléter | à compléter |
-| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 8 |
-| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 10 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 33 | à compléter | à compléter |
-| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 10 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 5.2 | 20 |
+| Derive | 51.0 | 29 | 42.2 | 21 | 42.2 | 13 |
+| LayerZero | 51.0 | 29 | 30.9 | 26 | 30.9 | 17 |
+| ORE | 50.0 | 32 | 77.5 | 11 | 77.5 | 7 |
+| Spark | 49.0 | 33 | 41.6 | 22 | 41.6 | 14 |
+| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 21 |
+| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 24 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.2 | 23 |
+| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 24 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 13 (sur 16 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 27 (sur 30 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -761,4 +765,6 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - extended-2 / CoinGecko — HTTP Error 429: Too Many Requests
 - extended-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - Aero / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+- Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
+- o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - Extended / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
