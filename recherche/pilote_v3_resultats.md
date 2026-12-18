@@ -374,11 +374,11 @@ Circulation mesurée à partir du 2026-04-02 (début choisi, voir réglages) —
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| edgex | 365 | 143 337 687.0 | 97 798 244.0 | 47 979 075.0 | 68.2% | 49.1% | — | à compléter |
-| edgex | 90 | 7 922 021.0 | 5 755 800.0 | 1 155 455.0 | 72.7% | 20.1% | — | à compléter |
-| edgex | 30 (actuel) | 2 788 468.0 | 2 029 439.0 | 0.0 | 72.8% | 0.0% | — | à compléter |
+| edgex | 365 | 143 337 687.0 | 97 798 244.0 | 47 979 075.0 | 68.2% | 49.1% | 47 979 075.0 | 49.1% |
+| edgex | 90 | 7 922 021.0 | 5 755 800.0 | 1 155 455.0 | 72.7% | 20.1% | 1 155 455.0 | 20.1% |
+| edgex | 30 (actuel) | 2 788 468.0 | 2 029 439.0 | 0.0 | 72.8% | 0.0% | 0.0 | 0.0% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## Venice
 
@@ -398,11 +398,13 @@ Circulation CoinGecko (2025-12-18) — 27 233 425 214.7 → 26 673 099 595.0 · 
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| world-liberty-financial | 365 | 129 777 126.0 | 129 777 126.0 | 9 999 978.0 | 100.0% | 7.7% | 6 767 097.0 | 5.2% |
-| world-liberty-financial | 90 | 29 828 386.0 | 29 828 386.0 | 9 999 978.0 | 100.0% | 33.5% | 6 767 097.0 | 22.7% |
-| world-liberty-financial | 30 (actuel) | 7 060 413.0 | 7 060 413.0 | 5 626 405.0 | 100.0% | 79.7% | 2 393 524.0 | 33.9% |
+| world-liberty-financial | 365 | 129 777 126.0 | 129 777 126.0 | 9 999 978.0 | 100.0% | 7.7% | 5 000 000.0 | 3.9% |
+| world-liberty-financial | 90 | 29 828 386.0 | 29 828 386.0 | 9 999 978.0 | 100.0% | 33.5% | 5 000 000.0 | 16.8% |
+| world-liberty-financial | 30 (actuel) | 7 060 413.0 | 7 060 413.0 | 5 626 405.0 | 100.0% | 79.7% | 626 427.0 | 8.9% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2026-11-19 — 1 767 097.0 $ (retirée du Holders Revenue ; dans les 365 j) : Rachats du 09/11 au 19/11/2026 (Holders Revenue DefiLlama 6 767 097 $) moins les 5 M$ du rachat brûlé le 20/11 (100 M WLFI) : part achetée mais pas brûlée
 
 Rachats gardés (Holders Revenue retiré jour par jour) :
 - du 2026-11-20 au fin de la fenêtre — 3 232 881.0 $ du 2026-11-20 au 2026-12-15 : WLFI rachetés après le burn du 20/11/2026, pas encore brûlés (27,84 M WLFI au 21/11) · source : https://coinranking.com/news/world-liberty-financial-burns-100-million-wlfi-5-million
@@ -534,40 +536,40 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | PulseX | 73.0 | 4 | 85.6 | 9 | 85.6 | 6 |
 | Render Network | 72.0 | 6 | 88.5 | 6 | 88.5 | 4 |
 | Pendle | 72.0 | 6 | 69.3 | 12 | 69.3 | 8 |
-| Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 11 |
+| Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 12 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
 | Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 10 |
-| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 24 |
-| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 24 |
-| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 18 |
+| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 25 |
+| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 25 |
+| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 19 |
 | SUN | 64.0 | 13 | 23.8 | 28 | à compléter | à compléter |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 8 | 87.4 | 5 |
-| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 24 |
+| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 25 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 19 |
-| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 16 |
-| Geodnet | 57.0 | 21 | 46.6 | 20 | 46.6 | 12 |
-| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 24 |
-| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 15 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 22 |
-| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 24 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 24 |
-| edgeX | 53.0 | 26 | 49.1 | 18 | à compléter | à compléter |
+| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 20 |
+| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 17 |
+| Geodnet | 57.0 | 21 | 46.6 | 20 | 46.6 | 13 |
+| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 25 |
+| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 16 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 23 |
+| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 25 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 25 |
+| edgeX | 53.0 | 26 | 49.1 | 18 | 49.1 | 11 |
 | Venice | 52.0 | 28 | 85.0 | 10 | à compléter | à compléter |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 5.2 | 20 |
-| Derive | 51.0 | 29 | 42.2 | 21 | 42.2 | 13 |
-| LayerZero | 51.0 | 29 | 30.9 | 26 | 30.9 | 17 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 3.9 | 21 |
+| Derive | 51.0 | 29 | 42.2 | 21 | 42.2 | 14 |
+| LayerZero | 51.0 | 29 | 30.9 | 26 | 30.9 | 18 |
 | ORE | 50.0 | 32 | 77.5 | 11 | 77.5 | 7 |
-| Spark | 49.0 | 33 | 41.6 | 22 | 41.6 | 14 |
-| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 21 |
-| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 24 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.2 | 23 |
-| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 24 |
+| Spark | 49.0 | 33 | 41.6 | 22 | 41.6 | 15 |
+| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 22 |
+| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 25 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.2 | 24 |
+| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 25 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 27 (sur 30 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 28 (sur 31 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
