@@ -2122,8 +2122,8 @@
         "date_fin": "2026-12-15",
         "fin": 20128764593.0,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 15,67 Md → 20,13 Md ATH, avec cinq déblocages mensuels de 880,5 M (janvier à mai 2026), puis plus de hausse. Le tableau de bord officiel affiche 25,54 Md ATH en circulation le 17/12/2026 : CoinGecko semble sous-estimer la hausse, ce qui rendrait la note encore plus basse.",
-          "en": "Circulating supply from CoinGecko: 15.67B → 20.13B ATH, with five monthly unlocks of 880.5M (January to May 2026), then no further rise. The official dashboard shows 25.54B ATH circulating on 17 Dec 2026: CoinGecko seems to understate the rise, which would make the score even lower."
+          "fr": "Circulation tirée de CoinGecko : 15,67 Md → 20,13 Md ATH, avec cinq déblocages mensuels de 880,5 M (janvier à mai 2026), puis plus de hausse. Le tableau de bord officiel affiche 25,54 Md ATH en circulation le 17/12/2026, contre 20,13 Md chez CoinGecko. Écart non expliqué ; si le chiffre officiel est le bon, la dilution réelle est plus forte que celle comptée ici.",
+          "en": "Circulating supply from CoinGecko: 15.67B → 20.13B ATH, with five monthly unlocks of 880.5M (January to May 2026), then no further rise. The official dashboard shows 25.54B ATH circulating on 17 Dec 2026, versus 20.13B at CoinGecko. Unexplained gap; if the official figure is right, actual dilution is higher than counted here."
         },
         "sauts": [
           {
@@ -2173,8 +2173,8 @@
             "variation": 880538024.0,
             "explique": true,
             "texte": {
-              "fr": "Déblocage mensuel du 12 (jour anniversaire du lancement du 12/06/2024), cohérent avec le calendrier officiel de vesting (équipe : 18 mois de blocage puis 36 mois linéaires ; investisseurs : 12 mois puis 24 mois). La documentation officielle ne détaille pas le montant mensuel (880,5 M) : la hausse est comptée en entier comme dilution.",
-              "en": "Monthly unlock on the 12th (anniversary of the 12 Jun 2024 launch), consistent with the official vesting schedule (team: 18-month cliff then 36 months linear; investors: 12 months then 24 months). The official docs do not detail the monthly amount (880.5M): the rise is counted in full as dilution."
+              "fr": "Déblocage mensuel du 12, relevé par CoinGecko le 13 mars (jour anniversaire du lancement du 12/06/2024), cohérent avec le calendrier officiel de vesting (équipe : 18 mois de blocage puis 36 mois linéaires ; investisseurs : 12 mois puis 24 mois). La documentation officielle ne détaille pas le montant mensuel (880,5 M) : la hausse est comptée en entier comme dilution.",
+              "en": "Monthly unlock on the 12th, recorded by CoinGecko on 13 Mar (anniversary of the 12 Jun 2024 launch), consistent with the official vesting schedule (team: 18-month cliff then 36 months linear; investors: 12 months then 24 months). The official docs do not detail the monthly amount (880.5M): the rise is counted in full as dilution."
             },
             "sources": [
               {
