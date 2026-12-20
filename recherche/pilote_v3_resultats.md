@@ -422,7 +422,7 @@ Circulation CoinGecko (2025-12-18) — 857 332 546.1 → 1 063 275 552.6 · Dilu
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 Rachats gardés (Holders Revenue retiré jour par jour) :
-- du 2025-12-17 au fin de la fenêtre — 1 943 461.0 $ du 2025-12-17 au 2026-12-15 : DRV rachetés gardés par la trésorerie de la DAO Derive, non brûlés (aucun burn voté ni exécuté) : toute la fenêtre · source : https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/derive.ts
+- du 2025-12-16 au fin de la fenêtre — 1 943 461.0 $ du 2025-12-16 au 2026-12-15 : DRV rachetés gardés par la trésorerie de la DAO Derive, non brûlés (aucun burn voté ni exécuté) : toute la fenêtre · source : https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/derive.ts
 
 ## LayerZero
 
@@ -437,7 +437,7 @@ Circulation CoinGecko (2025-12-18) — 202 630 728.1 → 655 416 178.3 · Diluti
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 Rachats gardés (Holders Revenue retiré jour par jour) :
-- du 2025-12-17 au fin de la fenêtre — 2 338 771.0 $ du 2025-12-17 au 2026-12-15 : ZRO rachetés avec les revenus de Stargate gardés sur le multisig OneSig 0x6ac5…d28f (3 signatures sur 5), non brûlés : toute la fenêtre · source : https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f
+- du 2025-12-16 au fin de la fenêtre — 2 338 771.0 $ du 2025-12-16 au 2026-12-15 : ZRO rachetés avec les revenus de Stargate gardés sur le multisig OneSig 0x6ac5…d28f (3 signatures sur 5), non brûlés : toute la fenêtre · source : https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f
 
 ## ORE
 

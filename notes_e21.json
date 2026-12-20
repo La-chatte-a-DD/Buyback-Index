@@ -3936,8 +3936,8 @@
       "debut_programme": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Les ventes de packs (gacha) financent des rachats de CARDS sur Raydium par un robot de rachat ; la part en CARDS des frais de liquidité réclamés par la trésorerie s'y ajoute. Ces CARDS sont envoyés sur un compte de burn puis brûlés par lots : 22 485 690 CARDS le 29/08/2026, 3 055 864 le 01/10/2026 et 1 009 764 le 04/12/2026 (lus on-chain). Ils comptent à leur date d'achat. Dans les données de la période, DefiLlama ne compte ces rachats qu'à partir du 06/10/2026, alors que son code date le premier robot d'avril 2026 : le montant compté est sans doute incomplet. Compté : le Holders Revenue de DefiLlama.",
-        "en": "Pack (gacha) sales fund CARDS buybacks on Raydium by a buyback bot; the CARDS side of liquidity fees claimed by the treasury is added. These CARDS are sent to a burn account then burned in batches: 22,485,690 CARDS on 29 Aug 2026, 3,055,864 on 1 Oct 2026 and 1,009,764 on 4 Dec 2026 (read on-chain). They count at their purchase date. In the period's data, DefiLlama only counts these buybacks from 6 Oct 2026, while its code dates the first bot to April 2026: the amount counted is probably incomplete. Counted: DefiLlama's Holders Revenue."
+        "fr": "Les ventes de packs (gacha) financent des rachats de CARDS sur Raydium par un robot de rachat ; la part en CARDS des frais de liquidité réclamés par la trésorerie s'y ajoute. Ces CARDS sont envoyés sur un compte de burn puis brûlés par lots : 22 485 690 CARDS le 29/08/2026, 3 055 864 le 01/10/2026, 1 981 943 le 03/11/2026 et 1 009 764 le 04/12/2026 (lus on-chain). Ils comptent à leur date d'achat. Dans les données de la période, DefiLlama ne compte ces rachats qu'à partir du 06/10/2026, alors que son code date le premier robot d'avril 2026 : le montant compté est sans doute incomplet. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Pack (gacha) sales fund CARDS buybacks on Raydium by a buyback bot; the CARDS side of liquidity fees claimed by the treasury is added. These CARDS are sent to a burn account then burned in batches: 22,485,690 CARDS on 29 Aug 2026, 3,055,864 on 1 Oct 2026, 1,981,943 on 3 Nov 2026 and 1,009,764 on 4 Dec 2026 (read on-chain). They count at their purchase date. In the period's data, DefiLlama only counts these buybacks from 6 Oct 2026, while its code dates the first bot to April 2026: the amount counted is probably incomplete. Counted: DefiLlama's Holders Revenue."
       },
       "garde": [
         {
@@ -3945,8 +3945,8 @@
           "chaine": "Solana",
           "lien": "https://solscan.io/account/ECASD6kih8qMvZS9D75SUUEUcj2zsosTYcFrN4WPUc87",
           "contrat": {
-            "fr": "Compte Solana ordinaire (pas un programme) : le robot de rachat actif depuis fin novembre 2026, qui signe lui-même ses achats.",
-            "en": "Ordinary Solana account (not a program): the buyback bot active since late November 2026, which signs its own purchases."
+            "fr": "Compte Solana ordinaire (pas un programme) : le robot de rachat qui achète depuis le 02/12/2026 et signe lui-même ses achats.",
+            "en": "Ordinary Solana account (not a program): the buyback bot that has been buying since 2 Dec 2026 and signs its own purchases."
           },
           "qui_peut_retirer": {
             "fr": "Une seule clé (le robot signe ses transactions). Il détenait 901 165 CARDS non brûlés le 20/12/2026. La part en CARDS des frais de liquidité réclamés depuis le dernier burn reste dans la trésorerie 3PnVBrb4wPLFLW38oaYR7dA6HSfKpawxHGESPj5kF1QB, un coffre multisig Squads d'après le code de DefiLlama (seuil non lu).",
@@ -4075,8 +4075,8 @@
         },
         {
           "label": {
-            "fr": "Solana Compass : burn de 22 485 689 CARDS le 29/08/2026",
-            "en": "Solana Compass: burn of 22,485,689 CARDS on 29 Aug 2026"
+            "fr": "Solana Compass : burn de 22 485 690 CARDS le 29/08/2026",
+            "en": "Solana Compass: burn of 22,485,690 CARDS on 29 Aug 2026"
           },
           "url": "https://solanacompass.com/news/cards-token-marks-one-year-with-225m-token-burn-and-11b-in-raydium-dex-volume"
         }
@@ -4163,8 +4163,8 @@
         "date_fin": "2026-12-15",
         "fin": 655416178.3426692,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 203 M → 655 M ZRO, avec des allers-retours (dont 1 000 M, l'offre totale, du 23/01 au 27/03/2026) et des marches qu'aucune source officielle n'explique ; LayerZero annonçait 514 M ZRO débloqués début juin 2026. Sans effet ici : rien n'est compté comme reversé.",
-          "en": "Circulating supply from CoinGecko: 203M → 655M ZRO, with round trips (including 1,000M, the total supply, from 23 Jan to 27 Mar 2026) and steps that no official source explains; LayerZero reported 514M ZRO unlocked in early June 2026. No effect here: nothing is counted as returned."
+          "fr": "Circulation tirée de CoinGecko : 203 M → 655 M ZRO, avec des allers-retours (dont 1 000 M, l'offre totale, du 23/01 au 27/03/2026) et des marches qu'aucune source officielle n'explique ; le blog officiel de LayerZero annonce 514 M ZRO débloqués. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko: 203M → 655M ZRO, with round trips (including 1,000M, the total supply, from 23 Jan to 27 Mar 2026) and steps that no official source explains; LayerZero's official blog reports 514M ZRO unlocked. No effect here: nothing is counted as returned."
         },
         "sauts": [
           {

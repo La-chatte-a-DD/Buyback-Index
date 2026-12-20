@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-20T21:18:51.974084+00:00",
+  "date_recalcul": "2026-12-20T21:28:26.493590+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -14590,7 +14590,7 @@
           "exclusions": [],
           "periodes_gardees": [
             {
-              "du": "2025-12-17",
+              "du": "2025-12-16",
               "au": null,
               "raison": "DRV rachetés gardés par la trésorerie de la DAO Derive, non brûlés (aucun burn voté ni exécuté) : toute la fenêtre",
               "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/derive.ts"
@@ -14605,7 +14605,7 @@
         "periodes_365j": [
           {
             "indice": 0,
-            "du": "2025-12-17",
+            "du": "2025-12-16",
             "au": "2026-12-15",
             "montant": 1943461.0,
             "raison": "DRV rachetés gardés par la trésorerie de la DAO Derive, non brûlés (aucun burn voté ni exécuté) : toute la fenêtre"
@@ -16588,7 +16588,7 @@
           "exclusions": [],
           "periodes_gardees": [
             {
-              "du": "2025-12-17",
+              "du": "2025-12-16",
               "au": null,
               "raison": "ZRO rachetés avec les revenus de Stargate gardés sur le multisig OneSig 0x6ac5…d28f (3 signatures sur 5), non brûlés : toute la fenêtre",
               "source": "https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f"
@@ -16603,7 +16603,7 @@
         "periodes_365j": [
           {
             "indice": 0,
-            "du": "2025-12-17",
+            "du": "2025-12-16",
             "au": "2026-12-15",
             "montant": 2338771.0,
             "raison": "ZRO rachetés avec les revenus de Stargate gardés sur le multisig OneSig 0x6ac5…d28f (3 signatures sur 5), non brûlés : toute la fenêtre"
