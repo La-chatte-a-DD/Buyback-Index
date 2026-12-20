@@ -122,10 +122,10 @@
     "geodnet": {"regle": "holders_revenue", "exclusions": []},
     "edgex": {"regle": "holders_revenue", "exclusions": []},
     "kinetiq": {"regle": "holders_revenue", "exclusions": []},
-    "derive": {"regle": "holders_revenue", "exclusions": []},
-    "layerzero": {"regle": "holders_revenue", "exclusions": []},
+    "derive": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-17", "au": null, "raison": "DRV rachetés gardés par la trésorerie de la DAO Derive, non brûlés (aucun burn voté ni exécuté) : toute la fenêtre", "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/derive.ts"}]},
+    "layerzero": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-17", "au": null, "raison": "ZRO rachetés avec les revenus de Stargate gardés sur le multisig OneSig 0x6ac5…d28f (3 signatures sur 5), non brûlés : toute la fenêtre", "source": "https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f"}]},
     "ore": {"regle": "holders_revenue", "exclusions": []},
-    "spark": {"regle": "holders_revenue", "exclusions": []},
-    "collector-crypt": {"regle": "holders_revenue", "exclusions": []}
+    "spark": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2026-03-04", "au": null, "raison": "SPK rachetés renvoyés au SubProxy de Spark et gardés en réserve (SAEP-06) ; burn proposé par SAEP-27, exécution pas avant le 21/12/2026, après la fenêtre", "source": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4"}]},
+    "collector-crypt": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2026-12-02", "au": null, "raison": "CARDS rachetés par le nouveau robot de rachat depuis le 02/12/2026, pas encore brûlés (dernier burn le 04/12/2026)", "source": "https://solscan.io/account/ECASD6kih8qMvZS9D75SUUEUcj2zsosTYcFrN4WPUc87"}]}
   }
 }
