@@ -502,8 +502,8 @@
             "variation": 253472222.2199993,
             "explique": false,
             "texte": {
-              "fr": "Hausse probablement due au dernier déblocage prévu par le vote « Net-Zero Emissions » de février 2026 ; source officielle non retrouvée. Sans effet sur la note.",
-              "en": "Rise probably due to the last unlock planned by the February 2026 \"Net-Zero Emissions\" vote; official source not found. No effect on the score."
+              "fr": "Hausse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise not explained by an official source. No effect on the score."
             },
             "sources": []
           },
@@ -3373,8 +3373,8 @@
         "date_fin": "2026-12-15",
         "fin": 376056286.7698617,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : trois hausses (20/05, 15/10 et 27/11/2026) ; seule celle du 27/11 correspond à une date du calendrier officiel.",
-          "en": "Circulating supply from CoinGecko: three rises (20 May, 15 Oct and 27 Nov 2026); only the 27 Nov one matches a date in the official schedule."
+          "fr": "Circulation tirée de CoinGecko : trois hausses (20/05, 15/10 et 27/11/2026) ; seule celle du 27/11 tombe à une date prévue par la documentation officielle (fin du blocage d'un an) ; les deux autres ne sont pas expliquées.",
+          "en": "Circulating supply from CoinGecko: three rises (20 May, 15 Oct and 27 Nov 2026); only the 27 Nov one falls on a date set by the official docs (end of the one-year cliff); the other two are unexplained."
         },
         "sauts": [
           {
@@ -4058,8 +4058,8 @@
         "jours": 258
       },
       "mecanisme": {
-        "fr": "edgeX rachète et brûle des EDGE chaque jour avec ses revenus depuis le 02/04/2026, deux jours après le lancement du token. Les rachats d'avril et mai dépassent les revenus de ces deux mois : ils sont payés en partie par les revenus accumulés avant le token (décembre 2025 à mars 2026), qui sont dans la période de 365 jours. Un média affirme que le premier burn (environ 2 M$) venait de fonds liés à l'airdrop ; la page officielle dit que les rachats sont payés par les revenus cumulés. Rien n'est exclu : ni le montant ni la date de cette part ne sont vérifiables.",
-        "en": "edgeX buys back and burns EDGE every day with its revenue since 2 Apr 2026, two days after the token launch. April and May buybacks exceed those two months' revenue: they are partly paid by revenue accumulated before the token (December 2025 to March 2026), which falls within the 365-day period. A media outlet says the first burn (about $2M) came from airdrop-related funds; the official page says buybacks are paid by accumulated revenue. Nothing is excluded: neither the amount nor the date of that share can be verified."
+        "fr": "edgeX rachète et brûle des EDGE chaque jour avec ses revenus depuis le 02/04/2026, deux jours après le lancement du token. Les rachats d'avril et mai dépassent les revenus de ces deux mois : ils sont payés en partie par les revenus accumulés avant le token (décembre 2025 à mars 2026), qui sont dans la période de 365 jours. Un média affirme que le premier burn (environ 2 M$) venait de fonds liés à l'airdrop ; la page officielle dit que les rachats sont payés par les revenus cumulés. Aucune exclusion : la méthode n'exclut qu'un montant chiffré et daté, et cette part n'est ni chiffrée ni datée de façon vérifiable.",
+        "en": "edgeX buys back and burns EDGE every day with its revenue since 2 Apr 2026, two days after the token launch. April and May buybacks exceed those two months' revenue: they are partly paid by revenue accumulated before the token (December 2025 to March 2026), which falls within the 365-day period. A media outlet says the first burn (about $2M) came from airdrop-related funds; the official page says buybacks are paid by accumulated revenue. No exclusion: the method only excludes an amount with a verifiable figure and date, and this share has neither."
       },
       "garde": null,
       "circulation": {
