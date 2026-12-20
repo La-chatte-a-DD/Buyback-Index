@@ -179,7 +179,7 @@ def fenetre(points, fin, duree, label, anomalies):
     manque = valeurs.count(None)
     if manque:
         anomalies.append(f"{label} ({duree} j) — {manque} j sans donnée")
-    total = sum(v for v in valeurs if v is not None) if manque < duree else None
+    total = math.fsum(v for v in valeurs if v is not None) if manque < duree else None
     premier = next((fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i] is not None), None)
     non_nul = next((fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i]), None)
     return {"somme": total, "jours_manquants": manque, "premier_jour": str(premier) if premier else None,
@@ -521,14 +521,14 @@ def retenu_calcule(regle, hr, fin):
     if gardes is not None:
         resultat["periodes_365j"] = gardes["365j"]
         if resultat["exclu_365j"] is not None:  # sinon : exclusion datée non chiffrée, ou somme qui déborde (déjà notée)
-            resultat["exclu_365j"] = float(resultat["exclu_365j"] + sum(g["montant"] for g in gardes["365j"]))
+            resultat["exclu_365j"] = float(resultat["exclu_365j"] + math.fsum(g["montant"] for g in gardes["365j"]))
     for n in DUREES:
         periode = hr[f"{n}j"]
         retire = total([e for e in dans(n) if e["dans_holders_revenue"]])
         if regle.get("periodes_gardees"):
             if gardes is None:
                 continue
-            retire = None if retire is None else retire + sum(g["montant"] for g in gardes[f"{n}j"])
+            retire = None if retire is None else retire + math.fsum(g["montant"] for g in gardes[f"{n}j"])
         if not periode_complete(periode, n, fin, lance, erreurs, manques):
             continue
         if retire is None:
@@ -566,7 +566,7 @@ def periodes_gardees(regle, hr, fin, erreurs):
             au = min(date.fromisoformat(g["au"]), fin) if g["au"] else fin
             if du > au:
                 continue
-            montant = sum(v for jour, v in par_jour.items() if du <= date.fromisoformat(jour) <= au)
+            montant = math.fsum(v for jour, v in par_jour.items() if du <= date.fromisoformat(jour) <= au)
             liste.append({"indice": indice, "du": du.isoformat(), "au": au.isoformat(),
                           "montant": float(montant), "raison": g["raison"]})
         resultat[f"{n}j"] = liste

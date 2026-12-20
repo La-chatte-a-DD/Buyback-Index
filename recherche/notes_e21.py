@@ -223,8 +223,8 @@ def regle_transition(debut, fin, taux, sauts):
     non_expliques = [s["variation"] for s in sauts if not s["explique"]]
     if not non_expliques:
         return None
-    fin_sans_hausses = fin - sum(v for v in non_expliques if v > 0)
-    fin_sans_baisses = fin - sum(v for v in non_expliques if v < 0)
+    fin_sans_hausses = fin - math.fsum(v for v in non_expliques if v > 0)
+    fin_sans_baisses = fin - math.fsum(v for v in non_expliques if v < 0)
     # Hausses non expliquées plus grandes que l'offre de fin : sans elles, plus aucune dilution mesurable,
     # la borne prend le facteur 1 (plafond de la grille) au lieu d'une offre nulle ou négative.
     positive = fin_sans_hausses > 0
@@ -415,7 +415,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
     if gardees and garde is None:
         raise ErreurNotes(f"{ident} : des rachats sont gardés pendant la période : indiquer qui peut les retirer "
                           "(champ garde de la saisie)")
-    garde_usd = float(sum(g["montant"] for g in gardees)) if gardees else None
+    garde_usd = math.fsum(g["montant"] for g in gardees) if gardees else None
     if p["retenu"]["retenu_365j"] == 0 and garde_usd:
         # Rien n'est compté et des rachats sont gardés : statut « Rachats gardés » au lieu d'un 0 nu.
         statut, motif, score, fourchette = "rachats_gardes", None, None, None
