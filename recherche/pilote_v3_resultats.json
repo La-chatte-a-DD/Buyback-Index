@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-17T10:23:59.665839+00:00",
+  "date_recalcul": "2026-12-20T12:24:09.259322+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -4806,14 +4806,14 @@
         "retenu_365j": 0.0,
         "retenu_90j": 0.0,
         "retenu_30j": 0.0,
-        "exclu_365j": 36240751.54000001,
+        "exclu_365j": 36240751.54,
         "exclusions_365j": [],
         "periodes_365j": [
           {
             "indice": 0,
             "du": "2025-12-16",
             "au": "2026-12-15",
-            "montant": 36240751.54000001,
+            "montant": 36240751.54,
             "raison": "JUP rachetés gardés par le Litterbox Trust, non brûlés"
           }
         ]
