@@ -1,7 +1,7 @@
 {
   "grille": "E2.1",
   "publie": false,
-  "maj": "2026-12-17",
+  "maj": "2026-12-18",
   "date_debut": "2025-12-16",
   "date_fin": "2026-12-15",
   "notes": {
@@ -268,6 +268,615 @@
       ],
       "verifie_le": "2026-12-15"
     },
+    "lighter": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 64.19695894904277,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.6419695894904278,
+        "90j": 0.09897776569540646,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.9999999999999998,
+      "revenus_usd": {
+        "365j": 45284279,
+        "90j": 13091617,
+        "30j": 4762697
+      },
+      "retenu_usd": {
+        "365j": 29071130.0,
+        "90j": 1295779.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 12033765.0,
+      "garde_usd": 12033765.0,
+      "raison_exclusion": {
+        "fr": "LIT rachetés depuis le 01/10/2026, gardés sur le compte trésorerie n° 0 jusqu'au prochain burn trimestriel : exclus du score et affichés à part ; ils compteront à leur date d'achat s'ils sont brûlés.",
+        "en": "LIT bought back since 1 Oct 2026, kept on treasury account no. 0 until the next quarterly burn: excluded from the score and shown separately; they will count at their purchase date if burned."
+      },
+      "debut_programme": null,
+      "jeunesse": {
+        "lancement": "2025-12-30",
+        "depuis": "2025-12-30",
+        "jours": 351
+      },
+      "mecanisme": {
+        "fr": "Lighter rachète des LIT chaque jour avec ses frais de trading (achat étalé sur 24 h) depuis le compte trésorerie n° 0. Les LIT rachetés sont brûlés par trimestre : 15 638 702 LIT le 10/07/2026 (achats du 05/01 au 30/06) et 2 452 017 LIT les 11 et 12/10/2026 (troisième trimestre) ; ils comptent à leur date d'achat. Les achats depuis le 01/10/2026 ne sont pas encore brûlés : exclus du score et affichés à part.",
+        "en": "Lighter buys back LIT every day with its trading fees (purchase spread over 24 hours) from treasury account no. 0. Bought LIT are burned quarterly: 15,638,702 LIT on 10 Jul 2026 (purchases from 5 Jan to 30 Jun) and 2,452,017 LIT on 11 and 12 Oct 2026 (third quarter); they count at their purchase date. Purchases since 1 Oct 2026 are not burned yet: excluded from the score and shown separately."
+      },
+      "garde": [
+        {
+          "adresse": "account_index:0",
+          "chaine": "Lighter",
+          "lien": "https://mainnet.zklighter.elliot.ai/api/v1/account?by=index&value=0",
+          "contrat": {
+            "fr": "Compte trésorerie interne à Lighter, opéré par le protocole ; il détenait 4 728 649 LIT le 18/12/2026 (API officielle).",
+            "en": "Treasury account inside Lighter, operated by the protocol; it held 4,728,649 LIT on 18 Dec 2026 (official API)."
+          },
+          "qui_peut_retirer": {
+            "fr": "Non publié par Lighter. Le compte n'a pas de propriétaire Ethereum (adresse zéro) ; il est géré par l'opérateur de Lighter, dont la gouvernance est le Safe 0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2 (3 signatures sur 5).",
+            "en": "Not published by Lighter. The account has no Ethereum owner (zero address); it is run by the Lighter operator, whose governance is the Safe 0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2 (3 signatures out of 5)."
+          },
+          "delai": {
+            "fr": "Aucun publié.",
+            "en": "None published."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "API officielle de Lighter : compte n° 0",
+                "en": "Lighter official API: account no. 0"
+              },
+              "url": "https://mainnet.zklighter.elliot.ai/api/v1/account?by=index&value=0"
+            },
+            {
+              "label": {
+                "fr": "Documentation Lighter : utilité du LIT",
+                "en": "Lighter docs: LIT utility"
+              },
+              "url": "https://docs.lighter.xyz/about-lighter/lit-utility.md"
+            },
+            {
+              "label": {
+                "fr": "Etherscan : Safe de gouvernance de Lighter",
+                "en": "Etherscan: Lighter governance Safe"
+              },
+              "url": "https://etherscan.io/address/0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-30",
+        "debut": 249999999.99999994,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 250000000.0,
+        "note": {
+          "fr": "CoinGecko reste à 250 M depuis le lancement : il ne voit ni les burns (18,09 M LIT) ni les récompenses de staking payées avec la réserve écosystème depuis juillet 2026 (environ 3 M LIT, estimation). Les burns dépassent largement ces récompenses : la circulation réelle baisse, facteur 1.",
+          "en": "CoinGecko stays at 250M since launch: it sees neither the burns (18.09M LIT) nor the staking rewards paid from the ecosystem reserve since July 2026 (about 3M LIT, estimate). Burns far exceed these rewards: actual circulating supply falls, factor 1."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/lighter"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/lighter"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du token",
+            "en": "Token launch date"
+          },
+          "url": "https://www.theblock.co/news/ecosystems/2025-12-30-lighter-native-token-lit-383940"
+        },
+        {
+          "label": {
+            "fr": "Documentation Lighter : utilité du LIT",
+            "en": "Lighter docs: LIT utility"
+          },
+          "url": "https://docs.lighter.xyz/about-lighter/lit-utility.md"
+        },
+        {
+          "label": {
+            "fr": "Cryptopolitan : burn de 15,6 M LIT (juillet 2026)",
+            "en": "Cryptopolitan: 15.6M LIT burn (July 2026)"
+          },
+          "url": "https://www.cryptopolitan.com/lighter-burns-15-6-million-lit-buyback-trend/"
+        },
+        {
+          "label": {
+            "fr": "TokenPost : burn du troisième trimestre (octobre 2026)",
+            "en": "TokenPost: third-quarter burn (October 2026)"
+          },
+          "url": "https://www.tokenpost.com/news/technology/29994"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
+    "jupiter": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.944945257391701,
+      "revenus_usd": {
+        "365j": 86964203.75,
+        "90j": 22355184.67,
+        "30j": 7193444.44
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 36240751.54,
+      "garde_usd": 36240751.54,
+      "raison_exclusion": {
+        "fr": "Tous les JUP achetés pendant la période sont gardés par le Litterbox Trust, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All JUP bought during the period are kept by the Litterbox Trust, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "50 % du revenu on-chain de Jupiter achète des JUP, envoyés au Litterbox Trust depuis le 17/02/2025. Ces JUP sont gardés, ni brûlés ni distribués : le Litterbox détenait 203 574 039 JUP le 18/12/2026. Le seul burn du Litterbox (environ 130 M JUP, vote de novembre 2025) porte sur des achats d'avant la période.",
+        "en": "50% of Jupiter's on-chain revenue buys JUP, sent to the Litterbox Trust since 17 Feb 2025. These JUP are kept, neither burned nor distributed: the Litterbox held 203,574,039 JUP on 18 Dec 2026. The Litterbox's only burn (about 130M JUP, November 2025 vote) covers purchases made before the period."
+      },
+      "garde": [
+        {
+          "adresse": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+          "chaine": "Solana",
+          "lien": "https://solscan.io/account/6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+          "contrat": {
+            "fr": "Compte Solana ordinaire (pas un programme) : le Litterbox Trust.",
+            "en": "Ordinary Solana account (not a program): the Litterbox Trust."
+          },
+          "qui_peut_retirer": {
+            "fr": "Non publié par Jupiter. L'adresse n'a signé aucune de ses 25 dernières transactions (seulement des entrées) : on ne peut pas savoir on-chain si elle dépend d'une seule clé ou d'un coffre multisig. Un burn se décide par un vote de la DAO.",
+            "en": "Not published by Jupiter. The address signed none of its last 25 transactions (inflows only): on-chain data cannot show whether it depends on a single key or a multisig vault. A burn is decided by a DAO vote."
+          },
+          "delai": {
+            "fr": "Aucun inscrit.",
+            "en": "None recorded."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Solscan : Litterbox Trust",
+                "en": "Solscan: Litterbox Trust"
+              },
+              "url": "https://solscan.io/account/6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX"
+            },
+            {
+              "label": {
+                "fr": "Forum Jupiter : vote pour brûler le Litterbox (novembre 2025)",
+                "en": "Jupiter forum: vote to burn the Litterbox (November 2025)"
+              },
+              "url": "https://discuss.jup.ag/t/new-dao-vote-proposal-to-burn-the-litterbox/39627"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 3136622187.201495,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 3319369204.37,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-02-26"
+            ],
+            "variation": 253472222.2199993,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-29"
+            ],
+            "variation": -282448107.9600005,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 3065896982.1500006,
+          "fin_sans_baisses": 3601817312.3300004,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/jupiter"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/jupiter-exchange-solana"
+        },
+        {
+          "label": {
+            "fr": "The Defiant : Jupiter ramène ses émissions à zéro (février 2026)",
+            "en": "The Defiant: Jupiter cuts emissions to zero (February 2026)"
+          },
+          "url": "https://thedefiant.io/jupiter-cuts-token-emissions-to-zero"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
+    "aave": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.982706046504481,
+      "revenus_usd": {
+        "365j": 98502053.43,
+        "90j": 32615219,
+        "30j": 20479876
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 14043272.0,
+      "garde_usd": 14043272.0,
+      "raison_exclusion": {
+        "fr": "Tous les AAVE rachetés pendant la période vont à l'Ecosystem Reserve, réutilisable par la DAO, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All AAVE bought back during the period go to the Ecosystem Reserve, reusable by the DAO, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis avril 2025 (programme « Buy and Distribute »), une part des revenus d'Aave rachète des AAVE, envoyés à l'Ecosystem Reserve, une réserve que la DAO utilise pour des récompenses et des paiements. Ces AAVE ne sont ni brûlés ni distribués aux détenteurs. Rachats suspendus depuis le 19/04/2026 par un vote de la DAO.",
+        "en": "Since April 2025 (\"Buy and Distribute\" program), part of Aave's revenue buys back AAVE, sent to the Ecosystem Reserve, a reserve the DAO uses for rewards and payments. These AAVE are neither burned nor distributed to holders. Buybacks paused since 19 Apr 2026 by a DAO vote."
+      },
+      "garde": [
+        {
+          "adresse": "0x25F2226B597E8F9514B3F68F00f494cF4f286491",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x25F2226B597E8F9514B3F68F00f494cF4f286491",
+          "contrat": {
+            "fr": "Ecosystem Reserve d'Aave (contrat proxy).",
+            "en": "Aave Ecosystem Reserve (proxy contract)."
+          },
+          "qui_peut_retirer": {
+            "fr": "La gouvernance d'Aave : l'exécuteur 0x5300A1a15135EA4dc7aD5a167152C01EfC9b192A, qui applique les votes des détenteurs d'AAVE, possède l'administrateur des fonds (0x3d569673dAa0575c936c7c67c4E6AedA69CC630C) et l'administrateur du proxy (0xD3cF979e676265e4f6379749DECe4708B9A22476). La réserve détenait 553 188 AAVE le 18/12/2026.",
+            "en": "Aave governance: executor 0x5300A1a15135EA4dc7aD5a167152C01EfC9b192A, which carries out AAVE holders' votes, owns the funds admin (0x3d569673dAa0575c936c7c67c4E6AedA69CC630C) and the proxy admin (0xD3cF979e676265e4f6379749DECe4708B9A22476). The reserve held 553,188 AAVE on 18 Dec 2026."
+          },
+          "delai": {
+            "fr": "Durée du vote, puis 1 jour avant l'exécution.",
+            "en": "Voting period, then 1 day before execution."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : Ecosystem Reserve d'Aave",
+                "en": "Etherscan: Aave Ecosystem Reserve"
+              },
+              "url": "https://etherscan.io/address/0x25F2226B597E8F9514B3F68F00f494cF4f286491"
+            },
+            {
+              "label": {
+                "fr": "Forum Aave : pause des rachats (ARFC)",
+                "en": "Aave forum: pause of buybacks (ARFC)"
+              },
+              "url": "https://governance.aave.com/t/arfc-pause-aave-buybacks/24686"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 15179343.00022466,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 15446473.596268285,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-02-10",
+              "2026-02-11"
+            ],
+            "variation": 301.8194383904338,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour de CoinGecko (hausse puis baisse de même taille), non expliqué. Sans effet sur la note.",
+              "en": "CoinGecko round trip (rise then fall of the same size), unexplained. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-12",
+              "2026-03-13"
+            ],
+            "variation": 225.90245755761862,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour de CoinGecko (hausse puis baisse de même taille), non expliqué. Sans effet sur la note.",
+              "en": "CoinGecko round trip (rise then fall of the same size), unexplained. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-27",
+              "2026-06-30"
+            ],
+            "variation": 662.0062907058746,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour de CoinGecko (hausse puis baisse de même taille), non expliqué. Sans effet sur la note.",
+              "en": "CoinGecko round trip (rise then fall of the same size), unexplained. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-07-10"
+            ],
+            "variation": 1112237.9413424786,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-07-20"
+            ],
+            "variation": -583626.1476983428,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 14333045.926739153,
+          "fin_sans_baisses": 16030099.743966628,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/aave"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/aave"
+        },
+        {
+          "label": {
+            "fr": "Forum Aave : pause des rachats (ARFC)",
+            "en": "Aave forum: pause of buybacks (ARFC)"
+          },
+          "url": "https://governance.aave.com/t/arfc-pause-aave-buybacks/24686"
+        },
+        {
+          "label": {
+            "fr": "Forum Aave : financement de la DAO",
+            "en": "Aave forum: DAO funding insights"
+          },
+          "url": "https://governance.aave.com/t/aave-dao-funding-insights/24192"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
+    "gmx": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 10.54681226304641,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.10948727563737995,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.9632911406049849,
+      "revenus_usd": {
+        "365j": 22163507,
+        "90j": 10053635,
+        "30j": 2515550
+      },
+      "retenu_usd": {
+        "365j": 2426622.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 12109561.0,
+      "garde_usd": 12109561.0,
+      "raison_exclusion": {
+        "fr": "Les GMX rachetés depuis le 04/03/2026 sont gardés en trésorerie, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "GMX bought back since 4 Mar 2026 are kept in the treasury, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Une part des frais de GMX (27 sur 37 des frais du protocole) rachète des GMX. Jusqu'au 03/03/2026, ces GMX étaient distribués aux stakers (comptés). Depuis le 04/03/2026, un plan voté par la gouvernance suspend les récompenses des stakers jusqu'à un prix de 90 $ : les rachats sont gardés en trésorerie (exclus du score, affichés à part).",
+        "en": "Part of GMX fees (27 out of 37 of protocol fees) buys back GMX. Until 3 Mar 2026, these GMX were distributed to stakers (counted). Since 4 Mar 2026, a governance-approved plan suspends staker rewards until a price of $90: buybacks are kept in the treasury (excluded from the score, shown separately)."
+      },
+      "garde": [
+        {
+          "adresse": "0x729D09932cc56934DBE4E3cB2ab8BbF657dE1609",
+          "chaine": "Arbitrum",
+          "lien": "https://arbiscan.io/address/0x729D09932cc56934DBE4E3cB2ab8BbF657dE1609",
+          "contrat": {
+            "fr": "Safe (multisig) 1.4.1 qui reçoit les fonds de rachat en WETH.",
+            "en": "Safe (multisig) 1.4.1 that receives buyback funds in WETH."
+          },
+          "qui_peut_retirer": {
+            "fr": "Une seule signature sur 3 propriétaires : une adresse ordinaire (0xc1997993d91d3f37c1031913b0814526245bf825), le Safe « GMX Bonds » 0xea8a734db4c7EA50C32B5db8a0Cb811707e8ACE3 (2 sur 5) ou le Safe 0xc6378dDF536410c14666DC59BC92b5EBC0F2F79E (4 sur 7). Les fonds partent vers une adresse de dépôt Binance, où les GMX sont achetés hors chaîne. L'adresse où arrivent les GMX rachetés n'est pas publiée.",
+            "en": "A single signature out of 3 owners: an ordinary address (0xc1997993d91d3f37c1031913b0814526245bf825), the \"GMX Bonds\" Safe 0xea8a734db4c7EA50C32B5db8a0Cb811707e8ACE3 (2 of 5) or the Safe 0xc6378dDF536410c14666DC59BC92b5EBC0F2F79E (4 of 7). Funds go to a Binance deposit address, where GMX is bought off-chain. The address that receives the bought GMX is not published."
+          },
+          "delai": {
+            "fr": "Aucun.",
+            "en": "None."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Arbiscan : Safe des fonds de rachat",
+                "en": "Arbiscan: buyback funds Safe"
+              },
+              "url": "https://arbiscan.io/address/0x729D09932cc56934DBE4E3cB2ab8BbF657dE1609"
+            },
+            {
+              "label": {
+                "fr": "Code de DefiLlama : circuit des rachats de GMX v2",
+                "en": "DefiLlama code: GMX v2 buyback flow"
+              },
+              "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/gmx-v2/index.ts"
+            }
+          ]
+        },
+        {
+          "adresse": "0xc6378dDF536410c14666DC59BC92b5EBC0F2F79E",
+          "chaine": "Arbitrum",
+          "lien": "https://arbiscan.io/address/0xc6378dDF536410c14666DC59BC92b5EBC0F2F79E",
+          "contrat": {
+            "fr": "Safe (multisig) 1.4.1 de la gouvernance (mur d'achat, liquidité du protocole), sans module. Il reçoit des GMX par lots, mais son solde mélange plusieurs usages.",
+            "en": "Governance Safe (multisig) 1.4.1 (buy wall, protocol liquidity), with no module. It receives GMX in batches, but its balance mixes several uses."
+          },
+          "qui_peut_retirer": {
+            "fr": "4 signatures sur 7 propriétaires (identités non publiées). Le plan voté le 04/03/2026 dit que les récompenses restent bloquées jusqu'à 90 $ ; un nouveau vote peut changer cette règle. Le Safe détenait 517 082 GMX le 18/12/2026.",
+            "en": "4 signatures out of 7 owners (identities not published). The plan voted on 4 Mar 2026 says rewards stay locked until $90; a new vote can change this rule. The Safe held 517,082 GMX on 18 Dec 2026."
+          },
+          "delai": {
+            "fr": "Aucun.",
+            "en": "None."
+          },
+          "contournement": null,
+          "verrou": "declaration",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Arbiscan : Safe de la gouvernance GMX",
+                "en": "Arbiscan: GMX governance Safe"
+              },
+              "url": "https://arbiscan.io/address/0xc6378dDF536410c14666DC59BC92b5EBC0F2F79E"
+            },
+            {
+              "label": {
+                "fr": "Forum GMX : plan stratégique (version révisée)",
+                "en": "GMX forum: strategic plan (revised)"
+              },
+              "url": "https://gov.gmx.io/t/a-strategic-plan-to-neutralize-cex-supply-overhang-and-restore-gmx-price-discovery-revised/5042"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 10358952.563880399,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 10753708.953841897,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko.",
+          "en": "Circulating supply from CoinGecko."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/gmx"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/gmx"
+        },
+        {
+          "label": {
+            "fr": "Forum GMX : plan stratégique (version révisée)",
+            "en": "GMX forum: strategic plan (revised)"
+          },
+          "url": "https://gov.gmx.io/t/a-strategic-plan-to-neutralize-cex-supply-overhang-and-restore-gmx-price-discovery-revised/5042"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
     "sky": {
       "statut": "en_verification",
       "motif": null,
@@ -423,6 +1032,209 @@
         }
       ],
       "verifie_le": "2026-12-17"
+    },
+    "world-liberty-financial": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        3.061840225545736,
+        3.8527590755862478
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.03852759075586248,
+        "90j": 0.16762556311293544,
+        "30j": 0.08872384660784008
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 129777126,
+        "90j": 29828386,
+        "30j": 7060413
+      },
+      "retenu_usd": {
+        "365j": 5000000.0,
+        "90j": 5000000.0,
+        "30j": 626427.0
+      },
+      "exclu_usd": 4999978.0,
+      "garde_usd": 3232881.0,
+      "raison_exclusion": {
+        "fr": "Rachats non brûlés : 1,77 M$ achetés du 09/11 au 19/11/2026 en plus des 5 M$ brûlés, puis tous les rachats depuis le 20/11/2026. Ils restent sur le portefeuille de rachat : exclus du score et affichés à part.",
+        "en": "Unburned buybacks: $1.77M bought from 9 to 19 Nov 2026 on top of the $5M burned, then all buybacks since 20 Nov 2026. They stay in the buyback wallet: excluded from the score and shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis le 09/11/2026, World Liberty Financial rachète des WLFI sur Aster avec les rendements des réserves de l'USD1 (portefeuille public de rachat). 100 M WLFI ont été brûlés le 20/11/2026, après un rachat de 5 M$ terminé le 19/11 : seuls ces 5 M$ sont comptés. Le reste des rachats (1,77 M$ achetés jusqu'au 19/11, puis tout depuis le 20/11) n'est pas brûlé : exclu du score et affiché à part.",
+        "en": "Since 9 Nov 2026, World Liberty Financial buys back WLFI on Aster with yields from USD1 reserves (public buyback wallet). 100M WLFI were burned on 20 Nov 2026, after a $5M buyback completed on 19 Nov: only these $5M are counted. The other buybacks ($1.77M bought up to 19 Nov, then everything since 20 Nov) are not burned: excluded from the score and shown separately."
+      },
+      "garde": [
+        {
+          "adresse": "0x0f5d119dC9b3AF846155Ee9b6F4fe184b231BB17",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x0f5d119dC9b3AF846155Ee9b6F4fe184b231BB17",
+          "contrat": {
+            "fr": "Safe (multisig), portefeuille public de rachat ; même adresse et mêmes propriétaires sur BNB Chain. Il détenait 27 837 111 WLFI non brûlés sur Ethereum le 18/12/2026.",
+            "en": "Safe (multisig), public buyback wallet; same address and same owners on BNB Chain. It held 27,837,111 unburned WLFI on Ethereum on 18 Dec 2026."
+          },
+          "qui_peut_retirer": {
+            "fr": "Une seule signature sur 5 propriétaires, tous des adresses ordinaires (identités non publiées). Aucun module.",
+            "en": "A single signature out of 5 owners, all ordinary addresses (identities not published). No module."
+          },
+          "delai": {
+            "fr": "Aucun.",
+            "en": "None."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : portefeuille de rachat de WLFI",
+                "en": "Etherscan: WLFI buyback wallet"
+              },
+              "url": "https://etherscan.io/address/0x0f5d119dC9b3AF846155Ee9b6F4fe184b231BB17"
+            },
+            {
+              "label": {
+                "fr": "BscScan : même portefeuille sur BNB Chain",
+                "en": "BscScan: same wallet on BNB Chain"
+              },
+              "url": "https://bscscan.com/address/0x0f5d119dC9b3AF846155Ee9b6F4fe184b231BB17"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 27233425214.65104,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 26673099595.000004,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, avec neuf sauts liés à des déblocages et à des corrections de comptage, dont −4 990 M le 02/12/2026 ; aucun n'est expliqué par une source officielle.",
+          "en": "Circulating supply from CoinGecko, with nine jumps linked to unlocks and counting corrections, including −4,990M on 2 Dec 2026; none is explained by an official source."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-01"
+            ],
+            "variation": 2118872528.4197197,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-10",
+              "2026-02-12"
+            ],
+            "variation": -139423.32469177246,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour de CoinGecko (−2 105,8 M puis +2 105,7 M), non expliqué.",
+              "en": "CoinGecko round trip (−2,105.8M then +2,105.7M), unexplained."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-21"
+            ],
+            "variation": 890003204.3453064,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-24"
+            ],
+            "variation": -2605003228.2970734,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-25"
+            ],
+            "variation": 1100035817.0,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-03"
+            ],
+            "variation": 2000000148.0,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-08"
+            ],
+            "variation": 1000012153.9999962,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-12-02"
+            ],
+            "variation": -4989981575.0,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 19564175743.23498,
+          "fin_sans_baisses": 34268223821.62177,
+          "score_sans_hausses": 3.8527590755862478,
+          "score_sans_baisses": 3.061840225545736
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/world-liberty-financial"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/world-liberty-financial"
+        },
+        {
+          "label": {
+            "fr": "Coinranking : burn de 100 M WLFI après un rachat de 5 M$",
+            "en": "Coinranking: 100M WLFI burned after a $5M buyback"
+          },
+          "url": "https://coinranking.com/news/world-liberty-financial-burns-100-million-wlfi-5-million"
+        },
+        {
+          "label": {
+            "fr": "Coin Gabbar : premier burn annoncé par World Liberty sur X",
+            "en": "Coin Gabbar: first burn announced by World Liberty on X"
+          },
+          "url": "https://www.coingabbar.com/en/wlfi-token-burn-world-liberty-financial-burns-first-100m-tokens"
+        }
+      ],
+      "verifie_le": "2026-12-18"
     },
     "uniswap": {
       "statut": "en_verification",
@@ -1035,6 +1847,110 @@
       ],
       "verifie_le": "2026-12-17"
     },
+    "near": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.9754701401061158,
+      "revenus_usd": {
+        "365j": 11608337.38,
+        "90j": 6603289,
+        "30j": 2226616
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 10454474.05,
+      "garde_usd": 10454474.05,
+      "raison_exclusion": {
+        "fr": "Tous les NEAR rachetés pendant la période sont gardés sur le multisig des rachats, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All NEAR bought back during the period are kept on the buyback multisig, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis le 23/02/2026, les frais de NEAR Intents rachètent des NEAR, envoyés au portefeuille buybacks.multisignature.near. Ces NEAR sont gardés : le portefeuille en détenait 2 936 619 le 18/12/2026, et aucun burn n'est visible.",
+        "en": "Since 23 Feb 2026, NEAR Intents fees buy back NEAR, sent to the buybacks.multisignature.near wallet. These NEAR are kept: the wallet held 2,936,619 on 18 Dec 2026, and no burn is visible."
+      },
+      "garde": [
+        {
+          "adresse": "buybacks.multisignature.near",
+          "chaine": "NEAR",
+          "lien": "https://nearblocks.io/address/buybacks.multisignature.near",
+          "contrat": {
+            "fr": "Contrat multisig NEAR.",
+            "en": "NEAR multisig contract."
+          },
+          "qui_peut_retirer": {
+            "fr": "2 confirmations sur 4 clés (lu dans le contrat) ; le compte n'a pas de clé d'accès complet, seulement les 4 clés limitées au multisig. 4 demandes exécutées depuis sa création. Détenteurs des clés non publiés.",
+            "en": "2 confirmations out of 4 keys (read from the contract); the account has no full-access key, only the 4 keys limited to the multisig. 4 requests executed since its creation. Key holders not published."
+          },
+          "delai": {
+            "fr": "Aucun.",
+            "en": "None."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "NearBlocks : portefeuille des rachats",
+                "en": "NearBlocks: buyback wallet"
+              },
+              "url": "https://nearblocks.io/address/buybacks.multisignature.near"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 1282129751.313728,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 1314371090.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/near-protocol"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/near"
+        },
+        {
+          "label": {
+            "fr": "NearBlocks : portefeuille des rachats",
+            "en": "NearBlocks: buyback wallet"
+          },
+          "url": "https://nearblocks.io/address/buybacks.multisignature.near"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
     "chainlink": {
       "statut": "rachats_gardes",
       "motif": null,
@@ -1291,6 +2207,432 @@
       ],
       "verifie_le": "2026-12-17"
     },
+    "lido": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 30584534.11,
+        "90j": 8075345.109999999,
+        "30j": 2160762.11
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 8889005.0,
+      "garde_usd": 8889005.0,
+      "raison_exclusion": {
+        "fr": "Tous les LDO achetés pendant la période vont à la trésorerie de la DAO, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All LDO bought during the period go to the DAO treasury, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "La DAO Lido achète des LDO avec des stETH de sa trésorerie : programme d'accumulation en 2026, puis mécanisme automatique NEST (en service depuis le 14/08/2026, mode « trésorerie seule »). Les LDO achetés vont à l'Agent de la DAO, sa trésorerie : ni brûlés ni distribués.",
+        "en": "The Lido DAO buys LDO with stETH from its treasury: an accumulation program in 2026, then the automated NEST mechanism (live since 14 Aug 2026, \"treasury-only\" mode). The LDO bought go to the DAO Agent, its treasury: neither burned nor distributed."
+      },
+      "garde": [
+        {
+          "adresse": "0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
+          "contrat": {
+            "fr": "Agent Aragon de la DAO Lido : toute la trésorerie, pas seulement les LDO rachetés.",
+            "en": "Aragon Agent of the Lido DAO: the whole treasury, not only the LDO bought back."
+          },
+          "qui_peut_retirer": {
+            "fr": "Les détenteurs de LDO, par un vote on-chain Aragon (contrat 0x2e59A20f205bB85a89C53f1936454680651E618e : 50 % de oui et 5 % de quorum). La Dual Governance permet aux détenteurs de stETH de retarder l'exécution. L'Agent détenait 128 140 792 LDO le 18/12/2026.",
+            "en": "LDO holders, through an on-chain Aragon vote (contract 0x2e59A20f205bB85a89C53f1936454680651E618e: 50% yes and 5% quorum). Dual Governance lets stETH holders delay execution. The Agent held 128,140,792 LDO on 18 Dec 2026."
+          },
+          "delai": {
+            "fr": "Vote de 5 jours, dont 2 jours de phase d'objection (lus dans le contrat), plus les délais de la Dual Governance.",
+            "en": "5-day vote, including a 2-day objection phase (read from the contract), plus Dual Governance delays."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : Agent de la DAO Lido",
+                "en": "Etherscan: Lido DAO Agent"
+              },
+              "url": "https://etherscan.io/address/0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"
+            },
+            {
+              "label": {
+                "fr": "Blog Lido : rachats automatiques de LDO (NEST)",
+                "en": "Lido blog: LDO automated buybacks (NEST)"
+              },
+              "url": "https://blog.lido.fi/ldo-automated-buybacks-overview/"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 892895137.3674518,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 822924517.8454174,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2025-12-26"
+            ],
+            "variation": -49151516.04255605,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 822924517.8454174,
+          "fin_sans_baisses": 872076033.8879734,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/lido"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/lido-dao"
+        },
+        {
+          "label": {
+            "fr": "Blog Lido : rachats automatiques de LDO (NEST)",
+            "en": "Lido blog: LDO automated buybacks (NEST)"
+          },
+          "url": "https://blog.lido.fi/ldo-automated-buybacks-overview/"
+        },
+        {
+          "label": {
+            "fr": "Blog Lido : point aux détenteurs, mai 2026",
+            "en": "Lido blog: tokenholder update, May 2026"
+          },
+          "url": "https://blog.lido.fi/lido-poolside-recap-tokenholder-update-may-2026/"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
+    "raydium": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.9942152660920291,
+      "revenus_usd": {
+        "365j": 27660257,
+        "90j": 8723227,
+        "30j": 1319265
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 16501802.0,
+      "garde_usd": 16501802.0,
+      "raison_exclusion": {
+        "fr": "Tous les RAY rachetés pendant la période sont gardés à l'adresse de rachat, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All RAY bought back during the period are kept at the buyback address, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "12 % des frais de trading de Raydium rachètent des RAY, envoyés à l'adresse de rachat publiée par la documentation officielle. Ces RAY sont gardés, jamais brûlés ni distribués : l'adresse détenait 89 773 112 RAY le 18/12/2026.",
+        "en": "12% of Raydium's trading fees buy back RAY, sent to the buyback address published in the official docs. These RAY are kept, never burned or distributed: the address held 89,773,112 RAY on 18 Dec 2026."
+      },
+      "garde": [
+        {
+          "adresse": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+          "chaine": "Solana",
+          "lien": "https://solscan.io/account/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+          "contrat": {
+            "fr": "Compte Solana ordinaire (pas un programme), adresse de rachat de Raydium.",
+            "en": "Ordinary Solana account (not a program), Raydium's buyback address."
+          },
+          "qui_peut_retirer": {
+            "fr": "Non publié par Raydium. L'adresse n'a signé aucune de ses 25 dernières transactions (seulement des entrées de rachat) : on ne peut pas savoir on-chain si elle dépend d'une seule clé ou d'un coffre multisig.",
+            "en": "Not published by Raydium. The address signed none of its last 25 transactions (buyback inflows only): on-chain data cannot show whether it depends on a single key or a multisig vault."
+          },
+          "delai": {
+            "fr": "Aucun inscrit.",
+            "en": "None recorded."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Solscan : adresse de rachat de Raydium",
+                "en": "Solscan: Raydium buyback address"
+              },
+              "url": "https://solscan.io/account/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz"
+            },
+            {
+              "label": {
+                "fr": "Documentation Raydium : rachats de RAY",
+                "en": "Raydium docs: RAY buybacks"
+              },
+              "url": "https://docs.raydium.io/raydium/protocol/the-ray-token/ray-buybacks"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 268526053.08508855,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 270088442.858644,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/raydium"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/raydium"
+        },
+        {
+          "label": {
+            "fr": "Documentation Raydium : rachats de RAY",
+            "en": "Raydium docs: RAY buybacks"
+          },
+          "url": "https://docs.raydium.io/raydium/protocol/the-ray-token/ray-buybacks"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
+    "pyth": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.7298315497517707,
+      "revenus_usd": {
+        "365j": 3943615.74,
+        "90j": 1911863.81,
+        "30j": 734994.18
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 2685915.16,
+      "garde_usd": 2685915.16,
+      "raison_exclusion": {
+        "fr": "Tous les PYTH achetés pendant la période sont gardés par la DAO (Trésor et multisig du Conseil), sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All PYTH bought during the period are kept by the DAO (Treasury and Council multisig), with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis la règle OP-PIP-87 (décembre 2025), une part des revenus de Pyth (100 % depuis octobre 2026) achète des PYTH chaque mois. Le Pythian Council exécute les achats et renvoie les PYTH au Trésor de la DAO (OP-PIP-136). Ils sont gardés, ni brûlés ni distribués : le Conseil ne peut ni les vendre, ni emprunter dessus, ni les distribuer sans un nouveau vote de la DAO.",
+        "en": "Since rule OP-PIP-87 (December 2025), part of Pyth's revenue (100% since October 2026) buys PYTH every month. The Pythian Council executes the purchases and returns the PYTH to the DAO Treasury (OP-PIP-136). They are kept, neither burned nor distributed: the Council may not sell, borrow against or distribute them without a new DAO vote."
+      },
+      "garde": [
+        {
+          "adresse": "Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak",
+          "chaine": "Solana",
+          "lien": "https://solscan.io/account/Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak",
+          "contrat": {
+            "fr": "Trésorerie native de la gouvernance on-chain de la DAO Pyth (programme SPL Governance pytGY6tWRgGinSCvRLnSv4fHfBTMoiDGiCsesmHWM6U, compte de gouvernance 9HKkxg5dpqjUEW1U2r76SpQCH7uvDMciytNYxrpwMVNc).",
+            "en": "Native treasury of the Pyth DAO's on-chain governance (SPL Governance program pytGY6tWRgGinSCvRLnSv4fHfBTMoiDGiCsesmHWM6U, governance account 9HKkxg5dpqjUEW1U2r76SpQCH7uvDMciytNYxrpwMVNc)."
+          },
+          "qui_peut_retirer": {
+            "fr": "Les détenteurs de PYTH stakés, par un vote on-chain de la DAO (au moins 50 % de oui). Le Trésor détenait 62 234 424 PYTH le 18/12/2026.",
+            "en": "PYTH stakers, through an on-chain DAO vote (at least 50% yes). The Treasury held 62,234,424 PYTH on 18 Dec 2026."
+          },
+          "delai": {
+            "fr": "Vote de 7 jours, puis aucun délai d'exécution (0 seconde), lus dans le compte de gouvernance.",
+            "en": "7-day vote, then no execution delay (0 seconds), read from the governance account."
+          },
+          "contournement": null,
+          "verrou": "declaration",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Solscan : Trésor de la DAO Pyth",
+                "en": "Solscan: Pyth DAO Treasury"
+              },
+              "url": "https://solscan.io/account/Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak"
+            },
+            {
+              "label": {
+                "fr": "Forum Pyth : OP-PIP-136 (réserve stratégique v2)",
+                "en": "Pyth forum: OP-PIP-136 (strategic reserve v2)"
+              },
+              "url": "https://forum.pyth.network/t/passed-op-pip-136-pyth-strategic-reserve-v2/2711"
+            }
+          ]
+        },
+        {
+          "adresse": "GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2",
+          "chaine": "Solana",
+          "lien": "https://solscan.io/account/GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2",
+          "contrat": {
+            "fr": "Coffre n° 0 du multisig Squads v4 F2iVtu542e6BxB2eu224d2jyQ3CCG9zTZvkzMokfDdeW (Pythian Council Ops), qui exécute les achats.",
+            "en": "Vault no. 0 of the Squads v4 multisig F2iVtu542e6BxB2eu224d2jyQ3CCG9zTZvkzMokfDdeW (Pythian Council Ops), which executes the purchases."
+          },
+          "qui_peut_retirer": {
+            "fr": "6 signatures sur 8 membres élus du Pythian Council (lu on-chain). La règle OP-PIP-136 leur interdit de vendre, d'emprunter ou de distribuer ces PYTH sans nouveau vote de la DAO ; la gouvernance de la DAO peut changer les membres du multisig. Le coffre détenait 14 374 677 PYTH le 18/12/2026.",
+            "en": "6 signatures out of 8 elected Pythian Council members (read on-chain). Rule OP-PIP-136 forbids them to sell, borrow against or distribute these PYTH without a new DAO vote; DAO governance can change the multisig members. The vault held 14,374,677 PYTH on 18 Dec 2026."
+          },
+          "delai": {
+            "fr": "Aucun (délai du multisig = 0, lu on-chain).",
+            "en": "None (multisig time lock = 0, read on-chain)."
+          },
+          "contournement": null,
+          "verrou": "declaration",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Solscan : multisig Pythian Council Ops",
+                "en": "Solscan: Pythian Council Ops multisig"
+              },
+              "url": "https://solscan.io/account/GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2"
+            },
+            {
+              "label": {
+                "fr": "Forum Pyth : OP-PIP-120 (multisig Squads v4 du Conseil)",
+                "en": "Pyth forum: OP-PIP-120 (Council Squads v4 multisig)"
+              },
+              "url": "https://forum.pyth.network/t/passed-op-pip-120-councils-multisig-maintenance/2618"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 5747392594.296057,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 7874957716.27145,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-05-20"
+            ],
+            "variation": 2124999999.8223553,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage annuel prévu par le calendrier officiel : les PYTH bloqués se débloquent en quatre tranches, 6, 18, 30 et 42 mois après le lancement de novembre 2023.",
+              "en": "Annual unlock in the official schedule: locked PYTH unlock in four tranches, 6, 18, 30 and 42 months after the November 2023 launch."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Documentation Pyth : distribution du PYTH",
+                  "en": "Pyth docs: PYTH distribution"
+                },
+                "url": "https://docs.pyth.network/home/pyth-token/pyth-distribution"
+              }
+            ]
+          }
+        ],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/pyth"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/pyth-network"
+        },
+        {
+          "label": {
+            "fr": "Forum Pyth : OP-PIP-87 (réserve stratégique)",
+            "en": "Pyth forum: OP-PIP-87 (strategic reserve)"
+          },
+          "url": "https://forum.pyth.network/t/passed-op-pip-87-pyth-token-phase-2-pyth-strategic-reserve/2293"
+        },
+        {
+          "label": {
+            "fr": "Forum Pyth : OP-PIP-136 (réserve stratégique v2)",
+            "en": "Pyth forum: OP-PIP-136 (strategic reserve v2)"
+          },
+          "url": "https://forum.pyth.network/t/passed-op-pip-136-pyth-strategic-reserve-v2/2711"
+        },
+        {
+          "label": {
+            "fr": "Crypto Briefing : la DAO Pyth passe à 100 % des revenus en rachats",
+            "en": "Crypto Briefing: Pyth DAO moves to 100% of revenue for buybacks"
+          },
+          "url": "https://cryptobriefing.com/pyth-dao-approves-100-revenue-pyth-buybacks/"
+        }
+      ],
+      "verifie_le": "2026-12-18"
+    },
     "geodnet": {
       "statut": "hors_notation",
       "motif": "sauts",
@@ -1514,6 +2856,205 @@
         }
       ],
       "verifie_le": "2026-12-17"
+    },
+    "debridge": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.6298678855511214,
+      "revenus_usd": {
+        "365j": 6475629,
+        "90j": 1486547,
+        "30j": 397053
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 6007704.0,
+      "garde_usd": 6007704.0,
+      "raison_exclusion": {
+        "fr": "Tous les DBR rachetés pendant la période vont au Reserve Fund, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All DBR bought during the period go to the Reserve Fund, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "100 % des revenus du protocole rachètent des DBR, versés au Reserve Fund de deBridge, une trésorerie qui peut placer ses avoirs (Kamino, Aave, Lido) d'après le blog officiel. Ces DBR sont gardés : le fonds détenait 755 429 632 DBR le 18/12/2026.",
+        "en": "100% of protocol revenue buys DBR, paid into the deBridge Reserve Fund, a treasury that may invest its holdings (Kamino, Aave, Lido) according to the official blog. These DBR are kept: the fund held 755,429,632 DBR on 18 Dec 2026."
+      },
+      "garde": [
+        {
+          "adresse": "2KZbuFnq9hNdyfr1Qbi5fpHpTa1PRy5szo36DiK45EeL",
+          "chaine": "Solana",
+          "lien": "https://solscan.io/account/2KZbuFnq9hNdyfr1Qbi5fpHpTa1PRy5szo36DiK45EeL",
+          "contrat": {
+            "fr": "Compte Solana ordinaire (pas un programme) : le Reserve Fund.",
+            "en": "Ordinary Solana account (not a program): the Reserve Fund."
+          },
+          "qui_peut_retirer": {
+            "fr": "Non publié par deBridge. Aucune sortie observée : l'adresse ne signe jamais, elle reçoit seulement des DBR chaque jour ; on ne peut pas savoir on-chain si elle dépend d'une seule clé ou d'un coffre multisig.",
+            "en": "Not published by deBridge. No outflow observed: the address never signs, it only receives DBR every day; on-chain data cannot show whether it depends on a single key or a multisig vault."
+          },
+          "delai": {
+            "fr": "Aucun inscrit.",
+            "en": "None recorded."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-18",
+          "sources": [
+            {
+              "label": {
+                "fr": "Solscan : Reserve Fund de deBridge",
+                "en": "Solscan: deBridge Reserve Fund"
+              },
+              "url": "https://solscan.io/account/2KZbuFnq9hNdyfr1Qbi5fpHpTa1PRy5szo36DiK45EeL"
+            },
+            {
+              "label": {
+                "fr": "Blog deBridge : présentation du Reserve Fund",
+                "en": "deBridge blog: introducing the Reserve Fund"
+              },
+              "url": "https://debridge.foundation/blog/introducing-the-debridge-reserve-fund"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 4114508505.932631,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 6532335749.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-18"
+            ],
+            "variation": 603594420.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage trimestriel prévu par le calendrier officiel : vesting trimestriel sur 3 ans des contributeurs, de la fondation et de l'écosystème, à partir de 6 mois après le lancement.",
+              "en": "Quarterly unlock in the official schedule: 3-year quarterly vesting of contributors, foundation and ecosystem, starting 6 months after launch."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "deBridge : tokenomics du DBR",
+                  "en": "deBridge: DBR tokenomics"
+                },
+                "url": "https://debridge.finance/blog/debridge-introduces-dbr"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-04-18"
+            ],
+            "variation": 603594419.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage trimestriel prévu par le calendrier officiel : vesting trimestriel sur 3 ans des contributeurs, de la fondation et de l'écosystème, à partir de 6 mois après le lancement.",
+              "en": "Quarterly unlock in the official schedule: 3-year quarterly vesting of contributors, foundation and ecosystem, starting 6 months after launch."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "deBridge : tokenomics du DBR",
+                  "en": "deBridge: DBR tokenomics"
+                },
+                "url": "https://debridge.finance/blog/debridge-introduces-dbr"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-07-18"
+            ],
+            "variation": 603594420.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage trimestriel prévu par le calendrier officiel : vesting trimestriel sur 3 ans des contributeurs, de la fondation et de l'écosystème, à partir de 6 mois après le lancement.",
+              "en": "Quarterly unlock in the official schedule: 3-year quarterly vesting of contributors, foundation and ecosystem, starting 6 months after launch."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "deBridge : tokenomics du DBR",
+                  "en": "deBridge: DBR tokenomics"
+                },
+                "url": "https://debridge.finance/blog/debridge-introduces-dbr"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-10-20"
+            ],
+            "variation": 603594420.0,
+            "explique": true,
+            "texte": {
+              "fr": "Déblocage trimestriel prévu par le calendrier officiel : vesting trimestriel sur 3 ans des contributeurs, de la fondation et de l'écosystème, à partir de 6 mois après le lancement.",
+              "en": "Quarterly unlock in the official schedule: 3-year quarterly vesting of contributors, foundation and ecosystem, starting 6 months after launch."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "deBridge : tokenomics du DBR",
+                  "en": "deBridge: DBR tokenomics"
+                },
+                "url": "https://debridge.finance/blog/debridge-introduces-dbr"
+              }
+            ]
+          }
+        ],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/debridge"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/debridge"
+        },
+        {
+          "label": {
+            "fr": "Blog deBridge : présentation du Reserve Fund",
+            "en": "deBridge blog: introducing the Reserve Fund"
+          },
+          "url": "https://debridge.foundation/blog/introducing-the-debridge-reserve-fund"
+        },
+        {
+          "label": {
+            "fr": "deBridge : tokenomics du DBR",
+            "en": "deBridge: DBR tokenomics"
+          },
+          "url": "https://debridge.finance/blog/debridge-introduces-dbr"
+        }
+      ],
+      "verifie_le": "2026-12-18"
     },
     "meteora": {
       "statut": "en_verification",
@@ -1788,6 +3329,138 @@
         }
       ],
       "verifie_le": "2026-12-17"
+    },
+    "kinetiq": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        31.316164666249804,
+        35.43991496678762
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.4355476031610449,
+        "90j": 0.5775677828965804,
+        "30j": 0.6427627202566798
+      },
+      "facteur_dilution": 0.7190067041804055,
+      "revenus_usd": {
+        "365j": 2893848.1599999997,
+        "90j": 772745.8200000001,
+        "30j": 174050.34
+      },
+      "retenu_usd": {
+        "365j": 1260408.63,
+        "90j": 446313.09,
+        "30j": 111873.07
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Les revenus de Kinetiq rachètent des KNTQ : 100 % des revenus de Markets et de Launch, 70 % des revenus KIP-2 (depuis avril 2026) et la part de commission des validateurs. Les KNTQ rachetés ont d'abord été distribués aux stakers sKNTQ ; ils sont désormais brûlés à l'adresse de burn d'Hyperliquid. Les deux sont comptés.",
+        "en": "Kinetiq revenue buys back KNTQ: 100% of Markets and Launch revenue, 70% of KIP-2 revenue (since April 2026) and the validator commission share. Bought KNTQ were first distributed to sKNTQ stakers; they are now burned at Hyperliquid's burn address. Both are counted."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 270386991.3367197,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 376056286.7698617,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : trois hausses (20/05, 15/10 et 27/11/2026) ; seule celle du 27/11 tombe à une date prévue par la documentation officielle (fin du blocage d'un an) ; les deux autres ne sont pas expliquées.",
+          "en": "Circulating supply from CoinGecko: three rises (20 May, 15 Oct and 27 Nov 2026); only the 27 Nov one falls on a date set by the official docs (end of the one-year cliff); the other two are unexplained."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-05-20"
+            ],
+            "variation": 10000000.0,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-10-15"
+            ],
+            "variation": 33757504.13170123,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-11-27"
+            ],
+            "variation": 50970140.99999988,
+            "explique": true,
+            "texte": {
+              "fr": "Fin du blocage d'un an des contributeurs et des investisseurs (lancement du 27/11/2025), suivi de deux ans de déblocage mensuel, d'après la documentation officielle. Le montant débloqué ce jour-là n'est pas détaillé : la hausse est comptée en entier comme dilution.",
+              "en": "End of the one-year cliff for contributors and investors (27 Nov 2025 launch), followed by two years of monthly unlocks, according to the official docs. The amount unlocked that day is not detailed: the rise is counted in full as dilution."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Documentation Kinetiq : KNTQ",
+                  "en": "Kinetiq docs: KNTQ"
+                },
+                "url": "https://kinetiq.xyz/docs/kntq"
+              }
+            ]
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 332298782.63816047,
+          "fin_sans_baisses": 376056286.7698617,
+          "score_sans_hausses": 35.43991496678762,
+          "score_sans_baisses": 31.316164666249804
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/kinetiq"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/kinetiq"
+        },
+        {
+          "label": {
+            "fr": "Documentation Kinetiq : KNTQ",
+            "en": "Kinetiq docs: KNTQ"
+          },
+          "url": "https://kinetiq.xyz/docs/kntq"
+        },
+        {
+          "label": {
+            "fr": "Kinetiq : page KNTQ (burns)",
+            "en": "Kinetiq: KNTQ page (burns)"
+          },
+          "url": "https://kinetiq.xyz/kntq"
+        },
+        {
+          "label": {
+            "fr": "DefiLlama : droits du token KNTQ",
+            "en": "DefiLlama: KNTQ token rights"
+          },
+          "url": "https://defillama.com/protocol/token-rights/kinetiq"
+        }
+      ],
+      "verifie_le": "2026-12-18"
     },
     "pulsex": {
       "statut": "note",
@@ -2352,6 +4025,109 @@
         }
       ],
       "verifie_le": "2026-12-17"
+    },
+    "edgex": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 49.05923975485695,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.4905923975485695,
+        "90j": 0.200746203829181,
+        "30j": 0.0
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 97798244,
+        "90j": 5755800,
+        "30j": 2029439
+      },
+      "retenu_usd": {
+        "365j": 47979075.0,
+        "90j": 1155455.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": {
+        "lancement": "2026-03-31",
+        "depuis": "2026-04-02",
+        "jours": 258
+      },
+      "mecanisme": {
+        "fr": "edgeX rachète et brûle des EDGE chaque jour avec ses revenus depuis le 02/04/2026, deux jours après le lancement du token. Les rachats d'avril et mai dépassent les revenus de ces deux mois : ils sont payés en partie par les revenus accumulés avant le token (décembre 2025 à mars 2026), qui sont dans la période de 365 jours. Un média affirme que le premier burn (environ 2 M$) venait de fonds liés à l'airdrop ; la page officielle dit que les rachats sont payés par les revenus cumulés. Aucune exclusion : la méthode n'exclut qu'un montant chiffré et daté, et cette part n'est ni chiffrée ni datée de façon vérifiable.",
+        "en": "edgeX buys back and burns EDGE every day with its revenue since 2 Apr 2026, two days after the token launch. April and May buybacks exceed those two months' revenue: they are partly paid by revenue accumulated before the token (December 2025 to March 2026), which falls within the 365-day period. A media outlet says the first burn (about $2M) came from airdrop-related funds; the official page says buybacks are paid by accumulated revenue. No exclusion: the method only excludes an amount with a verifiable figure and date, and this share has neither."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2026-04-02",
+        "debut": 350000000.0,
+        "debut_choisi": {
+          "date": "2026-04-02",
+          "raison": {
+            "fr": "Premier chiffre fiable de CoinGecko : sa circulation a été corrigée de +66,6 % le 02/04/2026, juste après le lancement (mise à jour du comptage, pas une émission).",
+            "en": "First reliable CoinGecko figure: its circulating supply was corrected by +66.6% on 2 Apr 2026, right after launch (a counting update, not an emission)."
+          },
+          "source": "https://www.coingecko.com/en/coins/edgex"
+        },
+        "date_fin": "2026-12-15",
+        "fin": 350000000.0,
+        "note": {
+          "fr": "Mesure à partir du 02/04/2026 : CoinGecko indique 350 M EDGE au début comme à la fin ; il ne voit pas les burns (4,56 % de l'offre d'après la page officielle). Facteur 1.",
+          "en": "Measured from 2 Apr 2026: CoinGecko shows 350M EDGE at the start and at the end; it does not see the burns (4.56% of supply according to the official page). Factor 1."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/edgex"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/edgex"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du token",
+            "en": "Token launch date"
+          },
+          "url": "https://crypto.news/edgex-set-to-launch-edge-token-amid-transparency-concerns/"
+        },
+        {
+          "label": {
+            "fr": "Début de la mesure de l'offre en circulation",
+            "en": "Start of the circulating supply measurement"
+          },
+          "url": "https://www.coingecko.com/en/coins/edgex"
+        },
+        {
+          "label": {
+            "fr": "edgeX : tokenomics officielles",
+            "en": "edgeX: official tokenomics"
+          },
+          "url": "https://pro.edgex.exchange/tokenomics"
+        },
+        {
+          "label": {
+            "fr": "AMBCrypto (repris par HTX) : polémique sur l'airdrop et premier rachat",
+            "en": "AMBCrypto (via HTX): airdrop controversy and first buyback"
+          },
+          "url": "https://www.htx.com/news/195m-edgex-airdrop-sparks-backlash-what-it-means-for-edge-pr-KavgwrPK/"
+        }
+      ],
+      "verifie_le": "2026-12-18"
     }
   }
 }

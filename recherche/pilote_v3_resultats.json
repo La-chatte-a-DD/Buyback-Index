@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-20T12:24:09.259322+00:00",
+  "date_recalcul": "2026-12-20T12:35:08.216918+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -12396,23 +12396,27 @@
         "facteur_dilution_prudent": null
       },
       "retenu": {
-        "regle": null,
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
-        "exclu_365j": null
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": 47979075.0,
+        "retenu_90j": 1155455.0,
+        "retenu_30j": 0.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
       },
       "part_frais_365j": 0.6822926059913329,
       "taux_HR_365j": 0.4905923975485695,
-      "taux_retenu_365j": "à compléter",
+      "taux_retenu_365j": 0.4905923975485695,
       "part_frais_90j": 0.7265570237695659,
       "taux_HR_90j": 0.200746203829181,
-      "taux_retenu_90j": "à compléter",
+      "taux_retenu_90j": 0.200746203829181,
       "part_frais_30j": 0.7277971273114843,
       "taux_HR_30j": 0.0,
-      "taux_retenu_30j": "à compléter",
+      "taux_retenu_30j": 0.0,
       "score_E2_brut": 49.05923975485695,
-      "score_E21": "à compléter"
+      "score_E21": 49.05923975485695
     },
     "venice": {
       "nom": "Venice",
@@ -13724,7 +13728,14 @@
       "retenu": {
         "regle": {
           "regle": "holders_revenue",
-          "exclusions": [],
+          "exclusions": [
+            {
+              "date": "2026-11-19",
+              "montant": 1767097,
+              "dans_holders_revenue": true,
+              "raison": "Rachats du 09/11 au 19/11/2026 (Holders Revenue DefiLlama 6 767 097 $) moins les 5 M$ du rachat brûlé le 20/11 (100 M WLFI) : part achetée mais pas brûlée"
+            }
+          ],
           "periodes_gardees": [
             {
               "du": "2026-11-20",
@@ -13734,11 +13745,18 @@
             }
           ]
         },
-        "retenu_365j": 6767097.0,
-        "retenu_90j": 6767097.0,
-        "retenu_30j": 2393524.0,
-        "exclu_365j": 3232881.0,
-        "exclusions_365j": [],
+        "retenu_365j": 5000000.0,
+        "retenu_90j": 5000000.0,
+        "retenu_30j": 626427.0,
+        "exclu_365j": 4999978.0,
+        "exclusions_365j": [
+          {
+            "date": "2026-11-19",
+            "montant": 1767097,
+            "dans_holders_revenue": true,
+            "raison": "Rachats du 09/11 au 19/11/2026 (Holders Revenue DefiLlama 6 767 097 $) moins les 5 M$ du rachat brûlé le 20/11 (100 M WLFI) : part achetée mais pas brûlée"
+          }
+        ],
         "periodes_365j": [
           {
             "indice": 0,
@@ -13751,15 +13769,15 @@
       },
       "part_frais_365j": 1.0,
       "taux_HR_365j": 0.07705501199032563,
-      "taux_retenu_365j": 0.05214398876424494,
+      "taux_retenu_365j": 0.03852759075586248,
       "part_frais_90j": 1.0,
       "taux_HR_90j": 0.3352503886733932,
-      "taux_retenu_90j": 0.22686768905297122,
+      "taux_retenu_90j": 0.16762556311293544,
       "part_frais_30j": 1.0,
       "taux_HR_30j": 0.7968946009249034,
-      "taux_retenu_30j": 0.33900623093861504,
+      "taux_retenu_30j": 0.08872384660784008,
       "score_E2_brut": 7.705501199032564,
-      "score_E21": 5.214398876424494
+      "score_E21": 3.8527590755862478
     },
     "derive": {
       "nom": "Derive",
@@ -21442,36 +21460,36 @@
       "pulsex": 6,
       "render": 4,
       "pendle": 8,
-      "pump-fun": 11,
+      "pump-fun": 12,
       "aster": "à compléter",
       "lighter": 10,
-      "jupiter": 24,
-      "aave": 24,
-      "gmx": 18,
+      "jupiter": 25,
+      "aave": 25,
+      "gmx": 19,
       "sun": "à compléter",
       "reserve-protocol": 2,
       "curve": 5,
-      "raydium": 24,
+      "raydium": 25,
       "o1-exchange": "à compléter",
-      "thorchain": 19,
-      "sky": 16,
-      "geodnet": 12,
-      "debridge": 24,
-      "kinetiq": 15,
-      "aethir": 22,
-      "pyth": 24,
-      "near": 24,
-      "edgex": "à compléter",
+      "thorchain": 20,
+      "sky": 17,
+      "geodnet": 13,
+      "debridge": 25,
+      "kinetiq": 16,
+      "aethir": 23,
+      "pyth": 25,
+      "near": 25,
+      "edgex": 11,
       "venice": "à compléter",
-      "world-liberty-financial": 20,
-      "derive": 13,
-      "layerzero": 17,
+      "world-liberty-financial": 21,
+      "derive": 14,
+      "layerzero": 18,
       "ore": 7,
-      "spark": 14,
-      "meteora": 21,
-      "chainlink": 24,
-      "collector-crypt": 23,
-      "lido": 24,
+      "spark": 15,
+      "meteora": 22,
+      "chainlink": 25,
+      "collector-crypt": 24,
+      "lido": 25,
       "extended": "à compléter"
     }
   },
@@ -21481,8 +21499,8 @@
       "changements": 32
     },
     "score_E2_brut → score_E21": {
-      "projets_compares": 30,
-      "changements": 27
+      "projets_compares": 31,
+      "changements": 28
     }
   },
   "anomalies": [
