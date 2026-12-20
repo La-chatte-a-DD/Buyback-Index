@@ -31,7 +31,13 @@ class TestNotesE21(unittest.TestCase):
         for ident, (statut, valeur) in attendu.items():
             self.assertEqual(notes[ident]["statut"], statut, ident)
             self.assertEqual(str(n.affiche(notes[ident]["score"])), valeur, ident)
-        for ident, (bas, haut) in {"pump-fun": ("48.4", "56.3"), "render": ("88.5", "94.9")}.items():
+        # Lot 3 (20/12/2026) : rachats gardés sans burn dans la période, et Extended sans revenus DefiLlama.
+        for ident in ("derive", "spark", "layerzero"):
+            self.assertEqual((notes[ident]["statut"], notes[ident]["score"]), ("rachats_gardes", None), ident)
+            self.assertIsNotNone(notes[ident]["garde"], ident)
+        self.assertEqual((notes["extended"]["statut"], notes["extended"]["motif"]), ("hors_notation", "revenus"))
+        for ident, (bas, haut) in {"pump-fun": ("48.4", "56.3"), "render": ("88.5", "94.9"),
+                                   "collector-crypt": ("0.1", "0.4")}.items():
             self.assertEqual(notes[ident]["statut"], "hors_notation", ident)
             self.assertIsNone(notes[ident]["score"])
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], [bas, haut], ident)

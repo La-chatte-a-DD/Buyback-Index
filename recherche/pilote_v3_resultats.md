@@ -415,11 +415,14 @@ Circulation CoinGecko (2025-12-18) — 857 332 546.1 → 1 063 275 552.6 · Dilu
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| derive | 365 | 4 798 890.7 | 3 709 299.9 | 1 943 461.0 | 77.3% | 52.4% | 1 943 461.0 | 52.4% |
-| derive | 90 | 2 198 632.7 | 1 743 372.9 | 1 038 049.0 | 79.3% | 59.5% | 1 038 049.0 | 59.5% |
-| derive | 30 (actuel) | 901 934.9 | 704 739.3 | 552 375.0 | 78.1% | 78.4% | 552 375.0 | 78.4% |
+| derive | 365 | 4 798 890.7 | 3 709 299.9 | 1 943 461.0 | 77.3% | 52.4% | 0.0 | 0.0% |
+| derive | 90 | 2 198 632.7 | 1 743 372.9 | 1 038 049.0 | 79.3% | 59.5% | 0.0 | 0.0% |
+| derive | 30 (actuel) | 901 934.9 | 704 739.3 | 552 375.0 | 78.1% | 78.4% | 0.0 | 0.0% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2025-12-16 au fin de la fenêtre — 1 943 461.0 $ du 2025-12-16 au 2026-12-15 : DRV rachetés gardés par la trésorerie de la DAO Derive, non brûlés (aucun burn voté ni exécuté) : toute la fenêtre · source : https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/derive.ts
 
 ## LayerZero
 
@@ -427,11 +430,14 @@ Circulation CoinGecko (2025-12-18) — 202 630 728.1 → 655 416 178.3 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| layerzero | 365 | 2 607 762.6 | 2 338 771.0 | 2 338 771.0 | 89.7% | 100.0% | 2 338 771.0 | 100.0% |
-| layerzero | 90 | 1 076 836.0 | 133 690.0 | 133 690.0 | 12.4% | 100.0% | 133 690.0 | 100.0% |
-| layerzero | 30 (actuel) | 367 442.0 | 133 690.0 | 133 690.0 | 36.4% | 100.0% | 133 690.0 | 100.0% |
+| layerzero | 365 | 2 607 762.6 | 2 338 771.0 | 2 338 771.0 | 89.7% | 100.0% | 0.0 | 0.0% |
+| layerzero | 90 | 1 076 836.0 | 133 690.0 | 133 690.0 | 12.4% | 100.0% | 0.0 | 0.0% |
+| layerzero | 30 (actuel) | 367 442.0 | 133 690.0 | 133 690.0 | 36.4% | 100.0% | 0.0 | 0.0% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2025-12-16 au fin de la fenêtre — 2 338 771.0 $ du 2025-12-16 au 2026-12-15 : ZRO rachetés avec les revenus de Stargate gardés sur le multisig OneSig 0x6ac5…d28f (3 signatures sur 5), non brûlés : toute la fenêtre · source : https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f
 
 ## ORE
 
@@ -451,11 +457,14 @@ Circulation CoinGecko (2025-12-18) — 2 125 494 198.4 → 3 586 198 856.4 · Di
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| spark | 365 | 171 676 543.0 | 6 443 799.0 | 4 522 459.0 | 3.8% | 70.2% | 4 522 459.0 | 70.2% |
-| spark | 90 | 55 039 095.0 | 2 818 215.0 | 1 157 305.0 | 5.1% | 41.1% | 1 157 305.0 | 41.1% |
-| spark | 30 (actuel) | 15 880 759.0 | 919 338.0 | 250 900.0 | 5.8% | 27.3% | 250 900.0 | 27.3% |
+| spark | 365 | 171 676 543.0 | 6 443 799.0 | 4 522 459.0 | 3.8% | 70.2% | 0.0 | 0.0% |
+| spark | 90 | 55 039 095.0 | 2 818 215.0 | 1 157 305.0 | 5.1% | 41.1% | 0.0 | 0.0% |
+| spark | 30 (actuel) | 15 880 759.0 | 919 338.0 | 250 900.0 | 5.8% | 27.3% | 0.0 | 0.0% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2026-03-04 au fin de la fenêtre — 4 522 459.0 $ du 2026-03-04 au 2026-12-15 : SPK rachetés renvoyés au SubProxy de Spark et gardés en réserve (SAEP-06) ; burn proposé par SAEP-27, exécution pas avant le 21/12/2026, après la fenêtre · source : https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4
 
 ## Meteora
 
@@ -494,11 +503,14 @@ Circulation CoinGecko (2025-12-18) — 245 734 397.7 → 896 453 567.5 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| collector-crypt | 365 | 110 990 242.0 | 110 990 242.0 | 634 870.0 | 100.0% | 0.6% | 634 870.0 | 0.6% |
-| collector-crypt | 90 | 36 742 488.0 | 36 742 488.0 | 634 870.0 | 100.0% | 1.7% | 634 870.0 | 1.7% |
-| collector-crypt | 30 (actuel) | 7 431 521.0 | 7 431 521.0 | 180 394.0 | 100.0% | 2.4% | 180 394.0 | 2.4% |
+| collector-crypt | 365 | 110 990 242.0 | 110 990 242.0 | 634 870.0 | 100.0% | 0.6% | 554 531.0 | 0.5% |
+| collector-crypt | 90 | 36 742 488.0 | 36 742 488.0 | 634 870.0 | 100.0% | 1.7% | 554 531.0 | 1.5% |
+| collector-crypt | 30 (actuel) | 7 431 521.0 | 7 431 521.0 | 180 394.0 | 100.0% | 2.4% | 100 055.0 | 1.3% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2026-12-02 au fin de la fenêtre — 80 339.0 $ du 2026-12-02 au 2026-12-15 : CARDS rachetés par le nouveau robot de rachat depuis le 02/12/2026, pas encore brûlés (dernier burn le 04/12/2026) · source : https://solscan.io/account/ECASD6kih8qMvZS9D75SUUEUcj2zsosTYcFrN4WPUc87
 
 ## Lido
 
@@ -539,37 +551,37 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 12 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
 | Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 10 |
-| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 25 |
-| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 25 |
-| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 19 |
+| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 22 |
+| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 22 |
+| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 16 |
 | SUN | 64.0 | 13 | 23.8 | 28 | à compléter | à compléter |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 8 | 87.4 | 5 |
-| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 25 |
+| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 22 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 20 |
-| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 17 |
+| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 17 |
+| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 15 |
 | Geodnet | 57.0 | 21 | 46.6 | 20 | 46.6 | 13 |
-| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 25 |
-| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 16 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 23 |
-| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 25 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 25 |
+| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 22 |
+| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 14 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 20 |
+| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 22 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 22 |
 | edgeX | 53.0 | 26 | 49.1 | 18 | 49.1 | 11 |
 | Venice | 52.0 | 28 | 85.0 | 10 | à compléter | à compléter |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 3.9 | 21 |
-| Derive | 51.0 | 29 | 42.2 | 21 | 42.2 | 14 |
-| LayerZero | 51.0 | 29 | 30.9 | 26 | 30.9 | 18 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 3.9 | 18 |
+| Derive | 51.0 | 29 | 42.2 | 21 | 0.0 | 22 |
+| LayerZero | 51.0 | 29 | 30.9 | 26 | 0.0 | 22 |
 | ORE | 50.0 | 32 | 77.5 | 11 | 77.5 | 7 |
-| Spark | 49.0 | 33 | 41.6 | 22 | 41.6 | 15 |
-| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 22 |
-| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 25 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.2 | 24 |
-| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 25 |
+| Spark | 49.0 | 33 | 41.6 | 22 | 0.0 | 22 |
+| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 19 |
+| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 22 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.1 | 21 |
+| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 22 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 28 (sur 31 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 27 (sur 31 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 

@@ -1,7 +1,7 @@
 {
   "grille": "E2.1",
   "publie": false,
-  "maj": "2026-12-18",
+  "maj": "2026-12-20",
   "date_debut": "2025-12-16",
   "date_fin": "2026-12-15",
   "notes": {
@@ -1235,6 +1235,62 @@
         }
       ],
       "verifie_le": "2026-12-18"
+    },
+    "extended": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "DefiLlama ne suit pas les revenus d'Extended : la part reversée ne peut pas être calculée. Les montants de rachat ci-dessus sont ceux annoncés, non vérifiés on-chain ici.",
+        "en": "DefiLlama does not track Extended's revenue: the share returned cannot be calculated. The buyback amounts above are as announced, not verified on-chain here."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Le token XTEN d'Extended (plateforme de contrats perpétuels) est sur le marché depuis fin novembre 2026. Son émetteur, Extended Ecosystem Limited, a acheté 10 M XTEN du 30/11 au 09/12/2026 (1 247 438 $) pour occuper des places de validateur, puis a lancé un programme de rachat d'environ 6,25 M$ dont tous les XTEN doivent être brûlés : 2 476 921 XTEN achetés du 09 au 14/12/2026 pour 362 095 $, d'après le compte officiel d'Extended. Séparément, la branche logicielle de Circle s'est engagée à acheter 7,5 M$ de XTEN sur deux ans, avec une période de blocage : ce sont les achats d'un partenaire, pas des revenus du protocole.",
+        "en": "Extended's XTEN token (a perpetual futures platform) has been on the market since late November 2026. Its issuer, Extended Ecosystem Limited, bought 10M XTEN from 30 Nov to 9 Dec 2026 ($1,247,438) to fill validator seats, then launched a buyback program of about $6.25M in which all XTEN are to be burned: 2,476,921 XTEN bought from 9 to 14 Dec 2026 for $362,095, according to Extended's official account. Separately, Circle's software arm committed to buy $7.5M of XTEN over two years, with a lockup period: these are purchases by a partner, not protocol revenue."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/extended-2"
+        },
+        {
+          "label": {
+            "fr": "Crypto Briefing : programme de rachat et burn de XTEN (6,25 M$) et achat de 10 M XTEN pour les validateurs",
+            "en": "Crypto Briefing: XTEN buyback-and-burn program ($6.25M) and purchase of 10M XTEN for validators"
+          },
+          "url": "https://cryptobriefing.com/extended-xten-buyback-burn-budget"
+        },
+        {
+          "label": {
+            "fr": "Coin Gabbar : bilan des rachats du 09 au 14/12/2026 publié par Extended",
+            "en": "Coin Gabbar: buyback update for 9–14 Dec 2026 published by Extended"
+          },
+          "url": "https://www.coingabbar.com/en/extended-xten-buyback-update"
+        },
+        {
+          "label": {
+            "fr": "The Defiant : Circle s'engage à acheter 7,5 M$ de XTEN sur deux ans",
+            "en": "The Defiant: Circle commits to buy $7.5M of XTEN over two years"
+          },
+          "url": "https://thedefiant.io/news/tokens/circle-commits-7-5-million-to-buy-extended-s-xten-on-the-open-market"
+        }
+      ],
+      "verifie_le": "2026-12-20"
     },
     "uniswap": {
       "statut": "en_verification",
@@ -2857,6 +2913,161 @@
       ],
       "verifie_le": "2026-12-17"
     },
+    "derive": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.8063126665315048,
+      "revenus_usd": {
+        "365j": 3709299.9099999997,
+        "90j": 1743372.91,
+        "30j": 704739.27
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 1943461.0,
+      "garde_usd": 1943461.0,
+      "raison_exclusion": {
+        "fr": "Tous les DRV rachetés pendant la période sont gardés par la trésorerie de la DAO Derive, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All DRV bought back during the period are kept by the Derive DAO treasury, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Une part des frais de Derive (25 %, puis 35 % d'après la documentation officielle) rachète des DRV chaque semaine. Ces DRV renforcent la trésorerie de la DAO Derive : ils sont gardés, ni brûlés ni distribués. Une proposition de burn des rachats (septembre 2025) n'a été ni votée ni exécutée.",
+        "en": "A share of Derive's fees (25%, then 35% according to the official docs) buys back DRV every week. These DRV add to the Derive DAO treasury: they are kept, neither burned nor distributed. A proposal to burn the buybacks (September 2025) was neither voted on nor executed."
+      },
+      "garde": [
+        {
+          "adresse": "0x87327f19d857ae3530169acEa0EDd4ab1064229E",
+          "chaine": "Derive Chain et Ethereum",
+          "lien": "https://etherscan.io/address/0x87327f19d857ae3530169acEa0EDd4ab1064229E",
+          "contrat": {
+            "fr": "Portefeuille de rachat de Derive d'après le code de DefiLlama. Sur Ethereum, c'est une adresse ordinaire (aucun code), qui a envoyé 158 transactions et ne détenait aucun DRV le 20/12/2026 : les DRV achetés sont sur Derive Chain, que nous n'avons pas pu lire.",
+            "en": "Derive's buyback wallet according to DefiLlama's code. On Ethereum it is an ordinary address (no code), which has sent 158 transactions and held no DRV on 20 Dec 2026: the DRV bought are on Derive Chain, which we could not read."
+          },
+          "qui_peut_retirer": {
+            "fr": "Une seule clé contrôle l'adresse de rachat (adresse ordinaire). D'après DefiLlama, les DRV rachetés sont gardés par la trésorerie de la DAO Derive ; l'adresse exacte de cette trésorerie et ses signataires ne sont pas publiés dans les sources consultées.",
+            "en": "A single key controls the buyback address (ordinary address). According to DefiLlama, the DRV bought back are held by the Derive DAO treasury; the exact address of this treasury and its signers are not published in the sources consulted."
+          },
+          "delai": {
+            "fr": "Aucun inscrit.",
+            "en": "None recorded."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-20",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : portefeuille de rachat de Derive",
+                "en": "Etherscan: Derive buyback wallet"
+              },
+              "url": "https://etherscan.io/address/0x87327f19d857ae3530169acEa0EDd4ab1064229E"
+            },
+            {
+              "label": {
+                "fr": "Code de DefiLlama : rachats de DRV (portefeuille de rachat, DRV gardés par la trésorerie de la DAO)",
+                "en": "DefiLlama code: DRV buybacks (buyback wallet, DRV held by the DAO treasury)"
+              },
+              "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/derive.ts"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 857332546.0753539,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 1063275552.600854,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 857 M → 1 063 M DRV, avec deux marches (+146 M le 13/03, +62 M le 30/10/2026) qu'aucune source officielle n'explique. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko: 857M → 1,063M DRV, with two steps (+146M on 13 Mar, +62M on 30 Oct 2026) that no official source explains. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-03-13"
+            ],
+            "variation": 145961184.00104082,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-10-30"
+            ],
+            "variation": 62459269.92287493,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 854855098.6769383,
+          "fin_sans_baisses": 1063275552.600854,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/derive"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/derive"
+        },
+        {
+          "label": {
+            "fr": "Documentation Derive : token DRV (rachats)",
+            "en": "Derive docs: DRV token (buybacks)"
+          },
+          "url": "https://docs.derive.xyz/docs/drv"
+        },
+        {
+          "label": {
+            "fr": "Forum Derive : proposition de burn des rachats (non votée)",
+            "en": "Derive forum: proposal to burn buybacks (not voted)"
+          },
+          "url": "https://forums.derive.xyz/t/dip-burn-policy-for-existing-and-future-drv-buybacks/304"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : rachats de DRV (portefeuille de rachat, DRV gardés par la trésorerie de la DAO)",
+            "en": "DefiLlama code: DRV buybacks (buyback wallet, DRV held by the DAO treasury)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/derive.ts"
+        }
+      ],
+      "verifie_le": "2026-12-20"
+    },
     "debridge": {
       "statut": "rachats_gardes",
       "motif": null,
@@ -3233,6 +3444,367 @@
       ],
       "verifie_le": "2026-12-15"
     },
+    "spark": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.5926872110404584,
+      "revenus_usd": {
+        "365j": 6443799,
+        "90j": 2818215,
+        "30j": 919338
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 4522459.0,
+      "garde_usd": 4522459.0,
+      "raison_exclusion": {
+        "fr": "Tous les SPK rachetés pendant la période sont gardés dans le SubProxy de Spark, sans burn ni distribution à la fin de la période : ils ne comptent pas dans le score et sont affichés à part. S'ils sont brûlés ensuite, ils compteront à leur date d'achat.",
+        "en": "All SPK bought back during the period are kept in the Spark SubProxy, with no burn or distribution at the end of the period: they do not count in the score and are shown separately. If they are burned later, they will count at their purchase date."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis mars 2026 (plan SAEP-06 voté en novembre 2025, ajusté par SAEP-09), une part de l'excédent de la trésorerie de Spark (le SubProxy) rachète des SPK sur le marché, par un ordre étalé sur 90 jours. Les SPK achetés sont renvoyés au SubProxy et gardés en réserve, ni brûlés ni distribués : 203 814 464 SPK au total d'après la proposition SAEP-27. Cette proposition prévoit de les brûler, puis de distribuer 70 % des rachats suivants aux stakers et d'en brûler 30 % ; exécution au plus tôt le 21/12/2026, après la période. Le 20/12/2026, l'offre totale de SPK (9 991 613 907) montre que ce burn n'a pas eu lieu.",
+        "en": "Since March 2026 (SAEP-06 plan voted in November 2025, adjusted by SAEP-09), part of the surplus of Spark's treasury (the SubProxy) buys back SPK on the market, through an order spread over 90 days. The SPK bought are sent back to the SubProxy and kept in reserve, neither burned nor distributed: 203,814,464 SPK in total according to proposal SAEP-27. That proposal plans to burn them, then to distribute 70% of later buybacks to stakers and burn 30%; execution no earlier than 21 Dec 2026, after the period. On 20 Dec 2026, the total SPK supply (9,991,613,907) shows that this burn has not happened."
+      },
+      "garde": [
+        {
+          "adresse": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+          "contrat": {
+            "fr": "SubProxy de Spark : contrat de trésorerie contrôlé par la gouvernance de Sky. Il détenait 963 896 894 SPK le 20/12/2026, dont les SPK rachetés et l'allocation reçue au lancement.",
+            "en": "Spark SubProxy: treasury contract controlled by Sky governance. It held 963,896,894 SPK on 20 Dec 2026, including the SPK bought back and the allocation received at launch."
+          },
+          "qui_peut_retirer": {
+            "fr": "La gouvernance de Sky : le PauseProxy de Sky (0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB), autorisé sur ce contrat (lu dans le contrat), exécute les « spells » votés par les détenteurs de SKY ; les changements propres à Spark sont d'abord votés par les détenteurs de SPK.",
+            "en": "Sky governance: Sky's PauseProxy (0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB), authorized on this contract (read from the contract), executes the \"spells\" voted by SKY holders; Spark-specific changes are first voted by SPK holders."
+          },
+          "delai": {
+            "fr": "Vote, puis 48 heures avant l'exécution (172 800 secondes, lu dans le contrat de pause de Sky 0xbE286431454714F511008713973d3B053A2d38f3).",
+            "en": "Vote, then 48 hours before execution (172,800 seconds, read from Sky's pause contract 0xbE286431454714F511008713973d3B053A2d38f3)."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-20",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : SubProxy de Spark",
+                "en": "Etherscan: Spark SubProxy"
+              },
+              "url": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4"
+            },
+            {
+              "label": {
+                "fr": "Vote Spark SAEP-06 : SPK rachetés renvoyés au SubProxy et gardés en réserve",
+                "en": "Spark vote SAEP-06: SPK bought back returned to the SubProxy and held in reserve"
+              },
+              "url": "https://gl.app/dao/sparkfi.eth/proposals/0x7a372d3f034aa966c72621d9e6b3762fa04c084e02243fcdaf9dac286a8641d9"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 2125494198.4220483,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 3586198856.3761272,
+        "note": {
+          "fr": "Série CoinGecko inutilisable : elle tombe de 2 379 M à 1,1 M SPK le 16/02/2026, remonte par paliers hebdomadaires d'environ 22 M avec des allers-retours vers 2,5 Md, puis revient à 2 733 M le 26/05/2026 (3 586 M à la fin). Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Unusable CoinGecko series: it falls from 2,379M to 1.1M SPK on 16 Feb 2026, climbs back in weekly steps of about 22M with round trips to 2.5B, then returns to 2,733M on 26 May 2026 (3,586M at the end). No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-22",
+              "2026-01-23"
+            ],
+            "variation": 21340.749609947205,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-16"
+            ],
+            "variation": -2378049582.603262,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-20"
+            ],
+            "variation": 222719.80520820618,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-23"
+            ],
+            "variation": 21691360.44280815,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-02"
+            ],
+            "variation": 21719750.10790825,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-09"
+            ],
+            "variation": 21690606.756168358,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-12",
+              "2026-03-13"
+            ],
+            "variation": 7279.427024841309,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-16"
+            ],
+            "variation": 21692919.495018005,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-23"
+            ],
+            "variation": 21686082.572299957,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-30"
+            ],
+            "variation": 21693192.995035186,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-05"
+            ],
+            "variation": 21694667.566587448,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-07"
+            ],
+            "variation": -26662951.917034164,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-12"
+            ],
+            "variation": 21685761.216466904,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-19"
+            ],
+            "variation": 21748146.579029083,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-21"
+            ],
+            "variation": 8879816.829862565,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-22",
+              "2026-04-23"
+            ],
+            "variation": 15730592.186031342,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-25"
+            ],
+            "variation": 33191471.671352386,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-26"
+            ],
+            "variation": 22335376.172174454,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-03"
+            ],
+            "variation": 21731456.561243057,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-10"
+            ],
+            "variation": 21722670.669298172,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-13"
+            ],
+            "variation": -14687857.37122345,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-17"
+            ],
+            "variation": 21708149.575487137,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-24"
+            ],
+            "variation": 22304848.620666444,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-26"
+            ],
+            "variation": 2399763073.7729807,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-18"
+            ],
+            "variation": 320247268.4481602,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-07-16"
+            ],
+            "variation": -96260690.80258846,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 503030304.1557064,
+          "fin_sans_baisses": 6101859939.070235,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/spark"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/spark-2"
+        },
+        {
+          "label": {
+            "fr": "Vote Spark SAEP-06 (plan de gestion du SubProxy et rachats)",
+            "en": "Spark vote SAEP-06 (SubProxy management plan and buybacks)"
+          },
+          "url": "https://gl.app/dao/sparkfi.eth/proposals/0x7a372d3f034aa966c72621d9e6b3762fa04c084e02243fcdaf9dac286a8641d9"
+        },
+        {
+          "label": {
+            "fr": "Phemex : proposition de burn de 203,8 M SPK (exécution pas avant le 21/12/2026)",
+            "en": "Phemex: proposal to burn 203.8M SPK (execution no earlier than 21 Dec 2026)"
+          },
+          "url": "https://phemex.com/news/article/spark-proposes-burning-2038m-spk-tokens-worth-23m-cuts-supply-by-2-105767"
+        }
+      ],
+      "verifie_le": "2026-12-20"
+    },
     "pendle": {
       "statut": "en_verification",
       "motif": null,
@@ -3329,6 +3901,385 @@
         }
       ],
       "verifie_le": "2026-12-17"
+    },
+    "collector-crypt": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        0.12979862561419822,
+        0.41354383646910364
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0049962139914966576,
+        "90j": 0.015092363913951608,
+        "30j": 0.01346359648314255
+      },
+      "facteur_dilution": 0.274118377757813,
+      "revenus_usd": {
+        "365j": 110990242,
+        "90j": 36742488,
+        "30j": 7431521
+      },
+      "retenu_usd": {
+        "365j": 554531.0,
+        "90j": 554531.0,
+        "30j": 100055.0
+      },
+      "exclu_usd": 80339.0,
+      "garde_usd": 80339.0,
+      "raison_exclusion": {
+        "fr": "Les CARDS achetés par le robot de rachat depuis le 02/12/2026 ne sont pas encore brûlés : ils ne comptent pas dans le score et sont affichés à part. Par prudence, tout le Holders Revenue depuis cette date est exclu, y compris la petite part de frais de liquidité brûlée le 04/12/2026.",
+        "en": "CARDS bought by the buyback bot since 2 Dec 2026 are not burned yet: they do not count in the score and are shown separately. As a precaution, all Holders Revenue since that date is excluded, including the small share of liquidity fees burned on 4 Dec 2026."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Les ventes de packs (gacha) financent des rachats de CARDS sur Raydium par un robot de rachat ; la part en CARDS des frais de liquidité réclamés par la trésorerie s'y ajoute. Ces CARDS sont envoyés sur un compte de burn puis brûlés par lots : 22 485 690 CARDS le 29/08/2026, 3 055 864 le 01/10/2026, 1 981 943 le 03/11/2026 et 1 009 764 le 04/12/2026 (lus on-chain). Ils comptent à leur date d'achat. Dans les données de la période, DefiLlama ne compte ces rachats qu'à partir du 06/10/2026, alors que son code date le premier robot d'avril 2026 : le montant compté est sans doute incomplet. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Pack (gacha) sales fund CARDS buybacks on Raydium by a buyback bot; the CARDS side of liquidity fees claimed by the treasury is added. These CARDS are sent to a burn account then burned in batches: 22,485,690 CARDS on 29 Aug 2026, 3,055,864 on 1 Oct 2026, 1,981,943 on 3 Nov 2026 and 1,009,764 on 4 Dec 2026 (read on-chain). They count at their purchase date. In the period's data, DefiLlama only counts these buybacks from 6 Oct 2026, while its code dates the first bot to April 2026: the amount counted is probably incomplete. Counted: DefiLlama's Holders Revenue."
+      },
+      "garde": [
+        {
+          "adresse": "ECASD6kih8qMvZS9D75SUUEUcj2zsosTYcFrN4WPUc87",
+          "chaine": "Solana",
+          "lien": "https://solscan.io/account/ECASD6kih8qMvZS9D75SUUEUcj2zsosTYcFrN4WPUc87",
+          "contrat": {
+            "fr": "Compte Solana ordinaire (pas un programme) : le robot de rachat qui achète depuis le 02/12/2026 et signe lui-même ses achats.",
+            "en": "Ordinary Solana account (not a program): the buyback bot that has been buying since 2 Dec 2026 and signs its own purchases."
+          },
+          "qui_peut_retirer": {
+            "fr": "Une seule clé (le robot signe ses transactions). Il détenait 901 165 CARDS non brûlés le 20/12/2026. La part en CARDS des frais de liquidité réclamés depuis le dernier burn reste dans la trésorerie 3PnVBrb4wPLFLW38oaYR7dA6HSfKpawxHGESPj5kF1QB, un coffre multisig Squads d'après le code de DefiLlama (seuil non lu).",
+            "en": "A single key (the bot signs its transactions). It held 901,165 unburned CARDS on 20 Dec 2026. The CARDS side of liquidity fees claimed since the last burn stays in the treasury 3PnVBrb4wPLFLW38oaYR7dA6HSfKpawxHGESPj5kF1QB, a Squads multisig vault according to DefiLlama's code (threshold not read)."
+          },
+          "delai": {
+            "fr": "Aucun inscrit.",
+            "en": "None recorded."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-20",
+          "sources": [
+            {
+              "label": {
+                "fr": "Solscan : robot de rachat de Collector Crypt",
+                "en": "Solscan: Collector Crypt buyback bot"
+              },
+              "url": "https://solscan.io/account/ECASD6kih8qMvZS9D75SUUEUcj2zsosTYcFrN4WPUc87"
+            },
+            {
+              "label": {
+                "fr": "Code de DefiLlama : rachats de CARDS (robots de rachat, trésorerie)",
+                "en": "DefiLlama code: CARDS buybacks (buyback bots, treasury)"
+              },
+              "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/collector-crypt/index.ts"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 245734397.6543146,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 896453567.485446,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 246 M → 896 M CARDS, avec deux allers-retours vers 2 000 M (l'offre totale) et une hausse de 525 M le 27/08/2026, qu'aucun calendrier officiel publié n'explique.",
+          "en": "Circulating supply from CoinGecko: 246M → 896M CARDS, with two round trips to 2,000M (the total supply) and a 525M rise on 27 Aug 2026, which no published official schedule explains."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-03-10"
+            ],
+            "variation": 13557845.116949081,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-27",
+              "2026-06-30"
+            ],
+            "variation": -2440792.0584402084,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-07-10",
+              "2026-08-13"
+            ],
+            "variation": 61012668.84411812,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-08-27"
+            ],
+            "variation": 524999983.9482188,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-09-29"
+            ],
+            "variation": -46987486.232908845,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 296883069.57615995,
+          "fin_sans_baisses": 945881845.776795,
+          "score_sans_hausses": 0.41354383646910364,
+          "score_sans_baisses": 0.12979862561419822
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/collector-crypt"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/collector-crypt"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : rachats de CARDS (robots de rachat, trésorerie)",
+            "en": "DefiLlama code: CARDS buybacks (buyback bots, treasury)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/collector-crypt/index.ts"
+        },
+        {
+          "label": {
+            "fr": "Solscan : burn de 1 009 764 CARDS le 04/12/2026",
+            "en": "Solscan: burn of 1,009,764 CARDS on 4 Dec 2026"
+          },
+          "url": "https://solscan.io/tx/qJnv5uMK7FU7TWgYojYDEgGdVd1BYe4ATFWBkphnDgsE9PVZwn9949ECW4yAee1TqFbq4Pbyiy4CwjNpD5sQbsr"
+        },
+        {
+          "label": {
+            "fr": "Solana Compass : burn de 22 485 690 CARDS le 29/08/2026",
+            "en": "Solana Compass: burn of 22,485,690 CARDS on 29 Aug 2026"
+          },
+          "url": "https://solanacompass.com/news/cards-token-marks-one-year-with-225m-token-burn-and-11b-in-raydium-dex-volume"
+        }
+      ],
+      "verifie_le": "2026-12-20"
+    },
+    "layerzero": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.30916345180856414,
+      "revenus_usd": {
+        "365j": 2338771,
+        "90j": 133690,
+        "30j": 133690
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 2338771.0,
+      "garde_usd": 2338771.0,
+      "raison_exclusion": {
+        "fr": "Tous les ZRO rachetés pendant la période restent sur le multisig des rachats, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "All ZRO bought back during the period stay on the buyback multisig, with no burn or distribution: they do not count in the score and are shown separately."
+      },
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Depuis le rachat de Stargate (août 2025), ses revenus, nets des frais de fonctionnement, rachètent des ZRO chaque mois : 50 % jusqu'en mars 2026, 100 % depuis avril 2026 (blog officiel). D'après DefiLlama, ces ZRO arrivent au contrat multisig 0x6ac5…d28f, qui les garde : il en détenait 2 875 566 le 20/12/2026, à peu près les 2,9 M ZRO rachetés annoncés par LayerZero. Aucun burn de ces ZRO n'est annoncé. Le « fee switch » (frais de protocole qui rachèteraient et brûleraient des ZRO) n'est pas actif. Le moteur d'échange ATLAS, lancé début décembre 2026, doit racheter et brûler des ZRO avec une partie de ses frais : non compté par DefiLlama.",
+        "en": "Since Stargate was acquired (August 2025), its revenue, net of operating costs, buys back ZRO every month: 50% until March 2026, 100% since April 2026 (official blog). According to DefiLlama, these ZRO go to the multisig contract 0x6ac5…d28f, which keeps them: it held 2,875,566 on 20 Dec 2026, about the 2.9M ZRO bought back announced by LayerZero. No burn of these ZRO is announced. The \"fee switch\" (protocol fees that would buy back and burn ZRO) is not active. The ATLAS exchange engine, launched in early December 2026, is to buy back and burn ZRO with part of its fees: not counted by DefiLlama."
+      },
+      "garde": [
+        {
+          "adresse": "0x6ac55e733dff03a54251670df0667774e8f7d28f",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f",
+          "contrat": {
+            "fr": "Multisig OneSig (code vérifié sur Etherscan, version 0.0.1) qui reçoit les ZRO rachetés.",
+            "en": "OneSig multisig (code verified on Etherscan, version 0.0.1) that receives the ZRO bought back."
+          },
+          "qui_peut_retirer": {
+            "fr": "3 signatures sur 5 signataires (lu dans le contrat) ; identités des signataires non publiées. Compteur d'opérations exécutées : 3 depuis sa création (lu dans le contrat).",
+            "en": "3 signatures out of 5 signers (read from the contract); signer identities not published. Count of executed operations: 3 since its creation (read from the contract)."
+          },
+          "delai": {
+            "fr": "Aucun inscrit.",
+            "en": "None recorded."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-20",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : multisig des rachats de ZRO",
+                "en": "Etherscan: ZRO buyback multisig"
+              },
+              "url": "https://etherscan.io/address/0x6ac55e733dff03a54251670df0667774e8f7d28f"
+            },
+            {
+              "label": {
+                "fr": "Code de DefiLlama : ZRO reçus par le portefeuille de rachat",
+                "en": "DefiLlama code: ZRO received by the buyback wallet"
+              },
+              "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/layerzero.ts"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 202630728.0675971,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 655416178.3426692,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 203 M → 655 M ZRO, avec des allers-retours (dont 1 000 M, l'offre totale, du 23/01 au 27/03/2026) et des marches qu'aucune source officielle n'explique ; le blog officiel de LayerZero annonce 514 M ZRO débloqués. Sans effet ici : rien n'est compté comme reversé.",
+          "en": "Circulating supply from CoinGecko: 203M → 655M ZRO, with round trips (including 1,000M, the total supply, from 23 Jan to 27 Mar 2026) and steps that no official source explains; LayerZero's official blog reports 514M ZRO unlocked. No effect here: nothing is counted as returned."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-02",
+              "2026-01-10"
+            ],
+            "variation": 0.002869933843612671,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-01-23",
+              "2026-03-28"
+            ],
+            "variation": 49702624.52713001,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-18"
+            ],
+            "variation": -36230181.70846036,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-29"
+            ],
+            "variation": 137211855.0,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-10-06"
+            ],
+            "variation": 45747762.684928775,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-12-08"
+            ],
+            "variation": 255440050.61454046,
+            "explique": false,
+            "texte": {
+              "fr": "Hausse ou baisse non expliquée par une source officielle. Sans effet sur la note.",
+              "en": "Rise or fall not explained by an official source. No effect on the score."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 167313885.51320004,
+          "fin_sans_baisses": 691646360.0511296,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/layerzero"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/layerzero"
+        },
+        {
+          "label": {
+            "fr": "Blog LayerZero : le token ZRO (rachats avec les revenus de Stargate)",
+            "en": "LayerZero blog: the ZRO token (buybacks with Stargate revenue)"
+          },
+          "url": "https://layerzero.network/blog/the-zro-token"
+        },
+        {
+          "label": {
+            "fr": "Blog LayerZero : ATLAS et rachat-burn de ZRO",
+            "en": "LayerZero blog: ATLAS and ZRO buyback-and-burn"
+          },
+          "url": "https://layerzero.network/blog/reintroducing-zro"
+        }
+      ],
+      "verifie_le": "2026-12-20"
     },
     "kinetiq": {
       "statut": "hors_notation",
