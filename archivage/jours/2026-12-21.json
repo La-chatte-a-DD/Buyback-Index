@@ -1,0 +1,2650 @@
+{
+  "date": "2026-12-21",
+  "fiches": [
+    {
+      "id": "hyperliquid",
+      "gecko_id": "hyperliquid",
+      "chaine": "hyperliquid",
+      "contrat": "0x0d01dc56dcaaca66ad901c959b4011ec",
+      "lecteur": "hyperliquid",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "235293584.54436338",
+        "total": "948102709.9392626",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "tokenDetails": {
+        "heure": "2026-12-21T00:32:32.237592+00:00",
+        "url": "https://api.hyperliquid.xyz/info",
+        "valeur": {
+          "name": "HYPE",
+          "maxSupply": "1000000000.0",
+          "totalSupply": "998535591.1695588827",
+          "circulatingSupply": "300473573.4268780947",
+          "szDecimals": "2",
+          "weiDecimals": "8",
+          "midPx": "66.9125",
+          "markPx": "66.913",
+          "prevDayPx": "66.724",
+          "deployer": null,
+          "deployGas": "0.0",
+          "deployTime": "2024-11-29T06:45:52.532",
+          "seededUsdc": "0.0",
+          "nonCirculatingUserBalances": [
+            [
+              "0x43e9abea1910387c4292bca4b94de81462f8a251",
+              "238672148.1303123534"
+            ],
+            [
+              "0xfefefefefefefefefefefefefefefefefefefefe",
+              "50436396.8047392294"
+            ],
+            [
+              "0x0000000000000000000000000000000000000000",
+              "1673.78676325"
+            ],
+            [
+              "0x000000000000000000000000000000000000dead",
+              "3.05577518"
+            ]
+          ],
+          "futureEmissions": "408951795.965090692"
+        }
+      }
+    },
+    {
+      "id": "pump-fun",
+      "gecko_id": "pump-fun",
+      "chaine": "solana",
+      "contrat": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "348087506890.07117",
+        "total": "815938850751.7129",
+        "max": "1000000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:32:33.088304+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "815926636086397753",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:39:45.012310+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "7AN6avKCJPMkXkW8kPwMuHmaWvJeHH69e8rKpLf9rdfk",
+            "amount_liste": "229261858182103959",
+            "owner": "Cfq1ts1iFr1eUWWBm8eFxUzm5R3YA3UvMZznwiShbgZt",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "229261858182103959",
+            "decimals": 6
+          },
+          {
+            "address": "5Sbgq5EJP7JQDkZQ22cSwWQXFofwsJiuygkPXraDthwf",
+            "amount_liste": "80000000010000236",
+            "owner": "8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "80000000010000236",
+            "decimals": 6
+          },
+          {
+            "address": "GGNKqK95ZFFyKem9Gqx7uvc7De4cBTjxYMJYssHWVaAM",
+            "amount_liste": "35000000010000254",
+            "owner": "9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "35000000010000254",
+            "decimals": 6
+          },
+          {
+            "address": "FapAcxVZBeeyQYMH5uyFmWM8i9HKvAfPqYAe2yYmAQao",
+            "amount_liste": "25000000010023050",
+            "owner": "BBvQteuawKB2UtExfevL8HYLjWWsgmWXsp922vFbvCfT",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "25000000010023050",
+            "decimals": 6
+          },
+          {
+            "address": "HXVBCbgfPaUaQguWtdxQ3MSDF61oW22P1F7gKceWcZYv",
+            "amount_liste": "25000000010000234",
+            "owner": "GTeSSwovPiVirpvWJpThUWiLDSLsuApmJw621Yom3MhB",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "25000000010000234",
+            "decimals": 6
+          },
+          {
+            "address": "3q1s1v1Ka1jMdcLPHhudzbYSiHvDoYDSnnJVgbsd2D1q",
+            "amount_liste": "24000000010000267",
+            "owner": "AvqFxKNrYZNvxsj2oWhLW8det68HzCXBqswshoD2TdT6",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "24000000010000267",
+            "decimals": 6
+          },
+          {
+            "address": "aBL2UafVZeTDHBa5Y74z2dpBSUMHckkBEhuQLzxda7s",
+            "amount_liste": "19999964285333336",
+            "owner": "85WTujfJ9meJq5hfjAeb5gftj7n8Q7QTsZJbRqMD5ERS",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "19999964285333336",
+            "decimals": 6
+          },
+          {
+            "address": "29dkQLrrJY6FS464bSVFoCogiNADvZRsBUCTvvNmeRBY",
+            "amount_liste": "19131083343250258",
+            "owner": "8UHpWBnhYNeAQURWjAABp8vSrzfYa69o7sfi65vYLC42",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "19131083343250258",
+            "decimals": 6
+          },
+          {
+            "address": "AxdaGT5QdFJzcwh7GcxhSbdpKJmpH9dw1LvmM6A8cQv8",
+            "amount_liste": "15625000010000265",
+            "owner": "GhFaBi8sy3M5mgG97YguQ6J3f7XH4JwV5CoW8MbzRgAU",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "15625000010000265",
+            "decimals": 6
+          },
+          {
+            "address": "HKmnRgxMUHwpHqzVKPzF5SyrerioM2tYnBnSFDb7iESV",
+            "amount_liste": "15333305952000000",
+            "owner": "96HiV4cGWTJNCjGVff3RTHgPXmpYz7MSrGTAmxNKVWM9",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "15333305952000000",
+            "decimals": 6
+          },
+          {
+            "address": "A3NHkq47aEWwcGbkknGrF5ZbgU84riDRiJWd8Vu6RcT2",
+            "amount_liste": "13000000000000001",
+            "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "13000000000000001",
+            "decimals": 6
+          },
+          {
+            "address": "F6yfKLkvZJQdJDrJ1EMpbV7cGjCc9DjLDYH3bMPqjwCL",
+            "amount_liste": "12383119024704368",
+            "owner": "ESRc4ce6jpyRyvGJ9Gjgtmwc7wEtR1ZPaQPnh9kWZM67",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "12383119024704368",
+            "decimals": 6
+          },
+          {
+            "address": "A474GPKH2fYYWMpJrv4ZsTw2AsRa2UkyMv6MvDW14GG7",
+            "amount_liste": "11333313096000000",
+            "owner": "ERRGqu3dh6zYBg7MNAHKL33TyVb7efMmaKxnmdukdNYa",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "11333313096000000",
+            "decimals": 6
+          },
+          {
+            "address": "3DW5KNgf12fXqXj5EvWb7TudAptgpLN9ao85eUpTd4n8",
+            "amount_liste": "9521810034877516",
+            "owner": "FCgSWpNqaTvYydABHVCBxs7MRpgPBemhVDEYUcudj3Zv",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "9521810034877516",
+            "decimals": 6
+          },
+          {
+            "address": "8m9THAPeXtJ7e1YJ43Dw4z4pHE9872o9WStgWoSQs2Ds",
+            "amount_liste": "8800000010000236",
+            "owner": "9UcygiamY92yGntGkUkBKi4SdApxkBMZd9QSo6wMC2dN",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "8800000010000236",
+            "decimals": 6
+          },
+          {
+            "address": "2REsgfTk2axj41wKXnXWmmwUga28V5o7U9rRBhxCfogq",
+            "amount_liste": "7868379420933628",
+            "owner": "9SLPTL41SPsYkgdsMzdfJsxymEANKr5bYoBsQzJyKpKS",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "7868379420933628",
+            "decimals": 6
+          },
+          {
+            "address": "6fgGy2xPFrDuAdF5bzwizGoFVtmvvyPm9fM1MryS2pXY",
+            "amount_liste": "7238875450977589",
+            "owner": "4GZwzZgqSwwTTRVgBoxTDeH3EwDye84dCPb9fALAZFjF",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "7238875450977589",
+            "decimals": 6
+          },
+          {
+            "address": "RBcsEReENkvy5BAiwV9pL2u4NetJNfwtkD2mzzjbkJ9",
+            "amount_liste": "5480748240277456",
+            "owner": "GsM3emTijQshDHrWRRhSQhqG1zYC9BNnAuah7ZPEu6ya",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "5480748240277456",
+            "decimals": 6
+          },
+          {
+            "address": "EdUmBifA2Bm3YLrfiNuL295J2FHKTbujnJ6FzfDnEVxY",
+            "amount_liste": "5312409100909092",
+            "owner": "4sYGAxDy11dCiS3cBdWBH7ztY8H7D951mVMV5poyZTMc",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "5312409100909092",
+            "decimals": 6
+          },
+          {
+            "address": "6EgYBPdBUQqPf4wRbnmh8rKo4VaGt5C6JXnFnYLx1gjN",
+            "amount_liste": "5157822952838941",
+            "owner": "2APnhZKqfBUmCAqnZnfGomQLz1stWDq9UotjFPD6ZXsP",
+            "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+            "amount": "5157822952838941",
+            "decimals": 6
+          }
+        ],
+        "second_tour": true
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:39:51.146048+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "lighter",
+      "gecko_id": "lighter",
+      "chaine": "ethereum",
+      "contrat": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "250000000.0",
+        "total": "981909280.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:33:52.506657+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:33:52.636152+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:33:52.745128+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "jupiter",
+      "gecko_id": "jupiter-exchange-solana",
+      "chaine": "solana",
+      "contrat": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "3319369204.37",
+        "total": "6861485402.523031",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:33:52.849070+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "6861485315312067",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:33:53.983210+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "6G4XDSge4txj5tBkA5gZqefXXE3BRxqA37Yb1pmrHv6N",
+            "amount_liste": "1700000000108880",
+            "owner": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "1700000000108880",
+            "decimals": 6
+          },
+          {
+            "address": "26ddLrqXDext6caX1gRxARePN4kzajyGiAUz9JmzmTGQ",
+            "amount_liste": "1682700001583080",
+            "owner": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "1682700001583080",
+            "decimals": 6
+          },
+          {
+            "address": "DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T",
+            "amount_liste": "204242432527430",
+            "owner": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "204242432527430",
+            "decimals": 6
+          },
+          {
+            "address": "K6U4dQ8jANMEqQQycXYiDcf3172NGefpQBzdDbavQbA",
+            "amount_liste": "173404950752821",
+            "owner": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "173404950752821",
+            "decimals": 6
+          },
+          {
+            "address": "79S8nKFYLog9dD8sQaYPnxKFda8sEPJwuhXNwng8zhdX",
+            "amount_liste": "159890361000000",
+            "owner": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "159890361000000",
+            "decimals": 6
+          },
+          {
+            "address": "64cmXBSdHeBQ4zK9yVXtVuLMcVUwGg3fvG7fooSqHwmk",
+            "amount_liste": "130282971024728",
+            "owner": "Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "130282971024728",
+            "decimals": 6
+          },
+          {
+            "address": "7bEL9XkPGNg7a3oSiUERKsZtFoJMqKh6VhGDCmMCPqdg",
+            "amount_liste": "126376933041118",
+            "owner": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "126376933041118",
+            "decimals": 6
+          },
+          {
+            "address": "DWVtxR7oo3uTiuM3o1cCxTJ5wM8Wnjvu1apwMkQhdedY",
+            "amount_liste": "103869516852063",
+            "owner": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "103869516852063",
+            "decimals": 6
+          },
+          {
+            "address": "HG6XGeAwBueqMbubLbMMWRCfhC1wKjDJmQiJjjFdTJDc",
+            "amount_liste": "94414767978779",
+            "owner": "6wsjaQTidXNqmPDw4st2yMtFmTk7yyBEox5SydFQeJe7",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "94414767978779",
+            "decimals": 6
+          },
+          {
+            "address": "7HbXjqp4BWCcRPh61ZdESdCfvQtyg7aQu7KKaGAChxX6",
+            "amount_liste": "67300002000000",
+            "owner": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "67300002000000",
+            "decimals": 6
+          },
+          {
+            "address": "ASehmX2sjG1Qz7MQyLJu8wBoV2Xx8cCV3uU8VbBDGQJQ",
+            "amount_liste": "65394926238132",
+            "owner": "27b4PRN7K37rpTywq65t29rjuNfQkYpxZUjkbtHc5VvZ",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "65394926238132",
+            "decimals": 6
+          },
+          {
+            "address": "GDijXRGfd1jhk5GkRPp1TDnEH2FfHURSRZeB5um3pUWk",
+            "amount_liste": "60000000000000",
+            "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "60000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "2WVJ4nSZtLZH4ov8M1XSTTKxVygYhRLtWo2uzZf6WChq",
+            "amount_liste": "50006300220298",
+            "owner": "DRAuGJnQXKiViJpGV6SEReLd4bYaR1c9swqnF9cKvZzn",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "50006300220298",
+            "decimals": 6
+          },
+          {
+            "address": "DfwpZe8oKWFFNEJJtmPMo53Y8TxFUUV78ua9USpofYZ8",
+            "amount_liste": "50000000005559",
+            "owner": "GM3sDVg4B3WavAzcVtwgjPMwCmCcrUHRVEPzsTZ6JkDx",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "50000000005559",
+            "decimals": 6
+          },
+          {
+            "address": "5geWWjsZ3kEP4rg8MAqKE94o4jKT6e8aQn6dF43ku3W5",
+            "amount_liste": "46477004253388",
+            "owner": "BN5sEedysJxragPcFoR5UDXSiA7oZLe2FPbo7tZ2MZCG",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "46477004253388",
+            "decimals": 6
+          },
+          {
+            "address": "DKKF4uAjQejgU2p9zdpUhAVvhjxVSZR6UU1zVR7Ab3H",
+            "amount_liste": "42615953981356",
+            "owner": "9K1SJYStwyA7kV2j5gZvqhtSujEhRr5WvES6JRgMyYUY",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "42615953981356",
+            "decimals": 6
+          },
+          {
+            "address": "4cWF7rZMtcFtuXhNp8BWtVXZgpnPmKag1zhS7afb6eHM",
+            "amount_liste": "33055033704395",
+            "owner": "DNLT3f7qw38rtq8toB4N8wXNTyMat3qjwosfPjsEBfNx",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "33055033704395",
+            "decimals": 6
+          },
+          {
+            "address": "ApjK7HXwfnvEse5EfYopRnGnonsa55W4vSzCrT2FEj1t",
+            "amount_liste": "32441734306936",
+            "owner": "DxqXs26CLNiFd7Dm2WG7J28RPmbrzRXYfM5tfb84dkkx",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "32441734306936",
+            "decimals": 6
+          },
+          {
+            "address": "9NRsfzqyQ2NBx81KPimEAJWpfaLgP2jz6Up7EAoufsdi",
+            "amount_liste": "31471589283002",
+            "owner": "HmU2GUjRjWxFJ7PLZWC4ULKco5qN4NCUhx6hsRo6WgG3",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "31471589283002",
+            "decimals": 6
+          },
+          {
+            "address": "BaMkcyGYuEuwsh3e7v583hP9RgL1o7TLd7TbALyq6nB1",
+            "amount_liste": "31471588870000",
+            "owner": "5JA6jjjTKSEMDUKRcNgVmVtn7QcpWWkL7svTNVjgksEq",
+            "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "amount": "31471588870000",
+            "decimals": 6
+          }
+        ]
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:34:00.122631+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "aave",
+      "gecko_id": "aave",
+      "chaine": "ethereum",
+      "contrat": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "15446853.7960684",
+        "total": "16000000.0",
+        "max": "16000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:01.207302+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:01.311817+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "16000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:01.427802+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "gmx",
+      "gecko_id": "gmx",
+      "chaine": "arbitrum-one",
+      "contrat": "0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "10754002.544083871",
+        "total": "10754002.544083871",
+        "max": "13250000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:01.543372+00:00",
+        "url": "https://arbitrum-rpc.publicnode.com",
+        "valeur": "0xa4b1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:01.695657+00:00",
+        "url": "https://arbitrum-rpc.publicnode.com",
+        "valeur": "10985596280516719390000001"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:01.809996+00:00",
+        "url": "https://arbitrum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "sky",
+      "gecko_id": "sky",
+      "chaine": "ethereum",
+      "contrat": "0x56072c95faa701256059aa122697b133aded9279",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "23233434084.91458",
+        "total": "23444661704.60597",
+        "max": "23462665147.3",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:01.935645+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:02.041892+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "23444661704605966560979671451"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:02.168297+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "ore",
+      "gecko_id": "ore",
+      "chaine": "solana",
+      "contrat": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "533322.1565717902",
+        "total": "533360.2422405771",
+        "max": "3000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:34:02.280289+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "53338096651689876",
+        "decimals": 11
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:34:03.398481+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "GwZS8yBuPPkPgY4uh7eEhHN5EEdpkf7EBZ1za6nuP3wF",
+            "amount_liste": "14826772008670592",
+            "owner": "45db2FSR4mcXdSVVZbKbwojU6uYDpMyhpEi7cC8nHaWG",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "14826772008670592",
+            "decimals": 11
+          },
+          {
+            "address": "GuAsZMNfo4eTZaxagWxT3Qjpkj7iyy9Jdaj985s5FUJD",
+            "amount_liste": "5362820809806118",
+            "owner": "4apcWHDc5RF2mpu4MDj6aRQ91aH5rZqbmJviBc75jwi8",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "5362820809806118",
+            "decimals": 11
+          },
+          {
+            "address": "FqGqUmY6uE2qHu78fnCxFEtrhATBttsARtgN1KAqm7QZ",
+            "amount_liste": "1960066736609558",
+            "owner": "3PAmRELCfubiD7rJcH2yr5wnGjtUvC59hEyaiuXfkevS",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "1960066736609558",
+            "decimals": 11
+          },
+          {
+            "address": "EEKnx2hSvFYRpph2nDzk5CrToZAdn2v1mPNefYRw5qAu",
+            "amount_liste": "1788409992472570",
+            "owner": "BBDdnGyGzq8yyQcoTi4NkzBJTsXLapAYHVddUYuEE2wn",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "1788409992472570",
+            "decimals": 11
+          },
+          {
+            "address": "HQndSaved377T62cvg2SJ4odXCECuJn1swJybDvRP5TK",
+            "amount_liste": "1295847848173762",
+            "owner": "C2wKEqB6EsEStJ62GippJbCWCGDaLWL9eqZJKec49RSX",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "1295847848173762",
+            "decimals": 11
+          },
+          {
+            "address": "3LrjFWFiyYm4YZp2ToHjYSt7CnhySwV11Y11S6H8g5LJ",
+            "amount_liste": "1239559009527157",
+            "owner": "F1dcxF7vYjGGew4RyR7wPTY1wTX84dWg1Mgrjk2sDZTX",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "1239559009527157",
+            "decimals": 11
+          },
+          {
+            "address": "5k57pwXC2uPLqNdVoKstvWTsqnRAM3JdvKWzs6yUoLCM",
+            "amount_liste": "992273119756185",
+            "owner": "BuxXKSkZfrLhUVwqZMFizPUdyFfzYz49zh4wqGtvtNUX",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "992273119756185",
+            "decimals": 11
+          },
+          {
+            "address": "BHnZihpszx6e9rmN2ZQkABBUhwQ1AFYUUpjY6yrVzz3h",
+            "amount_liste": "767062789038789",
+            "owner": "F3ajpARUkbMnYsrbAmgnsjyp991DVbGYRzfaVXy1Dfvu",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "767062789038789",
+            "decimals": 11
+          },
+          {
+            "address": "A7A165Tufu2fSjr3ctZjMP7juJ6gBZo6QmdvUETAqDJA",
+            "amount_liste": "700000000510304",
+            "owner": "Ai5QTW4sjJaCJEFC2QR1mvtnpKFj4rJgatrAfZT3dNYF",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "700000000510304",
+            "decimals": 11
+          },
+          {
+            "address": "4aW69amEihtcL8Di8kEqCvq7YJWgj5XBxYh653QfhXMp",
+            "amount_liste": "700000000333232",
+            "owner": "AbLyJrzSvLoWDtudGJdRC4hcK5HQd4VSyRC9rttmVWdZ",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "700000000333232",
+            "decimals": 11
+          },
+          {
+            "address": "G3FqthLWpq2iyGtAh3KPr3tN81VcBzW5DkivvSRGFBcD",
+            "amount_liste": "682676453950814",
+            "owner": "H1rHqMztzk1hsvpXybQbhW6r8xsNgxMKpRvjbiZhsKFg",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "682676453950814",
+            "decimals": 11
+          },
+          {
+            "address": "FmcETsiEGmDh5LASRWMs2wehx5XonjGKk8R3W5UG1rRB",
+            "amount_liste": "611505553426976",
+            "owner": "7soRRbb1M47kbETJAPxhyJWfsLrWxFgN3Q5VRy9U4kn6",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "611505553426976",
+            "decimals": 11
+          },
+          {
+            "address": "2Wwnpm1NUo1VyEp4zt9BoszFgrMM965bZUi7yjU5RDye",
+            "amount_liste": "557543589382098",
+            "owner": "DwSfMq3H6ogDccA6B5r8bLgzWbEPGWhChNGkWBjSatFU",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "557543589382098",
+            "decimals": 11
+          },
+          {
+            "address": "2MnmzLqKxjHHn1E8fFxuqw7Y7a1yL9MrCqjiqG1quD2U",
+            "amount_liste": "524725795887874",
+            "owner": "5okWFFgkF7sVZn7zgonGfgNLtCajb6ErmRTNiEnRFvYy",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "524725795887874",
+            "decimals": 11
+          },
+          {
+            "address": "ECPvnbfMtbuZw6c4EThunLs4L58iF2JcDPBVSexUKZqH",
+            "amount_liste": "461059762070251",
+            "owner": "7XJrYo9FhwYtJBSeM6y4S4ovLZd9tTtQ9BJu4D9AsEFP",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "461059762070251",
+            "decimals": 11
+          },
+          {
+            "address": "BZ3nQw9dQhPoTYh5Hn9wpYHtzQQ2WzL7eig9YcFbWNxt",
+            "amount_liste": "408751670282645",
+            "owner": "85UtCgQpurFyNm7nvWRyQYBCy8zXBVgrpMJ56vJEXdwj",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "408751670282645",
+            "decimals": 11
+          },
+          {
+            "address": "A5ZscGVf2gEuA7u5Sa7mZLZy1Z5xUDcq4NP842xYUQ27",
+            "amount_liste": "367589651917434",
+            "owner": "8zzSrY8AqZieLg8CMKqp7yHAVZQe2C9U4mf8h6D8eiS4",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "367589651917434",
+            "decimals": 11
+          },
+          {
+            "address": "F3ZgDeX12BQDmmY9yrJtF1qjTVpHbtwswyPLV7vNamw1",
+            "amount_liste": "352854432143913",
+            "owner": "2RcXsFU5nB2FKoTbD95Ar5Hw2MhtMkB294jpSnZ3KuPJ",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "352854432143913",
+            "decimals": 11
+          },
+          {
+            "address": "HAAYnuKojYNNznDzWgRPo6Fb68fqEztnqsZxeCxPWS7Y",
+            "amount_liste": "346894861943341",
+            "owner": "DMe3ddj7awSR3LFC64rjmCPexsrSv33QAxFoJux4vGH3",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "346894861943341",
+            "decimals": 11
+          },
+          {
+            "address": "3MjzqCmCvkhcSRoJzQsjsxyCP4TB9mrEg44yVghpsnCk",
+            "amount_liste": "334027382186176",
+            "owner": "6R31fiw2zHx3WmeWBodzsTE5e4ACsgroN2ZJRXwxQboG",
+            "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+            "amount": "334027382186176",
+            "decimals": 11
+          }
+        ]
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:34:09.641979+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "world-liberty-financial",
+      "gecko_id": "world-liberty-financial",
+      "chaine": "ethereum",
+      "contrat": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "26673101387.0",
+        "total": "96622743250.49991",
+        "max": "100000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:10.737451+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:10.851911+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "96622743250499917757025574845"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:10.959756+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "extended",
+      "gecko_id": "extended-2",
+      "chaine": "arc",
+      "contrat": "0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "300000000.0",
+        "total": "990577514.888353",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:11.084620+00:00",
+        "url": "https://rpc.mainnet.arc.io",
+        "valeur": "0x13b2"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:11.269762+00:00",
+        "url": "https://rpc.mainnet.arc.io",
+        "valeur": "990576906778159"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:11.336425+00:00",
+        "url": "https://rpc.mainnet.arc.io",
+        "valeur": 6
+      }
+    },
+    {
+      "id": "uniswap",
+      "gecko_id": "uniswap",
+      "chaine": "ethereum",
+      "contrat": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "605653785.383995",
+        "total": "883938418.7861971",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:11.405354+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:11.513693+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:11.626271+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "pancakeswap",
+      "gecko_id": "pancakeswap-token",
+      "chaine": "binance-smart-chain",
+      "contrat": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "353779272.0582324",
+        "total": "365092246.7690312",
+        "max": "400000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:11.737219+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": "0x38"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:11.856385+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": "6133652915751051201610995531"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:11.978849+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "aster",
+      "gecko_id": "aster-2",
+      "chaine": "binance-smart-chain",
+      "contrat": "0x000ae314e2a2172a039b26378814c252734f556a",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "2530177866.796113",
+        "total": "7727831397.986255",
+        "max": "8000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:12.117032+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": "0x38"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:12.440500+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": "8000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:12.550654+00:00",
+        "url": "https://bsc-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "near",
+      "gecko_id": "near",
+      "chaine": "near",
+      "contrat": null,
+      "lecteur": "near",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "1314910638.0",
+        "total": "1314910647.0",
+        "max": null,
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "block": {
+        "heure": "2026-12-21T00:34:12.662546+00:00",
+        "url": "https://near.drpc.org",
+        "total_supply": "1314910610491556707846700221341328",
+        "decimals": 24,
+        "hauteur": "229954690",
+        "hash": "FUQ2CJHsVoeSpnPFD9Jz2sfU7bwHvQECiWfiSHJLq9os"
+      }
+    },
+    {
+      "id": "chainlink",
+      "gecko_id": "chainlink",
+      "chaine": "ethereum",
+      "contrat": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "778099970.424884",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:12.740798+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:12.852684+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:12.968840+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "aero",
+      "gecko_id": "aero",
+      "chaine": "base",
+      "contrat": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "794474947.8753293",
+        "total": "2135578125.0",
+        "max": null,
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:13.085224+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "0x2105"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:13.274907+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "2177576068530753838223883758"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:13.389038+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "curve",
+      "gecko_id": "curve-dao-token",
+      "chaine": "ethereum",
+      "contrat": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "1596622326.0",
+        "total": "2444002099.1079497",
+        "max": "3030303031.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:13.492675+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:13.599007+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "2444032623017747670837016711"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:13.709518+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "lido",
+      "gecko_id": "lido-dao",
+      "chaine": "ethereum",
+      "contrat": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "822924517.8454174",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:13.820023+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:13.924644+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:14.043053+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "venice",
+      "gecko_id": "venice-token",
+      "chaine": "base",
+      "contrat": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "49658029.48510236",
+        "total": "81375289.4031848",
+        "max": null,
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:14.153893+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "0x2105"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:14.271353+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "115407710538112043885504442"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:14.390846+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "raydium",
+      "gecko_id": "raydium",
+      "chaine": "solana",
+      "contrat": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "270093440.261266",
+        "total": "554997235.954041",
+        "max": "555000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:34:14.505681+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "554997235954041",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:34:15.607965+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "DmKR61BQk5zJTNCK9rrt8fM8HrDH6DSdE3Rt7sXKoAKb",
+            "amount_liste": "138590933144852",
+            "owner": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "138590933144852",
+            "decimals": 6
+          },
+          {
+            "address": "fArUAncZwVbMimiWv5cPUfFsapdLd8QMXZE4VXqFagR",
+            "amount_liste": "123323990040352",
+            "owner": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "123323990040352",
+            "decimals": 6
+          },
+          {
+            "address": "8tnpAECxAT9nHBqR1Ba494Ar5dQMPGhL31MmPJz1zZvY",
+            "amount_liste": "45127074251555",
+            "owner": "4qD717qKoj3Sm8YfHMSR7tSKjWn5An817nArA6nGdcUR",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "45127074251555",
+            "decimals": 6
+          },
+          {
+            "address": "E5BMFn1mzTGuFWzNHZ7cybWfzetmqhFKS7SM91N5WePU",
+            "amount_liste": "39754951293902",
+            "owner": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "39754951293902",
+            "decimals": 6
+          },
+          {
+            "address": "BEVT2yGq2rvvPCnMipktFWxJaouidExC7scW9GHhMuzi",
+            "amount_liste": "23497814693509",
+            "owner": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "23497814693509",
+            "decimals": 6
+          },
+          {
+            "address": "FpDWkidnRD6pWzYZAnDWEU3kC1hXSmQSqhd9w4nMCn1",
+            "amount_liste": "18793107289416",
+            "owner": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "18793107289416",
+            "decimals": 6
+          },
+          {
+            "address": "GXanGGy8srBiAVt8Fvj7ZuSQ9tqTZtRVZ9uUGq5RZc9e",
+            "amount_liste": "16000000000000",
+            "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "16000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "5unqG9sYX995czHCtHkkJvd2EaTE58jdvmjfz1nVvo5x",
+            "amount_liste": "11100000009656",
+            "owner": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "11100000009656",
+            "decimals": 6
+          },
+          {
+            "address": "Hrbp7G4uvmZoH1dNNHfGqCw3cGguNtvCApFpwywnYdqn",
+            "amount_liste": "8866976406798",
+            "owner": "GThUX1Atko4tqhN2NaiTazWSeFWMuiUvfFnyJyUghFMJ",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "8866976406798",
+            "decimals": 6
+          },
+          {
+            "address": "BnTSNB2VqsUGiauSfwfyQBdFwPYnteb1M69Y1VXziP5u",
+            "amount_liste": "7742742675657",
+            "owner": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "7742742675657",
+            "decimals": 6
+          },
+          {
+            "address": "HoVhs7NAzcAaavr2tc2aaTynJ6kwhdfC2B2Z7EthKpeo",
+            "amount_liste": "7300000000000",
+            "owner": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "7300000000000",
+            "decimals": 6
+          },
+          {
+            "address": "55hABpHCbHfRaojQYRmTgcawjypToH6HTF9WfQrwCwdK",
+            "amount_liste": "3863931288070",
+            "owner": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "3863931288070",
+            "decimals": 6
+          },
+          {
+            "address": "BFqxnFiKyM1cXzZ1gncLuHt2eQDPG7fKBPRu8Jkrhvvy",
+            "amount_liste": "3851040961646",
+            "owner": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "3851040961646",
+            "decimals": 6
+          },
+          {
+            "address": "9Xmaua39ZPjKmMwk7xAMpq11zvd2oQ5LjDNKkGTfkWUg",
+            "amount_liste": "3103293602963",
+            "owner": "EFE3j1pcSP1paUzA86zW7989ZjsFP2J7ginyUqo4ewqR",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "3103293602963",
+            "decimals": 6
+          },
+          {
+            "address": "322VcVDnVMYPjnJ3fTY7KxDC3WRqbhPjDBZzJsT4Sujn",
+            "amount_liste": "2708601519514",
+            "owner": "C5oqy6eer5yxbnbMsmZ7fAhRYqWhy1FJxGRfXwtXdBQA",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "2708601519514",
+            "decimals": 6
+          },
+          {
+            "address": "cEiTYZqEKUptzpodxHcnYA1cdLF2wneoifpiZrAADE5",
+            "amount_liste": "2499999919506",
+            "owner": "7woqjAuxu4WJZyrRdpXa9jN3uer7oZAXw7ctFNFHuZn5",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "2499999919506",
+            "decimals": 6
+          },
+          {
+            "address": "HuBBhoS81jyHTKMbhz8B3iYa8HSNShnRwXRzPzmFFuFr",
+            "amount_liste": "2347142860000",
+            "owner": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "2347142860000",
+            "decimals": 6
+          },
+          {
+            "address": "58UsdLz7yjgC3K6keFR7FUthdrQQTBj85J3KU6t8cSct",
+            "amount_liste": "2257082492511",
+            "owner": "7yEJAtVPDop5P5Xgn8qkjMb3RqitpfmJwQHTbT1TBdwJ",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "2257082492511",
+            "decimals": 6
+          },
+          {
+            "address": "FdmKUE4UMiJYFK5ogCngHzShuVKrFXBamPWcewDr31th",
+            "amount_liste": "2185544792191",
+            "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "2185544792191",
+            "decimals": 6
+          },
+          {
+            "address": "LG7r4UhBs7CgeUP8RuUL3sjXebzKDyyzNYDiSEET7UB",
+            "amount_liste": "2068684071483",
+            "owner": "Rayp2Y2NZdTxHG4euZM4VPKTVGuyNe54fR11nbjj3MQ",
+            "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "amount": "2068684071483",
+            "decimals": 6
+          }
+        ]
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:34:21.748483+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "pyth",
+      "gecko_id": "pyth-network",
+      "chaine": "solana",
+      "contrat": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "7874957700.096742",
+        "total": "10000000000.0",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:34:22.844754+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "9999957700096742",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:34:23.953865+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "23KfDBTdpaBqfn8aUeoEDgfGJ5368gpnyYGfNkKcECqM",
+            "amount_liste": "1272181368132316",
+            "owner": "5WumPYv4jDPRqWjWr3EeybLczpcohHrMPShK9WQ85qfY",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "1272181368132316",
+            "decimals": 6
+          },
+          {
+            "address": "Gnyw7rZykLq9FjLMzsu6nAryMJijy5FjCEbxxdkymRwk",
+            "amount_liste": "584610336001007",
+            "owner": "9HwAxuuowYi3396rfUPk2dFzGvB1H87i8oC2BkEcR4QD",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "584610336001007",
+            "decimals": 6
+          },
+          {
+            "address": "3XSoALqyVbG1ZMgmTwNcuUf294LzjUj7Mvy7MgA7YNVk",
+            "amount_liste": "574885828362834",
+            "owner": "Ffz4sGA4ZM5i5s6dgP4oHNUoc5q4pEV3gTarULYcjc2Q",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "574885828362834",
+            "decimals": 6
+          },
+          {
+            "address": "52AXihP4T7dgtfxFMjjLBFVGucNvHmxMW5GkvM1vQyFU",
+            "amount_liste": "470413320975575",
+            "owner": "8m5Aj17QvyLXuS747LEWMhoQ7gWrSNXia2ZfpBK4C5za",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "470413320975575",
+            "decimals": 6
+          },
+          {
+            "address": "5ULtZcyfuWvKuwB555WN4W1vsVW4F3yHU9UW1Gd7kAWy",
+            "amount_liste": "452274487155953",
+            "owner": "E294htaeagKoGLJmCpr4gkJF3B4uUEnTcq7kExX7WJGM",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "452274487155953",
+            "decimals": 6
+          },
+          {
+            "address": "Eq9dm4pHewdSVaKdpVJogjLW6upd9hNkiboX2eSncmFV",
+            "amount_liste": "342145831999166",
+            "owner": "5cz3Jz3QnDmTsQiw5MwkfV9tq4zf2yCzWcH7tXq5BxCw",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "342145831999166",
+            "decimals": 6
+          },
+          {
+            "address": "ACthtigKSdBXfCKLUfZNjQzLMmKHzjbSafqpa1NJ3M7J",
+            "amount_liste": "240000000000000",
+            "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "240000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "B5V95aZZV2jATa8wBjYvjf7dV6bYYxQ2VSzJ6sBD58oL",
+            "amount_liste": "207258695876523",
+            "owner": "3Fy5oFavnWzTZ8YRBhZkyT3ioKtBSDVVxFkbSPefJHyF",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "207258695876523",
+            "decimals": 6
+          },
+          {
+            "address": "FQV8HjuAFFGS2iyNakF4D6wjsMug8PXpz9xbTE8CuLZY",
+            "amount_liste": "186508243497000",
+            "owner": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "186508243497000",
+            "decimals": 6
+          },
+          {
+            "address": "FQ2yHp7D3SBYQoe2crFATJdhsazJKJ9Yvq4xFbTzCMYx",
+            "amount_liste": "180000000000000",
+            "owner": "HTyLUKeseSzwb5wk1qXPMZUgi857BUfgH36KRL98EUzn",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "180000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "2ejeoWYLS455HyL5Ti8qTsiLaFxukU7FRRg2p8RHZi1a",
+            "amount_liste": "163728485646456",
+            "owner": "3kP4pkQht1jfLALTFUn8wmAn9EqzD5yoCXr4fi3sc9Fm",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "163728485646456",
+            "decimals": 6
+          },
+          {
+            "address": "52eUpY1A8ryMjVvCuizFrFfYVSJJjBW4QBEkx5dwHvn",
+            "amount_liste": "150000200000000",
+            "owner": "5vWvZ6T7Run3KKrt7LvbZHeZT8nsXVAHe2mUZVAP4yS3",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "150000200000000",
+            "decimals": 6
+          },
+          {
+            "address": "61YcP8msC5F3ZTLy99VWM2oom6y47UzNmSQQdXMmdCG1",
+            "amount_liste": "150000000000000",
+            "owner": "Ep6aZ3eNtiBpLSNeweGDMbjRPRtjGkFPugnHp81U79Jb",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "150000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "984XkyV6X29LUYSi476KC5cTFNMyegrx81EfHj6qWSeV",
+            "amount_liste": "129662500750000",
+            "owner": "PTVDJYvY11PisYFKkHWBmq15nxEWKy4LCJfK9GzLRY6",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "129662500750000",
+            "decimals": 6
+          },
+          {
+            "address": "HMTHNTcKJHAy4835zNiGJAWHyNM9gwgBGayKiZxiNyiR",
+            "amount_liste": "127166125002000",
+            "owner": "BkEjUWM8ukAzeSrudoKuXqarhnDkoNWRBfGQnrYN4VuB",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "127166125002000",
+            "decimals": 6
+          },
+          {
+            "address": "DXu8wVJigvqBLNf18QYQbHn7hcvVWnCpCMoYAPuQGEyr",
+            "amount_liste": "125000000000000",
+            "owner": "AE8SnajswPd8XJs2pnSXe8XJuX2QFcBbC8vq61hm6qax",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "125000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "38dEuwtZy1KELHHXDSYaF8BFwVNgHLgUkH4s1rzamhDv",
+            "amount_liste": "124999997500000",
+            "owner": "3oXHSyS6NLFUQhgQkWbwMn5meh3z9wpCodQxV39S98tp",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "124999997500000",
+            "decimals": 6
+          },
+          {
+            "address": "6CiMaLNn5sEotwWn8hrcDCUgr1YSLMmDyGtEpbuSCvub",
+            "amount_liste": "118694148298911",
+            "owner": "44P5Ct5JkPz76Rs2K6juC65zXMpFRDrHatxcASJ4Dyra",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "118694148298911",
+            "decimals": 6
+          },
+          {
+            "address": "7p1D1WBPr3sK9TYwrRwVcjYwacXhMH3WdJqqyowbvD1f",
+            "amount_liste": "115483333250000",
+            "owner": "2UuF65WXpcrRby2QAbFC2BzDieWTfyNboNxUXKizx33U",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "115483333250000",
+            "decimals": 6
+          },
+          {
+            "address": "CUFBnxjfpVQXB9UgES5r1xVFGi5N3x14X2HG3sjFA3QB",
+            "amount_liste": "109816510025001",
+            "owner": "J8YEGNZ5ZADT5CUtJMN74Kv5DbNaYSMZ2aUF2ZMP6rK1",
+            "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+            "amount": "109816510025001",
+            "decimals": 6
+          }
+        ]
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:34:30.107861+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "geodnet",
+      "gecko_id": "geodnet",
+      "chaine": "polygon-pos",
+      "contrat": "0xac0f66379a6d7801d7726d5a943356a172549adb",
+      "lecteur": "evm",
+      "autres_chaines": [
+        {
+          "chaine": "solana",
+          "contrat": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+          "lecteur": "solana",
+          "getTokenSupply": {
+            "heure": "2026-12-21T00:34:31.550931+00:00",
+            "url": "https://api.mainnet-beta.solana.com",
+            "amount": "303379320438532392",
+            "decimals": 9
+          },
+          "getTokenLargestAccounts": {
+            "heure": "2026-12-21T00:34:32.647156+00:00",
+            "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+            "comptes": [
+              {
+                "address": "5SBfxBdqsCM1SJZGQkf9Y74EFmUfzs8LGDjBZUjZGnED",
+                "amount_liste": "35617005000000001",
+                "owner": "1nc1nerator11111111111111111111111111111111",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "35617005000000001",
+                "decimals": 9
+              },
+              {
+                "address": "9v3a5cnxh92f9FEJ8uwPVFQn7XLAzacUbu1u38TXn7PA",
+                "amount_liste": "35439458255728435",
+                "owner": "BM7Ydwau6f8yKfxsXDK3STUeLcGm6rfrE3sgJaPKAdr8",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "35439458255728435",
+                "decimals": 9
+              },
+              {
+                "address": "GWFvST74rbpUzTtsykVN5W5o3bKYP3r4vhrjTSvt1JqL",
+                "amount_liste": "17016621510238356",
+                "owner": "H5biaZ2G1xU6hBHVbgzaqN3KuRvdwXmWxhxh5YN8QPuZ",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "17016621510238356",
+                "decimals": 9
+              },
+              {
+                "address": "GPboPKNmABvKUJ5qpoDegM2tErZMJEnYELEsEw4EQEwU",
+                "amount_liste": "11184895042196657",
+                "owner": "2ejWkcYHjDTRaAaLxGnUKuGi6uCQhnwrd5symPGXzEaZ",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "11184895042196657",
+                "decimals": 9
+              },
+              {
+                "address": "Fu8kkxtnX9AnYsQuMMT7upmMrf2Z6kkatWZh5NxmqwXh",
+                "amount_liste": "10655020439509726",
+                "owner": "FaxmAj1yodWyXzFSsqQC9Zq8Mxr2FfE9SnqzdcnwpFdQ",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "10655020439509726",
+                "decimals": 9
+              },
+              {
+                "address": "FT5B4dwFNDmqEF6QKabw3eeBX8Bjp1JkFAQZnbKwPpHs",
+                "amount_liste": "8516289341998910",
+                "owner": "DHaPx6kX2NGgs1goaqQ4Wf6D1HB921M4gp6Lvh7HSTc6",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "8516289341998910",
+                "decimals": 9
+              },
+              {
+                "address": "EyJbx9wbZ4171zzfu6go9Pgz917wRT9muYUiMXe3MDCP",
+                "amount_liste": "8333334000000000",
+                "owner": "5y7dguBhb2GKDnJnaAG6WEHV22MLY1s3uq3am2Kdcfe",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "8333334000000000",
+                "decimals": 9
+              },
+              {
+                "address": "AXEj17aZNwTUioTgCs6myZ1KzpbdrMG7nhLu2R2bNWac",
+                "amount_liste": "8020432568484070",
+                "owner": "2Qd3THuxRp8rGxX3nDt9FJdGrixnYqaTe1aSnmDV5qLd",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "8020432568484070",
+                "decimals": 9
+              },
+              {
+                "address": "YzfNzj8wihp8rJTQHJtkst8TGg5XDnxJyo695Cj6jhr",
+                "amount_liste": "7721125000000000",
+                "owner": "BXsYXwka9KwGQ9CbbhcqN5Co3L2nPjkdJLaVjeGpU1YE",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "7721125000000000",
+                "decimals": 9
+              },
+              {
+                "address": "5hB9A8JGKgsHLzjbJBmUUgcUME2WhepwRMzt1Qz96gx1",
+                "amount_liste": "6688108620552681",
+                "owner": "AKm4YuXEwyhV8WJLhkUDfUe9EdjTRhHc4xn7vP3cjL61",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "6688108620552681",
+                "decimals": 9
+              },
+              {
+                "address": "BLw5XCAVuQo5oAKDRPsVQQswq1KjYABAxopwUeaJTqv5",
+                "amount_liste": "6674202235519690",
+                "owner": "EibjzPZw31iBt81XUe2odsWosxn4Ntys6JnD88BGZx2v",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "6674202235519690",
+                "decimals": 9
+              },
+              {
+                "address": "7n83tgQCPYXEnTJ9kGm1kVaYhxEeggcyCzKyeZ7R9DsS",
+                "amount_liste": "5321088502029596",
+                "owner": "44P5Ct5JkPz76Rs2K6juC65zXMpFRDrHatxcASJ4Dyra",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "5321088502029596",
+                "decimals": 9
+              },
+              {
+                "address": "DZ2mACuXbZ5svgh2NP3haEmdoZRMsfuF9bUA3zxR3HWD",
+                "amount_liste": "4478027800000000",
+                "owner": "GopdKjKgVsbL3nHMrQBtSKcZYn1tH8QrzrwD6rcxU5T3",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "4478027800000000",
+                "decimals": 9
+              },
+              {
+                "address": "CXnSNQNjemjtqVAruByAP43sWpiNgN6AoHbSprYa1Ptd",
+                "amount_liste": "3776435045317220",
+                "owner": "48NJtSfyeMtdCaHwwwen8BQK8dCntXAxLJrpXJjPenWN",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "3776435045317220",
+                "decimals": 9
+              },
+              {
+                "address": "7AvNPjuG6oaY2C6MwQhBzWJRSsskpboyRCpuy5FunNRM",
+                "amount_liste": "3697382690964799",
+                "owner": "E3NiM5n6s5CKKWrrhaeVjVSTKscRrysCtZeXnxn6yMgp",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "3697382690964799",
+                "decimals": 9
+              },
+              {
+                "address": "cGhRQVnJzZgEZXUECWndZCwfamFWRMdpn66MiCGsH66",
+                "amount_liste": "3460660482778803",
+                "owner": "HMHrgZNnQHW65BMuhg69jm9Hp6v944GBHipMooWc5UW6",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "3460660482778803",
+                "decimals": 9
+              },
+              {
+                "address": "7w6FREPXDMoNN8M3eQUmDJWzjztnHQ4rAsCjJMTsGMEV",
+                "amount_liste": "3213269467449237",
+                "owner": "JBKzzNCZ4CJNJtZPTjWAr8LFaXfhGd32QNBiAbcQqqHe",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "3213269467449237",
+                "decimals": 9
+              },
+              {
+                "address": "3Y7eaSp5FXKUFxoFEPQS1AEeC3LUhWNkGNK8Nmoo3zwe",
+                "amount_liste": "3196403212931855",
+                "owner": "J3AhmRk2S78QR8aZsdmoMrPReVbVoYYhY7VqNg59vLNv",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "3196403212931855",
+                "decimals": 9
+              },
+              {
+                "address": "28TQGmPt2TTTFKMz4gBYMhn8DLxCps6sMzB8mkq7cVCX",
+                "amount_liste": "2794117990677614",
+                "owner": "2frEpU479L2w52y3KYD3t64nNFxavQg3nDzeRLz6As1q",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "2794117990677614",
+                "decimals": 9
+              },
+              {
+                "address": "EGJPg5gdoAPwzY2sjrCDNTjdVPmHHXsEM5ggSHjo2iUJ",
+                "amount_liste": "2500086211094326",
+                "owner": "J5rvPjM4Hbxj8AgRcD8gTtkUpJumknT69o5vTcwcKeAt",
+                "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+                "amount": "2500086211094326",
+                "decimals": 9
+              }
+            ]
+          },
+          "getMultipleAccounts": {
+            "heure": "2026-12-21T00:35:51.091085+00:00",
+            "url": "https://api.mainnet-beta.solana.com"
+          }
+        }
+      ],
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "753733398.5069898",
+        "total": "922756062.5069898",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:34:31.191115+00:00",
+        "url": "https://polygon-bor-rpc.publicnode.com",
+        "valeur": "0x89"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:34:31.313287+00:00",
+        "url": "https://polygon-bor-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:34:31.439514+00:00",
+        "url": "https://polygon-bor-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "render",
+      "gecko_id": "render-token",
+      "chaine": "ethereum",
+      "contrat": "0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "556347323.1073077",
+        "total": "562014448.2151457",
+        "max": "644168762.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:35:52.170076+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:35:52.273080+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "533536414562691489893956121"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:35:52.388504+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "derive",
+      "gecko_id": "derive",
+      "chaine": "ethereum",
+      "contrat": "0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "1063275552.6008539",
+        "total": "1500000000.0",
+        "max": "1500000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:35:52.492924+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:35:52.607628+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1189949152997235000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:35:52.718875+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "debridge",
+      "gecko_id": "debridge",
+      "chaine": "solana",
+      "contrat": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "6532335749.0",
+        "total": "10000000000.0",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:35:52.832025+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "9999944789097774",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:39:52.240854+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "5coEFoBGymo5ufZbriMS3wXq2XieYpmq4fq99ZoHDcvH",
+            "amount_liste": "2300000000401481",
+            "owner": "EKFy8JHvBHpLCjtRcWXeT2njRVg2wTPErMvWr8DkgBio",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "2300000000401481",
+            "decimals": 6
+          },
+          {
+            "address": "EVo98bkp136LzfqDinURk1eV7DztduyDRDigzLWkedtG",
+            "amount_liste": "1600000000000000",
+            "owner": "ARejjahvMeUp8KLqCqugkj8MZXvrmYEXWXACDbqBRBJn",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "1600000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "38Xcy7FfJv2TdK5P2z1J63AjZ7BdmRoFKMm18FJLgycZ",
+            "amount_liste": "1105623760000000",
+            "owner": "4NDX7sEkyGhQ236NMXoiqGzgy3dKxyGMkytCNL49WXk7",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "1105623760000000",
+            "decimals": 6
+          },
+          {
+            "address": "3pTYmQQcGDSg6o4MGdJxv7mwspTDcyQs6GcW7JgV8iWj",
+            "amount_liste": "758153245130738",
+            "owner": "2KZbuFnq9hNdyfr1Qbi5fpHpTa1PRy5szo36DiK45EeL",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "758153245130738",
+            "decimals": 6
+          },
+          {
+            "address": "7zfsXzgbCRp5Xdn82a3YFLqb5LaKX8utSd1QccnN5AAy",
+            "amount_liste": "743589743589725",
+            "owner": "2V7DfGjzuF7QPPQvtReutcm6GEXC17jUbhZQg3fxJfYA",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "743589743589725",
+            "decimals": 6
+          },
+          {
+            "address": "4EYpRoLw2KwGEobP4YZgVZuH7Qxy31spYMe4q66XbhXW",
+            "amount_liste": "688693753880000",
+            "owner": "4BtvjB3EES4UsZzAxo6P76rimvH5xKemBPV3xZ6BKn1R",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "688693753880000",
+            "decimals": 6
+          },
+          {
+            "address": "9KQQLU25TAEVBj7pNMsQHnGKMnbdhX3zZwzwjUXSqt12",
+            "amount_liste": "300000000000000",
+            "owner": "4xwFWPoLXwKvWnLArM9M6wGGwsQFNNCinSpmA2hssHxH",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "300000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "JBSgPPH8nDHWAx21x5oqG1Ju5A9JUyrJVj3kX6CuVRsV",
+            "amount_liste": "287505201269165",
+            "owner": "FKoh3yQYD75UA43JnSF6cRQzfUzFuox34v1DTnLrp3Zy",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "287505201269165",
+            "decimals": 6
+          },
+          {
+            "address": "97oeDSJbVWEjbGeWUJAEG1V1FvqHB3YjFVEcncSgS81U",
+            "amount_liste": "228911912407175",
+            "owner": "Ck1YePRke9As9XDmaeFuxJiE2mjTeLAEgLHHoqGnFGfC",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "228911912407175",
+            "decimals": 6
+          },
+          {
+            "address": "GL1mGrRSexk2RNq5BtR2QRZdiwXsknmLAayVqJ9iSPbR",
+            "amount_liste": "226700043216763",
+            "owner": "3fbKXhU8oeKEUiL5vXp1BKf6F2v57D5G8dCNwhnSAEvv",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "226700043216763",
+            "decimals": 6
+          },
+          {
+            "address": "627jyZshUdSn221WvLTefbhUWXQJ7vsj8BXNTBxsUpZ5",
+            "amount_liste": "179893321122145",
+            "owner": "2N1jHYxumTsSR3pBX6ad2HX1GR6pFV9JurwKmXJocSLW",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "179893321122145",
+            "decimals": 6
+          },
+          {
+            "address": "F384Sa64vTLgSvRSNauXAkNQE8rAi4mUMR536ZWTg9AS",
+            "amount_liste": "79999999999998",
+            "owner": "7hfT6tGPgkEzMvE3fncMwkWJ81YCF57URBDCB6wMoHXr",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "79999999999998",
+            "decimals": 6
+          },
+          {
+            "address": "Gndi8eJN1wMayd7wpaT1D6JghQoGTbBMsMBucc6LepWF",
+            "amount_liste": "50000624052028",
+            "owner": "qz6QWrtexjjtekS9uAdPmBg9WfpESrdP16mR3cvru5e",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "50000624052028",
+            "decimals": 6
+          },
+          {
+            "address": "FokN5ioa5Xg3bMtFM98kbTsxqiGhB3Gk9kb4xGi8s9cD",
+            "amount_liste": "50000165728026",
+            "owner": "74pF18sV15qsjew675uYJ7vcUwi7AYoEBkZn5ZKCr4qu",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "50000165728026",
+            "decimals": 6
+          },
+          {
+            "address": "GUSX4YC7pn81iPs9npbjCP1h2Eak4r2ZNLE2LzMRHeWs",
+            "amount_liste": "50000000000000",
+            "owner": "CehxF741LpTFwbvpgSMRwfECUKDA8MduBZdErwGq7Yax",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "50000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "6mbEQ7jTbizqRWLo61dKByRx6GtY1W6PsNX3wsBZoKAA",
+            "amount_liste": "42587424406863",
+            "owner": "Dkx44pCUKq77vdityRTvUXsR6F7BNXib3EWM9JfreoBS",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "42587424406863",
+            "decimals": 6
+          },
+          {
+            "address": "Br8gDbdxxncpqZ9jkXnfN9fuaCCHfNXe8VKUjj9iyctL",
+            "amount_liste": "37982786919271",
+            "owner": "7cAui6ADtxLnpRr2wYvwJWTkzwgmVF2LYKnjKTLx4xR8",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "37982786919271",
+            "decimals": 6
+          },
+          {
+            "address": "FPJAPNmS7xuXrMKw8gRPkh5e8nUqt3RY7uxXU7mgHsgg",
+            "amount_liste": "32686789952201",
+            "owner": "3d5adS5BHuBvD6vwTCZy8tzg1TSh8tygmMVg5EuUBrQE",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "32686789952201",
+            "decimals": 6
+          },
+          {
+            "address": "5CKuXFv12NVYJG5fETd7Z2urJnmmXLT2LGEbX41crFV1",
+            "amount_liste": "30788169472551",
+            "owner": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "30788169472551",
+            "decimals": 6
+          },
+          {
+            "address": "Hu3pFq1hy5Ck9JuoK53JzaSiYNNMLRHPywjHaejDDa2u",
+            "amount_liste": "28576701988134",
+            "owner": "45wVRqmg4PWFDN2KLZDKKb71gwPaGTFwvjpxSvSgRAuB",
+            "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+            "amount": "28576701988134",
+            "decimals": 6
+          }
+        ],
+        "second_tour": true
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:39:58.372034+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "meteora",
+      "gecko_id": "meteora",
+      "chaine": "solana",
+      "contrat": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "573276016.955524",
+        "total": "997722744.485432",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:37:12.217798+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "997722744485408",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:37:13.303281+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "2efFfkUNuSRpBqjNTu5Mr6Czhecd5jFF6NkxhEJA4hGF",
+            "amount_liste": "278611111111701",
+            "owner": "DcHvzKHDpmBGxeRJh16K21EgeYuoLitZnk7MyDxSmr8N",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "278611111111701",
+            "decimals": 6
+          },
+          {
+            "address": "62H6qDjPaav8Z15s3KthQpheNfhz6ye9VyWb8b1nT5nK",
+            "amount_liste": "140000000000000",
+            "owner": "HDXoxYngoXTziV7bGaPEXgUVRGsRuakagiKa9gA6rQzT",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "140000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "4JzktbAqdyHx11cPZBSKxVHxB3mzdv223jw85Y1oCvqq",
+            "amount_liste": "118228343262852",
+            "owner": "4bpqRsxyEmegayUrEN28FCqZwiCBSQhFkB7R4BxyTuGy",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "118228343262852",
+            "decimals": 6
+          },
+          {
+            "address": "Bg8rHPAYGsxicGj34rDuS6CMzK7wNSYLCnJytcH2QNic",
+            "amount_liste": "61388888888886",
+            "owner": "2WezJF7ykRXnmrWzYSPYkqbzUPZK6J8XSd16HPdhzdii",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "61388888888886",
+            "decimals": 6
+          },
+          {
+            "address": "FbPL2kTM2nqLvQEKE9GsnfJs8usHCJDRSoGnjmy8nXki",
+            "amount_liste": "57417483728875",
+            "owner": "6HHtjZMR81LNAF5WFWE4xw72cybz3tPMQ3UJFy7FrvqH",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "57417483728875",
+            "decimals": 6
+          },
+          {
+            "address": "6gwxtkbUQfWuc4cHmTSqWeY1JpYPRrLWmTEGyCXnPBrx",
+            "amount_liste": "50000000000000",
+            "owner": "HDUCyXbPadJihv1b3JuG5x95NcEnr9Cg69FjxZojSi5R",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "50000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "44kvWPPDc5MacRGtiM7Q8N7SehfHuntDsTFZqQk2oV1x",
+            "amount_liste": "30940376837159",
+            "owner": "FzULv8pR9Rd7cyVKjVkzmJ1eqEmgwDnzjYyNUcEJtoG9",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "30940376837159",
+            "decimals": 6
+          },
+          {
+            "address": "3q4hVVmK6KzSdVeY9h4bVDkxf24w8aaKEaoqwqns7b3i",
+            "amount_liste": "19884415820000",
+            "owner": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "19884415820000",
+            "decimals": 6
+          },
+          {
+            "address": "VJz5pyqkzETBELj8b7ZrCMSdTRZTLWkqiWaNJivhV2r",
+            "amount_liste": "14965320989285",
+            "owner": "BbHG9GvPActFGogv3iNrpDAj4qpXr8t3jF16uGxXcKci",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "14965320989285",
+            "decimals": 6
+          },
+          {
+            "address": "4uChBxG64NsN12UvMZBCEgGMu5zsXx7JGDpZx4Eaxwxg",
+            "amount_liste": "11543474603288",
+            "owner": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "11543474603288",
+            "decimals": 6
+          },
+          {
+            "address": "FvJHwuLL1rynzbnGUxqNvs8FoZnxkr7c3wQ5uyebUXda",
+            "amount_liste": "10911749981494",
+            "owner": "EUBiwQD2quF7v65saSpG4BxpEfaWLgvs4hwyUiMNxYGJ",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "10911749981494",
+            "decimals": 6
+          },
+          {
+            "address": "4m9yoc4C6T4M9fp1DtZSRfsLmarSqftrwxQbJercgMPp",
+            "amount_liste": "10155248175207",
+            "owner": "Ew6iUFb1dwu2fy1apprCJBa27mnpV6rZTe9XYeDnfQZc",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "10155248175207",
+            "decimals": 6
+          },
+          {
+            "address": "Dpsw3DspidNRmmHPQtSSSQi9Vr5afwSfSGGrLnrgz7YH",
+            "amount_liste": "10000000000000",
+            "owner": "DKpWmjTTJCgHsRCznxp8UmRq6hCUK75pFw9kd1uCMUaK",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "10000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "A8VwAyDgDAMsUokZYvvundaHinSeqeZPxQRSeKu2Zh4L",
+            "amount_liste": "10000000000000",
+            "owner": "FKMkF8EG8W3hv9R4MxyS5PqhYsjXgzCXMvGc3av8QzL8",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "10000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "3bj8eM6iq6n61rsKbEinAPc9vq924BReMDaufr6BLjiT",
+            "amount_liste": "10000000000000",
+            "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "10000000000000",
+            "decimals": 6
+          },
+          {
+            "address": "DYmYpbffuzK7Kj2qMCKKywDtbz2n1jcqf5fFSqedRrqf",
+            "amount_liste": "8980930142997",
+            "owner": "6R3ykC5ZYyzJE5NnJN7TYAFRcjP7nWz1k4nchbvLdEMA",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "8980930142997",
+            "decimals": 6
+          },
+          {
+            "address": "8Vx7ecLAbtUQ24aZjrTsRMzknvXTbXZhb737xnRT5yWA",
+            "amount_liste": "7879048158000",
+            "owner": "5WE4oqngxjJ6x8Smvj1aBwZ6KFyhhsZ6AEmvQmiibo7S",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "7879048158000",
+            "decimals": 6
+          },
+          {
+            "address": "AqNKYjBbNCXHSDKR5gbcNaxcmkdtnF4KCYkoBy8GiSF3",
+            "amount_liste": "7800200483020",
+            "owner": "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "7800200483020",
+            "decimals": 6
+          },
+          {
+            "address": "5jhPbB45eN1Yyo7EVT1LKiiqzYqEBKds1JRJwE66rVX1",
+            "amount_liste": "7527554332796",
+            "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "7527554332796",
+            "decimals": 6
+          },
+          {
+            "address": "51wQDRkSgmHH9wHPWxWdLS6rzjs4AddR2JEKd7MFPmv8",
+            "amount_liste": "6976325150309",
+            "owner": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+            "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+            "amount": "6976325150309",
+            "decimals": 6
+          }
+        ]
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:38:31.640666+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "spark",
+      "gecko_id": "spark-2",
+      "chaine": "ethereum",
+      "contrat": "0xc20059e0317de91738d13af027dfc4a50781b066",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "3628309803.0587397",
+        "total": "10000000000.0",
+        "max": "10000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:32.730885+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:32.840293+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "9991613906814487773041861786"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:32.962892+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "pendle",
+      "gecko_id": "pendle",
+      "chaine": "ethereum",
+      "contrat": "0x808507121b80c02388fad14726482e061b8da827",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "174169461.4181226",
+        "total": "281527448.45853144",
+        "max": null,
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:33.069509+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:33.171946+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "281527448458531430459890761"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:33.280282+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "collector-crypt",
+      "gecko_id": "collector-crypt",
+      "chaine": "solana",
+      "contrat": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+      "lecteur": "solana",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "896453533.7717049",
+        "total": "1971164372.942051",
+        "max": "2000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "getTokenSupply": {
+        "heure": "2026-12-21T00:38:33.397031+00:00",
+        "url": "https://api.mainnet-beta.solana.com",
+        "amount": "1971164372942046",
+        "decimals": 6
+      },
+      "getTokenLargestAccounts": {
+        "heure": "2026-12-21T00:38:34.473022+00:00",
+        "url": "https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana",
+        "comptes": [
+          {
+            "address": "DgiH81DoENYixj8cKj2u79nJXbve5C1q3z6ZLJrhT9eD",
+            "amount_liste": "1074710839170346",
+            "owner": "3PnVBrb4wPLFLW38oaYR7dA6HSfKpawxHGESPj5kF1QB",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "1074710839170346",
+            "decimals": 6
+          },
+          {
+            "address": "96cJVtxcPYeJ5doebfV3RqJMB1xg1d1tRAAiDAsZ2do4",
+            "amount_liste": "82656750000000",
+            "owner": "96cJVtxcPYeJ5doebfV3RqJMB1xg1d1tRAAiDAsZ2do4",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "82656750000000",
+            "decimals": 6
+          },
+          {
+            "address": "EEaezt3okKxvrxVNxyhsZyLcYotYokievV6MA2B572ea",
+            "amount_liste": "64288583333329",
+            "owner": "EEaezt3okKxvrxVNxyhsZyLcYotYokievV6MA2B572ea",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "64288583333329",
+            "decimals": 6
+          },
+          {
+            "address": "Av47AL9pfDcUN9m4iLfdbeyZWbmhFWHJSPeEse5MzyZz",
+            "amount_liste": "64288583333329",
+            "owner": "Av47AL9pfDcUN9m4iLfdbeyZWbmhFWHJSPeEse5MzyZz",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "64288583333329",
+            "decimals": 6
+          },
+          {
+            "address": "4xkDss3j27G9JNqDnyhrzFkwfsQHFfi5FC31UfnHxog7",
+            "amount_liste": "63950610833333",
+            "owner": "4xkDss3j27G9JNqDnyhrzFkwfsQHFfi5FC31UfnHxog7",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "63950610833333",
+            "decimals": 6
+          },
+          {
+            "address": "ArPYb4FwFRqNJSbp7916eA5KiMCJ4Thf8eH4FLFozwgv",
+            "amount_liste": "17846345531250",
+            "owner": "ArPYb4FwFRqNJSbp7916eA5KiMCJ4Thf8eH4FLFozwgv",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "17846345531250",
+            "decimals": 6
+          },
+          {
+            "address": "4HLKrTrdoGvhbwfPyKjhDobZQBPkzY793Lqes725fYEK",
+            "amount_liste": "14672656312594",
+            "owner": "BxanqVXtDvjASLri1SjbH1QDGouVSSFj64eYTqFM4gGX",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "14672656312594",
+            "decimals": 6
+          },
+          {
+            "address": "7S8Jmd6LLKoFAM88TNjjNVxg4QoWdUqw1AVggiqoMifU",
+            "amount_liste": "13358671666664",
+            "owner": "7S8Jmd6LLKoFAM88TNjjNVxg4QoWdUqw1AVggiqoMifU",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "13358671666664",
+            "decimals": 6
+          },
+          {
+            "address": "5VFZaWwNUWbtu5AAdTSnf47kcaPdpxsCCC7XaU3docY4",
+            "amount_liste": "13358671666664",
+            "owner": "5VFZaWwNUWbtu5AAdTSnf47kcaPdpxsCCC7XaU3docY4",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "13358671666664",
+            "decimals": 6
+          },
+          {
+            "address": "EcAmpkxLkZfRStszrzCuQyipxepwdRvFJyPFqi722oao",
+            "amount_liste": "12327599062603",
+            "owner": "HnhpJPJgBG2KwniMTNW8cVBHvk1hFog3RC3kjnyc23tD",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "12327599062603",
+            "decimals": 6
+          },
+          {
+            "address": "DE9yBzZfrZBFWKkJosVtJvtxTqqgCVGy74f2PFzHexSN",
+            "amount_liste": "12302382978051",
+            "owner": "5hHk1TdjoZ5VNTD1ErNSuiQKEpwxa9rBMvH9TDhViYKV",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "12302382978051",
+            "decimals": 6
+          },
+          {
+            "address": "5ekh1g2uUA1AoR4QxwqTekWEHJgmSBfyMQDRy2drnQuJ",
+            "amount_liste": "10436459374993",
+            "owner": "5ekh1g2uUA1AoR4QxwqTekWEHJgmSBfyMQDRy2drnQuJ",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "10436459374993",
+            "decimals": 6
+          },
+          {
+            "address": "sReoWBBjFyNtaZEYLdhDRg5jnXXKKWnoDpSQnSLGZqx",
+            "amount_liste": "10065271546885",
+            "owner": "4GMF2yHaFABN3CN1VHy1eoixYPztqKggcZrv3j8EU98j",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "10065271546885",
+            "decimals": 6
+          },
+          {
+            "address": "3t2xpQLMJkSyVNSNdunMFyvsiKqgezNqZPQj6X2BtjQJ",
+            "amount_liste": "10000001790846",
+            "owner": "34bHtsg9PxbXWfbJFy1ou1vUeLqfC5i4pN6gWQkJVJir",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "10000001790846",
+            "decimals": 6
+          },
+          {
+            "address": "3sn4UXNNmP3rHWJDVaURwmGPRQJxj5AG2KVGKYdSh4eh",
+            "amount_liste": "9302731071650",
+            "owner": "4wVB9EfYaf7QtRZZ4i7e222CmVP7DpJfGwL34uVPspdy",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "9302731071650",
+            "decimals": 6
+          },
+          {
+            "address": "H5aDs9DrFcBng4d2YKA2VbokL6ULmZZPyzrTA5264eQw",
+            "amount_liste": "9242351654877",
+            "owner": "8kyj9TZnLbAYy17URUVTXSM7c7yo2NpNeN3TUYLyrDi1",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "9242351654877",
+            "decimals": 6
+          },
+          {
+            "address": "AzMAR9CNpcLfASpKNNTZgapRuPcPr6kbeZ7jjCnTtr7M",
+            "amount_liste": "8603656455954",
+            "owner": "9MHcSzS9cXs2ninTwuR3WnwSR6NMhTcARpuPZ8ex5GU9",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "8603656455954",
+            "decimals": 6
+          },
+          {
+            "address": "J6LjGjNS9kNU13Z6NbdsYJDqGTZN5j9TESQQX7odKk7H",
+            "amount_liste": "8523786824661",
+            "owner": "FrFx5v35tX3o9s7qCaNGSrYbFq6kAhqb1qvrZXmcmSaJ",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "8523786824661",
+            "decimals": 6
+          },
+          {
+            "address": "3RJtDi6RTYJh6H8YAwSnVmmxAAkfuLFppuBSokV3GR1M",
+            "amount_liste": "7560463769264",
+            "owner": "JDq8aUGa34srEvLNWYPt9ytT3E96PCVGPmn4qat8pvUS",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "7560463769264",
+            "decimals": 6
+          },
+          {
+            "address": "HVT89hnSrRyTSCGqFQuKmWorA42nvpkFE4ufearB6Ehk",
+            "amount_liste": "7500001343135",
+            "owner": "DFVQnT415VPB4HptSHuZ9YGwRnCjShq84bxxenEAME8H",
+            "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+            "amount": "7500001343135",
+            "decimals": 6
+          }
+        ]
+      },
+      "getMultipleAccounts": {
+        "heure": "2026-12-21T00:38:40.608692+00:00",
+        "url": "https://api.mainnet-beta.solana.com"
+      }
+    },
+    {
+      "id": "layerzero",
+      "gecko_id": "layerzero",
+      "chaine": "ethereum",
+      "contrat": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "655416178.3426692",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:41.695367+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:41.795987+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "723934343826156000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:41.917606+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "kinetiq",
+      "gecko_id": "kinetiq",
+      "chaine": "hyperevm",
+      "contrat": "0x000000000000780555bd0bca3791f89f9542c2d6",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "376056286.7698617",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:42.046125+00:00",
+        "url": "https://hyperliquid-rpc.publicnode.com",
+        "valeur": "0x3e7"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:42.170100+00:00",
+        "url": "https://hyperliquid-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:42.285886+00:00",
+        "url": "https://hyperliquid-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "pulsex",
+      "gecko_id": "pulsex",
+      "chaine": "pulsechain",
+      "contrat": "0x95b303987a60c71504d99aa1b13b4da07b0790ab",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "0.0",
+        "total": "143094505254529.56",
+        "max": null,
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:42.403508+00:00",
+        "url": "https://pulsechain-rpc.publicnode.com",
+        "valeur": "0x171"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:42.538314+00:00",
+        "url": "https://pulsechain-rpc.publicnode.com",
+        "valeur": "141322799443794003344992245258979"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:42.656585+00:00",
+        "url": "https://pulsechain-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "o1-exchange",
+      "gecko_id": "o1-exchange",
+      "chaine": "base",
+      "contrat": "0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "160000000.0",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:42.769241+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "0x2105"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:42.891234+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:42.999379+00:00",
+        "url": "https://base-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "thorchain",
+      "gecko_id": "thorchain",
+      "chaine": "thorchain",
+      "contrat": "rune",
+      "lecteur": "thornode",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "328602729.0",
+        "total": "353728311.0",
+        "max": "353728211.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "offre_bank": {
+        "heure": "2026-12-21T00:38:43.141250+00:00",
+        "url": "https://gateway.liquify.com/chain/thorchain_api/cosmos/bank/v1beta1/supply/by_denom?denom=rune",
+        "amount": "35372816092701144"
+      },
+      "reserve": {
+        "heure": "2026-12-21T00:38:43.346812+00:00",
+        "url": "https://gateway.liquify.com/chain/thorchain_api/thorchain/balance/module/reserve",
+        "address": "thor1dheycdevq39qlkxs2a6wuuzyn4aqxhve4qxtxt",
+        "amount": "2512592838320283"
+      },
+      "network": {
+        "heure": "2026-12-21T00:38:43.566894+00:00",
+        "url": "https://gateway.liquify.com/chain/thorchain_api/thorchain/network",
+        "valeur": {
+          "bond_reward_rune": "59652602394222",
+          "total_bond_units": "5584092",
+          "available_pools_rune": "4863515068922338",
+          "vaults_liquidity_rune": "9439939332478818",
+          "effective_security_bond": "5120326967292045",
+          "total_reserve": "2512592870573216",
+          "vaults_migrating": false,
+          "gas_spent_rune": "179282527796318",
+          "gas_withheld_rune": "231180386614277",
+          "outbound_fee_multiplier": "100",
+          "native_outbound_fee_rune": "2000000",
+          "native_tx_fee_rune": "2000000",
+          "tns_register_fee_rune": "1000000000",
+          "tns_fee_per_block_rune": "20",
+          "rune_price_in_tor": "46660629",
+          "tor_price_in_rune": "214313442",
+          "tor_price_halted": false,
+          "xmr_active_vault_ready": false,
+          "block_time_ms": "6000"
+        }
+      }
+    },
+    {
+      "id": "aethir",
+      "gecko_id": "aethir",
+      "chaine": "ethereum",
+      "contrat": "0xbe0ed4138121ecfc5c0e56b40517da27e6c5226b",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "20128764593.0",
+        "total": "42000000000.0",
+        "max": "42000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:43.737683+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:43.837952+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "42000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:43.952085+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "sun",
+      "gecko_id": "sun-token",
+      "chaine": "tron",
+      "contrat": "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S",
+      "lecteur": "tron",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "19214949011.205658",
+        "total": "19900730000.000004",
+        "max": "19900730000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:44.062643+00:00",
+        "url": "https://api.trongrid.io/wallet/triggerconstantcontract",
+        "valeur": "19900730000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:44.217674+00:00",
+        "url": "https://api.trongrid.io/wallet/triggerconstantcontract",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "reserve-protocol",
+      "gecko_id": "reserve-rights-token",
+      "chaine": "ethereum",
+      "contrat": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "62553174091.0",
+        "total": "100000000000.0",
+        "max": "100000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:44.355918+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:44.456874+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "100000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:44.571719+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    },
+    {
+      "id": "edgex",
+      "gecko_id": "edgex",
+      "chaine": "ethereum",
+      "contrat": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
+      "lecteur": "evm",
+      "coingecko": {
+        "heure": "2026-12-21T00:32:31.938280+00:00",
+        "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=hyperliquid,pump-fun,lighter,jupiter-exchange-solana,aave,gmx,sky,ore,world-liberty-financial,extended-2,uniswap,pancakeswap-token,aster-2,near,chainlink,aero,curve-dao-token,lido-dao,venice-token,raydium,pyth-network,geodnet,render-token,derive,debridge,meteora,spark-2,pendle,collector-crypt,layerzero,kinetiq,pulsex,o1-exchange,thorchain,aethir,sun-token,reserve-rights-token,edgex",
+        "circulating": "350000000.0",
+        "total": "1000000000.0",
+        "max": "1000000000.0",
+        "last_updated": "2026-12-21T00:31:47.000Z"
+      },
+      "eth_chainId": {
+        "heure": "2026-12-21T00:38:44.674690+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "0x1"
+      },
+      "totalSupply": {
+        "heure": "2026-12-21T00:38:44.781289+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": "1000000000000000000000000000"
+      },
+      "decimals": {
+        "heure": "2026-12-21T00:38:44.891510+00:00",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "valeur": 18
+      }
+    }
+  ]
+}
