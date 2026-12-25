@@ -23,7 +23,9 @@ Programme commencé pendant la fenêtre (date de début
 sourcée dans la règle) : les jours sans Holders Revenue avant cette date comptent pour 0.
 Donnée manquante (circulation introuvable, Holders Revenue incomplet) : champ « manque » ; saisie
 incohérente : champ « erreur ». notes_e21.py met le projet « Hors notation » dans le premier cas et
-s'arrête dans le second.
+s'arrête dans le second. Donnée que DefiLlama ne compte qu'en partie d'après une source, sans jour
+manquant (ex. SUN : burns comptés seulement depuis mai 2026) : donnees_incompletes dans la règle du
+montant retenu, recopiée dans les résultats ; notes_e21.py met aussi le projet « Hors notation ».
 
 Usage :
   python recherche/pilote_v3.py               télécharge les données de toutes les fiches, puis calcule
@@ -62,6 +64,10 @@ REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
 EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
 PERIODE_GARDEE = {"du", "au", "raison", "source"}  # rachats gardés (ni brûlés ni distribués) pendant une période
+# Donnée incomplète chez DefiLlama, montrée par une source (ex. rachats non comptés avant une date) :
+# notes_e21.py met alors le projet « Hors notation » avec ce motif, même si aucun jour ne manque.
+DONNEES_INCOMPLETES = {"donnee", "raison", "source"}
+DONNEES_DECLARABLES = ("revenus", "montants_reverses")
 DATE_SOURCEE = {"date", "source"}  # lancement (pilote_v3_projets.json), debut_programme (pilote_v3_retenu.json)
 RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilote_v3_projets.json et pilote_v3_retenu.json
 # Écart relatif toléré entre deux sommes des mêmes jours additionnés dans un ordre différent (Holders
@@ -127,6 +133,13 @@ def debut_circulation_valide(v, lancement):
 
 def lien_https(v):
     return isinstance(v, str) and v.startswith("https://") and len(v) > len("https://") and not any(c.isspace() for c in v)
+
+
+def donnees_incompletes_valides(v):
+    """{"donnee": "revenus" ou "montants_reverses", "raison", "source" (lien https)} : donnée que DefiLlama
+    ne compte qu'en partie, d'après la source (ex. SUN : burns non comptés avant mai 2026)."""
+    return (isinstance(v, dict) and set(v) == DONNEES_INCOMPLETES and v["donnee"] in DONNEES_DECLARABLES
+            and isinstance(v["raison"], str) and v["raison"].strip() != "" and lien_https(v["source"]))
 
 
 def periodes_valides(periodes):
@@ -390,7 +403,10 @@ def verifier_retenus(retenus, liste):
     période, debut_programme {date, source} (aucune exclusion comptée dans le Holders Revenue avant
     cette date), et si des rachats comptés par DefiLlama sont gardés (ni brûlés ni distribués),
     periodes_gardees [{du, au (ou null), raison, source}] ; ou regle = manuel avec date_fin et
-    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Champs libres : statut, sources. Renvoie les règles par fiche."""
+    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Pour les deux règles, si une source
+    montre que DefiLlama ne compte qu'une partie des revenus ou des montants reversés :
+    donnees_incompletes {donnee (revenus ou montants_reverses), raison, source}. Champs libres : statut,
+    sources. Renvoie les règles par fiche."""
     projets = retenus.get("projets") if isinstance(retenus, dict) else None
     if not isinstance(projets, dict) or set(retenus) - RACINE_REGLAGES:
         raise ValueError("pilote_v3_retenu.json : un objet avec seulement « a_propos » et « projets » (la règle "
@@ -403,11 +419,11 @@ def verifier_retenus(retenus, liste):
         if not isinstance(r, dict) or r.get("regle") not in REGLES:
             raise ValueError(f"{ou} : regle {' ou '.join(REGLES)} attendue")
         if r["regle"] == "manuel":
-            permis = {"regle", "date_fin", *MONTANTS_MANUELS, "statut", "sources"}
+            permis = {"regle", "date_fin", *MONTANTS_MANUELS, "donnees_incompletes", "statut", "sources"}
             if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
                 raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
         else:
-            permis = {"regle", "exclusions", "debut_programme", "periodes_gardees", "statut", "sources"}
+            permis = {"regle", "exclusions", "debut_programme", "periodes_gardees", "donnees_incompletes", "statut", "sources"}
             exclusions = r.get("exclusions")
             if not isinstance(exclusions, list) or not all(
                     isinstance(e, dict) and set(e) == EXCLUSION and date_valide(e["date"])
@@ -430,6 +446,9 @@ def verifier_retenus(retenus, liste):
                 if avant:
                     raise ValueError(f"{ou} : exclusions comptées dans le Holders Revenue avant le début du "
                                      f"programme ({', '.join(avant)}) : impossible, DefiLlama n'a pas de donnée avant")
+        if "donnees_incompletes" in r and not donnees_incompletes_valides(r["donnees_incompletes"]):
+            raise ValueError(f"{ou} : donnees_incompletes = {{donnee ({' ou '.join(DONNEES_DECLARABLES)}), "
+                             "raison (texte), source (lien https)}} attendu")
         if set(r) - permis:
             raise ValueError(f"{ou} : champs inconnus {sorted(set(r) - permis)}")
     return projets
@@ -840,6 +859,10 @@ def lignes_retenu(retenu):
                 montant = f"{afficher(vu['montant'])} $ du {vu['du']} au {vu['au']}" if vu else "hors des 365 j"
                 lignes.append(f"- du {g['du']} au {g['au'] or 'fin de la fenêtre'} — {montant} : {g['raison']} · "
                               f"source : {g['source']}")
+    incompletes = (regle or {}).get("donnees_incompletes")
+    if incompletes:
+        lignes.extend(["", f"Donnée déclarée incomplète ({incompletes['donnee']}, projet hors notation) — "
+                           f"{incompletes['raison']} · source : {incompletes['source']}"])
     if retenu.get("erreur"):
         lignes.extend(["", f"Montant retenu — erreur : {retenu['erreur']}"])
     if retenu.get("manque"):
