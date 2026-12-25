@@ -395,7 +395,7 @@ class TestStatutsEtRegles(unittest.TestCase):
                              ("hors_notation", donnee, None, None), donnee)
             self.assertIn(source, [s["url"] for s in note["sources"]])
             saisie["projets"]["uniswap"]["sources"] = []  # source absente du site : arrêt
-            with self.assertRaises(n.ErreurNotes, msg=donnee):
+            with self.assertRaisesRegex(n.ErreurNotes, "ajouter sa source", msg=donnee):
                 n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_donnee_declaree_apres_une_donnee_vraiment_manquante(self):

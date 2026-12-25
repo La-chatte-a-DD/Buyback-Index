@@ -448,7 +448,7 @@ def verifier_retenus(retenus, liste):
                                      f"programme ({', '.join(avant)}) : impossible, DefiLlama n'a pas de donnée avant")
         if "donnees_incompletes" in r and not donnees_incompletes_valides(r["donnees_incompletes"]):
             raise ValueError(f"{ou} : donnees_incompletes = {{donnee ({' ou '.join(DONNEES_DECLARABLES)}), "
-                             "raison (texte), source (lien https)}} attendu")
+                             "raison (texte), source (lien https)} attendu")
         if set(r) - permis:
             raise ValueError(f"{ou} : champs inconnus {sorted(set(r) - permis)}")
     return projets
