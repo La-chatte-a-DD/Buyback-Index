@@ -181,7 +181,19 @@ class TestPiloteGeneralise(unittest.TestCase):
         manuel = {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 10, "retenu_90j": 2.5,
                   "retenu_30j": None, "exclu_365j": 0}
         self.assertEqual(p.verifier_retenus({"projets": {"a": regle, "b": manuel}}, liste), {"a": regle, "b": manuel})
+        incomplet = {"donnee": "montants_reverses", "raison": "burns non comptés avant mai 2026",
+                     "source": "https://example.org/burns"}
+        for donnee in p.DONNEES_DECLARABLES:
+            avec = {"a": dict(regle, donnees_incompletes=dict(incomplet, donnee=donnee)),
+                    "b": dict(manuel, donnees_incompletes=dict(incomplet, donnee=donnee))}
+            self.assertEqual(p.verifier_retenus({"projets": avec}, liste), avec)
         mauvais = [
+            {"a": dict(regle, donnees_incompletes=dict(incomplet, donnee="circulation"))},  # pas déclarable
+            {"a": dict(regle, donnees_incompletes=dict(incomplet, raison=" "))},
+            {"a": dict(regle, donnees_incompletes=dict(incomplet, source="http://example.org"))},
+            {"a": dict(regle, donnees_incompletes={k: v for k, v in incomplet.items() if k != "source"})},
+            {"a": dict(regle, donnees_incompletes=dict(incomplet, date="2026-05-01"))},  # champ inconnu
+            {"a": dict(regle, donnees_incompletes=None)},
             {"c": regle},  # identifiant inconnu (faute de frappe)
             {"a": dict(regle, regle="revenue")},
             {"a": dict(regle, exclusions=None)},
@@ -208,6 +220,19 @@ class TestPiloteGeneralise(unittest.TestCase):
                         {"a_propos": "x", "projets": {"a": regle}, "projet": {}}):  # clé inconnue à la racine
             with self.assertRaises(ValueError, msg=fichier):
                 p.verifier_retenus(fichier, liste)
+
+    def test_donnee_incomplete_recopiee_et_dans_le_rapport(self):
+        fin = date(2026, 12, 15)
+        hr = {f"{n}j": {"somme": 10.0 * n, "jours_manquants": 0, "premier_jour": "2025-12-16", "premier_non_nul": "2025-12-16"}
+              for n in p.DUREES}
+        incomplet = {"donnee": "montants_reverses", "raison": "burns non comptés avant mai 2026",
+                     "source": "https://example.org/burns"}
+        regle = {"regle": "holders_revenue", "exclusions": [], "donnees_incompletes": incomplet}
+        r = p.retenu_calcule(regle, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["regle"]["donnees_incompletes"], r.get("manque")), (3650.0, incomplet, None))
+        texte = "\n".join(p.lignes_retenu(r))
+        self.assertIn("Donnée déclarée incomplète (montants_reverses", texte)
+        self.assertIn(incomplet["source"], texte)
 
     def test_retenu_selon_la_regle(self):
         fin = date(2026, 12, 31)
