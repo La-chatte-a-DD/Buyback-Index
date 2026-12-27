@@ -306,5 +306,40 @@
     "chaine": "ethereum",
     "contrat": "0xc4441c2be5d8fa8126822b9929ca0b81ea0de38e",
     "lecteur": "evm"
+  },
+  {
+    "id": "sat-rush",
+    "gecko_id": "sat-rush",
+    "chaine": "solana",
+    "contrat": "SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH",
+    "lecteur": "solana"
+  },
+  {
+    "id": "convex",
+    "gecko_id": "convex-finance",
+    "chaine": "ethereum",
+    "contrat": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+    "lecteur": "evm"
+  },
+  {
+    "id": "yield-basis",
+    "gecko_id": "yield-basis",
+    "chaine": "ethereum",
+    "contrat": "0x01791f726b4103694969820be083196cc7c045ff",
+    "lecteur": "evm"
+  },
+  {
+    "id": "hydrex",
+    "gecko_id": "hydrex",
+    "chaine": "base",
+    "contrat": "0x00000e7efa313f4e11bfff432471ed9423ac6b30",
+    "lecteur": "evm"
+  },
+  {
+    "id": "apex",
+    "gecko_id": "apex-token-2",
+    "chaine": "ethereum",
+    "contrat": "0x52a8845df664d76c69d2eea607cd793565af42b8",
+    "lecteur": "evm"
   }
 ]
