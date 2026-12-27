@@ -378,6 +378,40 @@ class TestStatutsEtRegles(unittest.TestCase):
                                (circulation_absente, "circulation"), (tout_manque, "montants_reverses")):
             self.assertEqual(self.hors_notation(changer)["motif"], motif, changer.__name__)
 
+    def test_donnee_declaree_incomplete(self):
+        # Source montrant que DefiLlama ne compte qu'une partie (ex. SUN, Venice), sans jour manquant :
+        # hors notation avec le motif déclaré, et la source doit figurer dans les sources de la saisie.
+        source = "https://example.org/burns-avant-mai"
+        for donnee in n.pilote.DONNEES_DECLARABLES:
+            resultats, retenus, saisie, fiches, reglages = donnees()
+            regle = dict(retenus["uniswap"], donnees_incompletes={"donnee": donnee, "raison": "burns non comptés",
+                                                                   "source": source})
+            retenus["uniswap"] = resultats["projets"]["uniswap"]["retenu"]["regle"] = regle
+            ancienne = saisie["projets"]["uniswap"]
+            saisie["projets"]["uniswap"] = {"mecanisme": ancienne["mecanisme"], "hors_notation": RAISON,
+                                            "sources": [{"label": {"fr": "Source", "en": "Source"}, "url": source}], "verifie_le": "2026-12-25"}
+            note = n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))["notes"]["uniswap"]
+            self.assertEqual((note["statut"], note["motif"], note["score"], note["fourchette"]),
+                             ("hors_notation", donnee, None, None), donnee)
+            self.assertIn(source, [s["url"] for s in note["sources"]])
+            saisie["projets"]["uniswap"]["sources"] = []  # source absente du site : arrêt
+            with self.assertRaisesRegex(n.ErreurNotes, "ajouter sa source", msg=donnee):
+                n.construire(resultats, retenus, saisie, fiches, reglages)
+
+    def test_donnee_declaree_apres_une_donnee_vraiment_manquante(self):
+        # Ordre des motifs inchangé : revenus, montants reversés, circulation.
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        regle = dict(retenus["uniswap"], donnees_incompletes={"donnee": "montants_reverses", "raison": "x",
+                                                               "source": "https://example.org/a"})
+        p = {"slug": "s", "defillama": {"s": {"Revenue": {"365j": {"jours_manquants": 2, "somme": 5}}}},
+             "retenu": {"regle": regle}, "circulation_retenue": {}}
+        self.assertEqual(n.donnee_manquante(p)[0], "revenus")
+        p["defillama"]["s"]["Revenue"]["365j"]["jours_manquants"] = 0
+        self.assertEqual(n.donnee_manquante(p)[0], "montants_reverses")
+        p["retenu"]["regle"] = dict(regle, donnees_incompletes=dict(regle["donnees_incompletes"], donnee="revenus"))
+        p["retenu"]["manque"] = "Holders Revenue incomplet sur 365 j"
+        self.assertEqual(n.donnee_manquante(p)[0], "revenus")
+
     def test_erreur_de_saisie_jamais_masquee(self):
         def erreur(p, reglage):
             self.sans_slug(p, reglage)

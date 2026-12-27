@@ -38,7 +38,10 @@ Règles appliquées (grille E2.1) :
 - donnée manquante d'après le pilote (revenus du protocole, montant reversé ou circulation, dans cet
   ordre) : « hors_notation » avec ce motif, sans note ni fourchette ; la raison est écrite à la main
   (champ hors_notation de la saisie). Le motif vient des données, jamais d'un choix : une raison
-  écrite alors que rien ne manque, ou une donnée manquante sans raison écrite, arrête le script ;
+  écrite alors que rien ne manque, ou une donnée manquante sans raison écrite, arrête le script.
+  Une donnée compte aussi comme manquante quand une source montre que DefiLlama n'en compte qu'une
+  partie (donnees_incompletes dans pilote_v3_retenu.json : revenus ou montants reversés, raison,
+  source) ; cette source doit figurer dans les sources de la saisie, pour être visible sur le site ;
 - token lancé pendant la période (date sourcée dans pilote_v3_projets.json) : dilution mesurée depuis
   son premier jour (calculée par le pilote), champ jeunesse pour le badge « Moins d'un an » ;
 - début de mesure de la circulation choisi (debut_circulation dans pilote_v3_projets.json : date,
@@ -250,15 +253,22 @@ def statut_et_score(source, score_mesure, regle):
 def donnee_manquante(p):
     """Première donnée qui manque pour noter le projet, d'après les résultats du pilote :
     (motif, détail pour le message) ou None. Revenus : pas de slug DefiLlama, ou Revenue incomplet
-    ou nul sur 365 jours ; montant reversé : champ manque du montant retenu (Holders Revenue
-    incomplet) ; circulation : champ manque de la circulation retenue (introuvable au début ou à la fin)."""
+    ou nul sur 365 jours, ou déclaré incomplet ; montant reversé : champ manque du montant retenu
+    (Holders Revenue incomplet), ou déclaré incomplet ; circulation : champ manque de la circulation
+    retenue (introuvable au début ou à la fin). Déclaré incomplet = donnees_incompletes dans la règle
+    du montant retenu (source montrant que DefiLlama ne compte qu'une partie, sans jour manquant)."""
+    declare = (p["retenu"].get("regle") or {}).get("donnees_incompletes")
     if not p["slug"]:
         return "revenus", "DefiLlama ne suit pas le projet (pas de slug)"
     revenu = p["defillama"][p["slug"]]["Revenue"]["365j"]
     if revenu["jours_manquants"] or not chiffre(revenu["somme"]) or revenu["somme"] <= 0:
         return "revenus", f"Revenue de DefiLlama incomplet ou nul sur 365 j ({revenu['jours_manquants']} j sans donnée)"
+    if declare and declare["donnee"] == "revenus":
+        return "revenus", f"déclaré incomplet : {declare['raison']} (source : {declare['source']})"
     if p["retenu"].get("manque"):
         return "montants_reverses", p["retenu"]["manque"]
+    if declare and declare["donnee"] == "montants_reverses":
+        return "montants_reverses", f"déclaré incomplet : {declare['raison']} (source : {declare['source']})"
     if p["circulation_retenue"].get("manque"):
         return "circulation", p["circulation_retenue"]["manque"]
     return None
@@ -341,6 +351,11 @@ def note_hors_notation(ident, saisie, p, gecko_id, motif, detail):
         raise ErreurNotes(f"{ident} : projet hors notation faute de données : la saisie ne garde que "
                           f"{', '.join(sorted(SAISIE_HORS_NOTATION))} (en trop : {', '.join(en_trop)})")
     garde = verifier_garde(saisie.get("garde"), f"{ident} / garde")
+    sources = verifier_sources(saisie.get("sources", []), f"{ident} / sources")
+    declare = ((p.get("retenu") or {}).get("regle") or {}).get("donnees_incompletes")
+    if declare and declare["source"] not in [s["url"] for s in sources]:
+        raise ErreurNotes(f"{ident} : donnée déclarée incomplète ({declare['donnee']}) : ajouter sa source "
+                          f"{declare['source']} aux sources de la saisie, pour qu'elle soit visible sur le site")
     if (p.get("retenu") or {}).get("periodes_365j") and garde is None:
         raise ErreurNotes(f"{ident} : des rachats sont gardés pendant la période : indiquer qui peut les retirer "
                           "(champ garde de la saisie), même hors notation")
@@ -349,7 +364,7 @@ def note_hors_notation(ident, saisie, p, gecko_id, motif, detail):
         motif_detail=verifier_texte(saisie["hors_notation"], f"{ident} / hors_notation"),
         mecanisme=verifier_texte(saisie.get("mecanisme"), f"{ident} / mecanisme"),
         garde=garde,
-        sources=sources_automatiques(p, gecko_id) + verifier_sources(saisie.get("sources", []), f"{ident} / sources"),
+        sources=sources_automatiques(p, gecko_id) + sources,
         verifie_le=verifier_date(saisie.get("verifie_le"), f"{ident} / verifie_le"))
 
 
