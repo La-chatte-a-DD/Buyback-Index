@@ -190,11 +190,13 @@ Circulation CoinGecko (2025-12-18) — 19 188 492 485.6 → 19 214 949 011.2 · 
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| sun | 365 | 13 604 484.4 | 1 235 113.8 | 294 184.0 | 9.1% | 23.8% | — | à compléter |
-| sun | 90 | 3 684 191.5 | 424 846.5 | 123 059.0 | 11.5% | 29.0% | — | à compléter |
-| sun | 30 (actuel) | 1 258 580.3 | 119 302.3 | 41 539.0 | 9.5% | 34.8% | — | à compléter |
+| sun | 365 | 13 604 484.4 | 1 235 113.8 | 294 184.0 | 9.1% | 23.8% | 294 184.0 | 23.8% |
+| sun | 90 | 3 684 191.5 | 424 846.5 | 123 059.0 | 11.5% | 29.0% | 123 059.0 | 29.0% |
+| sun | 30 (actuel) | 1 258 580.3 | 119 302.3 | 41 539.0 | 9.5% | 34.8% | 41 539.0 | 34.8% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Donnée déclarée incomplète (montants_reverses, projet hors notation) — DefiLlama ne compte que la part des frais de SunSwap V2, et seulement depuis le 01/05/2026, alors que les rachats-burns par cycles (SunSwap V2, SunPump, SunX) existent depuis 2021 : le burn du 50e cycle (27/11/2025 → 25/04/2026, dans la période) manque ; la part de SunX n'est pas suivie non plus (ni en revenu ni en montant reversé), mais le manque principal et sourcé est celui des burns d'avant mai · source : https://sunswap.zendesk.com/hc/en-us/articles/60419313030425
 
 ## Reserve Protocol
 
@@ -386,11 +388,13 @@ Circulation CoinGecko (2025-12-18) — 42 131 468.3 → 49 584 464.1 · Dilution
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| venice | 365 | 6 199 278.4 | 6 199 278.4 | 6 199 278.4 | 100.0% | 100.0% | — | à compléter |
-| venice | 90 | 3 547 817.0 | 3 547 817.0 | 3 547 817.0 | 100.0% | 100.0% | — | à compléter |
-| venice | 30 (actuel) | 1 459 167.0 | 1 459 167.0 | 1 459 167.0 | 100.0% | 100.0% | — | à compléter |
+| venice | 365 | 6 199 278.4 | 6 199 278.4 | 6 199 278.4 | 100.0% | 100.0% | 6 199 278.4 | 100.0% |
+| venice | 90 | 3 547 817.0 | 3 547 817.0 | 3 547 817.0 | 100.0% | 100.0% | 3 547 817.0 | 100.0% |
+| venice | 30 (actuel) | 1 459 167.0 | 1 459 167.0 | 1 459 167.0 | 100.0% | 100.0% | 1 459 167.0 | 100.0% |
 
-Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Donnée déclarée incomplète (revenus, projet hors notation) — DefiLlama ne compte comme revenu que les VVV rachetés et brûlés : les abonnements, l'API et les crédits, payés hors chaîne, n'y sont pas (Revenue = Holders Revenue, taux de 100 % sans signification) · source : https://github.com/DefiLlama/dimension-adapters/blob/master/fees/venice/index.ts
 
 ## World Liberty Financial
 
@@ -543,45 +547,45 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
 | Uniswap | 76.0 | 2 | 99.0 | 3 | 99.0 | 3 |
-| PancakeSwap | 74.0 | 3 | 65.7 | 13 | 65.7 | 9 |
+| PancakeSwap | 74.0 | 3 | 65.7 | 13 | 65.7 | 10 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
 | PulseX | 73.0 | 4 | 85.6 | 9 | 85.6 | 6 |
 | Render Network | 72.0 | 6 | 88.5 | 6 | 88.5 | 4 |
-| Pendle | 72.0 | 6 | 69.3 | 12 | 69.3 | 8 |
-| Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 12 |
+| Pendle | 72.0 | 6 | 69.3 | 12 | 69.3 | 9 |
+| Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 13 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 10 |
-| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 22 |
-| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 22 |
-| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 16 |
-| SUN | 64.0 | 13 | 23.8 | 28 | à compléter | à compléter |
+| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 11 |
+| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 24 |
+| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 24 |
+| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 18 |
+| SUN | 64.0 | 13 | 23.8 | 28 | 23.8 | 17 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 8 | 87.4 | 5 |
-| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 22 |
+| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 24 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 17 |
-| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 15 |
-| Geodnet | 57.0 | 21 | 46.6 | 20 | 46.6 | 13 |
-| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 22 |
-| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 14 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 20 |
-| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 22 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 22 |
-| edgeX | 53.0 | 26 | 49.1 | 18 | 49.1 | 11 |
-| Venice | 52.0 | 28 | 85.0 | 10 | à compléter | à compléter |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 3.9 | 18 |
-| Derive | 51.0 | 29 | 42.2 | 21 | 0.0 | 22 |
-| LayerZero | 51.0 | 29 | 30.9 | 26 | 0.0 | 22 |
-| ORE | 50.0 | 32 | 77.5 | 11 | 77.5 | 7 |
-| Spark | 49.0 | 33 | 41.6 | 22 | 0.0 | 22 |
-| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 19 |
-| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 22 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.1 | 21 |
-| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 22 |
+| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 19 |
+| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 16 |
+| Geodnet | 57.0 | 21 | 46.6 | 20 | 46.6 | 14 |
+| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 24 |
+| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 15 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 22 |
+| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 24 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 24 |
+| edgeX | 53.0 | 26 | 49.1 | 18 | 49.1 | 12 |
+| Venice | 52.0 | 28 | 85.0 | 10 | 85.0 | 7 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 3.9 | 20 |
+| Derive | 51.0 | 29 | 42.2 | 21 | 0.0 | 24 |
+| LayerZero | 51.0 | 29 | 30.9 | 26 | 0.0 | 24 |
+| ORE | 50.0 | 32 | 77.5 | 11 | 77.5 | 8 |
+| Spark | 49.0 | 33 | 41.6 | 22 | 0.0 | 24 |
+| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 21 |
+| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 24 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.1 | 23 |
+| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 24 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 27 (sur 31 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 29 (sur 33 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 

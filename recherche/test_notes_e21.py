@@ -36,6 +36,9 @@ class TestNotesE21(unittest.TestCase):
             self.assertEqual((notes[ident]["statut"], notes[ident]["score"]), ("rachats_gardes", None), ident)
             self.assertIsNotNone(notes[ident]["garde"], ident)
         self.assertEqual((notes["extended"]["statut"], notes["extended"]["motif"]), ("hors_notation", "revenus"))
+        # SUN et Venice (27/12/2026) : données déclarées incomplètes (donnees_incompletes).
+        self.assertEqual((notes["sun"]["statut"], notes["sun"]["motif"]), ("hors_notation", "montants_reverses"))
+        self.assertEqual((notes["venice"]["statut"], notes["venice"]["motif"]), ("hors_notation", "revenus"))
         for ident, (bas, haut) in {"pump-fun": ("48.4", "56.3"), "render": ("88.5", "94.9"),
                                    "collector-crypt": ("0.1", "0.4")}.items():
             self.assertEqual(notes[ident]["statut"], "hors_notation", ident)
@@ -251,7 +254,9 @@ class TestNotesE21(unittest.TestCase):
     def test_publication_exige_toutes_les_fiches(self):
         resultats, retenus, saisie, fiches, reglages = donnees()
         saisie["publie"] = True
-        with self.assertRaises(n.ErreurNotes):
+        n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))  # les 38 fiches saisies (27/12/2026)
+        del saisie["projets"]["venice"]  # une fiche manquante : publication refusée
+        with self.assertRaisesRegex(n.ErreurNotes, "publication impossible"):
             n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_taux_incoherent_refuse(self):

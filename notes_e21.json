@@ -1,7 +1,7 @@
 {
   "grille": "E2.1",
   "publie": false,
-  "maj": "2026-12-20",
+  "maj": "2026-12-27",
   "date_debut": "2025-12-16",
   "date_fin": "2026-12-15",
   "notes": {
@@ -2395,6 +2395,69 @@
         }
       ],
       "verifie_le": "2026-12-18"
+    },
+    "venice": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Revenus non mesurés : DefiLlama ne compte comme revenu que les VVV brûlés, donc la part des revenus reversée ne peut pas être calculée (elle paraîtrait de 100 %).",
+        "en": "Revenue not measured: DefiLlama only counts the VVV burned as revenue, so the share of revenue returned cannot be calculated (it would appear to be 100%)."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Venice (plateforme d'IA) rachète et brûle des VVV sur Base à chaque nouvel abonnement payant (depuis le 15/04/2026 : 1 $ au lancement, puis 2 $ pour Pro, 5 $ pour Pro+, 10 $ pour Max) et par des rachats payés par les revenus, environ chaque mois depuis novembre 2025. DefiLlama compte ces burns (6,20 M$ sur la période), mais pas le revenu des abonnements, de l'API et des crédits, payé hors chaîne.",
+        "en": "Venice (an AI platform) buys back and burns VVV on Base with each new paid subscription (since 15 Apr 2026: $1 at launch, then $2 for Pro, $5 for Pro+, $10 for Max) and through buybacks paid from revenue, roughly every month since November 2025. DefiLlama counts these burns ($6.20M over the period), but not the revenue from subscriptions, the API and credits, which is paid off-chain."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/venice"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/venice-token"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Venice (revenus hors chaîne exclus, seuls les burns comptés)",
+            "en": "DefiLlama code: Venice (off-chain revenue excluded, only burns counted)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/venice/index.ts"
+        },
+        {
+          "label": {
+            "fr": "Venice : rachat et burn de VVV à chaque abonnement",
+            "en": "Venice: VVV buy-and-burn on every subscription"
+          },
+          "url": "https://venice.ai/blog/programmatic-vvv-buy-and-burn"
+        },
+        {
+          "label": {
+            "fr": "Venice : suivi officiel des burns de VVV",
+            "en": "Venice: official VVV burn tracker"
+          },
+          "url": "https://venice.ai/token/burns"
+        }
+      ],
+      "verifie_le": "2026-12-27"
     },
     "raydium": {
       "statut": "rachats_gardes",
@@ -4905,6 +4968,69 @@
         }
       ],
       "verifie_le": "2026-12-17"
+    },
+    "sun": {
+      "statut": "hors_notation",
+      "motif": "montants_reverses",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Montants reversés incomplets : DefiLlama ne compte les burns de SUN que depuis le 01/05/2026, et sans la part de SunX. Le burn du cycle du 27/11/2025 au 25/04/2026, qui tombe dans la période, n'est pas compté.",
+        "en": "Incomplete amounts returned: DefiLlama only counts SUN burns since 1 May 2026, and without the SunX share. The burn for the cycle from 27 Nov 2025 to 25 Apr 2026, which falls in the period, is not counted."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Une part des revenus de SunSwap V2, de SunPump et de SunX rachète des SUN, brûlés par cycles de plusieurs mois : 678 547 188 SUN brûlés au total du 15/12/2021 au 25/07/2026 d'après l'annonce officielle du 51e cycle (9 025 027 SUN pour la période du 25/04 au 25/07/2026). DefiLlama ne compte que la part des frais de SunSwap V2 (1/6 des frais d'échange), et seulement depuis le 01/05/2026.",
+        "en": "Part of the revenue of SunSwap V2, SunPump and SunX buys back SUN, burned in cycles of several months: 678,547,188 SUN burned in total from 15 Dec 2021 to 25 Jul 2026 according to the official announcement of the 51st cycle (9,025,027 SUN for the period from 25 Apr to 25 Jul 2026). DefiLlama only counts the SunSwap V2 fee share (1/6 of swap fees), and only since 1 May 2026."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/sun"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/sun-token"
+        },
+        {
+          "label": {
+            "fr": "SunSwap : annonce du 51e cycle de rachat et burn de SUN (totaux par source depuis 2021)",
+            "en": "SunSwap: announcement of the 51st SUN buyback-and-burn cycle (totals by source since 2021)"
+          },
+          "url": "https://sunswap.zendesk.com/hc/en-us/articles/60419313030425"
+        },
+        {
+          "label": {
+            "fr": "SunSwap : rachats et burns financés par SunPump",
+            "en": "SunSwap: buybacks and burns funded by SunPump"
+          },
+          "url": "https://sunswap.zendesk.com/hc/en-us/articles/48481702922905"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : SunSwap V2 (1/6 des frais d'échange rachète et brûle des SUN)",
+            "en": "DefiLlama code: SunSwap V2 (1/6 of swap fees buys back and burns SUN)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/sunswap-v2.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
     },
     "reserve-protocol": {
       "statut": "en_verification",
