@@ -376,7 +376,7 @@ class TestPiloteGeneralise(unittest.TestCase):
         liste = [(i, fiche(i), {"defillama": f"s{i}"}) for i in ("a", "b")]
         circulations = {"gecko-a": COINGECKO, "gecko-b": dict(COINGECKO, circulation_fin=float("inf"))}
         anomalies = []
-        with patch("pilote_v3.circulation", side_effect=lambda ident, fin, anomalies, jour=None: circulations[ident]), \
+        with patch("pilote_v3.circulation", side_effect=lambda ident, fin, anomalies, jour=None, points=None: circulations[ident]), \
                 redirect_stdout(io.StringIO()):
             donnees = p.telecharger(liste, date(2026, 12, 31), anomalies)
         self.assertEqual(list(donnees), ["a"])
@@ -681,6 +681,94 @@ def hr_jour_par_jour(fin, valeur=10, manquants=()):
         hr[f"{n}j"] = {"somme": valeur * (n - absents), "jours_manquants": absents, "premier_jour": str(jours[-1])}
     hr["par_jour"] = par_jour
     return hr
+
+
+class TestDebutProtocole(unittest.TestCase):
+    """Protocole lancé pendant la fenêtre : jours d'avant ses premières données comptés pour 0 (27/12/2026)."""
+    FIN = date(2026, 12, 15)
+    REGLAGE = {"debut_protocole": {"date": "2026-07-23", "source": "https://exemple.org"}}
+
+    def mesures(self, premier, trou=None, avant=None):
+        points = {premier + i * p.JOUR: 10 for i in range((self.FIN - premier).days + 1)}
+        points.pop(trou, None)
+        points.update(avant or {})
+        return {m: {f"{n}j": p.fenetre(points, self.FIN, n, "x", []) for n in p.DUREES} for m in p.MESURES}
+
+    def test_jours_d_avant_comptes_pour_zero(self):
+        brutes = self.mesures(date(2026, 7, 25))
+        retenues, applique = p.depuis_debut_protocole(brutes, self.REGLAGE, self.FIN)
+        self.assertEqual(applique, {"date": "2026-07-23", "premier_jour": "2026-07-25", "jours_a_zero": 221})
+        self.assertEqual(brutes["Revenue"]["365j"]["jours_manquants"], 221)  # données d'origine inchangées
+        self.assertEqual(retenues["Revenue"]["365j"]["jours_manquants"], 0)
+        self.assertEqual(retenues["Revenue"]["365j"]["somme"], 1440)
+        regle = {"regle": "holders_revenue", "exclusions": []}
+        retenu = p.retenu_calcule(regle, retenues["HoldersRevenue"], self.FIN)
+        self.assertEqual((retenu["retenu_365j"], retenu.get("manque")), (1440.0, None))
+        self.assertEqual(p.calculs(retenues, retenu, 1)["score_E21"], 100)
+        # Avec aussi un programme de rachat commencé plus tard : les deux règles se combinent.
+        jour = date(2026, 7, 25)
+        zeros = {jour + i * p.JOUR: 0 for i in range(9)}
+        combine, _ = p.depuis_debut_protocole(self.mesures(date(2026, 8, 3), avant=zeros), self.REGLAGE, self.FIN)
+        programme = dict(regle, debut_programme={"date": "2026-08-03", "source": "https://exemple.org"})
+        self.assertEqual(p.retenu_calcule(programme, combine["HoldersRevenue"], self.FIN)["retenu_365j"], 1350.0)
+
+    def test_donnees_qui_restent_manquantes(self):
+        for cas, brutes in {"plus de 3 jours": self.mesures(date(2026, 7, 27)),
+                            "trou ensuite": self.mesures(date(2026, 7, 25), trou=date(2026, 9, 1))}.items():
+            retenues, applique = p.depuis_debut_protocole(brutes, self.REGLAGE, self.FIN)
+            self.assertGreater(retenues["Revenue"]["365j"]["jours_manquants"], 0, cas)
+            self.assertIsNone(applique["premier_jour"], cas)
+
+    def test_date_contredite_ou_sans_effet(self):
+        brutes = self.mesures(date(2026, 7, 25), avant={date(2026, 7, 1): 5})
+        self.assertIn("avant la date déclarée", p.depuis_debut_protocole(brutes, self.REGLAGE, self.FIN)[1]["erreur"])
+        ancien = {"debut_protocole": {"date": "2025-12-01", "source": "https://exemple.org"}}
+        self.assertEqual(p.depuis_debut_protocole(brutes, ancien, self.FIN), (brutes, None))
+        self.assertEqual(p.depuis_debut_protocole(brutes, {}, self.FIN), (brutes, None))
+
+    def test_reglage_controle(self):
+        fiches = {"fiches": [fiche("a")]}
+        bon = {"projets": {"a": {"defillama": "sa", **self.REGLAGE}}}
+        self.assertEqual(len(p.projets_a_calculer(fiches, bon)), 1)
+        for faux in ({"defillama": "sa", "debut_protocole": "2026-07-23"}, {"defillama": None, **self.REGLAGE}):
+            with self.assertRaises(ValueError, msg=faux):
+                p.projets_a_calculer(fiches, {"projets": {"a": faux}})
+
+
+class TestAjout(unittest.TestCase):
+    @patch("pilote_v3.obtenir")
+    def test_points_releves_seulement_si_l_api_n_a_pas_le_jour(self, obtenir):
+        fin = date(2026, 12, 15)
+        ms = lambda j: datetime(j.year, j.month, j.day, tzinfo=timezone.utc).timestamp() * 1000
+        jours = [date(2025, 12, 28), fin]
+        obtenir.return_value = {"prices": [[ms(j), 2] for j in jours], "market_caps": [[ms(j), 200] for j in jours]}
+        points = {"2025-12-18": {"prix": 1, "market_cap": 80}, "2025-12-28": {"prix": 1, "market_cap": 999},
+                  "2025-12-01": {"prix": 1, "market_cap": 1}}
+        c = p.circulation("x", fin, [], points=points)
+        self.assertEqual((c["date_debut_utilisee"], c["circulation_debut"], c["facteur_dilution"]), ("2025-12-18", 80, 0.8))
+        self.assertEqual(c["points_ajoutes"], ["2025-12-18"])
+        self.assertNotIn("points_ajoutes", p.circulation("x", fin, []))
+
+    def test_fichier_des_points(self):
+        self.assertIn("usual", p.lire_points())
+        bon = {"a_propos": "", "points": {"x": {"source": "https://a.org", "jours": {"2025-12-18": {"prix": 1, "market_cap": 2}}}}}
+        self.assertTrue(p.points_valides(bon))
+        for jours in ({}, {"2025-12-32": {"prix": 1, "market_cap": 2}}, {"2025-12-18": {"prix": 0, "market_cap": 2}}):
+            self.assertFalse(p.points_valides({"a_propos": "", "points": {"x": {"source": "https://a.org", "jours": jours}}}))
+
+    @patch("pilote_v3.ecrire")
+    @patch("pilote_v3.telecharger", return_value={})
+    def test_ajout_incomplet_ne_change_rien(self, telecharger, ecrire):
+        self.assertEqual(p.main(["--ajouter", "usual"]), 1)
+        self.assertEqual([i for i, _, _ in telecharger.call_args.args[0]], ["usual"])
+        self.assertEqual(p.main(["--ajouter", "inconnu"]), 1)
+        self.assertEqual(p.main(["--ajouter"]), 1)
+        ecrire.assert_not_called()
+
+    def test_fiche_courte_sans_note_v2(self):
+        projets = p.lire(p.RESULTATS)["projets"]
+        self.assertIsNone(projets["usual"]["score_v2"])
+        self.assertIsNotNone(projets["pendle"]["score_v2"])
 
 
 class TestPeriodesGardees(unittest.TestCase):

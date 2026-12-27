@@ -21,6 +21,9 @@ bilingue et source dans les réglages, ex. edgeX : premier chiffre fiable après
 CoinGecko) : la circulation du début est celle de ce jour-là, le badge garde la date de lancement.
 Programme commencé pendant la fenêtre (date de début
 sourcée dans la règle) : les jours sans Holders Revenue avant cette date comptent pour 0.
+Protocole lancé pendant la fenêtre (debut_protocole : date sourcée dans les réglages) : les jours sans
+donnée DefiLlama avant son premier jour de données comptent pour 0 (frais, revenus et Holders Revenue),
+si ce premier jour tombe entre le lancement et 3 jours après.
 Donnée manquante (circulation introuvable, Holders Revenue incomplet) : champ « manque » ; saisie
 incohérente : champ « erreur ». notes_e21.py met le projet « Hors notation » dans le premier cas et
 s'arrête dans le second. Donnée que DefiLlama ne compte qu'en partie d'après une source, sans jour
@@ -30,9 +33,16 @@ montant retenu, recopiée dans les résultats ; notes_e21.py met aussi le projet
 Usage :
   python recherche/pilote_v3.py               télécharge les données de toutes les fiches, puis calcule
   python recherche/pilote_v3.py --recalculer  recalcule sans réseau, avec les données déjà téléchargées
+  python recherche/pilote_v3.py --ajouter a b télécharge seulement les fiches a et b, sur la fenêtre déjà
+                                              enregistrée, sans retélécharger les autres
   python recherche/pilote_v3.py --verifier    vérifie que les résultats enregistrés sont à jour
 Après un téléchargement, la fenêtre a changé : lancer python recherche/circulation_hyperliquid.py, puis
 pilote_v3.py --recalculer, puis python recherche/notes_e21.py.
+
+L'API publique de CoinGecko ne donne que les 365 derniers jours : pour une fiche ajoutée après coup, les
+premiers jours de la fenêtre peuvent être lus dans recherche/circulation_points.json (prix et market cap
+CoinGecko d'un jour, avec leur source). Un point n'est utilisé que si l'API n'a pas ce jour ; il est alors
+noté dans les résultats (points_ajoutes).
 
 Sorties : recherche/pilote_v3_resultats.json et .md. Dans le JSON : date_calcul = téléchargement,
 date_recalcul = dernier recalcul sans réseau (null sinon), anomalies = anomalies du téléchargement,
@@ -51,6 +61,7 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 RESULTATS = ICI / "pilote_v3_resultats.json"
 RAPPORT = ICI / "pilote_v3_resultats.md"
+POINTS = ICI / "circulation_points.json"
 DUREES = (365, 90, 30)
 MESURES = ("Fees", "Revenue", "HoldersRevenue")
 COLONNES = ("score_v2", "score_E2_brut", "score_E21")
@@ -58,7 +69,7 @@ NC = "non calculable"
 ATTENTE = "à compléter"
 JOUR = timedelta(days=1)
 TOLERANCE = 1e-9
-REGLAGES = {"defillama", "comparaison", "reconstitution", "lancement", "debut_circulation", "note"}
+REGLAGES = {"defillama", "comparaison", "reconstitution", "lancement", "debut_circulation", "debut_protocole", "note"}
 VIDE = {"regle": None, "retenu_365j": None, "retenu_90j": None, "retenu_30j": None, "exclu_365j": None}
 REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
@@ -74,7 +85,7 @@ RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilo
 # Revenue de la période et Holders Revenue des jours gardés, quand toute la période est gardée) :
 # exemple réel, Jupiter le 17/12/2026, 36 240 751,54 $ contre 36 240 751,54000001 $.
 ARRONDI = 1e-9
-TOLERANCE_DEBUT = 3  # jours : la circulation du début peut être prise jusqu'à 3 jours après le premier jour voulu
+TOLERANCE_DEBUT = 3  # jours : la circulation du début peut être prise jusqu'à 3 jours après le premier jour voulu ; même délai entre le lancement d'un protocole et ses premières données DefiLlama
 
 
 def nombre(v):
@@ -262,7 +273,28 @@ def url_coingecko(ident):
             "?vs_currency=usd&days=365&interval=daily")
 
 
-def circulation(ident, fin, anomalies, jour=None):
+def points_valides(points):
+    """circulation_points.json : {"a_propos", "points": {identifiant CoinGecko: {"source" (lien https),
+    "jours": {AAAA-MM-JJ: {"prix", "market_cap"}}}}}, montants positifs."""
+    return (isinstance(points, dict) and set(points) == {"a_propos", "points"} and isinstance(points["points"], dict)
+            and all(isinstance(g, dict) and set(g) == {"source", "jours"} and lien_https(g["source"])
+                    and isinstance(g["jours"], dict) and g["jours"]
+                    and all(date_valide(j) and isinstance(v, dict) and set(v) == {"prix", "market_cap"}
+                            and all(fini(x) and x > 0 for x in v.values()) for j, v in g["jours"].items())
+                    for g in points["points"].values()))
+
+
+def lire_points():
+    points = lire(POINTS) if POINTS.exists() else {"a_propos": "", "points": {}}
+    if not points_valides(points):
+        raise ValueError("circulation_points.json : {a_propos, points: {identifiant CoinGecko: {source (lien https), "
+                         "jours: {AAAA-MM-JJ: {prix, market_cap}}}}} attendu")
+    return points["points"]
+
+
+def circulation(ident, fin, anomalies, jour=None, points=None):
+    """points : jours relevés à la main ({AAAA-MM-JJ: {prix, market_cap}}), utilisés seulement quand
+    l'API n'a pas ces jours (elle s'arrête aux 365 derniers)."""
     url = url_coingecko(ident)
     label = f"{ident} / CoinGecko"
     data = obtenir(url, label, anomalies, gecko=True)
@@ -271,6 +303,9 @@ def circulation(ident, fin, anomalies, jour=None):
     debut = fin - 365 * JOUR
     offre = {j: caps[j] / p for j, p in prix.items()
              if debut <= j <= fin and p > 0 and caps.get(j, 0) > 0}
+    ajoutes = {j: v["market_cap"] / v["prix"] for t, v in (points or {}).items()
+               if debut <= (j := date.fromisoformat(t)) <= fin and j not in offre}
+    offre.update(ajoutes)
     debut = next((debut + i * JOUR for i in range(TOLERANCE_DEBUT + 1) if debut + i * JOUR in offre), None)
     if debut is None:
         anomalies.append(f"{label} — circulation initiale introuvable jusqu’à J+3")
@@ -285,6 +320,7 @@ def circulation(ident, fin, anomalies, jour=None):
             "alertes": brutes, "evenements": sauts, "derives_lentes": derives,
             "circulation_fin": offre.get(fin), "jours_manquants": 366 - len(offre),
             "facteur_dilution": dilution(offre.get(debut), offre.get(fin)),
+            **({"points_ajoutes": [str(j) for j in sorted(ajoutes)]} if ajoutes else {}),
             **({"circulation_jour": {"date": str(jour), "valeur": offre.get(jour)}} if jour else {})}
 
 
@@ -350,6 +386,39 @@ def calculs(mesures, retenu, facteur):
     return resultat
 
 
+def depuis_debut_protocole(mesures, reglage, fin):
+    """Protocole lancé pendant la fenêtre (debut_protocole, date sourcée ; règle du 27/12/2026) : les jours
+    sans donnée d'avant le premier jour de DefiLlama comptent pour 0. Ce premier jour doit tomber entre le
+    lancement et 3 jours après (même délai que pour la circulation) ; un jour sans donnée ensuite, ou des
+    données qui commencent plus tard, restent une donnée manquante ; une valeur non nulle avant le
+    lancement contredit la date (erreur). Renvoie les mesures à utiliser et ce qui a été appliqué :
+    (mesures, None) sans réglage ou si le lancement est avant la fenêtre, sinon (mesures, {date,
+    premier_jour des revenus sur 365 j, jours_a_zero}) ou (mesures, {date, erreur})."""
+    choisi = reglage.get("debut_protocole")
+    lance = date.fromisoformat(choisi["date"]) if choisi else None
+    if lance is None or not fin - 364 * JOUR < lance <= fin:
+        return mesures, None
+    retenues, applique = {}, {"date": lance.isoformat(), "premier_jour": None, "jours_a_zero": 0}
+    for nom, mesure in mesures.items():
+        retenues[nom] = dict(mesure)
+        for n in DUREES:
+            cle, debut = f"{n}j", fin - (n - 1) * JOUR
+            periode = mesure[cle]
+            non_nul = periode.get("premier_non_nul")
+            if non_nul and non_nul < lance.isoformat():
+                return mesures, {"date": lance.isoformat(),
+                                 "erreur": f"début du protocole ({lance}) : DefiLlama a déjà des données non nulles "
+                                           f"le {non_nul} ({nom}), avant la date déclarée"}
+            premier = date.fromisoformat(periode["premier_jour"]) if periode.get("premier_jour") else None
+            if (not debut < lance or premier is None or premier > lance + TOLERANCE_DEBUT * JOUR
+                    or periode["jours_manquants"] != (premier - debut).days):
+                continue
+            retenues[nom][cle] = dict(periode, jours_manquants=0, premier_jour=str(debut))
+            if nom == "Revenue" and n == 365:
+                applique.update(premier_jour=str(premier), jours_a_zero=periode["jours_manquants"])
+    return retenues, applique
+
+
 def mesures_absentes():
     """Mesures d'un projet sans slug DefiLlama : aucun jour de donnée, donc taux non calculables."""
     return {m: {f"{n}j": {"somme": None, "jours_manquants": n, "premier_jour": None} for n in DUREES} for m in MESURES}
@@ -387,6 +456,8 @@ def projets_a_calculer(fiches, reglages):
         if "debut_circulation" in r and not debut_circulation_valide(r["debut_circulation"], r.get("lancement")):
             erreurs.append("debut_circulation : {date (AAAA-MM-JJ, après le lancement), source (lien https), "
                            "raison {fr, en}} attendu")
+        if "debut_protocole" in r and not (slug and date_sourcee(r["debut_protocole"])):
+            erreurs.append("debut_protocole : {date (AAAA-MM-JJ), source (lien https)} attendu, avec un slug DefiLlama")
         if "debut_circulation" in r and fichier is not None:
             erreurs.append("debut_circulation avec une circulation reconstituée : pas prévu")
         if erreurs:
@@ -597,7 +668,7 @@ def slugs(reglage):
     return [reglage["defillama"], *reglage.get("comparaison", [])] if reglage["defillama"] else []
 
 
-def telecharger(liste, fin, anomalies, journaliers=frozenset()):
+def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None):
     """Données DefiLlama et CoinGecko de chaque fiche (environ 20 minutes pour 38 fiches, surtout à
     cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche, ou une valeur non
     finie restée dans ses données, ne fait pas perdre les autres : l'erreur est notée et la fiche
@@ -613,7 +684,8 @@ def telecharger(liste, fin, anomalies, journaliers=frozenset()):
                 time.sleep(6)
             choisi = reglage.get("debut_circulation")
             jour = date.fromisoformat(choisi["date"]) if choisi else None
-            projet = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies, jour)}
+            projet = {"defillama": mesures, "coingecko": circulation(fiche["gecko_id"], fin, anomalies, jour,
+                                                                      (points or {}).get(fiche["gecko_id"], {}).get("jours"))}
             if not tout_fini(projet):
                 raise ValueError("valeur non finie (NaN ou infini) dans les données reçues")
             donnees[ident] = projet
@@ -757,13 +829,15 @@ def calculer(donnees, liste, retenus, fin):
         slug = reglage["defillama"]
         retenue = circulation_retenue(reglage, d["coingecko"], fin.isoformat())
         facteur = retenue["facteur_dilution"]
-        mesures = d["defillama"][slug] if slug else mesures_absentes()
+        mesures, protocole = depuis_debut_protocole(d["defillama"][slug] if slug else mesures_absentes(), reglage, fin)
         retenu = retenu_calcule(retenus.get(ident), mesures["HoldersRevenue"], fin)
         projets[ident] = {
-            "nom": fiche["nom"], "slug": slug, "gecko_id": fiche["gecko_id"], "score_v2": fiche["score"],
+            "nom": fiche["nom"], "slug": slug, "gecko_id": fiche["gecko_id"], "score_v2": fiche.get("score"),
             "defillama": d["defillama"], "coingecko": d["coingecko"], "circulation_retenue": retenue,
             "retenu": retenu, **calculs(mesures, retenu, facteur),
         }
+        if protocole:
+            projets[ident]["debut_protocole"] = protocole
         comparaisons = {}
         for autre in reglage.get("comparaison", []):
             resultat = calculs(d["defillama"][autre], VIDE, facteur)
@@ -895,6 +969,14 @@ def markdown(rapport):
             lignes.append(f"\nCirculation retenue — erreur : {r['erreur']}")
         if "manque" in r:
             lignes.append(f"\nCirculation retenue — donnée manquante : {r['manque']}")
+        if c.get("points_ajoutes"):
+            lignes.append(f"\nPoints CoinGecko relevés à la main (circulation_points.json) — {', '.join(c['points_ajoutes'])}")
+        if p.get("debut_protocole"):
+            d = p["debut_protocole"]
+            effet = d.get("erreur") and f"erreur : {d['erreur']}" or (
+                f"premières données DefiLlama le {d['premier_jour']}, {d['jours_a_zero']} jours d'avant comptés pour 0"
+                if d["premier_jour"] else "sans effet, des jours de revenus manquent")
+            lignes.append(f"\nProtocole lancé le {d['date']} — {effet}")
         if not p["defillama"]:
             lignes.extend(["", "Pas de slug DefiLlama : revenus non calculables.", ""])
             continue
@@ -994,13 +1076,30 @@ def main(arguments):
         print("Résultats du pilote pas à jour : lancer python recherche/pilote_v3.py --recalculer")
         return 1
     instant = datetime.now(timezone.utc)
-    if "--recalculer" in arguments:
+    if "--ajouter" in arguments:
+        ancien = lire(RESULTATS)
+        voulus = arguments[arguments.index("--ajouter") + 1:]
+        inconnus = sorted(set(voulus) - {i for i, _, _ in liste})
+        if not voulus or inconnus:
+            print(f"--ajouter : identifiants de fiches attendus (inconnus : {', '.join(inconnus) or 'aucun'})")
+            return 1
+        fin, anomalies = date.fromisoformat(ancien["date_fin"]), []
+        journaliers = frozenset(i for i, r in retenus.items() if r.get("periodes_gardees"))
+        donnees = telecharger([l for l in liste if l[0] in voulus], fin, anomalies, journaliers, lire_points())
+        if set(donnees) != set(voulus):
+            print("Téléchargement incomplet : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
+            return 1
+        ancien["projets"].update(donnees)
+        ancien["anomalies"] += [f"{i} — fiche téléchargée après les autres, le {instant.date()}, sur la même fenêtre"
+                                for i in voulus] + anomalies
+        rapport = recalculer(ancien, liste, retenus, instant.isoformat())
+    elif "--recalculer" in arguments:
         rapport = recalculer(lire(RESULTATS), liste, retenus, instant.isoformat())
     else:
         fin = instant.date() - JOUR
         anomalies = []
         journaliers = frozenset(i for i, r in retenus.items() if r.get("periodes_gardees"))
-        donnees = telecharger(liste, fin, anomalies, journaliers)
+        donnees = telecharger(liste, fin, anomalies, journaliers, lire_points())
         if not donnees:  # réseau coupé par exemple : on ne remplace pas les résultats déjà enregistrés
             print("Aucune fiche téléchargée : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
             return 1

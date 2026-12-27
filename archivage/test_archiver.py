@@ -72,7 +72,7 @@ class TestArchive(unittest.TestCase):
             next(v for k, v in corps.items() if k in req.full_url))
         archiver.archiver(self.sortie)
         fiches = {f["id"]: f for f in json.loads(self.chemin.read_text())["fiches"]}
-        self.assertEqual(len(fiches), 38)
+        self.assertEqual(len(fiches), 43)
         self.assertEqual(ouvrir.call_count, 8)
         self.assertEqual(fiches["near"]["block"]["total_supply"], "1234567890123456789012345678901234")
         self.assertEqual(fiches["sun"]["totalSupply"]["valeur"], "18")
