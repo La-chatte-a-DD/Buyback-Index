@@ -11,13 +11,14 @@ Exemple : le 15/12/2026, 2 048 M existants − 1 721 M bloqués = 327 M.
 Contrôle : le résultat doit redonner la circulation de CoinGecko au premier jour où il la publie et le
 dernier jour de la fenêtre, et aussi le jour de chaque saut détecté par le pilote dans la série CoinGecko
 (plus de 3 % en un jour) et la veille. Écart d'au plus 0,05 % au premier bloc du jour ou, si CoinGecko
-a relevé son chiffre un peu avant 0 h UTC, à un bloc des 4 heures d'avant (champ decalage_blocs). Ces sauts
+a relevé son chiffre un peu avant 0 h UTC, à un bloc de l'heure d'avant (champ decalage_blocs). Ces sauts
 sont alors de vrais mouvements lus on-chain (émissions, blocages et déblocages), pas des corrections de CoinGecko. Le script s'arrête sinon.
 
 Pour information (soldes_projet), le script lit aussi les NEST non bloqués détenus par le projet aux
 adresses qu'il a publiées. Cette règle les compte en circulation. Les retirer baisserait la note :
 sans_soldes_projet donne le facteur obtenu. La liste n'est pas complète : la liquidité NEST que le projet
-détient dans des pools n'y figure pas (relecture du 27/12/2026 : environ 24 M NEST à chaque date).
+détient dans des pools et un portefeuille de l'équipe n'y figurent pas (relecture du 27/12/2026 : environ
+24 M NEST à chaque date).
 
 Usage : python recherche/circulation_nest.py   (après pilote_v3.py, qui fixe la fenêtre ; écrit
         recherche/circulation_nest.json, puis relancer pilote_v3.py --recalculer)
@@ -51,7 +52,7 @@ SOURCES = ["https://docs.usenest.xyz/protocol-and-security/7.4-contracts",
 TOTAL_SUPPLY, BALANCE_OF = "0x18160ddd", "0x70a08231"
 UNITE = 10 ** 18
 ECART_MAX = 0.0005  # 0,05 % avec CoinGecko, même règle
-RECUL_BLOCS, PAS_BLOCS = 14400, 600  # la valeur « 0 h » de CoinGecko peut dater de quelques heures avant
+RECUL_BLOCS, PAS_BLOCS = 3600, 600  # environ 1 h : la valeur « 0 h » de CoinGecko peut dater d'un peu avant
 
 
 def appel(methode, params, essais=4):
