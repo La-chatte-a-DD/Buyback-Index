@@ -560,7 +560,7 @@ Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il cont
 
 Circulation CoinGecko (introuvable) — — → 327 059 800.9 · Dilution — non calculable
 
-Circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+Circulation retenue (circulation_nest.json, 2025-12-15) — 214 380 948.7 → 327 054 382.1 · Dilution — 0.6555 (prudent — 0.6555) · CoinGecko sert de contrôle
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -625,45 +625,45 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | PulseX | 73.0 | 4 | 85.6 | 9 | 85.6 | 6 |
 | Render Network | 72.0 | 6 | 88.5 | 6 | 88.5 | 4 |
 | Pendle | 72.0 | 6 | 69.3 | 13 | 69.3 | 10 |
-| Pump.fun | 71.0 | 8 | 48.4 | 21 | 48.4 | 15 |
+| Pump.fun | 71.0 | 8 | 48.4 | 22 | 48.4 | 16 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 12 |
-| Jupiter | 68.0 | 11 | 39.4 | 25 | 0.0 | 27 |
-| Aave | 66.0 | 12 | 14.0 | 31 | 0.0 | 27 |
-| GMX | 64.0 | 13 | 63.2 | 15 | 10.5 | 21 |
-| SUN | 64.0 | 13 | 23.8 | 30 | 23.8 | 19 |
+| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 13 |
+| Jupiter | 68.0 | 11 | 39.4 | 26 | 0.0 | 28 |
+| Aave | 66.0 | 12 | 14.0 | 32 | 0.0 | 28 |
+| GMX | 64.0 | 13 | 63.2 | 16 | 10.5 | 22 |
+| SUN | 64.0 | 13 | 23.8 | 31 | 23.8 | 20 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 8 | 87.4 | 5 |
-| Raydium | 59.0 | 16 | 59.3 | 17 | 0.0 | 27 |
+| Raydium | 59.0 | 16 | 59.3 | 18 | 0.0 | 28 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 33 | 9.8 | 22 |
-| Sky | 58.0 | 20 | 31.2 | 27 | 31.2 | 18 |
-| Geodnet | 57.0 | 21 | 46.6 | 22 | 46.6 | 16 |
-| deBridge | 57.0 | 21 | 58.4 | 18 | 0.0 | 27 |
-| Kinetiq | 56.0 | 23 | 31.3 | 26 | 31.3 | 17 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 25 |
-| Pyth Network | 55.0 | 25 | 49.7 | 19 | 0.0 | 27 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 27 |
-| edgeX | 53.0 | 26 | 49.1 | 20 | 49.1 | 14 |
+| THORChain | 59.0 | 16 | 9.8 | 34 | 9.8 | 23 |
+| Sky | 58.0 | 20 | 31.2 | 28 | 31.2 | 19 |
+| Geodnet | 57.0 | 21 | 46.6 | 23 | 46.6 | 17 |
+| deBridge | 57.0 | 21 | 58.4 | 19 | 0.0 | 28 |
+| Kinetiq | 56.0 | 23 | 31.3 | 27 | 31.3 | 18 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 26 |
+| Pyth Network | 55.0 | 25 | 49.7 | 20 | 0.0 | 28 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 28 |
+| edgeX | 53.0 | 26 | 49.1 | 21 | 49.1 | 15 |
 | Venice | 52.0 | 28 | 85.0 | 10 | 85.0 | 7 |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 34 | 3.9 | 23 |
-| Derive | 51.0 | 29 | 42.2 | 23 | 0.0 | 27 |
-| LayerZero | 51.0 | 29 | 30.9 | 28 | 0.0 | 27 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 35 | 3.9 | 24 |
+| Derive | 51.0 | 29 | 42.2 | 24 | 0.0 | 28 |
+| LayerZero | 51.0 | 29 | 30.9 | 29 | 0.0 | 28 |
 | ORE | 50.0 | 32 | 77.5 | 12 | 77.5 | 9 |
-| Spark | 49.0 | 33 | 41.6 | 24 | 0.0 | 27 |
-| Meteora | 47.0 | 34 | 7.0 | 35 | 2.9 | 24 |
-| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 27 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 36 | 0.1 | 26 |
-| Lido | 23.0 | 37 | 29.1 | 29 | 0.0 | 27 |
+| Spark | 49.0 | 33 | 41.6 | 25 | 0.0 | 28 |
+| Meteora | 47.0 | 34 | 7.0 | 36 | 2.9 | 25 |
+| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 28 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 37 | 0.1 | 27 |
+| Lido | 23.0 | 37 | 29.1 | 30 | 0.0 | 28 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
-| StonkFun | — | — | 59.4 | 16 | 59.4 | 13 |
-| nest | — | — | non calculable | non calculable | non calculable | non calculable |
+| StonkFun | — | — | 59.4 | 17 | 59.4 | 14 |
+| nest | — | — | 65.3 | 15 | 65.3 | 12 |
 | Tornado Cash | — | — | 80.2 | 11 | 80.2 | 8 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
-| Usual | — | — | 13.3 | 32 | 13.3 | 20 |
+| Usual | — | — | 13.3 | 33 | 13.3 | 21 |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 33 (sur 36 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 34 (sur 37 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -980,5 +980,4 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - Extended / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
-- nest / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Pharaoh Exchange / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)

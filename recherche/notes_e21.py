@@ -323,8 +323,9 @@ def controler(ident, p):
 def verifier_circulation(ident, p, source, sauts):
     """Série CoinGecko : chacun de ses sauts détectés par le pilote doit être déclaré dans la saisie
     (expliqué ou non), pour qu'aucun saut ne soit ignoré sans bruit. Circulation reconstituée (fichier
-    nommé dans pilote_v3_projets.json, relu par verifier_calcul) : source api_officielle ou outil, et pas
-    de sauts CoinGecko."""
+    nommé dans pilote_v3_projets.json, relu par verifier_calcul) : pas de sauts CoinGecko. Source
+    api_officielle ou outil, ou coingecko si le fichier déclare "regle": "coingecko" (règle de CoinGecko
+    appliquée on-chain à des jours qu'il ne publie pas, cas de nest) : la note reste alors « En vérification »."""
     c = p["circulation_retenue"]
     if c["serie"] == "coingecko":
         declares = {jour for s in sauts for jour in s["dates"]}
@@ -335,8 +336,9 @@ def verifier_circulation(ident, p, source, sauts):
             raise ErreurNotes(f"{ident} : sauts de circulation CoinGecko non déclarés dans la saisie "
                               f"({', '.join(oublies)}) : les déclarer, expliqués ou non")
         return c
-    if source not in ("api_officielle", "outil"):
-        raise ErreurNotes(f"{ident} : une circulation reconstituée exige la source api_officielle ou outil")
+    if (source == "coingecko") != (c.get("regle") == "coingecko"):
+        raise ErreurNotes(f"{ident} : une circulation reconstituée exige la source api_officielle ou outil, ou "
+                          "coingecko si son fichier déclare la règle de CoinGecko (regle)")
     if sauts:
         raise ErreurNotes(f"{ident} : pas de sauts CoinGecko avec une circulation reconstituée")
     return c

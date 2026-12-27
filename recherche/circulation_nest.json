@@ -1,0 +1,805 @@
+{
+  "a_propos": "Circulation de NEST lue on-chain : offre totale − NEST bloqués en veNEST (règle de CoinGecko, vérifiée). Méthode : en-tête de recherche/circulation_nest.py.",
+  "calcule_le": "2026-12-27T19:09:02+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-15",
+  "date_fin": "2026-12-15",
+  "debut": 214380948.67467672,
+  "fin": 327054382.11258185,
+  "facteur_dilution": 0.655490219363214,
+  "facteur_dilution_prudent": 0.655490219363214,
+  "sans_soldes_projet": {
+    "debut": 61011341.31033043,
+    "fin": 223986959.63285616,
+    "facteur_dilution": 0.27238791673558127
+  },
+  "lectures": [
+    {
+      "date": "2025-12-15",
+      "bloc": 21861587,
+      "horodatage": 1765756800,
+      "offre_totale": "1065904500000000000000000000",
+      "bloque_venest": "851523551325323285685913409",
+      "poches": {
+        "tresorerie_croissance": "129997337419476926124809753",
+        "fonds_ecosysteme": "3295225000000000000000000",
+        "hype_engine": "1854915200443145860000000",
+        "equipe": "222724726000986637500000",
+        "fonds_assistance": "586748803659139587107954",
+        "multisig_administration": "0",
+        "airdrop_non_reclame": "17412656214766087235603976"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 53919550,
+      "horodatage": 1797292800,
+      "offre_totale": "2048297811811173495708994156",
+      "bloque_venest": "1721243429698591657968095061",
+      "poches": {
+        "tresorerie_croissance": "85992376233249935569043729",
+        "fonds_ecosysteme": "13918633854151080945103753",
+        "hype_engine": "2445636625911914410502524",
+        "equipe": "710775766412733782835354",
+        "fonds_assistance": "0",
+        "multisig_administration": "0",
+        "airdrop_non_reclame": "0"
+      }
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2026-04-16",
+      "bloc": 32576927,
+      "offre_moins_venest": 288279972.40203494,
+      "decalage_blocs": 0,
+      "coingecko": 288279972.4020345,
+      "ecart_pct": 1.5543122344752192e-13
+    },
+    {
+      "date": "2026-04-17",
+      "bloc": 32664767,
+      "offre_moins_venest": 297414310.9671343,
+      "decalage_blocs": 0,
+      "coingecko": 297414310.9671335,
+      "ecart_pct": 2.6645352591003757e-13
+    },
+    {
+      "date": "2026-04-18",
+      "bloc": 32752607,
+      "offre_moins_venest": 285415156.68731797,
+      "decalage_blocs": 0,
+      "coingecko": 285415156.6873174,
+      "ecart_pct": 1.9984014443252818e-13
+    },
+    {
+      "date": "2026-04-23",
+      "bloc": 33191724,
+      "offre_moins_venest": 269425583.72547835,
+      "decalage_blocs": 0,
+      "coingecko": 269425583.7254777,
+      "ecart_pct": 2.4424906541753444e-13
+    },
+    {
+      "date": "2026-04-24",
+      "bloc": 33279564,
+      "offre_moins_venest": 289659758.2199436,
+      "decalage_blocs": 0,
+      "coingecko": 289659758.21994376,
+      "ecart_pct": 6.661338147750939e-14
+    },
+    {
+      "date": "2026-04-25",
+      "bloc": 33367404,
+      "offre_moins_venest": 272719055.5724437,
+      "decalage_blocs": 0,
+      "coingecko": 272719055.5724437,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-04-30",
+      "bloc": 33806520,
+      "offre_moins_venest": 260626914.24382246,
+      "decalage_blocs": 0,
+      "coingecko": 260626914.24382257,
+      "ecart_pct": 4.440892098500626e-14
+    },
+    {
+      "date": "2026-05-01",
+      "bloc": 33894360,
+      "offre_moins_venest": 281412672.4760885,
+      "decalage_blocs": 0,
+      "coingecko": 281412672.4760885,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-05-07",
+      "bloc": 34421319,
+      "offre_moins_venest": 267609696.95579377,
+      "decalage_blocs": 0,
+      "coingecko": 267609688.32974553,
+      "ecart_pct": 3.2233691937832987e-06
+    },
+    {
+      "date": "2026-05-08",
+      "bloc": 34509076,
+      "offre_moins_venest": 280398921.9726887,
+      "decalage_blocs": 0,
+      "coingecko": 280398921.9726887,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-05-14",
+      "bloc": 35036116,
+      "offre_moins_venest": 266039038.93847838,
+      "decalage_blocs": 0,
+      "coingecko": 266039025.9116304,
+      "ecart_pct": 4.896592864511717e-06
+    },
+    {
+      "date": "2026-05-15",
+      "bloc": 35123956,
+      "offre_moins_venest": 285338628.3970109,
+      "decalage_blocs": 0,
+      "coingecko": 285338628.39701056,
+      "ecart_pct": 1.3322676295501878e-13
+    },
+    {
+      "date": "2026-05-19",
+      "bloc": 35475316,
+      "offre_moins_venest": 276608693.123225,
+      "decalage_blocs": 0,
+      "coingecko": 276608693.123225,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-05-20",
+      "bloc": 35563156,
+      "offre_moins_venest": 257359262.42561042,
+      "decalage_blocs": 0,
+      "coingecko": 257352060.70061994,
+      "ecart_pct": 0.002798394141811933
+    },
+    {
+      "date": "2026-05-21",
+      "bloc": 35650996,
+      "offre_moins_venest": 226662843.38035846,
+      "decalage_blocs": 0,
+      "coingecko": 226662843.38035822,
+      "ecart_pct": 1.1102230246251565e-13
+    },
+    {
+      "date": "2026-05-22",
+      "bloc": 35738836,
+      "offre_moins_venest": 245198186.1840934,
+      "decalage_blocs": 0,
+      "coingecko": 245198186.18409345,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-05-23",
+      "bloc": 35826676,
+      "offre_moins_venest": 242509363.95975745,
+      "decalage_blocs": 0,
+      "coingecko": 242506299.02696443,
+      "ecart_pct": 0.0012638569824030554
+    },
+    {
+      "date": "2026-05-24",
+      "bloc": 35914429,
+      "offre_moins_venest": 234304934.70162565,
+      "decalage_blocs": 0,
+      "coingecko": 234304934.7016258,
+      "ecart_pct": 6.661338147750939e-14
+    },
+    {
+      "date": "2026-05-26",
+      "bloc": 36090104,
+      "offre_moins_venest": 227807022.60027876,
+      "decalage_blocs": 0,
+      "coingecko": 227814039.25723457,
+      "ecart_pct": 0.0030799932166925004
+    },
+    {
+      "date": "2026-05-27",
+      "bloc": 36177944,
+      "offre_moins_venest": 217850298.73716757,
+      "decalage_blocs": 0,
+      "coingecko": 217853472.30101824,
+      "ecart_pct": 0.0014567423769484833
+    },
+    {
+      "date": "2026-05-28",
+      "bloc": 36265784,
+      "offre_moins_venest": 205393173.40862674,
+      "decalage_blocs": 0,
+      "coingecko": 205393173.40862703,
+      "ecart_pct": 1.4432899320127035e-13
+    },
+    {
+      "date": "2026-05-29",
+      "bloc": 36353624,
+      "offre_moins_venest": 225340405.7154781,
+      "decalage_blocs": 0,
+      "coingecko": 225362115.12736464,
+      "ecart_pct": 0.009633123949992495
+    },
+    {
+      "date": "2026-06-04",
+      "bloc": 36880575,
+      "offre_moins_venest": 207868839.20092613,
+      "decalage_blocs": 0,
+      "coingecko": 207920313.1177101,
+      "ecart_pct": 0.024756559862837424
+    },
+    {
+      "date": "2026-06-05",
+      "bloc": 36968415,
+      "offre_moins_venest": 227428879.3418254,
+      "decalage_blocs": 0,
+      "coingecko": 227478091.54039478,
+      "ecart_pct": 0.021633818991595444
+    },
+    {
+      "date": "2026-06-10",
+      "bloc": 37407527,
+      "offre_moins_venest": 221833334.8109795,
+      "decalage_blocs": 0,
+      "coingecko": 221833334.81097913,
+      "ecart_pct": 1.5543122344752192e-13
+    },
+    {
+      "date": "2026-06-11",
+      "bloc": 37495367,
+      "offre_moins_venest": 211931261.9983174,
+      "decalage_blocs": 0,
+      "coingecko": 211933261.99831724,
+      "ecart_pct": 0.0009436933027795469
+    },
+    {
+      "date": "2026-06-12",
+      "bloc": 37583207,
+      "offre_moins_venest": 226820887.64700577,
+      "decalage_blocs": 0,
+      "coingecko": 226893984.26338986,
+      "ecart_pct": 0.03221619851289104
+    },
+    {
+      "date": "2026-06-17",
+      "bloc": 38022321,
+      "offre_moins_venest": 218029938.38986433,
+      "decalage_blocs": 0,
+      "coingecko": 218031185.74641538,
+      "ecart_pct": 0.0005721000630121154
+    },
+    {
+      "date": "2026-06-18",
+      "bloc": 38110161,
+      "offre_moins_venest": 206654262.77133223,
+      "decalage_blocs": 0,
+      "coingecko": 206654869.23218656,
+      "ecart_pct": 0.00029346555276976716
+    },
+    {
+      "date": "2026-06-19",
+      "bloc": 38198001,
+      "offre_moins_venest": 225885269.45905364,
+      "decalage_blocs": 0,
+      "coingecko": 225887237.46375367,
+      "ecart_pct": 0.0008712332410287793
+    },
+    {
+      "date": "2026-06-22",
+      "bloc": 38461428,
+      "offre_moins_venest": 223133795.41553763,
+      "decalage_blocs": 0,
+      "coingecko": 223133795.41553736,
+      "ecart_pct": 1.1102230246251565e-13
+    },
+    {
+      "date": "2026-06-23",
+      "bloc": 38549268,
+      "offre_moins_venest": 209525298.96917266,
+      "decalage_blocs": 0,
+      "coingecko": 209568485.7925918,
+      "ecart_pct": 0.020607498907010413
+    },
+    {
+      "date": "2026-06-25",
+      "bloc": 38724948,
+      "offre_moins_venest": 202695396.1566354,
+      "decalage_blocs": 0,
+      "coingecko": 202695396.15663478,
+      "ecart_pct": 3.1086244689504383e-13
+    },
+    {
+      "date": "2026-06-26",
+      "bloc": 38811588,
+      "offre_moins_venest": 221287856.5790131,
+      "decalage_blocs": -1200,
+      "coingecko": 221287856.5790131,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-06-27",
+      "bloc": 38900628,
+      "offre_moins_venest": 220039343.63502786,
+      "decalage_blocs": 0,
+      "coingecko": 220074927.97321987,
+      "ecart_pct": 0.016169192247261766
+    },
+    {
+      "date": "2026-06-28",
+      "bloc": 38988380,
+      "offre_moins_venest": 209388903.5457327,
+      "decalage_blocs": 0,
+      "coingecko": 209416725.92641234,
+      "ecart_pct": 0.013285653548711363
+    },
+    {
+      "date": "2026-07-02",
+      "bloc": 39339740,
+      "offre_moins_venest": 202746766.67516908,
+      "decalage_blocs": 0,
+      "coingecko": 202746766.67516896,
+      "ecart_pct": 6.661338147750939e-14
+    },
+    {
+      "date": "2026-07-03",
+      "bloc": 39427579,
+      "offre_moins_venest": 221172790.6932891,
+      "decalage_blocs": 0,
+      "coingecko": 221202651.68601823,
+      "ecart_pct": 0.013499382806458904
+    },
+    {
+      "date": "2026-07-09",
+      "bloc": 39954530,
+      "offre_moins_venest": 212949841.81054845,
+      "decalage_blocs": 0,
+      "coingecko": 212960348.38628367,
+      "ecart_pct": 0.004933583089450355
+    },
+    {
+      "date": "2026-07-10",
+      "bloc": 40042370,
+      "offre_moins_venest": 229883337.07560918,
+      "decalage_blocs": 0,
+      "coingecko": 229883337.07560924,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-07-15",
+      "bloc": 40481483,
+      "offre_moins_venest": 224677912.4509963,
+      "decalage_blocs": 0,
+      "coingecko": 224677912.4509964,
+      "ecart_pct": 4.440892098500626e-14
+    },
+    {
+      "date": "2026-07-16",
+      "bloc": 40569323,
+      "offre_moins_venest": 212249269.1179523,
+      "decalage_blocs": 0,
+      "coingecko": 212250576.4648664,
+      "ecart_pct": 0.0006159450475440309
+    },
+    {
+      "date": "2026-07-17",
+      "bloc": 40657163,
+      "offre_moins_venest": 228885276.928654,
+      "decalage_blocs": 0,
+      "coingecko": 228900842.51736856,
+      "ecart_pct": 0.006800144789065321
+    },
+    {
+      "date": "2026-07-23",
+      "bloc": 41184113,
+      "offre_moins_venest": 221614267.77072024,
+      "decalage_blocs": 0,
+      "coingecko": 221614267.77072027,
+      "ecart_pct": 1.1102230246251565e-14
+    },
+    {
+      "date": "2026-07-24",
+      "bloc": 41271953,
+      "offre_moins_venest": 235997575.23844203,
+      "decalage_blocs": 0,
+      "coingecko": 236021884.10526827,
+      "ecart_pct": 0.010299412242376071
+    },
+    {
+      "date": "2026-07-30",
+      "bloc": 41798915,
+      "offre_moins_venest": 230135054.8447043,
+      "decalage_blocs": 0,
+      "coingecko": 230135054.84470367,
+      "ecart_pct": 2.6645352591003757e-13
+    },
+    {
+      "date": "2026-07-31",
+      "bloc": 41886755,
+      "offre_moins_venest": 245662253.54436857,
+      "decalage_blocs": 0,
+      "coingecko": 245683729.25665116,
+      "ecart_pct": 0.008741202499484846
+    },
+    {
+      "date": "2026-08-06",
+      "bloc": 42413729,
+      "offre_moins_venest": 238279721.84302583,
+      "decalage_blocs": 0,
+      "coingecko": 238279721.8430252,
+      "ecart_pct": 2.6645352591003757e-13
+    },
+    {
+      "date": "2026-08-07",
+      "bloc": 42501569,
+      "offre_moins_venest": 254126591.05770913,
+      "decalage_blocs": 0,
+      "coingecko": 254146527.7418654,
+      "ecart_pct": 0.007844562872216798
+    },
+    {
+      "date": "2026-08-12",
+      "bloc": 42940704,
+      "offre_moins_venest": 251371087.50960204,
+      "decalage_blocs": 0,
+      "coingecko": 251371087.50960135,
+      "ecart_pct": 2.6645352591003757e-13
+    },
+    {
+      "date": "2026-08-13",
+      "bloc": 43028544,
+      "offre_moins_venest": 241462008.72253224,
+      "decalage_blocs": 0,
+      "coingecko": 241462008.72253153,
+      "ecart_pct": 2.886579864025407e-13
+    },
+    {
+      "date": "2026-08-14",
+      "bloc": 43116384,
+      "offre_moins_venest": 254734280.69978258,
+      "decalage_blocs": 0,
+      "coingecko": 254755257.60634825,
+      "ecart_pct": 0.008234140783891508
+    },
+    {
+      "date": "2026-08-20",
+      "bloc": 43643362,
+      "offre_moins_venest": 248741799.44375518,
+      "decalage_blocs": 0,
+      "coingecko": 248741799.44375515,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-08-21",
+      "bloc": 43728802,
+      "offre_moins_venest": 263409429.3078627,
+      "decalage_blocs": -2400,
+      "coingecko": 263429813.85511088,
+      "ecart_pct": 0.007738132199186509
+    },
+    {
+      "date": "2026-08-27",
+      "bloc": 44258175,
+      "offre_moins_venest": 252289490.1290342,
+      "decalage_blocs": 0,
+      "coingecko": 252289490.12903357,
+      "ecart_pct": 2.4424906541753444e-13
+    },
+    {
+      "date": "2026-08-28",
+      "bloc": 44346015,
+      "offre_moins_venest": 268563851.50352204,
+      "decalage_blocs": 0,
+      "coingecko": 268676342.7109494,
+      "ecart_pct": 0.04186866855948601
+    },
+    {
+      "date": "2026-08-31",
+      "bloc": 44609470,
+      "offre_moins_venest": 263253880.04761058,
+      "decalage_blocs": 0,
+      "coingecko": 263295129.94901657,
+      "ecart_pct": 0.01566679239907165
+    },
+    {
+      "date": "2026-09-01",
+      "bloc": 44697310,
+      "offre_moins_venest": 248329686.93573052,
+      "decalage_blocs": 0,
+      "coingecko": 248331941.99534702,
+      "ecart_pct": 0.0009080827856444706
+    },
+    {
+      "date": "2026-09-03",
+      "bloc": 44872990,
+      "offre_moins_venest": 246272047.05994418,
+      "decalage_blocs": 0,
+      "coingecko": 246271189.53561452,
+      "ecart_pct": 0.00034820326781925814
+    },
+    {
+      "date": "2026-09-04",
+      "bloc": 44960830,
+      "offre_moins_venest": 258768090.01241222,
+      "decalage_blocs": 0,
+      "coingecko": 258856797.9861884,
+      "ecart_pct": 0.034269130448305596
+    },
+    {
+      "date": "2026-09-05",
+      "bloc": 45048670,
+      "offre_moins_venest": 248315416.02747774,
+      "decalage_blocs": 0,
+      "coingecko": 248315416.0274775,
+      "ecart_pct": 8.881784197001252e-14
+    },
+    {
+      "date": "2026-09-10",
+      "bloc": 45487807,
+      "offre_moins_venest": 242457672.84503868,
+      "decalage_blocs": 0,
+      "coingecko": 242457672.84503838,
+      "ecart_pct": 1.3322676295501878e-13
+    },
+    {
+      "date": "2026-09-11",
+      "bloc": 45575647,
+      "offre_moins_venest": 256077781.6933171,
+      "decalage_blocs": 0,
+      "coingecko": 256077781.69331697,
+      "ecart_pct": 4.440892098500626e-14
+    },
+    {
+      "date": "2026-09-17",
+      "bloc": 46102614,
+      "offre_moins_venest": 243847469.64589906,
+      "decalage_blocs": 0,
+      "coingecko": 243847469.64589903,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-09-18",
+      "bloc": 46190454,
+      "offre_moins_venest": 273613592.5151748,
+      "decalage_blocs": 0,
+      "coingecko": 273613592.51517415,
+      "ecart_pct": 2.4424906541753444e-13
+    },
+    {
+      "date": "2026-09-21",
+      "bloc": 46452696,
+      "offre_moins_venest": 266968100.76456752,
+      "decalage_blocs": -1200,
+      "coingecko": 266968100.76456687,
+      "ecart_pct": 2.4424906541753444e-13
+    },
+    {
+      "date": "2026-09-22",
+      "bloc": 46539936,
+      "offre_moins_venest": 257674423.80643725,
+      "decalage_blocs": -1800,
+      "coingecko": 257679679.1861272,
+      "ecart_pct": 0.0020395010217888476
+    },
+    {
+      "date": "2026-09-24",
+      "bloc": 46717416,
+      "offre_moins_venest": 254992760.8627105,
+      "decalage_blocs": 0,
+      "coingecko": 254992760.86271,
+      "ecart_pct": 1.9984014443252818e-13
+    },
+    {
+      "date": "2026-09-25",
+      "bloc": 46805256,
+      "offre_moins_venest": 262964397.59943268,
+      "decalage_blocs": 0,
+      "coingecko": 262964576.05311394,
+      "ecart_pct": 6.78622512295668e-05
+    },
+    {
+      "date": "2026-10-01",
+      "bloc": 47332215,
+      "offre_moins_venest": 251973009.10931468,
+      "decalage_blocs": 0,
+      "coingecko": 251973009.10931492,
+      "ecart_pct": 9.992007221626409e-14
+    },
+    {
+      "date": "2026-10-02",
+      "bloc": 47420055,
+      "offre_moins_venest": 266004582.3280961,
+      "decalage_blocs": 0,
+      "coingecko": 266034228.03611258,
+      "ecart_pct": 0.011143569094596018
+    },
+    {
+      "date": "2026-10-08",
+      "bloc": 47947011,
+      "offre_moins_venest": 254140062.42428535,
+      "decalage_blocs": 0,
+      "coingecko": 254140062.4242854,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-10-09",
+      "bloc": 48032451,
+      "offre_moins_venest": 269848706.57344466,
+      "decalage_blocs": -2400,
+      "coingecko": 269848706.57344484,
+      "ecart_pct": 6.661338147750939e-14
+    },
+    {
+      "date": "2026-10-15",
+      "bloc": 48561822,
+      "offre_moins_venest": 261466705.7853823,
+      "decalage_blocs": 0,
+      "coingecko": 261477383.49585223,
+      "ecart_pct": 0.004083607663185607
+    },
+    {
+      "date": "2026-10-16",
+      "bloc": 48649662,
+      "offre_moins_venest": 274787104.2332038,
+      "decalage_blocs": 0,
+      "coingecko": 274813644.7769127,
+      "ecart_pct": 0.009657651362404707
+    },
+    {
+      "date": "2026-10-22",
+      "bloc": 49176702,
+      "offre_moins_venest": 268730586.3815976,
+      "decalage_blocs": 0,
+      "coingecko": 268730586.3815975,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-10-23",
+      "bloc": 49264542,
+      "offre_moins_venest": 284641738.267833,
+      "decalage_blocs": 0,
+      "coingecko": 284675939.571465,
+      "ecart_pct": 0.012014118117431583
+    },
+    {
+      "date": "2026-10-29",
+      "bloc": 49791527,
+      "offre_moins_venest": 277045721.9115827,
+      "decalage_blocs": 0,
+      "coingecko": 277045721.9115827,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-10-30",
+      "bloc": 49879367,
+      "offre_moins_venest": 291483978.1648463,
+      "decalage_blocs": 0,
+      "coingecko": 291483978.1648462,
+      "ecart_pct": 4.440892098500626e-14
+    },
+    {
+      "date": "2026-11-05",
+      "bloc": 50406350,
+      "offre_moins_venest": 287391974.43497616,
+      "decalage_blocs": 0,
+      "coingecko": 287391974.4349761,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-11-06",
+      "bloc": 50494190,
+      "offre_moins_venest": 300493713.1732495,
+      "decalage_blocs": 0,
+      "coingecko": 300493713.1732495,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-11-12",
+      "bloc": 51021171,
+      "offre_moins_venest": 287477585.52963775,
+      "decalage_blocs": 0,
+      "coingecko": 287477585.5296378,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-11-13",
+      "bloc": 51108953,
+      "offre_moins_venest": 301437759.720067,
+      "decalage_blocs": 0,
+      "coingecko": 301487153.3902345,
+      "ecart_pct": 0.01638334158255983
+    },
+    {
+      "date": "2026-11-19",
+      "bloc": 51635934,
+      "offre_moins_venest": 297080509.2829656,
+      "decalage_blocs": 0,
+      "coingecko": 297080509.28296566,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-11-20",
+      "bloc": 51723774,
+      "offre_moins_venest": 315829689.9797962,
+      "decalage_blocs": 0,
+      "coingecko": 315829840.7619076,
+      "ecart_pct": 4.7741565856185275e-05
+    },
+    {
+      "date": "2026-11-26",
+      "bloc": 52250754,
+      "offre_moins_venest": 302178086.9143229,
+      "decalage_blocs": 0,
+      "coingecko": 302178086.91432285,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-11-27",
+      "bloc": 52335594,
+      "offre_moins_venest": 318179831.22700095,
+      "decalage_blocs": -3000,
+      "coingecko": 318179831.22700095,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "bloc": 52865578,
+      "offre_moins_venest": 305089870.8819699,
+      "decalage_blocs": 0,
+      "coingecko": 305089870.8819699,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-12-04",
+      "bloc": 52953418,
+      "offre_moins_venest": 327255141.85732764,
+      "decalage_blocs": 0,
+      "coingecko": 327378386.9607234,
+      "ecart_pct": 0.0376460720391214
+    },
+    {
+      "date": "2026-12-10",
+      "bloc": 53480404,
+      "offre_moins_venest": 321326079.4079555,
+      "decalage_blocs": 0,
+      "coingecko": 321326079.4079554,
+      "ecart_pct": 4.440892098500626e-14
+    },
+    {
+      "date": "2026-12-11",
+      "bloc": 53568244,
+      "offre_moins_venest": 335502765.5100085,
+      "decalage_blocs": 0,
+      "coingecko": 335601992.7285478,
+      "ecart_pct": 0.029566933656310912
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 53919550,
+      "offre_moins_venest": 327054382.11258185,
+      "decalage_blocs": 0,
+      "coingecko": 327059800.91227627,
+      "ecart_pct": 0.0016568222934498777
+    }
+  ],
+  "rpc": "https://hyperliquid-rpc.publicnode.com",
+  "contrat": "0x07c57e32a3c29d5659bda1d3efc2e7bf004e3035",
+  "venest": "0x2f2Ae07e3cc3391A2E27825652BA8DcdD5412074",
+  "poches": {
+    "tresorerie_croissance": "0xB59cd99f88cACc73adA8D7701197B1B3a7B9c6eC",
+    "fonds_ecosysteme": "0x8CE4d7F93f8A55E6d120F302C0BcCE502B640827",
+    "hype_engine": "0xbA6f01324F61aD4F5997C44580CF21A80655B969",
+    "equipe": "0x90D39920c60953A96BfAAFbA55F909697F55a7cC",
+    "fonds_assistance": "0x0Ccd34Be3C5F4f905308B0eF898E870Fb7930354",
+    "multisig_administration": "0x6652173b0Cb3d96d8f0198bc49670440Dec69e79",
+    "airdrop_non_reclame": "0xB97B9217B55F322F7105f34777Af9F63B3b720A6"
+  },
+  "sources": [
+    "https://docs.usenest.xyz/protocol-and-security/7.4-contracts",
+    "https://blockworks.com/token-transparency/filing/nest-exchange",
+    "https://docs.usenest.xyz/nest-explained/2.7-tokenomics"
+  ]
+}
