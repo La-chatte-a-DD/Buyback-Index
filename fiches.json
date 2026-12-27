@@ -6849,8 +6849,8 @@
      "en": "17% fee on CRV: 10% to cvxCRV stakers, 4.5% to CVX stakers, 2% to the treasury, 0.5% to whoever triggers the harvest (read from the contract)"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 9,90 M$ comptés par DefiLlama, dont 7,26 M$ d'incitations de vote ; 1,82 M$ reviennent aux stakers de cvxCRV et sont retirés du calcul du score ; la même part est retirée du P/E",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.90M counted by DefiLlama, including $7.26M of vote incentives; $1.82M goes to cvxCRV stakers and is removed from the score calculation; the same share is removed from the P/E"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 9,90 M$ comptés par DefiLlama, dont 7,26 M$ d'incitations de vote ; 1,82 M$ reviennent aux stakers de cvxCRV et sont retirés du calcul du score. Le P/E, calculé sur 30 jours, retire cette part de la même façon",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.90M counted by DefiLlama, including $7.26M of vote incentives; $1.82M goes to cvxCRV stakers and is removed from the score calculation. The P/E, based on 30 days, removes this share in the same way"
     }
    ],
    "preuves": [
