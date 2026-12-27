@@ -712,6 +712,21 @@ class TestDebutProtocole(unittest.TestCase):
         programme = dict(regle, debut_programme={"date": "2026-08-03", "source": "https://exemple.org"})
         self.assertEqual(p.retenu_calcule(programme, combine["HoldersRevenue"], self.FIN)["retenu_365j"], 1350.0)
 
+    def test_lancement_au_bord_d_une_periode(self):
+        for lance, premier, n in ((date(2026, 9, 17), date(2026, 9, 19), 90), (date(2026, 9, 15), date(2026, 9, 18), 90),
+                                  (date(2025, 12, 16), date(2025, 12, 18), 365), (date(2025, 12, 14), date(2025, 12, 17), 365)):
+            reglage = {"debut_protocole": {"date": str(lance), "source": "https://exemple.org"}}
+            retenues, applique = p.depuis_debut_protocole(self.mesures(premier), reglage, self.FIN)
+            for duree in p.DUREES:
+                self.assertEqual(retenues["HoldersRevenue"][f"{duree}j"]["jours_manquants"], 0, (lance, duree))
+            self.assertEqual(applique["premier_jour"], str(premier))
+
+    def test_zeros_de_defillama_avant_le_lancement(self):
+        zeros = {date(2026, 7, 1) + i * p.JOUR: 0 for i in range(24)}
+        retenues, applique = p.depuis_debut_protocole(self.mesures(date(2026, 7, 25), avant=zeros), self.REGLAGE, self.FIN)
+        self.assertEqual(retenues["Revenue"]["365j"]["jours_manquants"], 0)
+        self.assertEqual(applique["premier_jour"], "2026-07-23")
+
     def test_donnees_qui_restent_manquantes(self):
         for cas, brutes in {"plus de 3 jours": self.mesures(date(2026, 7, 27)),
                             "trou ensuite": self.mesures(date(2026, 7, 25), trou=date(2026, 9, 1))}.items():

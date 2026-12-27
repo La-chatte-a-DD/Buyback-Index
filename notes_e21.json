@@ -5380,13 +5380,6 @@
         },
         {
           "label": {
-            "fr": "Date de lancement du protocole",
-            "en": "Protocol launch date"
-          },
-          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/stonkfun.ts"
-        },
-        {
-          "label": {
             "fr": "StonkFun : revenus, rachats et burns",
             "en": "StonkFun: revenue, buybacks and burns"
           },
@@ -5422,8 +5415,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "nest (DEX sur HyperEVM) verse 100 % des frais d'échange aux détenteurs de NEST bloqués (veNEST) qui votent ; il n'y a pas de burn. D'après la documentation, un fonds d'assistance (10 % de l'offre au lancement) consacre ses récompenses de vote à des rachats, entre autres usages ; ces rachats ne sont pas comptés à part. Une partie des veNEST appartient à des poches du projet : le HYPE Engine (40 % de l'offre au lancement, environ 27 % des veNEST d'après la documentation), l'équipe (15 %) et le fonds écosystème (10 %). Une partie des frais comptés comme versés aux détenteurs leur revient donc.",
-        "en": "nest (a DEX on HyperEVM) pays 100% of swap fees to locked NEST holders (veNEST) who vote; there is no burn. According to the docs, an assistance fund (10% of supply at launch) spends its voting rewards on buybacks, among other uses; these buybacks are not counted separately. Part of the veNEST belongs to project buckets: the HYPE Engine (40% of supply at launch, about 27% of veNEST according to the docs), the team (15%) and the ecosystem fund (10%). Part of the fees counted as paid to holders therefore goes to them."
+        "fr": "nest (DEX) verse les frais d'échange de ses pools sur HyperEVM aux détenteurs de NEST bloqués (veNEST) qui votent. Sur ses pools Elysium, comptées par DefiLlama depuis novembre 2026, 90 % des frais restent aux fournisseurs de liquidité et 10 % vont au projet. Il n'y a pas de burn. Une partie des veNEST appartient à des poches du projet, bloquées définitivement, qui reçoivent donc une partie des frais comptés ici : HYPE Engine (environ 27 % des veNEST ; ses frais achètent des HYPE), équipe, fonds écosystème et fonds d'assistance (les frais de ces deux fonds financent notamment des rachats de NEST, non comptés à part).",
+        "en": "nest (a DEX) pays the swap fees of its HyperEVM pools to locked NEST holders (veNEST) who vote. On its Elysium pools, counted by DefiLlama since November 2026, 90% of fees stay with liquidity providers and 10% go to the project. There is no burn. Part of the veNEST belongs to permanently locked project buckets, which therefore receive part of the fees counted here: the HYPE Engine (about 27% of veNEST; its fees buy HYPE), the team, the ecosystem fund and the assistance fund (the fees of these two fund NEST buybacks among other things, not counted separately)."
       },
       "garde": null,
       "circulation": null,
@@ -5462,6 +5455,20 @@
             "en": "Blockworks: nest overview (launched in November 2025)"
           },
           "url": "https://app.blockworks.com/projects/nest-exchange/about"
+        },
+        {
+          "label": {
+            "fr": "Blockworks : déclaration de transparence de nest",
+            "en": "Blockworks: nest transparency filing"
+          },
+          "url": "https://blockworks.com/token-transparency/filing/nest-exchange"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : nest sur Elysium",
+            "en": "DefiLlama code: nest on Elysium"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/nest-avr.ts"
         },
         {
           "label": {
@@ -5594,8 +5601,8 @@
         },
         {
           "label": {
-            "fr": "Documentation Tornado Cash : récompenses des TORN bloqués",
-            "en": "Tornado Cash docs: rewards for locked TORN"
+            "fr": "Documentation Tornado Cash (copie GitBook) : récompenses des TORN bloqués",
+            "en": "Tornado Cash docs (GitBook copy): rewards for locked TORN"
           },
           "url": "https://tornado-cash-2.gitbook.io/docs/general/staking"
         }

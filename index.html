@@ -688,7 +688,7 @@ function validNotes(data){
   const figures=["taux","facteur_dilution","revenus_usd","retenu_usd","exclu_usd","garde_usd","raison_exclusion","debut_programme","debut_protocole","jeunesse","circulation"];
   const daysBetween=(from,to)=>Math.round((Date.parse(to+"T00:00:00Z")-Date.parse(from+"T00:00:00Z"))/86400000);
   const newProtocol=p=>p===null||(!!p&&typeof p==="object"&&Object.keys(p).length===2&&isDate(p.date)&&isDate(p.premier_jour)&&
-    data.date_debut<p.date&&p.date<=p.premier_jour&&daysBetween(p.date,p.premier_jour)<=3);
+    p.date<=p.premier_jour&&data.date_debut<p.premier_jour&&p.premier_jour<=data.date_fin&&daysBetween(p.date,p.premier_jour)<=3);
   const young=(j,c)=>j===null||(!!j&&typeof j==="object"&&isDate(j.lancement)&&j.depuis===c.date_debut&&
     data.date_debut<=j.lancement&&j.lancement<=j.depuis&&j.depuis<=c.date_fin&&Number.isInteger(j.jours)&&j.jours===daysBetween(j.depuis,c.date_fin)+1);
   return Object.entries(data.notes).every(([id,n])=>/^[-a-z0-9]+$/.test(id)&&!!n&&typeof n==="object"&&

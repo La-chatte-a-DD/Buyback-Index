@@ -391,12 +391,14 @@ def depuis_debut_protocole(mesures, reglage, fin):
     sans donnée d'avant le premier jour de DefiLlama comptent pour 0. Ce premier jour doit tomber entre le
     lancement et 3 jours après (même délai que pour la circulation) ; un jour sans donnée ensuite, ou des
     données qui commencent plus tard, restent une donnée manquante ; une valeur non nulle avant le
-    lancement contredit la date (erreur). Renvoie les mesures à utiliser et ce qui a été appliqué :
-    (mesures, None) sans réglage ou si le lancement est avant la fenêtre, sinon (mesures, {date,
+    lancement contredit la date (erreur). Lancement au plus 3 jours avant une période : la règle vaut aussi pour ses
+    premiers jours sans donnée. Si DefiLlama affiche 0 avant le lancement, premier_jour = la date de
+    lancement. Renvoie les mesures à utiliser et ce qui a été appliqué :
+    (mesures, None) sans réglage ou si le lancement est plus de 3 jours avant la fenêtre, sinon (mesures, {date,
     premier_jour des revenus sur 365 j, jours_a_zero}) ou (mesures, {date, erreur})."""
     choisi = reglage.get("debut_protocole")
     lance = date.fromisoformat(choisi["date"]) if choisi else None
-    if lance is None or not fin - 364 * JOUR < lance <= fin:
+    if lance is None or not fin - (364 + TOLERANCE_DEBUT) * JOUR <= lance <= fin:
         return mesures, None
     retenues, applique = {}, {"date": lance.isoformat(), "premier_jour": None, "jours_a_zero": 0}
     for nom, mesure in mesures.items():
@@ -410,12 +412,12 @@ def depuis_debut_protocole(mesures, reglage, fin):
                                  "erreur": f"début du protocole ({lance}) : DefiLlama a déjà des données non nulles "
                                            f"le {non_nul} ({nom}), avant la date déclarée"}
             premier = date.fromisoformat(periode["premier_jour"]) if periode.get("premier_jour") else None
-            if (not debut < lance or premier is None or premier > lance + TOLERANCE_DEBUT * JOUR
+            if (premier is None or not debut < premier <= lance + TOLERANCE_DEBUT * JOUR
                     or periode["jours_manquants"] != (premier - debut).days):
                 continue
             retenues[nom][cle] = dict(periode, jours_manquants=0, premier_jour=str(debut))
             if nom == "Revenue" and n == 365:
-                applique.update(premier_jour=str(premier), jours_a_zero=periode["jours_manquants"])
+                applique.update(premier_jour=str(max(premier, lance)), jours_a_zero=periode["jours_manquants"])
     return retenues, applique
 
 
@@ -975,7 +977,7 @@ def markdown(rapport):
             d = p["debut_protocole"]
             effet = d.get("erreur") and f"erreur : {d['erreur']}" or (
                 f"premières données DefiLlama le {d['premier_jour']}, {d['jours_a_zero']} jours d'avant comptés pour 0"
-                if d["premier_jour"] else "sans effet, des jours de revenus manquent")
+                if d["premier_jour"] else "sans effet sur les revenus des 365 jours")
             lignes.append(f"\nProtocole lancé le {d['date']} — {effet}")
         if not p["defillama"]:
             lignes.extend(["", "Pas de slug DefiLlama : revenus non calculables.", ""])
@@ -1090,7 +1092,9 @@ def main(arguments):
             print("Téléchargement incomplet : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
             return 1
         ancien["projets"].update(donnees)
-        ancien["anomalies"] += [f"{i} — fiche téléchargée après les autres, le {instant.date()}, sur la même fenêtre"
+        # Fiche déjà ajoutée : ses anciennes lignes sont remplacées, pas empilées.
+        ancien["anomalies"] = [a for a in ancien["anomalies"] if not any(
+            a.startswith(f"{i} — fiche téléchargée après") for i in voulus)] + [f"{i} — fiche téléchargée après les autres, le {instant.date()}, sur la même fenêtre"
                                 for i in voulus] + anomalies
         rapport = recalculer(ancien, liste, retenus, instant.isoformat())
     elif "--recalculer" in arguments:

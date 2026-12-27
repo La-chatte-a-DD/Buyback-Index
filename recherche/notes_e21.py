@@ -462,10 +462,13 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         automatiques.append({"label": {"fr": "Début de la mesure de l'offre en circulation",
                                        "en": "Start of the circulating supply measurement"}, "url": choisi["source"]})
     protocole = p.get("debut_protocole")
+    if protocole and not protocole["premier_jour"]:
+        protocole = None  # aucun jour compté pour 0 : rien à signaler
     if protocole:
         protocole = {"date": protocole["date"], "premier_jour": protocole["premier_jour"]}
-        automatiques.append({"label": {"fr": "Date de lancement du protocole", "en": "Protocol launch date"},
-                             "url": reglage["debut_protocole"]["source"]})
+        if reglage["debut_protocole"]["source"] not in [s["url"] for s in automatiques]:  # même lien que le token : une fois
+            automatiques.append({"label": {"fr": "Date de lancement du protocole", "en": "Protocol launch date"},
+                                 "url": reglage["debut_protocole"]["source"]})
     debut_programme = p["retenu"].get("debut_programme")
     if debut_programme:
         automatiques.append({"label": {"fr": "Date de début du programme", "en": "Program start date"},
@@ -611,7 +614,8 @@ def valider(objet):
         exiger(d is None or (est_date(d) and objet["date_debut"] < d <= objet["date_fin"]), f"{ou} : début du programme")
         d = n["debut_protocole"]
         exiger(d is None or (isinstance(d, dict) and set(d) == {"date", "premier_jour"} and est_date(d["date"])
-                             and est_date(d["premier_jour"]) and objet["date_debut"] < d["date"] <= d["premier_jour"]
+                             and est_date(d["premier_jour"]) and d["date"] <= d["premier_jour"]
+                             and objet["date_debut"] < d["premier_jour"] <= objet["date_fin"]
                              and jours_entre(d["date"], d["premier_jour"]) <= pilote.TOLERANCE_DEBUT),
                f"{ou} : début du protocole")
         exiger(nombre(n.get("facteur_dilution")) and 0 < n["facteur_dilution"] <= 1, f"{ou} : facteur")

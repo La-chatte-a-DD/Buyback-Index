@@ -6283,8 +6283,8 @@
     "en": "About 60% of platform revenue buys STONK on the market, which is then burned."
    },
    "detention": {
-    "fr": "Les STONK rachetés sont brûlés : 250,4 M sur 1 000 M au 27/12/2026. Le portefeuille opérateur, qui encaisse les frais et fait les rachats, n'en détenait que 27 458 ce jour-là. Rien n'oblige ce portefeuille à racheter : la part de 60 % est une annonce du projet.",
-    "en": "Repurchased STONK is burned: 250.4M out of 1,000M as of 27 Dec 2026. The operator wallet, which collects the fees and makes the buybacks, held only 27,458 that day. Nothing forces this wallet to buy back: the 60% share is a statement by the project."
+    "fr": "250,4 M de STONK brûlés sur 1 000 M au 27/12/2026 : ceux rachetés sur le marché et ceux payés en frais sur la plateforme. Le portefeuille opérateur, qui encaisse les frais et fait les rachats, n'en détenait que 27 458 ce jour-là. Rien n'oblige ce portefeuille à racheter : la part de 60 % est une annonce du projet.",
+    "en": "250.4M STONK burned out of 1,000M as of 27 Dec 2026: those bought back on the market and those paid as fees on the platform. The operator wallet, which collects the fees and makes the buybacks, held only 27,458 that day. Nothing forces this wallet to buy back: the 60% share is a statement by the project."
    },
    "alertes": [
     {
@@ -6310,8 +6310,8 @@
      "en": "From 25 Jul to 15 Dec 2026: $23.2M of buybacks out of $39.0M of revenue (59.4%)"
     },
     {
-     "fr": "Revenus en baisse : 1,4 M$ sur les 30 jours finissant le 15/12/2026, contre 24,6 M$ sur 90 jours",
-     "en": "Revenue falling: $1.4M over the 30 days ending 15 Dec 2026, against $24.6M over 90 days"
+     "fr": "Revenus en baisse par période de 30 jours, la dernière finissant le 15/12/2026 : 20,8 M$, puis 2,4 M$, puis 1,4 M$",
+     "en": "Revenue falling over successive 30-day periods, the last ending 15 Dec 2026: $20.8M, then $2.4M, then $1.4M"
     }
    ],
    "preuves": [
@@ -6374,16 +6374,16 @@
    "secteur": "DEX et agrégateur",
    "format": "courte",
    "sources_revenus": {
-    "fr": "Frais d'échange du DEX sur HyperEVM",
-    "en": "Swap fees of the DEX on HyperEVM"
+    "fr": "Frais d'échange du DEX sur HyperEVM ; 10 % des frais de ses pools sur Elysium",
+    "en": "Swap fees of the DEX on HyperEVM; 10% of the fees of its Elysium pools"
    },
    "resume": {
-    "fr": "Tous les frais d'échange sont versés aux détenteurs de NEST bloqués (veNEST) qui votent ; il n'y a pas de burn.",
-    "en": "All swap fees are paid to locked NEST holders (veNEST) who vote; there is no burn."
+    "fr": "Les frais d'échange des pools sur HyperEVM sont versés aux détenteurs de NEST bloqués (veNEST) qui votent ; il n'y a pas de burn.",
+    "en": "Swap fees of the HyperEVM pools are paid to locked NEST holders (veNEST) who vote; there is no burn."
    },
    "detention": {
-    "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe et 10 % au fonds écosystème, bloqués en veNEST ; 10 % au fonds d'assistance et 10 % à la trésorerie de croissance (multisig). Ces poches reçoivent des frais au même titre que les autres veNEST.",
-    "en": "At launch (1,000M NEST): 40% to the HYPE Engine, 15% to the team and 10% to the ecosystem fund, locked as veNEST; 10% to the assistance fund and 10% to the growth treasury (multisig). Buckets held as veNEST receive fees like any other veNEST."
+    "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe, 10 % au fonds écosystème et 10 % au fonds d'assistance, bloqués définitivement en veNEST ; ces poches reçoivent des frais comme les autres veNEST. La trésorerie de croissance (10 % au lancement, multisig) détient des NEST non bloqués.",
+    "en": "At launch (1,000M NEST): 40% to the HYPE Engine, 15% to the team, 10% to the ecosystem fund and 10% to the assistance fund, permanently locked as veNEST; these buckets receive fees like any other veNEST. The growth treasury (10% at launch, multisig) holds unlocked NEST."
    },
    "alertes": [
     {
@@ -6438,6 +6438,14 @@
      },
      "url": "https://defillama.com/protocol/nest",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence de nest",
+      "en": "Blockworks: nest transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/nest-exchange",
+     "type": "tiers"
     },
     {
      "label": {
@@ -6507,11 +6515,11 @@
    "sources": [
     {
      "label": {
-      "fr": "Documentation : récompenses des TORN bloqués",
-      "en": "Docs: rewards for locked TORN"
+      "fr": "Documentation (copie GitBook) : récompenses des TORN bloqués",
+      "en": "Docs (GitBook copy): rewards for locked TORN"
      },
      "url": "https://tornado-cash-2.gitbook.io/docs/general/staking",
-     "type": "officiel"
+     "type": "tiers"
     },
     {
      "label": {
