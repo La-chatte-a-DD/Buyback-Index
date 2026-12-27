@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-20T21:28:26.493590+00:00",
+  "date_recalcul": "2026-12-27T10:01:12.975667+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -6154,23 +6154,32 @@
         "facteur_dilution_prudent": null
       },
       "retenu": {
-        "regle": null,
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
-        "exclu_365j": null
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [],
+          "donnees_incompletes": {
+            "donnee": "montants_reverses",
+            "raison": "DefiLlama ne compte que la part des frais de SunSwap V2, et seulement depuis le 01/05/2026, alors que les rachats-burns trimestriels (SunSwap V2, SunPump, SunX) existent depuis 2021 : le burn du 50e cycle (27/11/2025 → 25/04/2026) et la part SunPump / SunX manquent",
+            "source": "https://sunswap.zendesk.com/hc/en-us/articles/60419313030425"
+          }
+        },
+        "retenu_365j": 294184.0,
+        "retenu_90j": 123059.0,
+        "retenu_30j": 41539.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
       },
       "part_frais_365j": 0.09078725294201594,
       "taux_HR_365j": 0.23818372618418787,
-      "taux_retenu_365j": "à compléter",
+      "taux_retenu_365j": 0.23818372618418787,
       "part_frais_90j": 0.11531606689269057,
       "taux_HR_90j": 0.28965522533351873,
-      "taux_retenu_90j": "à compléter",
+      "taux_retenu_90j": 0.28965522533351873,
       "part_frais_30j": 0.09479114188554014,
       "taux_HR_30j": 0.34818284247088027,
-      "taux_retenu_30j": "à compléter",
+      "taux_retenu_30j": 0.34818284247088027,
       "score_E2_brut": 23.785577767683115,
-      "score_E21": "à compléter"
+      "score_E21": 23.785577767683115
     },
     "reserve-protocol": {
       "nom": "Reserve Protocol",
@@ -12545,23 +12554,32 @@
         "facteur_dilution_prudent": null
       },
       "retenu": {
-        "regle": null,
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
-        "exclu_365j": null
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [],
+          "donnees_incompletes": {
+            "donnee": "revenus",
+            "raison": "DefiLlama ne compte comme revenu que les VVV rachetés et brûlés : les abonnements, l'API et les crédits, payés hors chaîne, n'y sont pas (Revenue = Holders Revenue, taux de 100 % sans signification)",
+            "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/venice/index.ts"
+          }
+        },
+        "retenu_365j": 6199278.43,
+        "retenu_90j": 3547817.0,
+        "retenu_30j": 1459167.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
       },
       "part_frais_365j": 1.0,
       "taux_HR_365j": 1.0,
-      "taux_retenu_365j": "à compléter",
+      "taux_retenu_365j": 1.0,
       "part_frais_90j": 1.0,
       "taux_HR_90j": 1.0,
-      "taux_retenu_90j": "à compléter",
+      "taux_retenu_90j": 1.0,
       "part_frais_30j": 1.0,
       "taux_HR_30j": 1.0,
-      "taux_retenu_30j": "à compléter",
+      "taux_retenu_30j": 1.0,
       "score_E2_brut": 84.96909067051,
-      "score_E21": "à compléter"
+      "score_E21": 84.96909067051
     },
     "world-liberty-financial": {
       "nom": "World Liberty Financial",
@@ -22991,41 +23009,41 @@
     "score_E21": {
       "hyperliquid": 1,
       "uniswap": 3,
-      "pancakeswap": 9,
+      "pancakeswap": 10,
       "aero": "non calculable",
       "pulsex": 6,
       "render": 4,
-      "pendle": 8,
-      "pump-fun": 12,
+      "pendle": 9,
+      "pump-fun": 13,
       "aster": "à compléter",
-      "lighter": 10,
-      "jupiter": 22,
-      "aave": 22,
-      "gmx": 16,
-      "sun": "à compléter",
+      "lighter": 11,
+      "jupiter": 24,
+      "aave": 24,
+      "gmx": 18,
+      "sun": 17,
       "reserve-protocol": 2,
       "curve": 5,
-      "raydium": 22,
+      "raydium": 24,
       "o1-exchange": "à compléter",
-      "thorchain": 17,
-      "sky": 15,
-      "geodnet": 13,
-      "debridge": 22,
-      "kinetiq": 14,
-      "aethir": 20,
-      "pyth": 22,
-      "near": 22,
-      "edgex": 11,
-      "venice": "à compléter",
-      "world-liberty-financial": 18,
-      "derive": 22,
-      "layerzero": 22,
-      "ore": 7,
-      "spark": 22,
-      "meteora": 19,
-      "chainlink": 22,
-      "collector-crypt": 21,
-      "lido": 22,
+      "thorchain": 19,
+      "sky": 16,
+      "geodnet": 14,
+      "debridge": 24,
+      "kinetiq": 15,
+      "aethir": 22,
+      "pyth": 24,
+      "near": 24,
+      "edgex": 12,
+      "venice": 7,
+      "world-liberty-financial": 20,
+      "derive": 24,
+      "layerzero": 24,
+      "ore": 8,
+      "spark": 24,
+      "meteora": 21,
+      "chainlink": 24,
+      "collector-crypt": 23,
+      "lido": 24,
       "extended": "à compléter"
     }
   },
@@ -23035,8 +23053,8 @@
       "changements": 32
     },
     "score_E2_brut → score_E21": {
-      "projets_compares": 31,
-      "changements": 27
+      "projets_compares": 33,
+      "changements": 29
     }
   },
   "anomalies": [
