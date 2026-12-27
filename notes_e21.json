@@ -3353,18 +3353,62 @@
         "30j": 362786.0
       },
       "exclu_usd": 2447043.0,
-      "garde_usd": null,
+      "garde_usd": 2396587.0,
       "raison_exclusion": {
-        "fr": "Rachats de MET financés par la Dynamic Bonding Curve (16/12/2025 : 1 456 544 $ ; 31/03/2026 : 940 043 $ ; 14/05/2026 : 50 456 $) : comptés par DefiLlama en Holders Revenue, mais gardés dans le portefeuille de rachat, sans burn démontré.",
-        "en": "MET buybacks funded by the Dynamic Bonding Curve (16 Dec 2025: $1,456,544; 31 Mar 2026: $940,043; 14 May 2026: $50,456): counted by DefiLlama as Holders Revenue, but kept in the buyback wallet with no proven burn."
+        "fr": "MET rachetés livrés le 16/12/2025 (1 456 544 $) et le 31/03/2026 (940 043 $) : comptés par DefiLlama en Holders Revenue, mais gardés par le portefeuille de rachat, sans burn démontré ; affichés à part. Les 50 456 $ du 14/05/2026 ne sont pas un rachat : ce sont des MET que le portefeuille a retirés d'une position de liquidité ouverte le même jour ; DefiLlama les compte aussi, mais ils n'entrent ni dans le score ni dans les rachats gardés.",
+        "en": "Bought MET delivered on 16 Dec 2025 ($1,456,544) and 31 Mar 2026 ($940,043): counted by DefiLlama as Holders Revenue, but kept by the buyback wallet with no proven burn; shown separately. The $50,456 of 14 May 2026 is not a buyback: it is MET the wallet withdrew from a liquidity position opened the same day; DefiLlama counts it too, but it is included neither in the score nor in the held buybacks."
       },
       "debut_programme": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés dans le portefeuille de rachat ne sont pas comptés.",
-        "en": "Meteora pays a share of fees in USDC to MET stakers and referrers (Referral Staking), counted on the day it is claimed. Counted: DefiLlama's Holders Revenue for Meteora DLMM; MET buybacks kept in the buyback wallet are not counted."
+        "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés par le portefeuille de rachat (solde et positions de liquidité) ne sont pas comptés.",
+        "en": "Meteora pays a share of fees in USDC to MET stakers and referrers (Referral Staking), counted on the day it is claimed. Counted: DefiLlama's Holders Revenue for Meteora DLMM; MET buybacks kept by the buyback wallet (balance and liquidity positions) are not counted."
       },
-      "garde": null,
+      "garde": [
+        {
+          "adresse": "FzULv8pR9Rd7cyVKjVkzmJ1eqEmgwDnzjYyNUcEJtoG9",
+          "chaine": "Solana",
+          "lien": "https://solscan.io/account/FzULv8pR9Rd7cyVKjVkzmJ1eqEmgwDnzjYyNUcEJtoG9",
+          "contrat": {
+            "fr": "Portefeuille Solana ordinaire (pas un programme). Le 27/12/2026, il détenait 30 940 377 MET. Une autre partie des MET rachetés, environ 5 M, a été placée par ce portefeuille dans des positions de liquidité MET/USDC sur Meteora, qui lui appartiennent ; la principale contenait environ 7,46 M MET et 0,82 M USDC le 27/12/2026 (le mélange change avec le prix).",
+            "en": "Ordinary Solana wallet (not a program). On 27 Dec 2026, it held 30,940,377 MET. Another part of the bought MET, about 5M, was placed by this wallet in MET/USDC liquidity positions on Meteora, which belong to it; the main one contained about 7.46M MET and 0.82M USDC on 27 Dec 2026 (the mix changes with the price)."
+          },
+          "qui_peut_retirer": {
+            "fr": "La clé de ce portefeuille : il signe lui-même ses transactions, et aucun multisig n'est visible on-chain. La même clé peut retirer les positions de liquidité, qui ne sont pas verrouillées. Nous n'avons pas trouvé de publication de Meteora indiquant qui détient la clé.",
+            "en": "The key of this wallet: it signs its own transactions, and no multisig is visible on-chain. The same key can withdraw the liquidity positions, which are not locked. We found no Meteora publication stating who holds the key."
+          },
+          "delai": {
+            "fr": "Aucun.",
+            "en": "None."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-27",
+          "sources": [
+            {
+              "label": {
+                "fr": "Solscan : portefeuille de rachat de Meteora",
+                "en": "Solscan: Meteora buyback wallet"
+              },
+              "url": "https://solscan.io/account/FzULv8pR9Rd7cyVKjVkzmJ1eqEmgwDnzjYyNUcEJtoG9"
+            },
+            {
+              "label": {
+                "fr": "Solscan : position de liquidité principale du portefeuille",
+                "en": "Solscan: the wallet's main liquidity position"
+              },
+              "url": "https://solscan.io/account/J88TXhNgCAKz9nZSWhxn476JeuS5mJYNrLqDFfC5wGjw"
+            },
+            {
+              "label": {
+                "fr": "Meteora : rapport aux détenteurs du 1er semestre 2026 (page 14)",
+                "en": "Meteora: H1 2026 token holder report (page 14)"
+              },
+              "url": "https://ir.meteora.ag/assets/Meteora_H1_2026_Token_Holder_Report.pdf"
+            }
+          ]
+        }
+      ],
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-18",
@@ -3505,7 +3549,7 @@
           "url": "https://ir.meteora.ag/assets/Meteora_H1_2026_Token_Holder_Report.pdf"
         }
       ],
-      "verifie_le": "2026-12-15"
+      "verifie_le": "2026-12-27"
     },
     "spark": {
       "statut": "rachats_gardes",
