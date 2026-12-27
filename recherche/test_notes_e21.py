@@ -16,8 +16,9 @@ class TestNotesE21(unittest.TestCase):
         self.assertEqual((n.RACINE / "notes_e21.json").read_text(encoding="utf-8"),
                          n.texte_json(n.generer()))
 
-    def test_site_inchange_tant_que_non_publie(self):
-        self.assertIs(json.loads((n.RACINE / "notes_e21.json").read_text(encoding="utf-8"))["publie"], False)
+    def test_grille_publiee(self):
+        """La page n'affiche les scores que si « publie » vaut true."""
+        self.assertIs(json.loads((n.RACINE / "notes_e21.json").read_text(encoding="utf-8"))["publie"], True)
 
     def test_format_du_fichier(self):
         n.valider(json.loads((n.RACINE / "notes_e21.json").read_text(encoding="utf-8")))

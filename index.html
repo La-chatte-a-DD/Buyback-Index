@@ -47,15 +47,12 @@ main{padding-block:26px 0}
 .actions{flex-wrap:wrap;gap:10px}
 .top{padding:20px 24px;min-width:0}
 .top h2{font-size:23px;margin-bottom:8px}
-.top-row{display:grid;grid-template-columns:24px minmax(0,1.15fr) minmax(32px,1fr) 32px;align-items:center;gap:10px;min-height:50px;text-decoration:none;border-bottom:1px solid var(--line);padding:4px 2px;font-size:14px}
+.top-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:50px;text-decoration:none;border-bottom:1px solid var(--line);padding:4px 2px;font-size:14px}
 .top-row:last-child{border-bottom:0}
 .top-row:hover .top-name{text-decoration:underline}
 .top-rank,.top-name small{color:var(--mut);font-size:12px}
 .top-name{min-width:0;font-weight:600;line-height:1.3}
 .top-name small{display:block;margin-top:3px;font-weight:400}
-.track{display:block;height:7px;background:var(--line);border-radius:999px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--acc);border-radius:inherit}
-.top-score.unscored{grid-column:3/-1}
 .top-score{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
 .ranking{margin-top:24px;scroll-margin-top:12px;min-width:0}
 .hero[hidden]+.ranking{margin-top:0}
@@ -84,10 +81,12 @@ td.pe{font-weight:600;white-space:nowrap}
 td.n a{display:inline-flex;justify-content:center;align-items:flex-start;flex-direction:column;min-height:44px}
 td.n a span{font-weight:400;text-decoration:none}
 #ts .score-sector-mobile{display:none}
+#tg td.n{min-width:128px;max-width:240px;white-space:normal;overflow-wrap:anywhere}
 #tg th,#tg td{white-space:nowrap}
 .sector-heading th{background:var(--soft);font-size:14px;color:var(--ink)}
 .empty{text-align:center;color:var(--mut);padding:20px}
 .tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--ink)}
+td.n span.tag{display:inline-block;margin:2px 0 4px;font-size:12px;font-weight:400;color:var(--ink)}
 .flag{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--mut);white-space:normal}
 .fiche-status{display:block;margin-bottom:6px;color:var(--mut)}
 .fiche-e21 li{margin-block:6px}
@@ -124,10 +123,6 @@ body:has(#fiche[open]){overflow:hidden}
 .fiche-metrics small{color:var(--mut)}
 .fiche-grid th,.fiche-grid td{padding:7px 5px;vertical-align:top}
 .fiche-grid td:nth-child(2){min-width:62px}
-.fiche-grid meter{display:block;width:100%;height:8px;margin-top:5px;appearance:none}
-.fiche-grid meter::-webkit-meter-bar{background:var(--line);border:0}
-.fiche-grid meter::-webkit-meter-optimum-value{background:var(--acc)}
-.fiche-grid meter::-moz-meter-bar{background:var(--acc)}
 .fiche-onchain{margin:8px 0 16px;padding:0 12px 12px;border:1px solid var(--line);border-radius:16px}
 .fiche-onchain dt{font-weight:600}
 .fiche-onchain dd{margin:0 0 8px}
@@ -161,6 +156,7 @@ body:has(#fiche[open]){overflow:hidden}
   #ts .score-col-peFdv{width:24%}
   #ts .score-desktop-only{display:none}
   #ts .score-sector-mobile{display:block}
+  #tg th,#tg td{padding-inline:8px}
   #ts td.n b{margin-top:4px}
   #ts td.n a{min-height:44px}
   .fiche-bar{justify-content:flex-start}
@@ -170,7 +166,7 @@ body:has(#fiche[open]){overflow:hidden}
 <body>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="#/rankings">
+    <a class="brand" href="#/pe">
       <svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true">
         <rect x="1" y="17" width="7" height="10" rx="3.5" fill="#14B8A6"/>
         <rect x="11" y="9" width="7" height="18" rx="3.5" fill="#3B5BFF"/>
@@ -180,8 +176,8 @@ body:has(#fiche[open]){overflow:hidden}
     </a>
     <div class="nav-wrap">
       <nav class="nav" id="nav" data-aria="navigation">
-        <a class="pill" href="#/rankings" data-page="rankings" data-text="rankings"></a>
         <a class="pill" href="#/pe" data-page="pe" data-text="pe"></a>
+        <a class="pill" href="#/scores" data-page="scores" data-text="scores"></a>
         <a class="pill" href="#/sectors" data-page="sectors" data-text="sectors"></a>
         <a class="pill" href="#/method" data-page="method" data-text="method"></a>
         <a class="pill" href="#/about" data-page="about" data-text="about"></a>
@@ -207,21 +203,22 @@ body:has(#fiche[open]){overflow:hidden}
         <h1 id="heroTitle" data-text="headline"></h1>
         <p data-text="intro"></p>
         <div class="actions">
-          <button type="button" class="pill primary" id="jumpScore" data-text="seeScore"></button>
-          <a class="pill outline" href="#/method" data-text="howScore"></a>
+          <button type="button" class="pill primary" id="jumpRanking" data-text="seeRanking"></button>
+          <a class="pill outline" href="#/method" data-text="howCalculated"></a>
         </div>
       </div>
       <div class="card top">
         <h2 data-text="top"></h2>
-        <div id="topScores"></div>
+        <p class="muted" id="topNote"></p>
+        <div id="topPe"></div>
       </div>
     </section>
     <section class="card ranking" id="ranking" aria-labelledby="rankingTitle" tabindex="-1">
       <div class="ranking-head">
         <h2 id="rankingTitle" data-text="rankings"></h2>
         <div class="pills" role="group" data-aria="rankingMode">
-          <button type="button" class="pill" data-view="rankings" data-text="score" aria-controls="ts"></button>
           <button type="button" class="pill" data-view="pe" data-text="pe" aria-controls="tg"></button>
+          <button type="button" class="pill" data-view="scores" data-text="score" aria-controls="ts"></button>
           <button type="button" class="pill" data-view="sectors" data-text="bySector" aria-controls="ts"></button>
         </div>
       </div>
@@ -239,8 +236,8 @@ body:has(#fiche[open]){overflow:hidden}
       <p class="table-note" id="marketCapNote" data-text="marketCapNote" hidden></p>
     </section>
     <div class="cards" id="cards">
-      <article class="card"><h3 data-text="scoreTitle"></h3><p data-text="scoreCopy" data-text-e21="scoreCopyE21"></p></article>
       <article class="card"><h3 data-text="pe"></h3><p data-text="peCopy"></p></article>
+      <article class="card"><h3 data-text="scoreTitle"></h3><p data-text="scoreCopy"></p></article>
       <article class="card principles"><h3 data-text="principles"></h3><ul><li data-text="verifyCopy"></li><li data-text="neutralCopy"></li><li data-text="adviceCopy"></li></ul></article>
     </div>
   </div>
@@ -248,37 +245,38 @@ body:has(#fiche[open]){overflow:hidden}
     <h2 id="methodTitle" data-text="method"></h2>
     <h3 data-text="entryTitle"></h3>
     <p data-text="entryRule"></p>
+    <p data-text="entryExceptions"></p>
     <p data-text="sectorRule"></p>
-    <h3 data-text="scoreTitle"></h3>
-    <p data-text="gridIntro" data-grille="v2"></p>
-    <ul id="criteria" data-grille="v2"></ul>
-    <p data-text="notScoredRule" data-grille="v2"></p>
-    <div data-grille="e21" hidden>
-      <p id="e21Window"></p>
-      <p data-text="e21Intro"></p>
-      <p data-text="e21NotCounted"></p>
-      <p data-text="e21Dilution"></p>
-      <p data-text="e21Recent"></p>
-      <p data-text="e21Burn"></p>
-      <p data-text="e21SupplyRule"></p>
-      <p data-text="e21Review"></p>
-      <p data-text="e21Held"></p>
-      <p data-text="e21Unscored"></p>
-      <p data-text="e21Young"></p>
-      <p data-text="e21Start"></p>
-      <p data-text="e21Data"></p>
-    </div>
     <h3 data-text="pe"></h3>
     <p data-text="formula"></p>
     <p data-text="counted"></p>
+    <p id="peLimit"></p>
+    <h3 data-text="badgesTitle"></h3>
+    <p data-text="badgesRule"></p>
+    <p data-text="badgeHeldRule"></p>
+    <p data-text="badgeUnverifiedRule"></p>
     <h3 data-text="mechanism"></h3>
     <p data-text="mechanisms"></p>
     <h3 data-text="signals"></h3>
     <p data-text="spotNote"></p>
     <h3 data-text="limits"></h3>
     <p data-text="limitCopy"></p>
-    <p id="peLimit"></p>
     <p><span data-text="marketCapNote"></span> <span data-text="circulationMethod"></span></p>
+    <h3 data-text="scoreTitle"></h3>
+    <p id="e21Window"></p>
+    <p data-text="e21Intro"></p>
+    <p data-text="e21NotCounted"></p>
+    <p data-text="e21Dilution"></p>
+    <p data-text="e21Recent"></p>
+    <p data-text="e21Burn"></p>
+    <p data-text="e21SupplyRule"></p>
+    <p data-text="e21Review"></p>
+    <p data-text="e21Held"></p>
+    <p data-text="e21Unscored"></p>
+    <p data-text="pendingRule"></p>
+    <p data-text="e21Young"></p>
+    <p data-text="e21Start"></p>
+    <p data-text="e21Data"></p>
     <h3 data-text="sources"></h3>
     <p id="marketSources"></p>
   </section>
@@ -299,15 +297,14 @@ body:has(#fiche[open]){overflow:hidden}
 const PE_MIN_MARKET_CAP = 10_000_000;
 const translations = {
   en: {
-    navigation:"Main navigation", language:"Language", rankings:"Rankings", pe:"P/E", sectors:"Sectors",
+    navigation:"Main navigation", language:"Language", rankings:"Rankings", scores:"Scores", pe:"P/E", sectors:"Sectors",
     method:"Method", about:"About", bySector:"By sector", rankingMode:"Ranking view", valuation:"Valuation",
     badge:"Beta · updated every hour", headline:"The fundamentals to judge a token's quality.",
     intro:"Most investors buy crypto without knowing what to look at. Buyback Index asks two simple questions: does the project earn real revenue? And does its token capture that value, through buybacks, burns or distributions to holders?",
-    seeScore:"See the score ranking", howScore:"How we score", top:"Top scores",
+    seeRanking:"See the P/E ranking", howCalculated:"How it is calculated", top:"Lowest P/E (FDV)", topNote:amount=>"Market cap of at least "+amount,
     scoreTitle:"Token Support Score",
     notScored:"Not scored",
-    notScoredRule:"A \"Not scored\" project is shown for information, with its P/E, but is not scored until its data allow the scoring grid to be applied.",
-    scoreCopy:"Out of 100: where the money returned to holders comes from, what share of revenue goes to it, whether the program is guaranteed, where the value ends up (burn, stakers, treasury), and whether it offsets the tokens unlocked for the team and investors.",
+    scoreCopy:"Out of 100: the share of the protocol's revenue that went to token holders for good over the last 365 days (burn, verified distribution or proven irreversible lock), reduced if the circulating supply grew.",
     peCopy:"The token's valuation divided by the value the project returns to holders in a year (buybacks, burns or distributions). The lower it is, the cheaper the token relative to that value.",
     principles:"Our principles", verifyCopy:"Don't trust, verify. Every number has a source; burns are checked on-chain wherever possible.",
     neutralCopy:"Neutral. One public grid for every project; affiliate links never affect rankings.",
@@ -315,10 +312,19 @@ const translations = {
     legal:"Not investment advice: an overview tool for the crypto market. Affiliate links have no effect on rankings.",
     aboutCopy:"Buyback Index is an independent, free tool that measures how much value crypto projects return to their token holders through buybacks, burns and distributions. Every score follows the same public grid, every figure links to its source, and burns are verified on-chain wherever possible. Scores are in beta while sources are being checked.",
     entryTitle:"Who is listed",
-    entryRule:"A project is listed when a measurable share of its revenue goes back to token holders: buyback, burn, distribution to stakers or another mechanism that can be verified on-chain. The same rule applies to every project.",
+    entryRule:"A token is listed automatically when it returned at least $20,000 to its holders over the last 30 days (Holders Revenue published by DefiLlama: buybacks, burns or distributions) and DefiLlama links it to a token priced on CoinGecko. Entries that DefiLlama classifies as blockchains are not included for now. The same rule applies to every token.",
+    entryExceptions:"Projects with a profile stay in the Scores tab even when they fall below this threshold, as long as they returned something to holders over the last 365 days. A project that DefiLlama does not track can be added if an official source confirms its mechanism and it can be verified on-chain; until its revenue can be measured, it is shown as “Not scored”.",
     sectorRule:"Each project is placed in the sector of its main activity, the one that funds the value returned to holders.",
     fallback:name=>name+" — translation coming soon. Showing English for now.",
     provisional:"Beta: scores are provisional while sources are being checked.",
+    scoreCount:(done,total)=>done+" of "+total+" projects have a profile. The others show “Profile coming soon”; they are processed from the largest 30-day Holders Revenue to the smallest.",
+    pendingRule:"“Profile coming soon”: the token meets the entry rule but we have not yet established its score. Profiles are processed from the largest 30-day Holders Revenue to the smallest.",
+    badgesTitle:"Badges in the P/E tab",
+    badgesNote:"“Buybacks held”: all buybacks counted over 365 days were kept, not burned or distributed; if only part is held, the profile says so. “Not verified”: figures not yet checked by us. Badges do not change the ranking.",
+    badgesRule:"The P/E ranking follows the figures only: badges give information and never change a rank. A token without a badge has a profile checked with sources; missing data and partly held buybacks are described there. The P/E covers 30 days and the badge 365 days: a project without a badge may therefore have held its recent buybacks.",
+    badgeHeldRule:"“Buybacks held”: project we checked whose buybacks counted by DefiLlama over 365 days are all kept (in a reserve, a treasury or a wallet) instead of being burned or distributed. Its P/E is calculated like the others, with these buybacks. The profile shows the amount held and who can withdraw it.",
+    badgeUnverifiedRule:"“Not verified”: token without a profile yet. Its figures come directly from DefiLlama and CoinGecko; we have not yet checked them against official sources and on-chain data. This badge says nothing about the project itself.",
+    notVerified:"Not verified",
     sectorNote:"Projects grouped by sector and ranked by score within each sector.",
     peCapAmount:millions=>"$"+millions+"M",
     peCapToggle:amount=>"Also show tokens under "+amount+" market cap",
@@ -331,10 +337,6 @@ const translations = {
     circulationMethod:"The ring in the Circulating column shows this share for every token.",
     peEmpty:"No tokens meet the market cap threshold.",
     loading:"Loading…", marketError:"Market data is unavailable.", scoreError:"Scores are unavailable.",
-    gridIntro:"Maximum points for each of the seven criteria in the 100-point grid.",
-    criteria:{"Origine de l'argent":"Source of funds","Part des revenus":"Share of revenue",
-      "Engagement et contrôle":"Commitment and oversight","Couverture des déblocages":"Unlock coverage",
-      Destination:"Destination",Transparence:"Transparency","Qualité des revenus":"Quality of revenue"},
     formula:"P/E = market cap or fully diluted valuation (FDV) ÷ annualized value returned to holders. The last 30 days are multiplied by 365 ÷ 30.",
     counted:"The calculation uses the value returned to token holders over 30 days, as reported by DefiLlama under Holders Revenue. Blockchain fee burns (ETH, TRX…) are excluded.",
     mechanisms:"Buyback + burn, buyback, burn, or distribution. Distributions return fees to stakers without buying back the token.",
@@ -350,8 +352,8 @@ const translations = {
     close:"Close", pending:"Profile coming soon", unavailable:"Market data unavailable", beta:"Beta",
     score:"Score", project:"Project", sector:"Sector", fdv:"P/E FDV", mc:"P/E market cap",
     ratio:"Buyback / unlock ratio", equity:"Equity level", team:"Team", alerts:"Alerts",
-    revenue:"Revenue sources", summary:"Summary", detail:"View details", program:"Buyback program", breakdown:"Score breakdown",
-    criterion:"Criterion", points:"Points / max", reason:"Reason", locked:"Supply still locked", equityNote:"Equity",
+    revenue:"Revenue sources", summary:"Summary", detail:"View details", program:"Buyback program",
+    locked:"Supply still locked", equityNote:"Equity",
     investors:"Investors with equity in addition to tokens", proof:"On-chain evidence", sources:"Sources",
     sourceTypes:{"officiel":"official source","agrégateur":"aggregator","tiers":"third-party source"}, verified:"Verified on", onchain:"Verified on-chain", chain:"Chain", contract:"Contract",
     supply:"Total supply read", burned:"Tokens at burn addresses", reduction:"Supply reduction since launch",
@@ -359,13 +361,11 @@ const translations = {
     lastRead:"Last successful reading",
     multichain:"This token circulates on multiple blockchains. The supply read here covers a single chain and does not prove a burn.",
     copy:"Copy", copied:"Address copied.", copyError:"Copy unavailable.", none:"None", missing:"—",
-    scoreCopyE21:"Out of 100: the share of the protocol's revenue that went to token holders for good over the last 365 days (burn, verified distribution or proven irreversible lock), reduced if the circulating supply grew.",
-    notComputed:"Not yet calculated", underReview:"Under review", rangeLabel:range=>"Range: "+range,
+    underReview:"Under review", rangeLabel:range=>"Range: "+range,
     heldBuybacks:"Buybacks held", heldAmount:amount=>amount+" held over 365 days",
     rate90:"90-day rate", rate30:"30-day rate", dilution:"Dilution",
     supplySources:{outil:"Our measurement",api_officielle:"Official API",coingecko:"CoinGecko"},
-    gridPreview:(count,total)=>"Preview of the E2.1 grid, not published yet: "+count+" of "+total+" projects calculated. The others show “Not yet calculated”.",
-    gridError:"E2.1 grid preview unavailable: notes_e21.json is missing or invalid.",
+    badgesError:"Verification badges are unavailable.",
     e21Window:(from,to)=>"E2.1 grid · period: "+from+" to "+to+".",
     e21Intro:"The score measures the share of the protocol's revenue that went to token holders for good over the last 365 days: a buyback followed by a burn, a verified distribution or a proven irreversible lock. Example: $100M of revenue, of which $40M is used to buy back and burn tokens → 40 out of 100.",
     e21NotCounted:"Not counted: money kept in a treasury that can be reused, a temporary lock or a mere announcement. These amounts are shown separately in the profile and do not enter the score. For held buybacks, the profile also shows who can withdraw them, as checked on-chain: address, type of contract, delay, any bypass role, and whether a lock is written in the code or only announced.",
@@ -400,15 +400,14 @@ const translations = {
     custodyLocks:{code:"written in the contract code",declaration:"none in the code: commitment only announced",aucun:"none, and no announced commitment"}
   },
   fr: {
-    navigation:"Navigation principale", language:"Langue", rankings:"Classements", pe:"P/E", sectors:"Secteurs",
+    navigation:"Navigation principale", language:"Langue", rankings:"Classements", scores:"Scores", pe:"P/E", sectors:"Secteurs",
     method:"Méthode", about:"À propos", bySector:"Par secteur", rankingMode:"Vue du classement", valuation:"Valorisation",
     badge:"Bêta · mis à jour toutes les heures", headline:"Les fondamentaux pour évaluer la qualité d'un token.",
     intro:"Beaucoup d'investisseurs achètent des cryptos sans savoir quoi regarder. Buyback Index pose deux questions simples : le projet génère-t-il de vrais revenus ? Et son token capte-t-il cette valeur, par des rachats, des burns ou des distributions aux détenteurs ?",
-    seeScore:"Voir le classement par score", howScore:"Comment on note", top:"Meilleurs scores",
+    seeRanking:"Voir le classement P/E", howCalculated:"Comment c'est calculé", top:"P/E les plus bas (FDV)", topNote:amount=>"Market cap d'au moins "+amount,
     scoreTitle:"Score de soutien du token",
     notScored:"Hors notation",
-    notScoredRule:"Un projet \"Hors notation\" est affiché pour information, avec son P/E, mais n'est pas noté tant que ses données ne permettent pas d'appliquer la grille.",
-    scoreCopy:"Sur 100 : d'où vient l'argent reversé aux détenteurs, quelle part des revenus y va, si le programme est garanti, où finit la valeur (burn, stakers, trésorerie) et si elle compense les tokens débloqués pour l'équipe et les investisseurs.",
+    scoreCopy:"Sur 100 : la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours (burn, distribution vérifiée ou blocage irréversible démontré), réduite si l'offre en circulation a augmenté.",
     peCopy:"La valorisation du token divisée par la valeur que le projet reverse aux détenteurs en un an (rachats, burns ou distributions). Plus il est bas, moins le token est cher par rapport à cette valeur.",
     principles:"Nos principes", verifyCopy:"Don't trust, verify. Chaque chiffre a une source ; les burns sont vérifiés on-chain dès que c'est possible.",
     neutralCopy:"Neutralité. La même grille publique pour tous ; les liens affiliés n'influencent jamais le classement.",
@@ -416,9 +415,18 @@ const translations = {
     legal:"Pas un conseil en investissement : un outil de vue d'ensemble du marché crypto. Les liens affiliés n'ont aucun effet sur le classement.",
     aboutCopy:"Buyback Index est un outil indépendant et gratuit qui mesure la valeur que les projets crypto reversent aux détenteurs de leur token par des rachats, des burns et des distributions. Chaque score suit la même grille publique, chaque chiffre renvoie à sa source et les burns sont vérifiés on-chain dès que c'est possible. Les scores sont en bêta pendant la vérification des sources.",
     entryTitle:"Qui est classé",
-    entryRule:"Un projet est classé quand une part mesurable de ses revenus revient aux détenteurs du token : rachat, burn, distribution aux stakers ou autre mécanisme vérifiable on-chain. La même règle s'applique à tous les projets.",
+    entryRule:"Un token est affiché automatiquement quand il a reversé au moins 20 000 $ à ses détenteurs sur les 30 derniers jours (Holders Revenue publié par DefiLlama : rachats, burns ou distributions) et que DefiLlama le relie à un token qui a un prix sur CoinGecko. Les projets que DefiLlama classe comme blockchains ne sont pas inclus pour l'instant. La même règle s'applique à tous les tokens.",
+    entryExceptions:"Les projets qui ont une fiche restent dans l'onglet Scores même s'ils passent sous ce seuil, tant qu'ils ont reversé quelque chose aux détenteurs sur les 365 derniers jours. Un projet que DefiLlama ne suit pas peut être ajouté si une source officielle confirme son mécanisme et s'il est vérifiable on-chain ; tant que ses revenus ne sont pas mesurables, il est affiché « Hors notation ».",
     sectorRule:"Chaque projet est rangé dans le secteur de son activité principale, celle qui finance la valeur reversée aux détenteurs.",
     provisional:"Bêta : scores provisoires, en cours de vérification.",
+    scoreCount:(done,total)=>done+" projets sur "+total+" ont une fiche. Les autres affichent « Fiche à venir » ; ils sont traités du plus gros Holders Revenue sur 30 jours au plus petit.",
+    pendingRule:"« Fiche à venir » : le token remplit la règle d'entrée, mais son score n'est pas encore établi. Les fiches sont traitées du plus gros Holders Revenue sur 30 jours au plus petit.",
+    badgesTitle:"Les badges de l'onglet P/E",
+    badgesNote:"« Rachats gardés » : tous les rachats comptés sur 365 jours sont conservés, ni brûlés ni distribués ; si une partie seulement est gardée, la fiche l'indique. « Non vérifié » : chiffres que nous n'avons pas encore contrôlés. Les badges ne changent pas le classement.",
+    badgesRule:"Le classement P/E suit uniquement les chiffres : les badges informent et ne changent jamais un rang. Un token sans badge a une fiche vérifiée avec ses sources ; une donnée manquante ou des rachats gardés en partie y sont indiqués. Le P/E porte sur 30 jours et le badge sur 365 jours : un projet sans badge peut donc avoir gardé ses rachats récents.",
+    badgeHeldRule:"« Rachats gardés » : projet vérifié dont les rachats comptés par DefiLlama sur 365 jours sont tous gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués. Son P/E est calculé comme les autres, avec ces rachats. La fiche indique le montant gardé et qui peut le retirer.",
+    badgeUnverifiedRule:"« Non vérifié » : token qui n'a pas encore de fiche. Ses chiffres viennent directement de DefiLlama et de CoinGecko ; nous ne les avons pas encore contrôlés avec les sources officielles et les données on-chain. Ce badge ne dit rien du projet lui-même.",
+    notVerified:"Non vérifié",
     sectorNote:"Projets regroupés par secteur et classés par score dans chaque secteur.",
     peCapAmount:millions=>millions+" M$",
     peCapToggle:amount=>"Afficher aussi les tokens sous "+amount+" de market cap",
@@ -431,7 +439,6 @@ const translations = {
     circulationMethod:"L'anneau de la colonne En circulation montre cette part pour chaque token.",
     peEmpty:"Aucun token n’atteint le seuil de market cap.",
     loading:"Chargement…", marketError:"Les données de marché sont indisponibles.", scoreError:"Les scores sont indisponibles.",
-    gridIntro:"Points maximum pour chacun des sept critères de la grille sur 100.",
     formula:"P/E = capitalisation ou valorisation entièrement diluée (FDV) ÷ valeur reversée aux détenteurs, annualisée. Les 30 derniers jours sont multipliés par 365 ÷ 30.",
     counted:"L'argent reversé aux détenteurs du token selon DefiLlama (« Holders Revenue ») sur 30 jours, annualisé. Les burns de frais de blockchain (ETH, TRX…) sont exclus.",
     mechanisms:"Rachat + burn, rachat, burn ou distribution. La distribution reverse des frais aux stakers sans racheter le token.",
@@ -447,8 +454,8 @@ const translations = {
     close:"Fermer", pending:"Fiche à venir", unavailable:"Données de marché indisponibles", beta:"Bêta",
     score:"Score", project:"Projet", sector:"Secteur", fdv:"P/E FDV", mc:"P/E market cap",
     ratio:"Ratio rachats / déblocages", equity:"Niveau d’equity", team:"Équipe", alerts:"Alertes",
-    revenue:"Sources de revenus", summary:"Résumé", detail:"Voir le détail", program:"Programme de rachat", breakdown:"Détail du score",
-    criterion:"Critère", points:"Points / max", reason:"Raison", locked:"Stock encore bloqué", equityNote:"Equity",
+    revenue:"Sources de revenus", summary:"Résumé", detail:"Voir le détail", program:"Programme de rachat",
+    locked:"Stock encore bloqué", equityNote:"Equity",
     investors:"Investisseurs avec equity en plus des tokens", proof:"Preuves on-chain", sources:"Sources",
     sourceTypes:{"officiel":"source officielle","agrégateur":"agrégateur","tiers":"source tierce"}, verified:"Vérifié le", onchain:"Vérifié on-chain", chain:"Chaîne", contract:"Contrat",
     supply:"Offre totale lue", burned:"Tokens sur les adresses de burn", reduction:"Réduction de l’offre depuis l’origine",
@@ -456,13 +463,11 @@ const translations = {
     lastRead:"Dernière lecture réussie",
     multichain:"Ce token circule sur plusieurs blockchains : l'offre lue ici ne concerne qu'une seule chaîne et ne prouve pas un burn.",
     copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—",
-    scoreCopyE21:"Sur 100 : la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours (burn, distribution vérifiée ou blocage irréversible démontré), réduite si l'offre en circulation a augmenté.",
-    notComputed:"Pas encore calculé", underReview:"En vérification", rangeLabel:range=>"Fourchette : "+range,
+    underReview:"En vérification", rangeLabel:range=>"Fourchette : "+range,
     heldBuybacks:"Rachats gardés", heldAmount:amount=>amount+" gardés sur 365 j",
     rate90:"Taux 90 j", rate30:"Taux 30 j", dilution:"Dilution",
     supplySources:{outil:"Notre mesure",api_officielle:"API officielle",coingecko:"CoinGecko"},
-    gridPreview:(count,total)=>"Aperçu de la grille E2.1, pas encore publiée : "+count+" projets calculés sur "+total+". Les autres affichent « Pas encore calculé ».",
-    gridError:"Aperçu de la grille E2.1 indisponible : notes_e21.json est absent ou invalide.",
+    badgesError:"Les badges de vérification sont indisponibles.",
     e21Window:(from,to)=>"Grille E2.1 · période : du "+from+" au "+to+".",
     e21Intro:"Le score mesure la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours : rachat suivi d'un burn, distribution vérifiée ou blocage irréversible démontré. Exemple : 100 M$ de revenus, dont 40 M$ servent à racheter et brûler des tokens → 40 sur 100.",
     e21NotCounted:"Ne comptent pas : l'argent gardé dans une trésorerie réutilisable, un blocage temporaire ou une simple annonce. Ces montants sont affichés à part dans la fiche et n'entrent pas dans le score. Pour les rachats gardés, la fiche indique aussi qui peut les retirer, d'après une vérification on-chain : adresse, type de contrat, délai, éventuel rôle de contournement, et si un verrou est inscrit dans le code ou seulement annoncé.",
@@ -499,7 +504,7 @@ const translations = {
 };
 const languages = {en:"English",zh:"中文",hi:"हिन्दी",es:"Español",ar:"العربية",fr:"Français",pt:"Português",
   ru:"Русский",id:"Bahasa Indonesia",de:"Deutsch",ja:"日本語",tr:"Türkçe",ko:"한국어",it:"Italiano"};
-const routes = new Set(["rankings","pe","sectors","method","about"]);
+const routes = new Set(["pe","scores","sectors","method","about"]);
 const byId = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const annual = v => v * 365 / 30;
@@ -514,22 +519,19 @@ const factorF = v => v == null ? T.missing : "× "+format(v,{minimumFractionDigi
 const rangeF = range => fmtScore(range[0])+" – "+fmtScore(range[1]);
 const tokenAmount = (v,symbol,signed=false) =>
   format(v,{notation:"compact",maximumFractionDigits:1,signDisplay:signed?"exceptZero":"auto"})+" "+symbol;
-const previewE21 = new URLSearchParams(location.search).get("grille")?.toLowerCase() === "e21";
 
 let T = translations.en, locale = "en";
-let ITEMS = [], marketUpdated = null, marketStatus = "loading", ficheStatus = "loading", criteria = [];
-let e21 = null, gridStatus = null;
-let route = "rankings", view = "rankings";
+let ITEMS = [], marketUpdated = null, marketStatus = "loading", ficheStatus = "loading";
+let e21 = null;
+let route = "pe", view = "pe";
 let base = "fdv", marketSort = "pe", marketDir = 1, scoreSort = "score", scoreDir = -1;
 let activeFiche = null, opener = null, hoveredLink = null;
 const ficheById = new Map(), ficheByGecko = new Map();
 const scoreTable = byId("ts"), marketTable = byId("tg");
 const dialog = byId("fiche"), closeButton = byId("ficheClose"), tip = byId("ficheTip");
-const scoreCols = [["rank","#"],["nom","project"],["secteur","sector"],["score","score"],["peFdv","fdv"],
-  ["peMc","mc"],["ratio","ratio"],["niveau","equity"],["equipe","team"],["alertCount","alerts"]];
-const e21ScoreCols = [["rank","#"],["nom","project"],["secteur","sector"],["score","score"],["taux90","rate90"],
+const scoreCols = [["rank","#"],["nom","project"],["secteur","sector"],["score","score"],["taux90","rate90"],
   ["taux30","rate30"],["dilution","dilution"],["peFdv","fdv"],["peMc","mc"],["alertCount","alerts"]];
-const marketCols = [["rank","#"],["n","project"],["g","category"],["pe","pe"],["r30","buybacks30"],["yr","annualBuybacks"],
+const marketCols = [["rank","#"],["n","project"],["pe","pe"],["g","category"],["r30","buybacks30"],["yr","annualBuybacks"],
   ["mc","marketCap"],["fdv","fdvLabel"],["circ","circulating"],["burn","burnColumn"],["mech","mechanism"],["trend","trend"]];
 const mobileScoreCols = new Set(["rank","nom","score","peFdv"]);
 const scoreColumnClass = key => "score-col-"+key+(mobileScoreCols.has(key)?"":" score-desktop-only");
@@ -561,9 +563,10 @@ function setLanguage(code){
   notice.lang = "en";
   notice.dir = "ltr";
   notice.textContent = notice.hidden ? "" : translations.en.fallback(languages[code]);
-  applyGrid();
+  applyNotice();
   renderTop();
   renderMethod();
+  byId("topNote").textContent = T.topNote(peCapAmount());
   byId("showUnderCapLabel").textContent = T.peCapToggle(peCapAmount());
   renderView();
   revealActiveNavLink();
@@ -624,13 +627,11 @@ function validFiches(data){
   return data.fiches.every(f=>{
     if(!strings(f,["id","nom","symbole","secteur","verifie_le"])||!/^[-a-z0-9]+$/.test(f.id)||ids.has(f.id))return false;
     ids.add(f.id);
-    return (f.gecko_id===null||typeof f.gecko_id==="string")&&number(f.score)&&f.score>=0&&f.score<=100&&
+    return (f.gecko_id===null||typeof f.gecko_id==="string")&&
       ["sources_revenus","resume","ratio_rachats_deblocages","stock_bloque","equipe"].every(key=>bilingual(f[key]))&&
       f.equity&&bilingual(f.equity.note)&&bilingual(f.equity.investisseurs_avec_equity)&&
       (f.equity.niveau===null||number(f.equity.niveau))&&
       listOf(f.alertes,bilingual)&&listOf(f.programme,bilingual)&&
-      f.score_detail?.length===7&&listOf(f.score_detail,v=>strings(v,["critere"])&&bilingual(v.raison)&&
-        number(v.points)&&number(v.max)&&v.max>0)&&
       listOf(f.preuves,v=>strings(v,["valeur"])&&bilingual(v.label))&&
       listOf(f.sources,v=>strings(v,["url","type"])&&bilingual(v.label));
   });
@@ -695,15 +696,14 @@ function validNotes(data){
 }
 
 function applyTexts(){
-  document.querySelectorAll("[data-text]").forEach(el => {el.textContent = T[(e21 && el.dataset.textE21) || el.dataset.text]});
+  document.querySelectorAll("[data-text]").forEach(el => {el.textContent = T[el.dataset.text]});
 }
 
-function applyGrid(){
-  document.querySelectorAll("[data-grille]").forEach(el => {el.hidden = (el.dataset.grille === "e21") !== Boolean(e21)});
+// Données de marché, fiches ou notes E2.1 illisibles : la page le dit.
+function applyNotice(){
   const notice = byId("gridNotice");
-  const text = e21 && !e21.publie
-    ? T.gridPreview([...ficheById.keys()].filter(id => Object.hasOwn(e21.notes,id)).length,ficheById.size)
-    : gridStatus === "error" ? T.gridError : "";
+  const text = [marketStatus === "marketError" ? T.marketError : "",
+    ficheStatus === "scoreError" ? T.scoreError+" "+T.badgesError : ""].filter(Boolean).join(" ");
   notice.hidden = !text;
   notice.textContent = text;
 }
@@ -719,22 +719,27 @@ function marketMetrics(fiche){
   return {peFdv:row?priceEarnings(row[9],yearly):null,peMc:row?priceEarnings(row[8],yearly):null,hasMarket:!!row};
 }
 
-// Grille E2.1 : la note vient de notes_e21.json ; sans note, le projet n'est ni noté ni classé.
-const noteOf = f => e21 && f && Object.hasOwn(e21.notes,f.id) ? e21.notes[f.id] : null;
-const notScored = f => e21 && f ? noteOf(f)?.statut !== "note" && noteOf(f)?.statut !== "en_verification" : f?.statut === "hors_notation";
-// Ordre des groupes E2.1 : notés, « Rachats gardés », « Hors notation », pas encore calculés.
-const statusRank = f => !(e21 && f) ? Number(f?.statut === "hors_notation") : !noteOf(f) ? 3 :
-  !notScored(f) ? 0 : noteOf(f).statut === "rachats_gardes" ? 1 : 2;
+// Score : la note E2.1 vient de notes_e21.json ; sans note, le projet n'est ni noté ni classé.
+const noteOf = f => e21 && f?.id && Object.hasOwn(e21.notes,f.id) ? e21.notes[f.id] : null;
+const notScored = f => !["note","en_verification"].includes(noteOf(f)?.statut);
+// Ordre des groupes : notés, « Rachats gardés », « Hors notation », « Fiche à venir ».
+const statusRank = f => !noteOf(f) ? 3 : !notScored(f) ? 0 : noteOf(f).statut === "rachats_gardes" ? 1 : 2;
 const statusOrder = (a,b) => statusRank(a)-statusRank(b);
-// Onglet P/E : seul « Hors notation » retire le rang ; un projet pas encore calculé en E2.1 garde le sien.
-const peUnranked = f => e21 && f ? noteOf(f)?.statut === "hors_notation" : notScored(f);
 const rankedFiches=()=>[...ficheById.values()].sort((a,b)=>statusOrder(a,b)||
-  (!e21 ? b.score-a.score : notScored(a) ? a.nom.localeCompare(b.nom,locale) : noteOf(b).score-noteOf(a).score));
+  (notScored(a) ? a.nom.localeCompare(b.nom,locale) : noteOf(b).score-noteOf(a).score));
+// Tokens de data.json sans fiche, du plus gros Holders Revenue sur 30 j au plus petit.
+const pendingTokens = () => e21 ? ITEMS.filter(item => !ficheByGecko.has(item[4])).sort((a,b) => b[12]-a[12])
+  .map(item => ({nom:item[0],symbole:item[1],gecko_id:item[4]})) : [];
+// Onglet P/E : le badge informe, il ne change jamais le rang.
+function peBadge(geckoId){
+  if(!e21)return "";
+  const n = noteOf(ficheByGecko.get(geckoId));
+  return !n ? T.notVerified : n.statut === "rachats_gardes" ? T.heldBuybacks : "";
+}
 
 function scoreLabel(f){
-  if(!e21)return notScored(f) ? T.notScored : f.score+" / 100";
   const n = noteOf(f);
-  if(!n)return T.notComputed;
+  if(!n)return T.pending;
   if(n.statut === "hors_notation")return T.notScored+" · "+unscoredDetail(n);
   if(n.statut === "rachats_gardes")return T.heldBuybacks+" · "+T.heldAmount(usd(n.garde_usd));
   return fmtScore(n.score)+" / 100"+scoreFlags(n).map(flag => " · "+flag).join("");
@@ -746,7 +751,7 @@ const scoreFlags = n => [...(n.statut === "en_verification" ? [T.underReview] : 
 
 function scoreCell(f){
   const n = noteOf(f);
-  if(!n)return T.notComputed;
+  if(!n)return T.pending;
   if(n.statut === "hors_notation")return T.notScored+'<span class="flag">'+(n.fourchette ? rangeF(n.fourchette) : T.unscoredReasons[n.motif])+'</span>';
   if(n.statut === "rachats_gardes")return T.heldBuybacks+'<span class="flag">'+T.heldAmount(usd(n.garde_usd))+'</span>';
   return fmtScore(n.score)+scoreFlags(n).map(flag => '<span class="flag">'+flag+'</span>').join("");
@@ -800,7 +805,7 @@ const dayLabel = (day,style="medium") => dateFormat(new Date(day+"T00:00:00Z"),{
 
 function e21Score(f){
   const n = noteOf(f);
-  if(!n)return '<strong class="big">'+T.notComputed+'</strong>';
+  if(!n)return '<strong class="big">'+T.pending+'</strong>';
   if(n.statut === "hors_notation")
     return '<strong class="big">'+T.notScored+'</strong><span class="fiche-status">'+unscoredDetail(n)+'</span>';
   if(n.statut === "rachats_gardes")
@@ -880,24 +885,18 @@ function renderFiche(f){
     return url?['<a href="'+esc(url)+'">'+esc(txt(source.label))+'</a> ('+
       esc(Object.hasOwn(T.sourceTypes,source.type)?T.sourceTypes[source.type]:source.type)+')']:[];
   });
-  const breakdown=e21||notScored(f) ? "" : f.score_detail.map(({critere,points,max,raison})=>{
-    const criterion=esc(T.criteria?.[critere] ?? critere);
-    return '<tr><td>'+criterion+'</td><td>'+precise(points)+' / '+precise(max)+
-    '<meter aria-label="'+criterion+'" min="0" max="'+max+'" value="'+points+'"></meter></td><td>'+esc(txt(raison))+'</td></tr>';
-  }).join("");
   const verified=new Date(f.verifie_le);
   const dateLabel=Number.isNaN(verified.getTime())?f.verifie_le:dateFormat(verified,{dateStyle:"long"});
   document.getElementById("ficheBody").innerHTML=
     '<header><span class="tag">'+T.beta+'</span><h2 id="ficheTitle">'+esc(f.nom)+' ('+esc(f.symbole)+')</h2>'+
     '<p>'+esc(sectorName(f.secteur))+'</p><p><strong>'+T.revenue+'</strong> · '+esc(txt(f.sources_revenus))+'</p>'+
     '<p><strong>'+T.equity+'</strong> · '+(f.equity.niveau??T.missing)+'<br><strong>'+T.team+'</strong> · '+esc(txt(f.equipe))+'</p></header>'+
-    '<div class="fiche-metrics"><span>'+T.score+'</span>'+(e21 ? e21Score(f) : '<strong class="big">'+scoreLabel(f)+'</strong>')+
+    '<div class="fiche-metrics"><span>'+T.score+'</span>'+e21Score(f)+
     '<small>'+T.fdv+' '+peF(peFdv)+' · '+T.mc+' '+peF(peMc)+(hasMarket?"":"<br>"+T.unavailable)+'</small></div>'+
     '<h3>'+T.summary+'</h3><p>'+esc(txt(f.resume))+'</p><h3>'+T.alerts+'</h3>'+listHtml(f.alertes.map(value=>esc(txt(value))))+
     '<details><summary>'+T.detail+'</summary>'+
     '<section class="fiche-onchain" id="ficheOnchain" aria-labelledby="ficheOnchainTitle" hidden></section><h3>'+T.program+'</h3>'+listHtml(f.programme.map(value=>esc(txt(value))))+
-    (e21 ? e21Detail(f) : breakdown ? '<h3>'+T.breakdown+'</h3><table class="fiche-grid"><thead><tr><th scope="col">'+T.criterion+'</th>'+
-    '<th scope="col">'+T.points+'</th><th scope="col">'+T.reason+'</th></tr></thead><tbody>'+breakdown+'</tbody></table>' : '')+
+    e21Detail(f)+
     '<h3>'+T.ratio+'</h3><p>'+esc(txt(f.ratio_rachats_deblocages))+'</p><h3>'+T.locked+'</h3><p>'+esc(txt(f.stock_bloque))+'</p>'+
     '<h3>'+T.equityNote+'</h3><p>'+esc(txt(f.equity.note))+'</p><p><strong>'+T.investors+'</strong> · '+
     esc(txt(f.equity.investisseurs_avec_equity))+'</p><h3>'+T.proof+'</h3>'+listHtml(proofs)+
@@ -924,7 +923,7 @@ function syncFiche(){
     closeButton.focus();
     return;
   }
-  const link=opener?.isConnected?opener:scoreTable.querySelector('a[href="#fiche-'+activeFiche.id+'"]');
+  const link=opener?.isConnected?opener:(view==="pe"?marketTable:scoreTable).querySelector('a[href="#fiche-'+activeFiche.id+'"]');
   activeFiche=null;
   opener=null;
   dialog.close();
@@ -935,7 +934,7 @@ function closeFiche(){
   if(history.state?.buybackFiche===location.hash){
     history.back();
   }else{
-    history.replaceState({view},"","#/"+route);
+    history.replaceState(null,"","#/"+route);
     syncRoute();
   }
 }
@@ -946,7 +945,7 @@ function bindFiches(){
     if(!link||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     opener=link;
-    history.pushState({buybackFiche:link.hash,route,view},"",link.hash);
+    history.pushState({buybackFiche:link.hash,route},"",link.hash);
     syncFiche();
   });
   closeButton.addEventListener("click",closeFiche);
@@ -1008,32 +1007,26 @@ function emptyTable(cols,message){
 
 const sectorName = name => T.sectorNames?.[name] ?? name;
 
+// Même règle que l'onglet P/E (market cap minimale, FDV), sans tenir compte du tri ni de la vue choisis.
 function renderTop(){
-  const top = rankedFiches().slice(0,5);
-  byId("topScores").innerHTML = top.length ? top.map((f,i) => {
-    const n = noteOf(f), score = e21 ? n?.score : f.score;
-    const flag = n && !notScored(f) ? scoreFlags(n).map(label => " · "+label).join("") : "";
-    return '<a class="top-row fiche-link" href="#fiche-'+f.id+'"><span class="top-rank">'+(notScored(f)?'':i+1)+'</span>'+
-    '<span class="top-name">'+esc(f.nom)+'<small>'+esc(f.symbole)+flag+'</small></span>'+
-    (notScored(f) ? '<span class="top-score unscored">'+(e21 && !n ? T.notComputed :
-      n?.statut === "rachats_gardes" ? T.heldBuybacks : T.notScored)+'</span>' :
-    '<span class="track" aria-hidden="true"><i style="width:'+score+'%"></i></span>'+
-    '<span class="top-score">'+(e21 ? fmtScore(score) : score)+'</span>')+'</a>';
-  }).join("") :
-    '<p class="muted" role="status">'+T[ficheStatus]+'</p>';
+  const top = ITEMS.filter(item => meetsPeCap(item[8])).map(item => ({item,pe:priceEarnings(item[9],annual(item[12]))}))
+    .filter(({pe}) => pe != null).sort((a,b) => a.pe-b.pe).slice(0,5);
+  byId("topPe").innerHTML = top.length ? top.map(({item,pe},i) => {
+    const fiche = ficheByGecko.get(item[4]), badge = peBadge(item[4]), tag = fiche ? "a" : "div";
+    return '<'+tag+' class="top-row'+(fiche ? ' fiche-link" href="#fiche-'+fiche.id : "")+'"><span class="top-rank">'+(i+1)+'</span>'+
+      '<span class="top-name">'+esc(item[0])+'<small>'+esc(item[1])+(badge ? " · "+badge : "")+'</small></span>'+
+      '<span class="top-score">'+peF(pe)+'</span></'+tag+'>';
+  }).join("") : '<p class="muted" role="status">'+(T[marketStatus] ?? T.peEmpty)+'</p>';
 }
 
 function renderScore(){
-  const cols = e21 ? e21ScoreCols : scoreCols;
+  const cols = scoreCols;
   const ranked = rankedFiches().map((f,i) => {
-    const ratioText = f.ratio_rachats_deblocages;
-    const ratio = (typeof ratioText === "string" ? ratioText : ratioText.fr)?.match(/^(?:~|supérieur à |inférieur à )?(\d+(?:,\d+)?)/);
     const n = noteOf(f);
-    return {...f,...marketMetrics(f),rank:notScored(f)?"":i+1,niveau:f.equity.niveau,equipe:txt(f.equipe),
-      ratio:ratio ? Number(ratio[1].replace(",",".")) : null,alertCount:f.alertes.length,
-      ...(e21 ? {score:n?.score ?? null,taux90:n?.taux?.["90j"] ?? null,taux30:n?.taux?.["30j"] ?? null,
-        dilution:n?.facteur_dilution ?? null} : {})};
-  });
+    return {...f,...marketMetrics(f),rank:notScored(f)?"":i+1,alertCount:f.alertes.length,score:n?.score ?? null,
+      taux90:n?.taux?.["90j"] ?? null,taux30:n?.taux?.["30j"] ?? null,dilution:n?.facteur_dilution ?? null};
+  }).concat(pendingTokens().map(f => ({...f,...marketMetrics(f),rank:"",secteur:null,alertCount:null,score:null,
+    taux90:null,taux30:null,dilution:null})));
   const grouped = view === "sectors";
   const head = cols.map(([key,label]) => {
     const title = key === "score" ? T.score+" / 100" : T[label] ?? label;
@@ -1043,11 +1036,10 @@ function renderScore(){
   }).join("");
   const row = f => {
     const cell = {
-      rank:f.rank,nom:'<b>'+projectName(f.nom,f,f.symbole)+'</b>'+
-        '<span class="score-sector-mobile">'+esc(sectorName(f.secteur))+'</span>',
-      secteur:esc(sectorName(f.secteur)),score:e21 ? scoreCell(f) : scoreLabel(f),peFdv:peF(f.peFdv),peMc:peF(f.peMc),
-      ratio:esc(txt(f.ratio_rachats_deblocages)),niveau:f.niveau ?? T.missing,equipe:esc(f.equipe),alertCount:f.alertCount,
-      ...(e21 ? {taux90:ratePct(f.taux90),taux30:ratePct(f.taux30),dilution:dilutionCell(f)} : {})
+      rank:f.rank,nom:'<b>'+projectName(f.nom,f.id ? f : null,f.symbole)+'</b>'+
+        (f.secteur ? '<span class="score-sector-mobile">'+esc(sectorName(f.secteur))+'</span>' : ""),
+      secteur:f.secteur ? esc(sectorName(f.secteur)) : T.missing,score:scoreCell(f),peFdv:peF(f.peFdv),peMc:peF(f.peMc),
+      alertCount:f.alertCount ?? T.missing,taux90:ratePct(f.taux90),taux30:ratePct(f.taux30),dilution:dilutionCell(f)
     };
     return "<tr>"+cols.map(([key]) => '<td class="'+scoreColumnClass(key)+' '+
       ({nom:"n",score:notScored(f)?"pe unscored":"pe",peFdv:"pe"}[key] ?? "")+'">'+cell[key]+"</td>").join("")+"</tr>";
@@ -1059,9 +1051,10 @@ function renderScore(){
       if(!groups.has(f.secteur))groups.set(f.secteur,[]);
       groups.get(f.secteur).push(f);
     }
-    body = [...groups].sort(([a],[b]) => sectorName(a).localeCompare(sectorName(b),locale))
+    // Sans fiche, le secteur n'est pas encore attribué : groupe à part, en dernier.
+    body = [...groups].sort(([a],[b]) => Number(!a)-Number(!b) || sectorName(a).localeCompare(sectorName(b),locale))
       .map(([sector,fiches]) => '<tbody><tr class="sector-heading"><th scope="rowgroup" colspan="'+
-        cols.length+'">'+esc(sectorName(sector))+'</th></tr>'+fiches.map(row).join("")+'</tbody>').join("");
+        cols.length+'">'+esc(sector ? sectorName(sector) : T.pending)+'</th></tr>'+fiches.map(row).join("")+'</tbody>').join("");
   }else{
     ranked.sort((a,b) => statusOrder(a,b)||sortValues(a,b,scoreSort,scoreDir));
     body = "<tbody>"+(ranked.length ? ranked.map(row).join("") : emptyTable(cols,T[ficheStatus]))+"</tbody>";
@@ -1095,17 +1088,17 @@ function renderMarket(){
   });
   rows.sort((a,b) => sortValues(a,b,"pe",1));
   let rank = 0;
-  for(const row of rows)row.rank = peUnranked(ficheByGecko.get(row.id)) ? "" : ++rank;
+  for(const row of rows)row.rank = row.pe == null ? "" : ++rank;
   if(marketSort !== "pe" || marketDir !== 1)rows.sort((a,b) => sortValues(a,b,marketSort,marketDir));
-  rows.sort((a,b) => Number(peUnranked(ficheByGecko.get(a.id)))-Number(peUnranked(ficheByGecko.get(b.id))));
   const head = marketCols.map(([key,label]) => heading(key,T[label] ?? label,marketSort,marketDir)).join("");
   const body = rows.map(r => {
-    const fiche = ficheByGecko.get(r.id);
+    const badge = peBadge(r.id);
     const trend = r.trend == null ? T.missing : (r.trend >= 0 ? "+" : "")+format(Math.round(r.trend))+" %";
     const cell = {
-      rank:r.rank,n:'<b>'+projectName(r.n,fiche,r.s)+'</b>'+
+      rank:r.rank,n:'<b>'+projectName(r.n,ficheByGecko.get(r.id),r.s)+'</b>'+
+        (badge ? '<span class="tag">'+badge+'</span>' : "")+
         (r.spot ? '<span>'+T.spot+'</span>' : "")+
-        (!meetsPeCap(r.mc) ? '<span>'+T.peCapBadge(amount)+'</span>' : "")+(ficheById.size && !fiche ? '<span>'+T.pending+'</span>' : ""),
+        (!meetsPeCap(r.mc) ? '<span>'+T.peCapBadge(amount)+'</span>' : ""),
       g:esc(T.groups[r.g] ?? r.g)+(r.g === "other" ? '<br><small>'+esc(r.c)+'</small>' : ""),
       pe:peF(r.pe),r30:usd(r.r30),yr:usd(r.yr),mc:usd(r.mc),fdv:usd(r.fdv),circ:circulationRing(r.circ),burn:pct(r.burn),
       mech:'<span class="tag" title="'+esc(r.me)+'">'+esc(T.mechanismsByCode[r.mech] ?? r.mech)+'</span>',trend
@@ -1121,8 +1114,6 @@ function renderMarket(){
 function renderMethod(){
   byId("peLimit").textContent = T.peLimit(peCapAmount());
   byId("e21Window").textContent = e21 ? T.e21Window(dayLabel(e21.date_debut,"long"),dayLabel(e21.date_fin,"long")) : "";
-  byId("criteria").innerHTML = criteria.map(({critere,max}) =>
-    '<li>'+esc(T.criteria?.[critere] ?? critere)+' · <strong>'+format(max)+'</strong></li>').join("");
   const sources = T.marketSources('<a href="https://defillama.com/holders-revenue">DefiLlama</a>',
     '<a href="https://www.coingecko.com">CoinGecko</a>');
   byId("marketSources").innerHTML = sources+(marketUpdated ?
@@ -1134,8 +1125,8 @@ function renderView(){
   byId("rankingPage").hidden = !showRankings;
   byId("method").hidden = route !== "method";
   byId("about").hidden = route !== "about";
-  byId("hero").hidden = route !== "rankings";
-  byId("cards").hidden = route !== "rankings";
+  byId("hero").hidden = route !== "pe";
+  byId("cards").hidden = route !== "pe";
   document.querySelectorAll("[data-page]").forEach(link => {
     if(link.dataset.page === route)link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
@@ -1147,10 +1138,12 @@ function renderView(){
   byId("base").hidden = !showMarket;
   marketTable.hidden = !showMarket;
   scoreTable.hidden = showMarket;
-  byId("tableNote").hidden = showMarket;
+  byId("tableNote").hidden = showMarket && !e21;
   byId("peNote").hidden = !showMarket;
   byId("marketCapNote").hidden = !showMarket || base !== "mc";
-  byId("tableNote").textContent = view === "sectors" ? T.sectorNote : T.provisional;
+  const pending = pendingTokens().length;
+  byId("tableNote").textContent = showMarket ? T.badgesNote : (view === "sectors" ? T.sectorNote : T.provisional)+
+    (pending ? " "+T.scoreCount(format(ficheById.size),format(ficheById.size+pending)) : "");
   if(showMarket)renderMarket();
   else renderScore();
 }
@@ -1159,31 +1152,17 @@ function syncRoute(){
   const hash = location.hash;
   const state = history.state;
   const next = hash.startsWith("#fiche-") ? state?.route ?? route : hash.slice(2);
-  const nextRoute = routes.has(next) ? next : "rankings";
-  const nextView = nextRoute === "rankings" ? state?.view ?? "rankings" : nextRoute;
+  const nextRoute = routes.has(next) ? next : "pe";
   const changedRoute = route !== nextRoute;
-  if(changedRoute || view !== nextView){
+  if(changedRoute){
     route = nextRoute;
-    view = nextView;
+    view = nextRoute;
     renderView();
-    if(changedRoute){
-      revealActiveNavLink();
-      if(!hash.startsWith("#fiche-"))window.scrollTo(0,0);
-    }
+    revealActiveNavLink();
+    byId("tableRegion").scrollLeft = 0;
+    if(!hash.startsWith("#fiche-"))window.scrollTo(0,0);
   }
   syncFiche();
-}
-
-function selectView(next){
-  if(route !== "rankings"){
-    location.hash = "/"+next;
-    return;
-  }
-  if(view === next)return;
-  history.replaceState({view:next},"",location.href);
-  view = next;
-  renderView();
-  byId("tableRegion").scrollLeft = 0;
 }
 
 function updateNavCue(){
@@ -1211,10 +1190,9 @@ function bindNavigation(){
   window.addEventListener("popstate",syncRoute);
   window.addEventListener("hashchange",syncRoute);
   document.querySelectorAll("[data-view]").forEach(button => {
-    button.addEventListener("click",() => selectView(button.dataset.view));
+    button.addEventListener("click",() => {location.hash = "/"+button.dataset.view});
   });
-  byId("jumpScore").addEventListener("click",() => {
-    selectView("rankings");
+  byId("jumpRanking").addEventListener("click",() => {
     byId("ranking").focus({preventScroll:true});
     byId("ranking").scrollIntoView();
   });
@@ -1227,7 +1205,7 @@ function bindNavigation(){
   scoreTable.addEventListener("click",event => {
     const key = event.target.closest("[data-sort]")?.dataset.sort;
     if(!key)return;
-    scoreDir = key === scoreSort ? -scoreDir : ["rank","nom","secteur","equipe"].includes(key) ? 1 : -1;
+    scoreDir = key === scoreSort ? -scoreDir : ["rank","nom","secteur"].includes(key) ? 1 : -1;
     scoreSort = key;
     renderScore();
     scoreTable.querySelector('[data-sort="'+key+'"]').focus({preventScroll:true});
@@ -1251,7 +1229,7 @@ async function readJson(path){
 bindLanguage();
 bindNavigation();
 bindFiches();
-if(!location.hash)history.replaceState(history.state,"","#/rankings");
+if(!location.hash)history.replaceState(history.state,"","#/pe");
 setLanguage(getLanguage());
 syncRoute();
 readJson("data.json").then(data => {
@@ -1259,6 +1237,8 @@ readJson("data.json").then(data => {
   marketStatus = null;
   marketUpdated = new Date(data.updated);
 }).catch(() => {marketStatus = "marketError"}).finally(() => {
+  applyNotice();
+  renderTop();
   renderMethod();
   renderView();
   if(activeFiche){
@@ -1267,22 +1247,17 @@ readJson("data.json").then(data => {
     dialog.querySelector("details").open = detailsOpen;
   }
 });
-const fichesReady = readJson("fiches.json").then(data => {
+// Fiches et notes E2.1 vont ensemble : s'il manque l'une ou l'autre, aucun score ni badge n'est affiché.
+Promise.all([readJson("fiches.json"),readJson("notes_e21.json")]).then(([data,notes]) => {
   if(!validFiches(data))throw new Error("fiches.json");
+  if(!validNotes(notes)||!notes.publie)throw new Error("notes_e21.json");
   for(const fiche of data.fiches){
     ficheById.set(fiche.id,fiche);
     if(fiche.gecko_id)ficheByGecko.set(fiche.gecko_id,fiche);
   }
-  criteria = data.fiches[0].score_detail;
-}).catch(() => {ficheStatus = "scoreError"});
-// La grille E2.1 ne s'affiche que si notes_e21.json est publié, ou en aperçu avec ?grille=e21.
-const notesReady = readJson("notes_e21.json").then(data => {
-  if(!validNotes(data))throw new Error("notes_e21.json");
-  if(data.publie || previewE21)e21 = data;
-}).catch(() => {if(previewE21)gridStatus = "error"});
-Promise.all([fichesReady,notesReady]).then(() => {
-  applyTexts();
-  applyGrid();
+  e21 = notes;
+}).catch(() => {ficheStatus = "scoreError"}).then(() => {
+  applyNotice();
   renderTop();
   renderMethod();
   renderView();
