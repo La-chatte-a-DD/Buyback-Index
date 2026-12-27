@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-27T13:42:28.335287+00:00",
+  "date_recalcul": "2026-12-27T17:30:57.968084+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -25146,13 +25146,12 @@
         "facteur_dilution": "non calculable"
       },
       "circulation_retenue": {
-        "serie": "coingecko",
-        "date_debut": "introuvable",
-        "debut": null,
-        "fin": 327059800.91227627,
-        "facteur_dilution": "non calculable",
-        "facteur_dilution_prudent": null,
-        "manque": "circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)"
+        "serie": "circulation_nest.json",
+        "date_debut": "2025-12-15",
+        "debut": 61011341.31033043,
+        "fin": 223986959.63285616,
+        "facteur_dilution": 0.27238791673558127,
+        "facteur_dilution_prudent": 0.27238791673558127
       },
       "retenu": {
         "regle": {
@@ -25174,8 +25173,8 @@
       "part_frais_30j": 0.8185108757829362,
       "taux_HR_30j": 0.9753644379281602,
       "taux_retenu_30j": 0.9753644379281602,
-      "score_E2_brut": "non calculable",
-      "score_E21": "non calculable"
+      "score_E2_brut": 27.129252167619175,
+      "score_E21": 27.129252167619175
     },
     "tornado-cash": {
       "nom": "Tornado Cash",
@@ -29650,14 +29649,14 @@
       "aster": "non calculable",
       "lighter": 5,
       "jupiter": 25,
-      "aave": 31,
+      "aave": 32,
       "gmx": 15,
-      "sun": 30,
+      "sun": 31,
       "reserve-protocol": 2,
       "curve": 8,
       "raydium": 17,
       "o1-exchange": "non calculable",
-      "thorchain": 33,
+      "thorchain": 34,
       "sky": 27,
       "geodnet": 22,
       "debridge": 18,
@@ -29667,21 +29666,21 @@
       "near": 7,
       "edgex": 20,
       "venice": 10,
-      "world-liberty-financial": 34,
+      "world-liberty-financial": 35,
       "derive": 23,
       "layerzero": 28,
       "ore": 12,
       "spark": 24,
-      "meteora": 35,
+      "meteora": 36,
       "chainlink": 4,
-      "collector-crypt": 36,
+      "collector-crypt": 37,
       "lido": 29,
       "extended": "non calculable",
       "stonkfun": 16,
-      "nest": "non calculable",
+      "nest": 30,
       "tornado-cash": 11,
       "pharaoh": "non calculable",
-      "usual": 32
+      "usual": 33
     },
     "score_E21": {
       "hyperliquid": 1,
@@ -29694,39 +29693,39 @@
       "pump-fun": 15,
       "aster": "à compléter",
       "lighter": 12,
-      "jupiter": 27,
-      "aave": 27,
-      "gmx": 21,
-      "sun": 19,
+      "jupiter": 28,
+      "aave": 28,
+      "gmx": 22,
+      "sun": 20,
       "reserve-protocol": 2,
       "curve": 5,
-      "raydium": 27,
+      "raydium": 28,
       "o1-exchange": "à compléter",
-      "thorchain": 22,
+      "thorchain": 23,
       "sky": 18,
       "geodnet": 16,
-      "debridge": 27,
+      "debridge": 28,
       "kinetiq": 17,
-      "aethir": 25,
-      "pyth": 27,
-      "near": 27,
+      "aethir": 26,
+      "pyth": 28,
+      "near": 28,
       "edgex": 14,
       "venice": 7,
-      "world-liberty-financial": 23,
-      "derive": 27,
-      "layerzero": 27,
+      "world-liberty-financial": 24,
+      "derive": 28,
+      "layerzero": 28,
       "ore": 9,
-      "spark": 27,
-      "meteora": 24,
-      "chainlink": 27,
-      "collector-crypt": 26,
-      "lido": 27,
+      "spark": 28,
+      "meteora": 25,
+      "chainlink": 28,
+      "collector-crypt": 27,
+      "lido": 28,
       "extended": "à compléter",
       "stonkfun": 13,
-      "nest": "non calculable",
+      "nest": 19,
       "tornado-cash": 8,
       "pharaoh": "non calculable",
-      "usual": 20
+      "usual": 21
     }
   },
   "changements": {
@@ -29735,8 +29734,8 @@
       "changements": 32
     },
     "score_E2_brut → score_E21": {
-      "projets_compares": 36,
-      "changements": 33
+      "projets_compares": 37,
+      "changements": 34
     }
   },
   "anomalies": [

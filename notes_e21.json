@@ -5396,30 +5396,52 @@
       "verifie_le": "2026-12-27"
     },
     "nest": {
-      "statut": "hors_notation",
-      "motif": "circulation",
-      "score": null,
+      "statut": "note",
+      "motif": null,
+      "score": 27.129252167619175,
       "fourchette": null,
-      "motif_detail": {
-        "fr": "Offre en circulation inconnue au début de la période : CoinGecko ne la donne que depuis le 16/04/2026, alors que le token existe depuis novembre 2025. La dilution sur 365 jours ne peut donc pas être mesurée. À titre d'information, DefiLlama compte 5,29 M$ versés aux détenteurs sur la période, pour 5,31 M$ de revenus.",
-        "en": "Circulating supply unknown at the start of the period: CoinGecko only gives it from 16 Apr 2026, while the token has existed since November 2025. Dilution over 365 days therefore cannot be measured. For information, DefiLlama counts $5.29M paid to holders over the period, out of $5.31M of revenue."
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9959785475342767,
+        "90j": 0.9912496600091173,
+        "30j": 0.9753644379281602
       },
-      "taux": null,
-      "facteur_dilution": null,
-      "revenus_usd": null,
-      "retenu_usd": null,
-      "exclu_usd": null,
+      "facteur_dilution": 0.27238791673558127,
+      "revenus_usd": {
+        "365j": 5314415.67,
+        "90j": 2442381.67,
+        "30j": 851378.18
+      },
+      "retenu_usd": {
+        "365j": 5293044.0,
+        "90j": 2421010.0,
+        "30j": 830404.0
+      },
+      "exclu_usd": 0.0,
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "nest (DEX) verse les frais d'échange de ses pools sur HyperEVM aux détenteurs de NEST bloqués (veNEST) qui votent. Sur ses pools Elysium, comptées par DefiLlama depuis novembre 2026, 90 % des frais restent aux fournisseurs de liquidité et 10 % vont au projet. Il n'y a pas de burn. Une partie des veNEST appartient à des poches du projet, bloquées définitivement, qui reçoivent donc une partie des frais comptés ici : HYPE Engine (environ 27 % des veNEST ; ses frais achètent des HYPE), équipe, fonds écosystème et fonds d'assistance (les frais de ces deux fonds financent notamment des rachats de NEST, non comptés à part).",
-        "en": "nest (a DEX) pays the swap fees of its HyperEVM pools to locked NEST holders (veNEST) who vote. On its Elysium pools, counted by DefiLlama since November 2026, 90% of fees stay with liquidity providers and 10% go to the project. There is no burn. Part of the veNEST belongs to permanently locked project buckets, which therefore receive part of the fees counted here: the HYPE Engine (about 27% of veNEST; its fees buy HYPE), the team, the ecosystem fund and the assistance fund (the fees of these two fund NEST buybacks among other things, not counted separately)."
+        "fr": "nest (DEX) verse les frais d'échange de ses pools sur HyperEVM aux détenteurs de NEST bloqués (veNEST) qui votent. Sur ses pools Elysium, comptées par DefiLlama depuis novembre 2026, 90 % des frais restent aux fournisseurs de liquidité et 10 % vont au projet. Il n'y a pas de burn. Une partie des veNEST appartient à des poches du projet, bloquées définitivement, qui reçoivent donc une partie des frais comptés ici : HYPE Engine (environ 27 % des veNEST ; ses frais achètent des HYPE), équipe, fonds écosystème et fonds d'assistance (les frais de ces deux fonds financent notamment des rachats de NEST, non comptés à part). La part versée à ces poches n'est pas déduite du montant compté.",
+        "en": "nest (a DEX) pays the swap fees of its HyperEVM pools to locked NEST holders (veNEST) who vote. On its Elysium pools, counted by DefiLlama since November 2026, 90% of fees stay with liquidity providers and 10% go to the project. There is no burn. Part of the veNEST belongs to permanently locked project buckets, which therefore receive part of the fees counted here: the HYPE Engine (about 27% of veNEST; its fees buy HYPE), the team, the ecosystem fund and the assistance fund (the fees of these two fund NEST buybacks among other things, not counted separately). The share paid to these buckets is not deducted from the amount counted."
       },
       "garde": null,
-      "circulation": null,
+      "circulation": {
+        "source": "outil",
+        "date_debut": "2025-12-15",
+        "debut": 61011341.31033043,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 223986959.63285616,
+        "note": {
+          "fr": "Lue on-chain, au premier bloc de chaque jour : offre totale − NEST bloqués en veNEST − NEST non bloqués encore détenus par le projet aux adresses qu'il a publiées (trésorerie de croissance, fonds, équipe, HYPE Engine, multisig d'administration, airdrop non réclamé, revenu au projet le 08/12/2026). L'offre totale est passée de 1 066 M à 2 048 M NEST. CoinGecko, qui ne publie ce chiffre que depuis le 16/04/2026, ne retire que les veNEST : notre lecture avec sa règle donne le même résultat que lui (288,3 M le 16/04, 327,1 M le 15/12/2026), et le facteur serait alors de 0,655 au lieu de 0,272.",
+          "en": "Read on-chain, at the first block of each day: total supply − NEST locked as veNEST − unlocked NEST still held by the project at the addresses it has published (growth treasury, funds, team, HYPE Engine, admin multisig, unclaimed airdrop, returned to the project on 8 Dec 2026). Total supply went from 1,066M to 2,048M NEST. CoinGecko, which has only published this figure since 16 Apr 2026, subtracts only veNEST: our reading with its rule gives the same result (288.3M on 16 Apr, 327.1M on 15 Dec 2026), and the factor would then be 0.655 instead of 0.272."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
       "sources": [
         {
           "label": {
@@ -5476,6 +5498,13 @@
             "en": "DefiLlama code: nest"
           },
           "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/nest/index.ts"
+        },
+        {
+          "label": {
+            "fr": "nest : adresses des contrats",
+            "en": "nest: contract addresses"
+          },
+          "url": "https://docs.usenest.xyz/protocol-and-security/7.4-contracts"
         }
       ],
       "verifie_le": "2026-12-27"

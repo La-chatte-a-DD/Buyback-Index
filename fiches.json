@@ -6382,8 +6382,8 @@
     "en": "Swap fees of the HyperEVM pools are paid to locked NEST holders (veNEST) who vote; there is no burn."
    },
    "detention": {
-    "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe, 10 % au fonds écosystème et 10 % au fonds d'assistance, bloqués définitivement en veNEST ; ces poches reçoivent des frais comme les autres veNEST. La trésorerie de croissance (10 % au lancement, multisig) détient des NEST non bloqués.",
-    "en": "At launch (1,000M NEST): 40% to the HYPE Engine, 15% to the team, 10% to the ecosystem fund and 10% to the assistance fund, permanently locked as veNEST; these buckets receive fees like any other veNEST. The growth treasury (10% at launch, multisig) holds unlocked NEST."
+    "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe, 10 % au fonds écosystème et 10 % au fonds d'assistance, bloqués définitivement en veNEST ; ces poches reçoivent des frais comme les autres veNEST. La trésorerie de croissance (10 % au lancement, multisig) détient des NEST non bloqués. Le 15/12/2026, le projet détenait 103 M de NEST non bloqués aux adresses qu'il a publiées, dont 86 M dans cette trésorerie.",
+    "en": "At launch (1,000M NEST): 40% to the HYPE Engine, 15% to the team, 10% to the ecosystem fund and 10% to the assistance fund, permanently locked as veNEST; these buckets receive fees like any other veNEST. The growth treasury (10% at launch, multisig) holds unlocked NEST. On 15 Dec 2026, the project held 103M unlocked NEST at the addresses it has published, including 86M in this treasury."
    },
    "alertes": [
     {
@@ -6401,8 +6401,8 @@
      "en": "From 16 Dec 2025 to 15 Dec 2026: $5.29M paid to veNEST out of $5.31M of revenue (DefiLlama)"
     },
     {
-     "fr": "Offre totale de 2 078 M NEST au 27/12/2026 (CoinGecko), contre 1 000 M au lancement",
-     "en": "Total supply of 2,078M NEST on 27 Dec 2026 (CoinGecko), against 1,000M at launch"
+     "fr": "Offre totale lue on-chain : 1 066 M NEST le 15/12/2025, 2 048 M le 15/12/2026, dont 1 721 M bloqués en veNEST",
+     "en": "Total supply read on-chain: 1,066M NEST on 15 Dec 2025, 2,048M on 15 Dec 2026, of which 1,721M locked as veNEST"
     }
    ],
    "preuves": [
@@ -6412,6 +6412,20 @@
       "en": "NEST contract (HyperEVM)"
      },
      "valeur": "0x07c57e32a3c29d5659bda1d3efc2e7bf004e3035"
+    },
+    {
+     "label": {
+      "fr": "NEST bloqués : contrat veNEST",
+      "en": "Locked NEST: veNEST contract"
+     },
+     "valeur": "0x2f2Ae07e3cc3391A2E27825652BA8DcdD5412074"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de croissance (multisig)",
+      "en": "Growth treasury (multisig)"
+     },
+     "valeur": "0xB59cd99f88cACc73adA8D7701197B1B3a7B9c6eC"
     }
    ],
    "sources": [
@@ -6454,6 +6468,14 @@
      },
      "url": "https://app.blockworks.com/projects/nest-exchange/about",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "nest : adresses des contrats",
+      "en": "nest: contract addresses"
+     },
+     "url": "https://docs.usenest.xyz/protocol-and-security/7.4-contracts",
+     "type": "officiel"
     }
    ],
    "verifie_le": "2026-12-27",

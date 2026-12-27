@@ -54,8 +54,10 @@ class TestNotesE21(unittest.TestCase):
                          ("en_verification", "59.4", 1))
         self.assertEqual(stonk["debut_protocole"], {"date": "2026-07-23", "premier_jour": "2026-07-25"})
         self.assertEqual(stonk["jeunesse"]["lancement"], "2026-07-23")
-        for ident in ("nest", "pharaoh"):
-            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "circulation"), ident)
+        self.assertEqual((notes["pharaoh"]["statut"], notes["pharaoh"]["motif"]), ("hors_notation", "circulation"))
+        nest = notes["nest"]  # circulation lue on-chain (circulation_nest.py)
+        self.assertEqual((nest["statut"], str(n.affiche(nest["score"])), nest["circulation"]["date_debut"]),
+                         ("note", "27.1", "2025-12-15"))
         for ident, fourchette in {"tornado-cash": ["70.2", "100.0"], "usual": ["12.6", "14.3"]}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
