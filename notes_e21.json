@@ -5396,9 +5396,9 @@
       "verifie_le": "2026-12-27"
     },
     "nest": {
-      "statut": "note",
+      "statut": "en_verification",
       "motif": null,
-      "score": 27.129252167619175,
+      "score": 65.28541966042984,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
@@ -5406,7 +5406,7 @@
         "90j": 0.9912496600091173,
         "30j": 0.9753644379281602
       },
-      "facteur_dilution": 0.27238791673558127,
+      "facteur_dilution": 0.655490219363214,
       "revenus_usd": {
         "365j": 5314415.67,
         "90j": 2442381.67,
@@ -5429,15 +5429,15 @@
       },
       "garde": null,
       "circulation": {
-        "source": "outil",
+        "source": "coingecko",
         "date_debut": "2025-12-15",
-        "debut": 61011341.31033043,
+        "debut": 214380948.67467672,
         "debut_choisi": null,
         "date_fin": "2026-12-15",
-        "fin": 223986959.63285616,
+        "fin": 327054382.11258185,
         "note": {
-          "fr": "Lue on-chain, au premier bloc de chaque jour : offre totale − NEST bloqués en veNEST − NEST non bloqués encore détenus par le projet aux adresses qu'il a publiées (trésorerie de croissance, fonds, équipe, HYPE Engine, multisig d'administration, airdrop non réclamé, revenu au projet le 08/12/2026). L'offre totale est passée de 1 066 M à 2 048 M NEST. CoinGecko, qui ne publie ce chiffre que depuis le 16/04/2026, ne retire que les veNEST : notre lecture avec sa règle donne le même résultat que lui (288,3 M le 16/04, 327,1 M le 15/12/2026), et le facteur serait alors de 0,655 au lieu de 0,272.",
-          "en": "Read on-chain, at the first block of each day: total supply − NEST locked as veNEST − unlocked NEST still held by the project at the addresses it has published (growth treasury, funds, team, HYPE Engine, admin multisig, unclaimed airdrop, returned to the project on 8 Dec 2026). Total supply went from 1,066M to 2,048M NEST. CoinGecko, which has only published this figure since 16 Apr 2026, subtracts only veNEST: our reading with its rule gives the same result (288.3M on 16 Apr, 327.1M on 15 Dec 2026), and the factor would then be 0.655 instead of 0.272."
+          "fr": "Règle de CoinGecko : offre totale − NEST bloqués en veNEST. CoinGecko ne publie ce chiffre que depuis le 16/04/2026 ; les valeurs du 15/12/2025 et du 15/12/2026 sont lues on-chain avec la même règle, qui redonne le chiffre de CoinGecko le 16/04 (288,3 M) et le 15/12/2026 (327,1 M). Les 51 variations de plus de 3 % en un jour de la série de CoinGecko ont aussi été retrouvées on-chain : ce sont des émissions, des blocages ou des déblocages de NEST, pas des corrections. Cette règle compte en circulation les NEST non bloqués détenus par le projet : 153 M puis 103 M aux adresses qu'il a publiées, sans compter la liquidité qu'il détient dans des pools. Sans les 153 M et 103 M, le facteur serait de 0,272 et la note de 27,1. L'offre totale est passée de 1 066 M à 2 048 M NEST.",
+          "en": "CoinGecko's rule: total supply − NEST locked as veNEST. CoinGecko has only published this figure since 16 Apr 2026; the values for 15 Dec 2025 and 15 Dec 2026 are read on-chain with the same rule, which gives CoinGecko's figure on 16 Apr (288.3M) and 15 Dec 2026 (327.1M). The 51 one-day changes above 3% in CoinGecko's series were also found on-chain: they are NEST emissions, locks or unlocks, not corrections. This rule counts unlocked NEST held by the project as circulating: 153M then 103M at the addresses it has published, not including the liquidity it holds in pools. Without the 153M and 103M, the factor would be 0.272 and the score 27.1. Total supply went from 1,066M to 2,048M NEST."
         },
         "sauts": [],
         "regle_transition": null
@@ -5505,6 +5505,13 @@
             "en": "nest: contract addresses"
           },
           "url": "https://docs.usenest.xyz/protocol-and-security/7.4-contracts"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : adresses, blocs et soldes",
+            "en": "Our on-chain reading: addresses, blocks and balances"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_nest.json"
         }
       ],
       "verifie_le": "2026-12-27"

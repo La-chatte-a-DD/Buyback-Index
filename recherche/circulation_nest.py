@@ -4,21 +4,20 @@ CoinGecko ne donne la circulation de NEST que depuis le 16/04/2026, alors que le
 20/11/2025 (premiers blocages veNEST lus on-chain). Le nœud public de HyperEVM garde l'historique : on lit
 directement les soldes au premier bloc de chaque jour (0 h UTC), au début et à la fin de la fenêtre.
 
-Règle : circulation = offre totale (totalSupply)
-  − NEST bloqués dans le contrat veNEST (même règle que CoinGecko) ;
-  − NEST non bloqués encore détenus par le projet, aux adresses qu'il a publiées (documentation officielle
-    7.4 et déclaration de transparence Blockworks) : trésorerie de croissance (« hors de l'offre en
-    circulation » d'après la documentation 2.7), fonds écosystème, HYPE Engine, équipe, fonds d'assistance,
-    multisig d'administration, et contrat de l'airdrop (les 16,56 M NEST non réclamés sont revenus au
-    multisig d'administration le 08/12/2026 : ils n'ont jamais quitté le projet).
-Les récompenses attribuées aux fournisseurs de liquidité mais pas encore réclamées (contrat GaugeRewarder)
-restent comptées en circulation : elles leur appartiennent déjà.
+Règle (décision de Geoffrey, 27/12/2026) : celle de CoinGecko, comme pour la plupart des projets notés,
+soit circulation = offre totale (totalSupply) − NEST bloqués dans le contrat veNEST.
+Exemple : le 15/12/2026, 2 048 M existants − 1 721 M bloqués = 327 M.
 
-Exemple : le 15/12/2026, 2 048 M existants − 1 721 M bloqués − 103 M détenus par le projet = 224 M.
+Contrôle : le résultat doit redonner la circulation de CoinGecko au premier jour où il la publie et le
+dernier jour de la fenêtre, et aussi le jour de chaque saut détecté par le pilote dans la série CoinGecko
+(plus de 3 % en un jour) et la veille. Écart d'au plus 0,05 % au premier bloc du jour ou, si CoinGecko
+a relevé son chiffre un peu avant 0 h UTC, à un bloc des 4 heures d'avant (champ decalage_blocs). Ces sauts
+sont alors de vrais mouvements lus on-chain (émissions, blocages et déblocages), pas des corrections de CoinGecko. Le script s'arrête sinon.
 
-Contrôle : « offre totale − veNEST », sans retirer les poches, doit redonner la circulation de CoinGecko au
-premier jour où il la publie et le dernier jour de la fenêtre (écart d'au plus 1 %). Le script s'arrête sinon.
-Le facteur avec cette règle de CoinGecko est noté dans le fichier (regle_coingecko), pour comparaison.
+Pour information (soldes_projet), le script lit aussi les NEST non bloqués détenus par le projet aux
+adresses qu'il a publiées. Cette règle les compte en circulation. Les retirer baisserait la note :
+sans_soldes_projet donne le facteur obtenu. La liste n'est pas complète : la liquidité NEST que le projet
+détient dans des pools n'y figure pas (relecture du 27/12/2026 : environ 24 M NEST à chaque date).
 
 Usage : python recherche/circulation_nest.py   (après pilote_v3.py, qui fixe la fenêtre ; écrit
         recherche/circulation_nest.json, puis relancer pilote_v3.py --recalculer)
@@ -37,7 +36,7 @@ SORTIE = ICI / "circulation_nest.json"
 RPC = "https://hyperliquid-rpc.publicnode.com"
 CONTRAT = "0x07c57e32a3c29d5659bda1d3efc2e7bf004e3035"
 VENEST = "0x2f2Ae07e3cc3391A2E27825652BA8DcdD5412074"
-POCHES = {  # adresses publiées par le projet
+POCHES = {  # adresses publiées par le projet (soldes lus pour information)
     "tresorerie_croissance": "0xB59cd99f88cACc73adA8D7701197B1B3a7B9c6eC",
     "fonds_ecosysteme": "0x8CE4d7F93f8A55E6d120F302C0BcCE502B640827",
     "hype_engine": "0xbA6f01324F61aD4F5997C44580CF21A80655B969",
@@ -51,7 +50,8 @@ SOURCES = ["https://docs.usenest.xyz/protocol-and-security/7.4-contracts",
            "https://docs.usenest.xyz/nest-explained/2.7-tokenomics"]
 TOTAL_SUPPLY, BALANCE_OF = "0x18160ddd", "0x70a08231"
 UNITE = 10 ** 18
-ECART_MAX = 0.01  # avec CoinGecko, même règle
+ECART_MAX = 0.0005  # 0,05 % avec CoinGecko, même règle
+RECUL_BLOCS, PAS_BLOCS = 14400, 600  # la valeur « 0 h » de CoinGecko peut dater de quelques heures avant
 
 
 def appel(methode, params, essais=4):
@@ -99,8 +99,24 @@ def lire_nombre(donnees, bloc):
     return int(reponse, 16)
 
 
+def lire_controle(jour, dernier, publiee):
+    """Lecture à comparer à CoinGecko : au premier bloc du jour, sinon au premier bloc d'avant qui
+    redonne sa valeur (au plus RECUL_BLOCS). Sans correspondance : lecture à 0 h, refusée par construire()."""
+    minuit = lire_jour(jour, dernier)
+    if abs(circulations(minuit)[0] / publiee - 1) <= ECART_MAX:
+        return minuit
+    for recul in range(PAS_BLOCS, RECUL_BLOCS + 1, PAS_BLOCS):
+        lecture = dict(lire_bloc(jour, minuit["bloc"] - recul), decalage_blocs=-recul)
+        if abs(circulations(lecture)[0] / publiee - 1) <= ECART_MAX:
+            return lecture
+    return minuit
+
+
 def lire_jour(jour, dernier):
-    bloc = premier_bloc(jour, dernier)
+    return lire_bloc(jour, premier_bloc(jour, dernier))
+
+
+def lire_bloc(jour, bloc):
     solde = lambda adresse: str(lire_nombre(BALANCE_OF + adresse[2:].lower().rjust(64, "0"), bloc))
     return {"date": jour, "bloc": bloc, "horodatage": horodatage(bloc),
             "offre_totale": str(lire_nombre(TOTAL_SUPPLY, bloc)), "bloque_venest": solde(VENEST),
@@ -108,12 +124,12 @@ def lire_jour(jour, dernier):
 
 
 def circulations(lecture):
-    """(circulation retenue, circulation selon la règle de CoinGecko), en NEST."""
-    non_bloque = int(lecture["offre_totale"]) - int(lecture["bloque_venest"])
-    retenue = non_bloque - sum(int(v) for v in lecture["poches"].values())
-    if not 0 < retenue <= non_bloque:
-        raise ValueError(f"{lecture['date']} : circulation impossible ({retenue / UNITE:,.0f} NEST)")
-    return retenue / UNITE, non_bloque / UNITE
+    """(circulation retenue, circulation sans les soldes connus du projet), en NEST."""
+    retenue = int(lecture["offre_totale"]) - int(lecture["bloque_venest"])
+    sans_projet = retenue - sum(int(v) for v in lecture["poches"].values())
+    if not 0 < sans_projet <= retenue:
+        raise ValueError(f"{lecture['date']} : circulation impossible ({sans_projet / UNITE:,.0f} NEST)")
+    return retenue / UNITE, sans_projet / UNITE
 
 
 def construire(debut, fin, coingecko):
@@ -122,21 +138,22 @@ def construire(debut, fin, coingecko):
         raise ValueError("lecture incomplète des poches du projet")
     controles = []
     for lecture, publiee in coingecko:
-        lue = circulations(lecture)[1]
+        lue = circulations(lecture)[0]
         if abs(lue / publiee - 1) > ECART_MAX:
             raise ValueError(f"{lecture['date']} : offre totale − veNEST = {lue:,.0f}, CoinGecko = {publiee:,.0f} ; "
-                             "écart de plus de 1 %, règle à revoir")
+                             "écart de plus de 0,05 %, règle à revoir")
         controles.append({"date": lecture["date"], "bloc": lecture["bloc"], "offre_moins_venest": lue,
-                          "coingecko": publiee})
-    (c_debut, g_debut), (c_fin, g_fin) = circulations(debut), circulations(fin)
+                          "decalage_blocs": lecture.get("decalage_blocs", 0), "coingecko": publiee, "ecart_pct": abs(lue / publiee - 1) * 100})
+    (c_debut, s_debut), (c_fin, s_fin) = circulations(debut), circulations(fin)
     facteur = pilote.dilution(c_debut, c_fin)
     return {
-        "a_propos": "Circulation de NEST lue on-chain : offre totale − NEST bloqués en veNEST − NEST non bloqués "
-                    "détenus par le projet (adresses publiées). Méthode : en-tête de recherche/circulation_nest.py.",
+        "a_propos": "Circulation de NEST lue on-chain : offre totale − NEST bloqués en veNEST (règle de "
+                    "CoinGecko, vérifiée). Méthode : en-tête de recherche/circulation_nest.py.",
         "calcule_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "regle": "coingecko",
         "date_debut": debut["date"], "date_fin": fin["date"], "debut": c_debut, "fin": c_fin,
         "facteur_dilution": facteur, "facteur_dilution_prudent": facteur,
-        "regle_coingecko": {"debut": g_debut, "fin": g_fin, "facteur_dilution": pilote.dilution(g_debut, g_fin)},
+        "sans_soldes_projet": {"debut": s_debut, "fin": s_fin, "facteur_dilution": pilote.dilution(s_debut, s_fin)},
         "lectures": [debut, fin], "controles_coingecko": controles,
         "rpc": RPC, "contrat": CONTRAT, "venest": VENEST, "poches": POCHES, "sources": SOURCES,
     }
@@ -151,10 +168,19 @@ def main(arguments):
     controles = [(fin, c["circulation_fin"])]
     if c.get("premier_jour"):
         controles.insert(0, (lire_jour(c["premier_jour"], dernier), c["circulation_premier_jour"]))
-    objet = construire(debut, fin, controles)
+    faits = {lecture["date"] for lecture, _ in controles}
+    for e in c["evenements"]:
+        veille = str(date.fromisoformat(e["date"]) - pilote.JOUR)
+        for jour, publiee in ((veille, e["avant"]), (e["date"], e["apres"])):
+            if e["jours"] == 1 and jour not in faits:
+                faits.add(jour)
+                controles.append((lire_controle(jour, dernier, publiee), publiee))
+    objet = construire(debut, fin, sorted(controles, key=lambda x: x[0]["date"]))
     SORTIE.write_text(json.dumps(objet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(controles)} jours comparés à CoinGecko, écart maximal "
+          f"{max(x['ecart_pct'] for x in objet['controles_coingecko']):.3f} %")
     print(f"NEST en circulation : {objet['debut']:,.0f} ({objet['date_debut']}) → {objet['fin']:,.0f} ({objet['date_fin']}) ; "
-          f"facteur {objet['facteur_dilution']:.4f} (règle de CoinGecko : {objet['regle_coingecko']['facteur_dilution']:.4f})")
+          f"facteur {objet['facteur_dilution']:.4f} (sans les soldes connus du projet : {objet['sans_soldes_projet']['facteur_dilution']:.4f})")
     return 0
 
 

@@ -57,7 +57,7 @@ class TestNotesE21(unittest.TestCase):
         self.assertEqual((notes["pharaoh"]["statut"], notes["pharaoh"]["motif"]), ("hors_notation", "circulation"))
         nest = notes["nest"]  # circulation lue on-chain (circulation_nest.py)
         self.assertEqual((nest["statut"], str(n.affiche(nest["score"])), nest["circulation"]["date_debut"]),
-                         ("note", "27.1", "2025-12-15"))
+                         ("en_verification", "65.3", "2025-12-15"))
         for ident, fourchette in {"tornado-cash": ["70.2", "100.0"], "usual": ["12.6", "14.3"]}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
@@ -144,6 +144,11 @@ class TestNotesE21(unittest.TestCase):
         # fichier régénéré après le calcul du pilote (ici, facteur prudent différent)
         self.reconstitution_refusee(changer_fichier=lambda f: f.update(facteur_dilution_prudent=0.98))
         self.reconstitution_refusee(changer_saisie=lambda s: s["circulation"].update(source="coingecko"))
+        # nest : règle de CoinGecko appliquée on-chain, donc jamais « Noté »
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        saisie["projets"]["nest"]["circulation"]["source"] = "outil"
+        with self.assertRaisesRegex(n.ErreurNotes, "nest"):
+            n.construire(resultats, retenus, saisie, fiches, reglages)
         # source outil (notre lecture on-chain, ex. PulseX) : acceptée comme api_officielle
         resultats, retenus, saisie, fiches, reglages = donnees()
         saisie["projets"]["hyperliquid"]["circulation"]["source"] = "outil"

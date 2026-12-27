@@ -6382,8 +6382,8 @@
     "en": "Swap fees of the HyperEVM pools are paid to locked NEST holders (veNEST) who vote; there is no burn."
    },
    "detention": {
-    "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe, 10 % au fonds écosystème et 10 % au fonds d'assistance, bloqués définitivement en veNEST ; ces poches reçoivent des frais comme les autres veNEST. La trésorerie de croissance (10 % au lancement, multisig) détient des NEST non bloqués. Le 15/12/2026, le projet détenait 103 M de NEST non bloqués aux adresses qu'il a publiées, dont 86 M dans cette trésorerie.",
-    "en": "At launch (1,000M NEST): 40% to the HYPE Engine, 15% to the team, 10% to the ecosystem fund and 10% to the assistance fund, permanently locked as veNEST; these buckets receive fees like any other veNEST. The growth treasury (10% at launch, multisig) holds unlocked NEST. On 15 Dec 2026, the project held 103M unlocked NEST at the addresses it has published, including 86M in this treasury."
+    "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe, 10 % au fonds écosystème et 10 % au fonds d'assistance, bloqués définitivement en veNEST ; ces poches reçoivent des frais comme les autres veNEST. La trésorerie de croissance (10 % au lancement, multisig) détient des NEST non bloqués. Le 15/12/2026, le projet détenait 103 M de NEST non bloqués aux adresses qu'il a publiées, dont 86 M dans cette trésorerie, sans compter la liquidité qu'il détient dans des pools.",
+    "en": "At launch (1,000M NEST): 40% to the HYPE Engine, 15% to the team, 10% to the ecosystem fund and 10% to the assistance fund, permanently locked as veNEST; these buckets receive fees like any other veNEST. The growth treasury (10% at launch, multisig) holds unlocked NEST. On 15 Dec 2026, the project held 103M unlocked NEST at the addresses it has published, including 86M in this treasury, not counting the liquidity it holds in pools."
    },
    "alertes": [
     {

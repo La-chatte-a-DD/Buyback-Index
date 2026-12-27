@@ -734,7 +734,10 @@ def lire_reconstitution(fichier, date_debut, date_fin):
         raise ValueError(f"{fichier} : facteur incohérent avec début ÷ fin")
     if r["facteur_dilution_prudent"] > r["facteur_dilution"] + TOLERANCE:
         raise ValueError(f"{fichier} : facteur prudent plus élevé que l'estimation")
-    return {k: r[k] for k in ("date_debut", "date_fin", "debut", "fin", "facteur_dilution", "facteur_dilution_prudent")}
+    if r.get("regle") not in (None, "coingecko"):
+        raise ValueError(f"{fichier} : regle inconnue (coingecko, ou rien)")
+    return {k: r[k] for k in ("date_debut", "date_fin", "debut", "fin", "facteur_dilution", "facteur_dilution_prudent",
+                              "regle") if k in r}
 
 
 def depuis_lancement(lance, c, date_fin):
@@ -819,7 +822,7 @@ def circulation_retenue(reglage, c, date_fin):
     except (OSError, ValueError) as erreur:
         return {"serie": fichier, "erreur": str(erreur), "facteur_dilution": NC}
     return {"serie": fichier, **{k: r[k] for k in ("date_debut", "debut", "fin", "facteur_dilution",
-                                                    "facteur_dilution_prudent")}}
+                                                    "facteur_dilution_prudent", "regle") if k in r}}
 
 
 def calculer(donnees, liste, retenus, fin):
