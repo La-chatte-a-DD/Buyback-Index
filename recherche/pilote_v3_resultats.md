@@ -196,7 +196,7 @@ Circulation CoinGecko (2025-12-18) — 19 188 492 485.6 → 19 214 949 011.2 · 
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
-Donnée déclarée incomplète (montants_reverses, projet hors notation) — DefiLlama ne compte que la part des frais de SunSwap V2, et seulement depuis le 01/05/2026, alors que les rachats-burns trimestriels (SunSwap V2, SunPump, SunX) existent depuis 2021 : le burn du 50e cycle (27/11/2025 → 25/04/2026) et la part SunPump / SunX manquent · source : https://sunswap.zendesk.com/hc/en-us/articles/60419313030425
+Donnée déclarée incomplète (montants_reverses, projet hors notation) — DefiLlama ne compte que la part des frais de SunSwap V2, et seulement depuis le 01/05/2026, alors que les rachats-burns par cycles (SunSwap V2, SunPump, SunX) existent depuis 2021 : le burn du 50e cycle (27/11/2025 → 25/04/2026, dans la période) manque ; la part de SunX n'est pas suivie non plus (ni en revenu ni en montant reversé), mais le manque principal et sourcé est celui des burns d'avant mai · source : https://sunswap.zendesk.com/hc/en-us/articles/60419313030425
 
 ## Reserve Protocol
 

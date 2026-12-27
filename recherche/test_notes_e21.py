@@ -256,7 +256,7 @@ class TestNotesE21(unittest.TestCase):
         saisie["publie"] = True
         n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))  # les 38 fiches saisies (27/12/2026)
         del saisie["projets"]["venice"]  # une fiche manquante : publication refusée
-        with self.assertRaises(n.ErreurNotes):
+        with self.assertRaisesRegex(n.ErreurNotes, "publication impossible"):
             n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_taux_incoherent_refuse(self):

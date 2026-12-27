@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-27T10:01:12.975667+00:00",
+  "date_recalcul": "2026-12-27T10:06:14.337453+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -6159,7 +6159,7 @@
           "exclusions": [],
           "donnees_incompletes": {
             "donnee": "montants_reverses",
-            "raison": "DefiLlama ne compte que la part des frais de SunSwap V2, et seulement depuis le 01/05/2026, alors que les rachats-burns trimestriels (SunSwap V2, SunPump, SunX) existent depuis 2021 : le burn du 50e cycle (27/11/2025 → 25/04/2026) et la part SunPump / SunX manquent",
+            "raison": "DefiLlama ne compte que la part des frais de SunSwap V2, et seulement depuis le 01/05/2026, alors que les rachats-burns par cycles (SunSwap V2, SunPump, SunX) existent depuis 2021 : le burn du 50e cycle (27/11/2025 → 25/04/2026, dans la période) manque ; la part de SunX n'est pas suivie non plus (ni en revenu ni en montant reversé), mais le manque principal et sourcé est celui des burns d'avant mai",
             "source": "https://sunswap.zendesk.com/hc/en-us/articles/60419313030425"
           }
         },

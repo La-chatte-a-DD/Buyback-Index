@@ -2415,8 +2415,8 @@
       "debut_programme": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Venice (plateforme d'IA) rachète et brûle des VVV sur Base de trois façons : chaque nouvel abonnement payant (2 $ pour Pro, 5 $ pour Pro+, 10 $ pour Max, depuis avril 2026), 5 $ pour 100 $ de crédits API achetés, et un rachat mensuel payé par les revenus, depuis décembre 2025. DefiLlama compte ces burns (6,20 M$ sur la période), mais pas le revenu des abonnements, de l'API et des crédits, payé hors chaîne.",
-        "en": "Venice (an AI platform) buys back and burns VVV on Base in three ways: each new paid subscription ($2 for Pro, $5 for Pro+, $10 for Max, since April 2026), $5 per $100 of API credits bought, and a monthly buyback paid from revenue, since December 2025. DefiLlama counts these burns ($6.20M over the period), but not the revenue from subscriptions, the API and credits, which is paid off-chain."
+        "fr": "Venice (plateforme d'IA) rachète et brûle des VVV sur Base à chaque nouvel abonnement payant (depuis le 15/04/2026 : 1 $ au lancement, puis 2 $ pour Pro, 5 $ pour Pro+, 10 $ pour Max) et par des rachats payés par les revenus, environ chaque mois depuis novembre 2025. DefiLlama compte ces burns (6,20 M$ sur la période), mais pas le revenu des abonnements, de l'API et des crédits, payé hors chaîne.",
+        "en": "Venice (an AI platform) buys back and burns VVV on Base with each new paid subscription (since 15 Apr 2026: $1 at launch, then $2 for Pro, $5 for Pro+, $10 for Max) and through buybacks paid from revenue, roughly every month since November 2025. DefiLlama counts these burns ($6.20M over the period), but not the revenue from subscriptions, the API and credits, which is paid off-chain."
       },
       "garde": null,
       "circulation": null,
@@ -4975,8 +4975,8 @@
       "score": null,
       "fourchette": null,
       "motif_detail": {
-        "fr": "Montants reversés incomplets : DefiLlama ne compte les burns de SUN que depuis le 01/05/2026 et sans la part de SunPump et de SunX. Le burn du cycle du 27/11/2025 au 25/04/2026, qui tombe dans la période, n'est pas compté.",
-        "en": "Incomplete amounts returned: DefiLlama only counts SUN burns since 1 May 2026, and without the SunPump and SunX share. The burn for the cycle from 27 Nov 2025 to 25 Apr 2026, which falls in the period, is not counted."
+        "fr": "Montants reversés incomplets : DefiLlama ne compte les burns de SUN que depuis le 01/05/2026, et sans la part de SunX. Le burn du cycle du 27/11/2025 au 25/04/2026, qui tombe dans la période, n'est pas compté.",
+        "en": "Incomplete amounts returned: DefiLlama only counts SUN burns since 1 May 2026, and without the SunX share. The burn for the cycle from 27 Nov 2025 to 25 Apr 2026, which falls in the period, is not counted."
       },
       "taux": null,
       "facteur_dilution": null,
@@ -4988,8 +4988,8 @@
       "debut_programme": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Une part des revenus de SunSwap V2, de SunPump et de SunX rachète des SUN, brûlés par cycles d'environ trois mois : 678 547 188 SUN brûlés au total depuis le 15/12/2021 d'après l'annonce officielle du 51e cycle (9 025 027 SUN pour la période du 25/04 au 25/07/2026). DefiLlama ne compte que la part des frais de SunSwap V2 (1/6 des frais d'échange), et seulement depuis le 01/05/2026.",
-        "en": "Part of the revenue of SunSwap V2, SunPump and SunX buys back SUN, burned in cycles of about three months: 678,547,188 SUN burned in total since 15 Dec 2021 according to the official announcement of the 51st cycle (9,025,027 SUN for the period from 25 Apr to 25 Jul 2026). DefiLlama only counts the SunSwap V2 fee share (1/6 of swap fees), and only since 1 May 2026."
+        "fr": "Une part des revenus de SunSwap V2, de SunPump et de SunX rachète des SUN, brûlés par cycles de plusieurs mois : 678 547 188 SUN brûlés au total du 15/12/2021 au 25/07/2026 d'après l'annonce officielle du 51e cycle (9 025 027 SUN pour la période du 25/04 au 25/07/2026). DefiLlama ne compte que la part des frais de SunSwap V2 (1/6 des frais d'échange), et seulement depuis le 01/05/2026.",
+        "en": "Part of the revenue of SunSwap V2, SunPump and SunX buys back SUN, burned in cycles of several months: 678,547,188 SUN burned in total from 15 Dec 2021 to 25 Jul 2026 according to the official announcement of the 51st cycle (9,025,027 SUN for the period from 25 Apr to 25 Jul 2026). DefiLlama only counts the SunSwap V2 fee share (1/6 of swap fees), and only since 1 May 2026."
       },
       "garde": null,
       "circulation": null,
