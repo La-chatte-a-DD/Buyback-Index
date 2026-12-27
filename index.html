@@ -254,6 +254,7 @@ body:has(#fiche[open]){overflow:hidden}
     <h3 data-text="badgesTitle"></h3>
     <p data-text="badgesRule"></p>
     <p data-text="badgeHeldRule"></p>
+    <p data-text="badgePartlyRule"></p>
     <p data-text="badgeUnverifiedRule"></p>
     <h3 data-text="mechanism"></h3>
     <p data-text="mechanisms"></p>
@@ -320,9 +321,10 @@ const translations = {
     scoreCount:(done,total)=>done+" of "+total+" projects have a profile. The others show “Profile coming soon”; they are processed from the largest 30-day Holders Revenue to the smallest.",
     pendingRule:"“Profile coming soon”: the token meets the entry rule but we have not yet established its score. Profiles are processed from the largest 30-day Holders Revenue to the smallest.",
     badgesTitle:"Badges in the P/E tab",
-    badgesNote:"“Buybacks held”: all buybacks counted over 365 days were kept, not burned or distributed; if only part is held, the profile says so. “Not verified”: figures not yet checked by us. Badges do not change the ranking.",
-    badgesRule:"The P/E ranking follows the figures only: badges give information and never change a rank. A token without a badge has a profile checked with sources; missing data and partly held buybacks are described there. The P/E covers 30 days and the badge 365 days: a project without a badge may therefore have held its recent buybacks.",
+    badgesNote:"“Buybacks held”: all buybacks counted over 365 days were kept, not burned or distributed. “Buybacks partly held”: only some of them were. “Not verified”: figures not yet checked by us. Badges do not change the ranking.",
+    badgesRule:"The P/E ranking follows the figures only: badges give information and never change a rank. A token without a badge has a profile checked with sources; missing data and any excluded amount are described there.",
     badgeHeldRule:"“Buybacks held”: project we checked whose buybacks counted by DefiLlama over 365 days are all kept (in a reserve, a treasury or a wallet) instead of being burned or distributed. Its P/E is calculated like the others, with these buybacks. The profile shows the amount held and who can withdraw it.",
+    badgePartlyRule:"“Buybacks partly held”: project we checked where part of the value counted over 365 days was burned, distributed or locked for good, while another part of the buybacks is kept. The P/E covers 30 days and the badge 365 days: the 30-day buybacks may be entirely held, or not at all. The profile gives the amounts.",
     badgeUnverifiedRule:"“Not verified”: token without a profile yet. Its figures come directly from DefiLlama and CoinGecko; we have not yet checked them against official sources and on-chain data. This badge says nothing about the project itself.",
     notVerified:"Not verified",
     sectorNote:"Projects grouped by sector and ranked by score within each sector.",
@@ -362,7 +364,7 @@ const translations = {
     multichain:"This token circulates on multiple blockchains. The supply read here covers a single chain and does not prove a burn.",
     copy:"Copy", copied:"Address copied.", copyError:"Copy unavailable.", none:"None", missing:"—",
     underReview:"Under review", rangeLabel:range=>"Range: "+range,
-    heldBuybacks:"Buybacks held", heldAmount:amount=>amount+" held over 365 days",
+    heldBuybacks:"Buybacks held", partlyHeld:"Buybacks partly held", heldAmount:amount=>amount+" held over 365 days",
     rate90:"90-day rate", rate30:"30-day rate", dilution:"Dilution",
     supplySources:{outil:"Our measurement",api_officielle:"Official API",coingecko:"CoinGecko"},
     badgesError:"Verification badges are unavailable.",
@@ -422,9 +424,10 @@ const translations = {
     scoreCount:(done,total)=>done+" projets sur "+total+" ont une fiche. Les autres affichent « Fiche à venir » ; ils sont traités du plus gros Holders Revenue sur 30 jours au plus petit.",
     pendingRule:"« Fiche à venir » : le token remplit la règle d'entrée, mais son score n'est pas encore établi. Les fiches sont traitées du plus gros Holders Revenue sur 30 jours au plus petit.",
     badgesTitle:"Les badges de l'onglet P/E",
-    badgesNote:"« Rachats gardés » : tous les rachats comptés sur 365 jours sont conservés, ni brûlés ni distribués ; si une partie seulement est gardée, la fiche l'indique. « Non vérifié » : chiffres que nous n'avons pas encore contrôlés. Les badges ne changent pas le classement.",
-    badgesRule:"Le classement P/E suit uniquement les chiffres : les badges informent et ne changent jamais un rang. Un token sans badge a une fiche vérifiée avec ses sources ; une donnée manquante ou des rachats gardés en partie y sont indiqués. Le P/E porte sur 30 jours et le badge sur 365 jours : un projet sans badge peut donc avoir gardé ses rachats récents.",
+    badgesNote:"« Rachats gardés » : tous les rachats comptés sur 365 jours sont conservés, ni brûlés ni distribués. « Rachats gardés en partie » : une partie seulement. « Non vérifié » : chiffres que nous n'avons pas encore contrôlés. Les badges ne changent pas le classement.",
+    badgesRule:"Le classement P/E suit uniquement les chiffres : les badges informent et ne changent jamais un rang. Un token sans badge a une fiche vérifiée avec ses sources ; une donnée manquante ou un montant exclu y sont indiqués.",
     badgeHeldRule:"« Rachats gardés » : projet vérifié dont les rachats comptés par DefiLlama sur 365 jours sont tous gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués. Son P/E est calculé comme les autres, avec ces rachats. La fiche indique le montant gardé et qui peut le retirer.",
+    badgePartlyRule:"« Rachats gardés en partie » : projet vérifié dont une partie de la valeur comptée sur 365 jours a été brûlée, distribuée ou bloquée pour de bon, et dont une autre partie des rachats est gardée. Le P/E porte sur 30 jours et le badge sur 365 jours : les rachats des 30 derniers jours peuvent être gardés en totalité, ou pas du tout. La fiche donne les montants.",
     badgeUnverifiedRule:"« Non vérifié » : token qui n'a pas encore de fiche. Ses chiffres viennent directement de DefiLlama et de CoinGecko ; nous ne les avons pas encore contrôlés avec les sources officielles et les données on-chain. Ce badge ne dit rien du projet lui-même.",
     notVerified:"Non vérifié",
     sectorNote:"Projets regroupés par secteur et classés par score dans chaque secteur.",
@@ -464,7 +467,7 @@ const translations = {
     multichain:"Ce token circule sur plusieurs blockchains : l'offre lue ici ne concerne qu'une seule chaîne et ne prouve pas un burn.",
     copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—",
     underReview:"En vérification", rangeLabel:range=>"Fourchette : "+range,
-    heldBuybacks:"Rachats gardés", heldAmount:amount=>amount+" gardés sur 365 j",
+    heldBuybacks:"Rachats gardés", partlyHeld:"Rachats gardés en partie", heldAmount:amount=>amount+" gardés sur 365 j",
     rate90:"Taux 90 j", rate30:"Taux 30 j", dilution:"Dilution",
     supplySources:{outil:"Notre mesure",api_officielle:"API officielle",coingecko:"CoinGecko"},
     badgesError:"Les badges de vérification sont indisponibles.",
@@ -734,7 +737,7 @@ const pendingTokens = () => e21 ? ITEMS.filter(item => !ficheByGecko.has(item[4]
 function peBadge(geckoId){
   if(!e21)return "";
   const n = noteOf(ficheByGecko.get(geckoId));
-  return !n ? T.notVerified : n.statut === "rachats_gardes" ? T.heldBuybacks : "";
+  return !n ? T.notVerified : n.statut === "rachats_gardes" ? T.heldBuybacks : n.garde_usd > 0 ? T.partlyHeld : "";
 }
 
 function scoreLabel(f){
