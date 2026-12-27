@@ -6266,6 +6266,445 @@
    ],
    "verifie_le": "2026-12-11",
    "statut": "beta"
+  },
+  {
+   "id": "stonkfun",
+   "gecko_id": "stonk-3",
+   "nom": "StonkFun",
+   "symbole": "STONK",
+   "secteur": "Launchpad",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais des tokens lancés sur la plateforme (1 % sur les courbes de lancement, frais des pools ensuite)",
+    "en": "Fees on tokens launched on the platform (1% on launch curves, pool fees afterwards)"
+   },
+   "resume": {
+    "fr": "Environ 60 % des revenus de la plateforme rachètent des STONK sur le marché, qui sont ensuite brûlés.",
+    "en": "About 60% of platform revenue buys STONK on the market, which is then burned."
+   },
+   "detention": {
+    "fr": "250,4 M de STONK brûlés sur 1 000 M au 27/12/2026 : ceux rachetés sur le marché et ceux payés en frais sur la plateforme. Le portefeuille opérateur, qui encaisse les frais et fait les rachats, n'en détenait que 27 458 ce jour-là. Rien n'oblige ce portefeuille à racheter : la part de 60 % est une annonce du projet.",
+    "en": "250.4M STONK burned out of 1,000M as of 27 Dec 2026: those bought back on the market and those paid as fees on the platform. The operator wallet, which collects the fees and makes the buybacks, held only 27,458 that day. Nothing forces this wallet to buy back: the 60% share is a statement by the project."
+   },
+   "alertes": [
+    {
+     "fr": "Nouveau protocole (juillet 2026) : peu d'historique",
+     "en": "New protocol (July 2026): little history"
+    },
+    {
+     "fr": "Discrétionnaire",
+     "en": "Discretionary"
+    },
+    {
+     "fr": "Revenus cycliques (activité des memecoins)",
+     "en": "Cyclical revenue (memecoin activity)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Premier pool STONK/SPYx le 23/07/2026 ; premiers rachats comptés par DefiLlama le 03/08/2026",
+     "en": "First STONK/SPYx pool on 23 Jul 2026; first buybacks counted by DefiLlama on 3 Aug 2026"
+    },
+    {
+     "fr": "Du 25/07 au 15/12/2026 : 23,2 M$ de rachats pour 39,0 M$ de revenus (59,4 %)",
+     "en": "From 25 Jul to 15 Dec 2026: $23.2M of buybacks out of $39.0M of revenue (59.4%)"
+    },
+    {
+     "fr": "Revenus en baisse par période de 30 jours, la dernière finissant le 15/12/2026 : 20,8 M$, puis 2,4 M$, puis 1,4 M$",
+     "en": "Revenue falling over successive 30-day periods, the last ending 15 Dec 2026: $20.8M, then $2.4M, then $1.4M"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat STONK (Solana)",
+      "en": "STONK contract (Solana)"
+     },
+     "valeur": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille opérateur (frais et rachats)",
+      "en": "Operator wallet (fees and buybacks)"
+     },
+     "valeur": "5CEbueQnq1Ym2uSSx2xXds3jQAqT1BDnkA59RZobSPAG"
+    },
+    {
+     "label": {
+      "fr": "Ouverture du premier pool STONK/SPYx",
+      "en": "Opening of the first STONK/SPYx pool"
+     },
+     "valeur": "https://solscan.io/tx/5ZuhX28eUuieioRXMwHHrwwd785Mm5Dsfj4oiQYnbFFdfyWLxVbVqvRf8T8iTPjB77zVLY4SyaUmB8YgQ4C2viWu"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "StonkFun : revenus, rachats et burns",
+      "en": "StonkFun: revenue, buybacks and burns"
+     },
+     "url": "https://www.stonkfun.xyz/revenue",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/stonkfun",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : StonkFun",
+      "en": "DefiLlama code: StonkFun"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/stonkfun.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "nest",
+   "gecko_id": "nest-2",
+   "nom": "nest",
+   "symbole": "NEST",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange du DEX sur HyperEVM ; 10 % des frais de ses pools sur Elysium",
+    "en": "Swap fees of the DEX on HyperEVM; 10% of the fees of its Elysium pools"
+   },
+   "resume": {
+    "fr": "Les frais d'échange des pools sur HyperEVM sont versés aux détenteurs de NEST bloqués (veNEST) qui votent ; il n'y a pas de burn.",
+    "en": "Swap fees of the HyperEVM pools are paid to locked NEST holders (veNEST) who vote; there is no burn."
+   },
+   "detention": {
+    "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe, 10 % au fonds écosystème et 10 % au fonds d'assistance, bloqués définitivement en veNEST ; ces poches reçoivent des frais comme les autres veNEST. La trésorerie de croissance (10 % au lancement, multisig) détient des NEST non bloqués.",
+    "en": "At launch (1,000M NEST): 40% to the HYPE Engine, 15% to the team, 10% to the ecosystem fund and 10% to the assistance fund, permanently locked as veNEST; these buckets receive fees like any other veNEST. The growth treasury (10% at launch, multisig) holds unlocked NEST."
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "DEX lancé en novembre 2025 ; frais versés à chaque époque d'une semaine",
+     "en": "DEX launched in November 2025; fees paid at each one-week epoch"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 5,29 M$ versés aux veNEST pour 5,31 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $5.29M paid to veNEST out of $5.31M of revenue (DefiLlama)"
+    },
+    {
+     "fr": "Offre totale de 2 078 M NEST au 27/12/2026 (CoinGecko), contre 1 000 M au lancement",
+     "en": "Total supply of 2,078M NEST on 27 Dec 2026 (CoinGecko), against 1,000M at launch"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat NEST (HyperEVM)",
+      "en": "NEST contract (HyperEVM)"
+     },
+     "valeur": "0x07c57e32a3c29d5659bda1d3efc2e7bf004e3035"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "nest : répartition des tokens",
+      "en": "nest: token allocation"
+     },
+     "url": "https://docs.usenest.xyz/nest-explained/2.7-tokenomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "nest : fonctionnement",
+      "en": "nest: how it works"
+     },
+     "url": "https://docs.usenest.xyz/nest-explained/2.2-how-nest-works",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/nest",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence de nest",
+      "en": "Blockworks: nest transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/nest-exchange",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : présentation de nest",
+      "en": "Blockworks: nest overview"
+     },
+     "url": "https://app.blockworks.com/projects/nest-exchange/about",
+     "type": "tiers"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "tornado-cash",
+   "gecko_id": "tornado-cash",
+   "nom": "Tornado Cash",
+   "symbole": "TORN",
+   "secteur": "Confidentialité",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part des frais des relayers sur les retraits (Ethereum)",
+    "en": "Share of relayer fees on withdrawals (Ethereum)"
+   },
+   "resume": {
+    "fr": "Des TORN prélevés sur le dépôt des relayers à chaque retrait sont distribués aux détenteurs qui bloquent leurs TORN dans la gouvernance ; il n'y a ni rachat ni burn.",
+    "en": "TORN deducted from relayers' deposits on each withdrawal is distributed to holders who lock their TORN in governance; there is no buyback or burn."
+   },
+   "detention": {
+    "fr": "Au 27/12/2026, sur 10 M TORN : 2,60 M bloqués par les détenteurs dans le coffre de la gouvernance (ils reçoivent les distributions) et 4,73 M détenus par le contrat de gouvernance, dont l'usage se décide par vote.",
+    "en": "On 27 Dec 2026, out of 10M TORN: 2.60M locked by holders in the governance vault (they receive the distributions) and 4.73M held by the governance contract, whose use is decided by vote."
+   },
+   "alertes": [],
+   "programme": [
+    {
+     "fr": "Mécanisme en place depuis la proposition de gouvernance n° 10 (2022)",
+     "en": "Mechanism in place since governance proposal #10 (2022)"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 3,41 M$ distribués, soit tout le revenu du protocole (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $3.41M distributed, i.e. all protocol revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat TORN (Ethereum)",
+      "en": "TORN contract (Ethereum)"
+     },
+     "valeur": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C"
+    },
+    {
+     "label": {
+      "fr": "Contrat de gouvernance (Ethereum)",
+      "en": "Governance contract (Ethereum)"
+     },
+     "valeur": "0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"
+    },
+    {
+     "label": {
+      "fr": "Coffre des TORN bloqués (Ethereum)",
+      "en": "Vault of locked TORN (Ethereum)"
+     },
+     "valeur": "0x2F50508a8a3D323B91336FA3eA6ae50E55f32185"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Documentation (copie GitBook) : récompenses des TORN bloqués",
+      "en": "Docs (GitBook copy): rewards for locked TORN"
+     },
+     "url": "https://tornado-cash-2.gitbook.io/docs/general/staking",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/tornado-cash",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "pharaoh",
+   "gecko_id": "pharaoh-2",
+   "nom": "Pharaoh Exchange",
+   "symbole": "PHAR",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange du DEX sur Avalanche, incitations de vote",
+    "en": "Swap fees of the DEX on Avalanche, vote incentives"
+   },
+   "resume": {
+    "fr": "Par défaut, tous les frais des pools ouvertes au vote sont versés chaque semaine aux détenteurs de xPHAR qui votent.",
+    "en": "By default, all fees of pools open to voting are paid every week to xPHAR holders who vote."
+   },
+   "detention": {
+    "fr": "Les distributions vont aux xPHAR qui votent. Convertir des PHAR en xPHAR en brûle 50 %, et la sortie directe en brûle encore 50 % (documentation officielle). La répartition entre équipe, trésorerie et autres détenteurs n'a pas été vérifiée.",
+    "en": "Distributions go to xPHAR that votes. Converting PHAR into xPHAR burns 50% of it, and a direct exit burns another 50% (official docs). The split between team, treasury and other holders has not been checked."
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Nouveau PHAR depuis la migration du 1er octobre 2025 (1 ancien pour 5 000 nouveaux)",
+     "en": "New PHAR since the 1 October 2025 migration (1 old for 5,000 new)"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 11,43 M$ versés aux votants pour 11,45 M$ de revenus (DefiLlama, incitations de vote comprises)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $11.43M paid to voters out of $11.45M of revenue (DefiLlama, vote incentives included)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat PHAR (Avalanche)",
+      "en": "PHAR contract (Avalanche)"
+     },
+     "valeur": "0x13a466998ce03db73abc2d4df3bbd845ed1f28e7"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Pharaoh : partage des frais et xPHAR",
+      "en": "Pharaoh: fee sharing and xPHAR"
+     },
+     "url": "https://docs.phar.gg/pages/x-33",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Pharaoh sur X : migration",
+      "en": "Pharaoh on X: migration"
+     },
+     "url": "https://x.com/PharaohExchange/status/1970881035228627168",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/pharaoh-exchange",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "usual",
+   "gecko_id": "usual",
+   "nom": "Usual",
+   "symbole": "USUAL",
+   "secteur": "Stablecoins et lending",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Rendement des bons du Trésor américain qui garantissent l'USD0, frais de sortie et pénalités de déblocage anticipé",
+    "en": "Yield on the US Treasury bills backing USD0, redemption fees and early unlock penalties"
+   },
+   "resume": {
+    "fr": "Une part des revenus (30 % d'après la documentation) est versée chaque semaine en USD0 aux détenteurs qui bloquent leurs USUALx ; le reste va à la trésorerie de la DAO.",
+    "en": "A share of revenue (30% according to the docs) is paid every week in USD0 to holders who lock their USUALx; the rest goes to the DAO treasury."
+   },
+   "detention": {
+    "fr": "Équipe, investisseurs et conseillers : environ 30 % de l'offre maximale (910,8 M USUAL), débloqués chaque mois jusqu'en juin 2028, d'après la documentation. La part des revenus qui n'est pas versée est gérée par la trésorerie de la DAO, sur vote.",
+    "en": "Team, investors and advisors: about 30% of the maximum supply (910.8M USUAL), unlocked monthly until June 2028, according to the docs. The share of revenue not paid out is managed by the DAO treasury, by vote."
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Offre maximale réduite de 4 à 3 milliards et émissions divisées par deux environ (vote UIP-11, novembre 2025)",
+     "en": "Maximum supply cut from 4 to 3 billion and emissions roughly halved (UIP-11 vote, November 2025)"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 1,36 M$ comptés pour les détenteurs sur 8,02 M$ de revenus, soit 16,9 % (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $1.36M counted for holders out of $8.02M of revenue, i.e. 16.9% (DefiLlama)"
+    },
+    {
+     "fr": "Pénalités de déblocage anticipé : un tiers brûlé, un tiers aux USUALx, un tiers aux USUAL Star (équipe et investisseurs) ; un vote sur 100 % de burn (UIP-19) a été proposé en août 2026, résultat non vérifié",
+     "en": "Early unlock penalties: one third burned, one third to USUALx, one third to USUAL Star (team and investors); a vote on burning 100% (UIP-19) was proposed in August 2026, outcome not checked"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat USUAL (Ethereum)",
+      "en": "USUAL contract (Ethereum)"
+     },
+     "valeur": "0xC4441c2BE5d8fA8126822B9929CA0b81Ea0DE38E"
+    },
+    {
+     "label": {
+      "fr": "Contrat USUALx (Ethereum)",
+      "en": "USUALx contract (Ethereum)"
+     },
+     "valeur": "0x06B964d96f5dCF7Eae9d7C559B09EDCe244d4B8E"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Usual : partage des revenus",
+      "en": "Usual: revenue split"
+     },
+     "url": "https://docs.usual.money/usual-products/usual-governance-token/usual-governance",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Usual : offre et émissions",
+      "en": "Usual: supply and emissions"
+     },
+     "url": "https://docs.usual.money/usual-products/usual-governance-token/why-usual",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Usual : déblocages de l'équipe et des investisseurs",
+      "en": "Usual: team and investor unlocks"
+     },
+     "url": "https://docs.usual.money/resources-and-ecosystem/usual-backers",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/usual",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Forum Usual : UIP-19",
+      "en": "Usual forum: UIP-19"
+     },
+     "url": "https://forum.usual.money/t/uip-19-100-usual-burn-ut-management-mandate/23",
+     "type": "officiel"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
   }
  ]
 }

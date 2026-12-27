@@ -31,6 +31,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
@@ -143,6 +144,7 @@
         "en": "The 28 Apr 2026 burn (about $370M) also includes PUMP bought back from July to 13 Dec 2025, paid for by revenue earned before the period: that part is excluded from the score; its exact amount is still to be calculated."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Pump.fun rachète des PUMP avec une partie de ses revenus. Jusqu'au 28/04/2026, les PUMP rachetés étaient gardés, puis ils ont tous été brûlés ce jour-là ; depuis, 50 % du revenu net servent à racheter et brûler automatiquement, pendant un an. Un rachat gardé puis brûlé compte à sa date d'achat. Compté : le Holders Revenue de DefiLlama.",
@@ -297,6 +299,7 @@
         "en": "LIT bought back since 1 Oct 2026, kept on treasury account no. 0 until the next quarterly burn: excluded from the score and shown separately; they will count at their purchase date if burned."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": {
         "lancement": "2025-12-30",
         "depuis": "2025-12-30",
@@ -440,6 +443,7 @@
         "en": "All JUP bought during the period are kept by the Litterbox Trust, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "50 % du revenu on-chain de Jupiter achète des JUP, envoyés au Litterbox Trust depuis le 17/02/2025. Ces JUP sont gardés, ni brûlés ni distribués : le Litterbox détenait 203 574 039 JUP le 18/12/2026. Le seul burn du Litterbox (environ 130 M JUP, vote de novembre 2025) porte sur des achats d'avant la période.",
@@ -578,6 +582,7 @@
         "en": "All AAVE bought back during the period go to the Ecosystem Reserve, reusable by the DAO, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis avril 2025 (programme « Buy and Distribute »), une part des revenus d'Aave rachète des AAVE, envoyés à l'Ecosystem Reserve, une réserve que la DAO utilise pour des récompenses et des paiements. Ces AAVE ne sont ni brûlés ni distribués aux détenteurs. Rachats suspendus depuis le 19/04/2026 par un vote de la DAO.",
@@ -759,6 +764,7 @@
         "en": "GMX bought back since 4 Mar 2026 are kept in the treasury, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais de GMX (27 sur 37 des frais du protocole) rachète des GMX. Jusqu'au 03/03/2026, ces GMX étaient distribués aux stakers (comptés). Depuis le 04/03/2026, un plan voté par la gouvernance suspend les récompenses des stakers jusqu'à un prix de 90 $ : les rachats sont gardés en trésorerie (exclus du score, affichés à part).",
@@ -903,6 +909,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Le Smart Burn Engine rachète des SKY avec l'excédent du protocole et les brûle ; une autre part des revenus est versée en USDS aux stakers de SKY. Le rachat ponctuel de 5,25 M USDS du 19/11/2026 (tout brûlé) est compté. Les SKY distribués aux détenteurs d'USDS augmentent l'offre : ils pèsent dans la dilution. Compté : le Holders Revenue de DefiLlama (rachats + récompenses des stakers).",
@@ -981,6 +988,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "À chaque tour de minage, une part du SOL engagé va à la trésorerie, qui achète des ORE sur le marché : 90 % sont « enterrés » (terme du projet : « buried », retirés de la circulation, mais qui peuvent être réémis tant que l'offre est sous le plafond de 3 M) et 10 % sont distribués aux stakers. Depuis septembre 2026, une part du SOL (jusqu'à 15 %) va au gestionnaire de liquidité. Compté : le Holders Revenue de DefiLlama.",
@@ -1065,6 +1073,7 @@
         "en": "Unburned buybacks: $1.77M bought from 9 to 19 Nov 2026 on top of the $5M burned, then all buybacks since 20 Nov 2026. They stay in the buyback wallet: excluded from the score and shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le 09/11/2026, World Liberty Financial rachète des WLFI sur Aster avec les rendements des réserves de l'USD1 (portefeuille public de rachat). 100 M WLFI ont été brûlés le 20/11/2026, après un rachat de 5 M$ terminé le 19/11 : seuls ces 5 M$ sont comptés. Le reste des rachats (1,77 M$ achetés jusqu'au 19/11, puis tout depuis le 20/11) n'est pas brûlé : exclu du score et affiché à part.",
@@ -1253,6 +1262,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Le token XTEN d'Extended (plateforme de contrats perpétuels) est sur le marché depuis fin novembre 2026. Son émetteur, Extended Ecosystem Limited, a acheté 10 M XTEN du 30/11 au 09/12/2026 (1 247 438 $) pour occuper des places de validateur, puis a lancé un programme de rachat d'environ 6,25 M$ dont tous les XTEN doivent être brûlés : 2 476 921 XTEN achetés du 09 au 14/12/2026 pour 362 095 $, d'après le compte officiel d'Extended. Séparément, la branche logicielle de Circle s'est engagée à acheter 7,5 M$ de XTEN sur deux ans, avec une période de blocage : ce sont les achats d'un partenaire, pas des revenus du protocole.",
@@ -1321,6 +1331,7 @@
         "en": "One-off burn of 100M UNI from the treasury on 27 Dec 2025 (about $596M at the time), approved by vote as a retroactive compensation: it is not paid for by the period's revenue."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le vote « UNIfication » de décembre 2025, une part des frais des pools est envoyée au TokenJar ; pour retirer ces frais, il faut brûler des UNI via le Firepit (adresse 0x…dEaD). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
@@ -1406,6 +1417,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Chaque semaine, PancakeSwap rachète et brûle des CAKE avec une part des frais de ses produits (doc officielle : 15 à 23 % des frais d'échange, 20 % des profits des contrats perpétuels, 100 % des frais de CAKE.PAD, 20 % de la loterie). Les burns des émissions non distribuées ne sont pas payés par les revenus : ils ne sont pas comptés. Compté : le Holders Revenue de DefiLlama.",
@@ -1871,6 +1883,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le 17/06/2026, 99 % des frais quotidiens rachètent des ASTER distribués aux stakers veASTER ; un burn de même taille est pris sur les réserves (non payé par les revenus). Avant : programmes de rachat « Stage 5 » (décembre 2025) et « Stage 6 » (février 2026), dont une part gardée en réserve.",
@@ -1932,6 +1945,7 @@
         "en": "All NEAR bought back during the period are kept on the buyback multisig, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le 23/02/2026, les frais de NEAR Intents rachètent des NEAR, envoyés au portefeuille buybacks.multisignature.near. Ces NEAR sont gardés : le portefeuille en détenait 2 936 619 le 18/12/2026, et aucun burn n'est visible.",
@@ -2036,6 +2050,7 @@
         "en": "All LINK bought during the period are kept in the Chainlink Reserve, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les revenus en dehors de la chaîne (entreprises) et une part des frais des services on-chain sont convertis en LINK et envoyés à la Chainlink Reserve. Ces LINK ne sont ni brûlés ni distribués : la réserve détenait 7 214 030 LINK le 17/12/2026. Chainlink annonce aucun retrait pendant plusieurs années, mais ce n'est pas inscrit dans le contrat.",
@@ -2153,6 +2168,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les frais d'échange vont aux votants qui bloquent leurs tokens (veAERO, devenus sAERO après la fusion) : c'est une distribution, comptée. Compté : le Holders Revenue de DefiLlama.",
@@ -2218,6 +2234,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Chaque semaine, la part des frais des pools gardée par le protocole (en général la moitié des frais) et une part des intérêts de crvUSD sont distribuées aux détenteurs de veCRV (CRV bloqués) ; environ 10 % vont à la trésorerie de la DAO. DefiLlama compte aussi les primes (bribes) versées par des tiers aux votants veCRV, dans les revenus comme dans la part reversée. Compté : le Holders Revenue de DefiLlama.",
@@ -2292,6 +2309,7 @@
         "en": "All LDO bought during the period go to the DAO treasury, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "La DAO Lido achète des LDO avec des stETH de sa trésorerie : programme d'accumulation en 2026, puis mécanisme automatique NEST (en service depuis le 14/08/2026, mode « trésorerie seule »). Les LDO achetés vont à l'Agent de la DAO, sa trésorerie : ni brûlés ni distribués.",
@@ -2413,6 +2431,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Venice (plateforme d'IA) rachète et brûle des VVV sur Base à chaque nouvel abonnement payant (depuis le 15/04/2026 : 1 $ au lancement, puis 2 $ pour Pro, 5 $ pour Pro+, 10 $ pour Max) et par des rachats payés par les revenus, environ chaque mois depuis novembre 2025. DefiLlama compte ces burns (6,20 M$ sur la période), mais pas le revenu des abonnements, de l'API et des crédits, payé hors chaîne.",
@@ -2488,6 +2507,7 @@
         "en": "All RAY bought back during the period are kept at the buyback address, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "12 % des frais de trading de Raydium rachètent des RAY, envoyés à l'adresse de rachat publiée par la documentation officielle. Ces RAY sont gardés, jamais brûlés ni distribués : l'adresse détenait 89 773 112 RAY le 18/12/2026.",
@@ -2599,6 +2619,7 @@
         "en": "All PYTH bought during the period are kept by the DAO (Treasury and Council multisig), with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis la règle OP-PIP-87 (décembre 2025), une part des revenus de Pyth (100 % depuis octobre 2026) achète des PYTH chaque mois. Le Pythian Council exécute les achats et renvoie les PYTH au Trésor de la DAO (OP-PIP-136). Ils sont gardés, ni brûlés ni distribués : le Conseil ne peut ni les vendre, ni emprunter dessus, ni les distribuer sans un nouveau vote de la DAO.",
@@ -2781,6 +2802,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "D'après la méthodologie de DefiLlama, 80 % des revenus du réseau rachètent et brûlent des GEOD. Compté : le Holders Revenue de DefiLlama.",
@@ -2894,6 +2916,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Burn-Mint Equilibrium : chaque travail de rendu payé brûle des RENDER (95 % du prix ; 5 % de frais vont à OTOY). Les émissions de l'année sont fixées par vote (environ 5,9 M RENDER du 20/12/2025 au 19/12/2026). Compté : le Holders Revenue de DefiLlama.",
@@ -3005,6 +3028,7 @@
         "en": "All DRV bought back during the period are kept by the Derive DAO treasury, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais de Derive (25 %, puis 35 % d'après la documentation officielle) rachète des DRV chaque semaine. Ces DRV renforcent la trésorerie de la DAO Derive : ils sont gardés, ni brûlés ni distribués. Une proposition de burn des rachats (septembre 2025) n'a été ni votée ni exécutée.",
@@ -3160,6 +3184,7 @@
         "en": "All DBR bought during the period go to the Reserve Fund, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "100 % des revenus du protocole rachètent des DBR, versés au Reserve Fund de deBridge, une trésorerie qui peut placer ses avoirs (Kamino, Aave, Lido) d'après le blog officiel. Ces DBR sont gardés : le fonds détenait 755 429 632 DBR le 18/12/2026.",
@@ -3359,6 +3384,7 @@
         "en": "Bought MET delivered on 16 Dec 2025 ($1,456,544) and 31 Mar 2026 ($940,043): counted by DefiLlama as Holders Revenue, but kept by the buyback wallet with no proven burn; shown separately. The $50,456 of 14 May 2026 is not a buyback: it is MET the wallet withdrew from a liquidity position opened the same day; DefiLlama counts it too, but it is included neither in the score nor in the held buybacks."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés par le portefeuille de rachat (solde et positions de liquidité) ne sont pas comptés.",
@@ -3580,6 +3606,7 @@
         "en": "All SPK bought back during the period are kept in the Spark SubProxy, with no burn or distribution at the end of the period: they do not count in the score and are shown separately. If they are burned later, they will count at their purchase date."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis mars 2026 (plan SAEP-06 voté en novembre 2025, ajusté par SAEP-09), une part de l'excédent de la trésorerie de Spark (le SubProxy) rachète des SPK sur le marché, par un ordre étalé sur 90 jours. Les SPK achetés sont renvoyés au SubProxy et gardés en réserve, ni brûlés ni distribués : 203 814 464 SPK au total d'après la proposition SAEP-27. Cette proposition prévoit de les brûler, puis de distribuer 70 % des rachats suivants aux stakers et d'en brûler 30 % ; exécution au plus tôt le 21/12/2026, après la période. Le 20/12/2026, l'offre totale de SPK (9 991 613 907) montre que ce burn n'a pas eu lieu.",
@@ -3938,6 +3965,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Jusqu'au 20/01/2026, les revenus allaient aux détenteurs de vePENDLE ; depuis le lancement de sPENDLE, jusqu'à 80 % des revenus rachètent des PENDLE distribués aux stakers sPENDLE (10 % trésorerie, 10 % fonctionnement). Une distribution aux stakers compte comme valeur reversée. Compté : le Holders Revenue de DefiLlama.",
@@ -4041,6 +4069,7 @@
         "en": "CARDS bought by the buyback bot since 2 Dec 2026 are not burned yet: they do not count in the score and are shown separately. As a precaution, all Holders Revenue since that date is excluded, including the small share of liquidity fees burned on 4 Dec 2026."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les ventes de packs (gacha) financent des rachats de CARDS sur Raydium par un robot de rachat ; la part en CARDS des frais de liquidité réclamés par la trésorerie s'y ajoute. Ces CARDS sont envoyés sur un compte de burn puis brûlés par lots : 22 485 690 CARDS le 29/08/2026, 3 055 864 le 01/10/2026, 1 981 943 le 03/11/2026 et 1 009 764 le 04/12/2026 (lus on-chain). Ils comptent à leur date d'achat. Dans les données de la période, DefiLlama ne compte ces rachats qu'à partir du 06/10/2026, alors que son code date le premier robot d'avril 2026 : le montant compté est sans doute incomplet. Compté : le Holders Revenue de DefiLlama.",
@@ -4219,6 +4248,7 @@
         "en": "All ZRO bought back during the period stay on the buyback multisig, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le rachat de Stargate (août 2025), ses revenus, nets des frais de fonctionnement, rachètent des ZRO chaque mois : 50 % jusqu'en mars 2026, 100 % depuis avril 2026 (blog officiel). D'après DefiLlama, ces ZRO arrivent au contrat multisig 0x6ac5…d28f, qui les garde : il en détenait 2 875 566 le 20/12/2026, à peu près les 2,9 M ZRO rachetés annoncés par LayerZero. Aucun burn de ces ZRO n'est annoncé. Le « fee switch » (frais de protocole qui rachèteraient et brûleraient des ZRO) n'est pas actif. Le moteur d'échange ATLAS, lancé début décembre 2026, doit racheter et brûler des ZRO avec une partie de ses frais : non compté par DefiLlama.",
@@ -4417,6 +4447,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les revenus de Kinetiq rachètent des KNTQ : 100 % des revenus de Markets et de Launch, 70 % des revenus KIP-2 (depuis avril 2026) et la part de commission des validateurs. Les KNTQ rachetés ont d'abord été distribués aux stakers sKNTQ ; ils sont désormais brûlés à l'adresse de burn d'Hyperliquid. Les deux sont comptés.",
@@ -4546,6 +4577,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Chaque échange paie 0,29 % de frais ; d'après le site officiel, environ 76 % vont aux fournisseurs de liquidité, 21 % peuvent racheter et brûler des PLSX et 0,01 % du montant échangé va à une adresse. DefiLlama compte 85,6 % du revenu du protocole comme rachat-burn. Pour PulseX v1 (environ 80 % du montant compté), DefiLlama compte toute la commission comme revenu : les montants en dollars seraient alors surestimés, sans changer la part reversée. Compté : le Holders Revenue de DefiLlama.",
@@ -4622,6 +4654,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "La documentation officielle du token O indique qu'aucun rachat n'est garanti, et aucun programme de rachat n'est publié. DefiLlama compte un petit Holders Revenue seulement depuis octobre 2026.",
@@ -4683,6 +4716,7 @@
         "en": "Burns that do not come from revenue, excluded from the score: about 64.9M RUNE burned in the Reserve with the v3.17.0 upgrade, around 1 May 2026 (ADR-023, RUNE that had never circulated), and about 5.89M RUNE burned on 9 Jun 2026 (ADR-028, absorbing the hack loss). Dollar value still to be calculated."
       },
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais de swap est brûlée en RUNE : 5 % jusqu'au 11/09/2026, 1 % depuis le 12/09/2026. Compté : le Holders Revenue de DefiLlama (THORChain DEX). La part des frais versée aux stakers de TCY, un autre token, n'est pas comptée pour RUNE.",
@@ -4839,6 +4873,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": "2026-11-03",
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis novembre 2026, une part des frais du réseau (payés par les clients qui réservent de la puissance de calcul) sert chaque jour à brûler des ATH, envoyés à l'adresse 0x…dEaD (contrat de burn 0xf8ec…f531 sur Arbitrum). Aucun rachat avant. Le 03/11/2026 est le premier burn compté par DefiLlama ; le blog officiel annonce seulement « novembre », et son bilan du 11/11/2026 (4 364 413 ATH brûlés au total) correspond aux burns comptés par DefiLlama du 03/11 au 11/11 (environ 4,33 M ATH au prix du jour) : aucun burn avant le 03/11. Avant cette date, le montant compté est 0. Compté : le Holders Revenue de DefiLlama.",
@@ -5030,6 +5065,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des revenus de SunSwap V2, de SunPump et de SunX rachète des SUN, brûlés par cycles de plusieurs mois : 678 547 188 SUN brûlés au total du 15/12/2021 au 25/07/2026 d'après l'annonce officielle du 51e cycle (9 025 027 SUN pour la période du 25/04 au 25/07/2026). DefiLlama ne compte que la part des frais de SunSwap V2 (1/6 des frais d'échange), et seulement depuis le 01/05/2026.",
@@ -5102,6 +5138,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais des Index DTF (frais de plateforme) sert à racheter et brûler des RSR, et une part des rendements des Yield DTF est versée aux stakers de RSR (qui couvrent les pertes en cas de défaut). Les RSR de la trésorerie brûlés à la suite du vote du 25/09/2026 ne sont pas payés par les revenus : non comptés. Compté : le Holders Revenue de DefiLlama, égal ici à tout le revenu du protocole.",
@@ -5173,6 +5210,7 @@
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
+      "debut_protocole": null,
       "jeunesse": {
         "lancement": "2026-03-31",
         "depuis": "2026-04-02",
@@ -5249,6 +5287,553 @@
         }
       ],
       "verifie_le": "2026-12-18"
+    },
+    "stonkfun": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 59.4419162598493,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.594419162598493,
+        "90j": 0.5976386560764088,
+        "30j": 0.5286424915492338
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 39000097.0,
+        "90j": 24585237.0,
+        "30j": 1431527.0
+      },
+      "retenu_usd": {
+        "365j": 23182405.0,
+        "90j": 14693088.0,
+        "30j": 756766.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": {
+        "date": "2026-07-23",
+        "premier_jour": "2026-07-25"
+      },
+      "jeunesse": {
+        "lancement": "2026-07-23",
+        "depuis": "2026-08-07",
+        "jours": 131
+      },
+      "mecanisme": {
+        "fr": "StonkFun (launchpad sur Solana) annonce consacrer environ 60 % des revenus de la plateforme à racheter des STONK sur le marché puis à les brûler, et garder le reste. Lu on-chain le 27/12/2026 : l'offre est passée de 1 000 M à 749,6 M STONK, plus personne ne peut en créer (droit de création supprimé), et le portefeuille opérateur, qui fait les rachats, ne détenait que 27 458 STONK. Compté : le Holders Revenue de DefiLlama, qui mesure les achats de STONK (il ne vérifie pas les burns).",
+        "en": "StonkFun (a launchpad on Solana) says about 60% of platform revenue buys STONK on the market and burns it, with the rest kept. Read on-chain on 27 Dec 2026: supply went from 1,000M to 749.6M STONK, nobody can create more (mint authority removed), and the operator wallet, which makes the buybacks, held only 27,458 STONK. Counted: DefiLlama's Holders Revenue, which measures STONK purchases (it does not check the burns)."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2026-08-07",
+        "debut": 961094893.7682607,
+        "debut_choisi": {
+          "date": "2026-08-07",
+          "raison": {
+            "fr": "Premier chiffre fiable de CoinGecko : aucune valeur utilisable avant le 07/08/2026 (market cap négative le 05/08, nulle le 06/08).",
+            "en": "First reliable CoinGecko figure: no usable value before 7 Aug 2026 (negative market cap on 5 Aug, zero on 6 Aug)."
+          },
+          "source": "https://www.coingecko.com/en/coins/stonk-3"
+        },
+        "date_fin": "2026-12-15",
+        "fin": 756306123.1798713,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, en baisse continue (961,1 M → 756,3 M STONK), sans saut. Les 23 et 24/07/2026, juste après le lancement, DefiLlama n'a pas de donnée : ces deux jours comptent aussi pour 0 (les frais des jours suivants étaient inférieurs à 1 000 $ par jour jusqu'au 01/08).",
+          "en": "Circulating supply from CoinGecko, falling steadily (961.1M → 756.3M STONK), with no jump. On 23 and 24 Jul 2026, right after launch, DefiLlama has no data: these two days also count as 0 (fees over the following days were below $1,000 a day until 1 Aug)."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/stonkfun"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/stonk-3"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du token",
+            "en": "Token launch date"
+          },
+          "url": "https://solscan.io/tx/5ZuhX28eUuieioRXMwHHrwwd785Mm5Dsfj4oiQYnbFFdfyWLxVbVqvRf8T8iTPjB77zVLY4SyaUmB8YgQ4C2viWu"
+        },
+        {
+          "label": {
+            "fr": "Début de la mesure de l'offre en circulation",
+            "en": "Start of the circulating supply measurement"
+          },
+          "url": "https://www.coingecko.com/en/coins/stonk-3"
+        },
+        {
+          "label": {
+            "fr": "StonkFun : revenus, rachats et burns",
+            "en": "StonkFun: revenue, buybacks and burns"
+          },
+          "url": "https://www.stonkfun.xyz/revenue"
+        },
+        {
+          "label": {
+            "fr": "Solscan : contrat STONK (offre, droit de création)",
+            "en": "Solscan: STONK contract (supply, mint authority)"
+          },
+          "url": "https://solscan.io/token/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "nest": {
+      "statut": "hors_notation",
+      "motif": "circulation",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Offre en circulation inconnue au début de la période : CoinGecko ne la donne que depuis le 16/04/2026, alors que le token existe depuis novembre 2025. La dilution sur 365 jours ne peut donc pas être mesurée. À titre d'information, DefiLlama compte 5,29 M$ versés aux détenteurs sur la période, pour 5,31 M$ de revenus.",
+        "en": "Circulating supply unknown at the start of the period: CoinGecko only gives it from 16 Apr 2026, while the token has existed since November 2025. Dilution over 365 days therefore cannot be measured. For information, DefiLlama counts $5.29M paid to holders over the period, out of $5.31M of revenue."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "nest (DEX) verse les frais d'échange de ses pools sur HyperEVM aux détenteurs de NEST bloqués (veNEST) qui votent. Sur ses pools Elysium, comptées par DefiLlama depuis novembre 2026, 90 % des frais restent aux fournisseurs de liquidité et 10 % vont au projet. Il n'y a pas de burn. Une partie des veNEST appartient à des poches du projet, bloquées définitivement, qui reçoivent donc une partie des frais comptés ici : HYPE Engine (environ 27 % des veNEST ; ses frais achètent des HYPE), équipe, fonds écosystème et fonds d'assistance (les frais de ces deux fonds financent notamment des rachats de NEST, non comptés à part).",
+        "en": "nest (a DEX) pays the swap fees of its HyperEVM pools to locked NEST holders (veNEST) who vote. On its Elysium pools, counted by DefiLlama since November 2026, 90% of fees stay with liquidity providers and 10% go to the project. There is no burn. Part of the veNEST belongs to permanently locked project buckets, which therefore receive part of the fees counted here: the HYPE Engine (about 27% of veNEST; its fees buy HYPE), the team, the ecosystem fund and the assistance fund (the fees of these two fund NEST buybacks among other things, not counted separately)."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/nest"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/nest-2"
+        },
+        {
+          "label": {
+            "fr": "nest : fonctionnement (frais versés aux veNEST)",
+            "en": "nest: how it works (fees paid to veNEST)"
+          },
+          "url": "https://docs.usenest.xyz/nest-explained/2.2-how-nest-works"
+        },
+        {
+          "label": {
+            "fr": "nest : répartition des tokens",
+            "en": "nest: token allocation"
+          },
+          "url": "https://docs.usenest.xyz/nest-explained/2.7-tokenomics"
+        },
+        {
+          "label": {
+            "fr": "Blockworks : présentation de nest (lancement en novembre 2025)",
+            "en": "Blockworks: nest overview (launched in November 2025)"
+          },
+          "url": "https://app.blockworks.com/projects/nest-exchange/about"
+        },
+        {
+          "label": {
+            "fr": "Blockworks : déclaration de transparence de nest",
+            "en": "Blockworks: nest transparency filing"
+          },
+          "url": "https://blockworks.com/token-transparency/filing/nest-exchange"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : nest sur Elysium",
+            "en": "DefiLlama code: nest on Elysium"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/nest-avr.ts"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : nest",
+            "en": "DefiLlama code: nest"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/nest/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "tornado-cash": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        70.15290867237968,
+        100
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 1.0,
+        "90j": 1.0,
+        "30j": 1.0
+      },
+      "facteur_dilution": 0.802442729076083,
+      "revenus_usd": {
+        "365j": 3406926.0,
+        "90j": 1013330.0,
+        "30j": 396119.0
+      },
+      "retenu_usd": {
+        "365j": 3406926.0,
+        "90j": 1013330.0,
+        "30j": 396119.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "À chaque retrait passant par un relayer inscrit sur Ethereum, des TORN sont prélevés sur le dépôt de ce relayer et distribués aux détenteurs qui ont bloqué leurs TORN dans la gouvernance, en proportion de leur part. Aucun TORN n'est brûlé ni racheté par le protocole. Compté : le Holders Revenue de DefiLlama, égal au revenu du protocole (aucune part ne va à une trésorerie).",
+        "en": "On each withdrawal through a registered relayer on Ethereum, TORN is deducted from that relayer's deposit and distributed to holders who locked their TORN in governance, in proportion to their share. No TORN is burned or bought back by the protocol. Counted: DefiLlama's Holders Revenue, equal to protocol revenue (no share goes to a treasury)."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 3807785.4828081573,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 4745242.675688977,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : trois allers-retours vers 9 999 997 TORN, soit toute l'offre existante (lue on-chain), et une baisse de 0,66 M le 01/01/2026 ; nous n'avons pas trouvé de source officielle qui les explique.",
+          "en": "Circulating supply from CoinGecko: three round trips to 9,999,997 TORN, which is the whole existing supply (read on-chain), and a 0.66M drop on 1 Jan 2026; we found no official source that explains them."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-01"
+            ],
+            "variation": -661383.4077893021,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-01-23",
+              "2026-03-13"
+            ],
+            "variation": -15547.933804484084,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour vers l'offre totale.",
+              "en": "Round trip to the total supply."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-27",
+              "2026-06-30"
+            ],
+            "variation": -5662.910464387387,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour vers l'offre totale.",
+              "en": "Round trip to the total supply."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-07-10",
+              "2026-08-13"
+            ],
+            "variation": 1683644.7559973598,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour vers l'offre totale ; la circulation revient 1,68 M TORN plus haut qu'avant.",
+              "en": "Round trip to the total supply; circulating supply comes back 1.68M TORN higher than before."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 3061597.9196916176,
+          "fin_sans_baisses": 5427836.927747151,
+          "score_sans_hausses": 100,
+          "score_sans_baisses": 70.15290867237968
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/tornado-cash"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/tornado-cash"
+        },
+        {
+          "label": {
+            "fr": "Documentation Tornado Cash (copie GitBook) : récompenses des TORN bloqués",
+            "en": "Tornado Cash docs (GitBook copy): rewards for locked TORN"
+          },
+          "url": "https://tornado-cash-2.gitbook.io/docs/general/staking"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "pharaoh": {
+      "statut": "hors_notation",
+      "motif": "circulation",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Offre en circulation inconnue au début de la période : CoinGecko ne la donne que depuis le 05/06/2026, alors que le PHAR actuel date de la migration d'octobre 2025. La dilution sur 365 jours ne peut donc pas être mesurée. À titre d'information, DefiLlama compte 11,43 M$ versés aux détenteurs sur la période, pour 11,45 M$ de revenus.",
+        "en": "Circulating supply unknown at the start of the period: CoinGecko only gives it from 5 Jun 2026, while the current PHAR dates from the October 2025 migration. Dilution over 365 days therefore cannot be measured. For information, DefiLlama counts $11.43M paid to holders over the period, out of $11.45M of revenue."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Pharaoh (DEX sur Avalanche) verse par défaut 100 % des frais des pools ouvertes au vote aux détenteurs de xPHAR (PHAR convertis) qui votent, chaque semaine. DefiLlama y ajoute les incitations de vote payées par des tiers. Convertir des PHAR en xPHAR brûle 50 % des PHAR, et la sortie directe en brûle encore 50 %, d'après la documentation. Des PHAR sont émis chaque semaine pour les fournisseurs de liquidité.",
+        "en": "Pharaoh (a DEX on Avalanche) by default pays 100% of the fees of pools open to voting to xPHAR holders (converted PHAR) who vote, every week. DefiLlama adds vote incentives paid by third parties. Converting PHAR into xPHAR burns 50% of the PHAR, and a direct exit burns another 50%, according to the docs. PHAR is issued every week for liquidity providers."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/pharaoh-exchange"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/pharaoh-2"
+        },
+        {
+          "label": {
+            "fr": "Pharaoh : partage des frais et fonctionnement de xPHAR",
+            "en": "Pharaoh: fee sharing and how xPHAR works"
+          },
+          "url": "https://docs.phar.gg/pages/x-33"
+        },
+        {
+          "label": {
+            "fr": "Pharaoh sur X : migration du 1er octobre 2025",
+            "en": "Pharaoh on X: 1 October 2025 migration"
+          },
+          "url": "https://x.com/PharaohExchange/status/1970881035228627168"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Pharaoh V3",
+            "en": "DefiLlama code: Pharaoh V3"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/pharaoh-v3.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "usual": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        12.64182542551158,
+        14.264084351366003
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.16937620841137885,
+        "90j": 0.6444025801716983,
+        "30j": 0.7446666110786848
+      },
+      "facteur_dilution": 0.7828288182197859,
+      "revenus_usd": {
+        "365j": 8017758.0,
+        "90j": 1340841.0,
+        "30j": 539685.0
+      },
+      "retenu_usd": {
+        "365j": 1358017.45,
+        "90j": 864041.4,
+        "30j": 401885.4
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Usual (émetteur du stablecoin USD0) verse chaque semaine en USD0 une part de ses revenus, 30 % d'après la documentation, aux détenteurs qui bloquent leurs USUALx (USUAL déposés) ; le reste va à la trésorerie de la DAO et ne compte pas. S'y ajoutent les pénalités en USUAL payées pour débloquer les bUSD0 avant terme : un tiers brûlé, un tiers aux USUALx, un tiers aux USUAL Star, le token de l'équipe et des investisseurs. Compté : le Holders Revenue de DefiLlama, qui inclut ces trois tiers. Sur 90 et 30 jours, le taux mesuré dépasse 30 % ; la part des pénalités et celle des versements en USD0 n'ont pas été séparées.",
+        "en": "Usual (issuer of the USD0 stablecoin) pays a share of its revenue every week in USD0, 30% according to the docs, to holders who lock their USUALx (deposited USUAL); the rest goes to the DAO treasury and does not count. Penalties paid in USUAL to unlock bUSD0 early are added: one third burned, one third to USUALx, one third to USUAL Star, the token of the team and investors. Counted: DefiLlama's Holders Revenue, which includes all three thirds. Over 90 and 30 days, the measured rate exceeds 30%; the share of penalties and that of USD0 payments have not been separated."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 1556081819.520768,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 1987767674.4954536,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 1 556 M → 1 988 M USUAL. La documentation officielle prévoit environ 1,35 M USUAL émis par jour, mais nous n'avons pas trouvé de source officielle qui explique la baisse du 01/01 ni la hausse du 26/05/2026.",
+          "en": "Circulating supply from CoinGecko: 1,556M → 1,988M USUAL. The official docs plan about 1.35M USUAL issued per day, but we found no official source that explains the drop of 1 Jan or the rise of 26 May 2026."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-01"
+            ],
+            "variation": -97083442.30947185,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-10",
+              "2026-02-11"
+            ],
+            "variation": 737739.0464019775,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour d'un jour.",
+              "en": "One-day round trip."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-12",
+              "2026-03-13"
+            ],
+            "variation": 990144.1910004616,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour d'un jour.",
+              "en": "One-day round trip."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-22",
+              "2026-04-23"
+            ],
+            "variation": 3670468.868821621,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour d'un jour.",
+              "en": "One-day round trip."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-26"
+            ],
+            "variation": 134628997.27633858,
+            "explique": false,
+            "texte": {
+              "fr": "Même montant que les trois allers-retours précédents (environ 134 M USUAL), mais sans retour en arrière.",
+              "en": "Same amount as the three previous round trips (about 134M USUAL), but without going back."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 1847740325.112891,
+          "fin_sans_baisses": 2084851116.8049254,
+          "score_sans_hausses": 14.264084351366003,
+          "score_sans_baisses": 12.64182542551158
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/usual"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/usual"
+        },
+        {
+          "label": {
+            "fr": "Usual : partage des revenus entre USUALx et trésorerie",
+            "en": "Usual: revenue split between USUALx and treasury"
+          },
+          "url": "https://docs.usual.money/usual-products/usual-governance-token/usual-governance"
+        },
+        {
+          "label": {
+            "fr": "Usual : offre maximale et émissions",
+            "en": "Usual: maximum supply and emissions"
+          },
+          "url": "https://docs.usual.money/usual-products/usual-governance-token/why-usual"
+        },
+        {
+          "label": {
+            "fr": "Forum Usual : répartition actuelle des pénalités (UIP-19)",
+            "en": "Usual forum: current split of penalties (UIP-19)"
+          },
+          "url": "https://forum.usual.money/t/uip-19-100-usual-burn-ut-management-mandate/23"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Usual",
+            "en": "DefiLlama code: Usual"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/usual.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
     }
   }
 }

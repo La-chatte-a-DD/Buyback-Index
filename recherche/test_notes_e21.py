@@ -46,6 +46,34 @@ class TestNotesE21(unittest.TestCase):
             self.assertIsNone(notes[ident]["score"])
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], [bas, haut], ident)
 
+    def test_lot1_des_fiches_manquantes(self):
+        """27/12/2026 : StonkFun (protocole lancé pendant la période), nest, Tornado Cash, Pharaoh, Usual."""
+        notes = n.generer()["notes"]
+        stonk = notes["stonkfun"]
+        self.assertEqual((stonk["statut"], str(n.affiche(stonk["score"])), stonk["facteur_dilution"]),
+                         ("en_verification", "59.4", 1))
+        self.assertEqual(stonk["debut_protocole"], {"date": "2026-07-23", "premier_jour": "2026-07-25"})
+        self.assertEqual(stonk["jeunesse"]["lancement"], "2026-07-23")
+        for ident in ("nest", "pharaoh"):
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "circulation"), ident)
+        for ident, fourchette in {"tornado-cash": ["70.2", "100.0"], "usual": ["12.6", "14.3"]}.items():
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
+            self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
+        autres = [i for i, note in notes.items() if note["debut_protocole"] and i != "stonkfun"]
+        self.assertEqual(autres, [])
+
+    def test_debut_protocole_controle(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        reglages["stonkfun"]["debut_protocole"]["date"] = "2026-07-24"  # réglage changé sans recalcul
+        with self.assertRaisesRegex(n.ErreurNotes, "debut_protocole"):
+            n.construire(resultats, retenus, saisie, fiches, reglages)
+        for faux in ({"date": "2026-07-20", "premier_jour": "2026-07-25"},  # plus de 3 jours
+                     {"date": "2026-07-26", "premier_jour": "2026-07-25"}, {"date": "2026-07-23"}, "2026-07-23"):
+            objet = n.generer()
+            objet["notes"]["stonkfun"]["debut_protocole"] = faux
+            with self.assertRaises(n.ErreurNotes, msg=faux):
+                n.valider(objet)
+
     def test_score_repris_du_pilote(self):
         resultats = donnees()[0]
         notes = n.generer()["notes"]
@@ -255,7 +283,7 @@ class TestNotesE21(unittest.TestCase):
     def test_publication_exige_toutes_les_fiches(self):
         resultats, retenus, saisie, fiches, reglages = donnees()
         saisie["publie"] = True
-        n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))  # les 38 fiches saisies (27/12/2026)
+        n.valider(n.construire(resultats, retenus, saisie, fiches, reglages))  # toutes les fiches de fiches.json sont saisies
         del saisie["projets"]["venice"]  # une fiche manquante : publication refusée
         with self.assertRaisesRegex(n.ErreurNotes, "publication impossible"):
             n.construire(resultats, retenus, saisie, fiches, reglages)

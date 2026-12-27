@@ -1,0 +1,95 @@
+{
+ "a_propos": "Prix et market cap CoinGecko (USD, 0 h UTC) de jours que l'API publique ne donne plus (elle s'arrête aux 365 derniers jours), relevés le 27/12/2026 avec l'outil d'historique de CoinGecko (get-coin-history). Lu par recherche/pilote_v3.py : circulation = market cap ÷ prix, utilisée seulement si l'API n'a pas ce jour.",
+ "points": {
+  "usual": {
+   "source": "https://www.coingecko.com/en/coins/usual/historical_data",
+   "jours": {
+    "2025-12-18": {
+     "prix": 0.02319192747803146,
+     "market_cap": 36088536.70820889
+    },
+    "2025-12-19": {
+     "prix": 0.02293667156504284,
+     "market_cap": 35710239.7743744
+    },
+    "2025-12-20": {
+     "prix": 0.024256305843327348,
+     "market_cap": 37815592.31831049
+    },
+    "2025-12-21": {
+     "prix": 0.02472757575754423,
+     "market_cap": 38529526.236459345
+    },
+    "2025-12-22": {
+     "prix": 0.024409509530462413,
+     "market_cap": 37933946.24105116
+    },
+    "2025-12-23": {
+     "prix": 0.024309801244005325,
+     "market_cap": 37889195.94513831
+    },
+    "2025-12-24": {
+     "prix": 0.02491317323921259,
+     "market_cap": 38873638.6154795
+    },
+    "2025-12-25": {
+     "prix": 0.02490693255385884,
+     "market_cap": 38757648.41172179
+    },
+    "2025-12-26": {
+     "prix": 0.024590463515961405,
+     "market_cap": 38309891.23681829
+    },
+    "2025-12-27": {
+     "prix": 0.02553449186638233,
+     "market_cap": 39786793.78336299
+    }
+   }
+  },
+  "tornado-cash": {
+   "source": "https://www.coingecko.com/en/coins/tornado-cash/historical_data",
+   "jours": {
+    "2025-12-18": {
+     "prix": 11.040538849870645,
+     "market_cap": 42040003.55491691
+    },
+    "2025-12-19": {
+     "prix": 10.361813373031351,
+     "market_cap": 39483838.31314428
+    },
+    "2025-12-20": {
+     "prix": 11.13226464978732,
+     "market_cap": 42406284.84985937
+    },
+    "2025-12-21": {
+     "prix": 11.544712761682549,
+     "market_cap": 44002452.40130349
+    },
+    "2025-12-22": {
+     "prix": 11.469653415311443,
+     "market_cap": 43710852.280616544
+    },
+    "2025-12-23": {
+     "prix": 11.481828717620225,
+     "market_cap": 43588244.70869036
+    },
+    "2025-12-24": {
+     "prix": 10.714632179476494,
+     "market_cap": 41066395.656365305
+    },
+    "2025-12-25": {
+     "prix": 10.875291749901267,
+     "market_cap": 41441719.14732934
+    },
+    "2025-12-26": {
+     "prix": 10.793606008792134,
+     "market_cap": 41095823.73271936
+    },
+    "2025-12-27": {
+     "prix": 10.793379170276587,
+     "market_cap": 41131315.99187405
+    }
+   }
+  }
+ }
+}

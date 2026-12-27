@@ -1,5 +1,5 @@
 {
-  "a_propos": "Réglages du pilote E2.1 (recherche/pilote_v3.py) : une entrée par fiche de fiches.json, dans l'ordre du classement v2. defillama : slug dont on prend Fees, Revenue et Holders Revenue (api.llama.fi/summary/fees), null si DefiLlama ne suit pas le projet. comparaison : slugs calculés seulement pour comparaison, jamais pour la note. reconstitution : fichier de recherche/ dont la circulation remplace la série CoinGecko pour le facteur de dilution (CoinGecko reste affiché comme contrôle). lancement : {date, source} d'un token lancé pendant la fenêtre de 365 jours (date confirmée par une source officielle) : la dilution est mesurée depuis son premier jour chez CoinGecko (entre le lancement et 3 jours après) ; sans effet une fois le token plus vieux que la fenêtre. note : remarque pour les humains, ignorée par le pilote. Le nom, l'identifiant CoinGecko et la note v2 viennent de fiches.json.",
+  "a_propos": "Réglages du pilote E2.1 (recherche/pilote_v3.py) : une entrée par fiche de fiches.json, dans l'ordre du classement v2. defillama : slug dont on prend Fees, Revenue et Holders Revenue (api.llama.fi/summary/fees), null si DefiLlama ne suit pas le projet. comparaison : slugs calculés seulement pour comparaison, jamais pour la note. reconstitution : fichier de recherche/ dont la circulation remplace la série CoinGecko pour le facteur de dilution (CoinGecko reste affiché comme contrôle). lancement : {date, source} d'un token lancé pendant la fenêtre de 365 jours (date confirmée par une source officielle ou une transaction on-chain) : la dilution est mesurée depuis son premier jour chez CoinGecko (entre le lancement et 3 jours après) ; sans effet une fois le token plus vieux que la fenêtre. debut_protocole : {date, source} d'un protocole lancé pendant la fenêtre : les jours sans donnée DefiLlama avant ses premières données comptent pour 0 (frais, revenus, Holders Revenue), si elles commencent au plus 3 jours après le lancement. note : remarque pour les humains, ignorée par le pilote. Le nom, l'identifiant CoinGecko et la note v2 viennent de fiches.json.",
   "projets": {
     "hyperliquid": {"defillama": "hyperliquid", "reconstitution": "circulation_hyperliquid.json"},
     "uniswap": {"defillama": "uniswap"},
@@ -38,6 +38,11 @@
     "chainlink": {"defillama": "chainlink"},
     "collector-crypt": {"defillama": "collector-crypt"},
     "lido": {"defillama": "lido"},
-    "extended": {"defillama": null, "note": "DefiLlama ne suit pas les revenus d'Extended (vérifié le 16/12/2026)."}
+    "extended": {"defillama": null, "note": "DefiLlama ne suit pas les revenus d'Extended (vérifié le 16/12/2026)."},
+    "stonkfun": {"defillama": "stonkfun", "lancement": {"date": "2026-07-23", "source": "https://solscan.io/tx/5ZuhX28eUuieioRXMwHHrwwd785Mm5Dsfj4oiQYnbFFdfyWLxVbVqvRf8T8iTPjB77zVLY4SyaUmB8YgQ4C2viWu"}, "debut_protocole": {"date": "2026-07-23", "source": "https://solscan.io/tx/5ZuhX28eUuieioRXMwHHrwwd785Mm5Dsfj4oiQYnbFFdfyWLxVbVqvRf8T8iTPjB77zVLY4SyaUmB8YgQ4C2viWu"}, "debut_circulation": {"date": "2026-08-07", "source": "https://www.coingecko.com/en/coins/stonk-3", "raison": {"fr": "Premier chiffre fiable de CoinGecko : aucune valeur utilisable avant le 07/08/2026 (market cap négative le 05/08, nulle le 06/08).", "en": "First reliable CoinGecko figure: no usable value before 7 Aug 2026 (negative market cap on 5 Aug, zero on 6 Aug)."}}, "note": "Lancement lu on-chain : première position de liquidité STONK/SPYx ouverte par le portefeuille opérateur le 23/07/2026 à 19 h 06 UTC ; le code de DefiLlama date aussi les premiers lancements du 23/07. Données DefiLlama depuis le 25/07 : les 23 et 24/07 ne sont pas mesurés."},
+    "nest": {"defillama": "nest"},
+    "tornado-cash": {"defillama": "tornado-cash"},
+    "pharaoh": {"defillama": "pharaoh-exchange"},
+    "usual": {"defillama": "usual"}
   }
 }

@@ -271,5 +271,40 @@
     "chaine": "ethereum",
     "contrat": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
     "lecteur": "evm"
+  },
+  {
+    "id": "stonkfun",
+    "gecko_id": "stonk-3",
+    "chaine": "solana",
+    "contrat": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+    "lecteur": "solana"
+  },
+  {
+    "id": "nest",
+    "gecko_id": "nest-2",
+    "chaine": "hyperevm",
+    "contrat": "0x07c57e32a3c29d5659bda1d3efc2e7bf004e3035",
+    "lecteur": "evm"
+  },
+  {
+    "id": "tornado-cash",
+    "gecko_id": "tornado-cash",
+    "chaine": "ethereum",
+    "contrat": "0x77777feddddffc19ff86db637967013e6c6a116c",
+    "lecteur": "evm"
+  },
+  {
+    "id": "pharaoh",
+    "gecko_id": "pharaoh-2",
+    "chaine": "avalanche",
+    "contrat": "0x13a466998ce03db73abc2d4df3bbd845ed1f28e7",
+    "lecteur": "evm"
+  },
+  {
+    "id": "usual",
+    "gecko_id": "usual",
+    "chaine": "ethereum",
+    "contrat": "0xc4441c2be5d8fa8126822b9929ca0b81ea0de38e",
+    "lecteur": "evm"
   }
 ]

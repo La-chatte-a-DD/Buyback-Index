@@ -540,6 +540,78 @@ Circulation retenue — donnée manquante : circulation CoinGecko introuvable au
 
 Pas de slug DefiLlama : revenus non calculables.
 
+## StonkFun
+
+Circulation CoinGecko (introuvable) — — → 756 306 123.2 · Dilution — non calculable
+
+Circulation mesurée à partir du 2026-08-07 (début choisi, voir réglages) — 961 094 893.8 → 756 306 123.2 · Dilution — 1.0000
+
+Protocole lancé le 2026-07-23 — premières données DefiLlama le 2026-07-25, 221 jours d'avant comptés pour 0
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| stonkfun | 365 | 44 665 318.0 | 39 000 097.0 | 23 182 405.0 | 87.3% | 59.4% | 23 182 405.0 | 59.4% |
+| stonkfun | 90 | 28 872 114.0 | 24 585 237.0 | 14 693 088.0 | 85.2% | 59.8% | 14 693 088.0 | 59.8% |
+| stonkfun | 30 (actuel) | 1 587 633.0 | 1 431 527.0 | 756 766.0 | 90.2% | 52.9% | 756 766.0 | 52.9% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## nest
+
+Circulation CoinGecko (introuvable) — — → 327 059 800.9 · Dilution — non calculable
+
+Circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| nest | 365 | 5 506 781.2 | 5 314 415.7 | 5 293 044.0 | 96.5% | 99.6% | 5 293 044.0 | 99.6% |
+| nest | 90 | 2 634 747.2 | 2 442 381.7 | 2 421 010.0 | 92.7% | 99.1% | 2 421 010.0 | 99.1% |
+| nest | 30 (actuel) | 1 040 155.0 | 851 378.2 | 830 404.0 | 81.9% | 97.5% | 830 404.0 | 97.5% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Tornado Cash
+
+Circulation CoinGecko (2025-12-18) — 3 807 785.5 → 4 745 242.7 · Dilution — 0.8024
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| tornado-cash | 365 | 5 068 461.0 | 3 406 926.0 | 3 406 926.0 | 67.2% | 100.0% | 3 406 926.0 | 100.0% |
+| tornado-cash | 90 | 1 515 991.0 | 1 013 330.0 | 1 013 330.0 | 66.8% | 100.0% | 1 013 330.0 | 100.0% |
+| tornado-cash | 30 (actuel) | 558 408.0 | 396 119.0 | 396 119.0 | 70.9% | 100.0% | 396 119.0 | 100.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Pharaoh Exchange
+
+Circulation CoinGecko (introuvable) — — → 46 439 913.5 · Dilution — non calculable
+
+Circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| pharaoh-exchange | 365 | 11 826 843.8 | 11 451 775.0 | 11 431 855.9 | 96.8% | 99.8% | 11 431 855.9 | 99.8% |
+| pharaoh-exchange | 90 | 4 799 933.6 | 4 602 023.7 | 4 590 593.5 | 95.9% | 99.8% | 4 590 593.5 | 99.8% |
+| pharaoh-exchange | 30 (actuel) | 684 317.7 | 641 365.1 | 637 994.4 | 93.7% | 99.5% | 637 994.4 | 99.5% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Usual
+
+Circulation CoinGecko (2025-12-18) — 1 556 081 819.5 → 1 987 767 674.5 · Dilution — 0.7828
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| usual | 365 | 8 888 213.0 | 8 017 758.0 | 1 358 017.4 | 90.2% | 16.9% | 1 358 017.4 | 16.9% |
+| usual | 90 | 1 361 375.0 | 1 340 841.0 | 864 041.4 | 98.5% | 64.4% | 864 041.4 | 64.4% |
+| usual | 30 (actuel) | 545 170.0 | 539 685.0 | 401 885.4 | 99.0% | 74.5% | 401 885.4 | 74.5% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
 ## Classement
 
 Rangs parmi les projets chiffrés dans chaque colonne.
@@ -548,45 +620,50 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
 | Uniswap | 76.0 | 2 | 99.0 | 3 | 99.0 | 3 |
-| PancakeSwap | 74.0 | 3 | 65.7 | 13 | 65.7 | 10 |
+| PancakeSwap | 74.0 | 3 | 65.7 | 14 | 65.7 | 11 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
 | PulseX | 73.0 | 4 | 85.6 | 9 | 85.6 | 6 |
 | Render Network | 72.0 | 6 | 88.5 | 6 | 88.5 | 4 |
-| Pendle | 72.0 | 6 | 69.3 | 12 | 69.3 | 9 |
-| Pump.fun | 71.0 | 8 | 48.4 | 19 | 48.4 | 13 |
+| Pendle | 72.0 | 6 | 69.3 | 13 | 69.3 | 10 |
+| Pump.fun | 71.0 | 8 | 48.4 | 21 | 48.4 | 15 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 11 |
-| Jupiter | 68.0 | 11 | 39.4 | 23 | 0.0 | 24 |
-| Aave | 66.0 | 12 | 14.0 | 29 | 0.0 | 24 |
-| GMX | 64.0 | 13 | 63.2 | 14 | 10.5 | 18 |
-| SUN | 64.0 | 13 | 23.8 | 28 | 23.8 | 17 |
+| Lighter | 69.0 | 10 | 90.8 | 5 | 64.2 | 12 |
+| Jupiter | 68.0 | 11 | 39.4 | 25 | 0.0 | 27 |
+| Aave | 66.0 | 12 | 14.0 | 31 | 0.0 | 27 |
+| GMX | 64.0 | 13 | 63.2 | 15 | 10.5 | 21 |
+| SUN | 64.0 | 13 | 23.8 | 30 | 23.8 | 19 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 8 | 87.4 | 5 |
-| Raydium | 59.0 | 16 | 59.3 | 15 | 0.0 | 24 |
+| Raydium | 59.0 | 16 | 59.3 | 17 | 0.0 | 27 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 30 | 9.8 | 19 |
-| Sky | 58.0 | 20 | 31.2 | 25 | 31.2 | 16 |
-| Geodnet | 57.0 | 21 | 46.6 | 20 | 46.6 | 14 |
-| deBridge | 57.0 | 21 | 58.4 | 16 | 0.0 | 24 |
-| Kinetiq | 56.0 | 23 | 31.3 | 24 | 31.3 | 15 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 22 |
-| Pyth Network | 55.0 | 25 | 49.7 | 17 | 0.0 | 24 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 24 |
-| edgeX | 53.0 | 26 | 49.1 | 18 | 49.1 | 12 |
+| THORChain | 59.0 | 16 | 9.8 | 33 | 9.8 | 22 |
+| Sky | 58.0 | 20 | 31.2 | 27 | 31.2 | 18 |
+| Geodnet | 57.0 | 21 | 46.6 | 22 | 46.6 | 16 |
+| deBridge | 57.0 | 21 | 58.4 | 18 | 0.0 | 27 |
+| Kinetiq | 56.0 | 23 | 31.3 | 26 | 31.3 | 17 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 25 |
+| Pyth Network | 55.0 | 25 | 49.7 | 19 | 0.0 | 27 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 7 | 0.0 | 27 |
+| edgeX | 53.0 | 26 | 49.1 | 20 | 49.1 | 14 |
 | Venice | 52.0 | 28 | 85.0 | 10 | 85.0 | 7 |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 31 | 3.9 | 20 |
-| Derive | 51.0 | 29 | 42.2 | 21 | 0.0 | 24 |
-| LayerZero | 51.0 | 29 | 30.9 | 26 | 0.0 | 24 |
-| ORE | 50.0 | 32 | 77.5 | 11 | 77.5 | 8 |
-| Spark | 49.0 | 33 | 41.6 | 22 | 0.0 | 24 |
-| Meteora | 47.0 | 34 | 7.0 | 32 | 2.9 | 21 |
-| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 24 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 33 | 0.1 | 23 |
-| Lido | 23.0 | 37 | 29.1 | 27 | 0.0 | 24 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 34 | 3.9 | 23 |
+| Derive | 51.0 | 29 | 42.2 | 23 | 0.0 | 27 |
+| LayerZero | 51.0 | 29 | 30.9 | 28 | 0.0 | 27 |
+| ORE | 50.0 | 32 | 77.5 | 12 | 77.5 | 9 |
+| Spark | 49.0 | 33 | 41.6 | 24 | 0.0 | 27 |
+| Meteora | 47.0 | 34 | 7.0 | 35 | 2.9 | 24 |
+| Chainlink | 45.0 | 35 | 90.8 | 4 | 0.0 | 27 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 36 | 0.1 | 26 |
+| Lido | 23.0 | 37 | 29.1 | 29 | 0.0 | 27 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
+| StonkFun | — | — | 59.4 | 16 | 59.4 | 13 |
+| nest | — | — | non calculable | non calculable | non calculable | non calculable |
+| Tornado Cash | — | — | 80.2 | 11 | 80.2 | 8 |
+| Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
+| Usual | — | — | 13.3 | 32 | 13.3 | 20 |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 29 (sur 33 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 33 (sur 36 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -746,6 +823,111 @@ Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprise
 | Collector Crypt | 2026-09-29 | 947,236,013.68 | 900,248,527.45 | -4.96 % | 5 | 0 |
 | Lido | 2025-12-26 | 895,613,286.22 | 846,461,770.18 | -5.49 % | 7 | 0 |
 | Extended | 2026-12-03 | 328,589,286.00 | 300,000,000.00 | -8.70 % | 3 | 0 |
+| nest | 2026-04-17 | 288,279,972.40 | 297,414,310.97 | +3.17 % | 1 | 0 |
+| nest | 2026-04-18 | 297,414,310.97 | 285,415,156.69 | -4.03 % | 1 | 0 |
+| nest | 2026-04-24 | 269,425,583.73 | 289,659,758.22 | +7.51 % | 0 | 3 |
+| nest | 2026-04-25 | 289,659,758.22 | 272,719,055.57 | -5.85 % | 0 | 4 |
+| nest | 2026-05-01 | 260,626,914.24 | 281,412,672.48 | +7.98 % | 0 | 10 |
+| nest | 2026-05-08 | 267,609,688.33 | 280,398,921.97 | +4.78 % | 0 | 17 |
+| nest | 2026-05-15 | 266,039,025.91 | 285,338,628.40 | +7.25 % | 2 | 24 |
+| nest | 2026-05-20 | 276,608,693.12 | 257,352,060.70 | -6.96 % | 7 | 29 |
+| nest | 2026-05-21 | 257,352,060.70 | 226,662,843.38 | -11.92 % | 8 | 29 |
+| nest | 2026-05-22 | 226,662,843.38 | 245,198,186.18 | +8.18 % | 8 | 28 |
+| nest | 2026-05-24 | 242,506,299.03 | 234,304,934.70 | -3.38 % | 8 | 28 |
+| nest | 2026-05-27 | 227,814,039.26 | 217,853,472.30 | -4.37 % | 7 | 27 |
+| nest | 2026-05-28 | 217,853,472.30 | 205,393,173.41 | -5.72 % | 6 | 26 |
+| nest | 2026-05-29 | 205,393,173.41 | 225,362,115.13 | +9.72 % | 5 | 25 |
+| nest | 2026-06-05 | 207,920,313.12 | 227,478,091.54 | +9.41 % | 0 | 18 |
+| nest | 2026-06-11 | 221,833,334.81 | 211,933,262.00 | -4.46 % | 0 | 12 |
+| nest | 2026-06-12 | 211,933,262.00 | 226,893,984.26 | +7.06 % | 0 | 11 |
+| nest | 2026-06-18 | 218,031,185.75 | 206,654,869.23 | -5.22 % | 0 | 6 |
+| nest | 2026-06-19 | 206,654,869.23 | 225,887,237.46 | +9.31 % | 0 | 5 |
+| nest | 2026-06-23 | 223,133,795.42 | 209,568,485.79 | -6.08 % | 2 | 4 |
+| nest | 2026-06-26 | 202,695,396.16 | 221,287,856.58 | +9.17 % | 2 | 3 |
+| nest | 2026-06-28 | 220,074,927.97 | 209,416,725.93 | -4.84 % | 2 | 4 |
+| nest | 2026-07-03 | 202,746,766.68 | 221,202,651.69 | +9.10 % | 1 | 9 |
+| nest | 2026-07-10 | 212,960,348.39 | 229,883,337.08 | +7.95 % | 1 | 15 |
+| nest | 2026-07-16 | 224,677,912.45 | 212,250,576.46 | -5.53 % | 0 | 20 |
+| nest | 2026-07-17 | 212,250,576.46 | 228,900,842.52 | +7.84 % | 0 | 21 |
+| nest | 2026-07-24 | 221,614,267.77 | 236,021,884.11 | +6.50 % | 0 | 26 |
+| nest | 2026-07-31 | 230,135,054.84 | 245,683,729.26 | +6.76 % | 0 | 23 |
+| nest | 2026-08-07 | 238,279,721.84 | 254,146,527.74 | +6.66 % | 0 | 16 |
+| nest | 2026-08-13 | 251,371,087.51 | 241,462,008.72 | -3.94 % | 0 | 11 |
+| nest | 2026-08-14 | 241,462,008.72 | 254,755,257.61 | +5.51 % | 0 | 11 |
+| nest | 2026-08-21 | 248,741,799.44 | 263,429,813.86 | +5.90 % | 0 | 5 |
+| nest | 2026-08-28 | 252,289,490.13 | 268,676,342.71 | +6.50 % | 0 | 2 |
+| nest | 2026-09-01 | 263,295,129.95 | 248,331,942.00 | -5.68 % | 3 | 0 |
+| nest | 2026-09-04 | 246,271,189.54 | 258,856,797.99 | +5.11 % | 3 | 0 |
+| nest | 2026-09-05 | 258,856,797.99 | 248,315,416.03 | -4.07 % | 3 | 0 |
+| nest | 2026-09-11 | 242,457,672.85 | 256,077,781.69 | +5.62 % | 1 | 2 |
+| nest | 2026-09-18 | 243,847,469.65 | 273,613,592.52 | +12.21 % | 5 | 4 |
+| nest | 2026-09-22 | 266,968,100.76 | 257,679,679.19 | -3.48 % | 1 | 4 |
+| nest | 2026-09-25 | 254,992,760.86 | 262,964,576.05 | +3.13 % | 0 | 6 |
+| nest | 2026-10-02 | 251,973,009.11 | 266,034,228.04 | +5.58 % | 0 | 8 |
+| nest | 2026-10-09 | 254,140,062.42 | 269,848,706.57 | +6.18 % | 0 | 14 |
+| nest | 2026-10-16 | 261,477,383.50 | 274,813,644.78 | +5.10 % | 0 | 16 |
+| nest | 2026-10-23 | 268,730,586.38 | 284,675,939.57 | +5.93 % | 0 | 16 |
+| nest | 2026-10-30 | 277,045,721.91 | 291,483,978.16 | +5.21 % | 0 | 16 |
+| nest | 2026-11-06 | 287,391,974.43 | 300,493,713.17 | +4.56 % | 0 | 13 |
+| nest | 2026-11-13 | 287,477,585.53 | 301,487,153.39 | +4.87 % | 0 | 10 |
+| nest | 2026-11-20 | 297,080,509.28 | 315,829,840.76 | +6.31 % | 0 | 8 |
+| nest | 2026-11-27 | 302,178,086.91 | 318,179,831.23 | +5.30 % | 0 | 6 |
+| nest | 2026-12-04 | 305,089,870.88 | 327,378,386.96 | +7.31 % | 2 | 4 |
+| nest | 2026-12-11 | 321,326,079.41 | 335,601,992.73 | +4.44 % | 0 | 2 |
+| Tornado Cash | 2026-01-01 | 3,810,085.92 | 3,148,702.51 | -17.36 % | 7 | 15 |
+| Tornado Cash | 2026-01-23 | 3,138,508.41 | 9,999,997.25 | +218.62 % | 7 | 30 |
+| Tornado Cash | 2026-03-13 | 9,999,997.25 | 3,122,960.48 | -68.77 % | 7 | 30 |
+| Tornado Cash | 2026-06-27 | 3,124,547.50 | 9,999,997.25 | +220.05 % | 4 | 20 |
+| Tornado Cash | 2026-06-30 | 9,999,997.25 | 3,118,884.59 | -68.81 % | 3 | 18 |
+| Tornado Cash | 2026-07-10 | 3,119,143.56 | 9,999,997.25 | +220.60 % | 7 | 27 |
+| Tornado Cash | 2026-08-13 | 9,999,997.25 | 4,802,788.32 | -51.97 % | 7 | 30 |
+| Pharaoh Exchange | 2026-06-10 | 66,808,315.39 | 59,995,564.27 | -10.20 % | 5 | 1 |
+| Pharaoh Exchange | 2026-06-12 | 58,633,166.29 | 63,152,480.10 | +7.71 % | 7 | 3 |
+| Pharaoh Exchange | 2026-06-19 | 62,021,491.81 | 67,264,471.15 | +8.45 % | 7 | 10 |
+| Pharaoh Exchange | 2026-06-26 | 65,260,046.24 | 70,073,552.01 | +7.38 % | 1 | 17 |
+| Pharaoh Exchange | 2026-07-03 | 68,533,078.72 | 72,963,633.56 | +6.46 % | 3 | 24 |
+| Pharaoh Exchange | 2026-07-10 | 71,811,713.22 | 77,084,327.05 | +7.34 % | 8 | 31 |
+| Pharaoh Exchange | 2026-07-17 | 75,911,117.33 | 51,574,563.00 | -32.06 % | 8 | 30 |
+| Pharaoh Exchange | 2026-07-24 | 51,130,427.11 | 55,996,694.96 | +9.52 % | 8 | 23 |
+| Pharaoh Exchange | 2026-07-28 | 55,859,220.62 | 45,259,764.59 | -18.98 % | 8 | 22 |
+| Pharaoh Exchange | 2026-07-31 | 44,450,742.02 | 49,601,378.24 | +11.59 % | 5 | 21 |
+| Pharaoh Exchange | 2026-08-05 | 49,517,457.38 | 45,659,476.18 | -7.79 % | 0 | 20 |
+| Pharaoh Exchange | 2026-08-07 | 44,719,815.76 | 48,872,322.50 | +9.29 % | 0 | 20 |
+| Pharaoh Exchange | 2026-08-12 | 48,791,151.50 | 45,315,608.49 | -7.12 % | 1 | 20 |
+| Pharaoh Exchange | 2026-08-14 | 44,710,321.06 | 49,991,985.17 | +11.81 % | 3 | 20 |
+| Pharaoh Exchange | 2026-08-21 | 49,820,137.98 | 53,233,860.10 | +6.85 % | 2 | 25 |
+| Pharaoh Exchange | 2026-08-28 | 49,848,720.12 | 54,336,762.04 | +9.00 % | 6 | 29 |
+| Pharaoh Exchange | 2026-09-01 | 54,160,089.86 | 33,366,813.16 | -38.39 % | 8 | 31 |
+| Pharaoh Exchange | 2026-09-03 | 33,347,842.61 | 26,779,185.05 | -19.70 % | 8 | 30 |
+| Pharaoh Exchange | 2026-09-04 | 26,779,185.05 | 31,720,431.05 | +18.45 % | 8 | 29 |
+| Pharaoh Exchange | 2026-09-09 | 31,592,289.49 | 24,057,848.16 | -23.85 % | 8 | 25 |
+| Pharaoh Exchange | 2026-09-11 | 24,034,605.09 | 28,881,091.55 | +20.16 % | 8 | 25 |
+| Pharaoh Exchange | 2026-09-18 | 28,503,951.78 | 33,201,990.66 | +16.48 % | 8 | 25 |
+| Pharaoh Exchange | 2026-09-25 | 31,993,094.12 | 36,948,006.52 | +15.49 % | 8 | 23 |
+| Pharaoh Exchange | 2026-10-01 | 35,822,070.70 | 28,697,298.00 | -19.89 % | 8 | 19 |
+| Pharaoh Exchange | 2026-10-02 | 28,697,298.00 | 33,526,945.19 | +16.83 % | 8 | 19 |
+| Pharaoh Exchange | 2026-10-07 | 33,428,127.64 | 30,843,444.68 | -7.73 % | 7 | 23 |
+| Pharaoh Exchange | 2026-10-09 | 30,759,676.31 | 35,622,347.71 | +15.81 % | 5 | 25 |
+| Pharaoh Exchange | 2026-10-14 | 35,498,124.87 | 32,213,207.55 | -9.25 % | 1 | 25 |
+| Pharaoh Exchange | 2026-10-16 | 32,146,710.00 | 36,907,283.46 | +14.81 % | 3 | 25 |
+| Pharaoh Exchange | 2026-10-22 | 36,666,250.48 | 34,445,597.54 | -6.06 % | 8 | 25 |
+| Pharaoh Exchange | 2026-10-23 | 34,445,597.54 | 39,232,092.83 | +13.90 % | 8 | 25 |
+| Pharaoh Exchange | 2026-10-30 | 38,802,807.24 | 43,503,348.11 | +12.11 % | 8 | 25 |
+| Pharaoh Exchange | 2026-11-06 | 42,858,935.28 | 47,139,997.19 | +9.99 % | 8 | 20 |
+| Pharaoh Exchange | 2026-11-13 | 46,069,491.22 | 50,630,766.38 | +9.90 % | 7 | 13 |
+| Pharaoh Exchange | 2026-11-20 | 49,395,726.62 | 41,246,298.80 | -16.50 % | 8 | 6 |
+| Pharaoh Exchange | 2026-11-27 | 40,386,518.27 | 44,841,551.09 | +11.03 % | 8 | 4 |
+| Pharaoh Exchange | 2026-12-04 | 44,113,374.37 | 48,292,258.92 | +9.47 % | 6 | 2 |
+| Pharaoh Exchange | 2026-12-11 | 46,070,566.23 | 48,784,634.30 | +5.89 % | 0 | 0 |
+| Pharaoh Exchange | 2026-12-12 | 48,784,634.30 | 46,858,961.82 | -3.95 % | 0 | 0 |
+| Usual | 2026-01-01 | 1,558,995,874.32 | 1,461,912,432.01 | -6.23 % | 7 | 0 |
+| Usual | 2026-02-10 | 1,503,730,408.92 | 1,638,414,646.27 | +8.96 % | 2 | 1 |
+| Usual | 2026-02-11 | 1,638,414,646.27 | 1,504,468,147.96 | -8.18 % | 1 | 0 |
+| Usual | 2026-03-12 | 1,549,566,942.09 | 1,684,439,844.24 | +8.70 % | 2 | 0 |
+| Usual | 2026-03-13 | 1,684,439,844.24 | 1,550,557,086.29 | -7.95 % | 1 | 0 |
+| Usual | 2026-04-22 | 1,600,483,127.90 | 1,735,151,571.60 | +8.41 % | 2 | 1 |
+| Usual | 2026-04-23 | 1,735,151,571.60 | 1,604,153,596.77 | -7.55 % | 1 | 0 |
+| Usual | 2026-05-26 | 1,654,455,664.37 | 1,789,084,661.65 | +8.14 % | 7 | 4 |
 
 ## Dérives lentes
 
@@ -783,7 +965,20 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - spark-2 / CoinGecko — HTTP Error 429: Too Many Requests
 - extended-2 / CoinGecko — HTTP Error 429: Too Many Requests
 - extended-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- stonkfun — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre
+- nest — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre
+- tornado-cash — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre
+- pharaoh — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre
+- usual — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre
+- stonkfun / Fees (365 j) — 221 j sans donnée
+- stonkfun / Revenue (365 j) — 221 j sans donnée
+- stonkfun / HoldersRevenue (365 j) — 221 j sans donnée
+- stonk-3 / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- nest-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- pharaoh-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - Aero / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - Extended / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+- nest / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+- Pharaoh Exchange / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
