@@ -4,6 +4,8 @@ Met à jour data.json pour le site « P/E des rachats crypto ».
 Sources (gratuites, sans clé) :
   - DefiLlama : argent reversé aux détenteurs de tokens sur 30 jours (« Holders Revenue »)
   - DefiLlama : correspondance protocole -> token CoinGecko
+  - DefiLlama : détail par libellé, seulement pour retirer la part versée aux détenteurs d'un autre
+    token (parts_exclues de recherche/pilote_v3_retenu.json, ex. stakers de cvxCRV pour Convex)
   - CoinGecko : prix, market cap, FDV, offres
 
 Lancement : python build.py   (aucune bibliothèque à installer)
@@ -12,12 +14,14 @@ import json
 import re
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 
 OVERVIEW = ("https://api.llama.fi/overview/fees?excludeTotalDataChart=true"
             "&excludeTotalDataChartBreakdown=true&dataType=dailyHoldersRevenue")
 PROTOCOLS = "https://api.llama.fi/lite/protocols2"
+LIBELLES = "https://api.llama.fi/v2/chart/fees/protocol/{}/label-breakdown?dataType=dailyHoldersRevenue"
+ECART_LIBELLES = 1e-3    # écart permis entre la somme du détail par libellé et le total de DefiLlama
 MARKETS = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids="
 
 # Tokens encore en émission : la FDV utilise leur offre maximale (identifiants CoinGecko).
@@ -153,6 +157,70 @@ def group_of(name, cat):
     return "other"
 
 
+def lire(chemin):
+    with open(chemin, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def parts_autres_tokens():
+    """{identifiant CoinGecko: {slug, parts, secours}} des fiches dont une part du Holders Revenue revient aux
+    détenteurs d'un autre token. Mêmes réglages que le score (parts_exclues, recherche/). secours : fraction
+    qui reste au token sur les 365 jours du score, utilisée quand le détail récent manque."""
+    regles = lire("recherche/pilote_v3_retenu.json")["projets"]
+    projets = lire("recherche/pilote_v3_resultats.json")["projets"]
+    reglages = {}
+    for ident, regle in regles.items():
+        if regle.get("parts_exclues"):
+            p = projets[ident]
+            retire = sum(x["montant"] for x in p["retenu"]["parts_365j"])
+            total = p["defillama"][p["slug"]]["HoldersRevenue"]["365j"]["somme"]
+            reglages[p["gecko_id"]] = {"slug": p["slug"], "parts": regle["parts_exclues"], "secours": 1 - retire / total}
+    return reglages
+
+
+def fractions_gardees(jours, parts, totaux):
+    """Fraction du Holders Revenue qui revient aux détenteurs du token, pour chaque montant de totaux (r30, r7,
+    rp). jours : [(date, {libellé: montant})]. Le détail peut contenir le jour en cours, que les totaux de
+    DefiLlama n'ont pas toujours : on garde la fenêtre dont les sommes redonnent ces totaux. ValueError si
+    aucune ne convient (jours manquants…) ou si un libellé attendu a disparu depuis 60 jours (renommé ?)."""
+    dernier = max(jour for jour, _ in jours)
+    for recul in range(3):
+        fin = dernier - timedelta(days=recul)
+        fractions = {}
+        for cle, du, au in (("r30", 29, 0), ("r7", 6, 0), ("rp", 59, 30)):
+            choisis = [m for jour, m in jours if fin - timedelta(days=du) <= jour <= fin - timedelta(days=au)]
+            somme = sum(sum(m.values()) for m in choisis)
+            if abs(somme - totaux[cle]) > max(60, totaux[cle] * ECART_LIBELLES):  # 60 $ : arrondis de chaque jour
+                break
+            autre = sum(m.get(p["libelle"], 0) * p["part"] / p["sur"] for m in choisis for p in parts)
+            fractions[cle] = 1 - autre / somme if somme > 0 else 1
+        else:
+            recents = {libelle for jour, m in jours if jour > fin - timedelta(days=60) for libelle in m}
+            absents = [p["libelle"] for p in parts if p["libelle"] not in recents]
+            if absents:
+                raise ValueError(f"libellé absent depuis 60 jours : {', '.join(absents)}")
+            return fractions
+    raise ValueError("le détail par libellé ne redonne pas les totaux de DefiLlama")
+
+
+def retirer_autres_tokens(rows, reglages):
+    """Retire de r30, r7 et rp la part versée aux détenteurs d'un autre token. Une panne ou un détail
+    incohérent n'arrête jamais la mise à jour : la part moyenne sur les 365 jours du score est alors utilisée."""
+    for r in rows:
+        reglage = reglages.get(r["id"])
+        if reglage is None or r["sl"] != reglage["slug"]:
+            continue
+        try:
+            jours = [(datetime.fromtimestamp(ts, timezone.utc).date(), montants)
+                     for ts, montants in get(LIBELLES.format(r["sl"]), tries=2)]
+            fractions = fractions_gardees(jours, reglage["parts"], r)
+        except Exception as erreur:  # réseau ou réponse imprévue
+            print(f"::warning::{r['n']} : détail par libellé inutilisable ({erreur}), part moyenne sur 365 jours utilisée")
+            fractions = dict.fromkeys(("r30", "r7", "rp"), reglage["secours"])
+        for cle, fraction in fractions.items():
+            r[cle] *= fraction
+
+
 def main():
     ov = get(OVERVIEW)
     p2 = get(PROTOCOLS)
@@ -198,6 +266,13 @@ def main():
             "r30": g["r30"], "r7": g["r7"], "rp": g["rp"],
             "me": " | ".join(meth)[:400],
         })
+
+    try:
+        reglages = parts_autres_tokens()
+    except Exception as erreur:  # réglage abîmé (vérifié par recherche/test_build.py) : ne bloque pas les autres tokens
+        print(f"::warning::parts versées à d'autres tokens non retirées : réglages illisibles ({erreur!r})")
+        reglages = {}
+    retirer_autres_tokens(rows, reglages)
 
     # 2) un même token peut apparaître deux fois : on additionne
     by_id = {}

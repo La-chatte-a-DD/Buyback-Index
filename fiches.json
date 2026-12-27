@@ -6842,20 +6842,15 @@
     "fr": "Lu on-chain le 27/12/2026 : l'offre maximale de 100 M CVX est atteinte ; 45,6 M sont bloqués (vlCVX) et 8,7 M sont dans la trésorerie. D'après la documentation, l'équipe a reçu 10 % de l'offre, la trésorerie 9,7 % et les investisseurs 3,3 %, débloqués sur un an à partir de 2021.",
     "en": "Read on-chain on 27 Dec 2026: the maximum supply of 100M CVX has been reached; 45.6M are locked (vlCVX) and 8.7M are in the treasury. According to the docs, the team received 10% of supply, the treasury 9.7% and investors 3.3%, vested over one year from 2021."
    },
-   "alertes": [
-    {
-     "fr": "Le montant de DefiLlama, utilisé pour le P/E, compte aussi ce qui est versé aux stakers de cvxCRV, un autre token",
-     "en": "DefiLlama's amount, used for the P/E, also counts what is paid to stakers of cvxCRV, another token"
-    }
-   ],
+   "alertes": [],
    "programme": [
     {
      "fr": "Frais de 17 % sur les CRV : 10 % aux stakers de cvxCRV, 4,5 % aux stakers de CVX, 2 % à la trésorerie, 0,5 % à celui qui lance la récolte (lu dans le contrat)",
      "en": "17% fee on CRV: 10% to cvxCRV stakers, 4.5% to CVX stakers, 2% to the treasury, 0.5% to whoever triggers the harvest (read from the contract)"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 9,90 M$ comptés par DefiLlama, dont 7,26 M$ d'incitations de vote ; 1,82 M$ reviennent aux stakers de cvxCRV et sont retirés du calcul du score",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.90M counted by DefiLlama, including $7.26M of vote incentives; $1.82M goes to cvxCRV stakers and is removed from the score calculation"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 9,90 M$ comptés par DefiLlama, dont 7,26 M$ d'incitations de vote ; 1,82 M$ reviennent aux stakers de cvxCRV et sont retirés du calcul du score. Le P/E, calculé sur 30 jours, retire cette part de la même façon",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.90M counted by DefiLlama, including $7.26M of vote incentives; $1.82M goes to cvxCRV stakers and is removed from the score calculation. The P/E, based on 30 days, removes this share in the same way"
     }
    ],
    "preuves": [
