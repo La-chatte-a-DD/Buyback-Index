@@ -4,6 +4,8 @@ Met à jour data.json pour le site « P/E des rachats crypto ».
 Sources (gratuites, sans clé) :
   - DefiLlama : argent reversé aux détenteurs de tokens sur 30 jours (« Holders Revenue »)
   - DefiLlama : correspondance protocole -> token CoinGecko
+  - DefiLlama : détail par libellé, seulement pour retirer la part versée aux détenteurs d'un autre
+    token (parts_exclues de recherche/pilote_v3_retenu.json, ex. stakers de cvxCRV pour Convex)
   - CoinGecko : prix, market cap, FDV, offres
 
 Lancement : python build.py   (aucune bibliothèque à installer)
@@ -12,12 +14,13 @@ import json
 import re
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 
 OVERVIEW = ("https://api.llama.fi/overview/fees?excludeTotalDataChart=true"
             "&excludeTotalDataChartBreakdown=true&dataType=dailyHoldersRevenue")
 PROTOCOLS = "https://api.llama.fi/lite/protocols2"
+LIBELLES = "https://api.llama.fi/v2/chart/fees/protocol/{}/label-breakdown?dataType=dailyHoldersRevenue"
 MARKETS = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids="
 
 # Tokens encore en émission : la FDV utilise leur offre maximale (identifiants CoinGecko).
@@ -153,6 +156,66 @@ def group_of(name, cat):
     return "other"
 
 
+def lire(chemin):
+    with open(chemin, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def parts_autres_tokens():
+    """{identifiant CoinGecko: (slug DefiLlama, parts)} des fiches dont une part du Holders Revenue revient
+    aux détenteurs d'un autre token. Mêmes réglages que le score (parts_exclues, recherche/)."""
+    regles = lire("recherche/pilote_v3_retenu.json")["projets"]
+    reglages = lire("recherche/pilote_v3_projets.json")["projets"]
+    gecko = {f["id"]: f["gecko_id"] for f in lire("fiches.json")["fiches"]}
+    return {gecko[i]: (reglages[i]["defillama"], r["parts_exclues"])
+            for i, r in regles.items() if r.get("parts_exclues")}
+
+
+def fraction_gardee(jours, parts, debut, fin):
+    """Fraction du Holders Revenue qui revient bien aux détenteurs du token, du jour debut au jour fin inclus.
+    jours : [(date, {libellé: montant})]. 1 si rien n'a été versé pendant ces jours."""
+    choisis = [montants for jour, montants in jours if debut <= jour <= fin]
+    total = sum(sum(m.values()) for m in choisis)
+    if total <= 0:
+        return 1
+    autre = sum(m.get(p["libelle"], 0) * p["part"] / p["sur"] for m in choisis for p in parts)
+    return 1 - autre / total
+
+
+def retirer_autres_tokens(rows, reglages, precedents):
+    """Retire de r30, r7 et rp la part versée aux détenteurs d'un autre token. Si DefiLlama ne donne pas le
+    détail par libellé, les derniers montants publiés (déjà corrigés) sont gardés, plutôt que d'afficher
+    d'un coup le montant brut ; sans montants précédents, la mise à jour s'arrête."""
+    for r in rows:
+        slug, parts = reglages.get(r["id"], (None, None))
+        if slug is None or r["sl"] != slug:
+            continue
+        try:
+            jours = [(datetime.fromtimestamp(ts, timezone.utc).date(), montants)
+                     for ts, montants in get(LIBELLES.format(slug))]
+            connus = {libelle for _, montants in jours for libelle in montants}
+            absents = [p["libelle"] for p in parts if p["libelle"] not in connus]
+            if absents:
+                raise ValueError(f"libellé absent : {', '.join(absents)}")
+            fin = max(jour for jour, _ in jours)
+            if fin < datetime.now(timezone.utc).date() - timedelta(days=3):
+                raise ValueError(f"détail arrêté au {fin}")
+            for cle, du, au in (("r30", 29, 0), ("r7", 6, 0), ("rp", 59, 30)):
+                r[cle] *= fraction_gardee(jours, parts, fin - timedelta(days=du), fin - timedelta(days=au))
+        except Exception as erreur:  # réseau ou réponse imprévue
+            if r["id"] not in precedents:
+                raise
+            print(f"::warning::{r['n']} : détail par libellé indisponible ({erreur}), derniers montants gardés")
+            r["r30"], r["r7"], r["rp"] = precedents[r["id"]]
+
+
+def montants_precedents():
+    try:
+        return {item[4]: item[12:15] for item in lire("data.json")["items"]}
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return {}
+
+
 def main():
     ov = get(OVERVIEW)
     p2 = get(PROTOCOLS)
@@ -198,6 +261,8 @@ def main():
             "r30": g["r30"], "r7": g["r7"], "rp": g["rp"],
             "me": " | ".join(meth)[:400],
         })
+
+    retirer_autres_tokens(rows, parts_autres_tokens(), montants_precedents())
 
     # 2) un même token peut apparaître deux fois : on additionne
     by_id = {}
