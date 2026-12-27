@@ -6727,6 +6727,556 @@
    ],
    "verifie_le": "2026-12-27",
    "statut": "beta"
+  },
+  {
+   "id": "sat-rush",
+   "gecko_id": "sat-rush",
+   "nom": "Sat Rush",
+   "symbole": "RUSH",
+   "secteur": "Minage",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais payés par les joueurs sur leurs mises en USDC (jeu de minage de Bitcoin sur Solana)",
+    "en": "Fees paid by players on their USDC stakes (Bitcoin mining game on Solana)"
+   },
+   "resume": {
+    "fr": "Une part des frais rachète des RUSH sur le marché puis les brûle ; une part plus petite est versée en Bitcoin aux détenteurs qui stakent leurs RUSH.",
+    "en": "Part of the fees buys RUSH on the market and burns it; a smaller part is paid in Bitcoin to holders who stake their RUSH."
+   },
+   "detention": {
+    "fr": "D'après la documentation : aucune part pour l'équipe ; 2,5 % de l'offre maximale (2 100 000 RUSH) créés au départ, le reste créé au fil des parties. Lu on-chain le 27/12/2026 : 39 474 RUSH existants. De nouveaux RUSH peuvent être créés (droit de création actif). La liquidité de lancement appartient au protocole.",
+    "en": "According to the docs: no team allocation; 2.5% of the maximum supply (2,100,000 RUSH) created at the start, the rest created as rounds are played. Read on-chain on 27 Dec 2026: 39,474 RUSH in existence. New RUSH can be created (mint authority active). The launch liquidity belongs to the protocol."
+   },
+   "alertes": [
+    {
+     "fr": "Nouveau protocole (août 2026) : peu d'historique",
+     "en": "New protocol (August 2026): little history"
+    },
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Programme déployé sur Solana le 02/08/2026 ; token RUSH créé le 10/09/2026",
+     "en": "Program deployed on Solana on 2 Aug 2026; RUSH token created on 10 Sep 2026"
+    },
+    {
+     "fr": "Du 02/08 au 15/12/2026 : 0,14 M$ comptés pour les détenteurs sur 0,61 M$ de revenus, soit 23,4 % (DefiLlama)",
+     "en": "From 2 Aug to 15 Dec 2026: $0.14M counted for holders out of $0.61M of revenue, i.e. 23.4% (DefiLlama)"
+    },
+    {
+     "fr": "Partage des frais modifié en décembre 2026 (données DefiLlama du nouveau partage depuis le 17/12) : 8 % des mises des cases perdantes pour le rachat et le burn, 0,5 % pour les stakers. Ce changement est postérieur à la période mesurée",
+     "en": "Fee split changed in December 2026 (DefiLlama data on the new split since 17 Dec): 8% of stakes on losing tiles for buyback and burn, 0.5% for stakers. This change came after the period measured"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat RUSH (Solana)",
+      "en": "RUSH contract (Solana)"
+     },
+     "valeur": "SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH"
+    },
+    {
+     "label": {
+      "fr": "Programme du jeu (Solana)",
+      "en": "Game program (Solana)"
+     },
+     "valeur": "satRushGBRY2vgapeTAkoxz26vL2cYqyPi6CnBj7Tco"
+    },
+    {
+     "label": {
+      "fr": "Création du token RUSH",
+      "en": "Creation of the RUSH token"
+     },
+     "valeur": "https://solscan.io/tx/iKkxsHCgX55AETSC16tqWLJvuhNusaesg6vricK94tRNy6vXhLLXgkpDuJMH5gCJCkULmt59eEwVakAAcqdBzDy"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Sat Rush : documentation",
+      "en": "Sat Rush: docs"
+     },
+     "url": "https://satrush.io/docs/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/sat-rush",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Sat Rush",
+      "en": "DefiLlama code: Sat Rush"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/satrush/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "convex",
+   "gecko_id": "convex-finance",
+   "nom": "Convex",
+   "symbole": "CVX",
+   "secteur": "Marchés de rendement",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part des CRV gagnés par les déposants (17 % de frais) et incitations de vote payées par des tiers (Votium)",
+    "en": "Share of the CRV earned by depositors (17% fee) and vote incentives paid by third parties (Votium)"
+   },
+   "resume": {
+    "fr": "Les détenteurs qui bloquent ou stakent leurs CVX reçoivent une part des frais et les incitations de vote ; il n'y a ni rachat ni burn.",
+    "en": "Holders who lock or stake their CVX receive part of the fees and the vote incentives; there is no buyback or burn."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 27/12/2026 : l'offre maximale de 100 M CVX est atteinte ; 45,6 M sont bloqués (vlCVX) et 8,7 M sont dans la trésorerie. D'après la documentation, l'équipe a reçu 10 % de l'offre, la trésorerie 9,7 % et les investisseurs 3,3 %, débloqués sur un an à partir de 2021.",
+    "en": "Read on-chain on 27 Dec 2026: the maximum supply of 100M CVX has been reached; 45.6M are locked (vlCVX) and 8.7M are in the treasury. According to the docs, the team received 10% of supply, the treasury 9.7% and investors 3.3%, vested over one year from 2021."
+   },
+   "alertes": [
+    {
+     "fr": "Le montant de DefiLlama, utilisé pour le P/E, compte aussi ce qui est versé aux stakers de cvxCRV, un autre token",
+     "en": "DefiLlama's amount, used for the P/E, also counts what is paid to stakers of cvxCRV, another token"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Frais de 17 % sur les CRV : 10 % aux stakers de cvxCRV, 4,5 % aux stakers de CVX, 2 % à la trésorerie, 0,5 % à celui qui lance la récolte (lu dans le contrat)",
+     "en": "17% fee on CRV: 10% to cvxCRV stakers, 4.5% to CVX stakers, 2% to the treasury, 0.5% to whoever triggers the harvest (read from the contract)"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 9,90 M$ comptés par DefiLlama, dont 7,26 M$ d'incitations de vote ; 1,82 M$ reviennent aux stakers de cvxCRV et sont retirés du calcul du score",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.90M counted by DefiLlama, including $7.26M of vote incentives; $1.82M goes to cvxCRV stakers and is removed from the score calculation"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat CVX (Ethereum)",
+      "en": "CVX contract (Ethereum)"
+     },
+     "valeur": "0x4e3FBD56CD56c3e72c1403e103b45Db9da5B9D2B"
+    },
+    {
+     "label": {
+      "fr": "CVX bloqués (vlCVX)",
+      "en": "Locked CVX (vlCVX)"
+     },
+     "valeur": "0x72a19342e8F1838460eBFCCEf09F6585e32db86E"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie",
+      "en": "Treasury"
+     },
+     "valeur": "0x1389388d01708118b497f59521f6943Be2541bb7"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui partage les frais (Booster)",
+      "en": "Contract that splits the fees (Booster)"
+     },
+     "valeur": "0xF403C135812408BFbE8713b5A23a04b3D48AAE31"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Convex : partage des frais",
+      "en": "Convex: fee split"
+     },
+     "url": "https://docs.convexfinance.com/convexfinance/faq/fees",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Convex : répartition des tokens",
+      "en": "Convex: token allocation"
+     },
+     "url": "https://docs.convexfinance.com/convexfinance/general-information/tokenomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Convex : trésorerie",
+      "en": "Convex: treasury"
+     },
+     "url": "https://docs.convexfinance.com/convexfinance/faq/convex-treasury",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/convex-finance",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Convex",
+      "en": "DefiLlama code: Convex"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/convex.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "yield-basis",
+   "gecko_id": "yield-basis",
+   "nom": "Yield Basis",
+   "symbole": "YB",
+   "secteur": "Marchés de rendement",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part des frais d'échange des pools à levier (Bitcoin et ETH), prélevée par le protocole",
+    "en": "Share of swap fees on the leveraged pools (Bitcoin and ETH), taken by the protocol"
+   },
+   "resume": {
+    "fr": "Les frais prélevés par le protocole sont versés chaque semaine aux détenteurs de YB bloqués (veYB) ; il n'y a ni rachat ni burn.",
+    "en": "The fees taken by the protocol are paid every week to locked YB holders (veYB); there is no buyback or burn."
+   },
+   "detention": {
+    "fr": "Offre maximale : 1 000 M YB. D'après la documentation : équipe 25 %, investisseurs 12,1 % (débloqués jour par jour jusqu'en septembre 2027), réserve de l'écosystème 12,5 %, réserve de développement 7,4 %, incitations 30 %. L'équipe et les investisseurs peuvent bloquer leurs YB en veYB et recevoir des frais avant leur déblocage. Lu on-chain le 27/12/2026 : 765,4 M YB existants, dont 161,0 M bloqués en veYB.",
+    "en": "Maximum supply: 1,000M YB. According to the docs: team 25%, investors 12.1% (unlocked daily until September 2027), ecosystem reserve 12.5%, development reserve 7.4%, incentives 30%. The team and investors can lock their YB as veYB and receive fees before they unlock. Read on-chain on 27 Dec 2026: 765.4M YB in existence, of which 161.0M locked as veYB."
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Déblocages de l'équipe et des investisseurs en cours",
+     "en": "Team and investor unlocks under way"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Versement des frais aux veYB activé le 03/12/2025 par un vote de la DAO",
+     "en": "Payment of fees to veYB switched on on 3 Dec 2025 by a DAO vote"
+    },
+    {
+     "fr": "Depuis juillet 2026, une part des frais (15 % à l'activation) va à une réserve du protocole",
+     "en": "Since July 2026, part of the fees (15% at activation) goes to a protocol reserve"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 2,94 M$ versés aux veYB sur 3,03 M$ de revenus, soit 97,0 % (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.94M paid to veYB out of $3.03M of revenue, i.e. 97.0% (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat YB (Ethereum)",
+      "en": "YB contract (Ethereum)"
+     },
+     "valeur": "0x01791F726B4103694969820be083196cC7c045fF"
+    },
+    {
+     "label": {
+      "fr": "YB bloqués (veYB)",
+      "en": "Locked YB (veYB)"
+     },
+     "valeur": "0x8235c179E9e84688FBd8B12295EfC26834dAC211"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui distribue les frais",
+      "en": "Contract that distributes the fees"
+     },
+     "valeur": "0xD11b416573EbC59b6B2387DA0D2c0D1b3b1F7A90"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Yield Basis : répartition des tokens",
+      "en": "Yield Basis: token allocation"
+     },
+     "url": "https://docs.yieldbasis.com/user/governance/tokenomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Yield Basis : veYB et partage des frais",
+      "en": "Yield Basis: veYB and fee split"
+     },
+     "url": "https://docs.yieldbasis.com/user/governance/veyb-and-governance",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Yield Basis : vote n° 22, activation du versement des frais",
+      "en": "Yield Basis: vote #22, switching on fee payments"
+     },
+     "url": "https://yieldbasis.com/proposal/22",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/yield-basis",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Yield Basis",
+      "en": "DefiLlama code: Yield Basis"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/yield-basis/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "hydrex",
+   "gecko_id": "hydrex",
+   "nom": "Hydrex",
+   "symbole": "HYDX",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange du DEX sur Base, incitations de vote payées par des tiers et USDC payés pour convertir les oHYDX en HYDX",
+    "en": "Swap fees of the DEX on Base, vote incentives paid by third parties and USDC paid to convert oHYDX into HYDX"
+   },
+   "resume": {
+    "fr": "Les frais d'échange sont versés aux détenteurs de HYDX bloqués qui votent ; depuis septembre 2026, ils reçoivent aussi des USDC pris dans la réserve du protocole.",
+    "en": "Swap fees are paid to locked HYDX holders who vote; since September 2026 they also receive USDC taken from the protocol's reserve."
+   },
+   "detention": {
+    "fr": "D'après la documentation, au lancement (500 M HYDX) : campagnes et partenaires 50 %, trésorerie 25 %, contributeurs 20 %, conseillers 3 %, liquidité 2 % ; les parts de la trésorerie et des contributeurs sont bloquées. Lu on-chain le 27/12/2026 : 101,7 M HYDX existants, dont 17,6 M dans le contrat de blocage.",
+    "en": "According to the docs, at launch (500M HYDX): campaigns and partners 50%, treasury 25%, contributors 20%, advisors 3%, liquidity 2%; the treasury and contributor shares are locked. Read on-chain on 27 Dec 2026: 101.7M HYDX in existence, of which 17.6M in the lock contract."
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Versements récents payés surtout par la réserve du protocole, pas par ses frais",
+     "en": "Recent payments mostly funded by the protocol's reserve, not by its fees"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Token lancé en septembre 2025 ; environ 100 000 USDC par semaine pris dans la réserve et versés aux votants depuis le 22/09/2026, après un vote, « jusqu'à épuisement » d'après le projet",
+     "en": "Token launched in September 2025; about 100,000 USDC a week taken from the reserve and paid to voters since 22 Sep 2026, after a vote, until the reserve is used up according to the project"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 3,15 M$ versés, dont 1,27 M$ pris dans la réserve, pour 2,70 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $3.15M paid, including $1.27M taken from the reserve, for $2.70M of revenue (DefiLlama)"
+    },
+    {
+     "fr": "Sur les 30 derniers jours de la période : 0,49 M$ versés, dont 0,47 M$ pris dans la réserve",
+     "en": "Over the last 30 days of the period: $0.49M paid, including $0.47M taken from the reserve"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat HYDX (Base)",
+      "en": "HYDX contract (Base)"
+     },
+     "valeur": "0x00000e7efa313F4E11Bfff432471eD9423AC6B30"
+    },
+    {
+     "label": {
+      "fr": "HYDX bloqués (veHYDX)",
+      "en": "Locked HYDX (veHYDX)"
+     },
+     "valeur": "0x25B2ED7149fb8A05f6eF9407d9c8F878f59cd1e1"
+    },
+    {
+     "label": {
+      "fr": "Réserve du protocole",
+      "en": "Protocol reserve"
+     },
+     "valeur": "0xfd1b334ca2b68b4ead59d5a309bab28f830b216e"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Hydrex : répartition et émissions",
+      "en": "Hydrex: allocation and emissions"
+     },
+     "url": "https://hydrex.gitbook.io/home/tokenomics/supply-emissions-and-rebases",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Hydrex : réserve du protocole",
+      "en": "Hydrex: protocol reserve"
+     },
+     "url": "https://hydrex.gitbook.io/home/pro-concepts/strategic-protocol-reserve",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Hydrex sur X : USDC de la réserve versés aux votants",
+      "en": "Hydrex on X: reserve USDC paid to voters"
+     },
+     "url": "https://x.com/HydrexFi",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/hydrex",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Hydrex",
+      "en": "DefiLlama code: Hydrex"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/hydrex/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
+  },
+  {
+   "id": "apex",
+   "gecko_id": "apex-token-2",
+   "nom": "ApeX Protocol",
+   "symbole": "APEX",
+   "secteur": "Perp DEX",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais de trading des contrats perpétuels (ApeX Omni)",
+    "en": "Trading fees on perpetual contracts (ApeX Omni)"
+   },
+   "resume": {
+    "fr": "Une part des revenus rachète des APEX, gardés à une adresse publique ; le projet annonce un blocage de 3 ans. Ils ne sont ni brûlés ni distribués.",
+    "en": "Part of revenue buys back APEX, held at a public address; the project announces a 3-year lock. They are neither burned nor distributed."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 27/12/2026 : 17,4 M APEX sur l'adresse des rachats, un multisig dont 2 signatures sur 6 suffisent pour déplacer les tokens. Le projet indique une offre totale de 500 M APEX et des parts de l'équipe et des investisseurs entièrement débloquées.",
+    "en": "Read on-chain on 27 Dec 2026: 17.4M APEX at the buyback address, a multisig where 2 signatures out of 6 are enough to move the tokens. The project states a total supply of 500M APEX and fully unlocked team and investor shares."
+   },
+   "alertes": [
+    {
+     "fr": "Montant des rachats de DefiLlama, utilisé pour le P/E, probablement surestimé : il suppose 50 % des frais, sans mesurer les achats",
+     "en": "DefiLlama's buyback amount, used for the P/E, is probably overestimated: it assumes 50% of fees and does not measure purchases"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Programme annoncé fin septembre 2025 : 12 M$ de revenus passés, plus 50 % des revenus quotidiens",
+     "en": "Program announced in late September 2025: $12M of past revenue, plus 50% of daily revenue"
+    },
+    {
+     "fr": "Rachats annoncés en 2026 : 250 000 APEX en mai, 200 000 en août, 152 000 en octobre",
+     "en": "Buybacks announced in 2026: 250,000 APEX in May, 200,000 in August, 152,000 in October"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026, DefiLlama compte 3,28 M$, soit 50 % des frais (deux jours manquants)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026, DefiLlama counts $3.28M, i.e. 50% of fees (two days missing)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat APEX (Ethereum)",
+      "en": "APEX contract (Ethereum)"
+     },
+     "valeur": "0x52A8845DF664D76C69d2EEa607CD793565aF42B8"
+    },
+    {
+     "label": {
+      "fr": "Contrat APEX (Arbitrum)",
+      "en": "APEX contract (Arbitrum)"
+     },
+     "valeur": "0x61A1ff55C5216b636a294A07D77C6F4Df10d3B56"
+    },
+    {
+     "label": {
+      "fr": "Adresse des rachats (Arbitrum)",
+      "en": "Buyback address (Arbitrum)"
+     },
+     "valeur": "0x18A45C46840CF830e43049C8fe205CA05B43527B"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "ApeX sur X : premier rachat, adresse et blocage de 3 ans",
+      "en": "ApeX on X: first buyback, address and 3-year lock"
+     },
+     "url": "https://x.com/OfficialApeXdex/status/1974521208885665874",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Metaverse Post : annonce du programme de rachat",
+      "en": "Metaverse Post: buyback program announcement"
+     },
+     "url": "https://mpost.io/apex-protocol-launches-12m-apex-buyback-program-to-reinforce-long-term-ecosystem-commitment/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "KuCoin News : offre totale, déblocages et rachats d'août 2026",
+      "en": "KuCoin News: total supply, unlocks and August 2026 buybacks"
+     },
+     "url": "https://www.kucoin.com/news/flash/apex-protocol-confirms-500m-fixed-apex-supply-no-pending-unlocks",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "arb.sh : rachats d'octobre 2026",
+      "en": "arb.sh: October 2026 buybacks"
+     },
+     "url": "https://arb.sh/exchanges/apex",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Sotwe (copie du compte X d'ApeX) : rachats de mai 2026",
+      "en": "Sotwe (copy of ApeX's X account): May 2026 buybacks"
+     },
+     "url": "https://www.sotwe.com/OfficialApeXdex",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/apex-protocol",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : ApeX Omni",
+      "en": "DefiLlama code: ApeX Omni"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/apex-omni.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-27",
+   "statut": "beta"
   }
  ]
 }

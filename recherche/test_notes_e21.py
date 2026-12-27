@@ -62,7 +62,23 @@ class TestNotesE21(unittest.TestCase):
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
         autres = [i for i, note in notes.items() if note["debut_protocole"] and i != "stonkfun"]
-        self.assertEqual(autres, [])
+        self.assertEqual(autres, ["sat-rush"])
+
+    def test_lot2_des_fiches_manquantes(self):
+        """27/12/2026 : Sat Rush (protocole de moins d'un an), Convex (part de cvxCRV retirée), Yield Basis, Hydrex, ApeX."""
+        notes = n.generer()["notes"]
+        rush = notes["sat-rush"]
+        self.assertEqual((rush["statut"], str(n.affiche(rush["score"])), rush["circulation"]["date_debut"]),
+                         ("en_verification", "23.1", "2026-09-18"))
+        self.assertEqual(rush["debut_protocole"], {"date": "2026-08-02", "premier_jour": "2026-08-02"})
+        self.assertEqual(rush["jeunesse"]["lancement"], "2026-09-10")
+        for ident, fourchette in {"convex": ["66.5", "77.6"], "yield-basis": ["24.5", "38.4"],
+                                  "hydrex": ["52.7", "58.1"]}.items():
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
+            self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
+        self.assertEqual(round(notes["convex"]["exclu_usd"]), 1820245)
+        self.assertEqual((notes["apex"]["statut"], notes["apex"]["motif"]), ("hors_notation", "revenus"))
+        self.assertEqual(notes["apex"]["garde"][0]["verrou"], "declaration")
 
     def test_debut_protocole_controle(self):
         resultats, retenus, saisie, fiches, reglages = donnees()
@@ -547,8 +563,9 @@ class TestGarde(unittest.TestCase):
 
     def test_absent_par_defaut(self):
         # Garde seulement pour les projets à rachats gardés (montant gardé sur 365 j) ; absente ailleurs.
+        # ApeX : rachats gardés, mais Hors notation faute de données, donc sans montant gardé publié.
         notes = n.generer()["notes"]
-        self.assertTrue(all(note["garde"] is None for note in notes.values() if not note["garde_usd"]))
+        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["apex"])
         self.assertIsNotNone(notes["chainlink"]["garde"])
 
     def test_recopie_tel_quel(self):

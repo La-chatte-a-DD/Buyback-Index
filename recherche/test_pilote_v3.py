@@ -295,6 +295,48 @@ class TestPiloteGeneralise(unittest.TestCase):
         regles = p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
         self.assertTrue(all(r["regle"] == "holders_revenue" for r in regles.values()))
 
+    def test_parts_exclues(self):
+        """Convex : la part des stakers de cvxCRV (autre token) est retirée du libellé « CRV Revenue »."""
+        fin = date(2026, 12, 31)
+        part = {"libelle": "CRV", "part": 10, "sur": 14.5, "raison": "autre token", "source": "https://example.org/frais"}
+        regle = {"regle": "holders_revenue", "exclusions": [], "parts_exclues": [part]}
+
+        def hr(crv=145, primes=55, somme=200):
+            mesure = mesures(400, somme, 500)["HoldersRevenue"]
+            return dict(mesure, libelles={f"{n}j": {"CRV": crv, "Primes": primes} for n in p.DUREES})
+        r = p.retenu_calcule(regle, hr(), fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_30j"], r["exclu_365j"]), (100, 100, 100))
+        self.assertEqual(r["parts_365j"], [{"indice": 0, "libelle": "CRV", "montant": 100}])
+        self.assertIn("CRV", "\n".join(p.lignes_retenu(r)))
+        sans = hr()
+        del sans["libelles"]
+        inconnu = dict(regle, parts_exclues=[dict(part, libelle="FXS")])
+        for cas, donnee, message in ((regle, sans, "absents"), (regle, hr(primes=80), "ne redonne pas"),
+                                     (inconnu, hr(), "libellé absent")):
+            r = p.retenu_calcule(cas, donnee, fin)
+            self.assertIsNone(r["retenu_365j"])
+            self.assertIsNone(r["exclu_365j"])
+            self.assertIn(message, r["erreur"])
+        liste = [("a", {}, {})]
+        p.verifier_retenus({"projets": {"a": regle}}, liste)
+        garde = [{"du": "2026-01-01", "au": None, "raison": "r", "source": "https://example.org"}]
+        for faux in (dict(regle, parts_exclues=[]), dict(regle, parts_exclues=[part, part]),
+                     dict(regle, parts_exclues=[dict(part, part=15)]), dict(regle, parts_exclues=[dict(part, part=0)]),
+                     dict(regle, parts_exclues=[dict(part, source="http://example.org")]),
+                     dict(regle, periodes_gardees=garde)):
+            with self.assertRaises(ValueError):
+                p.verifier_retenus({"projets": {"a": faux}}, liste)
+
+    def test_libelles_telecharges(self):
+        fin = date(2026, 12, 31)
+        ts = lambda j: int(datetime(j.year, j.month, j.day, tzinfo=timezone.utc).timestamp())
+        serie = [[ts(fin), {"A": 1, "B": 2}], [ts(fin - 40 * p.JOUR), {"A": 5}], [ts(fin + p.JOUR), {"A": 100}]]
+        with patch("pilote_v3.obtenir", return_value=serie):
+            r = p.libelles_llama("x", fin, [])
+        self.assertEqual((r["30j"], r["365j"]), ({"A": 1, "B": 2}, {"A": 6, "B": 2}))
+        with patch("pilote_v3.obtenir", return_value={}):
+            self.assertEqual(p.libelles_llama("x", fin, [])["365j"], {})
+
     def test_reconstitution_controlee(self):
         def lecture(**changements):
             with patch("pilote_v3.lire", return_value=dict(RECONSTITUTION, **changements)):

@@ -5870,6 +5870,675 @@
         }
       ],
       "verifie_le": "2026-12-27"
+    },
+    "sat-rush": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 23.123495800193155,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.2335341533621345,
+        "90j": 0.33286212796034387,
+        "30j": 0.3332767354331154
+      },
+      "facteur_dilution": 0.9901547789601564,
+      "revenus_usd": {
+        "365j": 609003.0,
+        "90j": 427273.0,
+        "30j": 70674.0
+      },
+      "retenu_usd": {
+        "365j": 142223.0,
+        "90j": 142223.0,
+        "30j": 23554.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": {
+        "date": "2026-08-02",
+        "premier_jour": "2026-08-02"
+      },
+      "jeunesse": {
+        "lancement": "2026-09-10",
+        "depuis": "2026-09-18",
+        "jours": 89
+      },
+      "mecanisme": {
+        "fr": "Sat Rush (jeu de minage de Bitcoin sur Solana) prélève des frais sur les mises des joueurs. Une part rachète des RUSH sur le marché et les brûle, une autre est versée en Bitcoin aux détenteurs qui stakent leurs RUSH ; le reste des revenus va au protocole. Pendant la période mesurée, DefiLlama compte pour les détenteurs un tiers des frais du protocole (71 % rachat et burn, 29 % stakers), à partir du 17/09/2026 : c'est la part réservée aux rachats, pas une mesure de chaque achat. Son code date pourtant ce partage du 10/09 ; les montants du 10 au 16/09, comptés 0, manquent donc sans doute. Le partage a changé en décembre 2026, après la période.",
+        "en": "Sat Rush (a Bitcoin mining game on Solana) takes fees on players' stakes. Part of them buys RUSH on the market and burns it, another part is paid in Bitcoin to holders who stake their RUSH; the rest of revenue goes to the protocol. During the period measured, DefiLlama counts one third of protocol fees for holders (71% buyback and burn, 29% stakers), from 17 Sep 2026: this is the share set aside for buybacks, not a measure of each purchase. Its code, however, dates this split from 10 Sep; the amounts from 10 to 16 Sep, counted as 0, are therefore probably missing. The split changed in December 2026, after the period."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2026-09-18",
+        "debut": 32403.559308210002,
+        "debut_choisi": {
+          "date": "2026-09-18",
+          "raison": {
+            "fr": "Premier chiffre utilisable de CoinGecko : market cap négative le 16/09/2026 et nulle le 17/09.",
+            "en": "First usable CoinGecko figure: negative market cap on 16 Sep 2026 and zero on 17 Sep."
+          },
+          "source": "https://www.coingecko.com/en/coins/sat-rush"
+        },
+        "date_fin": "2026-12-15",
+        "fin": 32725.751566073,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 32 404 RUSH le 18/09/2026, puis exactement 32 726 du 26/09 au 15/12/2026. Ce chiffre figé ne suit pas les créations et les burns de RUSH : l'offre totale lue on-chain le 27/12/2026 est de 39 474 RUSH.",
+          "en": "Circulating supply from CoinGecko: 32,404 RUSH on 18 Sep 2026, then exactly 32,726 from 26 Sep to 15 Dec 2026. This frozen figure does not follow RUSH creations and burns: total supply read on-chain on 27 Dec 2026 is 39,474 RUSH."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/sat-rush"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/sat-rush"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du token",
+            "en": "Token launch date"
+          },
+          "url": "https://solscan.io/tx/iKkxsHCgX55AETSC16tqWLJvuhNusaesg6vricK94tRNy6vXhLLXgkpDuJMH5gCJCkULmt59eEwVakAAcqdBzDy"
+        },
+        {
+          "label": {
+            "fr": "Début de la mesure de l'offre en circulation",
+            "en": "Start of the circulating supply measurement"
+          },
+          "url": "https://www.coingecko.com/en/coins/sat-rush"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du protocole",
+            "en": "Protocol launch date"
+          },
+          "url": "https://solscan.io/tx/2sUXsx64D5zFReV796wUhsh38TFDT7JaFcVwE79nr5wRMHu3N7YeQvYwyN7EARR2JiiH1cuqWKqNVbBKqHBcWufa"
+        },
+        {
+          "label": {
+            "fr": "Sat Rush : documentation",
+            "en": "Sat Rush: docs"
+          },
+          "url": "https://satrush.io/docs/"
+        },
+        {
+          "label": {
+            "fr": "Solscan : premier déploiement du programme (02/08/2026)",
+            "en": "Solscan: first deployment of the program (2 Aug 2026)"
+          },
+          "url": "https://solscan.io/tx/2sUXsx64D5zFReV796wUhsh38TFDT7JaFcVwE79nr5wRMHu3N7YeQvYwyN7EARR2JiiH1cuqWKqNVbBKqHBcWufa"
+        },
+        {
+          "label": {
+            "fr": "Solscan : contrat RUSH (offre, droit de création)",
+            "en": "Solscan: RUSH contract (supply, mint authority)"
+          },
+          "url": "https://solscan.io/token/SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Sat Rush",
+            "en": "DefiLlama code: Sat Rush"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/satrush/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "convex": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        66.53744066534878,
+        77.61187038787253
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.7761187038787253,
+        "90j": 0.7313450222634519,
+        "30j": 0.7329318220561645
+      },
+      "facteur_dilution": 0.9710189398417776,
+      "revenus_usd": {
+        "365j": 10406639.0,
+        "90j": 1906604.0,
+        "30j": 372598.0
+      },
+      "retenu_usd": {
+        "365j": 8076787.172413793,
+        "90j": 1394385.3448275863,
+        "30j": 273088.9310344828
+      },
+      "exclu_usd": 1820244.8275862068,
+      "garde_usd": null,
+      "raison_exclusion": {
+        "fr": "Part versée aux stakers de cvxCRV, un autre token que CVX : 10/14,5 des 2,64 M$ de CRV que DefiLlama compte pour les stakers de cvxCRV et de CVX ensemble, soit 1,82 M$ sur 365 jours. Calcul fait avec le partage des frais actuel. Elle reste comptée dans les revenus du protocole.",
+        "en": "Share paid to stakers of cvxCRV, a different token from CVX: 10/14.5 of the $2.64M of CRV that DefiLlama counts for cvxCRV and CVX stakers together, i.e. $1.82M over 365 days. Calculated with the current fee split. It remains counted in protocol revenue."
+      },
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Convex prélève 17 % des CRV gagnés par ses déposants : 10 % pour les stakers de cvxCRV, 4,5 % pour ceux de CVX, 2 % pour la trésorerie et 0,5 % pour celui qui lance la récolte (lu dans le contrat le 27/12/2026). Les détenteurs de CVX bloqués (vlCVX) touchent aussi des incitations de vote payées par des tiers via Votium : 7,26 M$ sur la période, soit la plus grande partie du montant. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, moins la part des stakers de cvxCRV.",
+        "en": "Convex takes 17% of the CRV earned by its depositors: 10% for cvxCRV stakers, 4.5% for CVX stakers, 2% for the treasury and 0.5% for whoever triggers the harvest (read from the contract on 27 Dec 2026). Holders of locked CVX (vlCVX) also receive vote incentives paid by third parties through Votium: $7.26M over the period, the largest part of the amount. There is no buyback or burn. Counted: DefiLlama's Holders Revenue, minus the share of cvxCRV stakers."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 90493642.54820384,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 93194518.49512771,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 90,5 M → 93,2 M CVX, avec plusieurs allers-retours vers environ 100 M, soit toute l'offre existante. Nous n'avons pas trouvé de source officielle qui explique ces changements.",
+          "en": "Circulating supply from CoinGecko: 90.5M → 93.2M CVX, with several round trips to about 100M, which is the whole existing supply. We found no official source that explains these changes."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-01"
+            ],
+            "variation": -9498819.20682028,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-02-10",
+              "2026-02-11"
+            ],
+            "variation": 345.8707724362612,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour d'un jour vers environ 100 M CVX.",
+              "en": "One-day round trip to about 100M CVX."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-12",
+              "2026-03-13"
+            ],
+            "variation": 100408.78815741837,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour d'un jour vers environ 100 M CVX.",
+              "en": "One-day round trip to about 100M CVX."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-31"
+            ],
+            "variation": -2787173.3511888385,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-04-22",
+              "2026-04-23"
+            ],
+            "variation": -74809.17178554833,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour d'un jour.",
+              "en": "One-day round trip."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-05-26"
+            ],
+            "variation": 9524568.247294143,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-27",
+              "2026-06-30"
+            ],
+            "variation": 123051.5525149256,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour vers l'offre totale.",
+              "en": "Round trip to the total supply."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-07-10",
+              "2026-08-13"
+            ],
+            "variation": 1571714.1424193978,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour vers l'offre totale ; la circulation revient 1,57 M CVX plus haut qu'avant.",
+              "en": "Round trip to the total supply; circulating supply comes back 1.57M CVX higher than before."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 81874429.89396939,
+          "fin_sans_baisses": 105555320.22492237,
+          "score_sans_hausses": 77.61187038787253,
+          "score_sans_baisses": 66.53744066534878
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/convex-finance"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/convex-finance"
+        },
+        {
+          "label": {
+            "fr": "Convex : partage des frais",
+            "en": "Convex: fee split"
+          },
+          "url": "https://docs.convexfinance.com/convexfinance/faq/fees"
+        },
+        {
+          "label": {
+            "fr": "Etherscan : contrat qui partage les frais (Booster)",
+            "en": "Etherscan: contract that splits the fees (Booster)"
+          },
+          "url": "https://etherscan.io/address/0xF403C135812408BFbE8713b5A23a04b3D48AAE31"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Convex",
+            "en": "DefiLlama code: Convex"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/convex.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "yield-basis": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        24.50280212877092,
+        38.425638222934055
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9703818934251829,
+        "90j": 0.8500043682746771,
+        "30j": 0.8500059435685186
+      },
+      "facteur_dilution": 0.2773882545521966,
+      "revenus_usd": {
+        "365j": 3025818.0,
+        "90j": 549416.0,
+        "30j": 370148.0
+      },
+      "retenu_usd": {
+        "365j": 2936199.0,
+        "90j": 467006.0,
+        "30j": 314628.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Yield Basis (pools à levier sur Bitcoin et ETH) garde une part des frais d'échange, plus grande quand davantage de dépôts sont stakés. Cette part est versée aux détenteurs de YB bloqués (veYB), chaque versement étant étalé sur 4 semaines. Depuis juillet 2026, une fraction (15 % à l'activation) va à une réserve du protocole et ne compte pas. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, soit les montants envoyés au contrat de distribution. D'après la documentation, des frais des anciens marchés Bitcoin ont ensuite été repris de ce contrat, par un vote, pour alimenter la réserve ; le montant n'est pas indiqué et n'est pas déduit ici.",
+        "en": "Yield Basis (leveraged pools on Bitcoin and ETH) keeps a share of swap fees, larger when more deposits are staked. This share is paid to locked YB holders (veYB), each payment being spread over 4 weeks. Since July 2026, a fraction (15% at activation) goes to a protocol reserve and does not count. There is no buyback or burn. Counted: DefiLlama's Holders Revenue, i.e. the amounts sent to the distribution contract. According to the docs, fees from the old Bitcoin markets were later taken back from this contract, by a vote, to fund the reserve; the amount is not stated and is not deducted here."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 87907139.54315682,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 316910100.195375,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 87,9 M → 316,9 M YB. Elle reste à 87,91 M jusqu'au 03/05/2026, puis gagne 94,9 M en un jour. Des déblocages officiels ont bien lieu (équipe, investisseurs, réserve de l'écosystème), mais aucun ne correspond à cette date ni à ce montant ; les deux baisses n'ont pas d'explication officielle trouvée non plus.",
+          "en": "Circulating supply from CoinGecko: 87.9M → 316.9M YB. It stays at 87.91M until 3 May 2026, then gains 94.9M in one day. Official unlocks do take place (team, investors, ecosystem reserve), but none matches this date or this amount; we found no official explanation for the two drops either."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-05-04"
+            ],
+            "variation": 94913796.52808154,
+            "explique": false,
+            "texte": {
+              "fr": "CoinGecko rattrape sans doute en une fois des déblocages déjà commencés, mais nous n'avons pas pu retrouver le montant.",
+              "en": "CoinGecko is probably catching up at once on unlocks that had already started, but we could not reproduce the amount."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-08-22"
+            ],
+            "variation": -10124650.02684787,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-09-14"
+            ],
+            "variation": -21102969.158524394,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 221996303.6672935,
+          "fin_sans_baisses": 348137719.3807473,
+          "score_sans_hausses": 38.425638222934055,
+          "score_sans_baisses": 24.50280212877092
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/yield-basis"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/yield-basis"
+        },
+        {
+          "label": {
+            "fr": "Yield Basis : veYB et partage des frais",
+            "en": "Yield Basis: veYB and fee split"
+          },
+          "url": "https://docs.yieldbasis.com/user/governance/veyb-and-governance"
+        },
+        {
+          "label": {
+            "fr": "Yield Basis : réserve et frais des anciens marchés",
+            "en": "Yield Basis: reserve and fees of the old markets"
+          },
+          "url": "https://docs.yieldbasis.com/user/protocol/net-pressure-and-pid"
+        },
+        {
+          "label": {
+            "fr": "Yield Basis : répartition et déblocages",
+            "en": "Yield Basis: allocation and unlocks"
+          },
+          "url": "https://docs.yieldbasis.com/user/governance/tokenomics"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Yield Basis",
+            "en": "DefiLlama code: Yield Basis"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/yield-basis/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "hydrex": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        52.689829038341664,
+        58.073677191476534
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 1.1668837028511916,
+        "90j": 7.710860729818258,
+        "30j": 19.092711097237398
+      },
+      "facteur_dilution": 0.5807367719147654,
+      "revenus_usd": {
+        "365j": 2696171.0,
+        "90j": 182566.0,
+        "30j": 25628.0
+      },
+      "retenu_usd": {
+        "365j": 3146118.0,
+        "90j": 1407741.0,
+        "30j": 489308.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Hydrex (DEX sur Base) verse ses frais d'échange aux détenteurs de HYDX bloqués qui votent (1,35 M$ sur la période), auxquels s'ajoutent des incitations de vote payées par des tiers (0,53 M$). Depuis le 22/09/2026, environ 100 000 USDC par semaine sont aussi pris dans la réserve du protocole et versés aux votants (1,27 M$ sur la période). Cette réserve vient des USDC payés pour convertir des oHYDX en HYDX : 0,82 M$ pendant la période, le reste avant. Le total versé (3,15 M$) dépasse donc les revenus de la période (2,70 M$) ; le taux est plafonné à 100 %. Il n'y a pas de rachat compté.",
+        "en": "Hydrex (a DEX on Base) pays its swap fees to locked HYDX holders who vote ($1.35M over the period), plus vote incentives paid by third parties ($0.53M). Since 22 Sep 2026, about 100,000 USDC a week is also taken from the protocol's reserve and paid to voters ($1.27M over the period). This reserve comes from USDC paid to convert oHYDX into HYDX: $0.82M during the period, the rest before. The total paid ($3.15M) therefore exceeds the revenue of the period ($2.70M); the rate is capped at 100%. No buyback is counted."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 27126294.578939553,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 46710137.6919884,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 27,1 M → 46,7 M HYDX, avec une baisse de 4,8 M en un jour le 21/01/2026. Nous n'avons pas trouvé de source officielle qui l'explique, et le nœud public de Base ne permet pas de relire cette date.",
+          "en": "Circulating supply from CoinGecko: 27.1M → 46.7M HYDX, with a 4.8M drop in one day on 21 Jan 2026. We found no official source that explains it, and the public Base node does not allow this date to be read."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-21"
+            ],
+            "variation": -4772843.129984133,
+            "explique": false,
+            "texte": null,
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 46710137.6919884,
+          "fin_sans_baisses": 51482980.821972534,
+          "score_sans_hausses": 58.073677191476534,
+          "score_sans_baisses": 52.689829038341664
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/hydrex"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/hydrex"
+        },
+        {
+          "label": {
+            "fr": "Hydrex sur X : USDC de la réserve versés aux votants",
+            "en": "Hydrex on X: reserve USDC paid to voters"
+          },
+          "url": "https://x.com/HydrexFi"
+        },
+        {
+          "label": {
+            "fr": "DefiLlama : versements pris dans la réserve (dates et montants)",
+            "en": "DefiLlama: payments taken from the reserve (dates and amounts)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/pull/11134"
+        },
+        {
+          "label": {
+            "fr": "Hydrex : réserve du protocole",
+            "en": "Hydrex: protocol reserve"
+          },
+          "url": "https://hydrex.gitbook.io/home/pro-concepts/strategic-protocol-reserve"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Hydrex",
+            "en": "DefiLlama code: Hydrex"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/hydrex/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
+    },
+    "apex": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "DefiLlama n'a aucune donnée pour ApeX les 21 et 22/08/2026 : les revenus sur 365 jours sont incomplets. Avec des données complètes, le projet serait affiché « Rachats gardés », sans note, car les APEX rachetés sont gardés.",
+        "en": "DefiLlama has no data for ApeX on 21 and 22 Aug 2026: revenue over 365 days is incomplete. With complete data, the project would be shown as “Buybacks held”, without a score, because the APEX bought back is held."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "ApeX (contrats perpétuels) rachète des APEX avec une part de ses revenus et les envoie à une adresse publique, le « Gorilla Bid Fund », avec un blocage annoncé de 3 ans. Ils ne sont ni brûlés ni distribués. DefiLlama ne mesure pas ces achats : il compte 50 % des frais, soit 3,28 M$ sur la période. Les rachats annoncés sont plus petits : 200 000 APEX en août 2026, soit au plus 58 000 $ au cours le plus haut du mois, contre 196 000 $ chez DefiLlama ; 152 000 APEX en octobre, soit au plus 44 000 $, contre 149 000 $.",
+        "en": "ApeX (perpetual contracts) buys back APEX with part of its revenue and sends it to a public address, the “Gorilla Bid Fund”, with an announced 3-year lock. The tokens are neither burned nor distributed. DefiLlama does not measure these purchases: it counts 50% of fees, i.e. $3.28M over the period. The announced buybacks are smaller: 200,000 APEX in August 2026, at most $58,000 at the month's highest price, versus $196,000 at DefiLlama; 152,000 APEX in October, at most $44,000, versus $149,000."
+      },
+      "garde": [
+        {
+          "adresse": "0x18A45C46840CF830e43049C8fe205CA05B43527B",
+          "chaine": "Arbitrum",
+          "lien": "https://arbiscan.io/address/0x18A45C46840CF830e43049C8fe205CA05B43527B",
+          "contrat": {
+            "fr": "Multisig Safe (version 1.4.1) publié par ApeX comme adresse des rachats ; il détenait 17 438 698 APEX le 27/12/2026.",
+            "en": "Safe multisig (version 1.4.1) published by ApeX as the buyback address; it held 17,438,698 APEX on 27 Dec 2026."
+          },
+          "qui_peut_retirer": {
+            "fr": "Un seul signataire, qui est lui-même un multisig Safe (0xd6709cc6bdfb43e31e5d959ee1b0775923672694) : 2 signatures sur 6 suffisent (lu dans les contrats). Identités des signataires non publiées dans les sources consultées.",
+            "en": "A single signer, itself a Safe multisig (0xd6709cc6bdfb43e31e5d959ee1b0775923672694): 2 signatures out of 6 are enough (read from the contracts). Signer identities not published in the sources consulted."
+          },
+          "delai": {
+            "fr": "Le projet annonce un blocage de 3 ans ; aucun délai, module ni garde-fou n'est inscrit dans les deux multisigs.",
+            "en": "The project announces a 3-year lock; no delay, module or guard is recorded in the two multisigs."
+          },
+          "contournement": null,
+          "verrou": "declaration",
+          "verifie_le": "2026-12-27",
+          "sources": [
+            {
+              "label": {
+                "fr": "ApeX sur X : adresse des rachats et blocage de 3 ans",
+                "en": "ApeX on X: buyback address and 3-year lock"
+              },
+              "url": "https://x.com/OfficialApeXdex/status/1974521208885665874"
+            },
+            {
+              "label": {
+                "fr": "Arbiscan : adresse des rachats",
+                "en": "Arbiscan: buyback address"
+              },
+              "url": "https://arbiscan.io/address/0x18A45C46840CF830e43049C8fe205CA05B43527B"
+            }
+          ]
+        }
+      ],
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/apex-protocol"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/apex-token-2"
+        },
+        {
+          "label": {
+            "fr": "ApeX sur X : premier rachat",
+            "en": "ApeX on X: first buyback"
+          },
+          "url": "https://x.com/OfficialApeXdex/status/1974521208885665874"
+        },
+        {
+          "label": {
+            "fr": "KuCoin News : rachats d'août 2026",
+            "en": "KuCoin News: August 2026 buybacks"
+          },
+          "url": "https://www.kucoin.com/news/flash/apex-protocol-confirms-500m-fixed-apex-supply-no-pending-unlocks"
+        },
+        {
+          "label": {
+            "fr": "arb.sh : rachats d'octobre 2026",
+            "en": "arb.sh: October 2026 buybacks"
+          },
+          "url": "https://arb.sh/exchanges/apex"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : ApeX Omni",
+            "en": "DefiLlama code: ApeX Omni"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/apex-omni.ts"
+        }
+      ],
+      "verifie_le": "2026-12-27"
     }
   }
 }

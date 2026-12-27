@@ -75,6 +75,9 @@ REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
 EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
 PERIODE_GARDEE = {"du", "au", "raison", "source"}  # rachats gardés (ni brûlés ni distribués) pendant une période
+# Part d'un libellé DefiLlama versée aux détenteurs d'un autre token (ex. Convex : stakers de cvxCRV).
+PART_EXCLUE = {"libelle", "part", "sur", "raison", "source"}
+ECART_LIBELLES = 1e-3  # écart relatif permis entre la somme des libellés et le Holders Revenue (arrondis au dollar)
 # Donnée incomplète chez DefiLlama, montrée par une source (ex. rachats non comptés avant une date) :
 # notes_e21.py met alors le projet « Hors notation » avec ce motif, même si aucun jour ne manque.
 DONNEES_INCOMPLETES = {"donnee", "raison", "source"}
@@ -151,6 +154,17 @@ def donnees_incompletes_valides(v):
     ne compte qu'en partie, d'après la source (ex. SUN : burns non comptés avant mai 2026)."""
     return (isinstance(v, dict) and set(v) == DONNEES_INCOMPLETES and v["donnee"] in DONNEES_DECLARABLES
             and isinstance(v["raison"], str) and v["raison"].strip() != "" and lien_https(v["source"]))
+
+
+def parts_valides(parts):
+    """parts_exclues = [{libelle, part, sur, raison, source}] : la fraction part ÷ sur du montant que
+    DefiLlama range sous ce libellé est retirée (ex. 10 sur 14,5). Un libellé une seule fois."""
+    return (isinstance(parts, list) and len(parts) > 0
+            and all(isinstance(e, dict) and set(e) == PART_EXCLUE
+                    and all(isinstance(e[c], str) and e[c].strip() for c in ("libelle", "raison"))
+                    and nombre(e["part"]) and nombre(e["sur"]) and 0 < e["part"] <= e["sur"]
+                    and lien_https(e["source"]) for e in parts)
+            and len({e["libelle"] for e in parts}) == len(parts))
 
 
 def periodes_valides(periodes):
@@ -247,6 +261,24 @@ def serie(points, unite=1):
     jour sans donnée."""
     return {datetime.fromtimestamp(ts / unite, timezone.utc).date(): v
             for ts, v in points if fini(v)}
+
+
+def libelles_llama(slug, fin, anomalies):
+    """Holders Revenue de DefiLlama par libellé (« CRV Revenue », « Bribes Revenue »…) sur 365, 90 et 30 jours :
+    {"url", "365j": {libellé: somme}, ...}."""
+    url = f"https://api.llama.fi/v2/chart/fees/protocol/{slug}/label-breakdown?dataType=dailyHoldersRevenue"
+    jours = [(datetime.fromtimestamp(ts, timezone.utc).date(), montants)
+             for ts, montants in obtenir(url, f"{slug} / libellés", anomalies) or []]
+    resultat = {"url": url}
+    for n in DUREES:
+        valeurs = {}
+        for jour, montants in jours:
+            if fin - (n - 1) * JOUR <= jour <= fin:
+                for libelle, v in montants.items():
+                    if fini(v):
+                        valeurs.setdefault(libelle, []).append(v)
+        resultat[f"{n}j"] = {libelle: math.fsum(v) for libelle, v in sorted(valeurs.items())}
+    return resultat
 
 
 def llama(slug, fin, anomalies, par_jour=False):
@@ -475,7 +507,8 @@ def verifier_retenus(retenus, liste):
     chiffrer), dans_holders_revenue (vrai ou faux), raison}] et, si le programme a commencé pendant la
     période, debut_programme {date, source} (aucune exclusion comptée dans le Holders Revenue avant
     cette date), et si des rachats comptés par DefiLlama sont gardés (ni brûlés ni distribués),
-    periodes_gardees [{du, au (ou null), raison, source}] ; ou regle = manuel avec date_fin et
+    periodes_gardees [{du, au (ou null), raison, source}] ; si une part d'un libellé de DefiLlama revient
+    aux détenteurs d'un autre token, parts_exclues [{libelle, part, sur, raison, source}] ; ou regle = manuel avec date_fin et
     retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Pour les deux règles, si une source
     montre que DefiLlama ne compte qu'une partie des revenus ou des montants reversés :
     donnees_incompletes {donnee (revenus ou montants_reverses), raison, source}. Champs libres : statut,
@@ -496,7 +529,7 @@ def verifier_retenus(retenus, liste):
             if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
                 raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
         else:
-            permis = {"regle", "exclusions", "debut_programme", "periodes_gardees", "donnees_incompletes", "statut", "sources"}
+            permis = {"regle", "exclusions", "debut_programme", "periodes_gardees", "parts_exclues", "donnees_incompletes", "statut", "sources"}
             exclusions = r.get("exclusions")
             if not isinstance(exclusions, list) or not all(
                     isinstance(e, dict) and set(e) == EXCLUSION and date_valide(e["date"])
@@ -506,6 +539,9 @@ def verifier_retenus(retenus, liste):
             if "periodes_gardees" in r and not periodes_valides(r["periodes_gardees"]):
                 raise ValueError(f"{ou} : periodes_gardees = liste non vide de {{du, au (date ou null), raison, "
                                  "source (lien https)}}, dans l'ordre des dates et sans chevauchement, attendue")
+            if "parts_exclues" in r and (not parts_valides(r["parts_exclues"]) or "periodes_gardees" in r):
+                raise ValueError(f"{ou} : parts_exclues = liste non vide de {{libelle, part, sur (0 < part ≤ sur), raison, "
+                                 "source (lien https)}, un libellé une seule fois, sans periodes_gardees, attendue")
             doubles = [e["date"] for e in exclusions if e["dans_holders_revenue"] and any(
                 g["du"] <= e["date"] and (g["au"] is None or e["date"] <= g["au"]) for g in r.get("periodes_gardees", []))]
             if doubles:
@@ -571,6 +607,9 @@ def retenu_calcule(regle, hr, fin):
       (periodes_gardees) : le Holders Revenue des jours de chaque période gardée est aussi retiré et
       compté dans le montant exclu ; il faut pour cela le Holders Revenue jour par jour (par_jour),
       téléchargé seulement pour les fiches qui ont des périodes gardées ;
+      Part versée aux détenteurs d'un autre token (parts_exclues) : une fraction du montant de chaque
+      libellé DefiLlama indiqué est aussi retirée, sur chaque période (libelles, téléchargés seulement
+      pour ces fiches) ;
     - manuel : montants écrits à la main, valables seulement pour la fenêtre qui finit à date_fin.
     Sans règle, le montant reste vide (« à compléter »). Si le calcul est impossible, le montant reste
     vide et la raison est notée : « manque » pour une donnée manquante (Holders Revenue incomplet),
@@ -614,6 +653,11 @@ def retenu_calcule(regle, hr, fin):
         resultat["periodes_365j"] = gardes["365j"]
         if resultat["exclu_365j"] is not None:  # sinon : exclusion datée non chiffrée, ou somme qui déborde (déjà notée)
             resultat["exclu_365j"] = float(resultat["exclu_365j"] + math.fsum(g["montant"] for g in gardes["365j"]))
+    parts = parts_exclues(regle, hr, erreurs)
+    if regle.get("parts_exclues"):
+        resultat["parts_365j"] = parts["365j"] if parts else []
+        resultat["exclu_365j"] = (None if parts is None or resultat["exclu_365j"] is None
+                                  else float(resultat["exclu_365j"] + math.fsum(x["montant"] for x in parts["365j"])))
     for n in DUREES:
         periode = hr[f"{n}j"]
         retire = total([e for e in dans(n) if e["dans_holders_revenue"]])
@@ -621,6 +665,10 @@ def retenu_calcule(regle, hr, fin):
             if gardes is None:
                 continue
             retire = None if retire is None else retire + math.fsum(g["montant"] for g in gardes[f"{n}j"])
+        if regle.get("parts_exclues"):
+            if parts is None:
+                continue
+            retire = None if retire is None else retire + math.fsum(x["montant"] for x in parts[f"{n}j"])
         if not periode_complete(periode, n, fin, lance, erreurs, manques):
             continue
         if retire is None:
@@ -665,12 +713,40 @@ def periodes_gardees(regle, hr, fin, erreurs):
     return resultat
 
 
+def parts_exclues(regle, hr, erreurs):
+    """Montants versés aux détenteurs d'un autre token, par période : {"365j": [{indice, libelle, montant}], ...}.
+    None sans parts_exclues, ou si les libellés manquent, si leur somme ne redonne pas le Holders Revenue
+    de la période ou si un libellé attendu est absent sur 365 jours (erreur)."""
+    parts = regle.get("parts_exclues")
+    if not parts:
+        return None
+    libelles = hr.get("libelles")
+    if not isinstance(libelles, dict):
+        erreurs.append("parts exclues : montants par libellé absents (données téléchargées avant que la fiche ait "
+                       "des parts exclues) : relancer python recherche/pilote_v3.py")
+        return None
+    resultat = {}
+    for n in DUREES:
+        montants, somme = libelles[f"{n}j"], hr[f"{n}j"]["somme"] or 0
+        if abs(math.fsum(montants.values()) - somme) > max(1, abs(somme)) * ECART_LIBELLES:
+            erreurs.append(f"parts exclues : la somme des libellés ne redonne pas le Holders Revenue sur {n} j")
+            return None
+        absents = [e["libelle"] for e in parts if n == 365 and e["libelle"] not in montants]
+        if absents:
+            erreurs.append(f"parts exclues : libellé absent chez DefiLlama ({', '.join(absents)})")
+            return None
+        resultat[f"{n}j"] = [{"indice": i, "libelle": e["libelle"],
+                              "montant": float(montants.get(e["libelle"], 0) * e["part"] / e["sur"])}
+                             for i, e in enumerate(parts)]
+    return resultat
+
+
 def slugs(reglage):
     """Slugs DefiLlama à télécharger : le slug principal d'abord, puis ceux de comparaison."""
     return [reglage["defillama"], *reglage.get("comparaison", [])] if reglage["defillama"] else []
 
 
-def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None):
+def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None, par_libelle=frozenset()):
     """Données DefiLlama et CoinGecko de chaque fiche (environ 20 minutes pour 38 fiches, surtout à
     cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche, ou une valeur non
     finie restée dans ses données, ne fait pas perdre les autres : l'erreur est notée et la fiche
@@ -682,6 +758,8 @@ def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None):
             mesures = {slug: (llama(slug, fin, anomalies, par_jour=True) if ident in journaliers and rang_slug == 0
                               else llama(slug, fin, anomalies))
                        for rang_slug, slug in enumerate(slugs(reglage))}
+            if ident in par_libelle:
+                mesures[reglage["defillama"]]["HoldersRevenue"]["libelles"] = libelles_llama(reglage["defillama"], fin, anomalies)
             if rang:
                 time.sleep(6)
             choisi = reglage.get("debut_circulation")
@@ -938,6 +1016,12 @@ def lignes_retenu(retenu):
                 montant = f"{afficher(vu['montant'])} $ du {vu['du']} au {vu['au']}" if vu else "hors des 365 j"
                 lignes.append(f"- du {g['du']} au {g['au'] or 'fin de la fenêtre'} — {montant} : {g['raison']} · "
                               f"source : {g['source']}")
+        if regle.get("parts_exclues"):
+            lignes.extend(["", "Part versée aux détenteurs d'un autre token (retirée du Holders Revenue) :"])
+            montants = {x["indice"]: x["montant"] for x in retenu.get("parts_365j", [])}
+            for indice, e in enumerate(regle["parts_exclues"]):
+                lignes.append(f"- {afficher(e['part'])} sur {afficher(e['sur'])} de « {e['libelle']} » — "
+                              f"{afficher(montants.get(indice))} $ sur 365 j : {e['raison']} · source : {e['source']}")
     incompletes = (regle or {}).get("donnees_incompletes")
     if incompletes:
         lignes.extend(["", f"Donnée déclarée incomplète ({incompletes['donnee']}, projet hors notation) — "
@@ -1090,7 +1174,8 @@ def main(arguments):
             return 1
         fin, anomalies = date.fromisoformat(ancien["date_fin"]), []
         journaliers = frozenset(i for i, r in retenus.items() if r.get("periodes_gardees"))
-        donnees = telecharger([l for l in liste if l[0] in voulus], fin, anomalies, journaliers, lire_points())
+        par_libelle = frozenset(i for i, r in retenus.items() if r.get("parts_exclues"))
+        donnees = telecharger([l for l in liste if l[0] in voulus], fin, anomalies, journaliers, lire_points(), par_libelle)
         if set(donnees) != set(voulus):
             print("Téléchargement incomplet : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
             return 1
@@ -1106,7 +1191,8 @@ def main(arguments):
         fin = instant.date() - JOUR
         anomalies = []
         journaliers = frozenset(i for i, r in retenus.items() if r.get("periodes_gardees"))
-        donnees = telecharger(liste, fin, anomalies, journaliers, lire_points())
+        par_libelle = frozenset(i for i, r in retenus.items() if r.get("parts_exclues"))
+        donnees = telecharger(liste, fin, anomalies, journaliers, lire_points(), par_libelle)
         if not donnees:  # réseau coupé par exemple : on ne remplace pas les résultats déjà enregistrés
             print("Aucune fiche téléchargée : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
             return 1
