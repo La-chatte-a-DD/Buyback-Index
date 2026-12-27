@@ -254,6 +254,7 @@ body:has(#fiche[open]){overflow:hidden}
     <h3 data-text="badgesTitle"></h3>
     <p data-text="badgesRule"></p>
     <p data-text="badgeHeldRule"></p>
+    <p data-text="badgePartlyRule"></p>
     <p data-text="badgeUnverifiedRule"></p>
     <h3 data-text="mechanism"></h3>
     <p data-text="mechanisms"></p>
@@ -320,9 +321,10 @@ const translations = {
     scoreCount:(done,total)=>done+" of "+total+" projects have a profile. The others show “Profile coming soon”; they are processed from the largest 30-day Holders Revenue to the smallest.",
     pendingRule:"“Profile coming soon”: the token meets the entry rule but we have not yet established its score. Profiles are processed from the largest 30-day Holders Revenue to the smallest.",
     badgesTitle:"Badges in the P/E tab",
-    badgesNote:"“Buybacks held”: all buybacks counted over 365 days were kept, not burned or distributed; if only part is held, the profile says so. “Not verified”: figures not yet checked by us. Badges do not change the ranking.",
-    badgesRule:"The P/E ranking follows the figures only: badges give information and never change a rank. A token without a badge has a profile checked with sources; missing data and partly held buybacks are described there. The P/E covers 30 days and the badge 365 days: a project without a badge may therefore have held its recent buybacks.",
+    badgesNote:"“Buybacks held”: all buybacks counted over 365 days were kept, not burned or distributed. “Buybacks partly held”: only some of them were. “Not verified”: figures not yet checked by us. Badges do not change the ranking.",
+    badgesRule:"The P/E ranking follows the figures only: badges give information and never change a rank. A token without a badge has a profile checked with sources; missing data and any excluded amount are described there.",
     badgeHeldRule:"“Buybacks held”: project we checked whose buybacks counted by DefiLlama over 365 days are all kept (in a reserve, a treasury or a wallet) instead of being burned or distributed. Its P/E is calculated like the others, with these buybacks. The profile shows the amount held and who can withdraw it.",
+    badgePartlyRule:"“Buybacks partly held”: project we checked where part of the value counted over 365 days was burned, distributed or locked for good, while another part of the buybacks is kept. The P/E covers 30 days and the badge 365 days: the 30-day buybacks may be held entirely, in part or not at all. The profile gives the amounts.",
     badgeUnverifiedRule:"“Not verified”: token without a profile yet. Its figures come directly from DefiLlama and CoinGecko; we have not yet checked them against official sources and on-chain data. This badge says nothing about the project itself.",
     notVerified:"Not verified",
     sectorNote:"Projects grouped by sector and ranked by score within each sector.",
@@ -362,7 +364,7 @@ const translations = {
     multichain:"This token circulates on multiple blockchains. The supply read here covers a single chain and does not prove a burn.",
     copy:"Copy", copied:"Address copied.", copyError:"Copy unavailable.", none:"None", missing:"—",
     underReview:"Under review", rangeLabel:range=>"Range: "+range,
-    heldBuybacks:"Buybacks held", heldAmount:amount=>amount+" held over 365 days",
+    heldBuybacks:"Buybacks held", partlyHeld:"Buybacks partly held", heldAmount:amount=>amount+" held over 365 days",
     rate90:"90-day rate", rate30:"30-day rate", dilution:"Dilution",
     supplySources:{outil:"Our measurement",api_officielle:"Official API",coingecko:"CoinGecko"},
     badgesError:"Verification badges are unavailable.",
@@ -374,7 +376,7 @@ const translations = {
     e21Burn:"Burn: tokens sent to an address with no private key and no withdrawal function count as burned. A buyback held and burned later counts on its purchase date.",
     e21SupplyRule:"Circulating supply: our own measurement (supply read on-chain minus a public list of excluded addresses), or the project's official API when it publishes its excluded addresses. CoinGecko is only used as a check. When our reconstruction gives a range, the score uses its least favourable bound if it changes the score at the first decimal.",
     e21Review:"“Under review”: score calculated with CoinGecko's circulating supply until our own measurement is ready. The project is ranked.",
-    e21Held:"“Buybacks held”: when nothing is counted over 365 days because the period's buybacks are kept (in a reserve, a treasury or a wallet) instead of being burned or distributed, the project shows this status instead of a score of 0. It is listed without a rank, below the scored projects and apart from “Not scored” (which means missing data). The profile shows the amount bought back and held over 365 days, and who can withdraw it. A project that holds only part of its buybacks keeps its score. Tokens burned later count on their purchase date, and the project then returns to the ranking.",
+    e21Held:"“Buybacks held”: when nothing is counted over 365 days because the period's buybacks are kept (in a reserve, a treasury or a wallet) instead of being burned or distributed, the project shows this status instead of a score of 0. It is listed without a rank, below the scored projects and apart from “Not scored” (which means missing data). The profile shows the amount bought back and held over 365 days, and who can withdraw it. A project that holds only part of its buybacks is still scored under the usual rules. Tokens burned later count on their purchase date, and the project then returns to the ranking.",
     e21Unscored:"“Not scored”: the project is shown without a rank when a piece of data needed for the score is missing (protocol revenue, amounts returned or circulating supply; the reason is given in the profile; revenue or amounts returned also count as missing when a cited source shows that DefiLlama counts only part of them, for example buybacks not counted before a given date), or when the score depends on unexplained jumps in circulating supply. In that second case, we calculate the score without the unexplained rises, then without the unexplained drops; if the two differ (to a tenth of a point), we show the range, until a sourced explanation is found.",
     e21Young:"Tokens less than a year old: the share of revenue is still measured over 365 days; dilution is measured from the token's first day, provided its launch date is confirmed by an official source. The “Less than a year” badge shows it. If the first circulating supply figures are corrected afterwards (for example by CoinGecko a few days after launch), dilution is measured from the first reliable figure; the profile gives that date, the reason and the source.",
     e21Start:"Program started during the period: amounts returned count as 0 before it began, if the start date is confirmed by an official source and matches the first day of DefiLlama's data, or if DefiLlama shows 0 every day before that date. A day without data after DefiLlama's first day makes the project “Not scored”.",
@@ -422,9 +424,10 @@ const translations = {
     scoreCount:(done,total)=>done+" projets sur "+total+" ont une fiche. Les autres affichent « Fiche à venir » ; ils sont traités du plus gros Holders Revenue sur 30 jours au plus petit.",
     pendingRule:"« Fiche à venir » : le token remplit la règle d'entrée, mais son score n'est pas encore établi. Les fiches sont traitées du plus gros Holders Revenue sur 30 jours au plus petit.",
     badgesTitle:"Les badges de l'onglet P/E",
-    badgesNote:"« Rachats gardés » : tous les rachats comptés sur 365 jours sont conservés, ni brûlés ni distribués ; si une partie seulement est gardée, la fiche l'indique. « Non vérifié » : chiffres que nous n'avons pas encore contrôlés. Les badges ne changent pas le classement.",
-    badgesRule:"Le classement P/E suit uniquement les chiffres : les badges informent et ne changent jamais un rang. Un token sans badge a une fiche vérifiée avec ses sources ; une donnée manquante ou des rachats gardés en partie y sont indiqués. Le P/E porte sur 30 jours et le badge sur 365 jours : un projet sans badge peut donc avoir gardé ses rachats récents.",
+    badgesNote:"« Rachats gardés » : tous les rachats comptés sur 365 jours sont conservés, ni brûlés ni distribués. « Rachats gardés en partie » : une partie seulement. « Non vérifié » : chiffres que nous n'avons pas encore contrôlés. Les badges ne changent pas le classement.",
+    badgesRule:"Le classement P/E suit uniquement les chiffres : les badges informent et ne changent jamais un rang. Un token sans badge a une fiche vérifiée avec ses sources ; une donnée manquante ou un montant exclu y sont indiqués.",
     badgeHeldRule:"« Rachats gardés » : projet vérifié dont les rachats comptés par DefiLlama sur 365 jours sont tous gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués. Son P/E est calculé comme les autres, avec ces rachats. La fiche indique le montant gardé et qui peut le retirer.",
+    badgePartlyRule:"« Rachats gardés en partie » : projet vérifié dont une partie de la valeur comptée sur 365 jours a été brûlée, distribuée ou bloquée pour de bon, et dont une autre partie des rachats est gardée. Le P/E porte sur 30 jours et le badge sur 365 jours : les rachats des 30 derniers jours peuvent être gardés en totalité, en partie ou pas du tout. La fiche donne les montants.",
     badgeUnverifiedRule:"« Non vérifié » : token qui n'a pas encore de fiche. Ses chiffres viennent directement de DefiLlama et de CoinGecko ; nous ne les avons pas encore contrôlés avec les sources officielles et les données on-chain. Ce badge ne dit rien du projet lui-même.",
     notVerified:"Non vérifié",
     sectorNote:"Projets regroupés par secteur et classés par score dans chaque secteur.",
@@ -464,7 +467,7 @@ const translations = {
     multichain:"Ce token circule sur plusieurs blockchains : l'offre lue ici ne concerne qu'une seule chaîne et ne prouve pas un burn.",
     copy:"Copier", copied:"Adresse copiée.", copyError:"Copie indisponible.", none:"Aucune", missing:"—",
     underReview:"En vérification", rangeLabel:range=>"Fourchette : "+range,
-    heldBuybacks:"Rachats gardés", heldAmount:amount=>amount+" gardés sur 365 j",
+    heldBuybacks:"Rachats gardés", partlyHeld:"Rachats gardés en partie", heldAmount:amount=>amount+" gardés sur 365 j",
     rate90:"Taux 90 j", rate30:"Taux 30 j", dilution:"Dilution",
     supplySources:{outil:"Notre mesure",api_officielle:"API officielle",coingecko:"CoinGecko"},
     badgesError:"Les badges de vérification sont indisponibles.",
@@ -476,7 +479,7 @@ const translations = {
     e21Burn:"Burn : des tokens envoyés à une adresse sans clé privée et sans fonction de retrait comptent comme brûlés. Un rachat gardé puis brûlé compte à sa date d'achat.",
     e21SupplyRule:"Offre en circulation : notre propre mesure (offre lue on-chain moins une liste publique d'adresses exclues), ou l'API officielle du projet quand elle publie ses adresses exclues. CoinGecko ne sert que de contrôle. Quand notre reconstitution donne une fourchette, la note prend sa borne la moins favorable si elle change la note au dixième.",
     e21Review:"« En vérification » : score calculé avec l'offre en circulation de CoinGecko, en attendant notre propre mesure. Le projet est classé.",
-    e21Held:"« Rachats gardés » : quand rien n'est compté sur 365 jours parce que les rachats de la période sont gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués, le projet affiche ce statut au lieu d'une note de 0. Il est présenté sans rang, sous les projets notés et à part des « Hors notation » (qui signifie : donnée manquante). La fiche indique le montant racheté et gardé sur 365 jours, et qui peut le retirer. Un projet qui ne garde qu'une partie de ses rachats garde sa note. Des tokens brûlés plus tard comptent à leur date d'achat, et le projet revient alors dans le classement.",
+    e21Held:"« Rachats gardés » : quand rien n'est compté sur 365 jours parce que les rachats de la période sont gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués, le projet affiche ce statut au lieu d'une note de 0. Il est présenté sans rang, sous les projets notés et à part des « Hors notation » (qui signifie : donnée manquante). La fiche indique le montant racheté et gardé sur 365 jours, et qui peut le retirer. Un projet qui ne garde qu'une partie de ses rachats reste noté selon les règles habituelles. Des tokens brûlés plus tard comptent à leur date d'achat, et le projet revient alors dans le classement.",
     e21Unscored:"« Hors notation » : le projet est affiché sans rang quand une donnée nécessaire au score manque (revenus du protocole, montants reversés ou offre en circulation ; la raison est indiquée dans la fiche ; les revenus ou les montants reversés comptent aussi comme manquants quand une source citée montre que DefiLlama n'en compte qu'une partie, par exemple des rachats non comptés avant une date), ou quand le score dépend de sauts de l'offre en circulation qui ne sont pas expliqués. Dans ce second cas, on calcule le score sans les hausses non expliquées, puis sans les baisses non expliquées ; si les deux diffèrent (au dixième de point près), on affiche la fourchette, jusqu'à une explication sourcée.",
     e21Young:"Token de moins d'un an : la part des revenus est quand même mesurée sur 365 jours ; la dilution est mesurée depuis le premier jour du token, à condition que sa date de lancement soit confirmée par une source officielle. Le badge « Moins d'un an » le signale. Si les premiers chiffres de l'offre en circulation sont corrigés ensuite (par exemple par CoinGecko quelques jours après le lancement), la dilution est mesurée à partir du premier chiffre fiable ; la fiche indique cette date, la raison et la source.",
     e21Start:"Programme lancé en cours de période : les montants reversés comptent pour 0 avant son début, si la date de début est confirmée par une source officielle et correspond au premier jour des données de DefiLlama, ou si DefiLlama affiche 0 chaque jour avant cette date. Un jour sans donnée après le premier jour de DefiLlama rend le projet « Hors notation ».",
@@ -734,7 +737,7 @@ const pendingTokens = () => e21 ? ITEMS.filter(item => !ficheByGecko.has(item[4]
 function peBadge(geckoId){
   if(!e21)return "";
   const n = noteOf(ficheByGecko.get(geckoId));
-  return !n ? T.notVerified : n.statut === "rachats_gardes" ? T.heldBuybacks : "";
+  return !n ? T.notVerified : n.statut === "rachats_gardes" ? T.heldBuybacks : n.garde_usd > 0 ? T.partlyHeld : "";
 }
 
 function scoreLabel(f){
