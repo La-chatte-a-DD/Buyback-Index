@@ -482,9 +482,10 @@ Circulation CoinGecko (2025-12-18) — 485 218 619.0 → 572 782 869.9 · Diluti
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
-- 2025-12-16 — 1 456 544.0 $ (retirée du Holders Revenue ; dans les 365 j) : Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré
-- 2026-03-31 — 940 043.0 $ (retirée du Holders Revenue ; dans les 365 j) : Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré
-- 2026-05-14 — 50 456.0 $ (retirée du Holders Revenue ; dans les 365 j) : Rachat de MET financé par la Dynamic Bonding Curve, compté par DefiLlama en Holders Revenue (meteora) mais gardé dans le portefeuille de rachat, sans burn démontré
+- 2026-05-14 — 50 456.0 $ (retirée du Holders Revenue ; dans les 365 j) : Pas un rachat : 314 832 MET retirés d'une position de liquidité DLMM ouverte par le même portefeuille 45 minutes plus tôt, comptés par DefiLlama comme une entrée de MET
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2025-10-23 au 2026-03-31 — 2 396 587.0 $ du 2025-12-16 au 2026-03-31 : MET rachetés gardés par le portefeuille de rachat (solde et positions de liquidité), sans burn démontré · source : https://ir.meteora.ag/assets/Meteora_H1_2026_Token_Holder_Report.pdf
 
 ## Chainlink
 
