@@ -209,6 +209,7 @@ body:has(#fiche[open]){overflow:hidden}
       </div>
       <div class="card top">
         <h2 data-text="top"></h2>
+        <p class="muted" id="topNote"></p>
         <div id="topPe"></div>
       </div>
     </section>
@@ -300,7 +301,7 @@ const translations = {
     method:"Method", about:"About", bySector:"By sector", rankingMode:"Ranking view", valuation:"Valuation",
     badge:"Beta · updated every hour", headline:"The fundamentals to judge a token's quality.",
     intro:"Most investors buy crypto without knowing what to look at. Buyback Index asks two simple questions: does the project earn real revenue? And does its token capture that value, through buybacks, burns or distributions to holders?",
-    seeRanking:"See the P/E ranking", howCalculated:"How it is calculated", top:"Lowest P/E (FDV)",
+    seeRanking:"See the P/E ranking", howCalculated:"How it is calculated", top:"Lowest P/E (FDV)", topNote:amount=>"Market cap of at least "+amount,
     scoreTitle:"Token Support Score",
     notScored:"Not scored",
     scoreCopy:"Out of 100: the share of the protocol's revenue that went to token holders for good over the last 365 days (burn, verified distribution or proven irreversible lock), reduced if the circulating supply grew.",
@@ -311,7 +312,7 @@ const translations = {
     legal:"Not investment advice: an overview tool for the crypto market. Affiliate links have no effect on rankings.",
     aboutCopy:"Buyback Index is an independent, free tool that measures how much value crypto projects return to their token holders through buybacks, burns and distributions. Every score follows the same public grid, every figure links to its source, and burns are verified on-chain wherever possible. Scores are in beta while sources are being checked.",
     entryTitle:"Who is listed",
-    entryRule:"A token is listed automatically when it returned at least $20,000 to its holders over the last 30 days (Holders Revenue published by DefiLlama: buybacks, burns or distributions) and has a price on CoinGecko. Blockchains whose only mechanism is burning network fees are not included for now. The same rule applies to every token.",
+    entryRule:"A token is listed automatically when it returned at least $20,000 to its holders over the last 30 days (Holders Revenue published by DefiLlama: buybacks, burns or distributions) and DefiLlama links it to a token priced on CoinGecko. Entries that DefiLlama classifies as blockchains are not included for now. The same rule applies to every token.",
     entryExceptions:"Projects with a profile stay in the Scores tab even when they fall below this threshold, as long as they returned something to holders over the last 365 days. A project that DefiLlama does not track can be added if an official source confirms its mechanism and it can be verified on-chain; until its revenue can be measured, it is shown as “Not scored”.",
     sectorRule:"Each project is placed in the sector of its main activity, the one that funds the value returned to holders.",
     fallback:name=>name+" — translation coming soon. Showing English for now.",
@@ -319,9 +320,9 @@ const translations = {
     scoreCount:(done,total)=>done+" of "+total+" projects have a profile. The others show “Profile coming soon”; they are processed from the largest 30-day Holders Revenue to the smallest.",
     pendingRule:"“Profile coming soon”: the token meets the entry rule but we have not yet established its score. Profiles are processed from the largest 30-day Holders Revenue to the smallest.",
     badgesTitle:"Badges in the P/E tab",
-    badgesNote:"“Buybacks held”: tokens bought back but kept, not burned or distributed. “Not verified”: figures not yet checked by us. Badges do not change the ranking.",
-    badgesRule:"The P/E ranking follows the figures only: badges give information and never change a rank. A token without a badge has a profile checked with sources; any missing data or tokens held in part are described there.",
-    badgeHeldRule:"“Buybacks held”: project we checked whose buybacks counted by DefiLlama over 365 days are kept (in a reserve, a treasury or a wallet) instead of being burned or distributed. Its P/E is calculated like the others, with these buybacks. The profile shows the amount held and who can withdraw it.",
+    badgesNote:"“Buybacks held”: all buybacks counted over 365 days were kept, not burned or distributed; if only part is held, the profile says so. “Not verified”: figures not yet checked by us. Badges do not change the ranking.",
+    badgesRule:"The P/E ranking follows the figures only: badges give information and never change a rank. A token without a badge has a profile checked with sources; missing data and partly held buybacks are described there. The P/E covers 30 days and the badge 365 days: a project without a badge may therefore have held its recent buybacks.",
+    badgeHeldRule:"“Buybacks held”: project we checked whose buybacks counted by DefiLlama over 365 days are all kept (in a reserve, a treasury or a wallet) instead of being burned or distributed. Its P/E is calculated like the others, with these buybacks. The profile shows the amount held and who can withdraw it.",
     badgeUnverifiedRule:"“Not verified”: token without a profile yet. Its figures come directly from DefiLlama and CoinGecko; we have not yet checked them against official sources and on-chain data. This badge says nothing about the project itself.",
     notVerified:"Not verified",
     sectorNote:"Projects grouped by sector and ranked by score within each sector.",
@@ -403,7 +404,7 @@ const translations = {
     method:"Méthode", about:"À propos", bySector:"Par secteur", rankingMode:"Vue du classement", valuation:"Valorisation",
     badge:"Bêta · mis à jour toutes les heures", headline:"Les fondamentaux pour évaluer la qualité d'un token.",
     intro:"Beaucoup d'investisseurs achètent des cryptos sans savoir quoi regarder. Buyback Index pose deux questions simples : le projet génère-t-il de vrais revenus ? Et son token capte-t-il cette valeur, par des rachats, des burns ou des distributions aux détenteurs ?",
-    seeRanking:"Voir le classement P/E", howCalculated:"Comment c'est calculé", top:"P/E les plus bas (FDV)",
+    seeRanking:"Voir le classement P/E", howCalculated:"Comment c'est calculé", top:"P/E les plus bas (FDV)", topNote:amount=>"Market cap d'au moins "+amount,
     scoreTitle:"Score de soutien du token",
     notScored:"Hors notation",
     scoreCopy:"Sur 100 : la part des revenus du protocole revenue pour de bon aux détenteurs du token sur les 365 derniers jours (burn, distribution vérifiée ou blocage irréversible démontré), réduite si l'offre en circulation a augmenté.",
@@ -414,16 +415,16 @@ const translations = {
     legal:"Pas un conseil en investissement : un outil de vue d'ensemble du marché crypto. Les liens affiliés n'ont aucun effet sur le classement.",
     aboutCopy:"Buyback Index est un outil indépendant et gratuit qui mesure la valeur que les projets crypto reversent aux détenteurs de leur token par des rachats, des burns et des distributions. Chaque score suit la même grille publique, chaque chiffre renvoie à sa source et les burns sont vérifiés on-chain dès que c'est possible. Les scores sont en bêta pendant la vérification des sources.",
     entryTitle:"Qui est classé",
-    entryRule:"Un token est affiché automatiquement quand il a reversé au moins 20 000 $ à ses détenteurs sur les 30 derniers jours (Holders Revenue publié par DefiLlama : rachats, burns ou distributions) et qu'il a un prix sur CoinGecko. Les blockchains dont le seul mécanisme est le burn des frais de réseau ne sont pas incluses pour l'instant. La même règle s'applique à tous les tokens.",
+    entryRule:"Un token est affiché automatiquement quand il a reversé au moins 20 000 $ à ses détenteurs sur les 30 derniers jours (Holders Revenue publié par DefiLlama : rachats, burns ou distributions) et que DefiLlama le relie à un token qui a un prix sur CoinGecko. Les projets que DefiLlama classe comme blockchains ne sont pas inclus pour l'instant. La même règle s'applique à tous les tokens.",
     entryExceptions:"Les projets qui ont une fiche restent dans l'onglet Scores même s'ils passent sous ce seuil, tant qu'ils ont reversé quelque chose aux détenteurs sur les 365 derniers jours. Un projet que DefiLlama ne suit pas peut être ajouté si une source officielle confirme son mécanisme et s'il est vérifiable on-chain ; tant que ses revenus ne sont pas mesurables, il est affiché « Hors notation ».",
     sectorRule:"Chaque projet est rangé dans le secteur de son activité principale, celle qui finance la valeur reversée aux détenteurs.",
     provisional:"Bêta : scores provisoires, en cours de vérification.",
     scoreCount:(done,total)=>done+" projets sur "+total+" ont une fiche. Les autres affichent « Fiche à venir » ; ils sont traités du plus gros Holders Revenue sur 30 jours au plus petit.",
     pendingRule:"« Fiche à venir » : le token remplit la règle d'entrée, mais son score n'est pas encore établi. Les fiches sont traitées du plus gros Holders Revenue sur 30 jours au plus petit.",
     badgesTitle:"Les badges de l'onglet P/E",
-    badgesNote:"« Rachats gardés » : tokens rachetés mais conservés, ni brûlés ni distribués. « Non vérifié » : chiffres que nous n'avons pas encore contrôlés. Les badges ne changent pas le classement.",
-    badgesRule:"Le classement P/E suit uniquement les chiffres : les badges informent et ne changent jamais un rang. Un token sans badge a une fiche vérifiée avec ses sources ; une donnée manquante ou des rachats gardés en partie y sont indiqués.",
-    badgeHeldRule:"« Rachats gardés » : projet vérifié dont les rachats comptés par DefiLlama sur 365 jours sont gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués. Son P/E est calculé comme les autres, avec ces rachats. La fiche indique le montant gardé et qui peut le retirer.",
+    badgesNote:"« Rachats gardés » : tous les rachats comptés sur 365 jours sont conservés, ni brûlés ni distribués ; si une partie seulement est gardée, la fiche l'indique. « Non vérifié » : chiffres que nous n'avons pas encore contrôlés. Les badges ne changent pas le classement.",
+    badgesRule:"Le classement P/E suit uniquement les chiffres : les badges informent et ne changent jamais un rang. Un token sans badge a une fiche vérifiée avec ses sources ; une donnée manquante ou des rachats gardés en partie y sont indiqués. Le P/E porte sur 30 jours et le badge sur 365 jours : un projet sans badge peut donc avoir gardé ses rachats récents.",
+    badgeHeldRule:"« Rachats gardés » : projet vérifié dont les rachats comptés par DefiLlama sur 365 jours sont tous gardés (dans une réserve, une trésorerie ou un portefeuille) au lieu d'être brûlés ou distribués. Son P/E est calculé comme les autres, avec ces rachats. La fiche indique le montant gardé et qui peut le retirer.",
     badgeUnverifiedRule:"« Non vérifié » : token qui n'a pas encore de fiche. Ses chiffres viennent directement de DefiLlama et de CoinGecko ; nous ne les avons pas encore contrôlés avec les sources officielles et les données on-chain. Ce badge ne dit rien du projet lui-même.",
     notVerified:"Non vérifié",
     sectorNote:"Projets regroupés par secteur et classés par score dans chaque secteur.",
@@ -565,6 +566,7 @@ function setLanguage(code){
   applyNotice();
   renderTop();
   renderMethod();
+  byId("topNote").textContent = T.topNote(peCapAmount());
   byId("showUnderCapLabel").textContent = T.peCapToggle(peCapAmount());
   renderView();
   revealActiveNavLink();
@@ -697,10 +699,11 @@ function applyTexts(){
   document.querySelectorAll("[data-text]").forEach(el => {el.textContent = T[el.dataset.text]});
 }
 
-// Fiches ou notes E2.1 illisibles : ni score ni badge, et la page le dit.
+// Données de marché, fiches ou notes E2.1 illisibles : la page le dit.
 function applyNotice(){
   const notice = byId("gridNotice");
-  const text = ficheStatus === "scoreError" ? T.scoreError+" "+T.badgesError : "";
+  const text = [marketStatus === "marketError" ? T.marketError : "",
+    ficheStatus === "scoreError" ? T.scoreError+" "+T.badgesError : ""].filter(Boolean).join(" ");
   notice.hidden = !text;
   notice.textContent = text;
 }
@@ -931,7 +934,7 @@ function closeFiche(){
   if(history.state?.buybackFiche===location.hash){
     history.back();
   }else{
-    history.replaceState({view},"","#/"+route);
+    history.replaceState(null,"","#/"+route);
     syncRoute();
   }
 }
@@ -942,7 +945,7 @@ function bindFiches(){
     if(!link||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     opener=link;
-    history.pushState({buybackFiche:link.hash,route,view},"",link.hash);
+    history.pushState({buybackFiche:link.hash,route},"",link.hash);
     syncFiche();
   });
   closeButton.addEventListener("click",closeFiche);
@@ -1150,30 +1153,16 @@ function syncRoute(){
   const state = history.state;
   const next = hash.startsWith("#fiche-") ? state?.route ?? route : hash.slice(2);
   const nextRoute = routes.has(next) ? next : "pe";
-  const nextView = nextRoute === "pe" ? state?.view ?? "pe" : nextRoute;
   const changedRoute = route !== nextRoute;
-  if(changedRoute || view !== nextView){
+  if(changedRoute){
     route = nextRoute;
-    view = nextView;
+    view = nextRoute;
     renderView();
-    if(changedRoute){
-      revealActiveNavLink();
-      if(!hash.startsWith("#fiche-"))window.scrollTo(0,0);
-    }
+    revealActiveNavLink();
+    byId("tableRegion").scrollLeft = 0;
+    if(!hash.startsWith("#fiche-"))window.scrollTo(0,0);
   }
   syncFiche();
-}
-
-function selectView(next){
-  if(route !== "pe"){
-    location.hash = "/"+next;
-    return;
-  }
-  if(view === next)return;
-  history.replaceState({view:next},"",location.href);
-  view = next;
-  renderView();
-  byId("tableRegion").scrollLeft = 0;
 }
 
 function updateNavCue(){
@@ -1201,10 +1190,9 @@ function bindNavigation(){
   window.addEventListener("popstate",syncRoute);
   window.addEventListener("hashchange",syncRoute);
   document.querySelectorAll("[data-view]").forEach(button => {
-    button.addEventListener("click",() => selectView(button.dataset.view));
+    button.addEventListener("click",() => {location.hash = "/"+button.dataset.view});
   });
   byId("jumpRanking").addEventListener("click",() => {
-    selectView("pe");
     byId("ranking").focus({preventScroll:true});
     byId("ranking").scrollIntoView();
   });
@@ -1217,7 +1205,7 @@ function bindNavigation(){
   scoreTable.addEventListener("click",event => {
     const key = event.target.closest("[data-sort]")?.dataset.sort;
     if(!key)return;
-    scoreDir = key === scoreSort ? -scoreDir : ["rank","nom","secteur","equipe"].includes(key) ? 1 : -1;
+    scoreDir = key === scoreSort ? -scoreDir : ["rank","nom","secteur"].includes(key) ? 1 : -1;
     scoreSort = key;
     renderScore();
     scoreTable.querySelector('[data-sort="'+key+'"]').focus({preventScroll:true});
@@ -1249,6 +1237,7 @@ readJson("data.json").then(data => {
   marketStatus = null;
   marketUpdated = new Date(data.updated);
 }).catch(() => {marketStatus = "marketError"}).finally(() => {
+  applyNotice();
   renderTop();
   renderMethod();
   renderView();
