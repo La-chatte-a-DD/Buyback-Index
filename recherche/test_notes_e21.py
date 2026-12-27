@@ -62,16 +62,13 @@ class TestNotesE21(unittest.TestCase):
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
         autres = [i for i, note in notes.items() if note["debut_protocole"] and i != "stonkfun"]
-        self.assertEqual(autres, ["sat-rush"])
+        self.assertEqual(autres, [])
 
     def test_lot2_des_fiches_manquantes(self):
-        """27/12/2026 : Sat Rush (protocole de moins d'un an), Convex (part de cvxCRV retirée), Yield Basis, Hydrex, ApeX."""
+        """27/12/2026 : Sat Rush (montants incomplets), Convex (part de cvxCRV retirée), Yield Basis, Hydrex, ApeX."""
         notes = n.generer()["notes"]
-        rush = notes["sat-rush"]
-        self.assertEqual((rush["statut"], str(n.affiche(rush["score"])), rush["circulation"]["date_debut"]),
-                         ("en_verification", "23.1", "2026-09-18"))
-        self.assertEqual(rush["debut_protocole"], {"date": "2026-08-02", "premier_jour": "2026-08-02"})
-        self.assertEqual(rush["jeunesse"]["lancement"], "2026-09-10")
+        # montants du 10 au 16/09/2026 comptés 0 par DefiLlama alors que son code date le partage du 10/09
+        self.assertEqual((notes["sat-rush"]["statut"], notes["sat-rush"]["motif"]), ("hors_notation", "montants_reverses"))
         for ident, fourchette in {"convex": ["66.5", "77.6"], "yield-basis": ["24.5", "38.4"],
                                   "hydrex": ["52.7", "58.1"]}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)

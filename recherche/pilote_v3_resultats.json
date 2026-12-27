@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-27T20:26:40.392114+00:00",
+  "date_recalcul": "2026-12-27T20:37:59.916620+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -29716,7 +29716,12 @@
       "retenu": {
         "regle": {
           "regle": "holders_revenue",
-          "exclusions": []
+          "exclusions": [],
+          "donnees_incompletes": {
+            "donnee": "montants_reverses",
+            "raison": "DefiLlama compte 0 $ pour les détenteurs du 10 au 16/09/2026, alors que son propre code date du 10/09 à 18 h 47 UTC la part réservée aux rachats et aux stakers (un tiers des frais du protocole) : jusqu'à 15 900 $ manquent sur 158 000 $ environ. À revoir si DefiLlama corrige ces jours",
+            "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/satrush/index.ts"
+          }
         },
         "retenu_365j": 142223.0,
         "retenu_90j": 142223.0,

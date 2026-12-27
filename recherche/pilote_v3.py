@@ -6,7 +6,8 @@ Entrées :
   comparaison, circulation reconstituée, date de lancement d'un token de moins d'un an), une entrée
   obligatoire par fiche ;
 - recherche/pilote_v3_retenu.json : règle du montant retenu de chaque fiche (Holders Revenue de
-  DefiLlama moins des exclusions datées, avec la date de début du programme s'il a commencé pendant la
+  DefiLlama moins des exclusions datées et la part versée aux détenteurs d'un autre token (parts_exclues,
+  ex. stakers de cvxCRV pour Convex), avec la date de début du programme s'il a commencé pendant la
   période, ou montants écrits à la main pour une fenêtre) ; le pilote calcule le montant sur chaque
   période, fiche sans règle = « à compléter » ;
 - les fichiers de circulation reconstituée nommés dans les réglages (ex. circulation_hyperliquid.json).
@@ -265,10 +266,13 @@ def serie(points, unite=1):
 
 def libelles_llama(slug, fin, anomalies):
     """Holders Revenue de DefiLlama par libellé (« CRV Revenue », « Bribes Revenue »…) sur 365, 90 et 30 jours :
-    {"url", "365j": {libellé: somme}, ...}."""
+    {"url", "365j": {libellé: somme}, ...}. Sans réponse utilisable (ex. panne), ValueError : telecharger() laisse
+    alors la fiche à retélécharger, au lieu d'enregistrer des montants vides."""
     url = f"https://api.llama.fi/v2/chart/fees/protocol/{slug}/label-breakdown?dataType=dailyHoldersRevenue"
     jours = [(datetime.fromtimestamp(ts, timezone.utc).date(), montants)
              for ts, montants in obtenir(url, f"{slug} / libellés", anomalies) or []]
+    if not jours:
+        raise ValueError(f"{slug} : montants par libellé non reçus de DefiLlama")
     resultat = {"url": url}
     for n in DUREES:
         valeurs = {}
@@ -539,9 +543,11 @@ def verifier_retenus(retenus, liste):
             if "periodes_gardees" in r and not periodes_valides(r["periodes_gardees"]):
                 raise ValueError(f"{ou} : periodes_gardees = liste non vide de {{du, au (date ou null), raison, "
                                  "source (lien https)}}, dans l'ordre des dates et sans chevauchement, attendue")
-            if "parts_exclues" in r and (not parts_valides(r["parts_exclues"]) or "periodes_gardees" in r):
+            if "parts_exclues" in r and (not parts_valides(r["parts_exclues"]) or "periodes_gardees" in r
+                                         or any(e["dans_holders_revenue"] for e in exclusions)):
                 raise ValueError(f"{ou} : parts_exclues = liste non vide de {{libelle, part, sur (0 < part ≤ sur), raison, "
-                                 "source (lien https)}, un libellé une seule fois, sans periodes_gardees, attendue")
+                                 "source (lien https)}, un libellé une seule fois, attendue ; pas avec periodes_gardees ni une "
+                                 "exclusion comptée dans le Holders Revenue (un montant serait retiré deux fois)")
             doubles = [e["date"] for e in exclusions if e["dans_holders_revenue"] and any(
                 g["du"] <= e["date"] and (g["au"] is None or e["date"] <= g["au"]) for g in r.get("periodes_gardees", []))]
             if doubles:

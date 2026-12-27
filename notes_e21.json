@@ -5872,66 +5872,30 @@
       "verifie_le": "2026-12-27"
     },
     "sat-rush": {
-      "statut": "en_verification",
-      "motif": null,
-      "score": 23.123495800193155,
+      "statut": "hors_notation",
+      "motif": "montants_reverses",
+      "score": null,
       "fourchette": null,
-      "motif_detail": null,
-      "taux": {
-        "365j": 0.2335341533621345,
-        "90j": 0.33286212796034387,
-        "30j": 0.3332767354331154
+      "motif_detail": {
+        "fr": "DefiLlama compte 0 $ pour les détenteurs du 10 au 16/09/2026, alors que son propre code date du 10/09 la part réservée aux rachats et aux stakers. Il manque au plus environ 15 900 $. À titre d'information, sur la période : 142 223 $ comptés pour 609 003 $ de revenus, soit 23,4 % ; environ 26 % avec ces jours. Le token existe depuis le 10/09/2026 et le protocole depuis le 02/08/2026.",
+        "en": "DefiLlama counts $0 for holders from 10 to 16 Sep 2026, while its own code dates the share set aside for buybacks and stakers from 10 Sep. At most about $15,900 is missing. For information, over the period: $142,223 counted out of $609,003 of revenue, i.e. 23.4%; about 26% with these days. The token has existed since 10 Sep 2026 and the protocol since 2 Aug 2026."
       },
-      "facteur_dilution": 0.9901547789601564,
-      "revenus_usd": {
-        "365j": 609003.0,
-        "90j": 427273.0,
-        "30j": 70674.0
-      },
-      "retenu_usd": {
-        "365j": 142223.0,
-        "90j": 142223.0,
-        "30j": 23554.0
-      },
-      "exclu_usd": 0.0,
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
-      "debut_protocole": {
-        "date": "2026-08-02",
-        "premier_jour": "2026-08-02"
-      },
-      "jeunesse": {
-        "lancement": "2026-09-10",
-        "depuis": "2026-09-18",
-        "jours": 89
-      },
+      "debut_protocole": null,
+      "jeunesse": null,
       "mecanisme": {
-        "fr": "Sat Rush (jeu de minage de Bitcoin sur Solana) prélève des frais sur les mises des joueurs. Une part rachète des RUSH sur le marché et les brûle, une autre est versée en Bitcoin aux détenteurs qui stakent leurs RUSH ; le reste des revenus va au protocole. Pendant la période mesurée, DefiLlama compte pour les détenteurs un tiers des frais du protocole (71 % rachat et burn, 29 % stakers), à partir du 17/09/2026 : c'est la part réservée aux rachats, pas une mesure de chaque achat. Son code date pourtant ce partage du 10/09 ; les montants du 10 au 16/09, comptés 0, manquent donc sans doute. Le partage a changé en décembre 2026, après la période.",
-        "en": "Sat Rush (a Bitcoin mining game on Solana) takes fees on players' stakes. Part of them buys RUSH on the market and burns it, another part is paid in Bitcoin to holders who stake their RUSH; the rest of revenue goes to the protocol. During the period measured, DefiLlama counts one third of protocol fees for holders (71% buyback and burn, 29% stakers), from 17 Sep 2026: this is the share set aside for buybacks, not a measure of each purchase. Its code, however, dates this split from 10 Sep; the amounts from 10 to 16 Sep, counted as 0, are therefore probably missing. The split changed in December 2026, after the period."
+        "fr": "Sat Rush (jeu de minage de Bitcoin sur Solana) prélève des frais sur les mises des joueurs. Une part rachète des RUSH sur le marché et les brûle, une autre est versée en Bitcoin aux détenteurs qui stakent leurs RUSH ; le reste des revenus va au protocole. Pendant la période mesurée, DefiLlama compte pour les détenteurs un tiers des frais du protocole (71 % rachat et burn, 29 % stakers), à partir du 17/09/2026 : c'est la part réservée aux rachats, pas une mesure de chaque achat. Le partage a changé en décembre 2026, après la période.",
+        "en": "Sat Rush (a Bitcoin mining game on Solana) takes fees on players' stakes. Part of them buys RUSH on the market and burns it, another part is paid in Bitcoin to holders who stake their RUSH; the rest of revenue goes to the protocol. During the period measured, DefiLlama counts one third of protocol fees for holders (71% buyback and burn, 29% stakers), from 17 Sep 2026: this is the share set aside for buybacks, not a measure of each purchase. The split changed in December 2026, after the period."
       },
       "garde": null,
-      "circulation": {
-        "source": "coingecko",
-        "date_debut": "2026-09-18",
-        "debut": 32403.559308210002,
-        "debut_choisi": {
-          "date": "2026-09-18",
-          "raison": {
-            "fr": "Premier chiffre utilisable de CoinGecko : market cap négative le 16/09/2026 et nulle le 17/09.",
-            "en": "First usable CoinGecko figure: negative market cap on 16 Sep 2026 and zero on 17 Sep."
-          },
-          "source": "https://www.coingecko.com/en/coins/sat-rush"
-        },
-        "date_fin": "2026-12-15",
-        "fin": 32725.751566073,
-        "note": {
-          "fr": "Circulation tirée de CoinGecko : 32 404 RUSH le 18/09/2026, puis exactement 32 726 du 26/09 au 15/12/2026. Ce chiffre figé ne suit pas les créations et les burns de RUSH : l'offre totale lue on-chain le 27/12/2026 est de 39 474 RUSH.",
-          "en": "Circulating supply from CoinGecko: 32,404 RUSH on 18 Sep 2026, then exactly 32,726 from 26 Sep to 15 Dec 2026. This frozen figure does not follow RUSH creations and burns: total supply read on-chain on 27 Dec 2026 is 39,474 RUSH."
-        },
-        "sauts": [],
-        "regle_transition": null
-      },
+      "circulation": null,
       "sources": [
         {
           "label": {
@@ -5946,27 +5910,6 @@
             "en": "CoinGecko: circulating supply"
           },
           "url": "https://www.coingecko.com/en/coins/sat-rush"
-        },
-        {
-          "label": {
-            "fr": "Date de lancement du token",
-            "en": "Token launch date"
-          },
-          "url": "https://solscan.io/tx/iKkxsHCgX55AETSC16tqWLJvuhNusaesg6vricK94tRNy6vXhLLXgkpDuJMH5gCJCkULmt59eEwVakAAcqdBzDy"
-        },
-        {
-          "label": {
-            "fr": "Début de la mesure de l'offre en circulation",
-            "en": "Start of the circulating supply measurement"
-          },
-          "url": "https://www.coingecko.com/en/coins/sat-rush"
-        },
-        {
-          "label": {
-            "fr": "Date de lancement du protocole",
-            "en": "Protocol launch date"
-          },
-          "url": "https://solscan.io/tx/2sUXsx64D5zFReV796wUhsh38TFDT7JaFcVwE79nr5wRMHu3N7YeQvYwyN7EARR2JiiH1cuqWKqNVbBKqHBcWufa"
         },
         {
           "label": {
@@ -6027,8 +5970,8 @@
       "exclu_usd": 1820244.8275862068,
       "garde_usd": null,
       "raison_exclusion": {
-        "fr": "Part versée aux stakers de cvxCRV, un autre token que CVX : 10/14,5 des 2,64 M$ de CRV que DefiLlama compte pour les stakers de cvxCRV et de CVX ensemble, soit 1,82 M$ sur 365 jours. Calcul fait avec le partage des frais actuel. Elle reste comptée dans les revenus du protocole.",
-        "en": "Share paid to stakers of cvxCRV, a different token from CVX: 10/14.5 of the $2.64M of CRV that DefiLlama counts for cvxCRV and CVX stakers together, i.e. $1.82M over 365 days. Calculated with the current fee split. It remains counted in protocol revenue."
+        "fr": "Part versée aux stakers de cvxCRV, un autre token que CVX : 10/14,5 des 2,64 M$ de CRV que DefiLlama compte pour les stakers de cvxCRV et de CVX ensemble, soit 1,82 M$ sur 365 jours. Calcul fait avec le partage des frais actuel. Les 1 618 $ de FXS, que DefiLlama ne sépare pas entre les deux tokens, ne sont pas retirés. La part retirée reste comptée dans les revenus du protocole.",
+        "en": "Share paid to stakers of cvxCRV, a different token from CVX: 10/14.5 of the $2.64M of CRV that DefiLlama counts for cvxCRV and CVX stakers together, i.e. $1.82M over 365 days. Calculated with the current fee split. The $1,618 of FXS, which DefiLlama does not split between the two tokens, is not removed. The share removed remains counted in protocol revenue."
       },
       "debut_programme": null,
       "debut_protocole": null,
@@ -6221,8 +6164,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Yield Basis (pools à levier sur Bitcoin et ETH) garde une part des frais d'échange, plus grande quand davantage de dépôts sont stakés. Cette part est versée aux détenteurs de YB bloqués (veYB), chaque versement étant étalé sur 4 semaines. Depuis juillet 2026, une fraction (15 % à l'activation) va à une réserve du protocole et ne compte pas. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, soit les montants envoyés au contrat de distribution. D'après la documentation, des frais des anciens marchés Bitcoin ont ensuite été repris de ce contrat, par un vote, pour alimenter la réserve ; le montant n'est pas indiqué et n'est pas déduit ici.",
-        "en": "Yield Basis (leveraged pools on Bitcoin and ETH) keeps a share of swap fees, larger when more deposits are staked. This share is paid to locked YB holders (veYB), each payment being spread over 4 weeks. Since July 2026, a fraction (15% at activation) goes to a protocol reserve and does not count. There is no buyback or burn. Counted: DefiLlama's Holders Revenue, i.e. the amounts sent to the distribution contract. According to the docs, fees from the old Bitcoin markets were later taken back from this contract, by a vote, to fund the reserve; the amount is not stated and is not deducted here."
+        "fr": "Yield Basis (pools à levier sur Bitcoin et ETH) garde une part des frais d'échange, plus grande quand davantage de dépôts sont stakés. Cette part est versée aux détenteurs de YB bloqués (veYB), chaque versement étant étalé sur 4 semaines. Depuis juillet 2026, une fraction (15 %, lu dans le contrat le 27/12/2026) va à une réserve du protocole et ne compte pas. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, soit les montants envoyés au contrat de distribution.",
+        "en": "Yield Basis (leveraged pools on Bitcoin and ETH) keeps a share of swap fees, larger when more deposits are staked. This share is paid to locked YB holders (veYB), each payment being spread over 4 weeks. Since July 2026, a fraction (15%, read from the contract on 27 Dec 2026) goes to a protocol reserve and does not count. There is no buyback or burn. Counted: DefiLlama's Holders Revenue, i.e. the amounts sent to the distribution contract."
       },
       "garde": null,
       "circulation": {
@@ -6299,10 +6242,10 @@
         },
         {
           "label": {
-            "fr": "Yield Basis : réserve et frais des anciens marchés",
-            "en": "Yield Basis: reserve and fees of the old markets"
+            "fr": "Yield Basis : partage des frais et réserve",
+            "en": "Yield Basis: fee split and reserve"
           },
-          "url": "https://docs.yieldbasis.com/user/protocol/net-pressure-and-pid"
+          "url": "https://docs.yieldbasis.com/user/concepts/fees-and-policies"
         },
         {
           "label": {
@@ -6353,8 +6296,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Hydrex (DEX sur Base) verse ses frais d'échange aux détenteurs de HYDX bloqués qui votent (1,35 M$ sur la période), auxquels s'ajoutent des incitations de vote payées par des tiers (0,53 M$). Depuis le 22/09/2026, environ 100 000 USDC par semaine sont aussi pris dans la réserve du protocole et versés aux votants (1,27 M$ sur la période). Cette réserve vient des USDC payés pour convertir des oHYDX en HYDX : 0,82 M$ pendant la période, le reste avant. Le total versé (3,15 M$) dépasse donc les revenus de la période (2,70 M$) ; le taux est plafonné à 100 %. Il n'y a pas de rachat compté.",
-        "en": "Hydrex (a DEX on Base) pays its swap fees to locked HYDX holders who vote ($1.35M over the period), plus vote incentives paid by third parties ($0.53M). Since 22 Sep 2026, about 100,000 USDC a week is also taken from the protocol's reserve and paid to voters ($1.27M over the period). This reserve comes from USDC paid to convert oHYDX into HYDX: $0.82M during the period, the rest before. The total paid ($3.15M) therefore exceeds the revenue of the period ($2.70M); the rate is capped at 100%. No buyback is counted."
+        "fr": "Hydrex (DEX sur Base) verse ses frais d'échange aux détenteurs de HYDX bloqués qui votent (1,35 M$ sur la période), auxquels s'ajoutent des incitations de vote payées par des tiers (0,53 M$). Du 22/09 au 15/12/2026, des USDC de la réserve du protocole leur ont aussi été versés : environ 100 000 par semaine, puis 67 624 le 15/12, soit 1,27 M$ ; aucun autre versement de ce type n'est compté depuis, au 27/12/2026. D'après la documentation, cette réserve reçoit les USDC payés pour convertir des oHYDX en HYDX (0,82 M$ pendant la période). Le total versé (3,15 M$) dépasse donc les revenus de la période (2,70 M$) ; le taux est plafonné à 100 %. Il n'y a pas de rachat compté.",
+        "en": "Hydrex (a DEX on Base) pays its swap fees to locked HYDX holders who vote ($1.35M over the period), plus vote incentives paid by third parties ($0.53M). From 22 Sep to 15 Dec 2026, they were also paid USDC from the protocol's reserve: about 100,000 a week, then 67,624 on 15 Dec, i.e. $1.27M; no other payment of this kind has been counted since, as of 27 Dec 2026. According to the docs, this reserve receives the USDC paid to convert oHYDX into HYDX ($0.82M during the period). The total paid ($3.15M) therefore exceeds the revenue of the period ($2.70M); the rate is capped at 100%. No buyback is counted."
       },
       "garde": null,
       "circulation": {
@@ -6403,13 +6346,6 @@
         },
         {
           "label": {
-            "fr": "Hydrex sur X : USDC de la réserve versés aux votants",
-            "en": "Hydrex on X: reserve USDC paid to voters"
-          },
-          "url": "https://x.com/HydrexFi"
-        },
-        {
-          "label": {
             "fr": "DefiLlama : versements pris dans la réserve (dates et montants)",
             "en": "DefiLlama: payments taken from the reserve (dates and amounts)"
           },
@@ -6452,8 +6388,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "ApeX (contrats perpétuels) rachète des APEX avec une part de ses revenus et les envoie à une adresse publique, le « Gorilla Bid Fund », avec un blocage annoncé de 3 ans. Ils ne sont ni brûlés ni distribués. DefiLlama ne mesure pas ces achats : il compte 50 % des frais, soit 3,28 M$ sur la période. Les rachats annoncés sont plus petits : 200 000 APEX en août 2026, soit au plus 58 000 $ au cours le plus haut du mois, contre 196 000 $ chez DefiLlama ; 152 000 APEX en octobre, soit au plus 44 000 $, contre 149 000 $.",
-        "en": "ApeX (perpetual contracts) buys back APEX with part of its revenue and sends it to a public address, the “Gorilla Bid Fund”, with an announced 3-year lock. The tokens are neither burned nor distributed. DefiLlama does not measure these purchases: it counts 50% of fees, i.e. $3.28M over the period. The announced buybacks are smaller: 200,000 APEX in August 2026, at most $58,000 at the month's highest price, versus $196,000 at DefiLlama; 152,000 APEX in October, at most $44,000, versus $149,000."
+        "fr": "ApeX (contrats perpétuels) rachète des APEX avec une part de ses revenus et les envoie à une adresse publique, le « Gorilla Bid Fund », avec un blocage annoncé de 3 ans. Ils ne sont ni brûlés ni distribués. DefiLlama ne mesure pas ces achats : il compte 50 % des frais, soit 3,28 M$ sur la période. Exemple en août 2026 : 200 000 APEX rachetés d'après l'annonce du projet, soit environ 58 000 $ au cours quotidien le plus haut du mois, contre 196 000 $ comptés par DefiLlama (sans le 21 ni le 22/08).",
+        "en": "ApeX (perpetual contracts) buys back APEX with part of its revenue and sends it to a public address, the “Gorilla Bid Fund”, with an announced 3-year lock. The tokens are neither burned nor distributed. DefiLlama does not measure these purchases: it counts 50% of fees, i.e. $3.28M over the period. Example in August 2026: 200,000 APEX bought back according to the project's announcement, about $58,000 at the month's highest daily price, versus $196,000 counted by DefiLlama (without 21 and 22 Aug)."
       },
       "garde": [
         {
@@ -6469,8 +6405,8 @@
             "en": "A single signer, itself a Safe multisig (0xd6709cc6bdfb43e31e5d959ee1b0775923672694): 2 signatures out of 6 are enough (read from the contracts). Signer identities not published in the sources consulted."
           },
           "delai": {
-            "fr": "Le projet annonce un blocage de 3 ans ; aucun délai, module ni garde-fou n'est inscrit dans les deux multisigs.",
-            "en": "The project announces a 3-year lock; no delay, module or guard is recorded in the two multisigs."
+            "fr": "Le projet annonce un blocage de 3 ans (un article sur l'annonce de septembre 2025 parlait d'un blocage permanent) ; aucun délai, module ni garde-fou n'est inscrit dans les deux multisigs.",
+            "en": "The project announces a 3-year lock (an article on the September 2025 announcement mentioned a permanent lock); no delay, module or guard is recorded in the two multisigs."
           },
           "contournement": null,
           "verrou": "declaration",
@@ -6489,6 +6425,13 @@
                 "en": "Arbiscan: buyback address"
               },
               "url": "https://arbiscan.io/address/0x18A45C46840CF830e43049C8fe205CA05B43527B"
+            },
+            {
+              "label": {
+                "fr": "Metaverse Post : annonce du programme",
+                "en": "Metaverse Post: program announcement"
+              },
+              "url": "https://mpost.io/apex-protocol-launches-12m-apex-buyback-program-to-reinforce-long-term-ecosystem-commitment/"
             }
           ]
         }
@@ -6522,13 +6465,6 @@
             "en": "KuCoin News: August 2026 buybacks"
           },
           "url": "https://www.kucoin.com/news/flash/apex-protocol-confirms-500m-fixed-apex-supply-no-pending-unlocks"
-        },
-        {
-          "label": {
-            "fr": "arb.sh : rachats d'octobre 2026",
-            "en": "arb.sh: October 2026 buybacks"
-          },
-          "url": "https://arb.sh/exchanges/apex"
         },
         {
           "label": {

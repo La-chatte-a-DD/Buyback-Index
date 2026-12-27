@@ -628,6 +628,8 @@ Protocole lancé le 2026-08-02 — premières données DefiLlama le 2026-08-02, 
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
+Donnée déclarée incomplète (montants_reverses, projet hors notation) — DefiLlama compte 0 $ pour les détenteurs du 10 au 16/09/2026, alors que son propre code date du 10/09 à 18 h 47 UTC la part réservée aux rachats et aux stakers (un tiers des frais du protocole) : jusqu'à 15 900 $ manquent sur 158 000 $ environ. À revoir si DefiLlama corrige ces jours · source : https://github.com/DefiLlama/dimension-adapters/blob/master/fees/satrush/index.ts
+
 ## Convex
 
 Circulation CoinGecko (2025-12-18) — 90 493 642.5 → 93 194 518.5 · Dilution — 0.9710

@@ -6744,8 +6744,8 @@
     "en": "Part of the fees buys RUSH on the market and burns it; a smaller part is paid in Bitcoin to holders who stake their RUSH."
    },
    "detention": {
-    "fr": "D'après la documentation : aucune part pour l'équipe ; 2,5 % de l'offre maximale (2 100 000 RUSH) créés au départ, le reste créé au fil des parties. Lu on-chain le 27/12/2026 : 39 474 RUSH existants. De nouveaux RUSH peuvent être créés (droit de création actif). La liquidité de lancement appartient au protocole.",
-    "en": "According to the docs: no team allocation; 2.5% of the maximum supply (2,100,000 RUSH) created at the start, the rest created as rounds are played. Read on-chain on 27 Dec 2026: 39,474 RUSH in existence. New RUSH can be created (mint authority active). The launch liquidity belongs to the protocol."
+    "fr": "D'après la documentation : aucune part pour l'équipe ; 2,5 % créés au départ, soit 52 500 RUSH sur un maximum de 2 100 000, le reste créé au fil des parties. Lu on-chain le 27/12/2026 : 39 474 RUSH existants, moins qu'au départ, car des RUSH sont brûlés. De nouveaux RUSH peuvent être créés (droit de création actif). La liquidité de lancement appartient au protocole.",
+    "en": "According to the docs: no team allocation; 2.5% created at the start, i.e. 52,500 RUSH out of a maximum of 2,100,000, the rest created as rounds are played. Read on-chain on 27 Dec 2026: 39,474 RUSH in existence, fewer than at the start, because RUSH is burned. New RUSH can be created (mint authority active). The launch liquidity belongs to the protocol."
    },
    "alertes": [
     {
@@ -6763,8 +6763,8 @@
      "en": "Program deployed on Solana on 2 Aug 2026; RUSH token created on 10 Sep 2026"
     },
     {
-     "fr": "Du 02/08 au 15/12/2026 : 0,14 M$ comptés pour les détenteurs sur 0,61 M$ de revenus, soit 23,4 % (DefiLlama)",
-     "en": "From 2 Aug to 15 Dec 2026: $0.14M counted for holders out of $0.61M of revenue, i.e. 23.4% (DefiLlama)"
+     "fr": "Du 02/08 au 15/12/2026 : 0,14 M$ comptés pour les détenteurs sur 0,61 M$ de revenus (DefiLlama, montants du 10 au 16/09 non comptés)",
+     "en": "From 2 Aug to 15 Dec 2026: $0.14M counted for holders out of $0.61M of revenue (DefiLlama, amounts from 10 to 16 Sep not counted)"
     },
     {
      "fr": "Partage des frais modifié en décembre 2026 (données DefiLlama du nouveau partage depuis le 17/12) : 8 % des mises des cases perdantes pour le rachat et le burn, 0,5 % pour les stakers. Ce changement est postérieur à la période mesurée",
@@ -6968,12 +6968,12 @@
      "en": "Payment of fees to veYB switched on on 3 Dec 2025 by a DAO vote"
     },
     {
-     "fr": "Depuis juillet 2026, une part des frais (15 % à l'activation) va à une réserve du protocole",
-     "en": "Since July 2026, part of the fees (15% at activation) goes to a protocol reserve"
+     "fr": "Depuis juillet 2026, une part des frais (15 %, lu on-chain le 27/12/2026) va à une réserve du protocole",
+     "en": "Since July 2026, part of the fees (15%, read on-chain on 27 Dec 2026) goes to a protocol reserve"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 2,94 M$ versés aux veYB sur 3,03 M$ de revenus, soit 97,0 % (DefiLlama)",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.94M paid to veYB out of $3.03M of revenue, i.e. 97.0% (DefiLlama)"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 2,94 M$ envoyés au contrat de distribution des veYB sur 3,03 M$ de revenus, soit 97,0 % (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.94M sent to the veYB distribution contract out of $3.03M of revenue, i.e. 97.0% (DefiLlama)"
     }
    ],
    "preuves": [
@@ -7056,8 +7056,8 @@
     "en": "Swap fees of the DEX on Base, vote incentives paid by third parties and USDC paid to convert oHYDX into HYDX"
    },
    "resume": {
-    "fr": "Les frais d'échange sont versés aux détenteurs de HYDX bloqués qui votent ; depuis septembre 2026, ils reçoivent aussi des USDC pris dans la réserve du protocole.",
-    "en": "Swap fees are paid to locked HYDX holders who vote; since September 2026 they also receive USDC taken from the protocol's reserve."
+    "fr": "Les frais d'échange sont versés aux détenteurs de HYDX bloqués qui votent ; de septembre à décembre 2026, ils ont aussi reçu des USDC pris dans la réserve du protocole.",
+    "en": "Swap fees are paid to locked HYDX holders who vote; from September to December 2026 they also received USDC taken from the protocol's reserve."
    },
    "detention": {
     "fr": "D'après la documentation, au lancement (500 M HYDX) : campagnes et partenaires 50 %, trésorerie 25 %, contributeurs 20 %, conseillers 3 %, liquidité 2 % ; les parts de la trésorerie et des contributeurs sont bloquées. Lu on-chain le 27/12/2026 : 101,7 M HYDX existants, dont 17,6 M dans le contrat de blocage.",
@@ -7075,8 +7075,8 @@
    ],
    "programme": [
     {
-     "fr": "Token lancé en septembre 2025 ; environ 100 000 USDC par semaine pris dans la réserve et versés aux votants depuis le 22/09/2026, après un vote, « jusqu'à épuisement » d'après le projet",
-     "en": "Token launched in September 2025; about 100,000 USDC a week taken from the reserve and paid to voters since 22 Sep 2026, after a vote, until the reserve is used up according to the project"
+     "fr": "Token lancé en septembre 2025 ; du 22/09 au 15/12/2026, environ 100 000 USDC par semaine pris dans la réserve et versés aux votants (67 624 le 15/12) ; aucun autre versement de ce type compté depuis, au 27/12/2026",
+     "en": "Token launched in September 2025; from 22 Sep to 15 Dec 2026, about 100,000 USDC a week taken from the reserve and paid to voters (67,624 on 15 Dec); no other payment of this kind counted since, as of 27 Dec 2026"
     },
     {
      "fr": "Du 16/12/2025 au 15/12/2026 : 3,15 M$ versés, dont 1,27 M$ pris dans la réserve, pour 2,70 M$ de revenus (DefiLlama)",
@@ -7129,14 +7129,6 @@
     },
     {
      "label": {
-      "fr": "Hydrex sur X : USDC de la réserve versés aux votants",
-      "en": "Hydrex on X: reserve USDC paid to voters"
-     },
-     "url": "https://x.com/HydrexFi",
-     "type": "officiel"
-    },
-    {
-     "label": {
       "fr": "DefiLlama : revenus et montants reversés",
       "en": "DefiLlama: revenue and amounts returned"
      },
@@ -7149,6 +7141,14 @@
       "en": "DefiLlama code: Hydrex"
      },
      "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/hydrex/index.ts",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : versements pris dans la réserve",
+      "en": "DefiLlama: payments taken from the reserve"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/pull/11134",
      "type": "agrégateur"
     }
    ],
@@ -7186,8 +7186,8 @@
      "en": "Program announced in late September 2025: $12M of past revenue, plus 50% of daily revenue"
     },
     {
-     "fr": "Rachats annoncés en 2026 : 250 000 APEX en mai, 200 000 en août, 152 000 en octobre",
-     "en": "Buybacks announced in 2026: 250,000 APEX in May, 200,000 in August, 152,000 in October"
+     "fr": "Rachat annoncé pour août 2026 : 200 000 APEX",
+     "en": "Buyback announced for August 2026: 200,000 APEX"
     },
     {
      "fr": "Du 16/12/2025 au 15/12/2026, DefiLlama compte 3,28 M$, soit 50 % des frais (deux jours manquants)",
@@ -7240,22 +7240,6 @@
       "en": "KuCoin News: total supply, unlocks and August 2026 buybacks"
      },
      "url": "https://www.kucoin.com/news/flash/apex-protocol-confirms-500m-fixed-apex-supply-no-pending-unlocks",
-     "type": "tiers"
-    },
-    {
-     "label": {
-      "fr": "arb.sh : rachats d'octobre 2026",
-      "en": "arb.sh: October 2026 buybacks"
-     },
-     "url": "https://arb.sh/exchanges/apex",
-     "type": "tiers"
-    },
-    {
-     "label": {
-      "fr": "Sotwe (copie du compte X d'ApeX) : rachats de mai 2026",
-      "en": "Sotwe (copy of ApeX's X account): May 2026 buybacks"
-     },
-     "url": "https://www.sotwe.com/OfficialApeXdex",
      "type": "tiers"
     },
     {

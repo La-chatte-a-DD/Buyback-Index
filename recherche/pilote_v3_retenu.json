@@ -130,7 +130,7 @@
     "tornado-cash": {"regle": "holders_revenue", "exclusions": []},
     "pharaoh": {"regle": "holders_revenue", "exclusions": []},
     "usual": {"regle": "holders_revenue", "exclusions": []},
-    "sat-rush": {"regle": "holders_revenue", "exclusions": []},
+    "sat-rush": {"regle": "holders_revenue", "exclusions": [], "donnees_incompletes": {"donnee": "montants_reverses", "raison": "DefiLlama compte 0 $ pour les détenteurs du 10 au 16/09/2026, alors que son propre code date du 10/09 à 18 h 47 UTC la part réservée aux rachats et aux stakers (un tiers des frais du protocole) : jusqu'à 15 900 $ manquent sur 158 000 $ environ. À revoir si DefiLlama corrige ces jours", "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/satrush/index.ts"}},
     "convex": {"regle": "holders_revenue", "exclusions": [], "parts_exclues": [{"libelle": "CRV Revenue", "part": 10, "sur": 14.5, "raison": "Part des stakers de cvxCRV, un autre token que CVX : DefiLlama réunit sous ce libellé les 10 % de frais versés aux stakers de cvxCRV et les 4,5 % versés à ceux de CVX (lockIncentive = 1000 et stakerIncentive = 450, lus dans le contrat Booster le 27/12/2026)", "source": "https://docs.convexfinance.com/convexfinance/faq/fees"}]},
     "yield-basis": {"regle": "holders_revenue", "exclusions": []},
     "hydrex": {"regle": "holders_revenue", "exclusions": []},
