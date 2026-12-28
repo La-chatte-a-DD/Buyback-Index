@@ -1,7 +1,7 @@
 {
   "grille": "E2.1",
   "publie": true,
-  "maj": "2026-12-27",
+  "maj": "2026-12-28",
   "date_debut": "2025-12-16",
   "date_fin": "2026-12-15",
   "notes": {
@@ -4530,20 +4530,17 @@
       "verifie_le": "2026-12-20"
     },
     "kinetiq": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        31.316164666249804,
-        35.43991496678762
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 29.55787221769003,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 0.4355476031610449,
         "90j": 0.5775677828965804,
         "30j": 0.6427627202566798
       },
-      "facteur_dilution": 0.7190067041804055,
+      "facteur_dilution": 0.6786370078303685,
       "revenus_usd": {
         "365j": 2893848.1599999997,
         "90j": 772745.8200000001,
@@ -4568,60 +4565,16 @@
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-18",
-        "debut": 270386991.3367197,
+        "debut": 270000000.0,
         "debut_choisi": null,
         "date_fin": "2026-12-15",
-        "fin": 376056286.7698617,
+        "fin": 397856286.76986176,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : trois hausses (20/05, 15/10 et 27/11/2026) ; seule celle du 27/11 tombe à une date prévue par la documentation officielle (fin du blocage d'un an) ; les deux autres ne sont pas expliquées.",
-          "en": "Circulating supply from CoinGecko: three rises (20 May, 15 Oct and 27 Nov 2026); only the 27 Nov one falls on a date set by the official docs (end of the one-year cliff); the other two are unexplained."
+          "fr": "Règle de CoinGecko, lue on-chain : 1 milliard de KNTQ − les soldes des cinq portefeuilles qui ont reçu les parts du projet au lancement (croissance du protocole, équipe, fondation, investisseurs, une partie de la liquidité ; noms déduits des montants, égaux à la répartition annoncée). Cette règle redonne le chiffre de CoinGecko sans écart aux 12 dates contrôlées, y compris les trois hausses de 2026 : ce sont des sorties réelles de ces portefeuilles. Le chiffre de CoinGecko n'a plus changé du 27/11 au 15/12/2026 (376,1 M), alors que 21,8 M KNTQ de plus en étaient sortis : la lecture on-chain donne 397,9 M. Avec le chiffre de CoinGecko, la note serait de 31,3. Après la fin de la mesure, 73,7 M KNTQ de plus sont sortis avant le 27/12/2026.",
+          "en": "CoinGecko's rule, read on-chain: 1 billion KNTQ − the balances of the five wallets that received the project's shares at launch (protocol growth, team, foundation, investors, part of the liquidity; names inferred from the amounts, which equal the announced allocation). This rule gives CoinGecko's figure with no gap on the 12 dates checked, including the three rises of 2026: they are real outflows from these wallets. CoinGecko's figure did not change from 27 Nov to 15 Dec 2026 (376.1M), while another 21.8M KNTQ had left them: the on-chain reading gives 397.9M. With CoinGecko's figure, the score would be 31.3. After the end of the measurement, another 73.7M KNTQ left before 27 Dec 2026."
         },
-        "sauts": [
-          {
-            "dates": [
-              "2026-05-20"
-            ],
-            "variation": 10000000.0,
-            "explique": false,
-            "texte": null,
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-10-15"
-            ],
-            "variation": 33757504.13170123,
-            "explique": false,
-            "texte": null,
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-11-27"
-            ],
-            "variation": 50970140.99999988,
-            "explique": true,
-            "texte": {
-              "fr": "Fin du blocage d'un an des contributeurs et des investisseurs (lancement du 27/11/2025), suivi de deux ans de déblocage mensuel, d'après la documentation officielle. Le montant débloqué ce jour-là n'est pas détaillé : la hausse est comptée en entier comme dilution.",
-              "en": "End of the one-year cliff for contributors and investors (27 Nov 2025 launch), followed by two years of monthly unlocks, according to the official docs. The amount unlocked that day is not detailed: the rise is counted in full as dilution."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "Documentation Kinetiq : KNTQ",
-                  "en": "Kinetiq docs: KNTQ"
-                },
-                "url": "https://kinetiq.xyz/docs/kntq"
-              }
-            ]
-          }
-        ],
-        "regle_transition": {
-          "fin_sans_hausses": 332298782.63816047,
-          "fin_sans_baisses": 376056286.7698617,
-          "score_sans_hausses": 35.43991496678762,
-          "score_sans_baisses": 31.316164666249804
-        }
+        "sauts": [],
+        "regle_transition": null
       },
       "sources": [
         {
@@ -4658,9 +4611,30 @@
             "en": "DefiLlama: KNTQ token rights"
           },
           "url": "https://defillama.com/protocol/token-rights/kinetiq"
+        },
+        {
+          "label": {
+            "fr": "The Defiant : répartition des KNTQ au lancement",
+            "en": "The Defiant: KNTQ allocation at launch"
+          },
+          "url": "https://thedefiant.io/news/defi/hyperliquid-based-kinetiq-unveils-kntq-governance-token"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : adresses, blocs et soldes",
+            "en": "Our on-chain reading: addresses, blocks and balances"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_kinetiq.json"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : calcul de l'offre en circulation",
+            "en": "CoinGecko: how circulating supply is calculated"
+          },
+          "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
         }
       ],
-      "verifie_le": "2026-12-18"
+      "verifie_le": "2026-12-28"
     },
     "pulsex": {
       "statut": "note",
@@ -6409,7 +6383,7 @@
       "motif": "sauts",
       "score": null,
       "fourchette": [
-        24.50280212877092,
+        26.917253966626717,
         38.425638222934055
       ],
       "motif_detail": null,
@@ -6448,8 +6422,8 @@
         "date_fin": "2026-12-15",
         "fin": 316910100.195375,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 87,9 M → 316,9 M YB. Elle reste à 87,91 M jusqu'au 03/05/2026, puis gagne 94,9 M en un jour. Des déblocages officiels ont bien lieu (équipe, investisseurs, réserve de l'écosystème), mais aucun ne correspond à cette date ni à ce montant ; les deux baisses n'ont pas d'explication officielle trouvée non plus.",
-          "en": "Circulating supply from CoinGecko: 87.9M → 316.9M YB. It stays at 87.91M until 3 May 2026, then gains 94.9M in one day. Official unlocks do take place (team, investors, ecosystem reserve), but none matches this date or this amount; we found no official explanation for the two drops either."
+          "fr": "Circulation tirée de CoinGecko : 87,9 M → 316,9 M YB. Elle reste à 87,91 M jusqu'au 03/05/2026, puis gagne 94,9 M en un jour. Des déblocages officiels ont bien lieu (équipe, investisseurs, réserve de l'écosystème), mais aucun ne correspond à cette date ni à ce montant, et aucun transfert de plus de 5 M YB n'a eu lieu la veille. Les deux baisses sont des blocages en veYB, lus on-chain.",
+          "en": "Circulating supply from CoinGecko: 87.9M → 316.9M YB. It stays at 87.91M until 3 May 2026, then gains 94.9M in one day. Official unlocks do take place (team, investors, ecosystem reserve), but none matches this date or this amount, and no transfer above 5M YB took place the day before. The two drops are veYB locks, read on-chain."
         },
         "sauts": [
           {
@@ -6469,25 +6443,54 @@
               "2026-08-22"
             ],
             "variation": -10124650.02684787,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "explique": true,
+            "texte": {
+              "fr": "Blocage : le 21/08/2026 à 14 h 53 UTC, 10 922 738 YB ont été bloqués en veYB par un seul portefeuille multisignature. La baisse de CoinGecko (10 124 650) correspond à ce montant, moins la hausse habituelle d'un jour (environ 0,8 M).",
+              "en": "Lock: on 21 Aug 2026 at 14:53 UTC, 10,922,738 YB were locked as veYB by a single multi-signature wallet. CoinGecko's drop (10,124,650) matches this amount, minus the usual one-day rise (about 0.8M)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Blockscout : blocage de 10 922 738 YB",
+                  "en": "Blockscout: lock of 10,922,738 YB"
+                },
+                "url": "https://eth.blockscout.com/tx/0x48eadd599ec433eec11d4d2f23ca7eb7b4df041fc7a45a2686104fd1c18da3dd"
+              }
+            ]
           },
           {
             "dates": [
               "2026-09-14"
             ],
             "variation": -21102969.158524394,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "explique": true,
+            "texte": {
+              "fr": "Blocage : le 13/09/2026 vers 16 h 30 UTC, 22 001 338 YB venant de deux contrats de déblocage progressif ont été bloqués en veYB (20 001 338 puis 2 000 000). La baisse de CoinGecko (21 102 969) correspond à ce montant, moins la hausse habituelle d'un jour (environ 0,9 M).",
+              "en": "Lock: on 13 Sep 2026 around 16:30 UTC, 22,001,338 YB from two vesting contracts were locked as veYB (20,001,338 and 2,000,000). CoinGecko's drop (21,102,969) matches this amount, minus the usual one-day rise (about 0.9M)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Blockscout : blocage de 20 001 338 YB",
+                  "en": "Blockscout: lock of 20,001,338 YB"
+                },
+                "url": "https://eth.blockscout.com/tx/0xc475ad4acabe195bcd22d0277a4dd9cdfc0cfd9c25fe270ecac9b51009fdf1a2"
+              },
+              {
+                "label": {
+                  "fr": "Blockscout : blocage de 2 000 000 YB",
+                  "en": "Blockscout: lock of 2,000,000 YB"
+                },
+                "url": "https://eth.blockscout.com/tx/0xdf638e54b900323612204fe6ae7fea95f994f43bb4614603a16abcc65748b0a7"
+              }
+            ]
           }
         ],
         "regle_transition": {
           "fin_sans_hausses": 221996303.6672935,
-          "fin_sans_baisses": 348137719.3807473,
+          "fin_sans_baisses": 316910100.195375,
           "score_sans_hausses": 38.425638222934055,
-          "score_sans_baisses": 24.50280212877092
+          "score_sans_baisses": 26.917253966626717
         }
       },
       "sources": [
@@ -6537,13 +6540,10 @@
       "verifie_le": "2026-12-27"
     },
     "hydrex": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        52.689829038341664,
-        58.073677191476534
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 58.073677191476534,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 1.1668837028511916,
@@ -6580,8 +6580,8 @@
         "date_fin": "2026-12-15",
         "fin": 46710137.6919884,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 27,1 M → 46,7 M HYDX, avec une baisse de 4,8 M en un jour le 21/01/2026. Nous n'avons pas trouvé de source officielle qui l'explique, et le nœud public de Base ne permet pas de relire cette date.",
-          "en": "Circulating supply from CoinGecko: 27.1M → 46.7M HYDX, with a 4.8M drop in one day on 21 Jan 2026. We found no official source that explains it, and the public Base node does not allow this date to be read."
+          "fr": "Circulation tirée de CoinGecko : 27,1 M → 46,7 M HYDX, avec une baisse de 4,8 M en un jour le 21/01/2026, due à un burn lu on-chain.",
+          "en": "Circulating supply from CoinGecko: 27.1M → 46.7M HYDX, with a 4.8M drop in one day on 21 Jan 2026, caused by a burn read on-chain."
         },
         "sauts": [
           {
@@ -6589,17 +6589,23 @@
               "2026-01-21"
             ],
             "variation": -4772843.129984133,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "explique": true,
+            "texte": {
+              "fr": "Burn : le 20/01/2026 à 15 h 24 UTC, un portefeuille multisignature (Safe) a détruit 4 946 920 HYDX. La baisse affichée par CoinGecko (4 772 843) correspond à ce burn, moins environ 0,17 M HYDX, du même ordre que la hausse des jours précédents (jusqu'à 0,15 M par jour).",
+              "en": "Burn: on 20 Jan 2026 at 15:24 UTC, a multi-signature wallet (Safe) destroyed 4,946,920 HYDX. The drop shown by CoinGecko (4,772,843) matches this burn, minus about 0.17M HYDX, the same order as the rise of the previous days (up to 0.15M per day)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Blockscout : burn de 4 946 920 HYDX",
+                  "en": "Blockscout: burn of 4,946,920 HYDX"
+                },
+                "url": "https://base.blockscout.com/tx/0xeaead7fe38575ad9a2fe08f7620e0ffda5d60a7fe1757fa98f049f4211f5aeae"
+              }
+            ]
           }
         ],
-        "regle_transition": {
-          "fin_sans_hausses": 46710137.6919884,
-          "fin_sans_baisses": 51482980.821972534,
-          "score_sans_hausses": 58.073677191476534,
-          "score_sans_baisses": 52.689829038341664
-        }
+        "regle_transition": null
       },
       "sources": [
         {

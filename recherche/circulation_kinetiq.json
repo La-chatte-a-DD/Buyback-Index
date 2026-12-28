@@ -1,0 +1,176 @@
+{
+  "a_propos": "Circulation de KNTQ lue on-chain : offre totale − cinq portefeuilles du projet (règle de CoinGecko, retrouvée et vérifiée). Méthode : en-tête de recherche/circulation_kinetiq.py.",
+  "calcule_le": "2026-12-28T11:05:37+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-18",
+  "date_fin": "2026-12-15",
+  "debut": 270000000.0,
+  "fin": 397856286.76986176,
+  "facteur_dilution": 0.6786370078303685,
+  "facteur_dilution_prudent": 0.6786370078303685,
+  "lectures": [
+    {
+      "date": "2025-12-18",
+      "bloc": 22125107,
+      "horodatage": 1766016000,
+      "offre_totale": "1000000000000000000000000000",
+      "exclus": {
+        "croissance_du_protocole": "300000000000000000000000000",
+        "equipe": "235000000000000000000000000",
+        "fondation": "100000000000000000000000000",
+        "investisseurs": "75000000000000000000000000",
+        "liquidite": "20000000000000000000000000"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 53919550,
+      "horodatage": 1797292800,
+      "offre_totale": "1000000000000000000000000000",
+      "exclus": {
+        "croissance_du_protocole": "255645306800138227293839118",
+        "equipe": "235000000000000000000000000",
+        "fondation": "100000000000000000000000000",
+        "investisseurs": "2021740000000000000000000",
+        "liquidite": "9476666430000000000000000"
+      }
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2026-01-01",
+      "bloc": 23354779,
+      "lue": 270000000.0,
+      "coingecko": 270000000.0,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-05-20",
+      "bloc": 35563156,
+      "lue": 280000000.0,
+      "coingecko": 280000000.0,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-05-27",
+      "bloc": 36177944,
+      "lue": 280476190.48,
+      "coingecko": 280476190.5,
+      "ecart_pct": 7.130718238101963e-09
+    },
+    {
+      "date": "2026-08-19",
+      "bloc": 43555522,
+      "lue": 275476190.48,
+      "coingecko": 275476190.5,
+      "ecart_pct": 7.260148038312764e-09
+    },
+    {
+      "date": "2026-08-25",
+      "bloc": 44082495,
+      "lue": 280476190.48,
+      "coingecko": 280476190.5,
+      "ecart_pct": 7.130718238101963e-09
+    },
+    {
+      "date": "2026-10-15",
+      "bloc": 48561822,
+      "lue": 314233794.61170125,
+      "coingecko": 314233794.61170125,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-10-17",
+      "bloc": 48737502,
+      "lue": 314983794.61170125,
+      "coingecko": 314983794.6,
+      "ecart_pct": 3.7148728537772513e-09
+    },
+    {
+      "date": "2026-10-23",
+      "bloc": 49264542,
+      "lue": 315918523.61170125,
+      "coingecko": 315918523.6,
+      "ecart_pct": 3.7038816458334622e-09
+    },
+    {
+      "date": "2026-10-31",
+      "bloc": 49967207,
+      "lue": 319623645.76986176,
+      "coingecko": 319623645.8,
+      "ecart_pct": 9.429290681595148e-09
+    },
+    {
+      "date": "2026-11-07",
+      "bloc": 50582030,
+      "lue": 321523645.76986176,
+      "coingecko": 321523645.8,
+      "ecart_pct": 9.373568587989212e-09
+    },
+    {
+      "date": "2026-11-20",
+      "bloc": 51723774,
+      "lue": 324523645.76986176,
+      "coingecko": 324523645.8,
+      "ecart_pct": 9.286915680917218e-09
+    },
+    {
+      "date": "2026-11-27",
+      "bloc": 52338594,
+      "lue": 376056286.76986176,
+      "coingecko": 376056286.7698617,
+      "ecart_pct": 2.220446049250313e-14
+    }
+  ],
+  "retards_coingecko": [
+    {
+      "date": "2025-12-18",
+      "bloc": 22125107,
+      "lue": 270000000.0,
+      "coingecko": 270386991.3367197,
+      "ecart_pct": 0.14312498349365876
+    },
+    {
+      "date": "2026-05-19",
+      "bloc": 35475316,
+      "lue": 270000000.0,
+      "coingecko": 270000000.0,
+      "ecart_pct": 0.0
+    },
+    {
+      "date": "2026-10-14",
+      "bloc": 48473982,
+      "lue": 319186651.5217012,
+      "coingecko": 280476290.48,
+      "ecart_pct": 13.801651817147631
+    },
+    {
+      "date": "2026-11-26",
+      "bloc": 52250754,
+      "lue": 325086145.76986176,
+      "coingecko": 325086145.7698618,
+      "ecart_pct": 2.220446049250313e-14
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 53919550,
+      "lue": 397856286.76986176,
+      "coingecko": 376056286.7698617,
+      "ecart_pct": 5.797004535478267
+    }
+  ],
+  "rpc": "https://hyperliquid-rpc.publicnode.com",
+  "contrat": "0x000000000000780555bD0BCA3791f89f9542c2d6",
+  "exclus": {
+    "croissance_du_protocole": "0x5bd9e766c0151dcfbc4246e5f8b3193c4beeaae4",
+    "equipe": "0x373e0b6b57818ac2bb3a3e55e31128d5f880d90e",
+    "fondation": "0xf50ad63714f10f4e96eeabd43d549c8232992b36",
+    "investisseurs": "0x9ef3b3a49ee9a2fd28a10f6e9407219e7ceca1a2",
+    "liquidite": "0x4664b0453c7c483e2e262ca54351ade71b6be734"
+  },
+  "sources": [
+    "https://thedefiant.io/news/defi/hyperliquid-based-kinetiq-unveils-kntq-governance-token",
+    "https://kinetiq.xyz/docs/kntq",
+    "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+  ]
+}

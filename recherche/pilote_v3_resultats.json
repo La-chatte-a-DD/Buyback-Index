@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-27T20:37:59.916620+00:00",
+  "date_recalcul": "2026-12-28T11:05:37.690393+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -10565,12 +10565,13 @@
         "facteur_dilution": 0.7190067041804055
       },
       "circulation_retenue": {
-        "serie": "coingecko",
+        "serie": "circulation_kinetiq.json",
         "date_debut": "2025-12-18",
-        "debut": 270386991.3367197,
-        "fin": 376056286.7698617,
-        "facteur_dilution": 0.7190067041804055,
-        "facteur_dilution_prudent": null
+        "debut": 270000000.0,
+        "fin": 397856286.76986176,
+        "facteur_dilution": 0.6786370078303685,
+        "facteur_dilution_prudent": 0.6786370078303685,
+        "regle": "coingecko"
       },
       "retenu": {
         "regle": {
@@ -10592,8 +10593,8 @@
       "part_frais_30j": 0.15603143791111526,
       "taux_HR_30j": 0.6427627202566798,
       "taux_retenu_30j": 0.6427627202566798,
-      "score_E2_brut": 31.316164666249804,
-      "score_E21": 31.316164666249804
+      "score_E2_brut": 29.55787221769003,
+      "score_E21": 29.55787221769003
     },
     "aethir": {
       "nom": "Aethir",
@@ -33013,10 +33014,10 @@
       "raydium": 19,
       "o1-exchange": "non calculable",
       "thorchain": 38,
-      "sky": 30,
+      "sky": 29,
       "geodnet": 25,
       "debridge": 20,
-      "kinetiq": 29,
+      "kinetiq": 31,
       "aethir": "non calculable",
       "pyth": 22,
       "near": 8,
@@ -33024,7 +33025,7 @@
       "venice": 11,
       "world-liberty-financial": 39,
       "derive": 26,
-      "layerzero": 31,
+      "layerzero": 30,
       "ore": 13,
       "spark": 27,
       "meteora": 40,
@@ -33063,10 +33064,10 @@
       "raydium": 32,
       "o1-exchange": "à compléter",
       "thorchain": 27,
-      "sky": 21,
+      "sky": 20,
       "geodnet": 19,
       "debridge": 32,
-      "kinetiq": 20,
+      "kinetiq": 21,
       "aethir": 30,
       "pyth": 32,
       "near": 32,
@@ -33097,11 +33098,11 @@
   "changements": {
     "score_v2 → score_E2_brut": {
       "projets_compares": 33,
-      "changements": 32
+      "changements": 31
     },
     "score_E2_brut → score_E21": {
       "projets_compares": 41,
-      "changements": 37
+      "changements": 38
     }
   },
   "anomalies": [
