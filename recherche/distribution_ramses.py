@@ -3,17 +3,20 @@
 DefiLlama compte les frais des pools au moment où ils sont attribués, sur plusieurs blockchains. Ici :
 - HyperEVM : frais (NotifyReward) et incitations de vote (VotesIncentivized) reçus par tous les contrats de
   distribution du Voter (getAllFeeDistributors), un paiement à la fois, au prix du jour. Prix : bougies
-  quotidiennes d'Hyperliquid, CoinGecko pour RAM et fBOMB ; parts de pools « WHYPE/RAM » et « RAM/fBOMB » d'après
+  quotidiennes d'Hyperliquid, CoinGecko pour RAM et fBOMB ; parts de pools « WHYPE/RAM » et « hyperRAM » d'après
   leurs réserves au bloc du paiement ; les quelques tokens sans prix comptent pour 0 (liste dans le fichier) ;
 - Robinhood Chain : la part du protocole rachète des tokens envoyés à l'adresse de burn. Le nœud gratuit ne donne
   que l'état actuel, sans les dates. On compare donc en tokens, pas en dollars :
   · depuis le 14/10/2026 (module de rachat de RAM) : RAM à l'adresse de burn aujourd'hui ÷ RAM que les montants de
     DefiLlama auraient achetés au prix de chaque jour. Ce taux est appliqué aux montants de DefiLlama ;
-  · du 16/08 au 13/10/2026 (« Sarcophagus », r33 enterrés) : le nombre de r33 à l'adresse de burn est compatible avec
-    le montant de DefiLlama (chaque r33 vaut au moins un RAM), qui est gardé ;
+  · du 16/08 au 13/10/2026 (« Sarcophagus », r33 enterrés) : le montant de DefiLlama (217 228 $) est gardé tel quel. Il
+    suffit qu'un r33 ait valu 0,99 RAM à l'achat pour le retrouver ; un r33 (xRAM liquide, qui capitalise ses gains)
+    représente au moins un RAM bloqué, mais son prix de marché à l'époque n'est pas lisible ;
 - Elysium : non compté. Le token racheté, « Elysium RAM », est un autre contrat, sans pont avec RAM d'après la
   documentation officielle (même règle que cvxCRV pour Convex). Ces frais restent dans les revenus.
-Limites : le taux de Robinhood Chain couvre aussi les jours écoulés depuis la fin de la fenêtre.
+- Arbitrum (4 933 $ chez DefiLlama, ancienne version de Ramses) : non mesuré, non compté.
+Limites : le taux de Robinhood Chain couvre aussi les jours écoulés depuis la fin de la fenêtre. Note selon l'hypothèse :
+environ 60 sans les r33, environ 67 si tous les montants de Robinhood Chain ont été dépensés.
 
 Usage : python recherche/distribution_ramses.py   (5 à 10 minutes ; écrit distribution_ramses.json ; reporter ensuite les
         montants dans pilote_v3_retenu.json, règle « manuel »)
@@ -41,6 +44,8 @@ TRANCHE = 50_000
 BURN = "0x000000000000000000000000000000000000dEaD"
 RAM_ROBINHOOD, R33_ROBINHOOD = "0x5173D45A1191eE33cBB7D8c7e65f21B04eD54802", "0x4e5195469a0360f5dfe811730c9ccacff0a0feee"
 SARCOPHAGE, MODULE = date(2026, 8, 16), date(2026, 10, 14)  # début des rachats de r33, puis de RAM
+RATIO_R33_MAX = 1  # un r33 vaut au moins un RAM : au-delà, le montant compté ne serait plus justifié (voir l'en-tête)
+HYPERRAM = "0x5555c2542836e7a6c8d3e133d5aa9773b65d5555"
 PRODUITS = ("ramses-cl-v2", "ramses-legacy-v2", "ramses-dlmm")
 RAM, WHYPE, FBOMB = ("0x555570a286f15ebdfe42b66ede2f724aa1ab5555", "0x5555555555555555555555555555555555555555",
                      "0xe1fb1bc7a6d1b067defe7f9ce01ab4b5c931803f")
@@ -54,9 +59,12 @@ TOKENS = {
     "0x33af3c2540ba72054e044efe504867b39ae421f5": ("UXPL", 18, "HL:XPL"), "0x9b498c3c8a0b8cd8ba1d9851d40d186f1872b44e": ("PURR", 18, "HL:PURR/USDC"),
     "0x000000000000780555bd0bca3791f89f9542c2d6": ("KNTQ", 18, "HL:@334"), "0x43cdd2ccbeb38eb62fdf54e17afbabf450ebbb01": ("ZAMA", 18, "HL:@292"),
     "0xac962fa04bf91b7fd0dc0c5c32414e0ce3c51e03": ("xHYPE", 18, "HL:HYPE"), "0xfd739d4e423301ce9385c1fb8850539d657c296d": ("kHYPE", 18, "HL:HYPE"),
-    "0x9ba2edc44e0a4632eb4723e81d4142353e1bb160": ("vkHYPE", 18, "HL:HYPE"),
+    "0x9ba2edc44e0a4632eb4723e81d4142353e1bb160": ("vkHYPE", 18, "HL:HYPE"), "0xf4d9235269a96aadafc9adae454a0618ebe37949": ("XAUt0", 6, "HL:@182"),
 }
-PARTS_DE_POOL = {"0xa33601b7811dc089cafeb7c7b97fc4c8271899b2": (WHYPE, RAM), "0x04c8702fa0853aa77021880c8e7db8cdb69b59f6": (FBOMB, RAM)}
+# Parts de pools à deux tokens reçues comme frais. hyperRAM (xRAM liquide) est compté au prix d'un RAM : prudent, il en
+# vaut un peu plus.
+PARTS_DE_POOL = {"0xa33601b7811dc089cafeb7c7b97fc4c8271899b2", "0x04c8702fa0853aa77021880c8e7db8cdb69b59f6",
+                 "0x5f5e466665397bd71f9ba595ce83e06593e51584"}
 
 
 def bougies(coin):
@@ -129,10 +137,13 @@ def valeur_part(pool, bloc, jour, prix):
     """Valeur en dollars d'une part (10^18) d'un pool à deux tokens, d'après ses réserves au bloc du paiement."""
     reserves = appel(HYPEREVM, pool, "0x0902f1ac", hex(bloc))[2:]
     offre = chaine.nombre(HYPEREVM, pool, chaine.TOTAL_SUPPLY, bloc)
-    premier = "0x" + appel(HYPEREVM, pool, "0x0dfe1681")[-40:]
-    a, b = PARTS_DE_POOL[pool]
-    tokens = (a, b) if premier == a else (b, a)
-    return sum(int(reserves[64 * i:64 * i + 64], 16) * prix_du_jour(prix[t], jour) for i, t in enumerate(tokens)) / offre
+    total = 0
+    for i, selecteur in enumerate(("0x0dfe1681", "0xd21220a7")):  # token0(), token1()
+        token = "0x" + appel(HYPEREVM, pool, selecteur)[-40:]
+        _, decimales, source = TOKENS[RAM if token == HYPERRAM else token]
+        unitaire = 1 if source == 1 else prix_du_jour(prix[RAM if token == HYPERRAM else token], jour)
+        total += int(reserves[64 * i:64 * i + 64], 16) / 10 ** decimales * unitaire
+    return total / (offre / 10 ** 18)
 
 
 def compte_par_chaine():
@@ -150,9 +161,15 @@ def compte_par_chaine():
     return total
 
 
+def prix_moyen(serie, jour):
+    """Moyenne du prix à 0 h UTC du jour et du lendemain (le prix du RAM a doublé le 14/10/2026)."""
+    lendemain = str(date.fromisoformat(jour) + timedelta(1))
+    return (prix_du_jour(serie, jour) + prix_du_jour(serie, lendemain)) / 2
+
+
 def taux_module(comptes, prix_ram, ram_brules):
-    """RAM brûlés ÷ RAM que les montants comptés depuis le 14/10/2026 auraient achetés au prix de chaque jour (au plus 1)."""
-    attendus = math.fsum(v / prix_du_jour(prix_ram, j) for j, v in comptes.items() if j >= str(MODULE))
+    """RAM brûlés ÷ RAM que les montants comptés depuis le 14/10/2026 auraient achetés au prix moyen de chaque jour (au plus 1)."""
+    attendus = math.fsum(v / prix_moyen(prix_ram, j) for j, v in comptes.items() if j >= str(MODULE))
     return min(1, ram_brules / attendus), attendus
 
 
@@ -187,8 +204,8 @@ def main():
     brules, r33 = solde(ROBINHOOD, RAM_ROBINHOOD, BURN), solde(ROBINHOOD, R33_ROBINHOOD, BURN)
     taux, attendus = taux_module(robinhood, prix[RAM], brules)
     avant_module = {j: v for j, v in robinhood.items() if j < str(MODULE)}
-    r33_equivalents = math.fsum(v / prix_du_jour(prix[RAM], j) for j, v in avant_module.items())
-    if r33_equivalents > 0 and r33 * 1.1 < r33_equivalents:
+    r33_equivalents = math.fsum(v / prix_moyen(prix[RAM], j) for j, v in avant_module.items())
+    if r33_equivalents / r33 > RATIO_R33_MAX:
         raise ValueError(f"r33 enterrés ({r33:,.0f}) trop peu nombreux pour le montant compté ({r33_equivalents:,.0f} RAM)")
     periodes = {}
     for n in pilote.DUREES:
@@ -200,7 +217,7 @@ def main():
              "calcule_le": datetime.now(timezone.utc).isoformat(timespec="seconds"), "date_fin": str(fin),
              **{f"retenu_{n}j": periodes[f"{n}j"]["retenu"] for n in pilote.DUREES}, "periodes": periodes,
              "robinhood": {"ram_a_l_adresse_de_burn": brules, "ram_attendus": attendus, "taux_applique": taux,
-                           "r33_a_l_adresse_de_burn": r33, "ram_attendus_avant_le_module": r33_equivalents},
+                           "r33_a_l_adresse_de_burn": r33, "ram_attendus_avant_le_module": r33_equivalents, "ram_par_r33_necessaire": r33_equivalents / r33},
              "paiements_hyperevm": len(liste), "contrats_hyperevm": contrats,
              "par_token_usd": {k: round(v, 2) for k, v in sorted(par_token.items(), key=lambda x: -x[1])},
              "tokens_sans_prix_nombre_de_paiements": sans_prix, "hyperevm_par_jour": {j: round(v, 2) for j, v in sorted(jours.items())}}

@@ -6857,13 +6857,13 @@
     "ramses": {
       "statut": "en_verification",
       "motif": null,
-      "score": 65.99957206049363,
+      "score": 66.4591267108591,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.9141453922432758,
-        "90j": 0.8661965828945855,
-        "30j": 0.7468728262358736
+        "365j": 0.9205105814861775,
+        "90j": 0.8731105203585316,
+        "30j": 0.7552642302167436
       },
       "facteur_dilution": 0.7219811270779734,
       "revenus_usd": {
@@ -6872,22 +6872,22 @@
         "30j": 243716.07
       },
       "retenu_usd": {
-        "365j": 2463685.74,
-        "90j": 832770.23,
-        "30j": 182024.91
+        "365j": 2480840.37,
+        "90j": 839417.36,
+        "30j": 184070.03
       },
-      "exclu_usd": 124327.34,
+      "exclu_usd": 107172.71,
       "garde_usd": null,
       "raison_exclusion": {
-        "fr": "Rachats d'un autre token sur Elysium (0,06 M$) et frais comptés par DefiLlama sans paiement ni rachat correspondant sur la blockchain (0,07 M$).",
-        "en": "Buybacks of another token on Elysium ($0.06M) and fees counted by DefiLlama with no matching payment or buyback on the blockchain ($0.07M)."
+        "fr": "Rachats d'un autre token sur Elysium (0,06 M$) et frais comptés par DefiLlama que notre lecture ne retrouve pas ou ne mesure pas (0,05 M$).",
+        "en": "Buybacks of another token on Elysium ($0.06M) and fees counted by DefiLlama that our reading does not find or does not measure ($0.05M)."
       },
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "RamsesX (DEX) attribue les frais d'échange de ses pools aux détenteurs de RAM convertis en xRAM qui votent, auxquels s'ajoutent des incitations de vote payées par des tiers. Sur Robinhood Chain, la part du protocole rachète des RAM envoyés à une adresse de burn. Compté d'après la blockchain : 2,02 M$ reçus par les votants sur HyperEVM, et environ 0,45 M$ de rachats sur Robinhood Chain. Ces rachats sont estimés : le nœud public ne donne pas leur date, donc les RAM présents à l'adresse de burn sont comparés à ceux que les montants de DefiLlama auraient achetés (88 %). Sur Elysium, les frais rachètent un autre token, « Elysium RAM », sans pont avec RAM d'après la documentation officielle : ils ne sont pas comptés. Une partie des xRAM vient de la part de la trésorerie au lancement (23 % des RAM) ; ce qu'elle reçoit n'est pas déduit.",
-        "en": "RamsesX (a DEX) allocates its pools' swap fees to holders of RAM converted to xRAM who vote, plus vote incentives paid by third parties. On Robinhood Chain, the protocol's share buys back RAM sent to a burn address. Counted from the blockchain: $2.02M received by voters on HyperEVM, and about $0.45M of buybacks on Robinhood Chain. These buybacks are an estimate: the public node does not give their dates, so the RAM held at the burn address is compared with what DefiLlama's amounts would have bought (88%). On Elysium, fees buy back another token, \"Elysium RAM\", with no bridge to RAM according to the official documentation: they are not counted. Part of the xRAM comes from the treasury's launch share (23% of RAM); what it receives is not deducted."
+        "fr": "RamsesX (DEX) attribue les frais d'échange de ses pools aux détenteurs de RAM convertis en xRAM qui votent, auxquels s'ajoutent des incitations de vote payées par des tiers. Sur Robinhood Chain, la part du protocole rachète des RAM envoyés à une adresse de burn. Compté d'après la blockchain : 2,03 M$ reçus par les votants sur HyperEVM, et environ 0,45 M$ de rachats sur Robinhood Chain. Ces rachats sont estimés, car le nœud public ne donne pas leur date. Depuis le 14/10/2026, les RAM présents à l'adresse de burn représentent 90 % de ceux que les montants de DefiLlama auraient achetés : 90 % sont comptés (0,24 M$). Du 16/08 au 13/10, le projet rachetait du r33 (xRAM liquide) : la quantité brûlée est compatible avec le montant de DefiLlama, gardé en entier (0,22 M$). Sur Elysium, les frais rachètent un autre token, « Elysium RAM », sans pont avec RAM d'après la documentation officielle : ils ne sont pas comptés. Une partie des xRAM vient de la part de la trésorerie au lancement (23 % des RAM) ; ce qu'elle reçoit n'est pas déduit.",
+        "en": "RamsesX (a DEX) allocates its pools' swap fees to holders of RAM converted to xRAM who vote, plus vote incentives paid by third parties. On Robinhood Chain, the protocol's share buys back RAM sent to a burn address. Counted from the blockchain: $2.03M received by voters on HyperEVM, and about $0.45M of buybacks on Robinhood Chain. These buybacks are an estimate, as the public node does not give their dates. Since 14 Oct 2026, the RAM held at the burn address is 90% of what DefiLlama's amounts would have bought: 90% is counted ($0.24M). From 16 Aug to 13 Oct, the project bought back r33 (liquid xRAM): the quantity burned is consistent with DefiLlama's amount, kept in full ($0.22M). On Elysium, fees buy back another token, \"Elysium RAM\", with no bridge to RAM according to the official documentation: they are not counted. Part of the xRAM comes from the treasury's launch share (23% of RAM); what it receives is not deducted."
       },
       "garde": null,
       "circulation": {
