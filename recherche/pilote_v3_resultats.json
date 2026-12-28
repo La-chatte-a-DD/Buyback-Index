@@ -38706,7 +38706,7 @@
       "aave": 40,
       "gmx": 34,
       "sun": 30,
-      "reserve-protocol": 3,
+      "reserve-protocol": 2,
       "curve": 6,
       "raydium": 40,
       "o1-exchange": "à compléter",
@@ -38759,7 +38759,7 @@
     },
     "score_E2_brut → score_E21": {
       "projets_compares": 49,
-      "changements": 44
+      "changements": 47
     }
   },
   "anomalies": [

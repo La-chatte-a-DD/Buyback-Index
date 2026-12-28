@@ -869,7 +869,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Aave | 66.0 | 12 | 14.0 | 44 | 0.0 | 40 |
 | GMX | 64.0 | 13 | 63.2 | 23 | 10.5 | 34 |
 | SUN | 64.0 | 13 | 23.8 | 42 | 23.8 | 30 |
-| Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 3 |
+| Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 11 | 87.4 | 6 |
 | Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
@@ -915,7 +915,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
 
 - Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 44 (sur 49 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 47 (sur 49 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
