@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 
 import circulation_ethereum as c
 import pilote_v3 as pilote
@@ -27,6 +28,22 @@ class TestCirculationEthereum(unittest.TestCase):
             c.construire("tornado-cash", lecture("2025-12-18", 1000, 1000), FIN, [(FIN, 600)])
         with self.assertRaisesRegex(ValueError, "incomplète"):
             c.construire("tornado-cash", dict(DEBUT, exclus={}), FIN, [(FIN, 600)])
+
+    def test_yb_intransferables(self):
+        """Avant le 17/03/2026 : tout le solde de l'équipe et des investisseurs est retiré, plus les bénéficiaires."""
+        token = c.TOKENS["yield-basis"]
+        liste = c.cliffs(token)
+        self.assertEqual((len(liste["contrats"]), len(set(liste["contrats"]))), (92, 92))
+        self.assertEqual([c.avant_cliff(token, j) for j in ("2026-03-17", "2026-03-18")], [True, False])
+        self.assertFalse(c.avant_cliff(c.TOKENS["tornado-cash"], "2025-12-18"))
+
+        def nombre(contrat, donnees, bloc):
+            return 5 if donnees == c.LOCKED_SUPPLY else 7 if donnees.startswith(c.BALANCE_OF) else 10 ** 6
+        with patch.object(c, "nombre", nombre), patch.object(c, "premier_bloc", lambda j, d: 1):
+            avant, apres = c.lire(token, "2025-12-18", 1)["exclus"], c.lire(token, "2026-12-15", 1)["exclus"]
+        self.assertEqual([avant[k] for k in ("deblocage_1_equipe", "deblocage_3", c.CLIFFS)], ["7", "5", str(92 * 7)])
+        self.assertEqual(apres["deblocage_1_equipe"], "5")
+        self.assertNotIn(c.CLIFFS, apres)
 
     def test_fichiers_enregistres(self):
         projets = json.loads(pilote.RESULTATS.read_text(encoding="utf-8"))["projets"]

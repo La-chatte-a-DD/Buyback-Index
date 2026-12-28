@@ -69,11 +69,8 @@ class TestNotesE21(unittest.TestCase):
         notes = n.generer()["notes"]
         # montants du 10 au 16/09/2026 comptés 0 par DefiLlama alors que son code date le partage du 10/09
         self.assertEqual((notes["sat-rush"]["statut"], notes["sat-rush"]["motif"]), ("hors_notation", "montants_reverses"))
-        for ident, fourchette in {"yield-basis": ["26.9", "38.4"]}.items():
-            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
-            self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
-        # Hydrex (burn) expliqué et Kinetiq lu on-chain (circulation_kinetiq.py) le 28/12/2026
-        for ident, valeur in {"hydrex": "58.1", "kinetiq": "29.6"}.items():
+        # Hydrex (burn) expliqué, Kinetiq et Yield Basis lus on-chain le 28/12/2026
+        for ident, valeur in {"hydrex": "58.1", "kinetiq": "29.6", "yield-basis": "26.3"}.items():
             self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
                              ("en_verification", valeur), ident)
         # Convex : saut du 31/03/2026 expliqué le 28/12/2026 (transfert vers la trésorerie)

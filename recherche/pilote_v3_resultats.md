@@ -655,6 +655,8 @@ Part versée aux détenteurs d'un autre token (retirée du Holders Revenue) :
 
 Circulation CoinGecko (2025-12-18) — 87 907 139.5 → 316 910 100.2 · Dilution — 0.2774
 
+Circulation retenue (circulation_yield-basis.json, 2025-12-18) — 85 902 719.9 → 316 982 381.1 · Dilution — 0.2710 (prudent — 0.2710) · CoinGecko sert de contrôle
+
 Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
@@ -821,7 +823,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Usual | — | — | 13.3 | 42 | 13.3 | 30 |
 | Sat Rush | — | — | 23.1 | 40 | 23.1 | 29 |
 | Convex | — | — | 92.3 | 5 | 75.4 | 10 |
-| Yield Basis | — | — | 26.9 | 38 | 26.9 | 27 |
+| Yield Basis | — | — | 26.3 | 38 | 26.3 | 27 |
 | Hydrex | — | — | 58.1 | 25 | 58.1 | 19 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
 | Pons | — | — | 65.2 | 20 | 65.2 | 16 |

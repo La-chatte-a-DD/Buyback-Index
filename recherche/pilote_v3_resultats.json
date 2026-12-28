@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-28T15:05:47.657554+00:00",
+  "date_recalcul": "2026-12-28T15:31:52.013978+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -31662,12 +31662,13 @@
         ]
       },
       "circulation_retenue": {
-        "serie": "coingecko",
+        "serie": "circulation_yield-basis.json",
         "date_debut": "2025-12-18",
-        "debut": 87907139.54315682,
-        "fin": 316910100.195375,
-        "facteur_dilution": 0.2773882545521966,
-        "facteur_dilution_prudent": null
+        "debut": 85902719.92916936,
+        "fin": 316982381.10335445,
+        "facteur_dilution": 0.2710015604973329,
+        "facteur_dilution_prudent": 0.2710015604973329,
+        "regle": "coingecko"
       },
       "retenu": {
         "regle": {
@@ -31689,8 +31690,8 @@
       "part_frais_30j": 0.08735210652695918,
       "taux_HR_30j": 0.8500059435685186,
       "taux_retenu_30j": 0.8500059435685186,
-      "score_E2_brut": 26.917253966626717,
-      "score_E21": 26.917253966626717
+      "score_E2_brut": 26.29750073965812,
+      "score_E21": 26.29750073965812
     },
     "hydrex": {
       "nom": "Hydrex",
