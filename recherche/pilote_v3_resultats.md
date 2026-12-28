@@ -576,6 +576,8 @@ Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il cont
 
 Circulation CoinGecko (2025-12-18) — 3 807 785.5 → 4 745 242.7 · Dilution — 0.8024
 
+Circulation retenue (circulation_tornado-cash.json, 2025-12-18) — 4 877 199.5 → 4 745 242.7 · Dilution — 1.0000 (prudent — 1.0000) · CoinGecko sert de contrôle
+
 Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
@@ -775,21 +777,21 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
-| Uniswap | 76.0 | 2 | 99.0 | 3 | 99.0 | 3 |
+| Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 4 |
 | PancakeSwap | 74.0 | 3 | 65.7 | 18 | 65.7 | 14 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
-| PulseX | 73.0 | 4 | 85.6 | 10 | 85.6 | 6 |
-| Render Network | 72.0 | 6 | 88.5 | 7 | 88.5 | 4 |
+| PulseX | 73.0 | 4 | 85.6 | 11 | 85.6 | 7 |
+| Render Network | 72.0 | 6 | 88.5 | 8 | 88.5 | 5 |
 | Pendle | 72.0 | 6 | 69.3 | 17 | 69.3 | 13 |
 | Pump.fun | 71.0 | 8 | 48.4 | 28 | 48.4 | 21 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 6 | 64.2 | 17 |
+| Lighter | 69.0 | 10 | 90.8 | 7 | 64.2 | 17 |
 | Jupiter | 68.0 | 11 | 39.4 | 32 | 0.0 | 37 |
 | Aave | 66.0 | 12 | 14.0 | 41 | 0.0 | 37 |
 | GMX | 64.0 | 13 | 63.2 | 21 | 10.5 | 31 |
 | SUN | 64.0 | 13 | 23.8 | 39 | 23.8 | 28 |
-| Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
-| Curve Finance | 59.0 | 16 | 87.4 | 9 | 87.4 | 5 |
+| Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 3 |
+| Curve Finance | 59.0 | 16 | 87.4 | 10 | 87.4 | 6 |
 | Raydium | 59.0 | 16 | 59.3 | 23 | 0.0 | 37 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
 | THORChain | 59.0 | 16 | 9.8 | 43 | 9.8 | 32 |
@@ -799,26 +801,26 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Kinetiq | 56.0 | 23 | 29.6 | 35 | 29.6 | 25 |
 | Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 35 |
 | Pyth Network | 55.0 | 25 | 49.7 | 26 | 0.0 | 37 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 8 | 0.0 | 37 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 9 | 0.0 | 37 |
 | edgeX | 53.0 | 26 | 49.1 | 27 | 49.1 | 20 |
-| Venice | 52.0 | 28 | 85.0 | 11 | 85.0 | 7 |
+| Venice | 52.0 | 28 | 85.0 | 12 | 85.0 | 8 |
 | World Liberty Financial | 51.0 | 29 | 7.7 | 44 | 3.9 | 33 |
 | Derive | 51.0 | 29 | 42.2 | 30 | 0.0 | 37 |
 | LayerZero | 51.0 | 29 | 30.9 | 34 | 0.0 | 37 |
 | ORE | 50.0 | 32 | 77.5 | 13 | 77.5 | 9 |
 | Spark | 49.0 | 33 | 41.6 | 31 | 0.0 | 37 |
 | Meteora | 47.0 | 34 | 7.0 | 45 | 2.9 | 34 |
-| Chainlink | 45.0 | 35 | 90.8 | 5 | 0.0 | 37 |
+| Chainlink | 45.0 | 35 | 90.8 | 6 | 0.0 | 37 |
 | Collector Crypt | 41.0 | 36 | 0.2 | 46 | 0.1 | 36 |
 | Lido | 23.0 | 37 | 29.1 | 36 | 0.0 | 37 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
 | StonkFun | — | — | 59.4 | 22 | 59.4 | 18 |
 | nest | — | — | 65.3 | 19 | 65.3 | 15 |
-| Tornado Cash | — | — | 80.2 | 12 | 80.2 | 8 |
+| Tornado Cash | — | — | 100.0 | 1 | 100.0 | 1 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
 | Usual | — | — | 13.3 | 42 | 13.3 | 30 |
 | Sat Rush | — | — | 23.1 | 40 | 23.1 | 29 |
-| Convex | — | — | 92.3 | 4 | 75.4 | 10 |
+| Convex | — | — | 92.3 | 5 | 75.4 | 10 |
 | Yield Basis | — | — | 26.9 | 38 | 26.9 | 27 |
 | Hydrex | — | — | 58.1 | 25 | 58.1 | 19 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
@@ -829,7 +831,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | SSV Network | — | — | 69.6 | 15 | 69.6 | 11 |
 
 - Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 42 (sur 46 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 41 (sur 46 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
