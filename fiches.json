@@ -1745,6 +1745,10 @@
    "alertes": [],
    "programme": [
     {
+     "fr": "Vote de juin 2026 : les frais des produits annexes (hors AMM v2, v3 et Infinity) vont à la trésorerie au lieu du burn",
+     "en": "June 2026 vote: fees from side products (outside AMM v2, v3 and Infinity) go to the treasury instead of the burn"
+    },
+    {
      "fr": "Tokenomics 3.0 (avril 2025) : fin de veCAKE, baisse des émissions, rachat et burn hebdomadaire",
      "en": "Tokenomics 3.0 (April 2025): veCAKE retired, lower emissions, weekly buyback and burn"
     },

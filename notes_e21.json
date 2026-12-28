@@ -941,24 +941,24 @@
     "sky": {
       "statut": "en_verification",
       "motif": null,
-      "score": 31.191324647497318,
+      "score": 30.18510141892022,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.3163021371319695,
-        "90j": 0.556686031339934,
-        "30j": 0.8057313985721553
+        "365j": 0.30609832048655156,
+        "90j": 0.4866869536637375,
+        "30j": 0.7592298769451694
       },
       "facteur_dilution": 0.9861243724219128,
       "revenus_usd": {
-        "365j": 182147198,
-        "90j": 41865755,
-        "30j": 14845312
+        "365j": 188083162.0,
+        "90j": 47801719.0,
+        "30j": 15693492.0
       },
       "retenu_usd": {
-        "365j": 57613548.0,
-        "90j": 23306081.0,
-        "30j": 11961334.0
+        "365j": 57571940.0,
+        "90j": 23264473.0,
+        "30j": 11914968.0
       },
       "exclu_usd": 0.0,
       "garde_usd": null,
@@ -1015,29 +1015,29 @@
           "url": "https://coinranking.com/news/sky-core-council-starts-one-off-5-25-million-usds-buyback"
         }
       ],
-      "verifie_le": "2026-12-17"
+      "verifie_le": "2026-12-28"
     },
     "ore": {
       "statut": "en_verification",
       "motif": null,
-      "score": 77.52187045911654,
+      "score": 68.12590734860926,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.9889043998153777,
-        "90j": 0.9861222101350271,
-        "30j": 0.9743272139146381
+        "365j": 0.8690452013020512,
+        "90j": 0.779428454689951,
+        "30j": 0.7690826337556027
       },
       "facteur_dilution": 0.7839167312188053,
       "revenus_usd": {
-        "365j": 35700998,
-        "90j": 10085972,
-        "30j": 2495444
+        "365j": 39450368.0,
+        "90j": 11140884.0,
+        "30j": 2741773.0
       },
       "retenu_usd": {
-        "365j": 35304874.0,
-        "90j": 9946001.0,
-        "30j": 2431379.0
+        "365j": 34284153.0,
+        "90j": 8683522.0,
+        "30j": 2108650.0
       },
       "exclu_usd": 0.0,
       "garde_usd": null,
@@ -1046,8 +1046,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "À chaque tour de minage, une part du SOL engagé va à la trésorerie, qui achète des ORE sur le marché : 90 % sont « enterrés » (terme du projet : « buried », retirés de la circulation, mais qui peuvent être réémis tant que l'offre est sous le plafond de 3 M) et 10 % sont distribués aux stakers. Depuis septembre 2026, une part du SOL (jusqu'à 15 %) va au gestionnaire de liquidité. Compté : le Holders Revenue de DefiLlama.",
-        "en": "Every mining round, part of the SOL deployed goes to the treasury, which buys ORE on the market: 90% is \"buried\" (the project's term: removed from circulation, but it can be reissued while supply is below the 3M cap) and 10% is distributed to stakers. Since September 2026, part of the SOL (up to 15%) goes to the liquidity manager. Counted: DefiLlama's Holders Revenue."
+        "fr": "À chaque tour de minage, une part du SOL engagé va à la trésorerie, qui achète des ORE sur le marché : 90 % sont « enterrés » (terme du projet : « buried », retirés de la circulation, mais qui peuvent être réémis tant que l'offre est sous le plafond de 3 M) et 10 % sont distribués aux stakers. Depuis septembre 2026, une part du SOL (jusqu'à 15 %) va au gestionnaire de liquidité. S'y ajoutent des frais d'administration de 1 % du SOL engagé, versés à un compte du projet : DefiLlama les compte dans les revenus, pas dans les montants reversés. Compté : le Holders Revenue de DefiLlama.",
+        "en": "Every mining round, part of the SOL deployed goes to the treasury, which buys ORE on the market: 90% is \"buried\" (the project's term: removed from circulation, but it can be reissued while supply is below the 3M cap) and 10% is distributed to stakers. Since September 2026, part of the SOL (up to 15%) goes to the liquidity manager. On top of this, an admin fee of 1% of the SOL deployed goes to an account of the project: DefiLlama counts it in revenue, not in the amounts returned. Counted: DefiLlama's Holders Revenue."
       },
       "garde": null,
       "circulation": {
@@ -1094,7 +1094,7 @@
           "url": "https://blockworks.com/insights/ore-dashboard-primer"
         }
       ],
-      "verifie_le": "2026-12-17"
+      "verifie_le": "2026-12-28"
     },
     "world-liberty-financial": {
       "statut": "hors_notation",
@@ -1464,34 +1464,37 @@
     "pancakeswap": {
       "statut": "en_verification",
       "motif": null,
-      "score": 65.74238767464311,
+      "score": 65.12252326614242,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.6574238767464311,
-        "90j": 0.6515938719714659,
-        "30j": 0.6399822284369788
+        "365j": 0.6512252326614243,
+        "90j": 0.6000523159553889,
+        "30j": 0.5746516493645744
       },
       "facteur_dilution": 1,
       "revenus_usd": {
-        "365j": 52269103.9,
-        "90j": 11559199.44,
-        "30j": 3083127.8
+        "365j": 70508024.9,
+        "90j": 13495997.44,
+        "30j": 3461411.8
       },
       "retenu_usd": {
-        "365j": 34362956.92,
-        "90j": 7531903.5200000005,
-        "30j": 1973147.0
+        "365j": 45916604.92,
+        "90j": 8098304.52,
+        "30j": 1989106.0
       },
-      "exclu_usd": 0.0,
+      "exclu_usd": 1555520.0,
       "garde_usd": null,
-      "raison_exclusion": null,
+      "raison_exclusion": {
+        "fr": "Frais du marché de prédiction depuis le 15/06/2026 : ils vont à la trésorerie, alors que DefiLlama les compte encore comme rachat de CAKE.",
+        "en": "Prediction market fees since 15 Jun 2026: they go to the treasury, while DefiLlama still counts them as CAKE buyback."
+      },
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Chaque semaine, PancakeSwap rachète et brûle des CAKE avec une part des frais de ses produits (doc officielle : 15 à 23 % des frais d'échange, 20 % des profits des contrats perpétuels, 100 % des frais de CAKE.PAD, 20 % de la loterie). Les burns des émissions non distribuées ne sont pas payés par les revenus : ils ne sont pas comptés. Compté : le Holders Revenue de DefiLlama.",
-        "en": "Every week, PancakeSwap buys back and burns CAKE with part of its products' fees (official docs: 15 to 23% of swap fees, 20% of perpetuals profits, 100% of CAKE.PAD fees, 20% of the lottery). Burns of undistributed emissions are not paid for by revenue: they are not counted. Counted: DefiLlama's Holders Revenue."
+        "fr": "Chaque semaine, PancakeSwap rachète et brûle des CAKE avec une part des frais de ses produits (doc officielle : 15 à 23 % des frais d'échange, 20 % des profits des contrats perpétuels, 100 % des frais de CAKE.PAD, 20 % de la loterie). Les burns des émissions non distribuées ne sont pas payés par les revenus : ils ne sont pas comptés. Depuis un vote de juin 2026, les frais des produits annexes (dont les prédictions) vont à la trésorerie. Compté : le Holders Revenue de DefiLlama, sans les frais de prédiction depuis le 15/06/2026.",
+        "en": "Every week, PancakeSwap buys back and burns CAKE with part of its products' fees (official docs: 15 to 23% of swap fees, 20% of perpetuals profits, 100% of CAKE.PAD fees, 20% of the lottery). Burns of undistributed emissions are not paid for by revenue: they are not counted. Since a June 2026 vote, fees from side products (including prediction) go to the treasury. Counted: DefiLlama's Holders Revenue, without prediction fees since 15 Jun 2026."
       },
       "garde": null,
       "circulation": {
@@ -1921,6 +1924,13 @@
         },
         {
           "label": {
+            "fr": "PancakeSwap : vote sur les frais des produits annexes (juin 2026)",
+            "en": "PancakeSwap: vote on side product fees (June 2026)"
+          },
+          "url": "https://snapshot.box/#/s:cakevote.eth/proposal/0x7a55c37b49aba6035e24a27dbabb95c83388f7338520e8b78cc07f66702c9451"
+        },
+        {
+          "label": {
             "fr": "PancakeSwap : tokenomics de CAKE",
             "en": "PancakeSwap: CAKE tokenomics"
           },
@@ -1934,7 +1944,7 @@
           "url": "https://coinmarketcap.com/academy/article/deflationary-by-design-pancakeswaps-second-act-deserves-a-second-look"
         }
       ],
-      "verifie_le": "2026-12-17"
+      "verifie_le": "2026-12-28"
     },
     "aster": {
       "statut": "hors_notation",

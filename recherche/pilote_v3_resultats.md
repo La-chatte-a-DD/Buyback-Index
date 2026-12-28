@@ -36,11 +36,15 @@ Circulation CoinGecko (2025-12-18) — 336 131 372.8 → 322 262 608.6 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| pancakeswap | 365 | 155 102 409.5 | 52 269 103.9 | 34 362 956.9 | 33.7% | 65.7% | 34 362 956.9 | 65.7% |
-| pancakeswap | 90 | 34 666 062.4 | 11 559 199.4 | 7 531 903.5 | 33.3% | 65.2% | 7 531 903.5 | 65.2% |
-| pancakeswap | 30 (actuel) | 9 405 053.2 | 3 083 127.8 | 1 973 147.0 | 32.8% | 64.0% | 1 973 147.0 | 64.0% |
+| pancakeswap | 365 | 212 100 558.5 | 70 508 024.9 | 47 472 124.9 | 33.2% | 67.3% | 45 916 604.9 | 65.1% |
+| pancakeswap | 90 | 40 720 086.4 | 13 495 997.4 | 8 923 934.5 | 33.1% | 66.1% | 8 098 304.5 | 60.0% |
+| pancakeswap | 30 (actuel) | 10 587 336.2 | 3 461 411.8 | 2 245 037.0 | 32.7% | 64.9% | 1 989 106.0 | 57.5% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2026-09-16 — 729 890.0 $ (retirée du Holders Revenue ; dans les 365 j) : Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 15/06 au 16/09/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)
+- 2026-11-15 — 569 699.0 $ (retirée du Holders Revenue ; dans les 365 j) : Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 17/09 au 15/11/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)
+- 2026-12-15 — 255 931.0 $ (retirée du Holders Revenue ; dans les 365 j) : Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 16/11 au 15/12/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)
 
 ## Aero
 
@@ -279,9 +283,9 @@ Circulation CoinGecko (2025-12-18) — 22 928 956 503.4 → 23 251 586 863.3 · 
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| sky | 365 | 374 381 769.0 | 182 147 198.0 | 57 613 548.0 | 48.7% | 31.6% | 57 613 548.0 | 31.6% |
-| sky | 90 | 82 570 684.0 | 41 865 755.0 | 23 306 081.0 | 50.7% | 55.7% | 23 306 081.0 | 55.7% |
-| sky | 30 (actuel) | 27 133 216.0 | 14 845 312.0 | 11 961 334.0 | 54.7% | 80.6% | 11 961 334.0 | 80.6% |
+| sky | 365 | 380 843 038.0 | 188 083 162.0 | 57 571 940.0 | 49.4% | 30.6% | 57 571 940.0 | 30.6% |
+| sky | 90 | 89 031 953.0 | 47 801 719.0 | 23 264 473.0 | 53.7% | 48.7% | 23 264 473.0 | 48.7% |
+| sky | 30 (actuel) | 27 356 422.0 | 15 693 492.0 | 11 914 968.0 | 57.4% | 75.9% | 11 914 968.0 | 75.9% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
@@ -451,9 +455,9 @@ Circulation CoinGecko (2025-12-18) — 415 798.0 → 530 410.9 · Dilution — 0
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ore-protocol | 365 | 35 700 998.0 | 35 700 998.0 | 35 304 874.0 | 100.0% | 98.9% | 35 304 874.0 | 98.9% |
-| ore-protocol | 90 | 10 085 972.0 | 10 085 972.0 | 9 946 001.0 | 100.0% | 98.6% | 9 946 001.0 | 98.6% |
-| ore-protocol | 30 (actuel) | 2 495 444.0 | 2 495 444.0 | 2 431 379.0 | 100.0% | 97.4% | 2 431 379.0 | 97.4% |
+| ore-protocol | 365 | 39 450 368.0 | 39 450 368.0 | 34 284 153.0 | 100.0% | 86.9% | 34 284 153.0 | 86.9% |
+| ore-protocol | 90 | 11 140 884.0 | 11 140 884.0 | 8 683 522.0 | 100.0% | 77.9% | 8 683 522.0 | 77.9% |
+| ore-protocol | 30 (actuel) | 2 741 773.0 | 2 741 773.0 | 2 108 650.0 | 100.0% | 76.9% | 2 108 650.0 | 76.9% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 

@@ -514,19 +514,19 @@
             "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyFees",
             "methodology": null,
             "365j": {
-              "somme": 155102409.52,
+              "somme": 212100558.52,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 34666062.4,
+              "somme": 40720086.4,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 9405053.2,
+              "somme": 10587336.2,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -536,19 +536,19 @@
             "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyRevenue",
             "methodology": null,
             "365j": {
-              "somme": 52269103.9,
+              "somme": 70508024.9,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 11559199.44,
+              "somme": 13495997.44,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 3083127.8,
+              "somme": 3461411.8,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -558,19 +558,19 @@
             "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyHoldersRevenue",
             "methodology": null,
             "365j": {
-              "somme": 34362956.92,
+              "somme": 47472124.92,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 7531903.5200000005,
+              "somme": 8923934.52,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 1973147.0,
+              "somme": 2245037.0,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -1457,25 +1457,67 @@
       "retenu": {
         "regle": {
           "regle": "holders_revenue",
-          "exclusions": []
+          "exclusions": [
+            {
+              "date": "2026-09-16",
+              "montant": 729890,
+              "dans_holders_revenue": true,
+              "raison": "Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 15/06 au 16/09/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)"
+            },
+            {
+              "date": "2026-11-15",
+              "montant": 569699,
+              "dans_holders_revenue": true,
+              "raison": "Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 17/09 au 15/11/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)"
+            },
+            {
+              "date": "2026-12-15",
+              "montant": 255931,
+              "dans_holders_revenue": true,
+              "raison": "Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 16/11 au 15/12/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)"
+            }
+          ],
+          "sources": [
+            "https://github.com/DefiLlama/dimension-adapters/commit/e401692f16e824468562c5a9628c0fde502c74c0",
+            "https://snapshot.box/#/s:cakevote.eth/proposal/0x7a55c37b49aba6035e24a27dbabb95c83388f7338520e8b78cc07f66702c9451"
+          ]
         },
-        "retenu_365j": 34362956.92,
-        "retenu_90j": 7531903.5200000005,
-        "retenu_30j": 1973147.0,
-        "exclu_365j": 0.0,
-        "exclusions_365j": []
+        "retenu_365j": 45916604.92,
+        "retenu_90j": 8098304.52,
+        "retenu_30j": 1989106.0,
+        "exclu_365j": 1555520.0,
+        "exclusions_365j": [
+          {
+            "date": "2026-09-16",
+            "montant": 729890,
+            "dans_holders_revenue": true,
+            "raison": "Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 15/06 au 16/09/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)"
+          },
+          {
+            "date": "2026-11-15",
+            "montant": 569699,
+            "dans_holders_revenue": true,
+            "raison": "Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 17/09 au 15/11/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)"
+          },
+          {
+            "date": "2026-12-15",
+            "montant": 255931,
+            "dans_holders_revenue": true,
+            "raison": "Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 16/11 au 15/12/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)"
+          }
+        ]
       },
-      "part_frais_365j": 0.33699736878207587,
-      "taux_HR_365j": 0.6574238767464311,
-      "taux_retenu_365j": 0.6574238767464311,
-      "part_frais_90j": 0.3334442575745205,
-      "taux_HR_90j": 0.6515938719714659,
-      "taux_retenu_90j": 0.6515938719714659,
-      "part_frais_30j": 0.32781609358679653,
-      "taux_HR_30j": 0.6399822284369788,
-      "taux_retenu_30j": 0.6399822284369788,
-      "score_E2_brut": 65.74238767464311,
-      "score_E21": 65.74238767464311
+      "part_frais_365j": 0.3324273419739791,
+      "taux_HR_365j": 0.6732868349004058,
+      "taux_retenu_365j": 0.6512252326614243,
+      "part_frais_90j": 0.33143341856956376,
+      "taux_HR_90j": 0.6612282315311405,
+      "taux_retenu_90j": 0.6000523159553889,
+      "part_frais_30j": 0.32693887627749085,
+      "taux_HR_30j": 0.6485899770723611,
+      "taux_retenu_30j": 0.5746516493645744,
+      "score_E2_brut": 67.32868349004058,
+      "score_E21": 65.12252326614242
     },
     "aero": {
       "nom": "Aero",
@@ -7360,19 +7402,19 @@
             "url": "https://api.llama.fi/summary/fees/sky?dataType=dailyFees",
             "methodology": null,
             "365j": {
-              "somme": 374381769,
+              "somme": 380843038.0,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 82570684,
+              "somme": 89031953.0,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 27133216,
+              "somme": 27356422.0,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -7382,19 +7424,19 @@
             "url": "https://api.llama.fi/summary/fees/sky?dataType=dailyRevenue",
             "methodology": null,
             "365j": {
-              "somme": 182147198,
+              "somme": 188083162.0,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 41865755,
+              "somme": 47801719.0,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 14845312,
+              "somme": 15693492.0,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -7404,19 +7446,19 @@
             "url": "https://api.llama.fi/summary/fees/sky?dataType=dailyHoldersRevenue",
             "methodology": null,
             "365j": {
-              "somme": 57613548,
+              "somme": 57571940.0,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 23306081,
+              "somme": 23264473.0,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 11961334,
+              "somme": 11914968.0,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -7450,23 +7492,23 @@
           "regle": "holders_revenue",
           "exclusions": []
         },
-        "retenu_365j": 57613548.0,
-        "retenu_90j": 23306081.0,
-        "retenu_30j": 11961334.0,
+        "retenu_365j": 57571940.0,
+        "retenu_90j": 23264473.0,
+        "retenu_30j": 11914968.0,
         "exclu_365j": 0.0,
         "exclusions_365j": []
       },
-      "part_frais_365j": 0.48652795911117136,
-      "taux_HR_365j": 0.3163021371319695,
-      "taux_retenu_365j": 0.3163021371319695,
-      "part_frais_90j": 0.507029286568584,
-      "taux_HR_90j": 0.556686031339934,
-      "taux_retenu_90j": 0.556686031339934,
-      "part_frais_30j": 0.5471268868386261,
-      "taux_HR_30j": 0.8057313985721553,
-      "taux_retenu_30j": 0.8057313985721553,
-      "score_E2_brut": 31.191324647497318,
-      "score_E21": 31.191324647497318
+      "part_frais_365j": 0.4938600505544754,
+      "taux_HR_365j": 0.30609832048655156,
+      "taux_retenu_365j": 0.30609832048655156,
+      "part_frais_90j": 0.5369052052581617,
+      "taux_HR_90j": 0.4866869536637375,
+      "taux_retenu_90j": 0.4866869536637375,
+      "part_frais_30j": 0.5736675651516123,
+      "taux_HR_30j": 0.7592298769451694,
+      "taux_retenu_30j": 0.7592298769451694,
+      "score_E2_brut": 30.18510141892022,
+      "score_E21": 30.18510141892022
     },
     "geodnet": {
       "nom": "Geodnet",
@@ -16669,19 +16711,19 @@
               "HoldersRevenue": "Treasury SOL not sent to the liquidity manager (all of it before 2026-09-09, 85% from 2026-10-03) is swapped to ORE: 90% of the bought ORE is burned and 10% is distributed to ORE stakers."
             },
             "365j": {
-              "somme": 35700998,
+              "somme": 39450368.0,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 10085972,
+              "somme": 11140884.0,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 2495444,
+              "somme": 2741773.0,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -16696,19 +16738,19 @@
               "HoldersRevenue": "Treasury SOL not sent to the liquidity manager (all of it before 2026-09-09, 85% from 2026-10-03) is swapped to ORE: 90% of the bought ORE is burned and 10% is distributed to ORE stakers."
             },
             "365j": {
-              "somme": 35700998,
+              "somme": 39450368.0,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 10085972,
+              "somme": 11140884.0,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 2495444,
+              "somme": 2741773.0,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -16723,19 +16765,19 @@
               "HoldersRevenue": "Treasury SOL not sent to the liquidity manager (all of it before 2026-09-09, 85% from 2026-10-03) is swapped to ORE: 90% of the bought ORE is burned and 10% is distributed to ORE stakers."
             },
             "365j": {
-              "somme": 35304874,
+              "somme": 34284153.0,
               "jours_manquants": 0,
               "premier_jour": "2025-12-16",
               "premier_non_nul": "2025-12-16"
             },
             "90j": {
-              "somme": 9946001,
+              "somme": 8683522.0,
               "jours_manquants": 0,
               "premier_jour": "2026-09-17",
               "premier_non_nul": "2026-09-17"
             },
             "30j": {
-              "somme": 2431379,
+              "somme": 2108650.0,
               "jours_manquants": 0,
               "premier_jour": "2026-11-16",
               "premier_non_nul": "2026-11-16"
@@ -16769,23 +16811,23 @@
           "regle": "holders_revenue",
           "exclusions": []
         },
-        "retenu_365j": 35304874.0,
-        "retenu_90j": 9946001.0,
-        "retenu_30j": 2431379.0,
+        "retenu_365j": 34284153.0,
+        "retenu_90j": 8683522.0,
+        "retenu_30j": 2108650.0,
         "exclu_365j": 0.0,
         "exclusions_365j": []
       },
       "part_frais_365j": 1.0,
-      "taux_HR_365j": 0.9889043998153777,
-      "taux_retenu_365j": 0.9889043998153777,
+      "taux_HR_365j": 0.8690452013020512,
+      "taux_retenu_365j": 0.8690452013020512,
       "part_frais_90j": 1.0,
-      "taux_HR_90j": 0.9861222101350271,
-      "taux_retenu_90j": 0.9861222101350271,
+      "taux_HR_90j": 0.779428454689951,
+      "taux_retenu_90j": 0.779428454689951,
       "part_frais_30j": 1.0,
-      "taux_HR_30j": 0.9743272139146381,
-      "taux_retenu_30j": 0.9743272139146381,
-      "score_E2_brut": 77.52187045911654,
-      "score_E21": 77.52187045911654
+      "taux_HR_30j": 0.7690826337556027,
+      "taux_retenu_30j": 0.7690826337556027,
+      "score_E2_brut": 68.12590734860926,
+      "score_E21": 68.12590734860926
     },
     "spark": {
       "nom": "Spark",
@@ -38755,7 +38797,7 @@
   "changements": {
     "score_v2 → score_E2_brut": {
       "projets_compares": 33,
-      "changements": 31
+      "changements": 32
     },
     "score_E2_brut → score_E21": {
       "projets_compares": 49,

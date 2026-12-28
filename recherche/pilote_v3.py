@@ -36,6 +36,8 @@ Usage :
   python recherche/pilote_v3.py --recalculer  recalcule sans réseau, avec les données déjà téléchargées
   python recherche/pilote_v3.py --ajouter a b télécharge seulement les fiches a et b, sur la fenêtre déjà
                                               enregistrée, sans retélécharger les autres
+  python recherche/pilote_v3.py --revenus a b relit seulement les montants DefiLlama des fiches a et b (chiffres
+                                              révisés par DefiLlama), même fenêtre ; circulation CoinGecko gardée
   python recherche/pilote_v3.py --verifier    vérifie que les résultats enregistrés sont à jour
 Après un téléchargement, la fenêtre a changé : lancer python recherche/circulation_hyperliquid.py, puis
 pilote_v3.py --recalculer, puis python recherche/notes_e21.py.
@@ -824,6 +826,29 @@ def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None, par
     return donnees
 
 
+def relire_revenus(ancien, liste, fin, anomalies, journaliers=frozenset(), par_libelle=frozenset()):
+    """Fiches dont on relit seulement DefiLlama, sur la même fenêtre : {identifiant: {defillama, coingecko}}, avec la
+    circulation CoinGecko déjà enregistrée (son API ne donne plus les premiers jours de la fenêtre). Un jour
+    qui manque dans la nouvelle réponse alors qu'il existait avant : ValueError, rien n'est remplacé."""
+    donnees = {}
+    for ident, _, reglage in liste:
+        avant = ancien["projets"][ident]
+        mesures = {slug: llama(slug, fin, anomalies, par_jour=ident in journaliers and rang == 0)
+                   for rang, slug in enumerate(slugs(reglage))}
+        if ident in par_libelle:
+            mesures[reglage["defillama"]]["HoldersRevenue"]["libelles"] = libelles_llama(reglage["defillama"], fin, anomalies)
+        for slug, mesure in mesures.items():
+            for nom in MESURES:
+                for n in DUREES:
+                    cle = f"{n}j"
+                    if mesure[nom][cle]["jours_manquants"] > avant["defillama"][slug][nom][cle]["jours_manquants"]:
+                        raise ValueError(f"{ident} / {nom} ({n} j) : jours absents de la nouvelle réponse de DefiLlama")
+        donnees[ident] = {"defillama": mesures, "coingecko": avant["coingecko"]}
+    if not tout_fini(donnees):
+        raise ValueError("valeur non finie (NaN ou infini) dans les données reçues")
+    return donnees
+
+
 def donnees_enregistrees(ancien, liste):
     """Données d'un précédent téléchargement encore valables pour les réglages actuels : mêmes slugs
     DefiLlama et même identifiant CoinGecko. Les autres fiches sont à retélécharger."""
@@ -1236,6 +1261,27 @@ def main(arguments):
         ancien["anomalies"] = [a for a in ancien["anomalies"] if not any(
             a.startswith(f"{i} — fiche téléchargée après") for i in voulus)] + [f"{i} — fiche téléchargée après les autres, le {instant.date()}, sur la même fenêtre"
                                 for i in voulus] + anomalies
+        rapport = recalculer(ancien, liste, retenus, instant.isoformat())
+    elif "--revenus" in arguments:
+        ancien = lire(RESULTATS)
+        voulus = arguments[arguments.index("--revenus") + 1:]
+        connus = {i for i, _, reglage in liste if reglage["defillama"] and i in ancien["projets"]}
+        if not voulus or set(voulus) - connus:
+            print("--revenus : identifiants de fiches déjà téléchargées et suivies par DefiLlama attendus (refusés : "
+                  f"{', '.join(sorted(set(voulus) - connus)) or 'aucun'})")
+            return 1
+        fin, anomalies = date.fromisoformat(ancien["date_fin"]), []
+        try:
+            donnees = relire_revenus(ancien, [l for l in liste if l[0] in voulus], fin, anomalies,
+                                     frozenset(i for i, r in retenus.items() if r.get("periodes_gardees")),
+                                     frozenset(i for i, r in retenus.items() if r.get("parts_exclues")))
+        except ValueError as erreur:
+            print(f"Lecture incomplète : résultats précédents gardés. {erreur}")
+            return 1
+        ancien["projets"].update(donnees)
+        ancien["anomalies"] = [a for a in ancien["anomalies"] if not any(
+            a.startswith(f"{i} — montants DefiLlama relus") for i in voulus)] + [
+            f"{i} — montants DefiLlama relus le {instant.date()}, sur la même fenêtre (chiffres révisés)" for i in voulus] + anomalies
         rapport = recalculer(ancien, liste, retenus, instant.isoformat())
     elif "--recalculer" in arguments:
         rapport = recalculer(lire(RESULTATS), liste, retenus, instant.isoformat())
