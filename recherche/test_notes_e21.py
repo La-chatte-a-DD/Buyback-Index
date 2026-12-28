@@ -3,6 +3,7 @@ import json
 import unittest
 
 import notes_e21 as n
+import pilote_v3 as pilote
 
 
 def donnees():
@@ -58,9 +59,8 @@ class TestNotesE21(unittest.TestCase):
         nest = notes["nest"]  # circulation lue on-chain (circulation_nest.py)
         self.assertEqual((nest["statut"], str(n.affiche(nest["score"])), nest["circulation"]["date_debut"]),
                          ("en_verification", "65.3", "2025-12-15"))
-        for ident, fourchette in {"tornado-cash": ["70.2", "100.0"]}.items():
-            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
-            self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
+        torn = notes["tornado-cash"]  # circulation lue on-chain le 28/12/2026 (circulation_ethereum.py)
+        self.assertEqual((torn["statut"], str(n.affiche(torn["score"]))), ("en_verification", "100.0"))
         autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons")]
         self.assertEqual(autres, [])
 
@@ -101,6 +101,17 @@ class TestNotesE21(unittest.TestCase):
 
         def refuse(ident, modifier):
             resultats, retenus, saisie, fiches, reglages = donnees()
+            if ident == "tornado-cash":  # comme avant la lecture on-chain : série CoinGecko et ses sauts
+                projet = resultats["projets"][ident]
+                reglages[ident].pop("reconstitution")
+                projet["circulation_retenue"] = pilote.circulation_retenue(
+                    reglages[ident], projet["coingecko"], resultats["date_fin"])
+                projet["score_E21"] = pilote.score(projet["taux_retenu_365j"],
+                                                   projet["circulation_retenue"]["facteur_dilution"])
+                saisie["projets"][ident]["sauts"] = [{"dates": d, "explique": False} for d in (
+                    ["2026-01-01"], ["2026-01-23", "2026-03-13"], ["2026-06-27", "2026-06-30"], ["2026-07-10", "2026-08-13"])]
+                trouver(saisie["projets"][ident]["sauts"], "2026-06-27").update(
+                    commun=True, explique=True, explication={"fr": "x", "en": "x"})
             modifier(saisie["projets"][ident]["sauts"])
             with self.assertRaisesRegex(n.ErreurNotes, "commun"):
                 n.construire(resultats, retenus, saisie, fiches, reglages)
@@ -157,7 +168,7 @@ class TestNotesE21(unittest.TestCase):
                 if s.get("commun"):
                     declares += 1
                     self.assertIn(gecko[ident], groupes[tuple(s["dates"])], ident)
-        self.assertEqual(declares, 22)
+        self.assertEqual(declares, 21)
         for dates, tokens in groupes.items():
             self.assertTrue(all(t["solde_pct_circulation"] < n.SOLDE_COMMUN_MAX for t in tokens.values()), dates)
 

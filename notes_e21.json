@@ -5602,20 +5602,17 @@
       "verifie_le": "2026-12-27"
     },
     "tornado-cash": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        70.22617626566638,
-        100
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 100,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 1.0,
         "90j": 1.0,
         "30j": 1.0
       },
-      "facteur_dilution": 0.802442729076083,
+      "facteur_dilution": 1,
       "revenus_usd": {
         "365j": 3406926.0,
         "90j": 1013330.0,
@@ -5640,85 +5637,16 @@
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-18",
-        "debut": 3807785.4828081573,
+        "debut": 4877199.524086051,
         "debut_choisi": null,
         "date_fin": "2026-12-15",
         "fin": 4745242.675688977,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : trois allers-retours vers 9 999 997 TORN, soit toute l'offre existante (lue on-chain), et une baisse de 0,66 M le 01/01/2026. L'aller-retour de juin est un saut commun de CoinGecko ; nous n'avons pas trouvé de source qui explique les autres.",
-          "en": "Circulating supply from CoinGecko: three round trips to 9,999,997 TORN, which is the whole existing supply (read on-chain), and a 0.66M drop on 1 Jan 2026. The June round trip is a shared CoinGecko jump; we found no source that explains the others."
+          "fr": "Règle actuelle de CoinGecko, lue on-chain : offre totale − TORN du contrat de gouvernance − TORN du contrat de récompenses des stakers, soit 4,88 M le 18/12/2025 et 4,75 M le 15/12/2026. Elle redonne le chiffre de CoinGecko à 6 jours contrôlés du 13/08 au 15/12/2026 (écart de moins de 0,1 %). Avant le 13/08/2026, CoinGecko a affiché tantôt l'offre totale, tantôt une circulation plus basse (3,1 à 3,8 M) : nous l'attribuons à des changements dans sa liste d'adresses retirées, qu'il n'a pas confirmés. Si le contrat de gouvernance verse un jour ses TORN, la circulation augmentera et la note baissera.",
+          "en": "CoinGecko's current rule, read on-chain: total supply − TORN in the governance contract − TORN in the stakers' reward contract, i.e. 4.88M on 18 Dec 2025 and 4.75M on 15 Dec 2026. It gives CoinGecko's figure on 6 days checked from 13 Aug to 15 Dec 2026 (gap below 0.1%). Before 13 Aug 2026, CoinGecko showed sometimes the total supply, sometimes a lower circulating supply (3.1 to 3.8M): we attribute this to changes in its list of removed addresses, which it has not confirmed. If the governance contract pays out its TORN one day, circulating supply will rise and the score will fall."
         },
-        "sauts": [
-          {
-            "dates": [
-              "2026-01-01"
-            ],
-            "variation": -661383.4077893021,
-            "explique": false,
-            "texte": null,
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-01-23",
-              "2026-03-13"
-            ],
-            "variation": -15547.933804484084,
-            "explique": false,
-            "texte": {
-              "fr": "Aller-retour vers l'offre totale.",
-              "en": "Round trip to the total supply."
-            },
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-06-27",
-              "2026-06-30"
-            ],
-            "variation": -5662.910464387387,
-            "explique": true,
-            "texte": {
-              "fr": "Saut commun de CoinGecko : montée vers l'offre totale, puis retour trois jours après. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
-              "en": "Shared CoinGecko jump: rise to the total supply, then back three days later. Other tokens unrelated to this project jump and return on the same dates."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
-                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
-                },
-                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
-              },
-              {
-                "label": {
-                  "fr": "CoinGecko : calcul de l'offre en circulation",
-                  "en": "CoinGecko: how circulating supply is calculated"
-                },
-                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
-              }
-            ]
-          },
-          {
-            "dates": [
-              "2026-07-10",
-              "2026-08-13"
-            ],
-            "variation": 1683644.7559973598,
-            "explique": false,
-            "texte": {
-              "fr": "Aller-retour vers l'offre totale ; la circulation revient 1,68 M TORN plus haut qu'avant.",
-              "en": "Round trip to the total supply; circulating supply comes back 1.68M TORN higher than before."
-            },
-            "sources": []
-          }
-        ],
-        "regle_transition": {
-          "fin_sans_hausses": 3061597.9196916176,
-          "fin_sans_baisses": 5422174.0172827635,
-          "score_sans_hausses": 100,
-          "score_sans_baisses": 70.22617626566638
-        }
+        "sauts": [],
+        "regle_transition": null
       },
       "sources": [
         {
@@ -5741,9 +5669,16 @@
             "en": "Tornado Cash docs (GitBook copy): rewards for locked TORN"
           },
           "url": "https://tornado-cash-2.gitbook.io/docs/general/staking"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_tornado-cash.json"
         }
       ],
-      "verifie_le": "2026-12-27"
+      "verifie_le": "2026-12-28"
     },
     "pharaoh": {
       "statut": "hors_notation",

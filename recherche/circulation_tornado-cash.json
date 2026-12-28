@@ -1,0 +1,81 @@
+{
+  "a_propos": "Circulation de tornado-cash lue on-chain. Méthode : en-tête de recherche/circulation_ethereum.py.",
+  "calcule_le": "2026-12-28T15:07:13+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-18",
+  "date_fin": "2026-12-15",
+  "debut": 4877199.524086051,
+  "fin": 4745242.675688977,
+  "facteur_dilution": 1,
+  "facteur_dilution_prudent": 1,
+  "lectures": [
+    {
+      "date": "2025-12-18",
+      "bloc": 24035771,
+      "offre_totale": "9999997246814999108992673",
+      "exclus": {
+        "gouvernance": "4732321906308401820714848",
+        "recompenses_des_stakers": "390475816420546820197615"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "offre_totale": "9999997246814999108992673",
+      "exclus": {
+        "gouvernance": "4730621906308401820714848",
+        "recompenses_des_stakers": "524132664817620178776470"
+      }
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2026-08-13",
+      "bloc": 25742367,
+      "lue": 4801774.100537876,
+      "coingecko": 4802788.3,
+      "ecart_pct": 0.021116888748229368
+    },
+    {
+      "date": "2026-09-01",
+      "bloc": 25878705,
+      "lue": 4789340.349097948,
+      "coingecko": 4789282.5,
+      "ecart_pct": 0.001207886524712265
+    },
+    {
+      "date": "2026-10-01",
+      "bloc": 26093738,
+      "lue": 4800604.673511148,
+      "coingecko": 4800604.7,
+      "ecart_pct": 5.517815648836688e-07
+    },
+    {
+      "date": "2026-11-01",
+      "bloc": 26316189,
+      "lue": 4787941.627875133,
+      "coingecko": 4787906.9,
+      "ecart_pct": 0.0007253247788385764
+    },
+    {
+      "date": "2026-12-01",
+      "bloc": 26531542,
+      "lue": 4769283.731476448,
+      "coingecko": 4769259.9,
+      "ecart_pct": 0.0004996891959541117
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "lue": 4745242.675688977,
+      "coingecko": 4745242.7,
+      "ecart_pct": 5.12324116463958e-07
+    }
+  ],
+  "rpc": "https://eth.drpc.org",
+  "contrat": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C",
+  "soldes_exclus": {
+    "gouvernance": "0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce",
+    "recompenses_des_stakers": "0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29"
+  }
+}
