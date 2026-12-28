@@ -9,15 +9,18 @@ DefiLlama compte deux choses dans le Holders Revenue de Curve :
    28/12/2026 : la part Votium est retirée des montants reversés ET des revenus de Curve.
 
 Part Votium comptée par DefiLlama :
-- jusqu'au 11/07/2026, sa source additionnait les primes réclamées jour après jour, sans séparer Votium. On retire la
-  valeur des tours de Votium payés pendant ces jours, lue dans le contrat Votium (montants nets, au prix CoinGecko du
-  jour de paiement) ;
+- jusqu'au 11/07/2026, sa source additionnait les primes réclamées jour après jour. Les primes veCRV y arrivaient le
+  mercredi : le total des mercredis (6,56 M$) est proche des primes veCRV de la source actuelle sur ces jours
+  (6,40 M$). On retire donc tout ce qui est compté les autres jours (4,02 M$), en vérifiant que ce total ne dépasse
+  pas la valeur des tours de Votium payés dans la période, lue dans le contrat (4,78 M$ : tout n'est pas réclamé).
+  C'est une estimation : la note serait de 79,4 en retirant la valeur entière des tours ;
 - à partir du 12/07/2026, sa nouvelle source ajoute chaque tour de Votium en une fois, un lundi ou un mardi (jours de
   VOTIUM_DEPUIS), séparément des primes veCRV (mercredi ou jeudi) : on retire exactement ces montants. Certains
   étaient très incomplets chez DefiLlama (ex. 576 $ le 14/09) : on ne retire que ce qui a été compté.
 Contrôle : chaque tour, valorisé ici, est comparé au montant que DefiLlama compte pour Convex (source différente,
 llama.airforce) ; écart d'au plus 4 % par tour et 1 % sur le total, sinon le script s'arrête.
-Les primes veCRV (Votemarket) restent celles de DefiLlama : montants ajoutés par les payeurs, réclamation non vérifiée.
+Les primes veCRV (Votemarket) restent celles de DefiLlama : montants ajoutés par les payeurs, réclamation non vérifiée ;
+les 143 800 $ comptés le 23/09/2026 et de nouveau le 24/09 semblent un doublon (moins de 0,1 point, pas corrigé).
 
 Usage : python recherche/distribution_curve.py   (écrit distribution_curve.json ; reporter ensuite les montants dans
         pilote_v3_retenu.json, règle « manuel » avec revenus_exclus)
@@ -43,6 +46,7 @@ SEMAINE, TOUR = 7 * 86400, 14 * 86400
 PREMIER_TOUR = 1347  # le tour n commence à (n + 1347) × 14 jours après le 01/01/1970, un jeudi à 0 h UTC
 PAIEMENT = 19  # jours entre le début d'un tour et le mardi où il est compté
 CHANGEMENT = date(2026, 7, 12)  # nouvelle source de primes chez DefiLlama
+MERCREDI = 2  # date.weekday()
 VOTIUM_DEPUIS = ("2026-07-21", "2026-08-04", "2026-08-18", "2026-08-31", "2026-09-14", "2026-09-29", "2026-10-12",
                  "2026-10-26", "2026-11-09", "2026-11-23", "2026-12-07")
 # Tokens payés : identifiant CoinGecko, ou None pour un stablecoin compté à 1 $. ASF et SWAN : sans prix fiable, 0 $.
@@ -78,7 +82,7 @@ def mot(x):
 
 def lire(contrat, selecteur, *arguments):
     """Valeurs (mots de 32 octets) renvoyées par le contrat, au dernier bloc."""
-    reponse = chaine.appel(RPC, "eth_call", [{"to": contrat, "data": selecteur + "".join(map(mot, arguments))}, "latest"])[2:]
+    reponse = chaine.appel(RPC, "eth_call", [{"to": contrat, "data": selecteur + "".join(map(mot, arguments))}, "latest"], essais=15)[2:]
     return [reponse[i:i + 64] for i in range(0, len(reponse), 64)]
 
 
@@ -119,11 +123,14 @@ def valeur(primes, jour, prix):
 
 
 def part_votium(tours, primes_curve, fin, n):
-    """Montant de Votium que DefiLlama a compté pour Curve dans les n jours finissant à fin."""
+    """Montant de Votium que DefiLlama a compté pour Curve dans les n jours finissant à fin (voir l'en-tête)."""
     debut = fin - timedelta(n - 1)
-    avant = math.fsum(t["usd"] for t in tours if debut <= date.fromisoformat(t["paye_le"]) < CHANGEMENT)
-    apres = math.fsum(primes_curve.get(j, 0) for j in VOTIUM_DEPUIS if debut <= date.fromisoformat(j) <= fin)
-    return avant + apres
+    dans = {date.fromisoformat(j): v for j, v in primes_curve.items() if str(debut) <= j <= str(fin)}
+    avant = math.fsum(v for j, v in dans.items() if j < CHANGEMENT and j.weekday() != MERCREDI)
+    plafond = math.fsum(t["usd"] for t in tours if debut <= date.fromisoformat(t["paye_le"]) < CHANGEMENT)
+    if avant > plafond:
+        raise ValueError(f"Votium avant le {CHANGEMENT} : {avant:,.0f} $ comptés, plus que la valeur des tours ({plafond:,.0f} $)")
+    return avant + math.fsum(v for j, v in dans.items() if str(j) in VOTIUM_DEPUIS)
 
 
 def libelle(slug, nom):
@@ -139,7 +146,7 @@ def main():
     debut = fin - timedelta(364)
     curve = resultats["projets"]["curve"]["defillama"]["curve-finance"]
     jeudis = [jour_de(t) for t in range(0, 4_000_000_000, SEMAINE) if debut - timedelta(6) <= jour_de(t) <= fin]
-    with ThreadPoolExecutor(4) as groupe:
+    with ThreadPoolExecutor(2) as groupe:
         semaines = dict(zip(jeudis, groupe.map(
             lambda j: int(lire(DISTRIBUTEUR, TOKENS_PER_WEEK, (j - date(1970, 1, 1)).days * 86400)[0], 16) / 10 ** 18, jeudis)))
         numeros = [n for n in range(100, 400)

@@ -6469,12 +6469,12 @@
         "regle": {
           "regle": "manuel",
           "date_fin": "2026-12-15",
-          "retenu_365j": 15378084.16,
+          "retenu_365j": 16135735.4,
           "retenu_90j": 3558148.15,
           "retenu_30j": 1139765.77,
-          "exclu_365j": 7386196.84,
+          "exclu_365j": 6628545.6,
           "revenus_exclus": {
-            "365j": 6011152.87,
+            "365j": 5253501.63,
             "90j": 1215983.0,
             "30j": 240770.0,
             "raison": "Primes de vote Votium : payées par des tiers aux détenteurs de CVX bloqués, un autre token, et déjà comptées pour Convex (décision du 28/12/2026)",
@@ -6486,14 +6486,14 @@
             "https://curve.substack.com/p/lto-votium"
           ]
         },
-        "retenu_365j": 15378084.16,
+        "retenu_365j": 16135735.4,
         "retenu_90j": 3558148.15,
         "retenu_30j": 1139765.77,
-        "exclu_365j": 7386196.84
+        "exclu_365j": 6628545.6
       },
       "part_frais_365j": 0.4179021411887728,
       "taux_HR_365j": 0.9711949153285253,
-      "taux_retenu_365j": 0.8823626475647487,
+      "taux_retenu_365j": 0.8872635772345393,
       "part_frais_90j": 0.35307412281728817,
       "taux_HR_90j": 0.9540503760002542,
       "taux_retenu_90j": 0.8903166165357711,
@@ -6501,7 +6501,7 @@
       "taux_HR_30j": 0.9449140526732259,
       "taux_retenu_30j": 0.8862506515280952,
       "score_E2_brut": 87.43165227564356,
-      "score_E21": 79.4345429174751
+      "score_E21": 79.875748253246
     },
     "raydium": {
       "nom": "Raydium",

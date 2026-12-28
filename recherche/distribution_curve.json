@@ -1,22 +1,22 @@
 {
  "a_propos": "Frais arrivés chez les veCRV et primes de vote sans la part Votium. Méthode : en-tête de recherche/distribution_curve.py.",
- "calcule_le": "2026-12-28T20:43:09+00:00",
+ "calcule_le": "2026-12-28T22:39:45+00:00",
  "date_fin": "2026-12-15",
- "retenu_365j": 15378084.16,
+ "retenu_365j": 16135735.4,
  "retenu_90j": 3558148.15,
  "retenu_30j": 1139765.77,
- "revenus_exclus_365j": 6011152.87,
+ "revenus_exclus_365j": 5253501.63,
  "revenus_exclus_90j": 1215983.0,
  "revenus_exclus_30j": 240770.0,
  "periodes": {
   "365j": {
    "frais_mesures": 6490630.4,
    "primes_defillama": 14898606.63,
-   "part_votium": 6011152.87,
-   "primes_veCRV": 8887453.76,
+   "part_votium": 5253501.63,
+   "primes_veCRV": 9645105.0,
    "holders_revenue_defillama": 22764281,
    "revenus_defillama": 23439456.53,
-   "retenu": 15378084.16
+   "retenu": 16135735.4
   },
   "90j": {
    "frais_mesures": 1717180.15,

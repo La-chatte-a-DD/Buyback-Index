@@ -2579,8 +2579,8 @@
      "en": "The P/E and the 30-day amounts come from DefiLlama, which also counts Votium incentives, paid to CVX holders and not to CRV holders; the score does not count them"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026, 58 % de la valeur reversée aux veCRV vient des primes de vote (bribes), payées par des tiers pour orienter les émissions",
-     "en": "From 16 Dec 2025 to 15 Dec 2026, 58% of the value returned to veCRV came from vote incentives (bribes), paid by third parties to direct emissions"
+     "fr": "Du 16/12/2025 au 15/12/2026, 60 % de la valeur reversée aux veCRV vient des primes de vote (bribes), payées par des tiers pour orienter les émissions",
+     "en": "From 16 Dec 2025 to 15 Dec 2026, 60% of the value returned to veCRV came from vote incentives (bribes), paid by third parties to direct emissions"
     },
     {
      "fr": "Émissions permanentes",
@@ -2601,8 +2601,8 @@
      "en": "Part of the crvUSD interest goes to veCRV holders, another part to scrvUSD savers"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 15,4 M$ reversés aux veCRV, dont 6,5 M$ de frais (lus on-chain) et 8,9 M$ de primes de vote (DefiLlama)",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $15.4M returned to veCRV holders, including $6.5M of fees (read on-chain) and $8.9M of vote incentives (DefiLlama)"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 16,1 M$ reversés aux veCRV, dont 6,5 M$ de frais (lus on-chain) et 9,6 M$ de primes de vote (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $16.1M returned to veCRV holders, including $6.5M of fees (read on-chain) and $9.6M of vote incentives (DefiLlama)"
     }
    ],
    "preuves": [

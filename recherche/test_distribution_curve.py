@@ -17,9 +17,12 @@ class TestDistributionCurve(unittest.TestCase):
 
     def test_part_votium(self):
         tours = [{"paye_le": "2026-07-07", "usd": 100}, {"paye_le": "2026-07-21", "usd": 5000}]
-        primes = {"2026-07-21": 3, "2026-12-07": 40, "2026-12-09": 999}  # le 09/12 : primes veCRV
-        self.assertEqual(d.part_votium(tours, primes, FIN, 365), 143)
+        # Avant le 12/07 : tout sauf le mercredi 08/07 ; ensuite : seulement les jours de Votium (le 09/12, primes veCRV).
+        primes = {"2026-07-07": 60, "2026-07-08": 777, "2026-07-10": 5, "2026-07-21": 3, "2026-12-07": 40, "2026-12-09": 999}
+        self.assertEqual(d.part_votium(tours, primes, FIN, 365), 108)
         self.assertEqual(d.part_votium(tours, primes, FIN, 30), 40)
+        with self.assertRaises(ValueError):  # plus que ce que Votium a versé : la règle des jours ne tient plus
+            d.part_votium(tours, {**primes, "2026-07-10": 50}, FIN, 365)
 
     def test_valeur_d_un_tour(self):
         cvx, usdc, swan = "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b", "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", next(iter(d.SANS_PRIX))

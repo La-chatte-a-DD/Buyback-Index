@@ -2291,37 +2291,37 @@
     "curve": {
       "statut": "en_verification",
       "motif": null,
-      "score": 79.4345429174751,
+      "score": 79.875748253246,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.8823626475647487,
+        "365j": 0.8872635772345393,
         "90j": 0.8903166165357711,
         "30j": 0.8862506515280952
       },
       "facteur_dilution": 0.9002482498177837,
       "revenus_usd": {
-        "365j": 17428303.66,
+        "365j": 18185954.900000002,
         "90j": 3996497.5199999996,
         "30j": 1286053.5199999998
       },
       "retenu_usd": {
-        "365j": 15378084.16,
+        "365j": 16135735.4,
         "90j": 3558148.15,
         "30j": 1139765.77
       },
-      "exclu_usd": 7386196.84,
+      "exclu_usd": 6628545.6,
       "garde_usd": null,
       "raison_exclusion": {
-        "fr": "6,0 M$ de primes Votium, versées aux détenteurs de CVX bloqués (retirées aussi des revenus), et 1,4 M$ de frais comptés par DefiLlama mais pas arrivés dans le contrat de distribution des veCRV pendant la période.",
-        "en": "$6.0M of Votium incentives, paid to holders of locked CVX (also removed from revenue), and $1.4M of fees counted by DefiLlama but which did not reach the veCRV distribution contract during the period."
+        "fr": "Environ 5,3 M$ de primes Votium, versées aux détenteurs de CVX bloqués (retirées aussi des revenus), et 1,4 M$ de frais comptés par DefiLlama mais pas arrivés dans le contrat de distribution des veCRV pendant la période.",
+        "en": "About $5.3M of Votium incentives, paid to holders of locked CVX (also removed from revenue), and $1.4M of fees counted by DefiLlama but which did not reach the veCRV distribution contract during the period."
       },
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Chaque semaine, la part des frais des pools gardée par le protocole (en général la moitié des frais) et une part des intérêts de crvUSD sont distribuées aux détenteurs de veCRV (CRV bloqués) ; environ 10 % vont à la trésorerie de la DAO. Des tiers versent aussi des primes de vote (bribes) aux votants. Compté : les frais arrivés dans le contrat de distribution des veCRV d'après la blockchain (6,5 M$) et les primes de DefiLlama versées aux veCRV (8,9 M$, comptées aussi dans les revenus). Les primes Votium (6,0 M$), que DefiLlama ajoute, vont aux détenteurs de CVX bloqués, un autre token : elles sont retirées des montants reversés et des revenus.",
-        "en": "Every week, the protocol's share of pool fees (usually half of the fee) and part of crvUSD interest are distributed to veCRV holders (locked CRV); about 10% goes to the DAO treasury. Third parties also pay vote incentives (bribes) to voters. Counted: the fees that reached the veCRV distribution contract according to the blockchain ($6.5M) and DefiLlama's incentives paid to veCRV ($8.9M, also counted in revenue). The Votium incentives ($6.0M), which DefiLlama adds, go to holders of locked CVX, another token: they are removed from the amounts returned and from revenue."
+        "fr": "Chaque semaine, la part des frais des pools gardée par le protocole (en général la moitié des frais) et une part des intérêts de crvUSD sont distribuées aux détenteurs de veCRV (CRV bloqués) ; environ 10 % vont à la trésorerie de la DAO. Des tiers versent aussi des primes de vote (bribes) aux votants. Compté : les frais arrivés dans le contrat de distribution des veCRV d'après la blockchain (6,5 M$) et les primes de DefiLlama versées aux veCRV (9,6 M$, comptées aussi dans les revenus). Les primes Votium (environ 5,3 M$, estimées avant le 12/07/2026), que DefiLlama ajoute, vont aux détenteurs de CVX bloqués, un autre token : elles sont retirées des montants reversés et des revenus.",
+        "en": "Every week, the protocol's share of pool fees (usually half of the fee) and part of crvUSD interest are distributed to veCRV holders (locked CRV); about 10% goes to the DAO treasury. Third parties also pay vote incentives (bribes) to voters. Counted: the fees that reached the veCRV distribution contract according to the blockchain ($6.5M) and DefiLlama's incentives paid to veCRV ($9.6M, also counted in revenue). The Votium incentives (about $5.3M, estimated before 12 Jul 2026), which DefiLlama adds, go to holders of locked CVX, another token: they are removed from the amounts returned and from revenue."
       },
       "garde": null,
       "circulation": {
