@@ -220,11 +220,13 @@ Circulation CoinGecko (2025-12-18) — 1 435 693 234.3 → 1 594 774 813.0 · Di
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| curve-finance | 365 | 56 088 385.8 | 23 439 456.5 | 22 764 281.0 | 41.8% | 97.1% | 22 764 281.0 | 97.1% |
-| curve-finance | 90 | 14 763 133.8 | 5 212 480.5 | 4 972 969.0 | 35.3% | 95.4% | 4 972 969.0 | 95.4% |
-| curve-finance | 30 (actuel) | 6 029 619.8 | 1 526 823.5 | 1 442 717.0 | 25.3% | 94.5% | 1 442 717.0 | 94.5% |
+| curve-finance | 365 | 56 088 385.8 | 23 439 456.5 | 22 764 281.0 | 41.8% | 97.1% | 15 378 084.2 | 88.2% |
+| curve-finance | 90 | 14 763 133.8 | 5 212 480.5 | 4 972 969.0 | 35.3% | 95.4% | 3 558 148.1 | 89.0% |
+| curve-finance | 30 (actuel) | 6 029 619.8 | 1 526 823.5 | 1 442 717.0 | 25.3% | 94.5% | 1 139 765.8 | 88.6% |
 
-Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
+
+Retiré aussi des revenus — 6 011 152.9 $ sur 365 j, 1 215 983.0 $ sur 90 j, 240 770.0 $ sur 30 j : Primes de vote Votium : payées par des tiers aux détenteurs de CVX bloqués, un autre token, et déjà comptées pour Convex (décision du 28/12/2026) · source : https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_curve.json
 
 ## Raydium
 

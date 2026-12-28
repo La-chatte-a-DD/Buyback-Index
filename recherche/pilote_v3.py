@@ -83,6 +83,9 @@ PERIODE_GARDEE = {"du", "au", "raison", "source"}  # rachats gardés (ni brûlé
 # Part d'un libellé DefiLlama versée aux détenteurs d'un autre token (ex. Convex : stakers de cvxCRV).
 PART_EXCLUE = {"libelle", "part", "sur", "raison", "source"}
 ECART_LIBELLES = 1e-3  # écart relatif permis entre la somme des libellés et le Holders Revenue (arrondis au dollar)
+# Règle manuelle : montants comptés dans les revenus de DefiLlama mais payés par des tiers aux détenteurs d'un autre
+# token (ex. Curve : primes Votium, versées aux CVX bloqués) : retirés des revenus aussi, pas seulement du reversé.
+REVENUS_EXCLUS = {*(f"{n}j" for n in DUREES), "raison", "source"}
 # Donnée incomplète chez DefiLlama, montrée par une source (ex. rachats non comptés avant une date) :
 # notes_e21.py met alors le projet « Hors notation » avec ce motif, même si aucun jour ne manque.
 DONNEES_INCOMPLETES = {"donnee", "raison", "source"}
@@ -170,6 +173,13 @@ def parts_valides(parts):
                     and nombre(e["part"]) and nombre(e["sur"]) and 0 < e["part"] <= e["sur"]
                     and lien_https(e["source"]) for e in parts)
             and len({e["libelle"] for e in parts}) == len(parts))
+
+
+def revenus_exclus_valides(v):
+    """revenus_exclus = {"365j", "90j", "30j" (dollars, positifs), "raison", "source" (lien https)}."""
+    return (isinstance(v, dict) and set(v) == REVENUS_EXCLUS and lien_https(v["source"])
+            and isinstance(v["raison"], str) and v["raison"].strip() != ""
+            and all(fini(v[f"{n}j"]) and v[f"{n}j"] >= 0 for n in DUREES))
 
 
 def periodes_valides(periodes):
@@ -421,7 +431,16 @@ def evenements(brutes):
     return list(sauts.values()), derives
 
 
+def revenu_retenu(revenu, retenu, cle):
+    """Revenus d'une période (cle = "365j"…), sans les montants payés par des tiers aux détenteurs d'un autre
+    token (revenus_exclus, règle manuelle). None si les revenus manquent."""
+    exclus = ((retenu.get("regle") or {}).get("revenus_exclus") or {}).get(cle, 0)
+    return None if revenu is None else revenu - exclus
+
+
 def calculs(mesures, retenu, facteur):
+    """part_frais, taux_HR et score_E2_brut : chiffres de DefiLlama tels quels ; taux_retenu et score_E21 :
+    montants retenus ÷ revenus retenus."""
     resultat = {}
     for n in DUREES:
         cle = f"{n}j"
@@ -432,7 +451,7 @@ def calculs(mesures, retenu, facteur):
         resultat[f"part_frais_{cle}"] = taux(denom, None if frais["jours_manquants"] else frais["somme"])
         montant = None if hr["jours_manquants"] else hr["somme"]
         resultat[f"taux_HR_{cle}"] = taux(montant, denom)
-        resultat[f"taux_retenu_{cle}"] = taux(retenu[f"retenu_{cle}"], denom, True)
+        resultat[f"taux_retenu_{cle}"] = taux(retenu[f"retenu_{cle}"], revenu_retenu(denom, retenu, cle), True)
     resultat["score_E2_brut"] = score(resultat["taux_HR_365j"], facteur)
     resultat["score_E21"] = score(resultat["taux_retenu_365j"], facteur)
     return resultat
@@ -529,7 +548,8 @@ def verifier_retenus(retenus, liste):
     cette date), et si des rachats comptés par DefiLlama sont gardés (ni brûlés ni distribués),
     periodes_gardees [{du, au (ou null), raison, source, libelle (facultatif)}] ; si une part d'un libellé de DefiLlama revient
     aux détenteurs d'un autre token, parts_exclues [{libelle, part, sur, raison, source}] ; ou regle = manuel avec date_fin et
-    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Pour les deux règles, si une source
+    retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null), et si des tiers paient aussi les
+    détenteurs d'un autre token, revenus_exclus {365j, 90j, 30j, raison, source}. Pour les deux règles, si une source
     montre que DefiLlama ne compte qu'une partie des revenus ou des montants reversés :
     donnees_incompletes {donnee (revenus ou montants_reverses), raison, source}. Champs libres : statut,
     sources. Renvoie les règles par fiche."""
@@ -545,7 +565,9 @@ def verifier_retenus(retenus, liste):
         if not isinstance(r, dict) or r.get("regle") not in REGLES:
             raise ValueError(f"{ou} : regle {' ou '.join(REGLES)} attendue")
         if r["regle"] == "manuel":
-            permis = {"regle", "date_fin", *MONTANTS_MANUELS, "donnees_incompletes", "statut", "sources"}
+            permis = {"regle", "date_fin", *MONTANTS_MANUELS, "revenus_exclus", "donnees_incompletes", "statut", "sources"}
+            if "revenus_exclus" in r and not revenus_exclus_valides(r["revenus_exclus"]):
+                raise ValueError(f"{ou} : revenus_exclus = {{365j, 90j, 30j (dollars), raison, source (lien https)}} attendu")
             if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
                 raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
         else:
@@ -1069,6 +1091,10 @@ def lignes_retenu(retenu):
         lignes = ["", "Montant retenu — à compléter (pas de règle dans pilote_v3_retenu.json)"]
     elif regle["regle"] == "manuel":
         lignes = ["", f"Montant retenu — écrit à la main pour la fenêtre finissant le {regle['date_fin']}"]
+        if regle.get("revenus_exclus"):
+            e = regle["revenus_exclus"]
+            lignes.extend(["", f"Retiré aussi des revenus — {afficher(e['365j'])} $ sur 365 j, {afficher(e['90j'])} $ sur "
+                               f"90 j, {afficher(e['30j'])} $ sur 30 j : {e['raison']} · source : {e['source']}"])
     else:
         lignes = ["", "Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient"]
         if "debut_programme" in regle:
