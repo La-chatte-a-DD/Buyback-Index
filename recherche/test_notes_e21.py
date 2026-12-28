@@ -28,7 +28,7 @@ class TestNotesE21(unittest.TestCase):
         notes = n.generer()["notes"]
         attendu = {"hyperliquid": ("note", "99.9"), "uniswap": ("en_verification", "99.0"),
                    "thorchain": ("note", "9.8"), "meteora": ("en_verification", "2.9"),
-                   "pancakeswap": ("en_verification", "65.7"), "pulsex": ("note", "85.6"),
+                   "pancakeswap": ("en_verification", "65.7"), "pulsex": ("note", "65.2"),
                    "pendle": ("en_verification", "69.3"), "aethir": ("en_verification", "0.5")}
         for ident, (statut, valeur) in attendu.items():
             self.assertEqual(notes[ident]["statut"], statut, ident)

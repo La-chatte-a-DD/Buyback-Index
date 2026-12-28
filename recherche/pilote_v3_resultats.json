@@ -1828,26 +1828,34 @@
       },
       "retenu": {
         "regle": {
-          "regle": "holders_revenue",
-          "exclusions": []
+          "regle": "manuel",
+          "date_fin": "2026-12-15",
+          "retenu_365j": 1580403.86,
+          "retenu_90j": 0.0,
+          "retenu_30j": 0.0,
+          "exclu_365j": 493619.63,
+          "statut": "PLSX brûlés lus on-chain (recherche/distribution_pulsex.py) : DefiLlama calcule une part des frais sans vérifier les burns, arrêtés depuis le 28/08/2026 (décision du 28/12/2026)",
+          "sources": [
+            "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_pulsex.json",
+            "https://pulsex.com/"
+          ]
         },
-        "retenu_365j": 2074023.49,
-        "retenu_90j": 368110.49,
-        "retenu_30j": 69493.49,
-        "exclu_365j": 0.0,
-        "exclusions_365j": []
+        "retenu_365j": 1580403.86,
+        "retenu_90j": 0.0,
+        "retenu_30j": 0.0,
+        "exclu_365j": 493619.63
       },
       "part_frais_365j": 0.6422360090641797,
       "taux_HR_365j": 0.8560910805540966,
-      "taux_retenu_365j": 0.8560910805540966,
+      "taux_retenu_365j": 0.6523405615908744,
       "part_frais_90j": 0.6314654370403393,
       "taux_HR_90j": 0.8560910947993052,
-      "taux_retenu_90j": 0.8560910947993052,
+      "taux_retenu_90j": 0.0,
       "part_frais_30j": 0.6392874204216676,
       "taux_HR_30j": 0.8560856638907183,
-      "taux_retenu_30j": 0.8560856638907183,
+      "taux_retenu_30j": 0.0,
       "score_E2_brut": 85.60910805540965,
-      "score_E21": 85.60910805540965
+      "score_E21": 65.23405615908744
     },
     "render": {
       "nom": "Render Network",
@@ -38684,7 +38692,7 @@
       "uniswap": 4,
       "pancakeswap": 15,
       "aero": "non calculable",
-      "pulsex": 7,
+      "pulsex": 15,
       "render": 5,
       "pendle": 14,
       "pump-fun": 22,

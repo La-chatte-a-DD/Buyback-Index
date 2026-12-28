@@ -64,11 +64,11 @@ Circulation retenue (circulation_pulsex.json, 2025-12-15) — 141 322 844 630 81
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| pulsex | 365 | 3 772 237.7 | 2 422 666.9 | 2 074 023.5 | 64.2% | 85.6% | 2 074 023.5 | 85.6% |
-| pulsex | 90 | 680 939.7 | 429 989.9 | 368 110.5 | 63.1% | 85.6% | 368 110.5 | 85.6% |
-| pulsex | 30 (actuel) | 126 978.7 | 81 175.9 | 69 493.5 | 63.9% | 85.6% | 69 493.5 | 85.6% |
+| pulsex | 365 | 3 772 237.7 | 2 422 666.9 | 2 074 023.5 | 64.2% | 85.6% | 1 580 403.9 | 65.2% |
+| pulsex | 90 | 680 939.7 | 429 989.9 | 368 110.5 | 63.1% | 85.6% | 0.0 | 0.0% |
+| pulsex | 30 (actuel) | 126 978.7 | 81 175.9 | 69 493.5 | 63.9% | 85.6% | 0.0 | 0.0% |
 
-Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
 
 ## Render Network
 

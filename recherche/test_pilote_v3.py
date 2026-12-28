@@ -293,7 +293,12 @@ class TestPiloteGeneralise(unittest.TestCase):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
         self.assertEqual(len(liste), len(p.lire(p.RACINE / "fiches.json")["fiches"]))
         regles = p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
-        self.assertEqual([i for i, r in regles.items() if r["regle"] != "holders_revenue"], ["thorswap"])  # versements lus on-chain
+        # Règle « manuel » : seulement avec une mesure enregistrée dans recherche/ et citée en premier dans les sources.
+        base = "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/"
+        for ident, r in regles.items():
+            if r["regle"] == "manuel":
+                source = r["sources"][0]
+                self.assertTrue(source.startswith(base) and (p.ICI / source[len(base):]).exists(), ident)
 
     def test_parts_exclues(self):
         """Convex : la part des stakers de cvxCRV (autre token) est retirée du libellé « CRV Revenue »."""

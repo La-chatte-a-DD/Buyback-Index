@@ -5239,7 +5239,16 @@
     "fr": "Fondateur public (Richard Heart)",
     "en": "Public founder (Richard Heart)"
    },
-   "alertes": [],
+   "alertes": [
+    {
+     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte une part des frais sans vérifier les burns ; le score utilise les burns lus on-chain",
+     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts a share of fees without checking the burns; the score uses the burns read on-chain"
+    },
+    {
+     "fr": "Aucun PLSX racheté puis brûlé par les contrats de PulseX du 29/08 au 15/12/2026, d'après la blockchain",
+     "en": "No PLSX bought back and burned by PulseX's contracts from 29 Aug to 15 Dec 2026, according to the blockchain"
+    }
+   ],
    "programme": [
     {
      "fr": "Frais d'échange de 0,29 % ; 76 % aux fournisseurs de liquidité, 21 % au rachat et au burn de PLSX selon plusieurs sources (DefiLlama donne d'autres parts selon la version : ~86 % des frais en V1, ~20 % en V2)",
@@ -5255,6 +5264,20 @@
     }
    ],
    "preuves": [
+    {
+     "label": {
+      "fr": "Contrat de rachat et burn (PulseX v1)",
+      "en": "Buyback and burn contract (PulseX v1)"
+     },
+     "valeur": "0xd46bd969d995a122ad5b803a45d309021a647b87"
+    },
+    {
+     "label": {
+      "fr": "Contrat de rachat et burn (PulseX v2)",
+      "en": "Buyback and burn contract (PulseX v2)"
+     },
+     "valeur": "0xd6ca7ee047a6f45d20d2962e4394e070cf27724f"
+    },
     {
      "label": {
       "fr": "Contrat PLSX (PulseChain)",

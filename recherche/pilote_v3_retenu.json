@@ -107,7 +107,7 @@
     "lido": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-15", "au": null, "raison": "LDO achetés gardés par la trésorerie de la DAO (achat ponctuel, puis NEST en mode trésorerie seule), non brûlés : toute la fenêtre", "source": "https://cryptobriefing.com/nest-ldo-buyback-mechanism-live/"}]},
     "pancakeswap": {"regle": "holders_revenue", "exclusions": []},
     "aero": {"regle": "holders_revenue", "exclusions": []},
-    "pulsex": {"regle": "holders_revenue", "exclusions": []},
+    "pulsex": {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 1580403.86, "retenu_90j": 0.0, "retenu_30j": 0.0, "exclu_365j": 493619.63, "statut": "PLSX brûlés lus on-chain (recherche/distribution_pulsex.py) : DefiLlama calcule une part des frais sans vérifier les burns, arrêtés depuis le 28/08/2026 (décision du 28/12/2026)", "sources": ["https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_pulsex.json", "https://pulsex.com/"]},
     "render": {"regle": "holders_revenue", "exclusions": []},
     "pendle": {"regle": "holders_revenue", "exclusions": []},
     "aster": {"regle": "holders_revenue", "exclusions": []},
