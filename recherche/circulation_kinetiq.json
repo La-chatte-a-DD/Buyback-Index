@@ -1,6 +1,6 @@
 {
   "a_propos": "Circulation de KNTQ lue on-chain : offre totale − cinq portefeuilles du projet (règle de CoinGecko, retrouvée et vérifiée). Méthode : en-tête de recherche/circulation_kinetiq.py.",
-  "calcule_le": "2026-12-28T11:05:37+00:00",
+  "calcule_le": "2026-12-28T11:17:13+00:00",
   "regle": "coingecko",
   "date_debut": "2025-12-18",
   "date_fin": "2026-12-15",
@@ -101,11 +101,25 @@
       "ecart_pct": 9.429290681595148e-09
     },
     {
+      "date": "2026-11-06",
+      "bloc": 50494190,
+      "lue": 320523645.76986176,
+      "coingecko": 320523645.8,
+      "ecart_pct": 9.402822964688085e-09
+    },
+    {
       "date": "2026-11-07",
       "bloc": 50582030,
       "lue": 321523645.76986176,
       "coingecko": 321523645.8,
       "ecart_pct": 9.373568587989212e-09
+    },
+    {
+      "date": "2026-11-09",
+      "bloc": 50757651,
+      "lue": 324023645.76986176,
+      "coingecko": 324023645.8,
+      "ecart_pct": 9.301248660165129e-09
     },
     {
       "date": "2026-11-20",

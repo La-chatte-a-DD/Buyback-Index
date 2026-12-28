@@ -7,7 +7,8 @@ prouvée par le contrôle ci-dessous. Le nom de chaque portefeuille est déduit 
 répartition annoncée (30 %, 23,5 %, 10 %, 7,5 %, et 2 des 4 % de liquidité).
 
 Pourquoi ne pas garder la série de CoinGecko : son chiffre ne bouge plus après le 27/11/2026, alors que des
-KNTQ ont encore quitté ces portefeuilles (21,8 M au 15/12/2026).
+KNTQ ont encore quitté ces portefeuilles (21,8 M au 15/12/2026, dont 20 M envoyés le 30/11 à une seule adresse non
+identifiée, qui en garde 19,2 M : sans eux, la note serait de 31,1).
 
 Contrôle : le jour de chaque saut de la série CoinGecko (plus de 3 % en un jour), donc juste après une mise à
 jour de son chiffre, et les jours de RELEVES, la lecture on-chain doit redonner ce chiffre à 0,05 % près. Le
@@ -38,7 +39,8 @@ SOURCES = ["https://thedefiant.io/news/defi/hyperliquid-based-kinetiq-unveils-kn
 # Autres mises à jour de la circulation de CoinGecko (market cap ÷ prix), relevées le 27/12/2026.
 RELEVES = {"2026-01-01": 270000000.0, "2026-05-27": 280476190.5, "2026-08-19": 275476190.5,
            "2026-08-25": 280476190.5, "2026-10-17": 314983794.6, "2026-10-23": 315918523.6,
-           "2026-10-31": 319623645.8, "2026-11-07": 321523645.8, "2026-11-20": 324523645.8}
+           "2026-10-31": 319623645.8, "2026-11-07": 321523645.8, "2026-11-20": 324523645.8,
+           "2026-11-06": 320523645.8, "2026-11-09": 324023645.8}
 UNITE, ECART_MAX = chaine.UNITE, chaine.ECART_MAX
 
 
