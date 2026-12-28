@@ -32,6 +32,11 @@ Règles appliquées (grille E2.1) :
   « hors_notation » avec la fourchette. Si les hausses non expliquées dépassent l'offre de fin (offre
   nulle ou négative une fois retirées), la borne « sans les hausses » ne mesure plus aucune dilution :
   elle prend le facteur 1, le plafond de la grille (fin_sans_hausses = null) ;
+- sauts communs (décision du 28/12/2026) : aux dates de SAUTS_COMMUNS, la circulation CoinGecko de tokens
+  sans lien entre eux saute puis revient (preuve : recherche/sauts_communs.json). Un tel aller-retour est
+  déclaré expliqué ("commun": true dans la saisie) si son solde fait moins de SOLDE_COMMUN_MAX % de la
+  circulation d'avant, et seulement dans ce cas ; la règle est la même pour tous : ne pas le déclarer ainsi
+  arrête le script. Au-delà du seuil, il reste non expliqué ;
 - circulation reconstituée : source api_officielle (API du projet) ou outil (notre lecture on-chain,
   ex. offre totale non créable de PulseX), pas de sauts CoinGecko, et la note doit
   prendre le facteur prudent (borne la moins favorable) s'il change la note au dixième ;
@@ -115,6 +120,11 @@ TEXTES_GARDE = ("contrat", "qui_peut_retirer", "delai")
 VERROUS = ("code", "declaration", "aucun")  # verrou écrit dans le code, simple déclaration, rien
 ADRESSE = re.compile(r"^[A-Za-z0-9._:-]{3,128}$")
 TOLERANCE = 1e-9
+# Sauts communs de CoinGecko : {première date: dates de retour constatées}.
+SAUTS_COMMUNS = {"2026-01-01": ("2026-05-26",), "2026-02-10": ("2026-02-11", "2026-02-12"),
+                 "2026-03-12": ("2026-03-13",), "2026-04-22": ("2026-04-23",),
+                 "2026-06-27": ("2026-06-28", "2026-06-30"), "2026-07-10": ("2026-08-13",)}
+SOLDE_COMMUN_MAX = 3  # % de la circulation d'avant : le seuil de saut sur un jour du pilote
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -223,6 +233,41 @@ def variation(saut, evenements, ou):
                               "donner sa variation à la main")
         total += trouves[0]["apres"] - trouves[0]["avant"]
     return total
+
+
+def est_commun(dates, evenements):
+    """Vrai si ces dates forment un aller-retour commun de CoinGecko au solde inférieur au seuil."""
+    if len(dates) != 2 or dates[1] not in SAUTS_COMMUNS.get(dates[0], ()):
+        return False
+    un_jour = {e["date"]: e for e in evenements if e["jours"] == 1}
+    if not all(j in un_jour for j in dates):
+        return False
+    premiere, seconde = (un_jour[j]["apres"] - un_jour[j]["avant"] for j in dates)
+    return premiere * seconde < 0 and abs(premiere + seconde) * 100 < SOLDE_COMMUN_MAX * un_jour[dates[0]]["avant"]
+
+
+def verifier_communs(ident, sauts, evenements, debut_mesure):
+    """Règle des sauts communs : la même pour tous les projets, dans les deux sens."""
+    dates = [j for s in sauts for j in s["dates"]]
+    if len(dates) != len(set(dates)):
+        raise ErreurNotes(f"{ident} : une même date figure dans deux sauts")
+    paires = [[debut, fin] for debut, fins in SAUTS_COMMUNS.items() for fin in fins]
+    declares = []
+    for s in sauts:
+        commun = s.get("commun", False)
+        if commun not in (True, False) or commun and not (
+                s["explique"] and "variation" not in s and est_commun(s["dates"], evenements)):
+            raise ErreurNotes(f"{ident} : saut {s['dates']} déclaré commun sans respecter la règle (dates de "
+                              f"SAUTS_COMMUNS, solde sous {SOLDE_COMMUN_MAX} %, expliqué)")
+        if s["explique"] and not commun and s["dates"] in paires:
+            raise ErreurNotes(f"{ident} : aller-retour commun {s['dates']} expliqué sans \"commun\": true "
+                              "(la règle du solde s'applique)")
+        if commun:
+            declares.append(s["dates"])
+    for paire in paires:
+        if paire[0] > debut_mesure and est_commun(paire, evenements) and paire not in declares:
+            raise ErreurNotes(f"{ident} : aller-retour commun {paire} non déclaré comme tel ; "
+                              "un seul saut avec ces deux dates et \"commun\": true")
 
 
 def regle_transition(debut, fin, taux, sauts):
@@ -416,6 +461,8 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         sauts.append({"dates": dates, "variation": variation(s, c["evenements"], ou),
                       "explique": s["explique"], "texte": texte,
                       "sources": verifier_sources(s.get("sources", []), f"{ou} / sources")})
+    if p["circulation_retenue"]["serie"] == "coingecko":
+        verifier_communs(ident, saisie["sauts"], c["evenements"], p["circulation_retenue"]["date_debut"])
     source = saisie["circulation"]["source"]
     retenue = verifier_circulation(ident, p, source, sauts)
     regle = regle_transition(retenue["debut"], retenue["fin"], p["taux_retenu_365j"], sauts)

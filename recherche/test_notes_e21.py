@@ -58,7 +58,7 @@ class TestNotesE21(unittest.TestCase):
         nest = notes["nest"]  # circulation lue on-chain (circulation_nest.py)
         self.assertEqual((nest["statut"], str(n.affiche(nest["score"])), nest["circulation"]["date_debut"]),
                          ("en_verification", "65.3", "2025-12-15"))
-        for ident, fourchette in {"tornado-cash": ["70.2", "100.0"], "usual": ["12.6", "14.3"]}.items():
+        for ident, fourchette in {"tornado-cash": ["70.2", "100.0"]}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
         autres = [i for i, note in notes.items() if note["debut_protocole"] and i != "stonkfun"]
@@ -69,13 +69,80 @@ class TestNotesE21(unittest.TestCase):
         notes = n.generer()["notes"]
         # montants du 10 au 16/09/2026 comptés 0 par DefiLlama alors que son code date le partage du 10/09
         self.assertEqual((notes["sat-rush"]["statut"], notes["sat-rush"]["motif"]), ("hors_notation", "montants_reverses"))
-        for ident, fourchette in {"convex": ["66.5", "77.6"], "yield-basis": ["24.5", "38.4"],
+        for ident, fourchette in {"convex": ["73.2", "75.4"], "yield-basis": ["24.5", "38.4"],
                                   "hydrex": ["52.7", "58.1"]}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
         self.assertEqual(round(notes["convex"]["exclu_usd"]), 1820245)
         self.assertEqual((notes["apex"]["statut"], notes["apex"]["motif"]), ("hors_notation", "revenus"))
         self.assertEqual(notes["apex"]["garde"][0]["verrou"], "declaration")
+
+    def test_sauts_communs(self):
+        """Décision du 28/12/2026 : aller-retour commun de CoinGecko = expliqué si son solde fait moins de 3 %."""
+        usual = n.generer()["notes"]["usual"]
+        self.assertEqual((usual["statut"], usual["motif"], str(n.affiche(usual["score"]))), ("en_verification", None, "13.3"))
+
+        def refuse(ident, modifier):
+            resultats, retenus, saisie, fiches, reglages = donnees()
+            modifier(saisie["projets"][ident]["sauts"])
+            with self.assertRaisesRegex(n.ErreurNotes, "commun"):
+                n.construire(resultats, retenus, saisie, fiches, reglages)
+
+        def trouver(sauts, debut):
+            return next(s for s in sauts if s["dates"][0] == debut)
+
+        def ouvrir(s):  # aller-retour commun laissé non expliqué
+            for cle in ("commun", "explication"):
+                s.pop(cle)
+            s["explique"] = False
+
+        def separer(sauts):  # les deux moitiés déclarées à part, non expliquées
+            s = trouver(sauts, "2026-01-01")
+            sauts.remove(s)
+            sauts += [{"dates": [j], "explique": False} for j in s["dates"]]
+
+        def declarer(debut):
+            return lambda sauts: trouver(sauts, debut).update(
+                {"commun": True, "explique": True, "explication": {"fr": "x", "en": "x"}})
+
+        refuse("usual", lambda sauts: ouvrir(trouver(sauts, "2026-02-10")))
+        refuse("usual", separer)
+        refuse("tornado-cash", declarer("2026-07-10"))  # solde de 54 %
+        refuse("tornado-cash", declarer("2026-01-23"))  # hors des dates communes
+        refuse("convex", declarer("2026-03-31"))  # saut simple
+        refuse("usual", lambda sauts: trouver(sauts, "2026-02-10").update(explique=False))
+        texte = {"fr": "x", "en": "x"}
+        # expliqué sans « commun » : ne contourne pas le seuil
+        refuse("tornado-cash", lambda sauts: trouver(sauts, "2026-07-10").update(explique=True, explication=texte))
+        refuse("usual", lambda sauts: trouver(sauts, "2026-01-01").pop("commun"))
+
+        def une_moitie(sauts):
+            separer(sauts)
+            sauts[-1].update(explique=True, explication=texte)
+        refuse("usual", une_moitie)
+
+    def test_date_dans_deux_sauts(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        saisie["projets"]["convex"]["sauts"].append({"dates": ["2026-07-10"], "explique": False})
+        with self.assertRaisesRegex(n.ErreurNotes, "deux sauts"):
+            n.construire(resultats, retenus, saisie, fiches, reglages)
+
+    def test_preuve_des_sauts_communs(self):
+        """sauts_communs.json suit les dates et le seuil du code, et contient les projets déclarés."""
+        preuve = json.loads((n.ICI / "sauts_communs.json").read_text(encoding="utf-8"))
+        groupes = {tuple(g["dates"]): g["tokens"] for g in preuve["groupes"]}
+        self.assertEqual(set(groupes), {(a, b) for a, fins in n.SAUTS_COMMUNS.items() for b in fins})
+        _, _, saisie, fiches, _ = donnees()
+        gecko = {f["id"]: f["gecko_id"] for f in fiches["fiches"]}
+        declares = 0
+        for ident, projet in saisie["projets"].items():
+            for s in projet.get("sauts", []):
+                if s.get("commun"):
+                    declares += 1
+                    self.assertIn(gecko[ident], groupes[tuple(s["dates"])], ident)
+        self.assertEqual(declares, 20)
+        for dates, tokens in groupes.items():
+            self.assertTrue(all(t["solde_pct_circulation"] < n.SOLDE_COMMUN_MAX for t in tokens.values()), dates)
 
     def test_debut_protocole_controle(self):
         resultats, retenus, saisie, fiches, reglages = donnees()
