@@ -316,6 +316,8 @@ Rachats gardés (Holders Revenue retiré jour par jour) :
 
 Circulation CoinGecko (2025-12-18) — 270 386 991.3 → 376 056 286.8 · Dilution — 0.7190
 
+Circulation retenue (circulation_kinetiq.json, 2025-12-18) — 270 000 000.0 → 397 856 286.8 · Dilution — 0.6786 (prudent — 0.6786) · CoinGecko sert de contrôle
+
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | kinetiq | 365 | 20 732 519.7 | 2 893 848.2 | 1 260 408.6 | 14.0% | 43.6% | 1 260 408.6 | 43.6% |
@@ -719,10 +721,10 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Raydium | 59.0 | 16 | 59.3 | 19 | 0.0 | 32 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
 | THORChain | 59.0 | 16 | 9.8 | 38 | 9.8 | 27 |
-| Sky | 58.0 | 20 | 31.2 | 30 | 31.2 | 21 |
+| Sky | 58.0 | 20 | 31.2 | 29 | 31.2 | 20 |
 | Geodnet | 57.0 | 21 | 46.6 | 25 | 46.6 | 19 |
 | deBridge | 57.0 | 21 | 58.4 | 20 | 0.0 | 32 |
-| Kinetiq | 56.0 | 23 | 31.3 | 29 | 31.3 | 20 |
+| Kinetiq | 56.0 | 23 | 29.6 | 31 | 29.6 | 21 |
 | Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 30 |
 | Pyth Network | 55.0 | 25 | 49.7 | 22 | 0.0 | 32 |
 | NEAR Protocol | 53.0 | 26 | 87.9 | 8 | 0.0 | 32 |
@@ -730,7 +732,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Venice | 52.0 | 28 | 85.0 | 11 | 85.0 | 7 |
 | World Liberty Financial | 51.0 | 29 | 7.7 | 39 | 3.9 | 28 |
 | Derive | 51.0 | 29 | 42.2 | 26 | 0.0 | 32 |
-| LayerZero | 51.0 | 29 | 30.9 | 31 | 0.0 | 32 |
+| LayerZero | 51.0 | 29 | 30.9 | 30 | 0.0 | 32 |
 | ORE | 50.0 | 32 | 77.5 | 13 | 77.5 | 9 |
 | Spark | 49.0 | 33 | 41.6 | 27 | 0.0 | 32 |
 | Meteora | 47.0 | 34 | 7.0 | 40 | 2.9 | 29 |
@@ -749,8 +751,8 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Hydrex | — | — | 58.1 | 21 | 58.1 | 16 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
 
-- Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 37 (sur 41 projets chiffrés dans les deux colonnes)
+- Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 38 (sur 41 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 

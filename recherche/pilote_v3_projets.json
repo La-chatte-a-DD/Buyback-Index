@@ -23,7 +23,7 @@
     "sky": {"defillama": "sky", "note": "data.json utilise maker, refusé par l'API (400)."},
     "geodnet": {"defillama": "geodnet"},
     "debridge": {"defillama": "debridge"},
-    "kinetiq": {"defillama": "kinetiq"},
+    "kinetiq": {"defillama": "kinetiq", "reconstitution": "circulation_kinetiq.json"},
     "aethir": {"defillama": "aethir"},
     "pyth": {"defillama": "pyth"},
     "near": {"defillama": "near-protocol"},
