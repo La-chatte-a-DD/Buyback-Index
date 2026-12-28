@@ -7798,6 +7798,494 @@
    ],
    "verifie_le": "2026-12-28",
    "statut": "beta"
+  },
+  {
+   "id": "railgun",
+   "gecko_id": "railgun",
+   "nom": "Railgun",
+   "symbole": "RAIL",
+   "secteur": "Confidentialité",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais de 0,25 % à l'entrée et à la sortie des fonds rendus privés (Ethereum, Arbitrum, BNB Chain, Polygon)",
+    "en": "0.25% fee when funds enter and leave the private balance (Ethereum, Arbitrum, BNB Chain, Polygon)"
+   },
+   "resume": {
+    "fr": "Les frais vont à la trésorerie de la DAO, qui verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL ; il n'y a ni rachat ni burn.",
+    "en": "Fees go to the DAO treasury, which pays a fraction of its tokens every two weeks to holders who lock their RAIL; there is no buyback or burn."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 60 M RAIL existent (maximum 100 M), dont 42,5 M bloqués par les détenteurs dans le contrat de staking et 1,8 M dans la trésorerie de la DAO.",
+    "en": "Read on-chain at 15 Dec 2026: 60M RAIL exist (maximum 100M), of which 42.5M locked by holders in the staking contract and 1.8M in the DAO treasury."
+   },
+   "alertes": [
+    {
+     "fr": "2,5 M RAIL ont été créés le 18/07/2026 au profit de la trésorerie, après un vote de la DAO ; 40 M de plus peuvent encore l'être par vote",
+     "en": "2.5M RAIL were created on 18 Jul 2026 for the treasury, after a DAO vote; 40M more can still be created by vote"
+    },
+    {
+     "fr": "La trésorerie verse aussi des RAIL aux stakers : ils ne viennent pas des frais et ne sont pas comptés",
+     "en": "The treasury also pays RAIL to stakers: they do not come from fees and are not counted"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Récompenses des stakers en place depuis février 2023",
+     "en": "Staker rewards in place since February 2023"
+    },
+    {
+     "fr": "Juillet 2026 : la part versée passe de 2 % à 4,2 % de la trésorerie toutes les deux semaines",
+     "en": "July 2026: the share paid rises from 2% to 4.2% of the treasury every two weeks"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 1,76 M$ versés en WETH et DAI, pour 4,27 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $1.76M paid in WETH and DAI, for $4.27M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat RAIL (Ethereum)",
+      "en": "RAIL contract (Ethereum)"
+     },
+     "valeur": "0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking (Ethereum)",
+      "en": "Staking contract (Ethereum)"
+     },
+     "valeur": "0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de la DAO (Ethereum)",
+      "en": "DAO treasury (Ethereum)"
+     },
+     "valeur": "0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui reçoit les versements (Ethereum)",
+      "en": "Contract receiving the payments (Ethereum)"
+     },
+     "valeur": "0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Railgun : récompenses des stakers",
+      "en": "Railgun: staker rewards"
+     },
+     "url": "https://docs.railgun.org/wiki/rail-token/rail-security-rewards",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "ETHBEAT : gouvernance et trésorerie de Railgun",
+      "en": "ETHBEAT: Railgun governance and treasury"
+     },
+     "url": "https://ethbeat.org/privacy/projects/railgun",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Etherscan : création de 2,5 M RAIL (18/07/2026)",
+      "en": "Etherscan: creation of 2.5M RAIL (18 Jul 2026)"
+     },
+     "url": "https://etherscan.io/tx/0x01b125307242dcb57f77aa1c925ac1b0af56dc29616631336bb15f25fdca1778",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/railgun",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Railgun",
+      "en": "DefiLlama code: Railgun"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/railgun.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-28",
+   "statut": "beta"
+  },
+  {
+   "id": "dydx",
+   "gecko_id": "dydx-chain",
+   "nom": "dYdX",
+   "symbole": "DYDX",
+   "secteur": "Perp DEX",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais de trading des contrats perpétuels, après la part des affiliés et des interfaces",
+    "en": "Perpetuals trading fees, after the share paid to affiliates and front ends"
+   },
+   "resume": {
+    "fr": "75 % des frais nets rachètent des DYDX, qui sont stakés et gardés ; 15 % sont versés aux stakers, 5 % vont à la trésorerie et 5 % au coffre de liquidité.",
+    "en": "75% of net fees buy back DYDX, which is staked and held; 15% is paid to stakers, 5% goes to the treasury and 5% to the liquidity vault."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 28/12/2026 : le compte de rachat stake 30,7 M DYDX sur 1 milliard créés. La trésorerie de la DAO en stakait 88,1 M fin juin 2026, d'après son bilan.",
+    "en": "Read on-chain on 28 Dec 2026: the buyback account stakes 30.7M DYDX out of 1 billion created. The DAO treasury staked 88.1M at the end of June 2026, according to its update."
+   },
+   "alertes": [
+    {
+     "fr": "Les DYDX rachetés ne sont ni brûlés ni distribués : ils peuvent être déstakés en 21 jours",
+     "en": "The DYDX bought back is neither burned nor distributed: it can be unstaked in 21 days"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Rachats depuis avril 2025 ; part portée de 25 % à 75 % des frais nets par le vote n° 313 du 13/11/2025",
+     "en": "Buybacks since April 2025; share raised from 25% to 75% of net fees by vote #313 on 13 Nov 2025"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026, d'après DefiLlama : 2,15 M$ aux rachats et 0,43 M$ aux stakers, pour 2,73 M$ de revenus",
+     "en": "From 16 Dec 2025 to 15 Dec 2026, according to DefiLlama: $2.15M to buybacks and $0.43M to stakers, for $2.73M of revenue"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Compte de rachat (dYdX Chain)",
+      "en": "Buyback account (dYdX Chain)"
+     },
+     "valeur": "dydx1zc0jd76vfluauk6pc6rsq5dkwyjz9h8uqgppj6"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "dYdX : suivi du programme de rachat",
+      "en": "dYdX: buyback program tracker"
+     },
+     "url": "https://buyback.dydx.trade/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Treasury SubDAO de dYdX : bilan du premier semestre 2026",
+      "en": "dYdX Treasury SubDAO: first-half 2026 update"
+     },
+     "url": "https://dydx.forum/t/dydx-treasury-subdao-community-update-h1-2026/5142",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "CoinDesk : vote n° 313, 75 % des frais aux rachats (13/11/2025)",
+      "en": "CoinDesk: vote #313, 75% of fees to buybacks (13 Nov 2025)"
+     },
+     "url": "https://www.coindesk.com/tech/2025/11/13/dydx-governance-approves-buyback-increase-to-75-of-protocol-revenue",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "Nœud public de dYdX Chain : DYDX stakés par ce compte",
+      "en": "dYdX Chain public node: DYDX staked by this account"
+     },
+     "url": "https://dydx-rest.publicnode.com/cosmos/staking/v1beta1/delegations/dydx1zc0jd76vfluauk6pc6rsq5dkwyjz9h8uqgppj6",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/dydx",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : dYdX v4",
+      "en": "DefiLlama code: dYdX v4"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/dydx-v4/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-28",
+   "statut": "beta"
+  },
+  {
+   "id": "fables",
+   "gecko_id": "fables",
+   "nom": "Fables",
+   "symbole": "FABLES",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange des pools sur Robinhood Chain et incitations de vote payées par des tiers",
+    "en": "Pool swap fees on Robinhood Chain and vote incentives paid by third parties"
+   },
+   "resume": {
+    "fr": "Les frais de la liquidité stakée vont aux détenteurs qui bloquent leurs FABLES (veFABLES) et votent, avec 10 % des frais de la liquidité non stakée ; il n'y a ni rachat ni burn.",
+    "en": "Fees from staked liquidity go to holders who lock their FABLES (veFABLES) and vote, along with 10% of the fees from unstaked liquidity; there is no buyback or burn."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 28/12/2026 : 183,6 M FABLES existent, sur 1 milliard au maximum. Répartition publiée avant le lancement : émissions 50 %, communauté 12 %, équipe 8 % (la moitié bloquée en veFABLES, l'autre débloquée après six mois), le reste entre écosystème, réserve, subventions, fonctionnement et liquidité.",
+    "en": "Read on-chain on 28 Dec 2026: 183.6M FABLES exist, out of a maximum of 1 billion. Allocation published before launch: emissions 50%, community 12%, team 8% (half locked as veFABLES, the other half unlocking after six months), the rest split between ecosystem, reserve, grants, operations and liquidity."
+   },
+   "alertes": [
+    {
+     "fr": "Nouveau protocole (août 2026) : peu d'historique",
+     "en": "New protocol (August 2026): little history"
+    },
+    {
+     "fr": "Des FABLES sont émis chaque semaine pour les fournisseurs de liquidité",
+     "en": "FABLES are issued every week for liquidity providers"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Protocole lancé le 18/08/2026 ; token et partage des frais lancés le 20/10/2026",
+     "en": "Protocol launched on 18 Aug 2026; token and fee sharing launched on 20 Oct 2026"
+    },
+    {
+     "fr": "Du 20/10 au 15/12/2026 : 0,77 M$ versés aux votants (dont 0,06 M$ d'incitations de tiers), pour 0,71 M$ de revenus du protocole (DefiLlama)",
+     "en": "From 20 Oct to 15 Dec 2026: $0.77M paid to voters (including $0.06M of third-party incentives), for $0.71M of protocol revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat FABLES (Robinhood Chain)",
+      "en": "FABLES contract (Robinhood Chain)"
+     },
+     "valeur": "0xb63d07cef74be747231d601bb2faa6b252c68106"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "TokenPost : lancement du token FABLES le 20/10/2026",
+      "en": "TokenPost: FABLES token launch on 20 Oct 2026"
+     },
+     "url": "https://www.tokenpost.com/news/technology/25802",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "Lookonchain : offre au lancement et part de l'équipe",
+      "en": "Lookonchain: supply at launch and team share"
+     },
+     "url": "https://www.lookonchain.com/feeds/74973",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "IQ.wiki : répartition publiée par Fables",
+      "en": "IQ.wiki: allocation published by Fables"
+     },
+     "url": "https://iq.wiki/wiki/fables",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/fables",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Fables",
+      "en": "DefiLlama code: Fables"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/fables.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-28",
+   "statut": "beta"
+  },
+  {
+   "id": "grvt",
+   "gecko_id": "grvt",
+   "nom": "Grvt",
+   "symbole": "GRVT",
+   "secteur": "Perp DEX",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais de trading de la plateforme (montant non publié par DefiLlama)",
+    "en": "Trading fees of the platform (amount not published by DefiLlama)"
+   },
+   "resume": {
+    "fr": "L'émetteur du token rachète des GRVT sur le marché puis les brûle, chaque mois en principe ; montant et date sont à sa discrétion.",
+    "en": "The token's issuer buys back GRVT on the market and burns it, monthly in principle; amount and date are at its discretion."
+   },
+   "detention": {
+    "fr": "Lu on-chain : 1 milliard de GRVT au départ, 998,0 M le 15/12/2026 et 997,2 M le 28/12/2026 après les burns. CoinGecko en compte 114,3 M en circulation, un chiffre inchangé depuis juillet 2026.",
+    "en": "Read on-chain: 1 billion GRVT at the start, 998.0M on 15 Dec 2026 and 997.2M on 28 Dec 2026 after the burns. CoinGecko counts 114.3M in circulation, a figure unchanged since July 2026."
+   },
+   "alertes": [
+    {
+     "fr": "Aucune part des revenus n'est annoncée pour les rachats, et l'origine des fonds n'est pas précisée",
+     "en": "No share of revenue is announced for buybacks, and the origin of the funds is not specified"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Premier rachat annoncé le 19/10/2026 : 1,1 M GRVT achetés et brûlés",
+     "en": "First buyback announced on 19 Oct 2026: 1.1M GRVT bought and burned"
+    },
+    {
+     "fr": "Lu on-chain : 2,8 M GRVT brûlés au total le 28/12/2026",
+     "en": "Read on-chain: 2.8M GRVT burned in total on 28 Dec 2026"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat GRVT (Ethereum)",
+      "en": "GRVT contract (Ethereum)"
+     },
+     "valeur": "0xad29f2723fcdbcf665f210f25e06f97477e417cf"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille des rachats (2 signatures sur 4)",
+      "en": "Buyback wallet (2 of 4 signatures)"
+     },
+     "valeur": "0x494e278d36c69587169424a5556eb7f75fa7d875"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Grvt : premier rachat et fonctionnement",
+      "en": "Grvt: first buyback and how it works"
+     },
+     "url": "https://grvt.io/blog/v2/the-road-to-grvt-2-0-starts-with-the-token",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Grvt : tableau de bord des rachats",
+      "en": "Grvt: buyback dashboard"
+     },
+     "url": "https://grvt.io/exchange/buybacks",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/grvt",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Grvt",
+      "en": "DefiLlama code: Grvt"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/grvt-perps.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-28",
+   "statut": "beta"
+  },
+  {
+   "id": "godl",
+   "gecko_id": "godl-2",
+   "nom": "GODL",
+   "symbole": "GODL",
+   "secteur": "Minage",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part des SOL misés par les joueurs à chaque tour (jeu de minage sur Solana)",
+    "en": "Share of the SOL players stake in each round (mining game on Solana)"
+   },
+   "resume": {
+    "fr": "10 % des SOL des cases perdantes rachètent des GODL : 10 % des GODL achetés vont aux stakers, le reste est retiré de l'offre mais peut être recréé sous le plafond de 2,1 M.",
+    "en": "10% of the SOL on losing tiles buys back GODL: 10% of the GODL bought goes to stakers, the rest is removed from supply but can be created again under the 2.1M cap."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 28/12/2026 : 1,81 M GODL existent, sur 2,1 M au maximum, et de nouveaux GODL peuvent être créés (droit de création actif). D'après la documentation, aucune part pour l'équipe.",
+    "en": "Read on-chain on 28 Dec 2026: 1.81M GODL exist, out of a maximum of 2.1M, and new GODL can be created (mint authority active). According to the docs, no team allocation."
+   },
+   "alertes": [
+    {
+     "fr": "Émissions permanentes : jusqu'à 8 GODL créés par tour de jeu, d'après la documentation",
+     "en": "Ongoing emissions: up to 8 GODL created per round, according to the docs"
+    },
+    {
+     "fr": "DefiLlama compte 99 % des SOL reçus par la trésorerie comme reversés, sans mesurer les achats de GODL",
+     "en": "DefiLlama counts 99% of the SOL received by the treasury as returned, without measuring the GODL purchases"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Données DefiLlama depuis le 18/11/2025",
+     "en": "DefiLlama data since 18 Nov 2025"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 9,46 M$ comptés pour les détenteurs, pour 9,55 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.46M counted for holders, for $9.55M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat GODL (Solana)",
+      "en": "GODL contract (Solana)"
+     },
+     "valeur": "GodL6KZ9uuUoQwELggtVzQkKmU1LfqmDokPibPeDKkhF"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie du protocole (Solana)",
+      "en": "Protocol treasury (Solana)"
+     },
+     "valeur": "5epGzdW6veQwLQiQs1L45uUQ8jdSLQHWL8RbC7uTWVY3"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "GODL : tokenomics",
+      "en": "GODL: tokenomics"
+     },
+     "url": "https://www.godl.supply/about/tokenomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Solscan : contrat GODL (offre, droit de création)",
+      "en": "Solscan: GODL contract (supply, mint authority)"
+     },
+     "url": "https://solscan.io/token/GodL6KZ9uuUoQwELggtVzQkKmU1LfqmDokPibPeDKkhF",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/godl-protocol",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : GODL",
+      "en": "DefiLlama code: GODL"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/godl/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-28",
+   "statut": "beta"
   }
  ]
 }

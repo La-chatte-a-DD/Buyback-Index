@@ -53,6 +53,11 @@
     "thorswap": {"defillama": "thorswap", "reconstitution": "circulation_thorswap.json"},
     "ramses": {"defillama": "ramsesx", "reconstitution": "circulation_ramses.json", "note": "Le slug de data.json (ramses-exchange-hl) est refusé par l'API de DefiLlama : on prend le parent, ramsesx."},
     "venus": {"defillama": "venus", "note": "Le slug de data.json (venus-finance) est refusé par l'API de DefiLlama : on prend le parent, venus."},
-    "ssv-network": {"defillama": "ssv-network", "reconstitution": "circulation_ssv-network.json"}
+    "ssv-network": {"defillama": "ssv-network", "reconstitution": "circulation_ssv-network.json"},
+    "railgun": {"defillama": "railgun"},
+    "dydx": {"defillama": "dydx"},
+    "fables": {"defillama": "fables", "lancement": {"date": "2026-10-20", "source": "https://www.tokenpost.com/news/technology/25802"}, "debut_protocole": {"date": "2026-08-18", "source": "https://www.bittime.com/en/blog/apa-itu-fables-fables-fungsi-token-dan-tokenomics"}, "debut_circulation": {"date": "2026-10-26", "source": "https://www.coingecko.com/en/coins/fables", "raison": {"fr": "Premier chiffre utilisable de CoinGecko : market cap négative le 24/10/2026 et nulle le 25/10.", "en": "First usable CoinGecko figure: negative market cap on 24 Oct 2026 and zero on 25 Oct."}}},
+    "grvt": {"defillama": "grvt", "note": "DefiLlama n'a ni frais ni revenus pour Grvt, seulement les rachats (depuis le 22/11/2026)."},
+    "godl": {"defillama": "godl-protocol"}
   }
 }

@@ -943,6 +943,42 @@ class TestPeriodesGardees(unittest.TestCase):
         # sans période gardée, le détail n'est pas nécessaire
         self.assertEqual(p.retenu_calcule({"regle": "holders_revenue", "exclusions": []}, hr, fin)["retenu_365j"], 3650)
 
+    def test_un_seul_libelle_garde(self):
+        """Ex. dYdX : rachats gardés, récompenses des stakers versées et comptées."""
+        fin = date(2026, 12, 15)
+        hr = hr_jour_par_jour(fin)  # 10 $ par jour : 8 de rachats, 2 pour les stakers
+        jours = hr["par_jour"]
+        hr["libelles"] = {"url": "u", "par_jour": {"Rachats": {j: 8 for j in jours}, "Stakers": {j: 2 for j in jours}}}
+        periode = dict(self.periode("2025-02-17", None), libelle="Rachats")
+        regle = {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [periode]}
+        liste = [("a", fiche("a"), {"defillama": "sa"})]
+        self.assertEqual(p.verifier_retenus({"projets": {"a": regle}}, liste), {"a": regle})
+        for mauvais in (" ", None, 3):
+            with self.assertRaises(ValueError, msg=mauvais):
+                p.verifier_retenus({"projets": {"a": dict(regle, periodes_gardees=[dict(periode, libelle=mauvais)])}}, liste)
+        r = p.retenu_calcule(regle, hr, fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"], r["exclu_365j"]), (730, 180, 60, 2920))
+        self.assertNotIn("erreur", r)
+        depuis_octobre = dict(regle, periodes_gardees=[dict(periode, du="2026-10-01")])
+        self.assertEqual(p.retenu_calcule(depuis_octobre, hr, fin)["retenu_365j"], 3650 - 76 * 8)
+        # détail absent, libellé inconnu, ou libellés qui ne redonnent pas le total : erreur, rien n'est retenu
+        for libelles, attendu in (({"url": "u"}, "relancer"), (None, "relancer"),
+                                  ({"par_jour": {"Autre": {j: 10 for j in jours}}}, "absent"),
+                                  ({"par_jour": {"Rachats": {j: 8 for j in jours}}}, "ne redonne pas")):
+            r = p.retenu_calcule(regle, dict(hr, libelles=libelles), fin)
+            self.assertIsNone(r["retenu_365j"])
+            self.assertIn(attendu, r["erreur"])
+
+    def test_libelles_jour_par_jour(self):
+        fin = date(2026, 12, 15)
+        t = lambda j: int(datetime(j.year, j.month, j.day, tzinfo=timezone.utc).timestamp())
+        points = [[t(date(2025, 12, 1)), {"A": 5}], [t(date(2025, 12, 16)), {"A": 3}], [t(fin), {"A": 1, "B": 2}]]
+        with patch.object(p, "obtenir", return_value=points):
+            avec, sans = p.libelles_llama("sa", fin, [], par_jour=True), p.libelles_llama("sa", fin, [])
+        self.assertEqual(avec["365j"], {"A": 4, "B": 2})
+        self.assertEqual(avec["par_jour"], {"A": {"2025-12-16": 3, "2026-12-15": 1}, "B": {"2026-12-15": 2}})
+        self.assertNotIn("par_jour", sans)
+
     def test_detail_telecharge_seulement_pour_les_fiches_concernees(self):
         appels = []
 

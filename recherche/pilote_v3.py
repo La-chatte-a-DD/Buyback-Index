@@ -76,6 +76,8 @@ REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
 EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
 PERIODE_GARDEE = {"du", "au", "raison", "source"}  # rachats gardés (ni brûlés ni distribués) pendant une période
+# « libelle » en plus (facultatif) : seul le montant de ce libellé DefiLlama est gardé (ex. dYdX : les rachats sont
+# gardés, les récompenses des stakers sont versées).
 # Part d'un libellé DefiLlama versée aux détenteurs d'un autre token (ex. Convex : stakers de cvxCRV).
 PART_EXCLUE = {"libelle", "part", "sur", "raison", "source"}
 ECART_LIBELLES = 1e-3  # écart relatif permis entre la somme des libellés et le Holders Revenue (arrondis au dollar)
@@ -170,12 +172,14 @@ def parts_valides(parts):
 
 def periodes_valides(periodes):
     """periodes_gardees = [{du, au (date ou null = jusqu'à la fin de la fenêtre), raison, source}],
-    dans l'ordre des dates et sans chevauchement (un jour ne peut être retiré deux fois)."""
+    dans l'ordre des dates et sans chevauchement (un jour ne peut être retiré deux fois). « libelle »
+    facultatif : seul le montant que DefiLlama range sous ce libellé est gardé."""
     if not isinstance(periodes, list) or not periodes:
         return False
     precedent = None
     for g in periodes:
-        if not (isinstance(g, dict) and set(g) == PERIODE_GARDEE and date_valide(g["du"])
+        if not (isinstance(g, dict) and set(g) - {"libelle"} == PERIODE_GARDEE and date_valide(g["du"])
+                and (isinstance(g.get("libelle", "-"), str) and g.get("libelle", "-").strip())
                 and (g["au"] is None or date_valide(g["au"])) and isinstance(g["raison"], str)
                 and g["raison"].strip() and lien_https(g["source"])):
             return False
@@ -264,10 +268,12 @@ def serie(points, unite=1):
             for ts, v in points if fini(v)}
 
 
-def libelles_llama(slug, fin, anomalies):
+def libelles_llama(slug, fin, anomalies, par_jour=False):
     """Holders Revenue de DefiLlama par libellé (« CRV Revenue », « Bribes Revenue »…) sur 365, 90 et 30 jours :
-    {"url", "365j": {libellé: somme}, ...}. Sans réponse utilisable (ex. panne), ValueError : telecharger() laisse
-    alors la fiche à retélécharger, au lieu d'enregistrer des montants vides."""
+    {"url", "365j": {libellé: somme}, ...}. par_jour : garde aussi les montants jour par jour des 365 jours,
+    {"par_jour": {libellé: {jour: montant}}} (fiches dont un seul libellé est gardé). Sans réponse utilisable
+    (ex. panne), ValueError : telecharger() laisse alors la fiche à retélécharger, au lieu d'enregistrer des
+    montants vides."""
     url = f"https://api.llama.fi/v2/chart/fees/protocol/{slug}/label-breakdown?dataType=dailyHoldersRevenue"
     jours = [(datetime.fromtimestamp(ts, timezone.utc).date(), montants)
              for ts, montants in obtenir(url, f"{slug} / libellés", anomalies) or []]
@@ -282,6 +288,14 @@ def libelles_llama(slug, fin, anomalies):
                     if fini(v):
                         valeurs.setdefault(libelle, []).append(v)
         resultat[f"{n}j"] = {libelle: math.fsum(v) for libelle, v in sorted(valeurs.items())}
+    if par_jour:
+        detail = {}
+        for jour, montants in jours:
+            if fin - 364 * JOUR <= jour <= fin:
+                for libelle, v in montants.items():
+                    if fini(v):
+                        detail.setdefault(libelle, {})[jour.isoformat()] = v
+        resultat["par_jour"] = {libelle: dict(sorted(v.items())) for libelle, v in sorted(detail.items())}
     return resultat
 
 
@@ -511,7 +525,7 @@ def verifier_retenus(retenus, liste):
     chiffrer), dans_holders_revenue (vrai ou faux), raison}] et, si le programme a commencé pendant la
     période, debut_programme {date, source} (aucune exclusion comptée dans le Holders Revenue avant
     cette date), et si des rachats comptés par DefiLlama sont gardés (ni brûlés ni distribués),
-    periodes_gardees [{du, au (ou null), raison, source}] ; si une part d'un libellé de DefiLlama revient
+    periodes_gardees [{du, au (ou null), raison, source, libelle (facultatif)}] ; si une part d'un libellé de DefiLlama revient
     aux détenteurs d'un autre token, parts_exclues [{libelle, part, sur, raison, source}] ; ou regle = manuel avec date_fin et
     retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null). Pour les deux règles, si une source
     montre que DefiLlama ne compte qu'une partie des revenus ou des montants reversés :
@@ -542,7 +556,7 @@ def verifier_retenus(retenus, liste):
                 raise ValueError(f"{ou} : exclusions = liste de {{{', '.join(sorted(EXCLUSION))}}} attendue")
             if "periodes_gardees" in r and not periodes_valides(r["periodes_gardees"]):
                 raise ValueError(f"{ou} : periodes_gardees = liste non vide de {{du, au (date ou null), raison, "
-                                 "source (lien https)}}, dans l'ordre des dates et sans chevauchement, attendue")
+                                 "source (lien https), libelle (facultatif)}}, dans l'ordre des dates et sans chevauchement, attendue")
             if "parts_exclues" in r and (not parts_valides(r["parts_exclues"]) or "periodes_gardees" in r
                                          or any(e["dans_holders_revenue"] for e in exclusions)):
                 raise ValueError(f"{ou} : parts_exclues = liste non vide de {{libelle, part, sur (0 < part ≤ sur), raison, "
@@ -612,7 +626,9 @@ def retenu_calcule(regle, hr, fin):
       periode_complete() ; sa date est alors recopiée (debut_programme). Rachats gardés
       (periodes_gardees) : le Holders Revenue des jours de chaque période gardée est aussi retiré et
       compté dans le montant exclu ; il faut pour cela le Holders Revenue jour par jour (par_jour),
-      téléchargé seulement pour les fiches qui ont des périodes gardées ;
+      téléchargé seulement pour les fiches qui ont des périodes gardées. Si la période nomme un libellé
+      DefiLlama (libelle), seul le montant de ce libellé est retiré (ex. dYdX : rachats gardés, mais
+      récompenses des stakers versées) ;
       Part versée aux détenteurs d'un autre token (parts_exclues) : une fraction du montant de chaque
       libellé DefiLlama indiqué est aussi retirée, sur chaque période (libelles, téléchargés seulement
       pour ces fiches) ;
@@ -693,8 +709,9 @@ def retenu_calcule(regle, hr, fin):
 def periodes_gardees(regle, hr, fin, erreurs):
     """Holders Revenue des jours gardés, par période de 365, 90 et 30 jours : {"365j": [{indice (rang
     dans periodes_gardees), du, au, montant, raison}], ...}, seulement pour les périodes qui touchent
-    la fenêtre (du et au = premier et dernier jours comptés).
-    None s'il n'y a pas de période gardée, ou si le Holders Revenue jour par jour manque (erreur)."""
+    la fenêtre (du et au = premier et dernier jours comptés). Période avec « libelle » : montant de ce
+    libellé seulement ; la somme de tous les libellés doit alors redonner le Holders Revenue.
+    None s'il n'y a pas de période gardée, ou si le détail jour par jour manque ou est incohérent (erreur)."""
     periodes = regle.get("periodes_gardees")
     if not periodes:
         return None
@@ -703,6 +720,22 @@ def periodes_gardees(regle, hr, fin, erreurs):
         erreurs.append("périodes gardées : Holders Revenue jour par jour absent (données téléchargées avant "
                        "que la fiche ait des périodes gardées) : relancer python recherche/pilote_v3.py")
         return None
+    detail = None
+    if any("libelle" in g for g in periodes):
+        libelles = hr.get("libelles")
+        detail = libelles.get("par_jour") if isinstance(libelles, dict) else None
+        if not isinstance(detail, dict):
+            erreurs.append("périodes gardées : montants par libellé jour par jour absents (données téléchargées avant "
+                           "que la période nomme un libellé) : relancer python recherche/pilote_v3.py")
+            return None
+        somme = hr["365j"]["somme"] or 0
+        if abs(math.fsum(v for m in detail.values() for v in m.values()) - somme) > max(1, abs(somme)) * ECART_LIBELLES:
+            erreurs.append("périodes gardées : la somme des libellés ne redonne pas le Holders Revenue sur 365 j")
+            return None
+        absents = sorted({g["libelle"] for g in periodes if "libelle" in g} - set(detail))
+        if absents:
+            erreurs.append(f"périodes gardées : libellé absent chez DefiLlama ({', '.join(absents)})")
+            return None
     resultat = {}
     for n in DUREES:
         debut = fin - (n - 1) * JOUR
@@ -712,7 +745,8 @@ def periodes_gardees(regle, hr, fin, erreurs):
             au = min(date.fromisoformat(g["au"]), fin) if g["au"] else fin
             if du > au:
                 continue
-            montant = math.fsum(v for jour, v in par_jour.items() if du <= date.fromisoformat(jour) <= au)
+            valeurs = detail[g["libelle"]] if "libelle" in g else par_jour
+            montant = math.fsum(v for jour, v in valeurs.items() if du <= date.fromisoformat(jour) <= au)
             liste.append({"indice": indice, "du": du.isoformat(), "au": au.isoformat(),
                           "montant": float(montant), "raison": g["raison"]})
         resultat[f"{n}j"] = liste
@@ -752,7 +786,8 @@ def slugs(reglage):
     return [reglage["defillama"], *reglage.get("comparaison", [])] if reglage["defillama"] else []
 
 
-def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None, par_libelle=frozenset()):
+def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None, par_libelle=frozenset(),
+                libelles_gardes=frozenset()):
     """Données DefiLlama et CoinGecko de chaque fiche (environ 20 minutes pour 38 fiches, surtout à
     cause des limites de CoinGecko). Une réponse de forme inattendue pour une fiche, ou une valeur non
     finie restée dans ses données, ne fait pas perdre les autres : l'erreur est notée et la fiche
@@ -764,8 +799,9 @@ def telecharger(liste, fin, anomalies, journaliers=frozenset(), points=None, par
             mesures = {slug: (llama(slug, fin, anomalies, par_jour=True) if ident in journaliers and rang_slug == 0
                               else llama(slug, fin, anomalies))
                        for rang_slug, slug in enumerate(slugs(reglage))}
-            if ident in par_libelle:
-                mesures[reglage["defillama"]]["HoldersRevenue"]["libelles"] = libelles_llama(reglage["defillama"], fin, anomalies)
+            if ident in par_libelle or ident in libelles_gardes:
+                mesures[reglage["defillama"]]["HoldersRevenue"]["libelles"] = (
+                    libelles_llama(reglage["defillama"], fin, anomalies, par_jour=ident in libelles_gardes))
             if rang:
                 time.sleep(6)
             choisi = reglage.get("debut_circulation")
@@ -1020,7 +1056,8 @@ def lignes_retenu(retenu):
             for indice, g in enumerate(regle["periodes_gardees"]):
                 vu = comptes.get(indice)
                 montant = f"{afficher(vu['montant'])} $ du {vu['du']} au {vu['au']}" if vu else "hors des 365 j"
-                lignes.append(f"- du {g['du']} au {g['au'] or 'fin de la fenêtre'} — {montant} : {g['raison']} · "
+                seul = f" (libellé « {g['libelle']} » seulement)" if "libelle" in g else ""
+                lignes.append(f"- du {g['du']} au {g['au'] or 'fin de la fenêtre'}{seul} — {montant} : {g['raison']} · "
                               f"source : {g['source']}")
         if regle.get("parts_exclues"):
             lignes.extend(["", "Part versée aux détenteurs d'un autre token (retirée du Holders Revenue) :"])
@@ -1181,7 +1218,9 @@ def main(arguments):
         fin, anomalies = date.fromisoformat(ancien["date_fin"]), []
         journaliers = frozenset(i for i, r in retenus.items() if r.get("periodes_gardees"))
         par_libelle = frozenset(i for i, r in retenus.items() if r.get("parts_exclues"))
-        donnees = telecharger([l for l in liste if l[0] in voulus], fin, anomalies, journaliers, lire_points(), par_libelle)
+        libelles_gardes = frozenset(i for i, r in retenus.items() if any("libelle" in g for g in r.get("periodes_gardees", [])))
+        donnees = telecharger([l for l in liste if l[0] in voulus], fin, anomalies, journaliers, lire_points(), par_libelle,
+                              libelles_gardes)
         if set(donnees) != set(voulus):
             print("Téléchargement incomplet : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
             return 1
@@ -1198,7 +1237,9 @@ def main(arguments):
         anomalies = []
         journaliers = frozenset(i for i, r in retenus.items() if r.get("periodes_gardees"))
         par_libelle = frozenset(i for i, r in retenus.items() if r.get("parts_exclues"))
-        donnees = telecharger(liste, fin, anomalies, journaliers, lire_points(), par_libelle)
+        libelles_gardes = frozenset(i for i, r in retenus.items() if any("libelle" in g for g in r.get("periodes_gardees", [])))
+        donnees = telecharger(liste, fin, anomalies, journaliers, lire_points(), par_libelle,
+                              libelles_gardes)
         if not donnees:  # réseau coupé par exemple : on ne remplace pas les résultats déjà enregistrés
             print("Aucune fiche téléchargée : résultats précédents gardés. Anomalies :", *anomalies[:10], sep="\n- ")
             return 1

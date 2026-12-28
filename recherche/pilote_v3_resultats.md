@@ -772,6 +772,83 @@ Circulation retenue (circulation_ssv-network.json, 2025-12-15) — 14 818 434.7 
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
+## Railgun
+
+Circulation CoinGecko (2025-12-18) — 57 489 774.0 → 60 000 000.0 · Dilution — 0.9582
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27, 2025-12-28
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| railgun | 365 | 4 267 030.0 | 4 267 030.0 | 1 758 556.0 | 100.0% | 41.2% | 1 758 556.0 | 41.2% |
+| railgun | 90 | 1 231 143.0 | 1 231 143.0 | 570 097.0 | 100.0% | 46.3% | 570 097.0 | 46.3% |
+| railgun | 30 (actuel) | 479 089.0 | 479 089.0 | 145 582.0 | 100.0% | 30.4% | 145 582.0 | 30.4% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## dYdX
+
+Circulation CoinGecko (2025-12-18) — 812 264 398.4 → 846 094 216.4 · Dilution — 0.9600
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27, 2025-12-28
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dydx | 365 | 3 244 062.0 | 2 726 366.0 | 2 582 876.0 | 84.0% | 94.7% | 430 481.0 | 15.8% |
+| dydx | 90 | 737 292.0 | 600 414.0 | 568 814.0 | 81.4% | 94.7% | 94 797.0 | 15.8% |
+| dydx | 30 (actuel) | 199 819.0 | 158 330.0 | 149 997.0 | 79.2% | 94.7% | 24 999.0 | 15.8% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2025-12-16 au fin de la fenêtre (libellé « Token Buy Back » seulement) — 2 152 395.0 $ du 2025-12-16 au 2026-12-15 : DYDX rachetés, stakés et gardés sur le compte de rachat de la Treasury SubDAO, ni brûlés ni distribués : toute la fenêtre · source : https://buyback.dydx.trade/
+
+## Fables
+
+Circulation CoinGecko (introuvable) — — → 53 831 482.4 · Dilution — non calculable
+
+Circulation mesurée à partir du 2026-10-26 (début choisi, voir réglages) — 40 378 366.3 → 53 831 482.4 · Dilution — 0.7501
+
+Protocole lancé le 2026-08-18 — premières données DefiLlama le 2026-08-18, 245 jours d'avant comptés pour 0
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| fables | 365 | 8 017 066.2 | 709 960.0 | 765 993.0 | 8.9% | 107.9% | 765 993.0 | 107.9% |
+| fables | 90 | 6 924 288.0 | 709 960.0 | 765 993.0 | 10.3% | 107.9% | 765 993.0 | 107.9% |
+| fables | 30 (actuel) | 361 989.0 | 139 499.0 | 153 366.0 | 38.5% | 109.9% | 153 366.0 | 109.9% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Grvt
+
+Circulation CoinGecko (introuvable) — — → 114 312 328.0 · Dilution — non calculable
+
+Circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| grvt | 365 | — | — | 135 741.0 | non calculable | non calculable | — | à compléter |
+| grvt | 90 | — | — | 135 741.0 | non calculable | non calculable | — | à compléter |
+| grvt | 30 (actuel) | — | — | 135 741.0 | non calculable | non calculable | — | à compléter |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j ; Holders Revenue incomplet sur 90 j ; Holders Revenue incomplet sur 30 j
+
+## GODL
+
+Circulation CoinGecko (introuvable) — — → — · Dilution — non calculable
+
+Circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après) ; circulation CoinGecko absente le 2026-12-15
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| godl-protocol | 365 | 9 552 979.0 | 9 552 979.0 | 9 457 446.0 | 100.0% | 99.0% | 9 457 446.0 | 99.0% |
+| godl-protocol | 90 | 651 044.0 | 651 044.0 | 644 534.0 | 100.0% | 99.0% | 644 534.0 | 99.0% |
+| godl-protocol | 30 (actuel) | 101 047.0 | 101 047.0 | 100 035.0 | 100.0% | 99.0% | 100 035.0 | 99.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
 ## Classement
 
 Rangs parmi les projets chiffrés dans chaque colonne.
@@ -780,60 +857,65 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
 | Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 4 |
-| PancakeSwap | 74.0 | 3 | 65.7 | 18 | 65.7 | 14 |
+| PancakeSwap | 74.0 | 3 | 65.7 | 20 | 65.7 | 15 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
-| PulseX | 73.0 | 4 | 85.6 | 11 | 85.6 | 7 |
-| Render Network | 72.0 | 6 | 88.5 | 8 | 88.5 | 5 |
-| Pendle | 72.0 | 6 | 69.3 | 17 | 69.3 | 13 |
-| Pump.fun | 71.0 | 8 | 48.4 | 28 | 48.4 | 21 |
+| PulseX | 73.0 | 4 | 85.6 | 12 | 85.6 | 7 |
+| Render Network | 72.0 | 6 | 88.5 | 9 | 88.5 | 5 |
+| Pendle | 72.0 | 6 | 69.3 | 19 | 69.3 | 14 |
+| Pump.fun | 71.0 | 8 | 48.4 | 30 | 48.4 | 22 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 7 | 64.2 | 17 |
-| Jupiter | 68.0 | 11 | 39.4 | 32 | 0.0 | 37 |
-| Aave | 66.0 | 12 | 14.0 | 41 | 0.0 | 37 |
-| GMX | 64.0 | 13 | 63.2 | 21 | 10.5 | 31 |
-| SUN | 64.0 | 13 | 23.8 | 39 | 23.8 | 28 |
+| Lighter | 69.0 | 10 | 90.8 | 8 | 64.2 | 18 |
+| Jupiter | 68.0 | 11 | 39.4 | 35 | 0.0 | 40 |
+| Aave | 66.0 | 12 | 14.0 | 44 | 0.0 | 40 |
+| GMX | 64.0 | 13 | 63.2 | 23 | 10.5 | 34 |
+| SUN | 64.0 | 13 | 23.8 | 42 | 23.8 | 30 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 3 |
-| Curve Finance | 59.0 | 16 | 87.4 | 10 | 87.4 | 6 |
-| Raydium | 59.0 | 16 | 59.3 | 23 | 0.0 | 37 |
+| Curve Finance | 59.0 | 16 | 87.4 | 11 | 87.4 | 6 |
+| Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 43 | 9.8 | 32 |
-| Sky | 58.0 | 20 | 31.2 | 33 | 31.2 | 24 |
-| Geodnet | 57.0 | 21 | 46.6 | 29 | 46.6 | 22 |
-| deBridge | 57.0 | 21 | 58.4 | 24 | 0.0 | 37 |
-| Kinetiq | 56.0 | 23 | 29.6 | 35 | 29.6 | 25 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 35 |
-| Pyth Network | 55.0 | 25 | 49.7 | 26 | 0.0 | 37 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 9 | 0.0 | 37 |
-| edgeX | 53.0 | 26 | 49.1 | 27 | 49.1 | 20 |
-| Venice | 52.0 | 28 | 85.0 | 12 | 85.0 | 8 |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 44 | 3.9 | 33 |
-| Derive | 51.0 | 29 | 42.2 | 30 | 0.0 | 37 |
-| LayerZero | 51.0 | 29 | 30.9 | 34 | 0.0 | 37 |
-| ORE | 50.0 | 32 | 77.5 | 13 | 77.5 | 9 |
-| Spark | 49.0 | 33 | 41.6 | 31 | 0.0 | 37 |
-| Meteora | 47.0 | 34 | 7.0 | 45 | 2.9 | 34 |
-| Chainlink | 45.0 | 35 | 90.8 | 6 | 0.0 | 37 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 46 | 0.1 | 36 |
-| Lido | 23.0 | 37 | 29.1 | 36 | 0.0 | 37 |
+| THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 35 |
+| Sky | 58.0 | 20 | 31.2 | 36 | 31.2 | 26 |
+| Geodnet | 57.0 | 21 | 46.6 | 31 | 46.6 | 23 |
+| deBridge | 57.0 | 21 | 58.4 | 26 | 0.0 | 40 |
+| Kinetiq | 56.0 | 23 | 29.6 | 38 | 29.6 | 27 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 38 |
+| Pyth Network | 55.0 | 25 | 49.7 | 28 | 0.0 | 40 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 10 | 0.0 | 40 |
+| edgeX | 53.0 | 26 | 49.1 | 29 | 49.1 | 21 |
+| Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 8 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 47 | 3.9 | 36 |
+| Derive | 51.0 | 29 | 42.2 | 32 | 0.0 | 40 |
+| LayerZero | 51.0 | 29 | 30.9 | 37 | 0.0 | 40 |
+| ORE | 50.0 | 32 | 77.5 | 14 | 77.5 | 9 |
+| Spark | 49.0 | 33 | 41.6 | 33 | 0.0 | 40 |
+| Meteora | 47.0 | 34 | 7.0 | 48 | 2.9 | 37 |
+| Chainlink | 45.0 | 35 | 90.8 | 7 | 0.0 | 40 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 49 | 0.1 | 39 |
+| Lido | 23.0 | 37 | 29.1 | 39 | 0.0 | 40 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
-| StonkFun | — | — | 59.4 | 22 | 59.4 | 18 |
-| nest | — | — | 65.3 | 19 | 65.3 | 15 |
+| StonkFun | — | — | 59.4 | 24 | 59.4 | 19 |
+| nest | — | — | 65.3 | 21 | 65.3 | 16 |
 | Tornado Cash | — | — | 100.0 | 1 | 100.0 | 1 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
-| Usual | — | — | 13.3 | 42 | 13.3 | 30 |
-| Sat Rush | — | — | 23.1 | 40 | 23.1 | 29 |
+| Usual | — | — | 13.3 | 45 | 13.3 | 33 |
+| Sat Rush | — | — | 23.1 | 43 | 23.1 | 31 |
 | Convex | — | — | 92.3 | 5 | 75.4 | 10 |
-| Yield Basis | — | — | 26.3 | 38 | 26.3 | 27 |
-| Hydrex | — | — | 58.1 | 25 | 58.1 | 19 |
+| Yield Basis | — | — | 26.3 | 41 | 26.3 | 29 |
+| Hydrex | — | — | 58.1 | 27 | 58.1 | 20 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
-| Pons | — | — | 65.2 | 20 | 65.2 | 16 |
-| THORSwap | — | — | 75.0 | 14 | 40.2 | 23 |
-| RamsesX | — | — | 69.3 | 16 | 69.3 | 12 |
-| Venus | — | — | 29.0 | 37 | 29.0 | 26 |
-| SSV Network | — | — | 69.6 | 15 | 69.6 | 11 |
+| Pons | — | — | 65.2 | 22 | 65.2 | 17 |
+| THORSwap | — | — | 75.0 | 16 | 40.2 | 24 |
+| RamsesX | — | — | 69.3 | 18 | 69.3 | 13 |
+| Venus | — | — | 29.0 | 40 | 29.0 | 28 |
+| SSV Network | — | — | 69.6 | 17 | 69.6 | 12 |
+| Railgun | — | — | 39.5 | 34 | 39.5 | 25 |
+| dYdX | — | — | 90.9 | 6 | 15.2 | 32 |
+| Fables | — | — | 75.0 | 15 | 75.0 | 11 |
+| Grvt | — | — | non calculable | non calculable | à compléter | à compléter |
+| GODL | — | — | non calculable | non calculable | non calculable | non calculable |
 
 - Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 41 (sur 46 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 44 (sur 49 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -1154,6 +1236,16 @@ Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprise
 | SSV Network | 2026-04-22 | 11,427,166.57 | 14,699,173.10 | +28.63 % | 2 | 2 |
 | SSV Network | 2026-04-23 | 14,699,173.10 | 11,427,166.57 | -22.26 % | 1 | 1 |
 | SSV Network | 2026-05-26 | 11,427,166.57 | 14,699,173.10 | +28.63 % | 7 | 30 |
+| Railgun | 2026-07-19 | 57,500,000.00 | 60,000,000.00 | +4.35 % | 0 | 0 |
+| Fables | 2026-10-31 | 38,205,235.12 | 36,890,815.16 | -3.44 % | 6 | 6 |
+| Fables | 2026-11-05 | 36,201,827.83 | 34,935,173.01 | -3.50 % | 8 | 11 |
+| Fables | 2026-11-11 | 33,241,408.60 | 31,966,098.48 | -3.84 % | 8 | 17 |
+| Fables | 2026-11-12 | 31,966,098.48 | 30,965,431.14 | -3.13 % | 8 | 18 |
+| Fables | 2026-11-14 | 30,401,845.16 | 28,625,052.88 | -5.84 % | 8 | 20 |
+| Fables | 2026-11-15 | 28,625,052.88 | 27,317,228.80 | -4.57 % | 8 | 21 |
+| Fables | 2026-11-18 | 26,471,136.14 | 23,645,174.26 | -10.68 % | 8 | 21 |
+| Fables | 2026-11-19 | 23,645,174.26 | 22,359,355.47 | -5.44 % | 8 | 21 |
+| Fables | 2026-11-27 | 21,137,211.93 | 48,764,204.72 | +130.70 % | 7 | 19 |
 
 ## Dérives lentes
 
@@ -1174,6 +1266,7 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 | RamsesX | 2026-05-05 | 2026-05-07 | -6.10 % | 3 |
 | RamsesX | 2026-05-22 | 2026-05-22 | -5.51 % | 1 |
 | RamsesX | 2026-11-28 | 2026-12-12 | +10.86 % | 5 |
+| Fables | 2026-12-08 | 2026-12-09 | +5.51 % | 2 |
 
 ## Anomalies
 
@@ -1237,9 +1330,35 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - thorswap / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - ramses / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - ssv-network / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- railgun — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- dydx — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- fables — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- grvt — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- godl — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- fables / Fees (365 j) — 245 j sans donnée
+- fables / Revenue (365 j) — 245 j sans donnée
+- fables / HoldersRevenue (365 j) — 245 j sans donnée
+- fables / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- grvt / Fees — HTTP Error 400: Bad Request
+- grvt / Fees (365 j) — 365 j sans donnée
+- grvt / Fees (90 j) — 90 j sans donnée
+- grvt / Fees (30 j) — 30 j sans donnée
+- grvt / Revenue — HTTP Error 400: Bad Request
+- grvt / Revenue (365 j) — 365 j sans donnée
+- grvt / Revenue (90 j) — 90 j sans donnée
+- grvt / Revenue (30 j) — 30 j sans donnée
+- grvt / HoldersRevenue (365 j) — 341 j sans donnée
+- grvt / HoldersRevenue (90 j) — 66 j sans donnée
+- grvt / HoldersRevenue (30 j) — 6 j sans donnée
+- grvt / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- godl-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- godl-2 / CoinGecko — circulation absente le 2026-12-15
 - Aero / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - Extended / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Pharaoh Exchange / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - ApeX Protocol / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
+- Grvt / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
+- Grvt / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j ; Holders Revenue incomplet sur 90 j ; Holders Revenue incomplet sur 30 j
+- GODL / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après) ; circulation CoinGecko absente le 2026-12-15

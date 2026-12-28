@@ -376,5 +376,40 @@
     "chaine": "ethereum",
     "contrat": "0x9d65ff81a3c488d585bbfb0bfe3c7707c7917f54",
     "lecteur": "evm"
+  },
+  {
+    "id": "dydx",
+    "gecko_id": "dydx-chain",
+    "chaine": "dydx",
+    "contrat": "adydx",
+    "lecteur": "aucun"
+  },
+  {
+    "id": "railgun",
+    "gecko_id": "railgun",
+    "chaine": "ethereum",
+    "contrat": "0xe76c6c83af64e4c60245d8c7de953df673a7a33d",
+    "lecteur": "evm"
+  },
+  {
+    "id": "fables",
+    "gecko_id": "fables",
+    "chaine": "robinhood",
+    "contrat": "0xb63d07cef74be747231d601bb2faa6b252c68106",
+    "lecteur": "evm"
+  },
+  {
+    "id": "grvt",
+    "gecko_id": "grvt",
+    "chaine": "ethereum",
+    "contrat": "0xad29f2723fcdbcf665f210f25e06f97477e417cf",
+    "lecteur": "evm"
+  },
+  {
+    "id": "godl",
+    "gecko_id": "godl-2",
+    "chaine": "solana",
+    "contrat": "GodL6KZ9uuUoQwELggtVzQkKmU1LfqmDokPibPeDKkhF",
+    "lecteur": "solana"
   }
 ]

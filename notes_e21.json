@@ -7135,6 +7135,531 @@
         }
       ],
       "verifie_le": "2026-12-28"
+    },
+    "railgun": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 39.488429339546435,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.4121264696990647,
+        "90j": 0.463063185998702,
+        "30j": 0.3038725581259432
+      },
+      "facteur_dilution": 0.958162900053009,
+      "revenus_usd": {
+        "365j": 4267030.0,
+        "90j": 1231143.0,
+        "30j": 479089.0
+      },
+      "retenu_usd": {
+        "365j": 1758556.01,
+        "90j": 570097.0,
+        "30j": 145582.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Railgun (transferts privés) prélève 0,25 % à l'entrée et à la sortie des fonds. Ces frais vont à la trésorerie de la DAO, qui verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL : 2 % jusqu'en juillet 2026, 4,2 % depuis. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, soit les WETH et DAI reçus par le contrat qui paie les stakers sur Ethereum. Les RAIL versés en plus par la trésorerie ne viennent pas des frais : non comptés.",
+        "en": "Railgun (private transfers) takes 0.25% when funds enter and leave. These fees go to the DAO treasury, which pays a fraction of its tokens every two weeks to holders who lock their RAIL: 2% until July 2026, 4.2% since. There is no buyback or burn. Counted: DefiLlama's Holders Revenue, i.e. the WETH and DAI received by the contract that pays stakers on Ethereum. The RAIL also paid by the treasury does not come from fees: not counted."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 57489774.00318054,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 60000000.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 57,5 M → 60,0 M RAIL, soit tous les RAIL créés, trésorerie comprise. Même total que l'offre lue dans le contrat aux deux dates.",
+          "en": "Circulating supply from CoinGecko: 57.5M → 60.0M RAIL, i.e. all RAIL created, treasury included. Same total as the supply read from the contract on both dates."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-07-19"
+            ],
+            "variation": 2500000.0,
+            "explique": true,
+            "texte": {
+              "fr": "Création de 2 500 000 RAIL au profit de la trésorerie de la DAO, le 18/07/2026 à 18 h 15 UTC, après un vote.",
+              "en": "Creation of 2,500,000 RAIL for the DAO treasury, on 18 Jul 2026 at 18:15 UTC, after a vote."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Etherscan : création de 2,5 M RAIL (18/07/2026)",
+                  "en": "Etherscan: creation of 2.5M RAIL (18 Jul 2026)"
+                },
+                "url": "https://etherscan.io/tx/0x01b125307242dcb57f77aa1c925ac1b0af56dc29616631336bb15f25fdca1778"
+              },
+              {
+                "label": {
+                  "fr": "ETHBEAT : gouvernance et trésorerie de Railgun",
+                  "en": "ETHBEAT: Railgun governance and treasury"
+                },
+                "url": "https://ethbeat.org/privacy/projects/railgun"
+              }
+            ]
+          }
+        ],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/railgun"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/railgun"
+        },
+        {
+          "label": {
+            "fr": "Railgun : récompenses des stakers",
+            "en": "Railgun: staker rewards"
+          },
+          "url": "https://docs.railgun.org/wiki/rail-token/rail-security-rewards"
+        },
+        {
+          "label": {
+            "fr": "ETHBEAT : gouvernance et trésorerie de Railgun",
+            "en": "ETHBEAT: Railgun governance and treasury"
+          },
+          "url": "https://ethbeat.org/privacy/projects/railgun"
+        }
+      ],
+      "verifie_le": "2026-12-28"
+    },
+    "dydx": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 15.158231061842288,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.15789552833331988,
+        "90j": 0.15788605861955252,
+        "30j": 0.1578917450893703
+      },
+      "facteur_dilution": 0.9600164882341081,
+      "revenus_usd": {
+        "365j": 2726366.0,
+        "90j": 600414.0,
+        "30j": 158330.0
+      },
+      "retenu_usd": {
+        "365j": 430481.0,
+        "90j": 94797.0,
+        "30j": 24999.0
+      },
+      "exclu_usd": 2152395.0,
+      "garde_usd": 2152395.0,
+      "raison_exclusion": {
+        "fr": "DYDX rachetés puis gardés, stakés sur le compte de rachat de la Treasury SubDAO : ni brûlés ni distribués.",
+        "en": "DYDX bought back then held, staked in the Treasury SubDAO's buyback account: neither burned nor distributed."
+      },
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "dYdX (contrats perpétuels) partage ses frais nets ainsi depuis le vote du 13/11/2025 : 75 % rachètent des DYDX, 15 % vont aux stakers, 5 % à la trésorerie de la DAO et 5 % au coffre de liquidité. Les DYDX rachetés sont stakés et gardés sur un compte géré par la Treasury SubDAO : ils ne sont ni brûlés ni distribués, donc non comptés et affichés à part. Compté : la part de DefiLlama versée aux stakers.",
+        "en": "dYdX (perpetual contracts) has split its net fees as follows since the vote of 13 Nov 2025: 75% buys back DYDX, 15% goes to stakers, 5% to the DAO treasury and 5% to the liquidity vault. The DYDX bought back is staked and held in an account managed by the Treasury SubDAO: it is neither burned nor distributed, so it is not counted and is shown separately. Counted: the share DefiLlama reports as paid to stakers."
+      },
+      "garde": [
+        {
+          "adresse": "dydx1zc0jd76vfluauk6pc6rsq5dkwyjz9h8uqgppj6",
+          "chaine": "dYdX Chain",
+          "lien": "https://www.mintscan.io/dydx/address/dydx1zc0jd76vfluauk6pc6rsq5dkwyjz9h8uqgppj6",
+          "contrat": {
+            "fr": "Compte ordinaire à une seule clé publique (lu on-chain), pas un multisig ni un contrat. Il stakait 30 689 156 DYDX auprès de 21 validateurs le 28/12/2026.",
+            "en": "Ordinary account with a single public key (read on-chain), not a multisig or a contract. It staked 30,689,156 DYDX with 21 validators on 28 Dec 2026."
+          },
+          "qui_peut_retirer": {
+            "fr": "Le détenteur de cette clé. Le programme est géré par la Treasury SubDAO ; les sources consultées ne disent pas qui détient la clé ni si elle est partagée entre plusieurs personnes.",
+            "en": "The holder of this key. The program is managed by the Treasury SubDAO; the sources consulted do not say who holds the key or whether it is shared between several people."
+          },
+          "delai": {
+            "fr": "21 jours pour déstaker, règle commune à tous les DYDX stakés (lu on-chain).",
+            "en": "21 days to unstake, a rule common to all staked DYDX (read on-chain)."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-28",
+          "sources": [
+            {
+              "label": {
+                "fr": "Nœud public de dYdX Chain : type du compte de rachat",
+                "en": "dYdX Chain public node: buyback account type"
+              },
+              "url": "https://dydx-rest.publicnode.com/cosmos/auth/v1beta1/accounts/dydx1zc0jd76vfluauk6pc6rsq5dkwyjz9h8uqgppj6"
+            },
+            {
+              "label": {
+                "fr": "Nœud public de dYdX Chain : DYDX stakés par ce compte",
+                "en": "dYdX Chain public node: DYDX staked by this account"
+              },
+              "url": "https://dydx-rest.publicnode.com/cosmos/staking/v1beta1/delegations/dydx1zc0jd76vfluauk6pc6rsq5dkwyjz9h8uqgppj6"
+            },
+            {
+              "label": {
+                "fr": "dYdX : suivi du programme de rachat",
+                "en": "dYdX: buyback program tracker"
+              },
+              "url": "https://buyback.dydx.trade/"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 812264398.3757504,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 846094216.4335754,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 812,3 M → 846,1 M DYDX, sans saut.",
+          "en": "Circulating supply from CoinGecko: 812.3M → 846.1M DYDX, without any jump."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/dydx"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/dydx-chain"
+        },
+        {
+          "label": {
+            "fr": "dYdX : suivi du programme de rachat",
+            "en": "dYdX: buyback program tracker"
+          },
+          "url": "https://buyback.dydx.trade/"
+        },
+        {
+          "label": {
+            "fr": "Treasury SubDAO de dYdX : bilan du premier semestre 2026",
+            "en": "dYdX Treasury SubDAO: first-half 2026 update"
+          },
+          "url": "https://dydx.forum/t/dydx-treasury-subdao-community-update-h1-2026/5142"
+        },
+        {
+          "label": {
+            "fr": "CoinDesk : vote n° 313, 75 % des frais aux rachats (13/11/2025)",
+            "en": "CoinDesk: vote #313, 75% of fees to buybacks (13 Nov 2025)"
+          },
+          "url": "https://www.coindesk.com/tech/2025/11/13/dydx-governance-approves-buyback-increase-to-75-of-protocol-revenue"
+        }
+      ],
+      "verifie_le": "2026-12-28"
+    },
+    "fables": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        61.28619294501032,
+        100
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 1.0789241647416756,
+        "90j": 1.0789241647416756,
+        "30j": 1.0994057305070288
+      },
+      "facteur_dilution": 0.7500883229273108,
+      "revenus_usd": {
+        "365j": 709960.0,
+        "90j": 709960.0,
+        "30j": 139499.0
+      },
+      "retenu_usd": {
+        "365j": 765993.0,
+        "90j": 765993.0,
+        "30j": 153366.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": {
+        "date": "2026-08-18",
+        "premier_jour": "2026-08-18"
+      },
+      "jeunesse": {
+        "lancement": "2026-10-20",
+        "depuis": "2026-10-26",
+        "jours": 51
+      },
+      "mecanisme": {
+        "fr": "Fables (DEX sur Robinhood Chain) verse aux détenteurs qui bloquent leurs FABLES et votent tous les frais de la liquidité stakée et 10 % des frais de la liquidité non stakée. DefiLlama y ajoute les incitations de vote payées par des tiers, sans celles de l'équipe : c'est pourquoi le montant versé dépasse les revenus du protocole. Il n'y a ni rachat ni burn. Des FABLES sont émis chaque semaine pour les fournisseurs de liquidité. Compté : le Holders Revenue de DefiLlama, à partir du lancement du partage le 20/10/2026.",
+        "en": "Fables (a DEX on Robinhood Chain) pays holders who lock their FABLES and vote all the fees from staked liquidity and 10% of the fees from unstaked liquidity. DefiLlama adds vote incentives paid by third parties, excluding the team's: this is why the amount paid exceeds protocol revenue. There is no buyback or burn. FABLES are issued every week for liquidity providers. Counted: DefiLlama's Holders Revenue, from the launch of fee sharing on 20 Oct 2026."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2026-10-26",
+        "debut": 40378366.333840296,
+        "debut_choisi": {
+          "date": "2026-10-26",
+          "raison": {
+            "fr": "Premier chiffre utilisable de CoinGecko : market cap négative le 24/10/2026 et nulle le 25/10.",
+            "en": "First usable CoinGecko figure: negative market cap on 24 Oct 2026 and zero on 25 Oct."
+          },
+          "source": "https://www.coingecko.com/en/coins/fables"
+        },
+        "date_fin": "2026-12-15",
+        "fin": 53831482.37298085,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 40,4 M FABLES le 26/10/2026 (premier chiffre utilisable) → 53,8 M le 15/12/2026.",
+          "en": "Circulating supply from CoinGecko: 40.4M FABLES on 26 Oct 2026 (first usable figure) → 53.8M on 15 Dec 2026."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-10-31",
+              "2026-11-05",
+              "2026-11-11",
+              "2026-11-12",
+              "2026-11-14",
+              "2026-11-15",
+              "2026-11-18",
+              "2026-11-19"
+            ],
+            "variation": -12053449.278868057,
+            "explique": false,
+            "texte": null,
+            "sources": [
+              {
+                "label": {
+                  "fr": "CoinGecko : offre en circulation de FABLES",
+                  "en": "CoinGecko: FABLES circulating supply"
+                },
+                "url": "https://www.coingecko.com/en/coins/fables"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-11-27"
+            ],
+            "variation": 27626992.795028627,
+            "explique": false,
+            "texte": null,
+            "sources": [
+              {
+                "label": {
+                  "fr": "CoinGecko : offre en circulation de FABLES",
+                  "en": "CoinGecko: FABLES circulating supply"
+                },
+                "url": "https://www.coingecko.com/en/coins/fables"
+              }
+            ]
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 26204489.57795222,
+          "fin_sans_baisses": 65884931.651848905,
+          "score_sans_hausses": 100,
+          "score_sans_baisses": 61.28619294501032
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/fables"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/fables"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du token",
+            "en": "Token launch date"
+          },
+          "url": "https://www.tokenpost.com/news/technology/25802"
+        },
+        {
+          "label": {
+            "fr": "Début de la mesure de l'offre en circulation",
+            "en": "Start of the circulating supply measurement"
+          },
+          "url": "https://www.coingecko.com/en/coins/fables"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du protocole",
+            "en": "Protocol launch date"
+          },
+          "url": "https://www.bittime.com/en/blog/apa-itu-fables-fables-fungsi-token-dan-tokenomics"
+        },
+        {
+          "label": {
+            "fr": "TokenPost : lancement du token FABLES le 20/10/2026",
+            "en": "TokenPost: FABLES token launch on 20 Oct 2026"
+          },
+          "url": "https://www.tokenpost.com/news/technology/25802"
+        },
+        {
+          "label": {
+            "fr": "Lookonchain : offre au lancement et part de l'équipe",
+            "en": "Lookonchain: supply at launch and team share"
+          },
+          "url": "https://www.lookonchain.com/feeds/74973"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Fables",
+            "en": "DefiLlama code: Fables"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/fables.ts"
+        }
+      ],
+      "verifie_le": "2026-12-28"
+    },
+    "grvt": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "DefiLlama ne publie ni les frais ni les revenus de Grvt : la part reversée ne peut pas être calculée. À titre d'information, DefiLlama compte 135 741 $ de rachats du 22/11 au 15/12/2026.",
+        "en": "DefiLlama publishes neither Grvt's fees nor its revenue: the share returned cannot be calculated. For information, DefiLlama counts $135,741 of buybacks from 22 Nov to 15 Dec 2026."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "L'émetteur du token GRVT (plateforme de contrats perpétuels) rachète des GRVT sur le marché par un intermédiaire, puis les brûle avec la fonction du contrat. Des rachats mensuels sont prévus, mais montant et date restent à sa discrétion ; la part des revenus utilisée n'est pas annoncée. Lu on-chain : 2,0 M GRVT brûlés au 15/12/2026 et 2,8 M au 28/12/2026, sur 1 milliard.",
+        "en": "The issuer of the GRVT token (a perpetuals platform) buys back GRVT on the market through an intermediary, then burns it with the contract's function. Monthly buybacks are planned, but amount and date remain at its discretion; the share of revenue used is not announced. Read on-chain: 2.0M GRVT burned at 15 Dec 2026 and 2.8M at 28 Dec 2026, out of 1 billion."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/grvt"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/grvt"
+        },
+        {
+          "label": {
+            "fr": "Grvt : premier rachat et fonctionnement",
+            "en": "Grvt: first buyback and how it works"
+          },
+          "url": "https://grvt.io/blog/v2/the-road-to-grvt-2-0-starts-with-the-token"
+        },
+        {
+          "label": {
+            "fr": "Grvt : tableau de bord des rachats",
+            "en": "Grvt: buyback dashboard"
+          },
+          "url": "https://grvt.io/exchange/buybacks"
+        }
+      ],
+      "verifie_le": "2026-12-28"
+    },
+    "godl": {
+      "statut": "hors_notation",
+      "motif": "circulation",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Offre en circulation inconnue : CoinGecko affiche 0 sur toute la période. La dilution ne peut donc pas être mesurée. À titre d'information, DefiLlama compte 9,46 M$ pour les détenteurs sur la période, pour 9,55 M$ de revenus.",
+        "en": "Circulating supply unknown: CoinGecko shows 0 over the whole period. Dilution therefore cannot be measured. For information, DefiLlama counts $9.46M for holders over the period, out of $9.55M of revenue."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "GODL (jeu de minage sur Solana) prélève 10 % des SOL des cases perdantes à chaque tour pour racheter des GODL. D'après la documentation, 10 % des GODL achetés vont aux stakers ; le reste est retiré de l'offre, mais peut être recréé tant que l'offre reste sous 2,1 M. DefiLlama ne mesure pas les achats : il compte 99 % des SOL reçus par la trésorerie.",
+        "en": "GODL (a mining game on Solana) takes 10% of the SOL on losing tiles in each round to buy back GODL. According to the docs, 10% of the GODL bought goes to stakers; the rest is removed from supply, but can be created again as long as supply stays under 2.1M. DefiLlama does not measure the purchases: it counts 99% of the SOL received by the treasury."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/godl-protocol"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/godl-2"
+        },
+        {
+          "label": {
+            "fr": "GODL : tokenomics",
+            "en": "GODL: tokenomics"
+          },
+          "url": "https://www.godl.supply/about/tokenomics"
+        },
+        {
+          "label": {
+            "fr": "Solscan : contrat GODL (offre, droit de création)",
+            "en": "Solscan: GODL contract (supply, mint authority)"
+          },
+          "url": "https://solscan.io/token/GodL6KZ9uuUoQwELggtVzQkKmU1LfqmDokPibPeDKkhF"
+        }
+      ],
+      "verifie_le": "2026-12-28"
     }
   }
 }
