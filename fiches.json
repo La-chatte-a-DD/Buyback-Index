@@ -5259,8 +5259,8 @@
      "en": "The buyback contract can be triggered by any address; bought PLSX are sent to a burn address"
     },
     {
-     "fr": "Mécanisme actif depuis le lancement de PulseX en mai 2023",
-     "en": "Mechanism active since PulseX launched in May 2023"
+     "fr": "Mécanisme actif depuis le lancement de PulseX en mai 2023 ; aucun burn de ses contrats du 29/08 au 15/12/2026",
+     "en": "Mechanism active since PulseX launched in May 2023; no burn by its contracts from 29 Aug to 15 Dec 2026"
     }
    ],
    "preuves": [
