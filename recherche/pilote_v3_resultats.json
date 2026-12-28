@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-28T11:17:13.560093+00:00",
+  "date_recalcul": "2026-12-28T12:57:40.621814+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -32940,6 +32940,3238 @@
       "taux_retenu_30j": 0.0,
       "score_E2_brut": "non calculable",
       "score_E21": "à compléter"
+    },
+    "pons": {
+      "nom": "Pons",
+      "slug": "pons",
+      "gecko_id": "pons",
+      "score_v2": null,
+      "defillama": {
+        "pons": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/pons?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 208033287.01,
+              "jours_manquants": 209,
+              "premier_jour": "2026-07-13",
+              "premier_non_nul": "2026-07-13"
+            },
+            "90j": {
+              "somme": 53495275.01,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 3350281.01,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/pons?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 37421828.15,
+              "jours_manquants": 209,
+              "premier_jour": "2026-07-13",
+              "premier_non_nul": "2026-07-13"
+            },
+            "90j": {
+              "somme": 8048901.15,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 472180.15,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/pons?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 24394916.0,
+              "jours_manquants": 209,
+              "premier_jour": "2026-07-13",
+              "premier_non_nul": "2026-07-14"
+            },
+            "90j": {
+              "somme": 7350700.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 337297.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/pons/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": null,
+        "date_debut_utilisee": "introuvable",
+        "premier_jour": "2026-07-15",
+        "circulation_premier_jour": 828392173.6,
+        "alertes": [
+          {
+            "date": "2026-08-14",
+            "jours": 30,
+            "avant": 828392173.6,
+            "apres": 726370989.7,
+            "variation_pct": -12.315565881874475
+          },
+          {
+            "date": "2026-08-15",
+            "jours": 30,
+            "avant": 820151488.6,
+            "apres": 724914291.0,
+            "variation_pct": -11.612147136691792
+          },
+          {
+            "date": "2026-08-16",
+            "jours": 30,
+            "avant": 817258664.6,
+            "apres": 723556120.0,
+            "variation_pct": -11.465469704853101
+          },
+          {
+            "date": "2026-08-17",
+            "jours": 30,
+            "avant": 811262368.5999999,
+            "apres": 721138638.7,
+            "variation_pct": -11.109073141840275
+          },
+          {
+            "date": "2026-08-18",
+            "jours": 30,
+            "avant": 806460600.7,
+            "apres": 719118095.5,
+            "variation_pct": -10.830349941979508
+          },
+          {
+            "date": "2026-08-19",
+            "jours": 30,
+            "avant": 804575002.4,
+            "apres": 718235070.9000001,
+            "variation_pct": -10.731122796812347
+          },
+          {
+            "date": "2026-08-20",
+            "jours": 30,
+            "avant": 802164945.7,
+            "apres": 717467503.1,
+            "variation_pct": -10.558606811980518
+          },
+          {
+            "date": "2026-08-21",
+            "jours": 30,
+            "avant": 799322284.9,
+            "apres": 716751662.2,
+            "variation_pct": -10.330078900568875
+          },
+          {
+            "date": "2026-08-22",
+            "jours": 30,
+            "avant": 796400331.4,
+            "apres": 716134283.5,
+            "variation_pct": -10.078605537355754
+          }
+        ],
+        "evenements": [],
+        "derives_lentes": [
+          {
+            "premiere_alerte": "2026-08-14",
+            "derniere_alerte": "2026-08-22",
+            "variation_pct": -12.315565881874475,
+            "nombre_alertes": 9
+          }
+        ],
+        "circulation_fin": 666432818.9470716,
+        "jours_manquants": 212,
+        "facteur_dilution": "non calculable"
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "lancement": "2026-07-13",
+        "date_debut": "2026-07-15",
+        "debut": 828392173.6,
+        "fin": 666432818.9470716,
+        "facteur_dilution": 1,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": 24394916.0,
+        "retenu_90j": 7350700.0,
+        "retenu_30j": 337297.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.17988384785844952,
+      "taux_HR_365j": 0.6518900119528234,
+      "taux_retenu_365j": 0.6518900119528234,
+      "part_frais_90j": 0.15046003873230673,
+      "taux_HR_90j": 0.9132550969395369,
+      "taux_retenu_90j": 0.9132550969395369,
+      "part_frais_30j": 0.14093747616711114,
+      "taux_HR_30j": 0.7143396434602344,
+      "taux_retenu_30j": 0.7143396434602344,
+      "score_E2_brut": 65.18900119528233,
+      "score_E21": 65.18900119528233,
+      "debut_protocole": {
+        "date": "2026-07-13",
+        "premier_jour": "2026-07-13",
+        "jours_a_zero": 209
+      }
+    },
+    "thorswap": {
+      "nom": "THORSwap",
+      "slug": "thorswap",
+      "gecko_id": "thorswap",
+      "score_v2": null,
+      "defillama": {
+        "thorswap": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/thorswap?dataType=dailyFees",
+            "methodology": {
+              "Fees": "Swap fees users pay the protocol on top of the route, counted in the hour the swap was created on the chain it sold from. The protocol started charging swap fees on 2022-04-24, so fees before that date are zero.",
+              "Revenue": "All swap fees, split between the treasury and THOR stakers and buyback.",
+              "ProtocolRevenue": "25% of swap fees, paid to the treasury.",
+              "HoldersRevenue": "75% of swap fees, which goes to THOR stakers and THOR buyback."
+            },
+            "365j": {
+              "somme": 4540108.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 1518082.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 459498.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/thorswap?dataType=dailyRevenue",
+            "methodology": {
+              "Fees": "Swap fees users pay the protocol on top of the route, counted in the hour the swap was created on the chain it sold from. The protocol started charging swap fees on 2022-04-24, so fees before that date are zero.",
+              "Revenue": "All swap fees, split between the treasury and THOR stakers and buyback.",
+              "ProtocolRevenue": "25% of swap fees, paid to the treasury.",
+              "HoldersRevenue": "75% of swap fees, which goes to THOR stakers and THOR buyback."
+            },
+            "365j": {
+              "somme": 4540108.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 1518082.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 459498.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/thorswap?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "Fees": "Swap fees users pay the protocol on top of the route, counted in the hour the swap was created on the chain it sold from. The protocol started charging swap fees on 2022-04-24, so fees before that date are zero.",
+              "Revenue": "All swap fees, split between the treasury and THOR stakers and buyback.",
+              "ProtocolRevenue": "25% of swap fees, paid to the treasury.",
+              "HoldersRevenue": "75% of swap fees, which goes to THOR stakers and THOR buyback."
+            },
+            "365j": {
+              "somme": 3405059.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 1138459.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 344564.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/thorswap/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": null,
+        "date_debut_utilisee": "introuvable",
+        "premier_jour": "2025-12-29",
+        "circulation_premier_jour": 158074757.7406932,
+        "alertes": [
+          {
+            "date": "2026-04-02",
+            "jours": 1,
+            "avant": 156296207.59416837,
+            "apres": 204717503.61572832,
+            "variation_pct": 30.980467643391894
+          },
+          {
+            "date": "2026-04-02",
+            "jours": 7,
+            "avant": 156513892.51426288,
+            "apres": 204717503.61572832,
+            "variation_pct": 30.798295491291746
+          },
+          {
+            "date": "2026-04-02",
+            "jours": 30,
+            "avant": 156845882.582282,
+            "apres": 204717503.61572832,
+            "variation_pct": 30.521439418935756
+          },
+          {
+            "date": "2026-04-03",
+            "jours": 7,
+            "avant": 156463415.4641555,
+            "apres": 204699447.06246832,
+            "variation_pct": 30.828952221973775
+          },
+          {
+            "date": "2026-04-03",
+            "jours": 30,
+            "avant": 157254278.65202358,
+            "apres": 204699447.06246832,
+            "variation_pct": 30.170987280691204
+          },
+          {
+            "date": "2026-04-04",
+            "jours": 7,
+            "avant": 156423873.41586325,
+            "apres": 204603141.7339726,
+            "variation_pct": 30.8004572869907
+          },
+          {
+            "date": "2026-04-04",
+            "jours": 30,
+            "avant": 157182022.0034979,
+            "apres": 204603141.7339726,
+            "variation_pct": 30.169557005329406
+          },
+          {
+            "date": "2026-04-05",
+            "jours": 7,
+            "avant": 156409495.3047921,
+            "apres": 204559888.39881453,
+            "variation_pct": 30.78482735347538
+          },
+          {
+            "date": "2026-04-05",
+            "jours": 30,
+            "avant": 157182176.1602212,
+            "apres": 204559888.39881453,
+            "variation_pct": 30.141911376961477
+          },
+          {
+            "date": "2026-04-06",
+            "jours": 7,
+            "avant": 156394063.65710983,
+            "apres": 204514569.2941504,
+            "variation_pct": 30.76875458811763
+          },
+          {
+            "date": "2026-04-06",
+            "jours": 30,
+            "avant": 157182176.1602212,
+            "apres": 204514569.2941504,
+            "variation_pct": 30.113079160885068
+          },
+          {
+            "date": "2026-04-07",
+            "jours": 7,
+            "avant": 156388064.82272348,
+            "apres": 204512979.81975254,
+            "variation_pct": 30.772754334918034
+          },
+          {
+            "date": "2026-04-07",
+            "jours": 30,
+            "avant": 157182176.1602212,
+            "apres": 204512979.81975254,
+            "variation_pct": 30.112067930199313
+          },
+          {
+            "date": "2026-04-08",
+            "jours": 7,
+            "avant": 156296207.59416837,
+            "apres": 204472987.6202616,
+            "variation_pct": 30.82402367125048
+          },
+          {
+            "date": "2026-04-08",
+            "jours": 30,
+            "avant": 157190861.47224557,
+            "apres": 204472987.6202616,
+            "variation_pct": 30.07943700109081
+          },
+          {
+            "date": "2026-04-09",
+            "jours": 30,
+            "avant": 156949923.25944996,
+            "apres": 204440272.19804618,
+            "variation_pct": 30.25828108248968
+          },
+          {
+            "date": "2026-04-10",
+            "jours": 30,
+            "avant": 156865677.38801885,
+            "apres": 204399199.45401224,
+            "variation_pct": 30.302053870213886
+          },
+          {
+            "date": "2026-04-11",
+            "jours": 30,
+            "avant": 156818161.70867643,
+            "apres": 204358766.70259318,
+            "variation_pct": 30.315751999588976
+          },
+          {
+            "date": "2026-04-12",
+            "jours": 30,
+            "avant": 156805149.14152038,
+            "apres": 204330102.21619898,
+            "variation_pct": 30.308286006466663
+          },
+          {
+            "date": "2026-04-13",
+            "jours": 30,
+            "avant": 156797863.60494992,
+            "apres": 204314087.42897862,
+            "variation_pct": 30.304127066262318
+          },
+          {
+            "date": "2026-04-14",
+            "jours": 30,
+            "avant": 156736003.93525976,
+            "apres": 204293720.2322749,
+            "variation_pct": 30.34256016674955
+          },
+          {
+            "date": "2026-04-15",
+            "jours": 30,
+            "avant": 156720609.24572387,
+            "apres": 204192976.6493914,
+            "variation_pct": 30.291081455174233
+          },
+          {
+            "date": "2026-04-16",
+            "jours": 30,
+            "avant": 156686800.7544578,
+            "apres": 204136026.3670057,
+            "variation_pct": 30.282847938739316
+          },
+          {
+            "date": "2026-04-17",
+            "jours": 30,
+            "avant": 156671142.2806884,
+            "apres": 204098338.0775442,
+            "variation_pct": 30.27181337063742
+          },
+          {
+            "date": "2026-04-18",
+            "jours": 30,
+            "avant": 156656643.2369236,
+            "apres": 204004123.7723795,
+            "variation_pct": 30.223729780708204
+          },
+          {
+            "date": "2026-04-19",
+            "jours": 30,
+            "avant": 156621032.0053754,
+            "apres": 203952567.66937792,
+            "variation_pct": 30.220421266524454
+          },
+          {
+            "date": "2026-04-20",
+            "jours": 30,
+            "avant": 156596603.36394164,
+            "apres": 203930919.59961584,
+            "variation_pct": 30.226911196576776
+          },
+          {
+            "date": "2026-04-21",
+            "jours": 30,
+            "avant": 156551983.7225984,
+            "apres": 203891362.9720871,
+            "variation_pct": 30.238760393717836
+          },
+          {
+            "date": "2026-04-22",
+            "jours": 30,
+            "avant": 156540847.05740148,
+            "apres": 203841215.92632627,
+            "variation_pct": 30.215991390145202
+          },
+          {
+            "date": "2026-04-23",
+            "jours": 30,
+            "avant": 156531223.24127388,
+            "apres": 203785737.4569013,
+            "variation_pct": 30.18855486920353
+          },
+          {
+            "date": "2026-04-24",
+            "jours": 30,
+            "avant": 156524812.9566678,
+            "apres": 203742021.76170257,
+            "variation_pct": 30.1659576607233
+          },
+          {
+            "date": "2026-04-25",
+            "jours": 30,
+            "avant": 156513892.51426288,
+            "apres": 203719012.45123783,
+            "variation_pct": 30.160338599126728
+          },
+          {
+            "date": "2026-04-26",
+            "jours": 30,
+            "avant": 156463415.4641555,
+            "apres": 203698375.38615748,
+            "variation_pct": 30.18914024206709
+          },
+          {
+            "date": "2026-04-27",
+            "jours": 30,
+            "avant": 156423873.41586325,
+            "apres": 203648109.90397888,
+            "variation_pct": 30.18991631959328
+          },
+          {
+            "date": "2026-04-28",
+            "jours": 30,
+            "avant": 156409495.3047921,
+            "apres": 203619094.8723767,
+            "variation_pct": 30.18333348342323
+          },
+          {
+            "date": "2026-04-29",
+            "jours": 30,
+            "avant": 156394063.65710983,
+            "apres": 203605326.35677418,
+            "variation_pct": 30.187375144349403
+          },
+          {
+            "date": "2026-04-30",
+            "jours": 30,
+            "avant": 156388064.82272348,
+            "apres": 203555819.80680302,
+            "variation_pct": 30.160712735685685
+          },
+          {
+            "date": "2026-05-01",
+            "jours": 30,
+            "avant": 156296207.59416837,
+            "apres": 203512426.60371888,
+            "variation_pct": 30.209446368750037
+          },
+          {
+            "date": "2026-06-12",
+            "jours": 1,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156
+          },
+          {
+            "date": "2026-06-12",
+            "jours": 7,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156
+          },
+          {
+            "date": "2026-06-12",
+            "jours": 30,
+            "avant": 202922604.47547692,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.384695912785595
+          },
+          {
+            "date": "2026-06-13",
+            "jours": 7,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-06-13",
+            "jours": 30,
+            "avant": 202871129.3675977,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.416510152537846
+          },
+          {
+            "date": "2026-06-14",
+            "jours": 7,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988133,
+            "variation_pct": 25.44242743166153
+          },
+          {
+            "date": "2026-06-14",
+            "jours": 30,
+            "avant": 202817120.77660993,
+            "apres": 254433890.55988133,
+            "variation_pct": 25.44990757467855
+          },
+          {
+            "date": "2026-06-15",
+            "jours": 7,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988133,
+            "variation_pct": 25.44242743166153
+          },
+          {
+            "date": "2026-06-15",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.55988133,
+            "variation_pct": 25.4553388290358
+          },
+          {
+            "date": "2026-06-16",
+            "jours": 7,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-06-16",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.455338829035814
+          },
+          {
+            "date": "2026-06-17",
+            "jours": 7,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156
+          },
+          {
+            "date": "2026-06-17",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.455338829035828
+          },
+          {
+            "date": "2026-06-18",
+            "jours": 7,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156
+          },
+          {
+            "date": "2026-06-18",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.455338829035828
+          },
+          {
+            "date": "2026-06-19",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.455338829035814
+          },
+          {
+            "date": "2026-06-20",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.455338829035814
+          },
+          {
+            "date": "2026-06-21",
+            "jours": 30,
+            "avant": 202808340.35019502,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.45533882903583
+          },
+          {
+            "date": "2026-06-22",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.455338829035814
+          },
+          {
+            "date": "2026-06-23",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.455338829035814
+          },
+          {
+            "date": "2026-06-24",
+            "jours": 30,
+            "avant": 202808340.35019505,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.455338829035814
+          },
+          {
+            "date": "2026-06-25",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-06-26",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-06-27",
+            "jours": 30,
+            "avant": 202829214.77941883,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661528
+          },
+          {
+            "date": "2026-06-28",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-06-29",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-06-30",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-01",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-02",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156
+          },
+          {
+            "date": "2026-07-03",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156
+          },
+          {
+            "date": "2026-07-04",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156
+          },
+          {
+            "date": "2026-07-05",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-06",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-07",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-08",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-09",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-10",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          },
+          {
+            "date": "2026-07-11",
+            "jours": 30,
+            "avant": 202829214.7794188,
+            "apres": 254433890.55988136,
+            "variation_pct": 25.442427431661546
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-04-02",
+            "jours": 1,
+            "avant": 156296207.59416837,
+            "apres": 204717503.61572832,
+            "variation_pct": 30.980467643391894,
+            "alertes_7j": 7,
+            "alertes_30j": 30
+          },
+          {
+            "date": "2026-06-12",
+            "jours": 1,
+            "avant": 202829214.7794188,
+            "apres": 254433890.5598814,
+            "variation_pct": 25.44242743166156,
+            "alertes_7j": 7,
+            "alertes_30j": 30
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 251852833.78761,
+        "jours_manquants": 28,
+        "facteur_dilution": "non calculable"
+      },
+      "circulation_retenue": {
+        "serie": "circulation_thorswap.json",
+        "date_debut": "2025-12-15",
+        "debut": 260543746.44906256,
+        "fin": 251852833.78761,
+        "facteur_dilution": 1,
+        "facteur_dilution_prudent": 1,
+        "regle": "coingecko"
+      },
+      "retenu": {
+        "regle": {
+          "regle": "manuel",
+          "date_fin": "2026-12-15",
+          "retenu_365j": 1823929.97,
+          "retenu_90j": 203192.09,
+          "retenu_30j": 157894.1,
+          "exclu_365j": 0,
+          "statut": "versements lus on-chain (recherche/distribution_thorswap.py), le Holders Revenue de DefiLlama étant théorique (75 % des revenus)",
+          "sources": [
+            "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_thorswap.json",
+            "https://docs.thorswap.finance/thorswap/thor/about/thor-tokenomics"
+          ]
+        },
+        "retenu_365j": 1823929.97,
+        "retenu_90j": 203192.09,
+        "retenu_30j": 157894.1,
+        "exclu_365j": 0.0
+      },
+      "part_frais_365j": 1.0,
+      "taux_HR_365j": 0.7499951543002942,
+      "taux_retenu_365j": 0.4017371326849493,
+      "part_frais_90j": 1.0,
+      "taux_HR_90j": 0.74993248059064,
+      "taux_retenu_90j": 0.1338479014967571,
+      "part_frais_30j": 1.0,
+      "taux_HR_30j": 0.7498705108618536,
+      "taux_retenu_30j": 0.34362304079669553,
+      "score_E2_brut": 74.99951543002942,
+      "score_E21": 40.17371326849493
+    },
+    "ramses": {
+      "nom": "RamsesX",
+      "slug": "ramsesx",
+      "gecko_id": "ramses",
+      "score_v2": null,
+      "defillama": {
+        "ramsesx": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/ramsesx?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 8202060.7700000005,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 3082360.91,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 758853.7,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/ramsesx?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 2695069.91,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 961410.2,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 243716.07,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/ramsesx?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 2588013.08,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 923691.05,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 240599.65,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/ramses/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": null,
+        "date_debut_utilisee": "introuvable",
+        "premier_jour": "2025-12-29",
+        "circulation_premier_jour": 68112739.0746031,
+        "alertes": [
+          {
+            "date": "2026-01-02",
+            "jours": 1,
+            "avant": 64730355.34154901,
+            "apres": 66926303.35377172,
+            "variation_pct": 3.3924547465185566
+          },
+          {
+            "date": "2026-01-09",
+            "jours": 1,
+            "avant": 64344438.85216406,
+            "apres": 66448026.366983235,
+            "variation_pct": 3.2692607975839487
+          },
+          {
+            "date": "2026-01-16",
+            "jours": 1,
+            "avant": 65180583.55355796,
+            "apres": 67336982.40404499,
+            "variation_pct": 3.308345419637339
+          },
+          {
+            "date": "2026-03-26",
+            "jours": 1,
+            "avant": 72849957.32115531,
+            "apres": 66993269.210568726,
+            "variation_pct": -8.039384408651983
+          },
+          {
+            "date": "2026-03-26",
+            "jours": 7,
+            "avant": 73114949.84710783,
+            "apres": 66993269.210568726,
+            "variation_pct": -8.372679799877144
+          },
+          {
+            "date": "2026-03-27",
+            "jours": 7,
+            "avant": 74124968.78004488,
+            "apres": 68502724.0373702,
+            "variation_pct": -7.584819036292449
+          },
+          {
+            "date": "2026-03-28",
+            "jours": 7,
+            "avant": 74058068.29040587,
+            "apres": 68123747.50049558,
+            "variation_pct": -8.013064513970141
+          },
+          {
+            "date": "2026-03-29",
+            "jours": 7,
+            "avant": 73429392.7651298,
+            "apres": 68092927.68120712,
+            "variation_pct": -7.2674781623100495
+          },
+          {
+            "date": "2026-03-30",
+            "jours": 7,
+            "avant": 73412615.46318972,
+            "apres": 68060676.14925134,
+            "variation_pct": -7.290217464901422
+          },
+          {
+            "date": "2026-03-31",
+            "jours": 7,
+            "avant": 73420736.1128417,
+            "apres": 68060518.03384277,
+            "variation_pct": -7.300686921417819
+          },
+          {
+            "date": "2026-04-01",
+            "jours": 7,
+            "avant": 72849957.32115531,
+            "apres": 68054167.40070999,
+            "variation_pct": -6.583106012407569
+          },
+          {
+            "date": "2026-04-07",
+            "jours": 1,
+            "avant": 69327349.80331251,
+            "apres": 67021938.20417895,
+            "variation_pct": -3.325399868412977
+          },
+          {
+            "date": "2026-04-15",
+            "jours": 30,
+            "avant": 73944092.77357686,
+            "apres": 65872334.3602882,
+            "variation_pct": -10.916028732687368
+          },
+          {
+            "date": "2026-04-16",
+            "jours": 30,
+            "avant": 73469743.1369234,
+            "apres": 65844189.04832488,
+            "variation_pct": -10.379176192826751
+          },
+          {
+            "date": "2026-04-27",
+            "jours": 1,
+            "avant": 66738960.65166947,
+            "apres": 61220896.86677894,
+            "variation_pct": -8.268129636736406
+          },
+          {
+            "date": "2026-04-27",
+            "jours": 7,
+            "avant": 66912983.73565179,
+            "apres": 61220896.86677894,
+            "variation_pct": -8.506700121698593
+          },
+          {
+            "date": "2026-04-27",
+            "jours": 30,
+            "avant": 68123747.50049558,
+            "apres": 61220896.86677894,
+            "variation_pct": -10.132811078348892
+          },
+          {
+            "date": "2026-04-28",
+            "jours": 7,
+            "avant": 66794676.27258838,
+            "apres": 61144108.12902674,
+            "variation_pct": -8.459608547995245
+          },
+          {
+            "date": "2026-04-28",
+            "jours": 30,
+            "avant": 68092927.68120712,
+            "apres": 61144108.12902674,
+            "variation_pct": -10.204906425396915
+          },
+          {
+            "date": "2026-04-29",
+            "jours": 7,
+            "avant": 66763149.291713834,
+            "apres": 61144108.12902674,
+            "variation_pct": -8.416381225719812
+          },
+          {
+            "date": "2026-04-29",
+            "jours": 30,
+            "avant": 68060676.14925134,
+            "apres": 61144108.12902674,
+            "variation_pct": -10.162355726612455
+          },
+          {
+            "date": "2026-04-30",
+            "jours": 7,
+            "avant": 66100176.47111552,
+            "apres": 60546336.04901844,
+            "variation_pct": -8.402156724232043
+          },
+          {
+            "date": "2026-04-30",
+            "jours": 30,
+            "avant": 68060518.03384277,
+            "apres": 60546336.04901844,
+            "variation_pct": -11.040441950629788
+          },
+          {
+            "date": "2026-05-01",
+            "jours": 7,
+            "avant": 66985557.87325314,
+            "apres": 60245706.699442476,
+            "variation_pct": -10.061648193724809
+          },
+          {
+            "date": "2026-05-01",
+            "jours": 30,
+            "avant": 68054167.40070999,
+            "apres": 60245706.699442476,
+            "variation_pct": -11.473890577913451
+          },
+          {
+            "date": "2026-05-02",
+            "jours": 7,
+            "avant": 66915054.81389427,
+            "apres": 58516977.60542187,
+            "variation_pct": -12.55035541976216
+          },
+          {
+            "date": "2026-05-02",
+            "jours": 30,
+            "avant": 68020609.63361114,
+            "apres": 58516977.60542187,
+            "variation_pct": -13.971694872157137
+          },
+          {
+            "date": "2026-05-03",
+            "jours": 7,
+            "avant": 66738960.65166947,
+            "apres": 58338976.94229028,
+            "variation_pct": -12.586326828224394
+          },
+          {
+            "date": "2026-05-03",
+            "jours": 30,
+            "avant": 69452344.00125906,
+            "apres": 58338976.94229028,
+            "variation_pct": -16.001428344545598
+          },
+          {
+            "date": "2026-05-04",
+            "jours": 7,
+            "avant": 61220896.86677894,
+            "apres": 58110416.35251627,
+            "variation_pct": -5.08074966793005
+          },
+          {
+            "date": "2026-05-04",
+            "jours": 30,
+            "avant": 69317514.79197147,
+            "apres": 58110416.35251627,
+            "variation_pct": -16.167772998049315
+          },
+          {
+            "date": "2026-05-05",
+            "jours": 7,
+            "avant": 61144108.12902674,
+            "apres": 57986637.65465945,
+            "variation_pct": -5.163981569089819
+          },
+          {
+            "date": "2026-05-05",
+            "jours": 30,
+            "avant": 69317475.1653839,
+            "apres": 57986637.65465945,
+            "variation_pct": -16.34629288457249
+          },
+          {
+            "date": "2026-05-06",
+            "jours": 7,
+            "avant": 61144108.12902674,
+            "apres": 57417164.37144381,
+            "variation_pct": -6.095344051332483
+          },
+          {
+            "date": "2026-05-06",
+            "jours": 30,
+            "avant": 69327349.80331251,
+            "apres": 57417164.37144381,
+            "variation_pct": -17.179634683366512
+          },
+          {
+            "date": "2026-05-07",
+            "jours": 7,
+            "avant": 60546336.04901844,
+            "apres": 57253971.42961365,
+            "variation_pct": -5.437760291125275
+          },
+          {
+            "date": "2026-05-07",
+            "jours": 30,
+            "avant": 67021938.20417895,
+            "apres": 57253971.42961365,
+            "variation_pct": -14.574282744267533
+          },
+          {
+            "date": "2026-05-08",
+            "jours": 30,
+            "avant": 67012938.20417884,
+            "apres": 57642114.41795087,
+            "variation_pct": -13.98360381942426
+          },
+          {
+            "date": "2026-05-09",
+            "jours": 30,
+            "avant": 66999358.18121106,
+            "apres": 57369571.63016325,
+            "variation_pct": -14.372953431885762
+          },
+          {
+            "date": "2026-05-10",
+            "jours": 30,
+            "avant": 68090515.44956985,
+            "apres": 57278124.92833486,
+            "variation_pct": -15.879437025620716
+          },
+          {
+            "date": "2026-05-11",
+            "jours": 30,
+            "avant": 68083561.39058703,
+            "apres": 57218970.19795885,
+            "variation_pct": -15.957730428200367
+          },
+          {
+            "date": "2026-05-12",
+            "jours": 30,
+            "avant": 68025844.87438941,
+            "apres": 56754273.92043108,
+            "variation_pct": -16.569542024463544
+          },
+          {
+            "date": "2026-05-13",
+            "jours": 30,
+            "avant": 67891699.68858206,
+            "apres": 56253359.05921004,
+            "variation_pct": -17.14250885271229
+          },
+          {
+            "date": "2026-05-14",
+            "jours": 30,
+            "avant": 67890435.48476431,
+            "apres": 54933708.67369455,
+            "variation_pct": -19.084760200098366
+          },
+          {
+            "date": "2026-05-15",
+            "jours": 30,
+            "avant": 65872334.3602882,
+            "apres": 55768333.14414406,
+            "variation_pct": -15.338762948463904
+          },
+          {
+            "date": "2026-05-16",
+            "jours": 30,
+            "avant": 65844189.04832488,
+            "apres": 55116867.55256122,
+            "variation_pct": -16.29197906574653
+          },
+          {
+            "date": "2026-05-17",
+            "jours": 30,
+            "avant": 66943808.59274668,
+            "apres": 54675172.360952795,
+            "variation_pct": -18.326767612566318
+          },
+          {
+            "date": "2026-05-18",
+            "jours": 30,
+            "avant": 66930381.77090931,
+            "apres": 54674970.95950067,
+            "variation_pct": -18.310684157393144
+          },
+          {
+            "date": "2026-05-19",
+            "jours": 30,
+            "avant": 66918392.187524974,
+            "apres": 54496748.62724221,
+            "variation_pct": -18.56237598398012
+          },
+          {
+            "date": "2026-05-20",
+            "jours": 30,
+            "avant": 66912983.73565179,
+            "apres": 53619441.13089282,
+            "variation_pct": -19.866910519603778
+          },
+          {
+            "date": "2026-05-21",
+            "jours": 30,
+            "avant": 66794676.27258838,
+            "apres": 53212910.5062938,
+            "variation_pct": -20.333605197617146
+          },
+          {
+            "date": "2026-05-22",
+            "jours": 7,
+            "avant": 55768333.14414406,
+            "apres": 52697231.31594071,
+            "variation_pct": -5.50689191349057
+          },
+          {
+            "date": "2026-05-22",
+            "jours": 30,
+            "avant": 66763149.291713834,
+            "apres": 52697231.31594071,
+            "variation_pct": -21.068385965907222
+          },
+          {
+            "date": "2026-05-23",
+            "jours": 1,
+            "avant": 52697231.31594071,
+            "apres": 50722678.04589954,
+            "variation_pct": -3.746977252377722
+          },
+          {
+            "date": "2026-05-23",
+            "jours": 7,
+            "avant": 55116867.55256122,
+            "apres": 50722678.04589954,
+            "variation_pct": -7.972494994334071
+          },
+          {
+            "date": "2026-05-23",
+            "jours": 30,
+            "avant": 66100176.47111552,
+            "apres": 50722678.04589954,
+            "variation_pct": -23.26392945703503
+          },
+          {
+            "date": "2026-05-24",
+            "jours": 7,
+            "avant": 54675172.360952795,
+            "apres": 50448420.15612042,
+            "variation_pct": -7.730660960569705
+          },
+          {
+            "date": "2026-05-24",
+            "jours": 30,
+            "avant": 66985557.87325314,
+            "apres": 50448420.15612042,
+            "variation_pct": -24.687616617933518
+          },
+          {
+            "date": "2026-05-25",
+            "jours": 7,
+            "avant": 54674970.95950067,
+            "apres": 49939950.25938138,
+            "variation_pct": -8.660307663677871
+          },
+          {
+            "date": "2026-05-25",
+            "jours": 30,
+            "avant": 66915054.81389427,
+            "apres": 49939950.25938138,
+            "variation_pct": -25.36813965366157
+          },
+          {
+            "date": "2026-05-26",
+            "jours": 7,
+            "avant": 54496748.62724221,
+            "apres": 48828431.669543386,
+            "variation_pct": -10.401202090917595
+          },
+          {
+            "date": "2026-05-26",
+            "jours": 30,
+            "avant": 66738960.65166947,
+            "apres": 48828431.669543386,
+            "variation_pct": -26.83669150259393
+          },
+          {
+            "date": "2026-05-27",
+            "jours": 1,
+            "avant": 48828431.669543386,
+            "apres": 47255673.477965,
+            "variation_pct": -3.2209885466368404
+          },
+          {
+            "date": "2026-05-27",
+            "jours": 7,
+            "avant": 53619441.13089282,
+            "apres": 47255673.477965,
+            "variation_pct": -11.868396086771858
+          },
+          {
+            "date": "2026-05-27",
+            "jours": 30,
+            "avant": 61220896.86677894,
+            "apres": 47255673.477965,
+            "variation_pct": -22.81120353268145
+          },
+          {
+            "date": "2026-05-28",
+            "jours": 7,
+            "avant": 53212910.5062938,
+            "apres": 46808929.130895615,
+            "variation_pct": -12.034638426027744
+          },
+          {
+            "date": "2026-05-28",
+            "jours": 30,
+            "avant": 61144108.12902674,
+            "apres": 46808929.130895615,
+            "variation_pct": -23.444906527839002
+          },
+          {
+            "date": "2026-05-29",
+            "jours": 7,
+            "avant": 52697231.31594071,
+            "apres": 47294990.73968145,
+            "variation_pct": -10.251469463112189
+          },
+          {
+            "date": "2026-05-29",
+            "jours": 30,
+            "avant": 61144108.12902674,
+            "apres": 47294990.73968145,
+            "variation_pct": -22.649962217325633
+          },
+          {
+            "date": "2026-05-30",
+            "jours": 7,
+            "avant": 50722678.04589954,
+            "apres": 46549600.906016886,
+            "variation_pct": -8.227241345786963
+          },
+          {
+            "date": "2026-05-30",
+            "jours": 30,
+            "avant": 60546336.04901844,
+            "apres": 46549600.906016886,
+            "variation_pct": -23.117394142016735
+          },
+          {
+            "date": "2026-05-31",
+            "jours": 7,
+            "avant": 50448420.15612042,
+            "apres": 46360869.28033215,
+            "variation_pct": -8.10243584068384
+          },
+          {
+            "date": "2026-05-31",
+            "jours": 30,
+            "avant": 60245706.699442476,
+            "apres": 46360869.28033215,
+            "variation_pct": -23.047015596281184
+          },
+          {
+            "date": "2026-06-01",
+            "jours": 7,
+            "avant": 49939950.25938138,
+            "apres": 45820691.95524305,
+            "variation_pct": -8.24842292141554
+          },
+          {
+            "date": "2026-06-01",
+            "jours": 30,
+            "avant": 58516977.60542187,
+            "apres": 45820691.95524305,
+            "variation_pct": -21.696755659168645
+          },
+          {
+            "date": "2026-06-02",
+            "jours": 7,
+            "avant": 48828431.669543386,
+            "apres": 45664937.70650917,
+            "variation_pct": -6.478794945624752
+          },
+          {
+            "date": "2026-06-02",
+            "jours": 30,
+            "avant": 58338976.94229028,
+            "apres": 45664937.70650917,
+            "variation_pct": -21.72482258013958
+          },
+          {
+            "date": "2026-06-03",
+            "jours": 30,
+            "avant": 58110416.35251627,
+            "apres": 45663137.93988946,
+            "variation_pct": -21.420046858927424
+          },
+          {
+            "date": "2026-06-04",
+            "jours": 30,
+            "avant": 57986637.65465945,
+            "apres": 44918078.07505074,
+            "variation_pct": -22.537191512014836
+          },
+          {
+            "date": "2026-06-05",
+            "jours": 30,
+            "avant": 57417164.37144381,
+            "apres": 46010640.884417035,
+            "variation_pct": -19.866051575162356
+          },
+          {
+            "date": "2026-06-06",
+            "jours": 30,
+            "avant": 57253971.42961365,
+            "apres": 45801832.05076629,
+            "variation_pct": -20.002349344318034
+          },
+          {
+            "date": "2026-06-07",
+            "jours": 30,
+            "avant": 57642114.41795087,
+            "apres": 45812884.20736593,
+            "variation_pct": -20.521853387982393
+          },
+          {
+            "date": "2026-06-08",
+            "jours": 30,
+            "avant": 57369571.63016325,
+            "apres": 45808895.87201157,
+            "variation_pct": -20.151232490767654
+          },
+          {
+            "date": "2026-06-09",
+            "jours": 30,
+            "avant": 57278124.92833486,
+            "apres": 45535540.82380584,
+            "variation_pct": -20.500992515416815
+          },
+          {
+            "date": "2026-06-10",
+            "jours": 30,
+            "avant": 57218970.19795885,
+            "apres": 44379956.85383949,
+            "variation_pct": -22.438385905409678
+          },
+          {
+            "date": "2026-06-11",
+            "jours": 30,
+            "avant": 56754273.92043108,
+            "apres": 44089403.382707834,
+            "variation_pct": -22.315271895609598
+          },
+          {
+            "date": "2026-06-12",
+            "jours": 30,
+            "avant": 56253359.05921004,
+            "apres": 45153255.1296584,
+            "variation_pct": -19.73233974857948
+          },
+          {
+            "date": "2026-06-13",
+            "jours": 30,
+            "avant": 54933708.67369455,
+            "apres": 45138949.780103564,
+            "variation_pct": -17.830143149030253
+          },
+          {
+            "date": "2026-06-14",
+            "jours": 30,
+            "avant": 55768333.14414406,
+            "apres": 45130636.55326721,
+            "variation_pct": -19.074797454285857
+          },
+          {
+            "date": "2026-06-15",
+            "jours": 30,
+            "avant": 55116867.55256122,
+            "apres": 45111185.68486735,
+            "variation_pct": -18.15357496169776
+          },
+          {
+            "date": "2026-06-16",
+            "jours": 30,
+            "avant": 54675172.360952795,
+            "apres": 44163603.97061497,
+            "variation_pct": -19.225487431375416
+          },
+          {
+            "date": "2026-06-17",
+            "jours": 30,
+            "avant": 54674970.95950067,
+            "apres": 44039625.52569765,
+            "variation_pct": -19.451945281655348
+          },
+          {
+            "date": "2026-06-18",
+            "jours": 30,
+            "avant": 54496748.62724221,
+            "apres": 43850197.59644138,
+            "variation_pct": -19.53612150996978
+          },
+          {
+            "date": "2026-06-19",
+            "jours": 1,
+            "avant": 43850197.59644138,
+            "apres": 45255521.12168747,
+            "variation_pct": 3.204828261389953
+          },
+          {
+            "date": "2026-06-19",
+            "jours": 30,
+            "avant": 53619441.13089282,
+            "apres": 45255521.12168747,
+            "variation_pct": -15.598670617971957
+          },
+          {
+            "date": "2026-06-20",
+            "jours": 30,
+            "avant": 53212910.5062938,
+            "apres": 45155043.58401085,
+            "variation_pct": -15.142691586715419
+          },
+          {
+            "date": "2026-06-21",
+            "jours": 30,
+            "avant": 52697231.31594071,
+            "apres": 45084186.95569953,
+            "variation_pct": -14.446763463905661
+          },
+          {
+            "date": "2026-06-22",
+            "jours": 30,
+            "avant": 50722678.04589954,
+            "apres": 45069299.74772363,
+            "variation_pct": -11.145662090357494
+          },
+          {
+            "date": "2026-06-23",
+            "jours": 30,
+            "avant": 50448420.15612042,
+            "apres": 45097400.75594014,
+            "variation_pct": -10.606911739992501
+          },
+          {
+            "date": "2026-06-26",
+            "jours": 1,
+            "avant": 44593689.154259175,
+            "apres": 46118465.316544116,
+            "variation_pct": 3.4192644546864273
+          },
+          {
+            "date": "2026-07-04",
+            "jours": 1,
+            "avant": 46511024.12753266,
+            "apres": 44176774.78033066,
+            "variation_pct": -5.01870124554024
+          },
+          {
+            "date": "2026-07-10",
+            "jours": 1,
+            "avant": 43807153.38058689,
+            "apres": 45466833.17426598,
+            "variation_pct": 3.788604521412647
+          },
+          {
+            "date": "2026-07-17",
+            "jours": 1,
+            "avant": 45372824.83296946,
+            "apres": 46928424.059374064,
+            "variation_pct": 3.428482207425303
+          },
+          {
+            "date": "2026-07-31",
+            "jours": 1,
+            "avant": 45724705.69227293,
+            "apres": 47445383.16432026,
+            "variation_pct": 3.763124214789879
+          },
+          {
+            "date": "2026-08-07",
+            "jours": 1,
+            "avant": 47348243.22600797,
+            "apres": 49052091.43448168,
+            "variation_pct": 3.59854577991566
+          },
+          {
+            "date": "2026-08-07",
+            "jours": 30,
+            "avant": 43982464.3801133,
+            "apres": 49052091.43448168,
+            "variation_pct": 11.526473393020268
+          },
+          {
+            "date": "2026-08-08",
+            "jours": 30,
+            "avant": 43807153.38058689,
+            "apres": 49052091.43448167,
+            "variation_pct": 11.972789029060882
+          },
+          {
+            "date": "2026-08-14",
+            "jours": 1,
+            "avant": 48403406.664179824,
+            "apres": 50157783.01728284,
+            "variation_pct": 3.62448941925676
+          },
+          {
+            "date": "2026-08-14",
+            "jours": 30,
+            "avant": 45403345.40381563,
+            "apres": 50157783.01728284,
+            "variation_pct": 10.471557924160498
+          },
+          {
+            "date": "2026-08-15",
+            "jours": 30,
+            "avant": 45372824.83296946,
+            "apres": 50227730.707847916,
+            "variation_pct": 10.7000300130106
+          },
+          {
+            "date": "2026-08-20",
+            "jours": 1,
+            "avant": 50262335.346270084,
+            "apres": 48490034.662766896,
+            "variation_pct": -3.526100948738962
+          },
+          {
+            "date": "2026-08-21",
+            "jours": 1,
+            "avant": 48490034.662766896,
+            "apres": 50267212.66867581,
+            "variation_pct": 3.6650376067343196
+          },
+          {
+            "date": "2026-08-28",
+            "jours": 1,
+            "avant": 48998069.69103876,
+            "apres": 50734597.44896212,
+            "variation_pct": 3.544073815301662
+          },
+          {
+            "date": "2026-08-28",
+            "jours": 30,
+            "avant": 45947151.66186103,
+            "apres": 50734597.44896212,
+            "variation_pct": 10.419461520342653
+          },
+          {
+            "date": "2026-08-29",
+            "jours": 30,
+            "avant": 45724705.69227293,
+            "apres": 50703126.521897525,
+            "variation_pct": 10.88781382898196
+          },
+          {
+            "date": "2026-09-01",
+            "jours": 1,
+            "avant": 50651104.36568632,
+            "apres": 80532452.02311599,
+            "variation_pct": 58.99446425036459
+          },
+          {
+            "date": "2026-09-01",
+            "jours": 7,
+            "avant": 49252736.78615283,
+            "apres": 80532452.02311599,
+            "variation_pct": 63.50858303118153
+          },
+          {
+            "date": "2026-09-01",
+            "jours": 30,
+            "avant": 47410493.5252817,
+            "apres": 80532452.02311599,
+            "variation_pct": 69.86208333851656
+          },
+          {
+            "date": "2026-09-02",
+            "jours": 1,
+            "avant": 80532452.02311599,
+            "apres": 76857647.68881628,
+            "variation_pct": -4.563134788501038
+          },
+          {
+            "date": "2026-09-02",
+            "jours": 7,
+            "avant": 49066726.77520245,
+            "apres": 76857647.68881628,
+            "variation_pct": 56.639035737877904
+          },
+          {
+            "date": "2026-09-02",
+            "jours": 30,
+            "avant": 47410493.5252817,
+            "apres": 76857647.68881628,
+            "variation_pct": 62.11104752122409
+          },
+          {
+            "date": "2026-09-03",
+            "jours": 7,
+            "avant": 48998069.69103876,
+            "apres": 77148246.98374927,
+            "variation_pct": 57.45160466568113
+          },
+          {
+            "date": "2026-09-03",
+            "jours": 30,
+            "avant": 47403013.86390895,
+            "apres": 77148246.98374927,
+            "variation_pct": 62.749666519595166
+          },
+          {
+            "date": "2026-09-04",
+            "jours": 7,
+            "avant": 50734597.44896212,
+            "apres": 78856134.45209914,
+            "variation_pct": 55.42871810784872
+          },
+          {
+            "date": "2026-09-04",
+            "jours": 30,
+            "avant": 47416922.7330364,
+            "apres": 78856134.45209914,
+            "variation_pct": 66.303779129805
+          },
+          {
+            "date": "2026-09-05",
+            "jours": 7,
+            "avant": 50703126.521897525,
+            "apres": 78879369.62104884,
+            "variation_pct": 55.57101707915909
+          },
+          {
+            "date": "2026-09-05",
+            "jours": 30,
+            "avant": 47348243.22600797,
+            "apres": 78879369.62104884,
+            "variation_pct": 66.59407878035294
+          },
+          {
+            "date": "2026-09-06",
+            "jours": 7,
+            "avant": 50664008.037742056,
+            "apres": 78857382.7320266,
+            "variation_pct": 55.64773847596493
+          },
+          {
+            "date": "2026-09-06",
+            "jours": 30,
+            "avant": 49052091.43448168,
+            "apres": 78857382.7320266,
+            "variation_pct": 60.76252902968575
+          },
+          {
+            "date": "2026-09-07",
+            "jours": 7,
+            "avant": 50651104.36568632,
+            "apres": 78841408.57993168,
+            "variation_pct": 55.655853050546575
+          },
+          {
+            "date": "2026-09-07",
+            "jours": 30,
+            "avant": 49052091.43448167,
+            "apres": 78841408.57993168,
+            "variation_pct": 60.72996333956374
+          },
+          {
+            "date": "2026-09-08",
+            "jours": 30,
+            "avant": 49052091.43448168,
+            "apres": 78826817.46296543,
+            "variation_pct": 60.700217172704065
+          },
+          {
+            "date": "2026-09-09",
+            "jours": 30,
+            "avant": 49052091.43448168,
+            "apres": 78841808.75017771,
+            "variation_pct": 60.73077914625886
+          },
+          {
+            "date": "2026-09-10",
+            "jours": 30,
+            "avant": 49052091.43448168,
+            "apres": 78740161.09049776,
+            "variation_pct": 60.523555240595805
+          },
+          {
+            "date": "2026-09-11",
+            "jours": 30,
+            "avant": 49052091.43448168,
+            "apres": 80417617.13678426,
+            "variation_pct": 63.94329942933657
+          },
+          {
+            "date": "2026-09-12",
+            "jours": 30,
+            "avant": 48403406.664179824,
+            "apres": 80347248.83404559,
+            "variation_pct": 65.9950288034278
+          },
+          {
+            "date": "2026-09-13",
+            "jours": 30,
+            "avant": 50157783.01728284,
+            "apres": 80332883.20332995,
+            "variation_pct": 60.160354726303765
+          },
+          {
+            "date": "2026-09-14",
+            "jours": 30,
+            "avant": 50227730.707847916,
+            "apres": 80333303.9266358,
+            "variation_pct": 59.93815128519033
+          },
+          {
+            "date": "2026-09-15",
+            "jours": 30,
+            "avant": 50254304.426492155,
+            "apres": 80319821.49225014,
+            "variation_pct": 59.8267499846413
+          },
+          {
+            "date": "2026-09-16",
+            "jours": 30,
+            "avant": 50254214.69661814,
+            "apres": 80314220.78101578,
+            "variation_pct": 59.81589059916309
+          },
+          {
+            "date": "2026-09-17",
+            "jours": 30,
+            "avant": 50262335.34627009,
+            "apres": 80311491.82810609,
+            "variation_pct": 59.78464047645154
+          },
+          {
+            "date": "2026-09-18",
+            "jours": 30,
+            "avant": 50262335.346270084,
+            "apres": 82061866.81485611,
+            "variation_pct": 63.267118906256385
+          },
+          {
+            "date": "2026-09-19",
+            "jours": 30,
+            "avant": 48490034.662766896,
+            "apres": 82057880.9916217,
+            "variation_pct": 69.22627826997595
+          },
+          {
+            "date": "2026-09-20",
+            "jours": 30,
+            "avant": 50267212.66867581,
+            "apres": 82065792.00499615,
+            "variation_pct": 63.259086088407166
+          },
+          {
+            "date": "2026-09-21",
+            "jours": 30,
+            "avant": 49274227.0173184,
+            "apres": 82067337.87034097,
+            "variation_pct": 66.55225832664364
+          },
+          {
+            "date": "2026-09-22",
+            "jours": 30,
+            "avant": 49248431.397630036,
+            "apres": 82067409.70138419,
+            "variation_pct": 66.6396418573719
+          },
+          {
+            "date": "2026-09-23",
+            "jours": 30,
+            "avant": 49245220.430713296,
+            "apres": 82032485.82776809,
+            "variation_pct": 66.57958906526898
+          },
+          {
+            "date": "2026-09-24",
+            "jours": 30,
+            "avant": 49252736.78615283,
+            "apres": 82011832.87363556,
+            "variation_pct": 66.512235106279
+          },
+          {
+            "date": "2026-09-25",
+            "jours": 30,
+            "avant": 49066726.77520245,
+            "apres": 83509174.96752164,
+            "variation_pct": 70.19512092199689
+          },
+          {
+            "date": "2026-09-26",
+            "jours": 30,
+            "avant": 48998069.69103876,
+            "apres": 83476902.28470036,
+            "variation_pct": 70.36773654772655
+          },
+          {
+            "date": "2026-09-27",
+            "jours": 30,
+            "avant": 50734597.44896212,
+            "apres": 83477660.79142016,
+            "variation_pct": 64.53793858401426
+          },
+          {
+            "date": "2026-09-28",
+            "jours": 30,
+            "avant": 50703126.521897525,
+            "apres": 83477560.89650658,
+            "variation_pct": 64.63986862911604
+          },
+          {
+            "date": "2026-09-29",
+            "jours": 30,
+            "avant": 50664008.037742056,
+            "apres": 83485535.09487912,
+            "variation_pct": 64.78272905824335
+          },
+          {
+            "date": "2026-09-30",
+            "jours": 30,
+            "avant": 50651104.36568632,
+            "apres": 82388363.56334573,
+            "variation_pct": 62.65857298692953
+          },
+          {
+            "date": "2026-10-10",
+            "jours": 1,
+            "avant": 84683877.72913815,
+            "apres": 81854891.3737989,
+            "variation_pct": -3.3406433800631716
+          },
+          {
+            "date": "2026-11-28",
+            "jours": 30,
+            "avant": 82136930.93892255,
+            "apres": 90460779.46101797,
+            "variation_pct": 10.134111935939107
+          },
+          {
+            "date": "2026-12-04",
+            "jours": 30,
+            "avant": 83802270.55877495,
+            "apres": 92861551.0774988,
+            "variation_pct": 10.810304372803472
+          },
+          {
+            "date": "2026-12-05",
+            "jours": 30,
+            "avant": 83764428.11850664,
+            "apres": 92861551.0774988,
+            "variation_pct": 10.860365388183514
+          },
+          {
+            "date": "2026-12-11",
+            "jours": 30,
+            "avant": 86109563.1148243,
+            "apres": 95273419.39007136,
+            "variation_pct": 10.642088919934901
+          },
+          {
+            "date": "2026-12-12",
+            "jours": 30,
+            "avant": 86000951.40364271,
+            "apres": 95074873.19169253,
+            "variation_pct": 10.55095512311446
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-01-02",
+            "jours": 1,
+            "avant": 64730355.34154901,
+            "apres": 66926303.35377172,
+            "variation_pct": 3.3924547465185566,
+            "alertes_7j": 0,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-01-09",
+            "jours": 1,
+            "avant": 64344438.85216406,
+            "apres": 66448026.366983235,
+            "variation_pct": 3.2692607975839487,
+            "alertes_7j": 0,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-01-16",
+            "jours": 1,
+            "avant": 65180583.55355796,
+            "apres": 67336982.40404499,
+            "variation_pct": 3.308345419637339,
+            "alertes_7j": 0,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-03-26",
+            "jours": 1,
+            "avant": 72849957.32115531,
+            "apres": 66993269.210568726,
+            "variation_pct": -8.039384408651983,
+            "alertes_7j": 7,
+            "alertes_30j": 2
+          },
+          {
+            "date": "2026-04-07",
+            "jours": 1,
+            "avant": 69327349.80331251,
+            "apres": 67021938.20417895,
+            "variation_pct": -3.325399868412977,
+            "alertes_7j": 0,
+            "alertes_30j": 13
+          },
+          {
+            "date": "2026-04-27",
+            "jours": 1,
+            "avant": 66738960.65166947,
+            "apres": 61220896.86677894,
+            "variation_pct": -8.268129636736406,
+            "alertes_7j": 8,
+            "alertes_30j": 31
+          },
+          {
+            "date": "2026-05-23",
+            "jours": 1,
+            "avant": 52697231.31594071,
+            "apres": 50722678.04589954,
+            "variation_pct": -3.746977252377722,
+            "alertes_7j": 8,
+            "alertes_30j": 31
+          },
+          {
+            "date": "2026-05-27",
+            "jours": 1,
+            "avant": 48828431.669543386,
+            "apres": 47255673.477965,
+            "variation_pct": -3.2209885466368404,
+            "alertes_7j": 7,
+            "alertes_30j": 28
+          },
+          {
+            "date": "2026-06-19",
+            "jours": 1,
+            "avant": 43850197.59644138,
+            "apres": 45255521.12168747,
+            "variation_pct": 3.204828261389953,
+            "alertes_7j": 0,
+            "alertes_30j": 5
+          },
+          {
+            "date": "2026-06-26",
+            "jours": 1,
+            "avant": 44593689.154259175,
+            "apres": 46118465.316544116,
+            "variation_pct": 3.4192644546864273,
+            "alertes_7j": 0,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-07-04",
+            "jours": 1,
+            "avant": 46511024.12753266,
+            "apres": 44176774.78033066,
+            "variation_pct": -5.01870124554024,
+            "alertes_7j": 0,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-07-10",
+            "jours": 1,
+            "avant": 43807153.38058689,
+            "apres": 45466833.17426598,
+            "variation_pct": 3.788604521412647,
+            "alertes_7j": 0,
+            "alertes_30j": 2
+          },
+          {
+            "date": "2026-07-17",
+            "jours": 1,
+            "avant": 45372824.83296946,
+            "apres": 46928424.059374064,
+            "variation_pct": 3.428482207425303,
+            "alertes_7j": 0,
+            "alertes_30j": 4
+          },
+          {
+            "date": "2026-07-31",
+            "jours": 1,
+            "avant": 45724705.69227293,
+            "apres": 47445383.16432026,
+            "variation_pct": 3.763124214789879,
+            "alertes_7j": 0,
+            "alertes_30j": 6
+          },
+          {
+            "date": "2026-08-07",
+            "jours": 1,
+            "avant": 47348243.22600797,
+            "apres": 49052091.43448168,
+            "variation_pct": 3.59854577991566,
+            "alertes_7j": 0,
+            "alertes_30j": 12
+          },
+          {
+            "date": "2026-08-14",
+            "jours": 1,
+            "avant": 48403406.664179824,
+            "apres": 50157783.01728284,
+            "variation_pct": 3.62448941925676,
+            "alertes_7j": 0,
+            "alertes_30j": 17
+          },
+          {
+            "date": "2026-08-20",
+            "jours": 1,
+            "avant": 50262335.346270084,
+            "apres": 48490034.662766896,
+            "variation_pct": -3.526100948738962,
+            "alertes_7j": 0,
+            "alertes_30j": 21
+          },
+          {
+            "date": "2026-08-21",
+            "jours": 1,
+            "avant": 48490034.662766896,
+            "apres": 50267212.66867581,
+            "variation_pct": 3.6650376067343196,
+            "alertes_7j": 0,
+            "alertes_30j": 22
+          },
+          {
+            "date": "2026-08-28",
+            "jours": 1,
+            "avant": 48998069.69103876,
+            "apres": 50734597.44896212,
+            "variation_pct": 3.544073815301662,
+            "alertes_7j": 4,
+            "alertes_30j": 29
+          },
+          {
+            "date": "2026-09-01",
+            "jours": 1,
+            "avant": 50651104.36568632,
+            "apres": 80532452.02311599,
+            "variation_pct": 58.99446425036459,
+            "alertes_7j": 7,
+            "alertes_30j": 30
+          },
+          {
+            "date": "2026-09-02",
+            "jours": 1,
+            "avant": 80532452.02311599,
+            "apres": 76857647.68881628,
+            "variation_pct": -4.563134788501038,
+            "alertes_7j": 6,
+            "alertes_30j": 29
+          },
+          {
+            "date": "2026-10-10",
+            "jours": 1,
+            "avant": 84683877.72913815,
+            "apres": 81854891.3737989,
+            "variation_pct": -3.3406433800631716,
+            "alertes_7j": 0,
+            "alertes_30j": 0
+          }
+        ],
+        "derives_lentes": [
+          {
+            "premiere_alerte": "2026-05-05",
+            "derniere_alerte": "2026-05-07",
+            "variation_pct": -6.095344051332483,
+            "nombre_alertes": 3
+          },
+          {
+            "premiere_alerte": "2026-05-22",
+            "derniere_alerte": "2026-05-22",
+            "variation_pct": -5.50689191349057,
+            "nombre_alertes": 1
+          },
+          {
+            "premiere_alerte": "2026-11-28",
+            "derniere_alerte": "2026-12-12",
+            "variation_pct": 10.860365388183514,
+            "nombre_alertes": 5
+          }
+        ],
+        "circulation_fin": 95076249.91711307,
+        "jours_manquants": 14,
+        "facteur_dilution": "non calculable"
+      },
+      "circulation_retenue": {
+        "serie": "circulation_ramses.json",
+        "date_debut": "2025-12-15",
+        "debut": 68643258.07350436,
+        "fin": 95076249.91711307,
+        "facteur_dilution": 0.7219811270779734,
+        "facteur_dilution_prudent": 0.7219811270779734,
+        "regle": "coingecko"
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": 2588013.08,
+        "retenu_90j": 923691.05,
+        "retenu_30j": 240599.65,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.3285844845063249,
+      "taux_HR_365j": 0.9602767892577599,
+      "taux_retenu_365j": 0.9602767892577599,
+      "part_frais_90j": 0.31190708293792885,
+      "taux_HR_90j": 0.9607668506117369,
+      "taux_retenu_90j": 0.9607668506117369,
+      "part_frais_30j": 0.3211634469200058,
+      "taux_HR_30j": 0.9872129072161716,
+      "taux_retenu_30j": 0.9872129072161716,
+      "score_E2_brut": 69.3301718615135,
+      "score_E21": 69.3301718615135
+    },
+    "venus": {
+      "nom": "Venus",
+      "slug": "venus",
+      "gecko_id": "venus",
+      "score_v2": null,
+      "defillama": {
+        "venus": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/venus?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 17468376.99,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 4940314.99,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 1723089.31,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/venus?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 6532918.61,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 2583787.0100000002,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 1031490.23,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/venus?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 1910102.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 799637.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 220227.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/venus/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 16753133.36449872,
+        "date_debut_utilisee": "2025-12-18",
+        "premier_jour": "2025-12-18",
+        "circulation_premier_jour": 16753133.36449872,
+        "alertes": [
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 16759041.894498805,
+            "apres": 29745107.985912044,
+            "variation_pct": 77.48692421179486
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 7,
+            "avant": 16757959.3790876,
+            "apres": 29745107.985912044,
+            "variation_pct": 77.49838935062235
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 30,
+            "avant": 16755244.417052535,
+            "apres": 29745107.985912044,
+            "variation_pct": 77.52715057763743
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 1,
+            "avant": 29745107.985912044,
+            "apres": 16759199.337899549,
+            "variation_pct": -43.65729199626008
+          },
+          {
+            "date": "2026-02-17",
+            "jours": 7,
+            "avant": 29745107.985912044,
+            "apres": 16759661.176996388,
+            "variation_pct": -43.65573934061983
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 16761253.396177849,
+            "apres": 29745107.985912047,
+            "variation_pct": 77.46350635504963
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 7,
+            "avant": 16760821.617642988,
+            "apres": 29745107.985912047,
+            "variation_pct": 77.46807802429791
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 29745107.985912047,
+            "apres": 16761418.860254789,
+            "variation_pct": -43.64983018991434
+          },
+          {
+            "date": "2026-03-19",
+            "jours": 7,
+            "avant": 29745107.985912047,
+            "apres": 16762120.490007032,
+            "variation_pct": -43.64747138270283
+          },
+          {
+            "date": "2026-04-11",
+            "jours": 30,
+            "avant": 29745107.985912047,
+            "apres": 16764162.6693287,
+            "variation_pct": -43.64060578543341
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 16759041.894498805,
+            "apres": 29745107.985912044,
+            "variation_pct": 77.48692421179486,
+            "alertes_7j": 2,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 1,
+            "avant": 29745107.985912044,
+            "apres": 16759199.337899549,
+            "variation_pct": -43.65729199626008,
+            "alertes_7j": 1,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 16761253.396177849,
+            "apres": 29745107.985912047,
+            "variation_pct": 77.46350635504963,
+            "alertes_7j": 2,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 29745107.985912047,
+            "apres": 16761418.860254789,
+            "variation_pct": -43.64983018991434,
+            "alertes_7j": 1,
+            "alertes_30j": 1
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 16906604.668509148,
+        "jours_manquants": 3,
+        "facteur_dilution": 0.9909224053546192,
+        "points_ajoutes": [
+          "2025-12-18",
+          "2025-12-19",
+          "2025-12-20",
+          "2025-12-21",
+          "2025-12-22",
+          "2025-12-23",
+          "2025-12-24",
+          "2025-12-25",
+          "2025-12-26",
+          "2025-12-27",
+          "2025-12-28"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 16753133.36449872,
+        "fin": 16906604.668509148,
+        "facteur_dilution": 0.9909224053546192,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": 1910102.0,
+        "retenu_90j": 799637.0,
+        "retenu_30j": 220227.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.37398543744160406,
+      "taux_HR_365j": 0.2923811108064608,
+      "taux_retenu_365j": 0.2923811108064608,
+      "part_frais_90j": 0.5230004595314276,
+      "taux_HR_90j": 0.30948255289819726,
+      "taux_retenu_90j": 0.30948255289819726,
+      "part_frais_30j": 0.5986284193243587,
+      "taux_HR_30j": 0.21350371878946445,
+      "taux_retenu_30j": 0.21350371878946445,
+      "score_E2_brut": 28.972699360059355,
+      "score_E21": 28.972699360059355
+    },
+    "ssv-network": {
+      "nom": "SSV Network",
+      "slug": "ssv-network",
+      "gecko_id": "ssv-network",
+      "score_v2": null,
+      "defillama": {
+        "ssv-network": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/ssv-network?dataType=dailyFees",
+            "methodology": {
+              "Fees": "Total validator fees on ssv.network: network fee (set by the DAO) plus operator fees (set by each operator in a free market). Denominated in SSV before the April 2026 SSV Staking / cSSV migration and in ETH after it.",
+              "UserFees": "Pre-migration metric: fees paid by stakers running validators (operator + network fees), equal to total Fees. SSV-denominated.",
+              "Revenue": "Network fees, the protocol's share of validator fees. Pre-migration these accrued to the DAO treasury, post-migration they are distributed to cSSV stakers.",
+              "ProtocolRevenue": "Pre-migration metric: network fees allocated to the SSV DAO treasury minus SSV burned from the treasury, so it is negative on burn days. Not applicable after the migration, when network fees go to cSSV stakers instead.",
+              "SupplySideRevenue": "Operator fees earned by node operators running the distributed validator infrastructure (SSV-denominated pre-migration, ETH after).",
+              "HoldersRevenue": "Value accruing to holders: SSV token burns pre-migration; ETH network fees distributed to cSSV stakers post-migration."
+            },
+            "365j": {
+              "somme": 2563525.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 777743.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 187557.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/ssv-network?dataType=dailyRevenue",
+            "methodology": {
+              "Fees": "Total validator fees on ssv.network: network fee (set by the DAO) plus operator fees (set by each operator in a free market). Denominated in SSV before the April 2026 SSV Staking / cSSV migration and in ETH after it.",
+              "UserFees": "Pre-migration metric: fees paid by stakers running validators (operator + network fees), equal to total Fees. SSV-denominated.",
+              "Revenue": "Network fees, the protocol's share of validator fees. Pre-migration these accrued to the DAO treasury, post-migration they are distributed to cSSV stakers.",
+              "ProtocolRevenue": "Pre-migration metric: network fees allocated to the SSV DAO treasury minus SSV burned from the treasury, so it is negative on burn days. Not applicable after the migration, when network fees go to cSSV stakers instead.",
+              "SupplySideRevenue": "Operator fees earned by node operators running the distributed validator infrastructure (SSV-denominated pre-migration, ETH after).",
+              "HoldersRevenue": "Value accruing to holders: SSV token burns pre-migration; ETH network fees distributed to cSSV stakers post-migration."
+            },
+            "365j": {
+              "somme": 2502778.1,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 753957.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 181696.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/ssv-network?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "Fees": "Total validator fees on ssv.network: network fee (set by the DAO) plus operator fees (set by each operator in a free market). Denominated in SSV before the April 2026 SSV Staking / cSSV migration and in ETH after it.",
+              "UserFees": "Pre-migration metric: fees paid by stakers running validators (operator + network fees), equal to total Fees. SSV-denominated.",
+              "Revenue": "Network fees, the protocol's share of validator fees. Pre-migration these accrued to the DAO treasury, post-migration they are distributed to cSSV stakers.",
+              "ProtocolRevenue": "Pre-migration metric: network fees allocated to the SSV DAO treasury minus SSV burned from the treasury, so it is negative on burn days. Not applicable after the migration, when network fees go to cSSV stakers instead.",
+              "SupplySideRevenue": "Operator fees earned by node operators running the distributed validator infrastructure (SSV-denominated pre-migration, ETH after).",
+              "HoldersRevenue": "Value accruing to holders: SSV token burns pre-migration; ETH network fees distributed to cSSV stakers post-migration."
+            },
+            "365j": {
+              "somme": 2039596.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2026-01-05"
+            },
+            "90j": {
+              "somme": 753957.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 181696.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/ssv-network/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": null,
+        "date_debut_utilisee": "introuvable",
+        "premier_jour": "2025-12-29",
+        "circulation_premier_jour": 14708038.420608541,
+        "alertes": [
+          {
+            "date": "2026-01-01",
+            "jours": 1,
+            "avant": 14690763.253307076,
+            "apres": 11427166.571127152,
+            "variation_pct": -22.215296958415333
+          },
+          {
+            "date": "2026-01-05",
+            "jours": 7,
+            "avant": 14708038.420608541,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.306658139295543
+          },
+          {
+            "date": "2026-01-06",
+            "jours": 7,
+            "avant": 14694155.914561722,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.233256285221714
+          },
+          {
+            "date": "2026-01-07",
+            "jours": 7,
+            "avant": 14690763.253307076,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.215296958415344
+          },
+          {
+            "date": "2026-01-28",
+            "jours": 30,
+            "avant": 14708038.420608541,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.306658139295543
+          },
+          {
+            "date": "2026-01-29",
+            "jours": 30,
+            "avant": 14694155.914561722,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.233256285221714
+          },
+          {
+            "date": "2026-01-30",
+            "jours": 30,
+            "avant": 14690763.253307076,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.215296958415344
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 1,
+            "avant": 14699173.1,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706651
+          },
+          {
+            "date": "2026-02-17",
+            "jours": 7,
+            "avant": 14699173.1,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706651
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 14699173.100000001,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706652
+          },
+          {
+            "date": "2026-03-19",
+            "jours": 7,
+            "avant": 14699173.100000001,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706652
+          },
+          {
+            "date": "2026-04-11",
+            "jours": 30,
+            "avant": 14699173.100000001,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706652
+          },
+          {
+            "date": "2026-04-22",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-04-22",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-04-22",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-04-23",
+            "jours": 1,
+            "avant": 14699173.1,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706651
+          },
+          {
+            "date": "2026-04-29",
+            "jours": 7,
+            "avant": 14699173.1,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706651
+          },
+          {
+            "date": "2026-05-22",
+            "jours": 30,
+            "avant": 14699173.1,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706651
+          },
+          {
+            "date": "2026-05-26",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-26",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-26",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-27",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-27",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-28",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-28",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-29",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-29",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-30",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-30",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-05-31",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.099999998,
+            "variation_pct": 28.63357691083437
+          },
+          {
+            "date": "2026-05-31",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.099999998,
+            "variation_pct": 28.63357691083437
+          },
+          {
+            "date": "2026-06-01",
+            "jours": 7,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403
+          },
+          {
+            "date": "2026-06-01",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403
+          },
+          {
+            "date": "2026-06-02",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-03",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-04",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-05",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-06",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-07",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-08",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-09",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-10",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-11",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-12",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-13",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-14",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403
+          },
+          {
+            "date": "2026-06-15",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-16",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-17",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403
+          },
+          {
+            "date": "2026-06-18",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-19",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-20",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.099999998,
+            "variation_pct": 28.63357691083437
+          },
+          {
+            "date": "2026-06-21",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403
+          },
+          {
+            "date": "2026-06-22",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-23",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          },
+          {
+            "date": "2026-06-24",
+            "jours": 30,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-01-01",
+            "jours": 1,
+            "avant": 14690763.253307076,
+            "apres": 11427166.571127152,
+            "variation_pct": -22.215296958415333,
+            "alertes_7j": 3,
+            "alertes_30j": 3
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439,
+            "alertes_7j": 2,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 1,
+            "avant": 14699173.1,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706651,
+            "alertes_7j": 1,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.100000001,
+            "variation_pct": 28.633576910834403,
+            "alertes_7j": 2,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 14699173.100000001,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706652,
+            "alertes_7j": 1,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-04-22",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439,
+            "alertes_7j": 2,
+            "alertes_30j": 2
+          },
+          {
+            "date": "2026-04-23",
+            "jours": 1,
+            "avant": 14699173.1,
+            "apres": 11427166.57112715,
+            "variation_pct": -22.25979996706651,
+            "alertes_7j": 1,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-05-26",
+            "jours": 1,
+            "avant": 11427166.57112715,
+            "apres": 14699173.1,
+            "variation_pct": 28.63357691083439,
+            "alertes_7j": 7,
+            "alertes_30j": 30
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 14699173.1,
+        "jours_manquants": 14,
+        "facteur_dilution": "non calculable"
+      },
+      "circulation_retenue": {
+        "serie": "circulation_ssv-network.json",
+        "date_debut": "2025-12-15",
+        "debut": 14818434.742208403,
+        "fin": 17361673.60305064,
+        "facteur_dilution": 0.8535141876877951,
+        "facteur_dilution_prudent": 0.8535141876877951,
+        "regle": "coingecko"
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": 2039596.0,
+        "retenu_90j": 753957.0,
+        "retenu_30j": 181696.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.9763033713343932,
+      "taux_HR_365j": 0.8149328140597043,
+      "taux_retenu_365j": 0.8149328140597043,
+      "part_frais_90j": 0.969416632486567,
+      "taux_HR_90j": 1.0,
+      "taux_retenu_90j": 1.0,
+      "part_frais_30j": 0.968750833080077,
+      "taux_HR_30j": 1.0,
+      "taux_retenu_30j": 1.0,
+      "score_E2_brut": 69.55567188122976,
+      "score_E21": 69.55567188122976
     }
   },
   "non_telecharges": [],
@@ -32992,107 +36224,122 @@
       "convex": null,
       "yield-basis": null,
       "hydrex": null,
-      "apex": null
+      "apex": null,
+      "pons": null,
+      "thorswap": null,
+      "ramses": null,
+      "venus": null,
+      "ssv-network": null
     },
     "score_E2_brut": {
       "hyperliquid": 1,
       "uniswap": 3,
-      "pancakeswap": 15,
+      "pancakeswap": 18,
       "aero": "non calculable",
       "pulsex": 10,
       "render": 7,
-      "pendle": 14,
-      "pump-fun": 24,
+      "pendle": 17,
+      "pump-fun": 28,
       "aster": "non calculable",
       "lighter": 6,
-      "jupiter": 28,
-      "aave": 36,
-      "gmx": 17,
-      "sun": 34,
+      "jupiter": 32,
+      "aave": 41,
+      "gmx": 21,
+      "sun": 39,
       "reserve-protocol": 2,
       "curve": 9,
-      "raydium": 19,
+      "raydium": 23,
       "o1-exchange": "non calculable",
-      "thorchain": 38,
-      "sky": 29,
-      "geodnet": 25,
-      "debridge": 20,
-      "kinetiq": 31,
+      "thorchain": 43,
+      "sky": 33,
+      "geodnet": 29,
+      "debridge": 24,
+      "kinetiq": 35,
       "aethir": "non calculable",
-      "pyth": 22,
+      "pyth": 26,
       "near": 8,
-      "edgex": 23,
+      "edgex": 27,
       "venice": 11,
-      "world-liberty-financial": 39,
-      "derive": 26,
-      "layerzero": 30,
+      "world-liberty-financial": 44,
+      "derive": 30,
+      "layerzero": 34,
       "ore": 13,
-      "spark": 27,
-      "meteora": 40,
+      "spark": 31,
+      "meteora": 45,
       "chainlink": 5,
-      "collector-crypt": 41,
-      "lido": 32,
+      "collector-crypt": 46,
+      "lido": 36,
       "extended": "non calculable",
-      "stonkfun": 18,
-      "nest": 16,
+      "stonkfun": 22,
+      "nest": 19,
       "tornado-cash": 12,
       "pharaoh": "non calculable",
-      "usual": 37,
-      "sat-rush": 35,
+      "usual": 42,
+      "sat-rush": 40,
       "convex": 4,
-      "yield-basis": 33,
-      "hydrex": 21,
-      "apex": "non calculable"
+      "yield-basis": 38,
+      "hydrex": 25,
+      "apex": "non calculable",
+      "pons": 20,
+      "thorswap": 14,
+      "ramses": 16,
+      "venus": 37,
+      "ssv-network": 15
     },
     "score_E21": {
       "hyperliquid": 1,
       "uniswap": 3,
-      "pancakeswap": 12,
+      "pancakeswap": 14,
       "aero": "non calculable",
       "pulsex": 6,
       "render": 4,
-      "pendle": 11,
-      "pump-fun": 18,
+      "pendle": 13,
+      "pump-fun": 21,
       "aster": "à compléter",
-      "lighter": 14,
-      "jupiter": 32,
-      "aave": 32,
-      "gmx": 26,
-      "sun": 23,
+      "lighter": 17,
+      "jupiter": 37,
+      "aave": 37,
+      "gmx": 31,
+      "sun": 28,
       "reserve-protocol": 2,
       "curve": 5,
-      "raydium": 32,
+      "raydium": 37,
       "o1-exchange": "à compléter",
-      "thorchain": 27,
-      "sky": 20,
-      "geodnet": 19,
-      "debridge": 32,
-      "kinetiq": 21,
-      "aethir": 30,
-      "pyth": 32,
-      "near": 32,
-      "edgex": 17,
+      "thorchain": 32,
+      "sky": 24,
+      "geodnet": 22,
+      "debridge": 37,
+      "kinetiq": 25,
+      "aethir": 35,
+      "pyth": 37,
+      "near": 37,
+      "edgex": 20,
       "venice": 7,
-      "world-liberty-financial": 28,
-      "derive": 32,
-      "layerzero": 32,
+      "world-liberty-financial": 33,
+      "derive": 37,
+      "layerzero": 37,
       "ore": 9,
-      "spark": 32,
-      "meteora": 29,
-      "chainlink": 32,
-      "collector-crypt": 31,
-      "lido": 32,
+      "spark": 37,
+      "meteora": 34,
+      "chainlink": 37,
+      "collector-crypt": 36,
+      "lido": 37,
       "extended": "à compléter",
-      "stonkfun": 15,
-      "nest": 13,
+      "stonkfun": 18,
+      "nest": 15,
       "tornado-cash": 8,
       "pharaoh": "non calculable",
-      "usual": 25,
-      "sat-rush": 24,
+      "usual": 30,
+      "sat-rush": 29,
       "convex": 10,
-      "yield-basis": 22,
-      "hydrex": 16,
-      "apex": "à compléter"
+      "yield-basis": 27,
+      "hydrex": 19,
+      "apex": "à compléter",
+      "pons": 16,
+      "thorswap": 23,
+      "ramses": 12,
+      "venus": 26,
+      "ssv-network": 11
     }
   },
   "changements": {
@@ -33101,8 +36348,8 @@
       "changements": 31
     },
     "score_E2_brut → score_E21": {
-      "projets_compares": 41,
-      "changements": 38
+      "projets_compares": 46,
+      "changements": 42
     }
   },
   "anomalies": [
@@ -33152,6 +36399,19 @@
     "apex-protocol / Fees (365 j) — 2 j sans donnée",
     "apex-protocol / Revenue (365 j) — 2 j sans donnée",
     "apex-protocol / HoldersRevenue (365 j) — 2 j sans donnée",
-    "convex — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre"
+    "convex — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre",
+    "pons — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre",
+    "thorswap — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre",
+    "ramses — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre",
+    "venus — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre",
+    "ssv-network — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre",
+    "pons / Fees (365 j) — 209 j sans donnée",
+    "pons / Revenue (365 j) — 209 j sans donnée",
+    "pons / HoldersRevenue (365 j) — 209 j sans donnée",
+    "pons / CoinGecko — HTTP Error 429: Too Many Requests",
+    "pons / CoinGecko — circulation initiale introuvable jusqu’à J+3",
+    "thorswap / CoinGecko — circulation initiale introuvable jusqu’à J+3",
+    "ramses / CoinGecko — circulation initiale introuvable jusqu’à J+3",
+    "ssv-network / CoinGecko — circulation initiale introuvable jusqu’à J+3"
   ]
 }

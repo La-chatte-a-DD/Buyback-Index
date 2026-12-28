@@ -20,7 +20,7 @@ EVM = {"ethereum": "ethereum", "arbitrum-one": "arbitrum", "base": "base",
        "binance-smart-chain": "bsc", "polygon-pos": "polygon", "pulsechain": "pulsechain",
        "optimistic-ethereum": "optimism", "avalanche": "avalanche-c-chain",
        "hyperevm": "hyperliquid", "hyperliquid": "hyperliquid", "arc": "arc",
-       "sonic": "sonic", "fantom": "fantom"}
+       "sonic": "sonic", "fantom": "fantom", "robinhood": "robinhood"}
 
 
 def requete(url, corps=None):

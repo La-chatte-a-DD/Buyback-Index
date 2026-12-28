@@ -61,7 +61,7 @@ class TestNotesE21(unittest.TestCase):
         for ident, fourchette in {"tornado-cash": ["70.2", "100.0"]}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
-        autres = [i for i, note in notes.items() if note["debut_protocole"] and i != "stonkfun"]
+        autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons")]
         self.assertEqual(autres, [])
 
     def test_lot2_des_fiches_manquantes(self):
@@ -82,6 +82,17 @@ class TestNotesE21(unittest.TestCase):
         self.assertEqual(round(convex["exclu_usd"]), 1820245)
         self.assertEqual((notes["apex"]["statut"], notes["apex"]["motif"]), ("hors_notation", "revenus"))
         self.assertEqual(notes["apex"]["garde"][0]["verrou"], "declaration")
+
+    def test_lot3_des_fiches_manquantes(self):
+        """28/12/2026 : Pons, THORSwap (versements lus on-chain), RamsesX, Venus (sauts communs), SSV Network."""
+        notes = n.generer()["notes"]
+        for ident, valeur in {"pons": "65.2", "thorswap": "40.2", "ramses": "69.3", "venus": "29.0",
+                              "ssv-network": "69.6"}.items():
+            self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
+                             ("en_verification", valeur), ident)
+        self.assertEqual(notes["pons"]["jeunesse"]["lancement"], "2026-07-13")
+        self.assertEqual([s["dates"] for s in notes["venus"]["circulation"]["sauts"]],
+                         [["2026-02-10", "2026-02-11"], ["2026-03-12", "2026-03-13"]])
 
     def test_sauts_communs(self):
         """Décision du 28/12/2026 : aller-retour commun de CoinGecko = expliqué si son solde fait moins de 3 %."""
@@ -146,7 +157,7 @@ class TestNotesE21(unittest.TestCase):
                 if s.get("commun"):
                     declares += 1
                     self.assertIn(gecko[ident], groupes[tuple(s["dates"])], ident)
-        self.assertEqual(declares, 20)
+        self.assertEqual(declares, 22)
         for dates, tokens in groupes.items():
             self.assertTrue(all(t["solde_pct_circulation"] < n.SOLDE_COMMUN_MAX for t in tokens.values()), dates)
 

@@ -341,5 +341,40 @@
     "chaine": "ethereum",
     "contrat": "0x52a8845df664d76c69d2eea607cd793565af42b8",
     "lecteur": "evm"
+  },
+  {
+    "id": "pons",
+    "gecko_id": "pons",
+    "chaine": "robinhood",
+    "contrat": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+    "lecteur": "evm"
+  },
+  {
+    "id": "thorswap",
+    "gecko_id": "thorswap",
+    "chaine": "ethereum",
+    "contrat": "0xa5f2211b9b8170f694421f2046281775e8468044",
+    "lecteur": "evm"
+  },
+  {
+    "id": "ramses",
+    "gecko_id": "ramses",
+    "chaine": "hyperevm",
+    "contrat": "0x555570a286f15ebdfe42b66ede2f724aa1ab5555",
+    "lecteur": "evm"
+  },
+  {
+    "id": "venus",
+    "gecko_id": "venus",
+    "chaine": "binance-smart-chain",
+    "contrat": "0xcf6bb5389c92bdda8a3747ddb454cb7a64626c63",
+    "lecteur": "evm"
+  },
+  {
+    "id": "ssv-network",
+    "gecko_id": "ssv-network",
+    "chaine": "ethereum",
+    "contrat": "0x9d65ff81a3c488d585bbfb0bfe3c7707c7917f54",
+    "lecteur": "evm"
   }
 ]

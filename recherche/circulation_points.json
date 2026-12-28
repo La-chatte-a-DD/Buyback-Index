@@ -1,5 +1,5 @@
 {
- "a_propos": "Prix et market cap CoinGecko (USD, 0 h UTC) de jours que l'API publique ne donne plus (elle s'arrête aux 365 derniers jours), relevés le 27/12/2026 avec l'outil d'historique de CoinGecko (get-coin-history). Lu par recherche/pilote_v3.py : circulation = market cap ÷ prix, utilisée seulement si l'API n'a pas ce jour.",
+ "a_propos": "Prix et market cap CoinGecko (USD, 0 h UTC) de jours que l'API publique ne donne plus (elle s'arrête aux 365 derniers jours), relevés les 27 et 28/12/2026 avec l'outil d'historique de CoinGecko (get-coin-history). Lu par recherche/pilote_v3.py : circulation = market cap ÷ prix, utilisée seulement si l'API n'a pas ce jour.",
  "points": {
   "usual": {
    "source": "https://www.coingecko.com/en/coins/usual/historical_data",
@@ -268,6 +268,55 @@
     "2025-12-27": {
      "prix": 0.4752698222296698,
      "market_cap": 59957452.557113096
+    }
+   }
+  },
+  "venus": {
+   "source": "https://www.coingecko.com/en/coins/venus/historical_data",
+   "jours": {
+    "2025-12-18": {
+     "prix": 4.33588094434136,
+     "market_cap": 72639591.71313946
+    },
+    "2025-12-19": {
+     "prix": 4.217747418203103,
+     "market_cap": 70621283.2785181
+    },
+    "2025-12-20": {
+     "prix": 4.326110406415978,
+     "market_cap": 72482984.37376335
+    },
+    "2025-12-21": {
+     "prix": 4.248594510048111,
+     "market_cap": 71179576.8358719
+    },
+    "2025-12-22": {
+     "prix": 4.170817347198908,
+     "market_cap": 69747946.54289837
+    },
+    "2025-12-23": {
+     "prix": 4.13501871767236,
+     "market_cap": 69270968.68670832
+    },
+    "2025-12-24": {
+     "prix": 4.0750617323870175,
+     "market_cap": 68282959.24341846
+    },
+    "2025-12-25": {
+     "prix": 3.991557071293586,
+     "market_cap": 66873844.49294563
+    },
+    "2025-12-26": {
+     "prix": 4.286569702321807,
+     "market_cap": 71622219.67705336
+    },
+    "2025-12-27": {
+     "prix": 4.304564729045957,
+     "market_cap": 72116715.81053162
+    },
+    "2025-12-28": {
+     "prix": 4.370522821910635,
+     "market_cap": 73251226.7138397
     }
    }
   }

@@ -1,0 +1,84 @@
+{
+  "a_propos": "Circulation de thorswap lue on-chain. Méthode : en-tête de recherche/circulation_lot3.py.",
+  "calcule_le": "2026-12-28T12:49:45+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-15",
+  "date_fin": "2026-12-15",
+  "debut": 260543746.44906256,
+  "fin": 251852833.78761,
+  "facteur_dilution": 1,
+  "facteur_dilution_prudent": 1,
+  "lectures": [
+    {
+      "date": "2025-12-15",
+      "bloc": 24014286,
+      "recul_secondes": 0,
+      "offre_totale": "500000000000000000000000000",
+      "exclus": {
+        "adresse_de_burn": "239456253550937447934294434"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "offre_totale": "500000000000000000000000000",
+      "exclus": {
+        "adresse_de_burn": "248147166212390011119556925"
+      }
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2026-06-12",
+      "bloc": 25297658,
+      "recul_secondes": 0,
+      "lue": 254433890.55988136,
+      "coingecko": 254433891,
+      "ecart_pct": 1.729795640059706e-07,
+      "exception": false
+    },
+    {
+      "date": "2026-08-01",
+      "bloc": 25656293,
+      "recul_secondes": 0,
+      "lue": 254004111.91002703,
+      "coingecko": 254004112,
+      "ecart_pct": 3.5421854338579806e-08,
+      "exception": false
+    },
+    {
+      "date": "2026-10-01",
+      "bloc": 26093738,
+      "recul_secondes": 0,
+      "lue": 253199506.13128662,
+      "coingecko": 253199506,
+      "ecart_pct": 5.185105678151558e-08,
+      "exception": false
+    },
+    {
+      "date": "2026-11-01",
+      "bloc": 26316189,
+      "recul_secondes": 0,
+      "lue": 253198368.36409768,
+      "coingecko": 253198368,
+      "ecart_pct": 1.4379937240960317e-07,
+      "exception": false
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "lue": 251852833.78761,
+      "coingecko": 251852834,
+      "ecart_pct": 8.433099774052266e-08,
+      "exception": false
+    }
+  ],
+  "rpc": "https://eth.drpc.org",
+  "contrat": "0xa5f2211B9b8170F694421f2046281775E8468044",
+  "exclus": {
+    "adresse_de_burn": "0x000000000000000000000000000000000000dEaD"
+  },
+  "source": "https://docs.thorswap.finance/thorswap/thor/about/thor-buyback-+-burn-programme"
+}
