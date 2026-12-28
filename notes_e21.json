@@ -5888,8 +5888,8 @@
             "variation": 37545554.96686673,
             "explique": true,
             "texte": {
-              "fr": "Saut commun de CoinGecko : −97,1 M le 01/01, puis +134,6 M le 26/05. Plusieurs tokens sans lien avec ce projet baissent et remontent à ces deux dates : nous en déduisons que CoinGecko a retiré un portefeuille du compte, puis l'a remis (non confirmé par CoinGecko). Le début et la fin de la mesure suivent donc la même règle. L'écart de 37,5 M (2,4 % de l'offre) est attribué à la hausse du solde de ce portefeuille.",
-              "en": "Shared CoinGecko jump: −97.1M on 1 Jan, then +134.6M on 26 May. Several tokens unrelated to this project fall and rise again on these two dates: we infer that CoinGecko removed a wallet from the count, then put it back (not confirmed by CoinGecko). The start and end of the measurement therefore follow the same rule. The 37.5M gap (2.4% of supply) is attributed to the growth of that wallet's balance."
+              "fr": "Saut commun de CoinGecko : −97,1 M le 01/01, puis +134,6 M le 26/05. Plusieurs tokens sans lien avec ce projet baissent et remontent à ces deux dates : nous en déduisons que CoinGecko a retiré un portefeuille du compte, puis l'a remis (non confirmé par CoinGecko). Le début et la fin de la mesure suivent donc la même règle. Nous supposons que l'écart de 37,5 M (2,4 % de l'offre) vient d'une hausse du solde de ce portefeuille (non vérifié on-chain).",
+              "en": "Shared CoinGecko jump: −97.1M on 1 Jan, then +134.6M on 26 May. Several tokens unrelated to this project fall and rise again on these two dates: we infer that CoinGecko removed a wallet from the count, then put it back (not confirmed by CoinGecko). The start and end of the measurement therefore follow the same rule. We assume the 37.5M gap (2.4% of supply) comes from growth in that wallet's balance (not verified on-chain)."
             },
             "sources": [
               {

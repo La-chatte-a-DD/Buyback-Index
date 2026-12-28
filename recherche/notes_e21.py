@@ -35,7 +35,7 @@ Règles appliquées (grille E2.1) :
 - sauts communs (décision du 28/12/2026) : aux dates de SAUTS_COMMUNS, la circulation CoinGecko de tokens
   sans lien entre eux saute puis revient (preuve : recherche/sauts_communs.json). Un tel aller-retour est
   déclaré expliqué ("commun": true dans la saisie) si son solde fait moins de SOLDE_COMMUN_MAX % de la
-  circulation d'avant, et seulement dans ce cas ; la règle est la même pour tous : le laisser non expliqué
+  circulation d'avant, et seulement dans ce cas ; la règle est la même pour tous : ne pas le déclarer ainsi
   arrête le script. Au-delà du seuil, il reste non expliqué ;
 - circulation reconstituée : source api_officielle (API du projet) ou outil (notre lecture on-chain,
   ex. offre totale non créable de PulseX), pas de sauts CoinGecko, et la note doit
@@ -246,19 +246,28 @@ def est_commun(dates, evenements):
     return premiere * seconde < 0 and abs(premiere + seconde) * 100 < SOLDE_COMMUN_MAX * un_jour[dates[0]]["avant"]
 
 
-def verifier_communs(ident, sauts, evenements):
+def verifier_communs(ident, sauts, evenements, debut_mesure):
     """Règle des sauts communs : la même pour tous les projets, dans les deux sens."""
+    dates = [j for s in sauts for j in s["dates"]]
+    if len(dates) != len(set(dates)):
+        raise ErreurNotes(f"{ident} : une même date figure dans deux sauts")
+    paires = [[debut, fin] for debut, fins in SAUTS_COMMUNS.items() for fin in fins]
+    declares = []
     for s in sauts:
-        if s.get("commun", False) not in (True, False) or s.get("commun") and not (
+        commun = s.get("commun", False)
+        if commun not in (True, False) or commun and not (
                 s["explique"] and "variation" not in s and est_commun(s["dates"], evenements)):
             raise ErreurNotes(f"{ident} : saut {s['dates']} déclaré commun sans respecter la règle (dates de "
                               f"SAUTS_COMMUNS, solde sous {SOLDE_COMMUN_MAX} %, expliqué)")
-    ouverts = {j for s in sauts if not s["explique"] for j in s["dates"]}
-    for debut, fins in SAUTS_COMMUNS.items():
-        for fin in fins:
-            if {debut, fin} <= ouverts and est_commun([debut, fin], evenements):
-                raise ErreurNotes(f"{ident} : aller-retour commun du {debut} au {fin} laissé non expliqué ; "
-                                  "le déclarer avec \"commun\": true")
+        if s["explique"] and not commun and s["dates"] in paires:
+            raise ErreurNotes(f"{ident} : aller-retour commun {s['dates']} expliqué sans \"commun\": true "
+                              "(la règle du solde s'applique)")
+        if commun:
+            declares.append(s["dates"])
+    for paire in paires:
+        if paire[0] > debut_mesure and est_commun(paire, evenements) and paire not in declares:
+            raise ErreurNotes(f"{ident} : aller-retour commun {paire} non déclaré comme tel ; "
+                              "un seul saut avec ces deux dates et \"commun\": true")
 
 
 def regle_transition(debut, fin, taux, sauts):
@@ -452,7 +461,8 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         sauts.append({"dates": dates, "variation": variation(s, c["evenements"], ou),
                       "explique": s["explique"], "texte": texte,
                       "sources": verifier_sources(s.get("sources", []), f"{ou} / sources")})
-    verifier_communs(ident, saisie["sauts"], c["evenements"])
+    if p["circulation_retenue"]["serie"] == "coingecko":
+        verifier_communs(ident, saisie["sauts"], c["evenements"], p["circulation_retenue"]["date_debut"])
     source = saisie["circulation"]["source"]
     retenue = verifier_circulation(ident, p, source, sauts)
     regle = regle_transition(retenue["debut"], retenue["fin"], p["taux_retenu_365j"], sauts)

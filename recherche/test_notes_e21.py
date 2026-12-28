@@ -111,6 +111,21 @@ class TestNotesE21(unittest.TestCase):
         refuse("tornado-cash", declarer("2026-01-23"))  # hors des dates communes
         refuse("convex", declarer("2026-03-31"))  # saut simple
         refuse("usual", lambda sauts: trouver(sauts, "2026-02-10").update(explique=False))
+        texte = {"fr": "x", "en": "x"}
+        # expliqué sans « commun » : ne contourne pas le seuil
+        refuse("tornado-cash", lambda sauts: trouver(sauts, "2026-07-10").update(explique=True, explication=texte))
+        refuse("usual", lambda sauts: trouver(sauts, "2026-01-01").pop("commun"))
+
+        def une_moitie(sauts):
+            separer(sauts)
+            sauts[-1].update(explique=True, explication=texte)
+        refuse("usual", une_moitie)
+
+    def test_date_dans_deux_sauts(self):
+        resultats, retenus, saisie, fiches, reglages = donnees()
+        saisie["projets"]["convex"]["sauts"].append({"dates": ["2026-07-10"], "explique": False})
+        with self.assertRaisesRegex(n.ErreurNotes, "deux sauts"):
+            n.construire(resultats, retenus, saisie, fiches, reglages)
 
     def test_preuve_des_sauts_communs(self):
         """sauts_communs.json suit les dates et le seuil du code, et contient les projets déclarés."""
@@ -125,7 +140,7 @@ class TestNotesE21(unittest.TestCase):
                 if s.get("commun"):
                     declares += 1
                     self.assertIn(gecko[ident], groupes[tuple(s["dates"])], ident)
-        self.assertEqual(declares, 18)
+        self.assertEqual(declares, 20)
         for dates, tokens in groupes.items():
             self.assertTrue(all(t["solde_pct_circulation"] < n.SOLDE_COMMUN_MAX for t in tokens.values()), dates)
 
