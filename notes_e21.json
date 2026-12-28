@@ -5602,20 +5602,17 @@
       "verifie_le": "2026-12-27"
     },
     "tornado-cash": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        70.22617626566638,
-        100
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 100,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 1.0,
         "90j": 1.0,
         "30j": 1.0
       },
-      "facteur_dilution": 0.802442729076083,
+      "facteur_dilution": 1,
       "revenus_usd": {
         "365j": 3406926.0,
         "90j": 1013330.0,
@@ -5640,85 +5637,16 @@
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-18",
-        "debut": 3807785.4828081573,
+        "debut": 4877199.524086051,
         "debut_choisi": null,
         "date_fin": "2026-12-15",
         "fin": 4745242.675688977,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : trois allers-retours vers 9 999 997 TORN, soit toute l'offre existante (lue on-chain), et une baisse de 0,66 M le 01/01/2026. L'aller-retour de juin est un saut commun de CoinGecko ; nous n'avons pas trouvé de source qui explique les autres.",
-          "en": "Circulating supply from CoinGecko: three round trips to 9,999,997 TORN, which is the whole existing supply (read on-chain), and a 0.66M drop on 1 Jan 2026. The June round trip is a shared CoinGecko jump; we found no source that explains the others."
+          "fr": "Règle actuelle de CoinGecko, lue on-chain : offre totale − TORN du contrat de gouvernance − TORN du contrat de récompenses des stakers, soit 4,88 M le 18/12/2025 et 4,75 M le 15/12/2026. Elle redonne le chiffre de CoinGecko à 6 jours contrôlés du 13/08 au 15/12/2026 (écart de moins de 0,1 %). Avant le 13/08/2026, CoinGecko a affiché tantôt l'offre totale, tantôt une circulation plus basse (3,1 à 3,8 M) : nous l'attribuons à des changements dans sa liste d'adresses retirées, qu'il n'a pas confirmés. Si le contrat de gouvernance verse un jour ses TORN, la circulation augmentera et la note baissera.",
+          "en": "CoinGecko's current rule, read on-chain: total supply − TORN in the governance contract − TORN in the stakers' reward contract, i.e. 4.88M on 18 Dec 2025 and 4.75M on 15 Dec 2026. It gives CoinGecko's figure on 6 days checked from 13 Aug to 15 Dec 2026 (gap below 0.1%). Before 13 Aug 2026, CoinGecko showed sometimes the total supply, sometimes a lower circulating supply (3.1 to 3.8M): we attribute this to changes in its list of removed addresses, which it has not confirmed. If the governance contract pays out its TORN one day, circulating supply will rise and the score will fall."
         },
-        "sauts": [
-          {
-            "dates": [
-              "2026-01-01"
-            ],
-            "variation": -661383.4077893021,
-            "explique": false,
-            "texte": null,
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-01-23",
-              "2026-03-13"
-            ],
-            "variation": -15547.933804484084,
-            "explique": false,
-            "texte": {
-              "fr": "Aller-retour vers l'offre totale.",
-              "en": "Round trip to the total supply."
-            },
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-06-27",
-              "2026-06-30"
-            ],
-            "variation": -5662.910464387387,
-            "explique": true,
-            "texte": {
-              "fr": "Saut commun de CoinGecko : montée vers l'offre totale, puis retour trois jours après. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
-              "en": "Shared CoinGecko jump: rise to the total supply, then back three days later. Other tokens unrelated to this project jump and return on the same dates."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
-                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
-                },
-                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
-              },
-              {
-                "label": {
-                  "fr": "CoinGecko : calcul de l'offre en circulation",
-                  "en": "CoinGecko: how circulating supply is calculated"
-                },
-                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
-              }
-            ]
-          },
-          {
-            "dates": [
-              "2026-07-10",
-              "2026-08-13"
-            ],
-            "variation": 1683644.7559973598,
-            "explique": false,
-            "texte": {
-              "fr": "Aller-retour vers l'offre totale ; la circulation revient 1,68 M TORN plus haut qu'avant.",
-              "en": "Round trip to the total supply; circulating supply comes back 1.68M TORN higher than before."
-            },
-            "sources": []
-          }
-        ],
-        "regle_transition": {
-          "fin_sans_hausses": 3061597.9196916176,
-          "fin_sans_baisses": 5422174.0172827635,
-          "score_sans_hausses": 100,
-          "score_sans_baisses": 70.22617626566638
-        }
+        "sauts": [],
+        "regle_transition": null
       },
       "sources": [
         {
@@ -5741,9 +5669,16 @@
             "en": "Tornado Cash docs (GitBook copy): rewards for locked TORN"
           },
           "url": "https://tornado-cash-2.gitbook.io/docs/general/staking"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_tornado-cash.json"
         }
       ],
-      "verifie_le": "2026-12-27"
+      "verifie_le": "2026-12-28"
     },
     "pharaoh": {
       "statut": "hors_notation",
@@ -6379,20 +6314,17 @@
       "verifie_le": "2026-12-27"
     },
     "yield-basis": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        26.917253966626717,
-        38.425638222934055
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 33.007415661440575,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 0.9703818934251829,
         "90j": 0.8500043682746771,
         "30j": 0.8500059435685186
       },
-      "facteur_dilution": 0.2773882545521966,
+      "facteur_dilution": 0.3401487175830684,
       "revenus_usd": {
         "365j": 3025818.0,
         "90j": 549416.0,
@@ -6417,81 +6349,16 @@
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-18",
-        "debut": 87907139.54315682,
+        "debut": 107821150.42873347,
         "debut_choisi": null,
         "date_fin": "2026-12-15",
-        "fin": 316910100.195375,
+        "fin": 316982381.10335445,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 87,9 M → 316,9 M YB. Elle reste à 87,91 M jusqu'au 03/05/2026, puis gagne 94,9 M en un jour. Des déblocages officiels ont bien lieu (équipe, investisseurs, réserve de l'écosystème), mais aucun ne correspond à cette date ni à ce montant. Les deux baisses sont des blocages en veYB, lus on-chain.",
-          "en": "Circulating supply from CoinGecko: 87.9M → 316.9M YB. It stays at 87.91M until 3 May 2026, then gains 94.9M in one day. Official unlocks do take place (team, investors, ecosystem reserve), but none matches this date or this amount. The two drops are veYB locks, read on-chain."
+          "fr": "Règle actuelle de CoinGecko, retrouvée et lue on-chain : offre totale − YB bloqués en veYB − YB de la réserve de développement − YB pas encore débloqués dans cinq contrats de déblocage, soit 107,8 M le 18/12/2025 et 317,0 M le 15/12/2026. Elle redonne le chiffre de CoinGecko à moins de 0,1 % près à 5 jours contrôlés depuis le 15/10/2026 ; l'écart était de 1,2 % le 04/05/2026. CoinGecko est resté figé à 87,9 M jusqu'au 03/05/2026, puis a rattrapé la circulation réelle en un jour. Le chiffre de départ vient donc de notre seule lecture : s'il était trop haut de 1 %, la note baisserait d'environ 0,3 point.",
+          "en": "CoinGecko's current rule, worked out and read on-chain: total supply − YB locked as veYB − YB in the development reserve − YB not yet unlocked in five vesting contracts, i.e. 107.8M on 18 Dec 2025 and 317.0M on 15 Dec 2026. It gives CoinGecko's figure to within 0.1% on 5 days checked since 15 Oct 2026; the gap was 1.2% on 4 May 2026. CoinGecko stayed frozen at 87.9M until 3 May 2026, then caught up with the actual circulating supply in one day. The starting figure therefore comes from our reading alone: if it were 1% too high, the score would fall by about 0.3 points."
         },
-        "sauts": [
-          {
-            "dates": [
-              "2026-05-04"
-            ],
-            "variation": 94913796.52808154,
-            "explique": false,
-            "texte": {
-              "fr": "CoinGecko rattrape sans doute en une fois des déblocages déjà commencés, mais nous n'avons pas pu retrouver le montant.",
-              "en": "CoinGecko is probably catching up at once on unlocks that had already started, but we could not reproduce the amount."
-            },
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-08-22"
-            ],
-            "variation": -10124650.02684787,
-            "explique": true,
-            "texte": {
-              "fr": "Blocage : le 21/08/2026 à 14 h 53 UTC, 10 922 738 YB ont été bloqués en veYB par un seul portefeuille multisignature. La baisse de CoinGecko (10 124 650) correspond à ce montant, moins la hausse habituelle d'un jour (environ 0,8 M).",
-              "en": "Lock: on 21 Aug 2026 at 14:53 UTC, 10,922,738 YB were locked as veYB by a single multi-signature wallet. CoinGecko's drop (10,124,650) matches this amount, minus the usual one-day rise (about 0.8M)."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "Blockscout : blocage de 10 922 738 YB",
-                  "en": "Blockscout: lock of 10,922,738 YB"
-                },
-                "url": "https://eth.blockscout.com/tx/0x48eadd599ec433eec11d4d2f23ca7eb7b4df041fc7a45a2686104fd1c18da3dd"
-              }
-            ]
-          },
-          {
-            "dates": [
-              "2026-09-14"
-            ],
-            "variation": -21102969.158524394,
-            "explique": true,
-            "texte": {
-              "fr": "Blocage : le 13/09/2026 vers 16 h 30 UTC, 22 001 338 YB venant de deux contrats de déblocage progressif ont été bloqués en veYB (20 001 338 puis 2 000 000). La baisse de CoinGecko (21 102 969) correspond à ce montant, moins la hausse habituelle d'un jour (environ 0,9 M).",
-              "en": "Lock: on 13 Sep 2026 around 16:30 UTC, 22,001,338 YB from two vesting contracts were locked as veYB (20,001,338 and 2,000,000). CoinGecko's drop (21,102,969) matches this amount, minus the usual one-day rise (about 0.9M)."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "Blockscout : blocage de 20 001 338 YB",
-                  "en": "Blockscout: lock of 20,001,338 YB"
-                },
-                "url": "https://eth.blockscout.com/tx/0xc475ad4acabe195bcd22d0277a4dd9cdfc0cfd9c25fe270ecac9b51009fdf1a2"
-              },
-              {
-                "label": {
-                  "fr": "Blockscout : blocage de 2 000 000 YB",
-                  "en": "Blockscout: lock of 2,000,000 YB"
-                },
-                "url": "https://eth.blockscout.com/tx/0xdf638e54b900323612204fe6ae7fea95f994f43bb4614603a16abcc65748b0a7"
-              }
-            ]
-          }
-        ],
-        "regle_transition": {
-          "fin_sans_hausses": 221996303.6672935,
-          "fin_sans_baisses": 316910100.195375,
-          "score_sans_hausses": 38.425638222934055,
-          "score_sans_baisses": 26.917253966626717
-        }
+        "sauts": [],
+        "regle_transition": null
       },
       "sources": [
         {
@@ -6535,9 +6402,16 @@
             "en": "DefiLlama code: Yield Basis"
           },
           "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/yield-basis/index.ts"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_yield-basis.json"
         }
       ],
-      "verifie_le": "2026-12-27"
+      "verifie_le": "2026-12-28"
     },
     "hydrex": {
       "statut": "en_verification",
