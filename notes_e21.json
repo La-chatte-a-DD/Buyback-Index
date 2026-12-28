@@ -6314,20 +6314,17 @@
       "verifie_le": "2026-12-27"
     },
     "yield-basis": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        26.917253966626717,
-        38.425638222934055
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 26.29750073965812,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 0.9703818934251829,
         "90j": 0.8500043682746771,
         "30j": 0.8500059435685186
       },
-      "facteur_dilution": 0.2773882545521966,
+      "facteur_dilution": 0.2710015604973329,
       "revenus_usd": {
         "365j": 3025818.0,
         "90j": 549416.0,
@@ -6352,81 +6349,16 @@
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-18",
-        "debut": 87907139.54315682,
+        "debut": 85902719.92916936,
         "debut_choisi": null,
         "date_fin": "2026-12-15",
-        "fin": 316910100.195375,
+        "fin": 316982381.10335445,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 87,9 M → 316,9 M YB. Elle reste à 87,91 M jusqu'au 03/05/2026, puis gagne 94,9 M en un jour. Des déblocages officiels ont bien lieu (équipe, investisseurs, réserve de l'écosystème), mais aucun ne correspond à cette date ni à ce montant. Les deux baisses sont des blocages en veYB, lus on-chain.",
-          "en": "Circulating supply from CoinGecko: 87.9M → 316.9M YB. It stays at 87.91M until 3 May 2026, then gains 94.9M in one day. Official unlocks do take place (team, investors, ecosystem reserve), but none matches this date or this amount. The two drops are veYB locks, read on-chain."
+          "fr": "Lue on-chain : offre totale − YB bloqués en veYB − YB pas encore débloqués, soit 85,9 M le 18/12/2025 et 317,0 M le 15/12/2026. Cette règle redonne le chiffre de CoinGecko à 11 jours contrôlés depuis le 04/05/2026 (écart d'au plus 0,03 %). Avant le 17/03/2026, les YB de l'équipe et des investisseurs ne pouvaient pas être transférés, seulement bloqués en veYB : nous retirons donc aussi du chiffre de départ les 17,9 M YB déjà débloqués par le calendrier mais encore intransférables. En les comptant, la note serait de 31,8. CoinGecko ne permet pas de contrôler ce choix : il est resté figé à 87,9 M jusqu'au 03/05/2026, puis est passé à 182,8 M en un jour, sans déblocage de ce montant ce jour-là.",
+          "en": "Read on-chain: total supply − YB locked as veYB − YB not yet unlocked, i.e. 85.9M on 18 Dec 2025 and 317.0M on 15 Dec 2026. This rule gives CoinGecko's figure on 11 days checked since 4 May 2026 (gap of at most 0.03%). Before 17 Mar 2026, the team's and investors' YB could not be transferred, only locked as veYB: we therefore also remove from the starting figure the 17.9M YB already unlocked by the schedule but still non-transferable. Counting them, the score would be 31.8. CoinGecko cannot be used to check this choice: it stayed frozen at 87.9M until 3 May 2026, then went to 182.8M in one day, with no unlock of that amount on that day."
         },
-        "sauts": [
-          {
-            "dates": [
-              "2026-05-04"
-            ],
-            "variation": 94913796.52808154,
-            "explique": false,
-            "texte": {
-              "fr": "CoinGecko rattrape sans doute en une fois des déblocages déjà commencés, mais nous n'avons pas pu retrouver le montant.",
-              "en": "CoinGecko is probably catching up at once on unlocks that had already started, but we could not reproduce the amount."
-            },
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-08-22"
-            ],
-            "variation": -10124650.02684787,
-            "explique": true,
-            "texte": {
-              "fr": "Blocage : le 21/08/2026 à 14 h 53 UTC, 10 922 738 YB ont été bloqués en veYB par un seul portefeuille multisignature. La baisse de CoinGecko (10 124 650) correspond à ce montant, moins la hausse habituelle d'un jour (environ 0,8 M).",
-              "en": "Lock: on 21 Aug 2026 at 14:53 UTC, 10,922,738 YB were locked as veYB by a single multi-signature wallet. CoinGecko's drop (10,124,650) matches this amount, minus the usual one-day rise (about 0.8M)."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "Blockscout : blocage de 10 922 738 YB",
-                  "en": "Blockscout: lock of 10,922,738 YB"
-                },
-                "url": "https://eth.blockscout.com/tx/0x48eadd599ec433eec11d4d2f23ca7eb7b4df041fc7a45a2686104fd1c18da3dd"
-              }
-            ]
-          },
-          {
-            "dates": [
-              "2026-09-14"
-            ],
-            "variation": -21102969.158524394,
-            "explique": true,
-            "texte": {
-              "fr": "Blocage : le 13/09/2026 vers 16 h 30 UTC, 22 001 338 YB venant de deux contrats de déblocage progressif ont été bloqués en veYB (20 001 338 puis 2 000 000). La baisse de CoinGecko (21 102 969) correspond à ce montant, moins la hausse habituelle d'un jour (environ 0,9 M).",
-              "en": "Lock: on 13 Sep 2026 around 16:30 UTC, 22,001,338 YB from two vesting contracts were locked as veYB (20,001,338 and 2,000,000). CoinGecko's drop (21,102,969) matches this amount, minus the usual one-day rise (about 0.9M)."
-            },
-            "sources": [
-              {
-                "label": {
-                  "fr": "Blockscout : blocage de 20 001 338 YB",
-                  "en": "Blockscout: lock of 20,001,338 YB"
-                },
-                "url": "https://eth.blockscout.com/tx/0xc475ad4acabe195bcd22d0277a4dd9cdfc0cfd9c25fe270ecac9b51009fdf1a2"
-              },
-              {
-                "label": {
-                  "fr": "Blockscout : blocage de 2 000 000 YB",
-                  "en": "Blockscout: lock of 2,000,000 YB"
-                },
-                "url": "https://eth.blockscout.com/tx/0xdf638e54b900323612204fe6ae7fea95f994f43bb4614603a16abcc65748b0a7"
-              }
-            ]
-          }
-        ],
-        "regle_transition": {
-          "fin_sans_hausses": 221996303.6672935,
-          "fin_sans_baisses": 316910100.195375,
-          "score_sans_hausses": 38.425638222934055,
-          "score_sans_baisses": 26.917253966626717
-        }
+        "sauts": [],
+        "regle_transition": null
       },
       "sources": [
         {
@@ -6470,9 +6402,16 @@
             "en": "DefiLlama code: Yield Basis"
           },
           "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/yield-basis/index.ts"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_yield-basis.json"
         }
       ],
-      "verifie_le": "2026-12-27"
+      "verifie_le": "2026-12-28"
     },
     "hydrex": {
       "statut": "en_verification",
