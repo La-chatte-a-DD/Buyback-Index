@@ -4,8 +4,8 @@
   "projets": {
     "hyperliquid": {
       "mecanisme": {
-        "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). DefiLlama compte la totalité des revenus du protocole comme reversée. Depuis le 27/08/2026, ces revenus comprennent les intérêts des réserves d'USDC, versés une fois par mois à l'Assistance Fund. Compté : le Holders Revenue de DefiLlama, sauf ces intérêts, comptés seulement quand ils sont versés (45,4 M$ versés sur 55,0 M$).",
-        "en": "Platform fees fund the Assistance Fund, which buys back HYPE. These HYPE stay on a system address with no private key (0xfefe…fefe); in December 2025, validators voted to treat them as burned (85% in favour). DefiLlama counts all of the protocol's revenue as returned. Since 27 Aug 2026, this revenue includes the interest on USDC reserves, paid once a month to the Assistance Fund. Counted: DefiLlama's Holders Revenue, except this interest, counted only once it is paid ($45.4M paid out of $55.0M)."
+        "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). DefiLlama compte la totalité des revenus du protocole comme reversée. Depuis le 27/08/2026, ces revenus comprennent les intérêts des réserves d'USDC, versés une fois par mois à l'Assistance Fund. Compté : le Holders Revenue de DefiLlama, sauf ces intérêts, comptés seulement quand ils sont versés (45,4 M$ versés sur 55,0 M$). Sur 90 ou 30 jours, le taux peut dépasser 100 %, car un versement couvre le mois précédent.",
+        "en": "Platform fees fund the Assistance Fund, which buys back HYPE. These HYPE stay on a system address with no private key (0xfefe…fefe); in December 2025, validators voted to treat them as burned (85% in favour). DefiLlama counts all of the protocol's revenue as returned. Since 27 Aug 2026, this revenue includes the interest on USDC reserves, paid once a month to the Assistance Fund. Counted: DefiLlama's Holders Revenue, except this interest, counted only once it is paid ($45.4M paid out of $55.0M). Over 90 or 30 days, the rate can exceed 100%, because a payment covers the previous month."
       },
       "circulation": {
         "source": "api_officielle",
@@ -16,8 +16,8 @@
       },
       "sauts": [],
       "exclusion": {
-        "fr": "Intérêts des réserves d'USDC comptés par DefiLlama mais pas encore reçus par l'Assistance Fund au 15/12/2026. Ils compteront une fois versés.",
-        "en": "Interest on USDC reserves counted by DefiLlama but not yet received by the Assistance Fund on 15 Dec 2026. It will count once paid."
+        "fr": "9,6 M$ d'intérêts des réserves d'USDC comptés par DefiLlama et non reçus par l'Assistance Fund au 15/12/2026 : 6,8 M$ produits en décembre et 2,8 M$ d'écart sur les mois précédents. Ce qui sera versé comptera.",
+        "en": "$9.6M of interest on USDC reserves counted by DefiLlama and not received by the Assistance Fund as of 15 Dec 2026: $6.8M accrued in December and a $2.8M gap on earlier months. Whatever is paid later will count."
       },
       "sources": [
         {"label": {"fr": "Notre lecture de l'API officielle : intérêts USDC versés à l'Assistance Fund", "en": "Our reading of the official API: USDC interest paid to the Assistance Fund"}, "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_hyperliquid.json"},

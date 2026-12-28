@@ -4,6 +4,8 @@ Depuis le 27/08/2026, DefiLlama ajoute aux revenus d'Hyperliquid les intérêts 
 d'USDC (libellé « AQAv2 - USDC Yields »), comptés le jour où ils sont produits. Ils n'arrivent à
 l'Assistance Fund, qui rachète des HYPE, qu'une fois par mois : l'API officielle montre un envoi d'USDC
 depuis l'adresse système 0x5000…0000 le 04/10, le 03/11 et le 03/12/2026.
+Sur les 9,64 M$ d'écart, 6,85 M$ ont été produits du 01 au 15/12 ; les 2,79 M$ restants portent sur les mois déjà versés
+(DefiLlama compte un peu plus que ce qui arrive), sans explication trouvée.
 Règle déjà appliquée à THORSwap : ce qui n'est pas encore versé ne compte pas, et comptera une fois versé.
 
 Montant retenu sur une période = Holders Revenue de DefiLlama (données enregistrées par pilote_v3.py)
