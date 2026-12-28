@@ -1026,8 +1026,8 @@
    "symbole": "ORE",
    "secteur": "Minage",
    "sources_revenus": {
-    "fr": "10 % du SOL misé par les mineurs sur les cases perdantes",
-    "en": "10% of the SOL wagered by miners on losing squares"
+    "fr": "10 % du SOL misé par les mineurs sur les cases perdantes, et 1 % de frais d'administration sur tout le SOL engagé",
+    "en": "10% of the SOL wagered by miners on losing squares, plus a 1% admin fee on all SOL deployed"
    },
    "resume": {
     "fr": "ORE rachète de l'ORE avec une part du SOL misé par les mineurs ; ces revenus sont circulaires, car les mineurs paient surtout pour obtenir de l'ORE.",
@@ -1650,8 +1650,8 @@
     "en": "Swap fees (AMM v2, v3, Infinity, StableSwap), prediction markets, lottery"
    },
    "resume": {
-    "fr": "Une partie des frais de chaque produit rachète et brûle du CAKE chaque semaine ; depuis 2025, les burns dépassent les nouvelles émissions.",
-    "en": "Part of the fees from each product buys back and burns CAKE every week; since 2025, burns have exceeded new emissions."
+    "fr": "Une partie des frais d'échange rachète et brûle du CAKE chaque semaine ; depuis 2025, les burns dépassent les nouvelles émissions.",
+    "en": "Part of the swap fees buys back and burns CAKE every week; since 2025, burns have exceeded new emissions."
    },
    "score": 74,
    "score_detail": [
@@ -1745,8 +1745,8 @@
    "alertes": [],
    "programme": [
     {
-     "fr": "Vote de juin 2026 : les frais des produits annexes (hors AMM v2, v3 et Infinity) vont à la trésorerie au lieu du burn",
-     "en": "June 2026 vote: fees from side products (outside AMM v2, v3 and Infinity) go to the treasury instead of the burn"
+     "fr": "Vote de juin 2026 : les frais des produits annexes (hors AMM v2, v3 et Infinity) peuvent aller à la trésorerie au lieu du burn ; constaté pour les prédictions depuis le 15/06/2026",
+     "en": "June 2026 vote: fees from side products (outside AMM v2, v3 and Infinity) can go to the treasury instead of the burn; observed for prediction since 15 Jun 2026"
     },
     {
      "fr": "Tokenomics 3.0 (avril 2025) : fin de veCAKE, baisse des émissions, rachat et burn hebdomadaire",

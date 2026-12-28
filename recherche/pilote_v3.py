@@ -1278,6 +1278,10 @@ def main(arguments):
         except ValueError as erreur:
             print(f"Lecture incomplète : résultats précédents gardés. {erreur}")
             return 1
+        for i in voulus:  # montant déjà corrigé par DefiLlama = retiré deux fois
+            if any(e["dans_holders_revenue"] for e in retenus.get(i, {}).get("exclusions", [])):
+                print(f"ATTENTION {i} : des exclusions sont retirées du Holders Revenue ; vérifier que DefiLlama ne les a "
+                      "pas déjà retirées de ses chiffres révisés (pilote_v3_retenu.json)")
         ancien["projets"].update(donnees)
         ancien["anomalies"] = [a for a in ancien["anomalies"] if not any(
             a.startswith(f"{i} — montants DefiLlama relus") for i in voulus)] + [
