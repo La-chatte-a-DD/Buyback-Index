@@ -10,11 +10,11 @@ Circulation retenue (circulation_hyperliquid.json, 2025-12-18) — 300 998 267.7
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hyperliquid | 365 | 917 681 869.7 | 724 818 571.0 | 724 818 571.0 | 79.0% | 100.0% | 724 818 571.0 | 100.0% |
-| hyperliquid | 90 | 325 358 699.0 | 254 649 856.0 | 254 649 856.0 | 78.3% | 100.0% | 254 649 856.0 | 100.0% |
-| hyperliquid | 30 (actuel) | 121 959 806.0 | 92 637 276.0 | 92 637 276.0 | 76.0% | 100.0% | 92 637 276.0 | 100.0% |
+| hyperliquid | 365 | 917 681 869.7 | 724 818 571.0 | 724 818 571.0 | 79.0% | 100.0% | 715 183 183.7 | 98.7% |
+| hyperliquid | 90 | 325 358 699.0 | 254 649 856.0 | 254 649 856.0 | 78.3% | 100.0% | 255 068 796.7 | 100.2% |
+| hyperliquid | 30 (actuel) | 121 959 806.0 | 92 637 276.0 | 92 637 276.0 | 76.0% | 100.0% | 93 707 604.8 | 101.2% |
 
-Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
 
 ## Uniswap
 
