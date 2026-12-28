@@ -1,0 +1,732 @@
+{
+ "a_propos": "Produit par recherche/sauts_communs.py : tokens dont la circulation CoinGecko varie d'au moins 1 % puis revient, aux mêmes dates, avec un solde inférieur à 3 % de la circulation d'avant.",
+ "url": "https://api.coingecko.com/api/v3/coins/<identifiant>/market_chart?vs_currency=usd&days=365&interval=daily",
+ "releve_le": "2026-12-27",
+ "tokens_etudies": [
+  "1inch",
+  "aave",
+  "aero",
+  "aethir",
+  "apecoin",
+  "apex-token-2",
+  "aquarius",
+  "arbitrum",
+  "aster-2",
+  "avantis",
+  "balancer",
+  "bankercoin-2",
+  "beefy-finance",
+  "blackhole",
+  "bonk",
+  "celestia",
+  "chainflip",
+  "chainlink",
+  "collector-crypt",
+  "compound-governance-token",
+  "convex-finance",
+  "curve-dao-token",
+  "debridge",
+  "derive",
+  "dydx-chain",
+  "edgex",
+  "ekubo-protocol",
+  "ethena",
+  "extended-2",
+  "fables",
+  "frax-share",
+  "geodnet",
+  "gmx",
+  "gnosis",
+  "godl-2",
+  "grvt",
+  "hydrex",
+  "hyperliquid",
+  "immutable-x",
+  "injective-protocol",
+  "jupiter-exchange-solana",
+  "kinetiq",
+  "kittenswap",
+  "layerzero",
+  "lido-dao",
+  "lighter",
+  "livepeer",
+  "maker",
+  "metaplex",
+  "meteora",
+  "metronome",
+  "minswap",
+  "near",
+  "nest-2",
+  "nxm",
+  "o1-exchange",
+  "ondo-finance",
+  "optimism",
+  "orca",
+  "ore",
+  "origin-protocol",
+  "overtime",
+  "pancakeswap-token",
+  "pendle",
+  "pharaoh-2",
+  "pons",
+  "pulsex",
+  "pump-fun",
+  "pyth-network",
+  "quickswap",
+  "railgun",
+  "ramses",
+  "raydium",
+  "render-token",
+  "reserve-rights-token",
+  "resupply",
+  "rocket-pool",
+  "sat-rush",
+  "shadow-2",
+  "sky",
+  "spark-2",
+  "ssv-network",
+  "stake-dao",
+  "stake-link",
+  "starknet",
+  "stonk-3",
+  "strike-2",
+  "sun-token",
+  "sushi",
+  "syrup",
+  "the-graph",
+  "thena",
+  "thor-wallet",
+  "thorchain",
+  "thorswap",
+  "topaz",
+  "tornado-cash",
+  "tree-capital",
+  "uniswap",
+  "up-2",
+  "usual",
+  "venice-token",
+  "venus",
+  "vvs-finance",
+  "world-liberty-financial",
+  "worldcoin-wld",
+  "yearn-finance",
+  "yield-basis"
+ ],
+ "tokens_qui_bougent_de_plus_de_3_pct": {
+  "moyenne_par_jour": 1.81,
+  "par_date": {
+   "2026-01-01": 12,
+   "2026-05-26": 7,
+   "2026-02-10": 19,
+   "2026-02-11": 9,
+   "2026-02-12": 8,
+   "2026-03-12": 19,
+   "2026-03-13": 26,
+   "2026-04-22": 6,
+   "2026-04-23": 6,
+   "2026-06-27": 12,
+   "2026-06-28": 4,
+   "2026-06-30": 10,
+   "2026-07-10": 16,
+   "2026-08-13": 7
+  }
+ },
+ "groupes": [
+  {
+   "dates": [
+    "2026-01-01",
+    "2026-05-26"
+   ],
+   "tokens": {
+    "aster-2": {
+     "avant": 2373938207,
+     "premiere_variation": -197198535,
+     "seconde_variation": 198300000,
+     "solde": 1101465,
+     "solde_pct_circulation": 0.05
+    },
+    "bonk": {
+     "avant": 88025778548267,
+     "premiere_variation": -6375637985385,
+     "seconde_variation": 6345076063567,
+     "solde": -30561921818,
+     "solde_pct_circulation": 0.03
+    },
+    "convex-finance": {
+     "avant": 90626154,
+     "premiere_variation": -9498819,
+     "seconde_variation": 9524568,
+     "solde": 25749,
+     "solde_pct_circulation": 0.03
+    },
+    "hydrex": {
+     "avant": 29504915,
+     "premiere_variation": -321671,
+     "seconde_variation": 129302,
+     "solde": -192369,
+     "solde_pct_circulation": 0.65
+    },
+    "immutable-x": {
+     "avant": 826979922,
+     "premiere_variation": -17222645,
+     "seconde_variation": 16559830,
+     "solde": -662815,
+     "solde_pct_circulation": 0.08
+    },
+    "injective-protocol": {
+     "avant": 100005430,
+     "premiere_variation": -2278210,
+     "seconde_variation": 2272780,
+     "solde": -5430,
+     "solde_pct_circulation": 0.01
+    },
+    "ssv-network": {
+     "avant": 14690763,
+     "premiere_variation": -3263597,
+     "seconde_variation": 3272007,
+     "solde": 8410,
+     "solde_pct_circulation": 0.06
+    },
+    "usual": {
+     "avant": 1558995874,
+     "premiere_variation": -97083442,
+     "seconde_variation": 134628997,
+     "solde": 37545555,
+     "solde_pct_circulation": 2.41
+    }
+   }
+  },
+  {
+   "dates": [
+    "2026-02-10",
+    "2026-02-11"
+   ],
+   "tokens": {
+    "aave": {
+     "avant": 15189982,
+     "premiere_variation": 673495,
+     "seconde_variation": -673193,
+     "solde": 302,
+     "solde_pct_circulation": 0.0
+    },
+    "aster-2": {
+     "avant": 2256647756,
+     "premiere_variation": 198299999,
+     "seconde_variation": -198300000,
+     "solde": -1,
+     "solde_pct_circulation": 0.0
+    },
+    "bonk": {
+     "avant": 81650079753364,
+     "premiere_variation": 6345076873870,
+     "seconde_variation": -6345077350682,
+     "solde": -476812,
+     "solde_pct_circulation": 0.0
+    },
+    "compound-governance-token": {
+     "avant": 9682229,
+     "premiere_variation": 317771,
+     "seconde_variation": -317771,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "convex-finance": {
+     "avant": 82521774,
+     "premiere_variation": 17192822,
+     "seconde_variation": -17192476,
+     "solde": 346,
+     "solde_pct_circulation": 0.0
+    },
+    "immutable-x": {
+     "avant": 821355326,
+     "premiere_variation": 27587301,
+     "seconde_variation": -22587301,
+     "solde": 5000000,
+     "solde_pct_circulation": 0.61
+    },
+    "injective-protocol": {
+     "avant": 97727220,
+     "premiere_variation": 2272780,
+     "seconde_variation": -2272780,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "orca": {
+     "avant": 60157172,
+     "premiere_variation": 14842423,
+     "seconde_variation": -14842423,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "ramses": {
+     "avant": 69785212,
+     "premiere_variation": -1138705,
+     "seconde_variation": 1308051,
+     "solde": 169346,
+     "solde_pct_circulation": 0.24
+    },
+    "render-token": {
+     "avant": 518714713,
+     "premiere_variation": 14760173,
+     "seconde_variation": -14760173,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "ssv-network": {
+     "avant": 11427167,
+     "premiere_variation": 3272007,
+     "seconde_variation": -3272007,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "usual": {
+     "avant": 1503730409,
+     "premiere_variation": 134684237,
+     "seconde_variation": -133946498,
+     "solde": 737739,
+     "solde_pct_circulation": 0.05
+    },
+    "venus": {
+     "avant": 16759042,
+     "premiere_variation": 12986066,
+     "seconde_variation": -12985909,
+     "solde": 157,
+     "solde_pct_circulation": 0.0
+    },
+    "yearn-finance": {
+     "avant": 35072,
+     "premiere_variation": 1594,
+     "seconde_variation": -1094,
+     "solde": 500,
+     "solde_pct_circulation": 1.43
+    }
+   }
+  },
+  {
+   "dates": [
+    "2026-02-10",
+    "2026-02-12"
+   ],
+   "tokens": {
+    "balancer": {
+     "avant": 66989036,
+     "premiere_variation": 4545123,
+     "seconde_variation": -4595855,
+     "solde": -50732,
+     "solde_pct_circulation": 0.08
+    },
+    "meteora": {
+     "avant": 499402310,
+     "premiere_variation": 498333333,
+     "seconde_variation": -498333323,
+     "solde": 10,
+     "solde_pct_circulation": 0.0
+    },
+    "metronome": {
+     "avant": 8778586,
+     "premiere_variation": 5599330,
+     "seconde_variation": -5599330,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "shadow-2": {
+     "avant": 779972,
+     "premiere_variation": 3490853,
+     "seconde_variation": -3508586,
+     "solde": -17734,
+     "solde_pct_circulation": 2.27
+    },
+    "stake-dao": {
+     "avant": 67307553,
+     "premiere_variation": 1752445,
+     "seconde_variation": -1785609,
+     "solde": -33163,
+     "solde_pct_circulation": 0.05
+    },
+    "strike-2": {
+     "avant": 18000000,
+     "premiere_variation": 7000000,
+     "seconde_variation": -7000000,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "world-liberty-financial": {
+     "avant": 29349594894,
+     "premiere_variation": -2105792356,
+     "seconde_variation": 2105652933,
+     "solde": -139423,
+     "solde_pct_circulation": 0.0
+    }
+   }
+  },
+  {
+   "dates": [
+    "2026-03-12",
+    "2026-03-13"
+   ],
+   "tokens": {
+    "aave": {
+     "avant": 15182735,
+     "premiere_variation": 625699,
+     "seconde_variation": -625473,
+     "solde": 226,
+     "solde_pct_circulation": 0.0
+    },
+    "aster-2": {
+     "avant": 2257559719,
+     "premiere_variation": 198300000,
+     "seconde_variation": -198300000,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "balancer": {
+     "avant": 67311583,
+     "premiere_variation": 4547922,
+     "seconde_variation": -4502798,
+     "solde": 45124,
+     "solde_pct_circulation": 0.07
+    },
+    "blackhole": {
+     "avant": 205674338,
+     "premiere_variation": -6184088,
+     "seconde_variation": 9204115,
+     "solde": 3020027,
+     "solde_pct_circulation": 1.47
+    },
+    "bonk": {
+     "avant": 81649681744203,
+     "premiere_variation": 6345076982121,
+     "seconde_variation": -6345077108026,
+     "solde": -125905,
+     "solde_pct_circulation": 0.0
+    },
+    "compound-governance-token": {
+     "avant": 9682229,
+     "premiere_variation": 317771,
+     "seconde_variation": -317771,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "convex-finance": {
+     "avant": 82726656,
+     "premiere_variation": 17142904,
+     "seconde_variation": -17042495,
+     "solde": 100409,
+     "solde_pct_circulation": 0.12
+    },
+    "immutable-x": {
+     "avant": 836912219,
+     "premiere_variation": 27587301,
+     "seconde_variation": -27587301,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "injective-protocol": {
+     "avant": 97727220,
+     "premiere_variation": 2272780,
+     "seconde_variation": -2272780,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "kittenswap": {
+     "avant": 408429982,
+     "premiere_variation": 1174603398,
+     "seconde_variation": -1164388557,
+     "solde": 10214841,
+     "solde_pct_circulation": 2.5
+    },
+    "meteora": {
+     "avant": 506624509,
+     "premiere_variation": 491111108,
+     "seconde_variation": -491111111,
+     "solde": -3,
+     "solde_pct_circulation": 0.0
+    },
+    "metronome": {
+     "avant": 8778586,
+     "premiere_variation": 5599330,
+     "seconde_variation": -5599330,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "orca": {
+     "avant": 60157143,
+     "premiere_variation": 14842423,
+     "seconde_variation": -14842423,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "render-token": {
+     "avant": 518743261,
+     "premiere_variation": 14760173,
+     "seconde_variation": -14760173,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "shadow-2": {
+     "avant": 844525,
+     "premiere_variation": 3488151,
+     "seconde_variation": -3478248,
+     "solde": 9903,
+     "solde_pct_circulation": 1.17
+    },
+    "spark-2": {
+     "avant": 66625857,
+     "premiere_variation": 2399754970,
+     "seconde_variation": -2399747691,
+     "solde": 7279,
+     "solde_pct_circulation": 0.01
+    },
+    "ssv-network": {
+     "avant": 11427167,
+     "premiere_variation": 3272007,
+     "seconde_variation": -3272007,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "strike-2": {
+     "avant": 18000000,
+     "premiere_variation": 7000000,
+     "seconde_variation": -7000000,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "tree-capital": {
+     "avant": 52707483,
+     "premiere_variation": 62123024,
+     "seconde_variation": -62169796,
+     "solde": -46772,
+     "solde_pct_circulation": 0.09
+    },
+    "usual": {
+     "avant": 1549566942,
+     "premiere_variation": 134872902,
+     "seconde_variation": -133882758,
+     "solde": 990144,
+     "solde_pct_circulation": 0.06
+    },
+    "venus": {
+     "avant": 16761253,
+     "premiere_variation": 12983855,
+     "seconde_variation": -12983689,
+     "solde": 165,
+     "solde_pct_circulation": 0.0
+    },
+    "yearn-finance": {
+     "avant": 35743,
+     "premiere_variation": 923,
+     "seconde_variation": -923,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    }
+   }
+  },
+  {
+   "dates": [
+    "2026-04-22",
+    "2026-04-23"
+   ],
+   "tokens": {
+    "aster-2": {
+     "avant": 2260259719,
+     "premiere_variation": 198300000,
+     "seconde_variation": -198300000,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "bonk": {
+     "avant": 81649662427995,
+     "premiere_variation": 6345076908356,
+     "seconde_variation": -6345077357433,
+     "solde": -449077,
+     "solde_pct_circulation": 0.0
+    },
+    "convex-finance": {
+     "avant": 80514746,
+     "premiere_variation": 9524099,
+     "seconde_variation": -9598908,
+     "solde": -74809,
+     "solde_pct_circulation": 0.09
+    },
+    "immutable-x": {
+     "avant": 829884749,
+     "premiere_variation": 16559830,
+     "seconde_variation": -16559830,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "injective-protocol": {
+     "avant": 97727220,
+     "premiere_variation": 2272780,
+     "seconde_variation": -2272780,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "ssv-network": {
+     "avant": 11427167,
+     "premiere_variation": 3272007,
+     "seconde_variation": -3272007,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "usual": {
+     "avant": 1600483128,
+     "premiere_variation": 134668444,
+     "seconde_variation": -130997975,
+     "solde": 3670469,
+     "solde_pct_circulation": 0.23
+    }
+   }
+  },
+  {
+   "dates": [
+    "2026-06-27",
+    "2026-06-28"
+   ],
+   "tokens": {
+    "geodnet": {
+     "avant": 450463903,
+     "premiere_variation": 513987665,
+     "seconde_variation": -512057665,
+     "solde": 1930000,
+     "solde_pct_circulation": 0.43
+    },
+    "tree-capital": {
+     "avant": 51442921,
+     "premiere_variation": 62123024,
+     "seconde_variation": -62129519,
+     "solde": -6495,
+     "solde_pct_circulation": 0.01
+    }
+   }
+  },
+  {
+   "dates": [
+    "2026-06-27",
+    "2026-06-30"
+   ],
+   "tokens": {
+    "aave": {
+     "avant": 14887097,
+     "premiere_variation": 1112903,
+     "seconde_variation": -1112241,
+     "solde": 662,
+     "solde_pct_circulation": 0.0
+    },
+    "balancer": {
+     "avant": 67830766,
+     "premiere_variation": 4540862,
+     "seconde_variation": -4540721,
+     "solde": 141,
+     "solde_pct_circulation": 0.0
+    },
+    "collector-crypt": {
+     "avant": 356337393,
+     "premiere_variation": 1643368259,
+     "seconde_variation": -1645809051,
+     "solde": -2440792,
+     "solde_pct_circulation": 0.68
+    },
+    "compound-governance-token": {
+     "avant": 9696071,
+     "premiere_variation": 303929,
+     "seconde_variation": -303929,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "convex-finance": {
+     "avant": 91374449,
+     "premiere_variation": 8601526,
+     "seconde_variation": -8478475,
+     "solde": 123052,
+     "solde_pct_circulation": 0.13
+    },
+    "immutable-x": {
+     "avant": 860444578,
+     "premiere_variation": 1139555422,
+     "seconde_variation": -1139555422,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "sushi": {
+     "avant": 242940882,
+     "premiere_variation": 48573872,
+     "seconde_variation": -48573872,
+     "solde": 0,
+     "solde_pct_circulation": 0.0
+    },
+    "syrup": {
+     "avant": 1113337195,
+     "premiere_variation": 131340298,
+     "seconde_variation": -131840298,
+     "solde": -500000,
+     "solde_pct_circulation": 0.04
+    },
+    "tornado-cash": {
+     "avant": 3124547,
+     "premiere_variation": 6875450,
+     "seconde_variation": -6881113,
+     "solde": -5663,
+     "solde_pct_circulation": 0.18
+    },
+    "tree-capital": {
+     "avant": 51442921,
+     "premiere_variation": 62123024,
+     "seconde_variation": -62141194,
+     "solde": -18169,
+     "solde_pct_circulation": 0.04
+    },
+    "usual": {
+     "avant": 1813401832,
+     "premiere_variation": 36388588,
+     "seconde_variation": -35091646,
+     "solde": 1296942,
+     "solde_pct_circulation": 0.07
+    }
+   }
+  },
+  {
+   "dates": [
+    "2026-07-10",
+    "2026-08-13"
+   ],
+   "tokens": {
+    "balancer": {
+     "avant": 67830908,
+     "premiere_variation": 4541137,
+     "seconde_variation": -2578221,
+     "solde": 1962916,
+     "solde_pct_circulation": 2.89
+    },
+    "convex-finance": {
+     "avant": 91497759,
+     "premiere_variation": 8480325,
+     "seconde_variation": -6908611,
+     "solde": 1571714,
+     "solde_pct_circulation": 1.72
+    },
+    "immutable-x": {
+     "avant": 860444578,
+     "premiere_variation": 1139555422,
+     "seconde_variation": -1120527951,
+     "solde": 19027471,
+     "solde_pct_circulation": 2.21
+    },
+    "ramses": {
+     "avant": 43807153,
+     "premiere_variation": 1659680,
+     "seconde_variation": -648685,
+     "solde": 1010995,
+     "solde_pct_circulation": 2.31
+    },
+    "shadow-2": {
+     "avant": 929822,
+     "premiere_variation": 19757,
+     "seconde_variation": -19073,
+     "solde": 684,
+     "solde_pct_circulation": 0.07
+    }
+   }
+  }
+ ]
+}

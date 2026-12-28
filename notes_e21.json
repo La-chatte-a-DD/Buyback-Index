@@ -644,12 +644,27 @@
               "2026-02-11"
             ],
             "variation": 301.8194383904338,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour de CoinGecko (hausse puis baisse de même taille), non expliqué. Sans effet sur la note.",
-              "en": "CoinGecko round trip (rise then fall of the same size), unexplained. No effect on the score."
+              "fr": "Saut commun de CoinGecko : hausse, reprise le lendemain. Sans effet sur la note. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: rise, reversed the next day. No effect on the score. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -657,12 +672,27 @@
               "2026-03-13"
             ],
             "variation": 225.90245755761862,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour de CoinGecko (hausse puis baisse de même taille), non expliqué. Sans effet sur la note.",
-              "en": "CoinGecko round trip (rise then fall of the same size), unexplained. No effect on the score."
+              "fr": "Saut commun de CoinGecko : hausse, reprise le lendemain. Sans effet sur la note. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: rise, reversed the next day. No effect on the score. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -670,12 +700,27 @@
               "2026-06-30"
             ],
             "variation": 662.0062907058746,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour de CoinGecko (hausse puis baisse de même taille), non expliqué. Sans effet sur la note.",
-              "en": "CoinGecko round trip (rise then fall of the same size), unexplained. No effect on the score."
+              "fr": "Saut commun de CoinGecko : montée vers l'offre totale (16 M AAVE), puis retour trois jours après. Sans effet sur la note. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: rise to the total supply (16M AAVE), then back three days later. No effect on the score. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -697,7 +742,7 @@
           }
         ],
         "regle_transition": {
-          "fin_sans_hausses": 14333045.926739153,
+          "fin_sans_hausses": 14334235.654925806,
           "fin_sans_baisses": 16030099.743966628,
           "score_sans_hausses": 0.0,
           "score_sans_baisses": 0.0
@@ -1046,7 +1091,7 @@
       "motif": "sauts",
       "score": null,
       "fourchette": [
-        3.061840225545736,
+        3.0618526829664354,
         3.8527590755862478
       ],
       "motif_detail": null,
@@ -1125,8 +1170,8 @@
         "date_fin": "2026-12-15",
         "fin": 26673099595.000004,
         "note": {
-          "fr": "Circulation tirée de CoinGecko, avec neuf sauts liés à des déblocages et à des corrections de comptage, dont −4 990 M le 02/12/2026 ; aucun n'est expliqué par une source officielle.",
-          "en": "Circulating supply from CoinGecko, with nine jumps linked to unlocks and counting corrections, including −4,990M on 2 Dec 2026; none is explained by an official source."
+          "fr": "Circulation tirée de CoinGecko, avec neuf sauts liés à des déblocages et à des corrections de comptage, dont −4 990 M le 02/12/2026. L'aller-retour de février est un saut commun de CoinGecko ; aucun des autres n'est expliqué par une source officielle.",
+          "en": "Circulating supply from CoinGecko, with nine jumps linked to unlocks and counting corrections, including −4,990M on 2 Dec 2026. The February round trip is a shared CoinGecko jump; none of the others is explained by an official source."
         },
         "sauts": [
           {
@@ -1144,12 +1189,27 @@
               "2026-02-12"
             ],
             "variation": -139423.32469177246,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour de CoinGecko (−2 105,8 M puis +2 105,7 M), non expliqué.",
-              "en": "CoinGecko round trip (−2,105.8M then +2,105.7M), unexplained."
+              "fr": "Saut commun de CoinGecko : −2 105,8 M, puis +2 105,7 M deux jours après. D'autres tokens sans lien avec ce projet sautent et reviennent aux mêmes dates, mais à la hausse d'abord.",
+              "en": "Shared CoinGecko jump: −2,105.8M, then +2,105.7M two days later. Other tokens unrelated to this project jump and return on the same dates, but upwards first."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -1208,9 +1268,9 @@
         ],
         "regle_transition": {
           "fin_sans_hausses": 19564175743.23498,
-          "fin_sans_baisses": 34268223821.62177,
+          "fin_sans_baisses": 34268084398.297077,
           "score_sans_hausses": 3.8527590755862478,
-          "score_sans_baisses": 3.061840225545736
+          "score_sans_baisses": 3.0618526829664354
         }
       },
       "sources": [
@@ -2817,8 +2877,8 @@
         "date_fin": "2026-12-15",
         "fin": 753448398.5069898,
         "note": {
-          "fr": "Série CoinGecko faite de marches de comptage (−122 M le 01/01, +104 M le 10/03, aller-retour de 514 M les 27–28/06, +283 M le 30/10/2026), qu'aucun calendrier officiel publié n'explique ; DefiLlama et CoinGecko donnent des circulations très différentes.",
-          "en": "CoinGecko series made of counting steps (−122M on 1 Jan, +104M on 10 Mar, a 514M round trip on 27–28 Jun, +283M on 30 Oct 2026) that no published official schedule explains; DefiLlama and CoinGecko give very different circulating supplies."
+          "fr": "Série CoinGecko faite de marches de comptage (−122 M le 01/01, +104 M le 10/03, +283 M le 30/10/2026), qu'aucun calendrier officiel publié n'explique, et d'un saut commun de CoinGecko (aller-retour de 514 M les 27–28/06) ; DefiLlama et CoinGecko donnent des circulations très différentes.",
+          "en": "CoinGecko series made of counting steps (−122M on 1 Jan, +104M on 10 Mar, +283M on 30 Oct 2026) that no published official schedule explains, and a shared CoinGecko jump (a 514M round trip on 27–28 Jun); DefiLlama and CoinGecko give very different circulating supplies."
         },
         "sauts": [
           {
@@ -2845,12 +2905,27 @@
               "2026-06-28"
             ],
             "variation": 1930000.0,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour : +514,0 M puis −512,1 M.",
-              "en": "Round trip: +514.0M then −512.1M."
+              "fr": "Saut commun de CoinGecko : +514,0 M vers l'offre totale, puis −512,1 M le lendemain. D'autres tokens sans lien avec ce projet montent le même jour ; la plupart reviennent le 30/06.",
+              "en": "Shared CoinGecko jump: +514.0M to the total supply, then −512.1M the next day. Other tokens unrelated to this project rise on the same day; most return on 30 Jun."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -2863,7 +2938,7 @@
           }
         ],
         "regle_transition": {
-          "fin_sans_hausses": 364903978.80788887,
+          "fin_sans_hausses": 366833978.80788887,
           "fin_sans_baisses": 875511889.3922226,
           "score_sans_hausses": 79.99989982187937,
           "score_sans_baisses": 40.092225407102276
@@ -3723,9 +3798,27 @@
               "2026-03-13"
             ],
             "variation": 7279.427024841309,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : +2 400 M SPK, repris le lendemain. Sans effet sur la note. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +2,400M SPK, reversed the next day. No effect on the score. Other tokens unrelated to this project jump and return on the same dates."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -3901,7 +3994,7 @@
           }
         ],
         "regle_transition": {
-          "fin_sans_hausses": 503030304.1557064,
+          "fin_sans_hausses": 503037583.58273125,
           "fin_sans_baisses": 6101859939.070235,
           "score_sans_hausses": 0.0,
           "score_sans_baisses": 0.0
@@ -4042,7 +4135,7 @@
       "motif": "sauts",
       "score": null,
       "fourchette": [
-        0.12979862561419822,
+        0.13013442979968173,
         0.41354383646910364
       ],
       "motif_detail": null,
@@ -4121,8 +4214,8 @@
         "date_fin": "2026-12-15",
         "fin": 896453567.485446,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 246 M → 896 M CARDS, avec deux allers-retours vers 2 000 M (l'offre totale) et une hausse de 525 M le 27/08/2026, qu'aucun calendrier officiel publié n'explique.",
-          "en": "Circulating supply from CoinGecko: 246M → 896M CARDS, with two round trips to 2,000M (the total supply) and a 525M rise on 27 Aug 2026, which no published official schedule explains."
+          "fr": "Circulation tirée de CoinGecko : 246 M → 896 M CARDS, avec deux allers-retours vers 2 000 M (l'offre totale), dont celui de juin est un saut commun de CoinGecko, et une hausse de 525 M le 27/08/2026, qu'aucun calendrier officiel publié n'explique.",
+          "en": "Circulating supply from CoinGecko: 246M → 896M CARDS, with two round trips to 2,000M (the total supply), the June one being a shared CoinGecko jump, and a 525M rise on 27 Aug 2026, which no published official schedule explains."
         },
         "sauts": [
           {
@@ -4140,9 +4233,27 @@
               "2026-06-30"
             ],
             "variation": -2440792.0584402084,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : montée vers l'offre totale (2 000 M), puis retour trois jours après. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: rise to the total supply (2,000M), then back three days later. Other tokens unrelated to this project jump and return on the same dates."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -4175,9 +4286,9 @@
         ],
         "regle_transition": {
           "fin_sans_hausses": 296883069.57615995,
-          "fin_sans_baisses": 945881845.776795,
+          "fin_sans_baisses": 943441053.7183548,
           "score_sans_hausses": 0.41354383646910364,
-          "score_sans_baisses": 0.12979862561419822
+          "score_sans_baisses": 0.13013442979968173
         }
       },
       "sources": [
@@ -5521,7 +5632,7 @@
       "motif": "sauts",
       "score": null,
       "fourchette": [
-        70.15290867237968,
+        70.22617626566638,
         100
       ],
       "motif_detail": null,
@@ -5560,8 +5671,8 @@
         "date_fin": "2026-12-15",
         "fin": 4745242.675688977,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : trois allers-retours vers 9 999 997 TORN, soit toute l'offre existante (lue on-chain), et une baisse de 0,66 M le 01/01/2026 ; nous n'avons pas trouvé de source officielle qui les explique.",
-          "en": "Circulating supply from CoinGecko: three round trips to 9,999,997 TORN, which is the whole existing supply (read on-chain), and a 0.66M drop on 1 Jan 2026; we found no official source that explains them."
+          "fr": "Circulation tirée de CoinGecko : trois allers-retours vers 9 999 997 TORN, soit toute l'offre existante (lue on-chain), et une baisse de 0,66 M le 01/01/2026. L'aller-retour de juin est un saut commun de CoinGecko ; nous n'avons pas trouvé de source qui explique les autres.",
+          "en": "Circulating supply from CoinGecko: three round trips to 9,999,997 TORN, which is the whole existing supply (read on-chain), and a 0.66M drop on 1 Jan 2026. The June round trip is a shared CoinGecko jump; we found no source that explains the others."
         },
         "sauts": [
           {
@@ -5592,12 +5703,27 @@
               "2026-06-30"
             ],
             "variation": -5662.910464387387,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour vers l'offre totale.",
-              "en": "Round trip to the total supply."
+              "fr": "Saut commun de CoinGecko : montée vers l'offre totale, puis retour trois jours après. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: rise to the total supply, then back three days later. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -5615,9 +5741,9 @@
         ],
         "regle_transition": {
           "fin_sans_hausses": 3061597.9196916176,
-          "fin_sans_baisses": 5427836.927747151,
+          "fin_sans_baisses": 5422174.0172827635,
           "score_sans_hausses": 100,
-          "score_sans_baisses": 70.15290867237968
+          "score_sans_baisses": 70.22617626566638
         }
       },
       "sources": [
@@ -5710,13 +5836,10 @@
       "verifie_le": "2026-12-27"
     },
     "usual": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        12.64182542551158,
-        14.264084351366003
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 13.259257706522787,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 0.16937620841137885,
@@ -5753,18 +5876,37 @@
         "date_fin": "2026-12-15",
         "fin": 1987767674.4954536,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 1 556 M → 1 988 M USUAL. La documentation officielle prévoit environ 1,35 M USUAL émis par jour, mais nous n'avons pas trouvé de source officielle qui explique la baisse du 01/01 ni la hausse du 26/05/2026.",
-          "en": "Circulating supply from CoinGecko: 1,556M → 1,988M USUAL. The official docs plan about 1.35M USUAL issued per day, but we found no official source that explains the drop of 1 Jan or the rise of 26 May 2026."
+          "fr": "Circulation tirée de CoinGecko : 1 556 M → 1 988 M USUAL. La documentation officielle prévoit environ 1,35 M USUAL émis par jour. Les sauts de la série sont des sauts communs de CoinGecko, détaillés ci-dessous.",
+          "en": "Circulating supply from CoinGecko: 1,556M → 1,988M USUAL. The official docs plan about 1.35M USUAL issued per day. The jumps in the series are shared CoinGecko jumps, detailed below."
         },
         "sauts": [
           {
             "dates": [
-              "2026-01-01"
+              "2026-01-01",
+              "2026-05-26"
             ],
-            "variation": -97083442.30947185,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "variation": 37545554.96686673,
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : −97,1 M le 01/01, puis +134,6 M le 26/05. Plusieurs tokens sans lien avec ce projet baissent et remontent à ces deux dates : nous en déduisons que CoinGecko a retiré un portefeuille du compte, puis l'a remis (non confirmé par CoinGecko). Le début et la fin de la mesure suivent donc la même règle. L'écart de 37,5 M (2,4 % de l'offre) est attribué à la hausse du solde de ce portefeuille.",
+              "en": "Shared CoinGecko jump: −97.1M on 1 Jan, then +134.6M on 26 May. Several tokens unrelated to this project fall and rise again on these two dates: we infer that CoinGecko removed a wallet from the count, then put it back (not confirmed by CoinGecko). The start and end of the measurement therefore follow the same rule. The 37.5M gap (2.4% of supply) is attributed to the growth of that wallet's balance."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -5772,12 +5914,27 @@
               "2026-02-11"
             ],
             "variation": 737739.0464019775,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour d'un jour.",
-              "en": "One-day round trip."
+              "fr": "Saut commun de CoinGecko : +134,7 M USUAL, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +134.7M USUAL, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -5785,12 +5942,27 @@
               "2026-03-13"
             ],
             "variation": 990144.1910004616,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour d'un jour.",
-              "en": "One-day round trip."
+              "fr": "Saut commun de CoinGecko : +134,9 M USUAL, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +134.9M USUAL, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -5798,32 +5970,30 @@
               "2026-04-23"
             ],
             "variation": 3670468.868821621,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour d'un jour.",
-              "en": "One-day round trip."
+              "fr": "Saut commun de CoinGecko : +134,7 M USUAL, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +134.7M USUAL, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-05-26"
-            ],
-            "variation": 134628997.27633858,
-            "explique": false,
-            "texte": {
-              "fr": "Même montant que les trois allers-retours précédents (environ 134 M USUAL), mais sans retour en arrière.",
-              "en": "Same amount as the three previous round trips (about 134M USUAL), but without going back."
-            },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           }
         ],
-        "regle_transition": {
-          "fin_sans_hausses": 1847740325.112891,
-          "fin_sans_baisses": 2084851116.8049254,
-          "score_sans_hausses": 14.264084351366003,
-          "score_sans_baisses": 12.64182542551158
-        }
+        "regle_transition": null
       },
       "sources": [
         {
@@ -5947,8 +6117,8 @@
       "motif": "sauts",
       "score": null,
       "fourchette": [
-        66.53744066534878,
-        77.61187038787253
+        73.1741722955178,
+        75.36259610316944
       ],
       "motif_detail": null,
       "taux": {
@@ -5989,18 +6159,37 @@
         "date_fin": "2026-12-15",
         "fin": 93194518.49512771,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 90,5 M → 93,2 M CVX, avec plusieurs allers-retours vers environ 100 M, soit toute l'offre existante. Nous n'avons pas trouvé de source officielle qui explique ces changements.",
-          "en": "Circulating supply from CoinGecko: 90.5M → 93.2M CVX, with several round trips to about 100M, which is the whole existing supply. We found no official source that explains these changes."
+          "fr": "Circulation tirée de CoinGecko : 90,5 M → 93,2 M CVX. La plupart des sauts sont des sauts communs de CoinGecko. Celui du 31/03/2026 (−2,79 M CVX) est propre à Convex : nous n'avons pas trouvé de source qui l'explique.",
+          "en": "Circulating supply from CoinGecko: 90.5M → 93.2M CVX. Most jumps are shared CoinGecko jumps. The one on 31 Mar 2026 (−2.79M CVX) is specific to Convex: we found no source that explains it."
         },
         "sauts": [
           {
             "dates": [
-              "2026-01-01"
+              "2026-01-01",
+              "2026-05-26"
             ],
-            "variation": -9498819.20682028,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "variation": 25749.040473863482,
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : −9,50 M le 01/01, puis +9,52 M le 26/05. Plusieurs tokens sans lien avec ce projet baissent et remontent à ces deux dates : nous en déduisons que CoinGecko a retiré un portefeuille du compte, puis l'a remis (non confirmé par CoinGecko). Le début et la fin de la mesure suivent donc la même règle.",
+              "en": "Shared CoinGecko jump: −9.50M on 1 Jan, then +9.52M on 26 May. Several tokens unrelated to this project fall and rise again on these two dates: we infer that CoinGecko removed a wallet from the count, then put it back (not confirmed by CoinGecko). The start and end of the measurement therefore follow the same rule."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -6008,12 +6197,27 @@
               "2026-02-11"
             ],
             "variation": 345.8707724362612,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour d'un jour vers environ 100 M CVX.",
-              "en": "One-day round trip to about 100M CVX."
+              "fr": "Saut commun de CoinGecko : +17,2 M CVX, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +17.2M CVX, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -6021,12 +6225,27 @@
               "2026-03-13"
             ],
             "variation": 100408.78815741837,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour d'un jour vers environ 100 M CVX.",
-              "en": "One-day round trip to about 100M CVX."
+              "fr": "Saut commun de CoinGecko : +17,1 M CVX, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +17.1M CVX, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -6043,21 +6262,27 @@
               "2026-04-23"
             ],
             "variation": -74809.17178554833,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour d'un jour.",
-              "en": "One-day round trip."
+              "fr": "Saut commun de CoinGecko : +9,5 M CVX, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +9.5M CVX, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
-          },
-          {
-            "dates": [
-              "2026-05-26"
-            ],
-            "variation": 9524568.247294143,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -6065,12 +6290,27 @@
               "2026-06-30"
             ],
             "variation": 123051.5525149256,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour vers l'offre totale.",
-              "en": "Round trip to the total supply."
+              "fr": "Saut commun de CoinGecko : montée vers l'offre totale, puis retour trois jours après. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: rise to the total supply, then back three days later. Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -6078,19 +6318,34 @@
               "2026-08-13"
             ],
             "variation": 1571714.1424193978,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour vers l'offre totale ; la circulation revient 1,57 M CVX plus haut qu'avant.",
-              "en": "Round trip to the total supply; circulating supply comes back 1.57M CVX higher than before."
+              "fr": "Saut commun de CoinGecko : montée vers l'offre totale, puis retour 34 jours après, 1,57 M CVX plus haut (1,7 % de l'offre). D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: rise to the total supply, then back 34 days later, 1.57M CVX higher (1.7% of supply). Other tokens unrelated to this project jump and return on the same dates."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           }
         ],
         "regle_transition": {
-          "fin_sans_hausses": 81874429.89396939,
-          "fin_sans_baisses": 105555320.22492237,
-          "score_sans_hausses": 77.61187038787253,
-          "score_sans_baisses": 66.53744066534878
+          "fin_sans_hausses": 93194518.49512771,
+          "fin_sans_baisses": 95981691.84631655,
+          "score_sans_hausses": 75.36259610316944,
+          "score_sans_baisses": 73.1741722955178
         }
       },
       "sources": [
