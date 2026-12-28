@@ -6113,13 +6113,10 @@
       "verifie_le": "2026-12-27"
     },
     "convex": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        73.1741722955178,
-        75.36259610316944
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 75.36259610316944,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 0.7761187038787253,
@@ -6159,8 +6156,8 @@
         "date_fin": "2026-12-15",
         "fin": 93194518.49512771,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 90,5 M → 93,2 M CVX. La plupart des sauts sont des sauts communs de CoinGecko. Celui du 31/03/2026 (−2,79 M CVX) est propre à Convex : nous n'avons pas trouvé de source qui l'explique.",
-          "en": "Circulating supply from CoinGecko: 90.5M → 93.2M CVX. Most jumps are shared CoinGecko jumps. The one on 31 Mar 2026 (−2.79M CVX) is specific to Convex: we found no source that explains it."
+          "fr": "Circulation tirée de CoinGecko : 90,5 M → 93,2 M CVX. Les sauts de la série sont des sauts communs de CoinGecko, sauf celui du 31/03/2026, dû à un transfert vers la trésorerie.",
+          "en": "Circulating supply from CoinGecko: 90.5M → 93.2M CVX. The jumps in the series are shared CoinGecko jumps, except the one on 31 Mar 2026, caused by a transfer to the treasury."
         },
         "sauts": [
           {
@@ -6252,9 +6249,34 @@
               "2026-03-31"
             ],
             "variation": -2787173.3511888385,
-            "explique": false,
-            "texte": null,
-            "sources": []
+            "explique": true,
+            "texte": {
+              "fr": "Le 30/03/2026 à 9 h 35 UTC, 2 787 290,5 CVX sont passés d'un contrat de distribution de récompenses (CvxDistribution) à la trésorerie de Convex. CoinGecko ne compte pas les portefeuilles de trésorerie dans l'offre en circulation : sa baisse de 2 787 173 CVX correspond à ce transfert, moins environ 117 CVX, soit l'ordre de grandeur de l'émission d'un jour.",
+              "en": "On 30 Mar 2026 at 09:35 UTC, 2,787,290.5 CVX moved from a reward distribution contract (CvxDistribution) to the Convex treasury. CoinGecko does not count treasury wallets in circulating supply: its drop of 2,787,173 CVX matches this transfer, minus about 117 CVX, the order of magnitude of one day of issuance."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Blockscout : transfert de 2 787 290,5 CVX vers la trésorerie",
+                  "en": "Blockscout: transfer of 2,787,290.5 CVX to the treasury"
+                },
+                "url": "https://eth.blockscout.com/tx/0x138aaba52fbeebd2f8ea50ef56e98fadf62d5dbcf17431133649fe8b731d0ee1"
+              },
+              {
+                "label": {
+                  "fr": "Convex : adresses officielles (trésorerie)",
+                  "en": "Convex: official addresses (treasury)"
+                },
+                "url": "https://docs.convexfinance.com/convexfinance/faq/contract-addresses"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
           },
           {
             "dates": [
@@ -6341,12 +6363,7 @@
             ]
           }
         ],
-        "regle_transition": {
-          "fin_sans_hausses": 93194518.49512771,
-          "fin_sans_baisses": 95981691.84631655,
-          "score_sans_hausses": 75.36259610316944,
-          "score_sans_baisses": 73.1741722955178
-        }
+        "regle_transition": null
       },
       "sources": [
         {
