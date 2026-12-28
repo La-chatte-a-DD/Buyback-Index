@@ -69,11 +69,14 @@ class TestNotesE21(unittest.TestCase):
         notes = n.generer()["notes"]
         # montants du 10 au 16/09/2026 comptés 0 par DefiLlama alors que son code date le partage du 10/09
         self.assertEqual((notes["sat-rush"]["statut"], notes["sat-rush"]["motif"]), ("hors_notation", "montants_reverses"))
-        for ident, fourchette in {"convex": ["73.2", "75.4"], "yield-basis": ["24.5", "38.4"],
+        for ident, fourchette in {"yield-basis": ["24.5", "38.4"],
                                   "hydrex": ["52.7", "58.1"]}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "sauts"), ident)
             self.assertEqual([str(n.affiche(v)) for v in notes[ident]["fourchette"]], fourchette, ident)
-        self.assertEqual(round(notes["convex"]["exclu_usd"]), 1820245)
+        # Convex : saut du 31/03/2026 expliqué le 28/12/2026 (transfert vers la trésorerie)
+        convex = notes["convex"]
+        self.assertEqual((convex["statut"], str(n.affiche(convex["score"]))), ("en_verification", "75.4"))
+        self.assertEqual(round(convex["exclu_usd"]), 1820245)
         self.assertEqual((notes["apex"]["statut"], notes["apex"]["motif"]), ("hors_notation", "revenus"))
         self.assertEqual(notes["apex"]["garde"][0]["verrou"], "declaration")
 
