@@ -139,6 +139,11 @@
     "thorswap": {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 1823929.97, "retenu_90j": 203192.09, "retenu_30j": 157894.1, "exclu_365j": 0, "statut": "versements lus on-chain (recherche/distribution_thorswap.py), le Holders Revenue de DefiLlama étant théorique (75 % des revenus)", "sources": ["https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_thorswap.json", "https://docs.thorswap.finance/thorswap/thor/about/thor-tokenomics"]},
     "ramses": {"regle": "holders_revenue", "exclusions": []},
     "venus": {"regle": "holders_revenue", "exclusions": []},
-    "ssv-network": {"regle": "holders_revenue", "exclusions": []}
+    "ssv-network": {"regle": "holders_revenue", "exclusions": []},
+    "railgun": {"regle": "holders_revenue", "exclusions": []},
+    "dydx": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-16", "au": null, "libelle": "Token Buy Back", "raison": "DYDX rachetés, stakés et gardés sur le compte de rachat de la Treasury SubDAO, ni brûlés ni distribués : toute la fenêtre", "source": "https://buyback.dydx.trade/"}]},
+    "fables": {"regle": "holders_revenue", "exclusions": []},
+    "grvt": {"regle": "holders_revenue", "exclusions": []},
+    "godl": {"regle": "holders_revenue", "exclusions": []}
   }
 }

@@ -61,7 +61,7 @@ class TestNotesE21(unittest.TestCase):
                          ("en_verification", "65.3", "2025-12-15"))
         torn = notes["tornado-cash"]  # circulation lue on-chain le 28/12/2026 (circulation_ethereum.py)
         self.assertEqual((torn["statut"], str(n.affiche(torn["score"]))), ("en_verification", "100.0"))
-        autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons")]
+        autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons", "fables")]
         self.assertEqual(autres, [])
 
     def test_lot2_des_fiches_manquantes(self):
@@ -90,6 +90,19 @@ class TestNotesE21(unittest.TestCase):
         self.assertEqual(notes["pons"]["jeunesse"]["lancement"], "2026-07-13")
         self.assertEqual([s["dates"] for s in notes["venus"]["circulation"]["sauts"]],
                          [["2026-02-10", "2026-02-11"], ["2026-03-12", "2026-03-13"]])
+
+    def test_lot4_des_fiches_manquantes(self):
+        """28/12/2026 : Railgun, dYdX (seul le libellé des rachats est gardé), Fables (sauts), Grvt, GODL."""
+        notes = n.generer()["notes"]
+        for ident, valeur in {"railgun": "39.5", "dydx": "15.2"}.items():
+            self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
+                             ("en_verification", valeur), ident)
+        dydx = notes["dydx"]
+        self.assertEqual((dydx["retenu_usd"]["365j"], dydx["garde_usd"]), (430481, 2152395))
+        self.assertEqual(dydx["garde"][0]["verrou"], "aucun")
+        self.assertEqual((notes["fables"]["statut"], notes["fables"]["motif"]), ("hors_notation", "sauts"))
+        self.assertEqual((notes["grvt"]["statut"], notes["grvt"]["motif"]), ("hors_notation", "revenus"))
+        self.assertEqual((notes["godl"]["statut"], notes["godl"]["motif"]), ("hors_notation", "circulation"))
 
     def test_sauts_communs(self):
         """Décision du 28/12/2026 : aller-retour commun de CoinGecko = expliqué si son solde fait moins de 3 %."""
