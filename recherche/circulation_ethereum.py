@@ -50,7 +50,9 @@ TOKENS = {
                           "deblocage_5": "0x1cb8f667de695f3d126534d9808567f299b90a86",
                           "deblocage_6": "0x7b5c75512C1b3749eb0ffE583C1349D02803CB13"},
         "intransferables": {"liste": "yield-basis_cliffs.json",
-                            "deblocages": ["deblocage_1_equipe", "deblocage_2_investisseurs"]}},
+                            "deblocages": ["deblocage_1_equipe", "deblocage_2_investisseurs"],
+                            "mention": " ; avant le 17/03/2026, YB intransférables de l'équipe et des investisseurs "
+                                       "retirés en plus de la règle de CoinGecko"}},
 }
 CLIFFS = "contrats_beneficiaires_intransferables"
 # Circulation de CoinGecko (market cap ÷ prix, 0 h UTC), relevée le 28/12/2026.
@@ -163,7 +165,7 @@ def construire(ident, debut, fin, controles):
                              "écart de plus de 0,1 %, règle à revoir")
     c_debut, c_fin = circulation(ident, debut), circulation(ident, fin)
     facteur = pilote.dilution(c_debut, c_fin)
-    return {"a_propos": f"Circulation de {ident} lue on-chain. Méthode : en-tête de recherche/circulation_ethereum.py.",
+    return {"a_propos": f"Circulation de {ident} lue on-chain{TOKENS[ident].get('intransferables', {}).get('mention', '')}. Méthode : en-tête de recherche/circulation_ethereum.py.",
             "calcule_le": datetime.now(timezone.utc).isoformat(timespec="seconds"), "regle": "coingecko",
             "date_debut": debut["date"], "date_fin": fin["date"], "debut": c_debut, "fin": c_fin,
             "facteur_dilution": facteur, "facteur_dilution_prudent": facteur, "lectures": [debut, fin],

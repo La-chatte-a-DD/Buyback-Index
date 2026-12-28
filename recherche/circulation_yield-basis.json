@@ -1,5 +1,5 @@
 {
-  "a_propos": "Circulation de yield-basis lue on-chain. Méthode : en-tête de recherche/circulation_ethereum.py.",
+  "a_propos": "Circulation de yield-basis lue on-chain ; avant le 17/03/2026, YB intransférables de l'équipe et des investisseurs retirés en plus de la règle de CoinGecko. Méthode : en-tête de recherche/circulation_ethereum.py.",
   "calcule_le": "2026-12-28T15:31:31+00:00",
   "regle": "coingecko",
   "date_debut": "2025-12-18",
@@ -139,6 +139,7 @@
     "deblocages": [
       "deblocage_1_equipe",
       "deblocage_2_investisseurs"
-    ]
+    ],
+    "mention": " ; avant le 17/03/2026, YB intransférables de l'équipe et des investisseurs retirés en plus de la règle de CoinGecko"
   }
 }
