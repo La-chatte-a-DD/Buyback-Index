@@ -35341,26 +35341,34 @@
       },
       "retenu": {
         "regle": {
-          "regle": "holders_revenue",
-          "exclusions": []
+          "regle": "manuel",
+          "date_fin": "2026-12-15",
+          "retenu_365j": 2463685.74,
+          "retenu_90j": 832770.23,
+          "retenu_30j": 182024.91,
+          "exclu_365j": 124327.34,
+          "statut": "paiements lus on-chain sur HyperEVM, rachats de Robinhood Chain rapprochés des tokens à l'adresse de burn, Elysium non compté car son token est distinct (recherche/distribution_ramses.py)",
+          "sources": [
+            "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_ramses.json",
+            "https://www.ramses.xyz/docs/buyback-module"
+          ]
         },
-        "retenu_365j": 2588013.08,
-        "retenu_90j": 923691.05,
-        "retenu_30j": 240599.65,
-        "exclu_365j": 0.0,
-        "exclusions_365j": []
+        "retenu_365j": 2463685.74,
+        "retenu_90j": 832770.23,
+        "retenu_30j": 182024.91,
+        "exclu_365j": 124327.34
       },
       "part_frais_365j": 0.3285844845063249,
       "taux_HR_365j": 0.9602767892577599,
-      "taux_retenu_365j": 0.9602767892577599,
+      "taux_retenu_365j": 0.9141453922432758,
       "part_frais_90j": 0.31190708293792885,
       "taux_HR_90j": 0.9607668506117369,
-      "taux_retenu_90j": 0.9607668506117369,
+      "taux_retenu_90j": 0.8661965828945855,
       "part_frais_30j": 0.3211634469200058,
       "taux_HR_30j": 0.9872129072161716,
-      "taux_retenu_30j": 0.9872129072161716,
+      "taux_retenu_30j": 0.7468728262358736,
       "score_E2_brut": 69.3301718615135,
-      "score_E21": 69.3301718615135
+      "score_E21": 65.99957206049363
     },
     "venus": {
       "nom": "Venus",

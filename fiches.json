@@ -7537,8 +7537,8 @@
     "en": "Pool swap fees (HyperEVM, Robinhood Chain, Elysium, Arbitrum, Polygon) and vote incentives paid by third parties"
    },
    "resume": {
-    "fr": "Les frais vont aux détenteurs qui convertissent leurs RAM en xRAM et votent. Sur Robinhood Chain et Elysium, la part du protocole rachète des RAM envoyés à une adresse de burn.",
-    "en": "Fees go to holders who convert their RAM to xRAM and vote. On Robinhood Chain and Elysium, the protocol's share buys back RAM sent to a burn address."
+    "fr": "Les frais vont aux détenteurs qui convertissent leurs RAM en xRAM et votent. Sur Robinhood Chain, la part du protocole rachète des RAM envoyés à une adresse de burn.",
+    "en": "Fees go to holders who convert their RAM to xRAM and vote. On Robinhood Chain, the protocol's share buys back RAM sent to a burn address."
    },
    "detention": {
     "fr": "Lu on-chain le 15/12/2026 : 259,8 M RAM existent, dont 164,7 M dans le contrat xRAM. Au lancement, 350 M RAM ont été répartis : communauté de Ramses 45 %, communauté d'Hyperliquid 30 %, trésorerie 23 %, liquidité du protocole 2 %, presque tout en xRAM. La trésorerie peut donc recevoir une partie des frais comptés.",
@@ -7550,8 +7550,8 @@
      "en": "New RAM are issued every week: total supply went from 214.9M to 259.8M between 15 Dec 2025 and 15 Dec 2026"
     },
     {
-     "fr": "DefiLlama compte les frais au moment où ils sont attribués, pas les rachats réellement effectués",
-     "en": "DefiLlama counts fees when they are allocated, not buybacks actually carried out"
+     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les frais quand ils sont attribués et y ajoute Elysium, où les frais rachètent un autre token (« Elysium RAM ») ; le score utilise les paiements lus on-chain",
+     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts fees when they are allocated and adds Elysium, where fees buy back another token (\"Elysium RAM\"); the score uses the payments read on-chain"
     }
    ],
    "programme": [
@@ -7564,8 +7564,8 @@
      "en": "Robinhood Chain: the protocol's share has bought back RAM since 14 Oct 2026 (it went through another module, the Sarcophagus, since 16 Aug 2026)"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 2,59 M$ reversés pour 2,70 M$ de revenus, d'après DefiLlama",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.59M returned for $2.70M of revenue, according to DefiLlama"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 2,46 M$ reversés d'après notre lecture on-chain (en partie estimée sur Robinhood Chain), pour 2,70 M$ de revenus d'après DefiLlama",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.46M returned according to our on-chain reading (partly estimated on Robinhood Chain), for $2.70M of revenue according to DefiLlama"
     }
    ],
    "preuves": [
