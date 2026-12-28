@@ -696,6 +696,78 @@ Rachats gardés (Holders Revenue retiré jour par jour) :
 
 Montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 
+## Pons
+
+Circulation CoinGecko (introuvable) — — → 666 432 818.9 · Dilution — non calculable
+
+Token lancé le 2026-07-13 : circulation retenue depuis son premier jour chez CoinGecko (2026-07-15) — 828 392 173.6 → 666 432 818.9 · Dilution — 1.0000
+
+Protocole lancé le 2026-07-13 — premières données DefiLlama le 2026-07-13, 209 jours d'avant comptés pour 0
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| pons | 365 | 208 033 287.0 | 37 421 828.1 | 24 394 916.0 | 18.0% | 65.2% | 24 394 916.0 | 65.2% |
+| pons | 90 | 53 495 275.0 | 8 048 901.2 | 7 350 700.0 | 15.0% | 91.3% | 7 350 700.0 | 91.3% |
+| pons | 30 (actuel) | 3 350 281.0 | 472 180.2 | 337 297.0 | 14.1% | 71.4% | 337 297.0 | 71.4% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## THORSwap
+
+Circulation CoinGecko (introuvable) — — → 251 852 833.8 · Dilution — non calculable
+
+Circulation retenue (circulation_thorswap.json, 2025-12-15) — 260 543 746.4 → 251 852 833.8 · Dilution — 1.0000 (prudent — 1.0000) · CoinGecko sert de contrôle
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| thorswap | 365 | 4 540 108.0 | 4 540 108.0 | 3 405 059.0 | 100.0% | 75.0% | 1 823 930.0 | 40.2% |
+| thorswap | 90 | 1 518 082.0 | 1 518 082.0 | 1 138 459.0 | 100.0% | 75.0% | 203 192.1 | 13.4% |
+| thorswap | 30 (actuel) | 459 498.0 | 459 498.0 | 344 564.0 | 100.0% | 75.0% | 157 894.1 | 34.4% |
+
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
+
+## RamsesX
+
+Circulation CoinGecko (introuvable) — — → 95 076 249.9 · Dilution — non calculable
+
+Circulation retenue (circulation_ramses.json, 2025-12-15) — 68 643 258.1 → 95 076 249.9 · Dilution — 0.7220 (prudent — 0.7220) · CoinGecko sert de contrôle
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ramsesx | 365 | 8 202 060.8 | 2 695 069.9 | 2 588 013.1 | 32.9% | 96.0% | 2 588 013.1 | 96.0% |
+| ramsesx | 90 | 3 082 360.9 | 961 410.2 | 923 691.1 | 31.2% | 96.1% | 923 691.1 | 96.1% |
+| ramsesx | 30 (actuel) | 758 853.7 | 243 716.1 | 240 599.6 | 32.1% | 98.7% | 240 599.6 | 98.7% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Venus
+
+Circulation CoinGecko (2025-12-18) — 16 753 133.4 → 16 906 604.7 · Dilution — 0.9909
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27, 2025-12-28
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| venus | 365 | 17 468 377.0 | 6 532 918.6 | 1 910 102.0 | 37.4% | 29.2% | 1 910 102.0 | 29.2% |
+| venus | 90 | 4 940 315.0 | 2 583 787.0 | 799 637.0 | 52.3% | 30.9% | 799 637.0 | 30.9% |
+| venus | 30 (actuel) | 1 723 089.3 | 1 031 490.2 | 220 227.0 | 59.9% | 21.4% | 220 227.0 | 21.4% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## SSV Network
+
+Circulation CoinGecko (introuvable) — — → 14 699 173.1 · Dilution — non calculable
+
+Circulation retenue (circulation_ssv-network.json, 2025-12-15) — 14 818 434.7 → 17 361 673.6 · Dilution — 0.8535 (prudent — 0.8535) · CoinGecko sert de contrôle
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ssv-network | 365 | 2 563 525.0 | 2 502 778.1 | 2 039 596.0 | 97.6% | 81.5% | 2 039 596.0 | 81.5% |
+| ssv-network | 90 | 777 743.0 | 753 957.0 | 753 957.0 | 96.9% | 100.0% | 753 957.0 | 100.0% |
+| ssv-network | 30 (actuel) | 187 557.0 | 181 696.0 | 181 696.0 | 96.9% | 100.0% | 181 696.0 | 100.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
 ## Classement
 
 Rangs parmi les projets chiffrés dans chaque colonne.
@@ -704,55 +776,60 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
 | Uniswap | 76.0 | 2 | 99.0 | 3 | 99.0 | 3 |
-| PancakeSwap | 74.0 | 3 | 65.7 | 15 | 65.7 | 12 |
+| PancakeSwap | 74.0 | 3 | 65.7 | 18 | 65.7 | 14 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
 | PulseX | 73.0 | 4 | 85.6 | 10 | 85.6 | 6 |
 | Render Network | 72.0 | 6 | 88.5 | 7 | 88.5 | 4 |
-| Pendle | 72.0 | 6 | 69.3 | 14 | 69.3 | 11 |
-| Pump.fun | 71.0 | 8 | 48.4 | 24 | 48.4 | 18 |
+| Pendle | 72.0 | 6 | 69.3 | 17 | 69.3 | 13 |
+| Pump.fun | 71.0 | 8 | 48.4 | 28 | 48.4 | 21 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 6 | 64.2 | 14 |
-| Jupiter | 68.0 | 11 | 39.4 | 28 | 0.0 | 32 |
-| Aave | 66.0 | 12 | 14.0 | 36 | 0.0 | 32 |
-| GMX | 64.0 | 13 | 63.2 | 17 | 10.5 | 26 |
-| SUN | 64.0 | 13 | 23.8 | 34 | 23.8 | 23 |
+| Lighter | 69.0 | 10 | 90.8 | 6 | 64.2 | 17 |
+| Jupiter | 68.0 | 11 | 39.4 | 32 | 0.0 | 37 |
+| Aave | 66.0 | 12 | 14.0 | 41 | 0.0 | 37 |
+| GMX | 64.0 | 13 | 63.2 | 21 | 10.5 | 31 |
+| SUN | 64.0 | 13 | 23.8 | 39 | 23.8 | 28 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 2 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 9 | 87.4 | 5 |
-| Raydium | 59.0 | 16 | 59.3 | 19 | 0.0 | 32 |
+| Raydium | 59.0 | 16 | 59.3 | 23 | 0.0 | 37 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 38 | 9.8 | 27 |
-| Sky | 58.0 | 20 | 31.2 | 29 | 31.2 | 20 |
-| Geodnet | 57.0 | 21 | 46.6 | 25 | 46.6 | 19 |
-| deBridge | 57.0 | 21 | 58.4 | 20 | 0.0 | 32 |
-| Kinetiq | 56.0 | 23 | 29.6 | 31 | 29.6 | 21 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 30 |
-| Pyth Network | 55.0 | 25 | 49.7 | 22 | 0.0 | 32 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 8 | 0.0 | 32 |
-| edgeX | 53.0 | 26 | 49.1 | 23 | 49.1 | 17 |
+| THORChain | 59.0 | 16 | 9.8 | 43 | 9.8 | 32 |
+| Sky | 58.0 | 20 | 31.2 | 33 | 31.2 | 24 |
+| Geodnet | 57.0 | 21 | 46.6 | 29 | 46.6 | 22 |
+| deBridge | 57.0 | 21 | 58.4 | 24 | 0.0 | 37 |
+| Kinetiq | 56.0 | 23 | 29.6 | 35 | 29.6 | 25 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 35 |
+| Pyth Network | 55.0 | 25 | 49.7 | 26 | 0.0 | 37 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 8 | 0.0 | 37 |
+| edgeX | 53.0 | 26 | 49.1 | 27 | 49.1 | 20 |
 | Venice | 52.0 | 28 | 85.0 | 11 | 85.0 | 7 |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 39 | 3.9 | 28 |
-| Derive | 51.0 | 29 | 42.2 | 26 | 0.0 | 32 |
-| LayerZero | 51.0 | 29 | 30.9 | 30 | 0.0 | 32 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 44 | 3.9 | 33 |
+| Derive | 51.0 | 29 | 42.2 | 30 | 0.0 | 37 |
+| LayerZero | 51.0 | 29 | 30.9 | 34 | 0.0 | 37 |
 | ORE | 50.0 | 32 | 77.5 | 13 | 77.5 | 9 |
-| Spark | 49.0 | 33 | 41.6 | 27 | 0.0 | 32 |
-| Meteora | 47.0 | 34 | 7.0 | 40 | 2.9 | 29 |
-| Chainlink | 45.0 | 35 | 90.8 | 5 | 0.0 | 32 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 41 | 0.1 | 31 |
-| Lido | 23.0 | 37 | 29.1 | 32 | 0.0 | 32 |
+| Spark | 49.0 | 33 | 41.6 | 31 | 0.0 | 37 |
+| Meteora | 47.0 | 34 | 7.0 | 45 | 2.9 | 34 |
+| Chainlink | 45.0 | 35 | 90.8 | 5 | 0.0 | 37 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 46 | 0.1 | 36 |
+| Lido | 23.0 | 37 | 29.1 | 36 | 0.0 | 37 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
-| StonkFun | — | — | 59.4 | 18 | 59.4 | 15 |
-| nest | — | — | 65.3 | 16 | 65.3 | 13 |
+| StonkFun | — | — | 59.4 | 22 | 59.4 | 18 |
+| nest | — | — | 65.3 | 19 | 65.3 | 15 |
 | Tornado Cash | — | — | 80.2 | 12 | 80.2 | 8 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
-| Usual | — | — | 13.3 | 37 | 13.3 | 25 |
-| Sat Rush | — | — | 23.1 | 35 | 23.1 | 24 |
+| Usual | — | — | 13.3 | 42 | 13.3 | 30 |
+| Sat Rush | — | — | 23.1 | 40 | 23.1 | 29 |
 | Convex | — | — | 92.3 | 4 | 75.4 | 10 |
-| Yield Basis | — | — | 26.9 | 33 | 26.9 | 22 |
-| Hydrex | — | — | 58.1 | 21 | 58.1 | 16 |
+| Yield Basis | — | — | 26.9 | 38 | 26.9 | 27 |
+| Hydrex | — | — | 58.1 | 25 | 58.1 | 19 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
+| Pons | — | — | 65.2 | 20 | 65.2 | 16 |
+| THORSwap | — | — | 75.0 | 14 | 40.2 | 23 |
+| RamsesX | — | — | 69.3 | 16 | 69.3 | 12 |
+| Venus | — | — | 29.0 | 37 | 29.0 | 26 |
+| SSV Network | — | — | 69.6 | 15 | 69.6 | 11 |
 
 - Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 38 (sur 41 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 42 (sur 46 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -1037,6 +1114,42 @@ Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprise
 | ApeX Protocol | 2026-01-09 | 125,819,274.00 | 136,819,280.00 | +8.74 % | 7 | 0 |
 | ApeX Protocol | 2026-07-15 | 138,452,803.00 | 146,237,638.00 | +5.62 % | 7 | 0 |
 | ApeX Protocol | 2026-09-09 | 146,221,336.00 | 155,047,172.00 | +6.04 % | 7 | 0 |
+| THORSwap | 2026-04-02 | 156,296,207.59 | 204,717,503.62 | +30.98 % | 7 | 30 |
+| THORSwap | 2026-06-12 | 202,829,214.78 | 254,433,890.56 | +25.44 % | 7 | 30 |
+| RamsesX | 2026-01-02 | 64,730,355.34 | 66,926,303.35 | +3.39 % | 0 | 0 |
+| RamsesX | 2026-01-09 | 64,344,438.85 | 66,448,026.37 | +3.27 % | 0 | 0 |
+| RamsesX | 2026-01-16 | 65,180,583.55 | 67,336,982.40 | +3.31 % | 0 | 0 |
+| RamsesX | 2026-03-26 | 72,849,957.32 | 66,993,269.21 | -8.04 % | 7 | 2 |
+| RamsesX | 2026-04-07 | 69,327,349.80 | 67,021,938.20 | -3.33 % | 0 | 13 |
+| RamsesX | 2026-04-27 | 66,738,960.65 | 61,220,896.87 | -8.27 % | 8 | 31 |
+| RamsesX | 2026-05-23 | 52,697,231.32 | 50,722,678.05 | -3.75 % | 8 | 31 |
+| RamsesX | 2026-05-27 | 48,828,431.67 | 47,255,673.48 | -3.22 % | 7 | 28 |
+| RamsesX | 2026-06-19 | 43,850,197.60 | 45,255,521.12 | +3.20 % | 0 | 5 |
+| RamsesX | 2026-06-26 | 44,593,689.15 | 46,118,465.32 | +3.42 % | 0 | 0 |
+| RamsesX | 2026-07-04 | 46,511,024.13 | 44,176,774.78 | -5.02 % | 0 | 0 |
+| RamsesX | 2026-07-10 | 43,807,153.38 | 45,466,833.17 | +3.79 % | 0 | 2 |
+| RamsesX | 2026-07-17 | 45,372,824.83 | 46,928,424.06 | +3.43 % | 0 | 4 |
+| RamsesX | 2026-07-31 | 45,724,705.69 | 47,445,383.16 | +3.76 % | 0 | 6 |
+| RamsesX | 2026-08-07 | 47,348,243.23 | 49,052,091.43 | +3.60 % | 0 | 12 |
+| RamsesX | 2026-08-14 | 48,403,406.66 | 50,157,783.02 | +3.62 % | 0 | 17 |
+| RamsesX | 2026-08-20 | 50,262,335.35 | 48,490,034.66 | -3.53 % | 0 | 21 |
+| RamsesX | 2026-08-21 | 48,490,034.66 | 50,267,212.67 | +3.67 % | 0 | 22 |
+| RamsesX | 2026-08-28 | 48,998,069.69 | 50,734,597.45 | +3.54 % | 4 | 29 |
+| RamsesX | 2026-09-01 | 50,651,104.37 | 80,532,452.02 | +58.99 % | 7 | 30 |
+| RamsesX | 2026-09-02 | 80,532,452.02 | 76,857,647.69 | -4.56 % | 6 | 29 |
+| RamsesX | 2026-10-10 | 84,683,877.73 | 81,854,891.37 | -3.34 % | 0 | 0 |
+| Venus | 2026-02-10 | 16,759,041.89 | 29,745,107.99 | +77.49 % | 2 | 1 |
+| Venus | 2026-02-11 | 29,745,107.99 | 16,759,199.34 | -43.66 % | 1 | 0 |
+| Venus | 2026-03-12 | 16,761,253.40 | 29,745,107.99 | +77.46 % | 2 | 1 |
+| Venus | 2026-03-13 | 29,745,107.99 | 16,761,418.86 | -43.65 % | 1 | 1 |
+| SSV Network | 2026-01-01 | 14,690,763.25 | 11,427,166.57 | -22.22 % | 3 | 3 |
+| SSV Network | 2026-02-10 | 11,427,166.57 | 14,699,173.10 | +28.63 % | 2 | 1 |
+| SSV Network | 2026-02-11 | 14,699,173.10 | 11,427,166.57 | -22.26 % | 1 | 0 |
+| SSV Network | 2026-03-12 | 11,427,166.57 | 14,699,173.10 | +28.63 % | 2 | 1 |
+| SSV Network | 2026-03-13 | 14,699,173.10 | 11,427,166.57 | -22.26 % | 1 | 1 |
+| SSV Network | 2026-04-22 | 11,427,166.57 | 14,699,173.10 | +28.63 % | 2 | 2 |
+| SSV Network | 2026-04-23 | 14,699,173.10 | 11,427,166.57 | -22.26 % | 1 | 1 |
+| SSV Network | 2026-05-26 | 11,427,166.57 | 14,699,173.10 | +28.63 % | 7 | 30 |
 
 ## Dérives lentes
 
@@ -1053,6 +1166,10 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 | Hydrex | 2025-12-31 | 2026-01-20 | +16.25 % | 5 |
 | Hydrex | 2026-03-21 | 2026-05-07 | +13.00 % | 35 |
 | Hydrex | 2026-08-27 | 2026-09-17 | +10.19 % | 5 |
+| Pons | 2026-08-14 | 2026-08-22 | -12.32 % | 9 |
+| RamsesX | 2026-05-05 | 2026-05-07 | -6.10 % | 3 |
+| RamsesX | 2026-05-22 | 2026-05-22 | -5.51 % | 1 |
+| RamsesX | 2026-11-28 | 2026-12-12 | +10.86 % | 5 |
 
 ## Anomalies
 
@@ -1103,6 +1220,19 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - apex-protocol / Revenue (365 j) — 2 j sans donnée
 - apex-protocol / HoldersRevenue (365 j) — 2 j sans donnée
 - convex — fiche téléchargée après les autres, le 2026-12-27, sur la même fenêtre
+- pons — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- thorswap — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- ramses — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- venus — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- ssv-network — fiche téléchargée après les autres, le 2026-12-28, sur la même fenêtre
+- pons / Fees (365 j) — 209 j sans donnée
+- pons / Revenue (365 j) — 209 j sans donnée
+- pons / HoldersRevenue (365 j) — 209 j sans donnée
+- pons / CoinGecko — HTTP Error 429: Too Many Requests
+- pons / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- thorswap / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- ramses / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- ssv-network / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - Aero / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j

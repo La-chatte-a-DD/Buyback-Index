@@ -134,6 +134,11 @@
     "convex": {"regle": "holders_revenue", "exclusions": [], "parts_exclues": [{"libelle": "CRV Revenue", "part": 10, "sur": 14.5, "raison": "Part des stakers de cvxCRV, un autre token que CVX : DefiLlama réunit sous ce libellé les 10 % de frais versés aux stakers de cvxCRV et les 4,5 % versés à ceux de CVX (lockIncentive = 1000 et stakerIncentive = 450, lus dans le contrat Booster le 27/12/2026)", "source": "https://docs.convexfinance.com/convexfinance/faq/fees"}]},
     "yield-basis": {"regle": "holders_revenue", "exclusions": []},
     "hydrex": {"regle": "holders_revenue", "exclusions": []},
-    "apex": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-15", "au": null, "raison": "APEX rachetés gardés à l'adresse 0x18A4…527B (multisig, blocage de 3 ans annoncé), ni brûlés ni distribués : toute la fenêtre", "source": "https://x.com/OfficialApeXdex/status/1974521208885665874"}]}
+    "apex": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-15", "au": null, "raison": "APEX rachetés gardés à l'adresse 0x18A4…527B (multisig, blocage de 3 ans annoncé), ni brûlés ni distribués : toute la fenêtre", "source": "https://x.com/OfficialApeXdex/status/1974521208885665874"}]},
+    "pons": {"regle": "holders_revenue", "exclusions": []},
+    "thorswap": {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 1823929.97, "retenu_90j": 203192.09, "retenu_30j": 157894.1, "exclu_365j": 0, "statut": "versements lus on-chain (recherche/distribution_thorswap.py), le Holders Revenue de DefiLlama étant théorique (75 % des revenus)", "sources": ["https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_thorswap.json", "https://docs.thorswap.finance/thorswap/thor/about/thor-tokenomics"]},
+    "ramses": {"regle": "holders_revenue", "exclusions": []},
+    "venus": {"regle": "holders_revenue", "exclusions": []},
+    "ssv-network": {"regle": "holders_revenue", "exclusions": []}
   }
 }

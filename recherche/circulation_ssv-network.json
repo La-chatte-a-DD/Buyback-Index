@@ -1,0 +1,43 @@
+{
+  "a_propos": "Circulation de ssv-network lue on-chain. Méthode : en-tête de recherche/circulation_lot3.py.",
+  "calcule_le": "2026-12-28T12:49:22+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-15",
+  "date_fin": "2026-12-15",
+  "debut": 14818434.742208403,
+  "fin": 17361673.60305064,
+  "facteur_dilution": 0.8535141876877951,
+  "facteur_dilution_prudent": 0.8535141876877951,
+  "lectures": [
+    {
+      "date": "2025-12-15",
+      "bloc": 24014286,
+      "recul_secondes": 0,
+      "offre_totale": "14818434742208402516322837",
+      "exclus": {}
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "offre_totale": "17361673603050641926322837",
+      "exclus": {}
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2025-12-01",
+      "bloc": 23914921,
+      "recul_secondes": 0,
+      "lue": 14699173.098011058,
+      "coingecko": 14699173.1,
+      "ecart_pct": 1.353097633938205e-08,
+      "exception": false
+    }
+  ],
+  "note_controles": "Chiffre CoinGecko publié le 28/12/2026 (figé), comparé à l'offre lue on-chain au 01/12/2025 : ce n'est pas le chiffre que CoinGecko publiait ce jour-là.",
+  "rpc": "https://eth.drpc.org",
+  "contrat": "0x9D65fF81a3c488d585bBfb0Bfe3c7707c7917f54",
+  "exclus": {},
+  "source": "https://www.coingecko.com/en/coins/ssv-network"
+}

@@ -293,7 +293,7 @@ class TestPiloteGeneralise(unittest.TestCase):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
         self.assertEqual(len(liste), len(p.lire(p.RACINE / "fiches.json")["fiches"]))
         regles = p.verifier_retenus(p.lire(p.ICI / "pilote_v3_retenu.json"), liste)
-        self.assertTrue(all(r["regle"] == "holders_revenue" for r in regles.values()))
+        self.assertEqual([i for i, r in regles.items() if r["regle"] != "holders_revenue"], ["thorswap"])  # versements lus on-chain
 
     def test_parts_exclues(self):
         """Convex : la part des stakers de cvxCRV (autre token) est retirée du libellé « CRV Revenue »."""
