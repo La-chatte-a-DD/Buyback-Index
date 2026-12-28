@@ -878,7 +878,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
 | THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 35 |
-| Sky | 58.0 | 20 | 31.2 | 36 | 31.2 | 26 |
+| Sky | 58.0 | 20 | 30.2 | 37 | 30.2 | 26 |
 | Geodnet | 57.0 | 21 | 46.6 | 31 | 46.6 | 23 |
 | deBridge | 57.0 | 21 | 58.4 | 26 | 0.0 | 40 |
 | Kinetiq | 56.0 | 23 | 29.6 | 38 | 29.6 | 27 |
