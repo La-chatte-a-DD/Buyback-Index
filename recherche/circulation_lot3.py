@@ -48,6 +48,8 @@ RELEVES = {  # circulation CoinGecko (market cap ÷ prix, 0 h UTC), relevée le 
     "thorswap": {"2026-06-12": 254433891, "2026-08-01": 254004112, "2026-10-01": 253199506,
                  "2026-11-01": 253198368, "2026-12-15": 251852834},
 }
+NOTES_CONTROLES = {"ssv-network": "Chiffre CoinGecko publié le 28/12/2026 (figé), comparé à l'offre lue on-chain au 01/12/2025 : "
+                                  "ce n'est pas le chiffre que CoinGecko publiait ce jour-là."}
 EXCEPTIONS = {"ramses": {"2026-09-01"}}  # un seul jour à +29,9 M chez CoinGecko, non retrouvé on-chain
 
 
@@ -148,7 +150,7 @@ def construire(ident, debut, fin, controles):
             "calcule_le": datetime.now(timezone.utc).isoformat(timespec="seconds"), "regle": "coingecko",
             "date_debut": debut["date"], "date_fin": fin["date"], "debut": c_debut, "fin": c_fin,
             "facteur_dilution": facteur, "facteur_dilution_prudent": facteur, "lectures": [debut, fin],
-            "controles_coingecko": verifies, **token}
+            "controles_coingecko": verifies, "note_controles": NOTES_CONTROLES.get(ident), **token}
 
 
 def main():

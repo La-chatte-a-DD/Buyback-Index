@@ -35,6 +35,7 @@
       "exception": false
     }
   ],
+  "note_controles": "Chiffre CoinGecko publié le 28/12/2026 (figé), comparé à l'offre lue on-chain au 01/12/2025 : ce n'est pas le chiffre que CoinGecko publiait ce jour-là.",
   "rpc": "https://eth.drpc.org",
   "contrat": "0x9D65fF81a3c488d585bBfb0Bfe3c7707c7917f54",
   "exclus": {},

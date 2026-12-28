@@ -7265,16 +7265,16 @@
    "secteur": "Launchpad",
    "format": "courte",
    "sources_revenus": {
-    "fr": "Frais de 1 % sur les échanges des tokens lancés avec Pons (30 % pour le protocole, le reste au créateur) et frais de lancement",
-    "en": "1% fee on trades of tokens launched with Pons (30% to the protocol, the rest to the creator) and launch fees"
+    "fr": "Frais de 1 % sur les échanges des tokens lancés avec Pons (30 % pour le protocole d'après la documentation, le reste surtout au créateur) et frais de lancement",
+    "en": "1% fee on trades of tokens launched with Pons (30% to the protocol according to the docs, the rest mostly to the creator) and launch fees"
    },
    "resume": {
     "fr": "80 % des frais du protocole rachètent des PONS, envoyés à une adresse de burn ; 20 % vont à la trésorerie.",
     "en": "80% of protocol fees buy back PONS, sent to a burn address; 20% go to the treasury."
    },
    "detention": {
-    "fr": "Lu on-chain le 28/12/2026 : 334,7 M PONS sur 1 milliard sont à l'adresse de burn. D'après la documentation, tous les PONS ont été placés dans le pool de liquidité au lancement ; la trésorerie du protocole n'en détient pas.",
-    "en": "Read on-chain on 28 Dec 2026: 334.7M of the 1 billion PONS are at the burn address. According to the docs, all PONS went into the liquidity pool at launch; the protocol treasury holds none."
+    "fr": "Lu on-chain le 28/12/2026 : 334,7 M PONS sur 1 milliard sont à l'adresse de burn. La trésorerie du protocole n'en détient aucun à la même date. D'après la documentation, tous les PONS ont été placés dans le pool de liquidité au lancement.",
+    "en": "Read on-chain on 28 Dec 2026: 334.7M of the 1 billion PONS are at the burn address. The protocol treasury holds none on the same date. According to the docs, all PONS went into the liquidity pool at launch."
    },
    "alertes": [
     {
@@ -7383,8 +7383,8 @@
     "en": "Fees charged on cross-chain swaps"
    },
    "resume": {
-    "fr": "Règle annoncée : 55 % des revenus aux stakers de THOR, 20 % en rachat et burn, 25 % à la trésorerie. Les versements lus on-chain sont plus faibles.",
-    "en": "Announced rule: 55% of revenue to THOR stakers, 20% to buyback and burn, 25% to the treasury. The payments read on-chain are lower."
+    "fr": "Règle annoncée : 55 % des revenus aux stakers et fournisseurs de liquidité de THOR, 20 % en rachat et burn, 25 % à la trésorerie. Les versements lus on-chain sont plus faibles.",
+    "en": "Announced rule: 55% of revenue to THOR stakers and liquidity providers, 20% to buyback and burn, 25% to the treasury. The payments read on-chain are lower."
    },
    "detention": {
     "fr": "Lu on-chain le 15/12/2026 : 248,1 M THOR sur 500 M sont à l'adresse de burn ; 70,1 M sont stakés en uTHOR, 58,6 M en vTHOR et 48,3 M en yTHOR.",
@@ -7630,8 +7630,8 @@
      "en": "Prime, according to the proposal: rewards to the top 500 XVS stakers of the month, who must also lend or borrow on Venus"
     },
     {
-     "fr": "Sur les autres blockchains, tout va à la trésorerie depuis février 2026",
-     "en": "On other blockchains, everything has gone to the treasury since February 2026"
+     "fr": "Sur les autres blockchains, plus rien n'est versé aux stakers de XVS depuis début février 2026, d'après DefiLlama",
+     "en": "On other blockchains, nothing has been paid to XVS stakers since early February 2026, according to DefiLlama"
     },
     {
      "fr": "Du 16/12/2025 au 15/12/2026 : 1,91 M$ reversés pour 6,53 M$ de revenus, d'après DefiLlama",
@@ -7710,8 +7710,8 @@
     "en": "Network fees paid by Ethereum validators that use SSV"
    },
    "resume": {
-    "fr": "Depuis avril 2026, les frais de réseau sont versés en ETH aux stakers de SSV (cSSV). Avant, la moitié environ servait à brûler des SSV et le reste allait à la trésorerie.",
-    "en": "Since April 2026, network fees are paid in ETH to SSV stakers (cSSV). Before, about half was used to burn SSV and the rest went to the treasury."
+    "fr": "Depuis avril 2026, les frais de réseau sont versés en ETH aux stakers de SSV (cSSV). Avant, la moitié environ servait à brûler des SSV et le reste restait à la DAO.",
+    "en": "Since April 2026, network fees are paid in ETH to SSV stakers (cSSV). Before, about half was used to burn SSV and the rest stayed with the DAO."
    },
    "detention": {
     "fr": "Lu on-chain : l'offre est passée de 14,8 M SSV le 15/12/2025 à 17,4 M le 15/12/2026. De nouveaux SSV peuvent être créés après un vote de la DAO, notamment pour récompenser les validateurs.",
@@ -7757,8 +7757,8 @@
     },
     {
      "label": {
-      "fr": "SSV Network : utilisation des frais",
-      "en": "SSV Network: use of fees"
+      "fr": "SSV Network : projet de staking",
+      "en": "SSV Network: staking plan"
      },
      "url": "https://ssv.network/blog/putting-millions-in-ssv-network-fees-to-work",
      "type": "officiel"

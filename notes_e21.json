@@ -6876,8 +6876,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "THORSwap annonce verser 55 % de ses revenus aux stakers de THOR (en USDC ou en THOR) et consacrer 20 % à racheter puis brûler des THOR. DefiLlama compte ces 75 % sans mesurer les versements (3,41 M$). Compté ici : ce qui est arrivé d'après la blockchain, soit 1,36 M$ aux stakers et 0,47 M$ de THOR brûlés, 40,2 % des revenus. Les versements suivaient la règle annoncée jusqu'à mi-mai 2026 ; ils se sont presque arrêtés de mi-mai à mi-juillet, puis de début septembre à début novembre. Des frais encore en attente dans le contrat de distribution compteront s'ils sont versés. La part des fournisseurs de liquidité THOR, non mesurée, manque.",
-        "en": "THORSwap says it pays 55% of its revenue to THOR stakers (in USDC or THOR) and uses 20% to buy back and burn THOR. DefiLlama counts this 75% without measuring payments ($3.41M). Counted here: what arrived according to the blockchain, i.e. $1.36M to stakers and $0.47M of THOR burned, 40.2% of revenue. Payments followed the announced rule until mid-May 2026; they almost stopped from mid-May to mid-July, then from early September to early November. Fees still waiting in the distribution contract will count if they are paid. The share of THOR liquidity providers, not measured, is missing."
+        "fr": "THORSwap annonce verser 55 % de ses revenus aux stakers et fournisseurs de liquidité de THOR (en USDC ou en THOR) et consacrer 20 % à racheter puis brûler des THOR. DefiLlama compte ces 75 % sans mesurer les versements (3,41 M$). Compté ici : ce qui est arrivé d'après la blockchain, soit 1,36 M$ aux stakers et 0,47 M$ de THOR brûlés, 40,2 % des revenus. Les versements suivaient la règle annoncée jusqu'à mi-mai 2026 ; ils se sont presque arrêtés de mi-mai à mi-juillet, puis de début septembre à début novembre. Le 15/12/2026, 79 881 USDC non versés se trouvaient dans l'ancien contrat de distribution (V5) ; ils compteront s'ils sont versés.",
+        "en": "THORSwap says it pays 55% of its revenue to THOR stakers and liquidity providers (in USDC or THOR) and uses 20% to buy back and burn THOR. DefiLlama counts this 75% without measuring payments ($3.41M). Counted here: what arrived according to the blockchain, i.e. $1.36M to stakers and $0.47M of THOR burned, 40.2% of revenue. Payments followed the announced rule until mid-May 2026; they almost stopped from mid-May to mid-July, then from early September to early November. On 15 Dec 2026, 79,881 unpaid USDC were in the old distribution contract (V5); they will count if they are paid."
       },
       "garde": null,
       "circulation": {
@@ -6888,8 +6888,8 @@
         "date_fin": "2026-12-15",
         "fin": 251852833.78761,
         "note": {
-          "fr": "Règle actuelle de CoinGecko, lue on-chain : 500 M THOR − les THOR à l'adresse de burn, soit 260,5 M le 15/12/2025 et 251,9 M le 15/12/2026. Elle redonne exactement le chiffre de CoinGecko depuis le 12/06/2026. Avant, CoinGecko retirait aussi d'autres soldes, dont les THOR stakés en yTHOR ; en les remettant, son chiffre a gagné 48,4 M le 02/04 et 51,6 M le 12/06, sans création de THOR.",
-          "en": "CoinGecko's current rule, read on-chain: 500M THOR − the THOR at the burn address, i.e. 260.5M on 15 Dec 2025 and 251.9M on 15 Dec 2026. It gives exactly CoinGecko's figure since 12 Jun 2026. Before, CoinGecko also removed other balances, including THOR staked as yTHOR; when it added them back, its figure gained 48.4M on 2 Apr and 51.6M on 12 Jun, with no THOR created."
+          "fr": "Règle actuelle de CoinGecko, lue on-chain : 500 M THOR − les THOR à l'adresse de burn, soit 260,5 M le 15/12/2025 et 251,9 M le 15/12/2026. Elle redonne le chiffre de CoinGecko aux 5 jours contrôlés du 12/06 au 15/12/2026. Avant, CoinGecko retirait aussi d'autres soldes, dont les THOR stakés en yTHOR ; en les remettant, son chiffre a gagné 48,4 M le 02/04 et 51,6 M le 12/06, sans création de THOR.",
+          "en": "CoinGecko's current rule, read on-chain: 500M THOR − the THOR at the burn address, i.e. 260.5M on 15 Dec 2025 and 251.9M on 15 Dec 2026. It gives CoinGecko's figure on the 5 days checked from 12 Jun to 15 Dec 2026. Before, CoinGecko also removed other balances, including THOR staked as yTHOR; when it added them back, its figure gained 48.4M on 2 Apr and 51.6M on 12 Jun, with no THOR created."
         },
         "sauts": [],
         "regle_transition": null
@@ -6974,8 +6974,8 @@
         "date_fin": "2026-12-15",
         "fin": 95076249.91711307,
         "note": {
-          "fr": "Règle de CoinGecko, lue on-chain : offre totale de RAM − RAM détenus par le contrat xRAM, soit 68,6 M le 15/12/2025 et 95,1 M le 15/12/2026. Elle redonne le chiffre de CoinGecko (écart d'au plus 0,09 %) à 42 jours contrôlés, dont ceux de ses variations de plus de 3 % : ce sont des émissions et des conversions entre RAM et xRAM. Seule exception : le 01/09/2026, CoinGecko affiche environ 10 M RAM de plus que notre lecture ; l'écart disparaît le lendemain.",
-          "en": "CoinGecko's rule, read on-chain: total RAM supply − RAM held by the xRAM contract, i.e. 68.6M on 15 Dec 2025 and 95.1M on 15 Dec 2026. It gives CoinGecko's figure (gap of at most 0.09%) on 42 days checked, including those of its changes above 3%: they are emissions and conversions between RAM and xRAM. Only exception: on 1 Sep 2026, CoinGecko shows about 10M more RAM than our reading; the gap is gone the next day."
+          "fr": "Règle de CoinGecko, lue on-chain : offre totale de RAM − RAM détenus par le contrat xRAM, soit 68,6 M le 15/12/2025 et 95,1 M le 15/12/2026. Elle redonne le chiffre de CoinGecko (écart de moins de 0,1 %) à 42 jours contrôlés, dont ceux de ses variations de plus de 3 % : ce sont des émissions et des conversions entre RAM et xRAM. Seule exception : le 01/09/2026, CoinGecko affiche environ 10 M RAM de plus que notre lecture ; l'écart disparaît le lendemain.",
+          "en": "CoinGecko's rule, read on-chain: total RAM supply − RAM held by the xRAM contract, i.e. 68.6M on 15 Dec 2025 and 95.1M on 15 Dec 2026. It gives CoinGecko's figure (gap below 0.1%) on 42 days checked, including those of its changes above 3%: they are emissions and conversions between RAM and xRAM. Only exception: on 1 Sep 2026, CoinGecko shows about 10M more RAM than our reading; the gap is gone the next day."
         },
         "sauts": [],
         "regle_transition": null
@@ -7048,8 +7048,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Venus (prêts et emprunts, surtout sur BNB Chain) consacre 40 % de ses revenus d'intérêts et 20 % des pénalités de liquidation de BNB Chain aux utilisateurs qui stakent des XVS. Jusqu'en juin 2026, la moitié de la part des intérêts et toute celle des liquidations rachetaient des XVS versés aux stakers du coffre ; depuis le 01/07/2026, tout va au programme Prime. Le reste va à la trésorerie et à un fonds de risque. Il n'y a pas de burn de XVS. Compté : le Holders Revenue de DefiLlama, calculé avec les parts lues dans le contrat qui répartit les revenus.",
-        "en": "Venus (lending and borrowing, mostly on BNB Chain) gives 40% of its interest revenue and 20% of liquidation penalties on BNB Chain to users who stake XVS. Until June 2026, half of the interest share and all of the liquidation share bought back XVS paid to vault stakers; since 1 Jul 2026, everything goes to the Prime program. The rest goes to the treasury and a risk fund. There is no XVS burn. Counted: DefiLlama's Holders Revenue, calculated with the shares read from the contract that splits revenue."
+        "fr": "Venus (prêts et emprunts, surtout sur BNB Chain) consacre 40 % de ses revenus d'intérêts et 20 % des pénalités de liquidation de BNB Chain aux utilisateurs qui stakent des XVS. Jusqu'en juin 2026, la moitié de la part des intérêts et toute celle des liquidations rachetaient des XVS versés aux stakers du coffre ; depuis le 01/07/2026, tout va au programme Prime. Le reste va à la trésorerie et à un fonds de risque ; jusqu'au 29/01/2026, une partie finançait aussi un burn de BNB, non compté. Il n'y a pas de burn de XVS. Compté : le Holders Revenue de DefiLlama, calculé avec les parts lues dans le contrat qui répartit les revenus.",
+        "en": "Venus (lending and borrowing, mostly on BNB Chain) gives 40% of its interest revenue and 20% of liquidation penalties on BNB Chain to users who stake XVS. Until June 2026, half of the interest share and all of the liquidation share bought back XVS paid to vault stakers; since 1 Jul 2026, everything goes to the Prime program. The rest goes to the treasury and a risk fund; until 29 Jan 2026, part of it also funded a BNB burn, not counted. There is no XVS burn. Counted: DefiLlama's Holders Revenue, calculated with the shares read from the contract that splits revenue."
       },
       "garde": null,
       "circulation": {
@@ -7151,6 +7151,13 @@
             "en": "Venus: Prime redesign proposal"
           },
           "url": "https://community.venus.io/t/venus-tokenomics-phase-ii-prime-rewards-redesign/5774"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Venus (parts et dates)",
+            "en": "DefiLlama code: Venus (shares and dates)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/venus-finance.ts"
         }
       ],
       "verifie_le": "2026-12-28"
@@ -7196,8 +7203,8 @@
         "date_fin": "2026-12-15",
         "fin": 17361673.60305064,
         "note": {
-          "fr": "CoinGecko compte toute l'offre de SSV comme en circulation, mais son chiffre (14,70 M) est celui de l'offre lue on-chain début décembre 2025 et n'a pas suivi les créations de SSV depuis. Même règle, lue on-chain : 14,82 M le 15/12/2025 → 17,36 M le 15/12/2026 ; les nouveaux SSV dépassent largement ceux brûlés. Avec le chiffre figé de CoinGecko, la note serait de 81,5. Les baisses et hausses de 3,27 M SSV dans sa série du 01/01 au 26/05/2026 sont des sauts communs à d'autres tokens, sans mouvement d'offre correspondant.",
-          "en": "CoinGecko counts the whole SSV supply as circulating, but its figure (14.70M) is the supply read on-chain in early December 2025 and has not followed the SSV created since. Same rule, read on-chain: 14.82M on 15 Dec 2025 → 17.36M on 15 Dec 2026; new SSV far exceed those burned. With CoinGecko's frozen figure, the score would be 81.5. The drops and rises of 3.27M SSV in its series from 1 Jan to 26 May 2026 are jumps shared with other tokens, with no matching supply movement."
+          "fr": "CoinGecko compte toute l'offre de SSV comme en circulation, mais son chiffre (14,70 M) est celui de l'offre lue on-chain début décembre 2025 et n'a pas suivi les créations de SSV depuis. Même règle, lue on-chain : 14,82 M le 15/12/2025 → 17,36 M le 15/12/2026 ; les nouveaux SSV dépassent largement ceux brûlés. Avec le chiffre figé de CoinGecko, la note serait de 81,5. Les baisses et hausses d'environ 3,3 M SSV dans sa série du 01/01 au 26/05/2026 sont des sauts communs à d'autres tokens, sans mouvement d'offre correspondant.",
+          "en": "CoinGecko counts the whole SSV supply as circulating, but its figure (14.70M) is the supply read on-chain in early December 2025 and has not followed the SSV created since. Same rule, read on-chain: 14.82M on 15 Dec 2025 → 17.36M on 15 Dec 2026; new SSV far exceed those burned. With CoinGecko's frozen figure, the score would be 81.5. The drops and rises of about 3.3M SSV in its series from 1 Jan to 26 May 2026 are jumps shared with other tokens, with no matching supply movement."
         },
         "sauts": [],
         "regle_transition": null
@@ -7219,8 +7226,15 @@
         },
         {
           "label": {
-            "fr": "SSV Network : utilisation des frais",
-            "en": "SSV Network: use of fees"
+            "fr": "Code de DefiLlama : SSV Network (dates et parts)",
+            "en": "DefiLlama code: SSV Network (dates and shares)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/ssv-network.ts"
+        },
+        {
+          "label": {
+            "fr": "SSV Network : projet de staking",
+            "en": "SSV Network: staking plan"
           },
           "url": "https://ssv.network/blog/putting-millions-in-ssv-network-fees-to-work"
         },

@@ -417,6 +417,7 @@
       "exception": false
     }
   ],
+  "note_controles": null,
   "rpc": "https://hyperliquid-rpc.publicnode.com",
   "contrat": "0x555570a286F15EbDFE42B66eDE2f724Aa1AB5555",
   "exclus": {

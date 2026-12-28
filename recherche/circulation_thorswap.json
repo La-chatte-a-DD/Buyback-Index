@@ -75,6 +75,7 @@
       "exception": false
     }
   ],
+  "note_controles": null,
   "rpc": "https://eth.drpc.org",
   "contrat": "0xa5f2211B9b8170F694421f2046281775E8468044",
   "exclus": {

@@ -9,8 +9,9 @@ Ce script mesure ce qui est arrivé, par pas de 5 jours alignés sur la fin de l
 - burn : THOR reçus par l'adresse 0x…dEaD × prix moyen de THOR sur le pas.
 Exemple : du 01 au 15/01/2026, 30 910 $ + 26 430 $ + 38 375 $ aux stakers et 32 772 $ brûlés, soit 70,6 %
 des 182 098 $ de revenus.
-Prix : CoinGecko, 0 h UTC (PRIX_AVANT pour les jours que son API ne donne plus). Les frais encore en attente
-dans le contrat ne comptent pas tant qu'ils ne sont pas versés.
+Prix : CoinGecko, 0 h UTC ; du 16 au 28/12/2025, que son API ne donne plus, un seul prix par pas (PRIX_AVANT).
+Les frais encore en attente ne comptent pas tant qu'ils ne sont pas versés : 79 881 USDC le 15/12/2026 dans
+l'ancien contrat de distribution V5, 0x335Fd459eADf098f8B2f26692936Ee3D5Bb425A2.
 
 Usage : python recherche/distribution_thorswap.py   (écrit distribution_thorswap.json ; reporter ensuite les
         montants dans pilote_v3_retenu.json, règle « manuel »)
