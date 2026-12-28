@@ -736,6 +736,13 @@ def periodes_gardees(regle, hr, fin, erreurs):
         if absents:
             erreurs.append(f"périodes gardées : libellé absent chez DefiLlama ({', '.join(absents)})")
             return None
+        # libellé renommé en cours de période : ses rachats seraient comptés comme versés, sans que le total change
+        limite = (fin - 60 * JOUR).isoformat()
+        arretes = sorted({g["libelle"] for g in periodes if "libelle" in g and g["au"] is None
+                          and max(detail[g["libelle"]]) < limite})
+        if arretes:
+            erreurs.append(f"périodes gardées : libellé absent depuis 60 jours, renommé ? ({', '.join(arretes)})")
+            return None
     resultat = {}
     for n in DUREES:
         debut = fin - (n - 1) * JOUR

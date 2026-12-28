@@ -964,7 +964,9 @@ class TestPeriodesGardees(unittest.TestCase):
         # détail absent, libellé inconnu, ou libellés qui ne redonnent pas le total : erreur, rien n'est retenu
         for libelles, attendu in (({"url": "u"}, "relancer"), (None, "relancer"),
                                   ({"par_jour": {"Autre": {j: 10 for j in jours}}}, "absent"),
-                                  ({"par_jour": {"Rachats": {j: 8 for j in jours}}}, "ne redonne pas")):
+                                  ({"par_jour": {"Rachats": {j: 8 for j in jours}}}, "ne redonne pas"),
+                                  ({"par_jour": {"Rachats": {j: 10 for j in jours if j < "2026-10-01"},
+                                                 "Rachats 2": {j: 10 for j in jours if j >= "2026-10-01"}}}, "renommé")):
             r = p.retenu_calcule(regle, dict(hr, libelles=libelles), fin)
             self.assertIsNone(r["retenu_365j"])
             self.assertIn(attendu, r["erreur"])

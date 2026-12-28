@@ -7165,8 +7165,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Railgun (transferts privés) prélève 0,25 % à l'entrée et à la sortie des fonds. Ces frais vont à la trésorerie de la DAO, qui verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL : 2 % jusqu'en juillet 2026, 4,2 % depuis. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, soit les WETH et DAI reçus par le contrat qui paie les stakers sur Ethereum. Les RAIL versés en plus par la trésorerie ne viennent pas des frais : non comptés.",
-        "en": "Railgun (private transfers) takes 0.25% when funds enter and leave. These fees go to the DAO treasury, which pays a fraction of its tokens every two weeks to holders who lock their RAIL: 2% until July 2026, 4.2% since. There is no buyback or burn. Counted: DefiLlama's Holders Revenue, i.e. the WETH and DAI received by the contract that pays stakers on Ethereum. The RAIL also paid by the treasury does not come from fees: not counted."
+        "fr": "Railgun (transferts privés) prélève 0,25 % à l'entrée et à la sortie des fonds. Sur Ethereum et Arbitrum, ces frais vont à la DAO, dont la trésorerie verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL : 2 % jusqu'en juillet 2026, 4,2 % depuis. C'est une fraction de tout le stock, qui contient aussi des frais d'années passées. Il n'y a ni rachat ni burn. Les revenus comptés comprennent 0,18 M$ de Polygon et BNB Chain, qui ont leurs propres tokens ; sans eux, la note serait de 41,2. Compté : le Holders Revenue de DefiLlama, soit les WETH et DAI reçus par le contrat qui paie les stakers sur Ethereum. Les RAIL versés en plus par la trésorerie ne viennent pas des frais : non comptés.",
+        "en": "Railgun (private transfers) takes 0.25% when funds enter and leave. On Ethereum and Arbitrum, these fees go to the DAO, whose treasury pays a fraction of its tokens every two weeks to holders who lock their RAIL: 2% until July 2026, 4.2% since. This is a fraction of the whole stock, which also contains fees from past years. There is no buyback or burn. The revenue counted includes $0.18M from Polygon and BNB Chain, which have their own tokens; without it, the score would be 41.2. Counted: DefiLlama's Holders Revenue, i.e. the WETH and DAI received by the contract that pays stakers on Ethereum. The RAIL also paid by the treasury does not come from fees: not counted."
       },
       "garde": null,
       "circulation": {
@@ -7188,8 +7188,8 @@
             "variation": 2500000.0,
             "explique": true,
             "texte": {
-              "fr": "Création de 2 500 000 RAIL au profit de la trésorerie de la DAO, le 18/07/2026 à 18 h 15 UTC, après un vote.",
-              "en": "Creation of 2,500,000 RAIL for the DAO treasury, on 18 Jul 2026 at 18:15 UTC, after a vote."
+              "fr": "Création de 2 500 000 RAIL au profit de la trésorerie de la DAO, le 18/07/2026 à 18 h 15 UTC (lu on-chain).",
+              "en": "Creation of 2,500,000 RAIL for the DAO treasury, on 18 Jul 2026 at 18:15 UTC (read on-chain)."
             },
             "sources": [
               {
@@ -7198,13 +7198,6 @@
                   "en": "Etherscan: creation of 2.5M RAIL (18 Jul 2026)"
                 },
                 "url": "https://etherscan.io/tx/0x01b125307242dcb57f77aa1c925ac1b0af56dc29616631336bb15f25fdca1778"
-              },
-              {
-                "label": {
-                  "fr": "ETHBEAT : gouvernance et trésorerie de Railgun",
-                  "en": "ETHBEAT: Railgun governance and treasury"
-                },
-                "url": "https://ethbeat.org/privacy/projects/railgun"
               }
             ]
           }
@@ -7232,6 +7225,20 @@
             "en": "Railgun: staker rewards"
           },
           "url": "https://docs.railgun.org/wiki/rail-token/rail-security-rewards"
+        },
+        {
+          "label": {
+            "fr": "Railgun : tokens séparés sur Polygon et BNB Chain",
+            "en": "Railgun: separate tokens on Polygon and BNB Chain"
+          },
+          "url": "https://docs.railgun.org/wiki/rail-token/rail-token-overview"
+        },
+        {
+          "label": {
+            "fr": "Blockworks Research : versement porté de 2 % à 4,2 %, chaînes concernées",
+            "en": "Blockworks Research: payout raised from 2% to 4.2%, chains concerned"
+          },
+          "url": "https://blockworks-research.beehiiv.com/p/railgun-s-base-case"
         },
         {
           "label": {
@@ -7275,8 +7282,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "dYdX (contrats perpétuels) partage ses frais nets ainsi depuis le vote du 13/11/2025 : 75 % rachètent des DYDX, 15 % vont aux stakers, 5 % à la trésorerie de la DAO et 5 % au coffre de liquidité. Les DYDX rachetés sont stakés et gardés sur un compte géré par la Treasury SubDAO : ils ne sont ni brûlés ni distribués, donc non comptés et affichés à part. Compté : la part de DefiLlama versée aux stakers.",
-        "en": "dYdX (perpetual contracts) has split its net fees as follows since the vote of 13 Nov 2025: 75% buys back DYDX, 15% goes to stakers, 5% to the DAO treasury and 5% to the liquidity vault. The DYDX bought back is staked and held in an account managed by the Treasury SubDAO: it is neither burned nor distributed, so it is not counted and is shown separately. Counted: the share DefiLlama reports as paid to stakers."
+        "fr": "dYdX (contrats perpétuels) partage ses frais nets ainsi depuis le vote du 13/11/2025 : 75 % rachètent des DYDX, 15 % vont aux stakers, 5 % à la trésorerie de la DAO et 5 % au coffre de liquidité. Les DYDX rachetés sont stakés et gardés sur un compte géré par la Treasury SubDAO : ils ne sont ni brûlés ni distribués, donc non comptés et affichés à part. Compté : la part de DefiLlama versée aux stakers, avant la commission des validateurs. Une partie revient à la DAO, qui stake aussi : environ 44 000 $ au premier semestre 2026 d'après son bilan, soit un cinquième du montant compté sur ce semestre ; ce qu'elle reçoit n'est pas déduit.",
+        "en": "dYdX (perpetual contracts) has split its net fees as follows since the vote of 13 Nov 2025: 75% buys back DYDX, 15% goes to stakers, 5% to the DAO treasury and 5% to the liquidity vault. The DYDX bought back is staked and held in an account managed by the Treasury SubDAO: it is neither burned nor distributed, so it is not counted and is shown separately. Counted: the share DefiLlama reports as paid to stakers, before validator commission. Part of it goes back to the DAO, which also stakes: about $44,000 in the first half of 2026 according to its update, i.e. one fifth of the amount counted for that half; what it receives is not deducted."
       },
       "garde": [
         {
@@ -7361,17 +7368,17 @@
         },
         {
           "label": {
+            "fr": "dYdX Chain : proposition n° 313, partage des revenus",
+            "en": "dYdX Chain: proposal #313, revenue sharing"
+          },
+          "url": "https://dydx-rest.publicnode.com/cosmos/gov/v1/proposals/313"
+        },
+        {
+          "label": {
             "fr": "Treasury SubDAO de dYdX : bilan du premier semestre 2026",
             "en": "dYdX Treasury SubDAO: first-half 2026 update"
           },
           "url": "https://dydx.forum/t/dydx-treasury-subdao-community-update-h1-2026/5142"
-        },
-        {
-          "label": {
-            "fr": "CoinDesk : vote n° 313, 75 % des frais aux rachats (13/11/2025)",
-            "en": "CoinDesk: vote #313, 75% of fees to buybacks (13 Nov 2025)"
-          },
-          "url": "https://www.coindesk.com/tech/2025/11/13/dydx-governance-approves-buyback-increase-to-75-of-protocol-revenue"
         }
       ],
       "verifie_le": "2026-12-28"
@@ -7415,8 +7422,8 @@
         "jours": 51
       },
       "mecanisme": {
-        "fr": "Fables (DEX sur Robinhood Chain) verse aux détenteurs qui bloquent leurs FABLES et votent tous les frais de la liquidité stakée et 10 % des frais de la liquidité non stakée. DefiLlama y ajoute les incitations de vote payées par des tiers, sans celles de l'équipe : c'est pourquoi le montant versé dépasse les revenus du protocole. Il n'y a ni rachat ni burn. Des FABLES sont émis chaque semaine pour les fournisseurs de liquidité. Compté : le Holders Revenue de DefiLlama, à partir du lancement du partage le 20/10/2026.",
-        "en": "Fables (a DEX on Robinhood Chain) pays holders who lock their FABLES and vote all the fees from staked liquidity and 10% of the fees from unstaked liquidity. DefiLlama adds vote incentives paid by third parties, excluding the team's: this is why the amount paid exceeds protocol revenue. There is no buyback or burn. FABLES are issued every week for liquidity providers. Counted: DefiLlama's Holders Revenue, from the launch of fee sharing on 20 Oct 2026."
+        "fr": "Fables (DEX sur Robinhood Chain) attribue aux détenteurs qui bloquent leurs FABLES et votent les frais de la liquidité stakée et 10 % des frais de la liquidité non stakée, pour les pools qui reçoivent des votes. DefiLlama y ajoute les incitations de vote payées par des tiers, sans celles de l'équipe : c'est pourquoi le montant attribué dépasse les revenus du protocole. Il n'y a ni rachat ni burn. Des FABLES sont émis chaque semaine pour les fournisseurs de liquidité. Compté : le Holders Revenue de DefiLlama, à partir du lancement du partage le 20/10/2026.",
+        "en": "Fables (a DEX on Robinhood Chain) allocates to holders who lock their FABLES and vote the fees from staked liquidity and 10% of the fees from unstaked liquidity, for pools that receive votes. DefiLlama adds vote incentives paid by third parties, excluding the team's: this is why the amount allocated exceeds protocol revenue. There is no buyback or burn. FABLES are issued every week for liquidity providers. Counted: DefiLlama's Holders Revenue, from the launch of fee sharing on 20 Oct 2026."
       },
       "garde": null,
       "circulation": {
@@ -7567,8 +7574,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "L'émetteur du token GRVT (plateforme de contrats perpétuels) rachète des GRVT sur le marché par un intermédiaire, puis les brûle avec la fonction du contrat. Des rachats mensuels sont prévus, mais montant et date restent à sa discrétion ; la part des revenus utilisée n'est pas annoncée. Lu on-chain : 2,0 M GRVT brûlés au 15/12/2026 et 2,8 M au 28/12/2026, sur 1 milliard.",
-        "en": "The issuer of the GRVT token (a perpetuals platform) buys back GRVT on the market through an intermediary, then burns it with the contract's function. Monthly buybacks are planned, but amount and date remain at its discretion; the share of revenue used is not announced. Read on-chain: 2.0M GRVT burned at 15 Dec 2026 and 2.8M at 28 Dec 2026, out of 1 billion."
+        "fr": "L'émetteur du token GRVT (plateforme de contrats perpétuels) rachète des GRVT sur le marché par un intermédiaire, puis les brûle avec la fonction du contrat. Des rachats mensuels sont prévus, mais montant et date restent à la discrétion de la Fondation, qui alloue les fonds, et de l'émetteur ; la part des revenus utilisée n'est pas annoncée. Lu on-chain : 2,0 M GRVT brûlés au 15/12/2026 et 2,8 M au 28/12/2026, sur 1 milliard.",
+        "en": "The issuer of the GRVT token (a perpetuals platform) buys back GRVT on the market through an intermediary, then burns it with the contract's function. Monthly buybacks are planned, but amount and date remain at the discretion of the Foundation, which allocates the funds, and of the issuer; the share of revenue used is not announced. Read on-chain: 2.0M GRVT burned at 15 Dec 2026 and 2.8M at 28 Dec 2026, out of 1 billion."
       },
       "garde": null,
       "circulation": null,
@@ -7624,8 +7631,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "GODL (jeu de minage sur Solana) prélève 10 % des SOL des cases perdantes à chaque tour pour racheter des GODL. D'après la documentation, 10 % des GODL achetés vont aux stakers ; le reste est retiré de l'offre, mais peut être recréé tant que l'offre reste sous 2,1 M. DefiLlama ne mesure pas les achats : il compte 99 % des SOL reçus par la trésorerie.",
-        "en": "GODL (a mining game on Solana) takes 10% of the SOL on losing tiles in each round to buy back GODL. According to the docs, 10% of the GODL bought goes to stakers; the rest is removed from supply, but can be created again as long as supply stays under 2.1M. DefiLlama does not measure the purchases: it counts 99% of the SOL received by the treasury."
+        "fr": "GODL (jeu de minage sur Solana) prélève 10 % des SOL des cases perdantes à chaque tour pour racheter des GODL. D'après la documentation, 10 % des GODL achetés vont aux stakers et des GODL brûlés peuvent être recréés tant que l'offre reste sous 2,1 M ; d'après DefiLlama, le reste des achats est brûlé. À part, 1,2 % des SOL misés achètent de l'or tokenisé pour les stakers et les détenteurs de GODL non réclamés. DefiLlama ne mesure pas les achats : il compte 99 % des SOL reçus par la trésorerie.",
+        "en": "GODL (a mining game on Solana) takes 10% of the SOL on losing tiles in each round to buy back GODL. According to the docs, 10% of the GODL bought goes to stakers and burned GODL can be created again as long as supply stays under 2.1M; according to DefiLlama, the rest of the purchases is burned. Separately, 1.2% of the SOL staked by players buys tokenized gold for stakers and holders of unclaimed GODL. DefiLlama does not measure the purchases: it counts 99% of the SOL received by the treasury."
       },
       "garde": null,
       "circulation": null,

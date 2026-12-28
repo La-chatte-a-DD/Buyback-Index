@@ -7811,8 +7811,8 @@
     "en": "0.25% fee when funds enter and leave the private balance (Ethereum, Arbitrum, BNB Chain, Polygon)"
    },
    "resume": {
-    "fr": "Les frais vont à la trésorerie de la DAO, qui verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL ; il n'y a ni rachat ni burn.",
-    "en": "Fees go to the DAO treasury, which pays a fraction of its tokens every two weeks to holders who lock their RAIL; there is no buyback or burn."
+    "fr": "Les frais d'Ethereum et d'Arbitrum vont à la DAO, dont la trésorerie verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL ; il n'y a ni rachat ni burn.",
+    "en": "Fees from Ethereum and Arbitrum go to the DAO, whose treasury pays a fraction of its tokens every two weeks to holders who lock their RAIL; there is no buyback or burn."
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 60 M RAIL existent (maximum 100 M), dont 42,5 M bloqués par les détenteurs dans le contrat de staking et 1,8 M dans la trésorerie de la DAO.",
@@ -7820,8 +7820,12 @@
    },
    "alertes": [
     {
-     "fr": "2,5 M RAIL ont été créés le 18/07/2026 au profit de la trésorerie, après un vote de la DAO ; 40 M de plus peuvent encore l'être par vote",
-     "en": "2.5M RAIL were created on 18 Jul 2026 for the treasury, after a DAO vote; 40M more can still be created by vote"
+     "fr": "2,5 M RAIL ont été créés le 18/07/2026 au profit de la trésorerie ; 40 M de plus peuvent l'être avant le maximum",
+     "en": "2.5M RAIL were created on 18 Jul 2026 for the treasury; 40M more can be created before the maximum"
+    },
+    {
+     "fr": "Polygon et BNB Chain ont leurs propres tokens (RAILPOLY, RAILBSC) : leurs frais, 4 % des revenus comptés, ne vont pas aux détenteurs de RAIL",
+     "en": "Polygon and BNB Chain have their own tokens (RAILPOLY, RAILBSC): their fees, 4% of the revenue counted, do not go to RAIL holders"
     },
     {
      "fr": "La trésorerie verse aussi des RAIL aux stakers : ils ne viennent pas des frais et ne sont pas comptés",
@@ -7883,6 +7887,22 @@
     },
     {
      "label": {
+      "fr": "Railgun : tokens séparés sur Polygon et BNB Chain",
+      "en": "Railgun: separate tokens on Polygon and BNB Chain"
+     },
+     "url": "https://docs.railgun.org/wiki/rail-token/rail-token-overview",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Blockworks Research : versement porté de 2 % à 4,2 %, chaînes concernées",
+      "en": "Blockworks Research: payout raised from 2% to 4.2%, chains concerned"
+     },
+     "url": "https://blockworks-research.beehiiv.com/p/railgun-s-base-case",
+     "type": "tiers"
+    },
+    {
+     "label": {
       "fr": "ETHBEAT : gouvernance et trésorerie de Railgun",
       "en": "ETHBEAT: Railgun governance and treasury"
      },
@@ -7933,13 +7953,17 @@
     "en": "75% of net fees buy back DYDX, which is staked and held; 15% is paid to stakers, 5% goes to the treasury and 5% to the liquidity vault."
    },
    "detention": {
-    "fr": "Lu on-chain le 28/12/2026 : le compte de rachat stake 30,7 M DYDX sur 1 milliard créés. La trésorerie de la DAO en stakait 88,1 M fin juin 2026, d'après son bilan.",
-    "en": "Read on-chain on 28 Dec 2026: the buyback account stakes 30.7M DYDX out of 1 billion created. The DAO treasury staked 88.1M at the end of June 2026, according to its update."
+    "fr": "Lu on-chain le 28/12/2026 : le compte de rachat stake 30,7 M DYDX sur 1 milliard créés. Fin juin 2026, la trésorerie de la DAO en stakait 88,1 M, dont 22,2 M venus des rachats, d'après son bilan.",
+    "en": "Read on-chain on 28 Dec 2026: the buyback account stakes 30.7M DYDX out of 1 billion created. At the end of June 2026, the DAO treasury staked 88.1M, of which 22.2M came from buybacks, according to its update."
    },
    "alertes": [
     {
      "fr": "Les DYDX rachetés ne sont ni brûlés ni distribués : ils peuvent être déstakés en 21 jours",
      "en": "The DYDX bought back is neither burned nor distributed: it can be unstaked in 21 days"
+    },
+    {
+     "fr": "La DAO stake elle-même des DYDX : une partie du montant compté pour les stakers lui revient",
+     "en": "The DAO itself stakes DYDX: part of the amount counted for stakers goes back to it"
     }
    ],
    "programme": [
@@ -7969,6 +7993,14 @@
      },
      "url": "https://buyback.dydx.trade/",
      "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "dYdX Chain : proposition n° 313, partage des revenus",
+      "en": "dYdX Chain: proposal #313, revenue sharing"
+     },
+     "url": "https://dydx-rest.publicnode.com/cosmos/gov/v1/proposals/313",
+     "type": "on-chain"
     },
     {
      "label": {
@@ -8030,8 +8062,8 @@
     "en": "Fees from staked liquidity go to holders who lock their FABLES (veFABLES) and vote, along with 10% of the fees from unstaked liquidity; there is no buyback or burn."
    },
    "detention": {
-    "fr": "Lu on-chain le 28/12/2026 : 183,6 M FABLES existent, sur 1 milliard au maximum. Répartition publiée avant le lancement : émissions 50 %, communauté 12 %, équipe 8 % (la moitié bloquée en veFABLES, l'autre débloquée après six mois), le reste entre écosystème, réserve, subventions, fonctionnement et liquidité.",
-    "en": "Read on-chain on 28 Dec 2026: 183.6M FABLES exist, out of a maximum of 1 billion. Allocation published before launch: emissions 50%, community 12%, team 8% (half locked as veFABLES, the other half unlocking after six months), the rest split between ecosystem, reserve, grants, operations and liquidity."
+    "fr": "Lu on-chain le 28/12/2026 : 183,6 M FABLES existent, sur 1 milliard au maximum. Répartition publiée avant le lancement : émissions 50 %, communauté 12 %, équipe 8 % (la moitié bloquée en veFABLES, l'autre débloquée peu à peu à partir du sixième mois), le reste entre écosystème, réserve, subventions, fonctionnement, liquidité et détenteurs de PROLOGUE.",
+    "en": "Read on-chain on 28 Dec 2026: 183.6M FABLES exist, out of a maximum of 1 billion. Allocation published before launch: emissions 50%, community 12%, team 8% (half locked as veFABLES, the other half unlocking gradually from month six), the rest split between ecosystem, reserve, grants, operations, liquidity and PROLOGUE holders."
    },
    "alertes": [
     {
@@ -8049,8 +8081,8 @@
      "en": "Protocol launched on 18 Aug 2026; token and fee sharing launched on 20 Oct 2026"
     },
     {
-     "fr": "Du 20/10 au 15/12/2026 : 0,77 M$ versés aux votants (dont 0,06 M$ d'incitations de tiers), pour 0,71 M$ de revenus du protocole (DefiLlama)",
-     "en": "From 20 Oct to 15 Dec 2026: $0.77M paid to voters (including $0.06M of third-party incentives), for $0.71M of protocol revenue (DefiLlama)"
+     "fr": "Du 20/10 au 15/12/2026 : 0,77 M$ attribués aux votants (dont 0,06 M$ d'incitations de tiers), pour 0,71 M$ de revenus du protocole (DefiLlama)",
+     "en": "From 20 Oct to 15 Dec 2026: $0.77M allocated to voters (including $0.06M of third-party incentives), for $0.71M of protocol revenue (DefiLlama)"
     }
    ],
    "preuves": [
@@ -8069,6 +8101,14 @@
       "en": "TokenPost: FABLES token launch on 20 Oct 2026"
      },
      "url": "https://www.tokenpost.com/news/technology/25802",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "Bittime : dates de lancement, répartition et déblocages de FABLES",
+      "en": "Bittime: launch dates, allocation and unlocks of FABLES"
+     },
+     "url": "https://www.bittime.com/en/blog/apa-itu-fables-fables-fungsi-token-dan-tokenomics",
      "type": "média"
     },
     {
@@ -8119,8 +8159,8 @@
     "en": "Trading fees of the platform (amount not published by DefiLlama)"
    },
    "resume": {
-    "fr": "L'émetteur du token rachète des GRVT sur le marché puis les brûle, chaque mois en principe ; montant et date sont à sa discrétion.",
-    "en": "The token's issuer buys back GRVT on the market and burns it, monthly in principle; amount and date are at its discretion."
+    "fr": "L'émetteur du token rachète des GRVT sur le marché puis les brûle, chaque mois en principe ; montant et date sont à la discrétion de la Fondation et de l'émetteur.",
+    "en": "The token's issuer buys back GRVT on the market and burns it, monthly in principle; amount and date are at the discretion of the Foundation and the issuer."
    },
    "detention": {
     "fr": "Lu on-chain : 1 milliard de GRVT au départ, 998,0 M le 15/12/2026 et 997,2 M le 28/12/2026 après les burns. CoinGecko en compte 114,3 M en circulation, un chiffre inchangé depuis juillet 2026.",
@@ -8207,8 +8247,8 @@
     "en": "Share of the SOL players stake in each round (mining game on Solana)"
    },
    "resume": {
-    "fr": "10 % des SOL des cases perdantes rachètent des GODL : 10 % des GODL achetés vont aux stakers, le reste est retiré de l'offre mais peut être recréé sous le plafond de 2,1 M.",
-    "en": "10% of the SOL on losing tiles buys back GODL: 10% of the GODL bought goes to stakers, the rest is removed from supply but can be created again under the 2.1M cap."
+    "fr": "10 % des SOL des cases perdantes rachètent des GODL : 10 % des GODL achetés vont aux stakers ; le reste est brûlé d'après DefiLlama, mais des GODL brûlés peuvent être recréés sous le plafond de 2,1 M.",
+    "en": "10% of the SOL on losing tiles buys back GODL: 10% of the GODL bought goes to stakers; the rest is burned according to DefiLlama, but burned GODL can be created again under the 2.1M cap."
    },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 : 1,81 M GODL existent, sur 2,1 M au maximum, et de nouveaux GODL peuvent être créés (droit de création actif). D'après la documentation, aucune part pour l'équipe.",
