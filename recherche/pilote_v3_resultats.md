@@ -863,9 +863,9 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 3 |
 | PancakeSwap | 74.0 | 3 | 65.7 | 20 | 65.7 | 14 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
-| PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 16 |
+| PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 15 |
 | Render Network | 72.0 | 6 | 88.5 | 9 | 88.5 | 5 |
-| Pendle | 72.0 | 6 | 69.3 | 19 | 69.3 | 13 |
+| Pendle | 72.0 | 6 | 69.3 | 18 | 69.3 | 12 |
 | Pump.fun | 71.0 | 8 | 48.4 | 30 | 48.4 | 22 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
 | Lighter | 69.0 | 10 | 90.8 | 8 | 64.2 | 18 |
@@ -889,8 +889,8 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 7 |
 | World Liberty Financial | 51.0 | 29 | 7.7 | 47 | 3.9 | 36 |
 | Derive | 51.0 | 29 | 42.2 | 32 | 0.0 | 40 |
-| LayerZero | 51.0 | 29 | 30.9 | 37 | 0.0 | 40 |
-| ORE | 50.0 | 32 | 77.5 | 14 | 77.5 | 8 |
+| LayerZero | 51.0 | 29 | 30.9 | 36 | 0.0 | 40 |
+| ORE | 50.0 | 32 | 68.1 | 19 | 68.1 | 13 |
 | Spark | 49.0 | 33 | 41.6 | 33 | 0.0 | 40 |
 | Meteora | 47.0 | 34 | 7.0 | 48 | 2.9 | 37 |
 | Chainlink | 45.0 | 35 | 90.8 | 7 | 0.0 | 40 |
@@ -898,23 +898,23 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Lido | 23.0 | 37 | 29.1 | 39 | 0.0 | 40 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
 | StonkFun | — | — | 59.4 | 24 | 59.4 | 19 |
-| nest | — | — | 65.3 | 21 | 65.3 | 15 |
+| nest | — | — | 65.3 | 21 | 65.3 | 14 |
 | Tornado Cash | — | — | 100.0 | 1 | 100.0 | 1 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
 | Usual | — | — | 13.3 | 45 | 13.3 | 33 |
 | Sat Rush | — | — | 23.1 | 43 | 23.1 | 31 |
-| Convex | — | — | 92.3 | 5 | 75.4 | 9 |
+| Convex | — | — | 92.3 | 5 | 75.4 | 8 |
 | Yield Basis | — | — | 26.3 | 41 | 26.3 | 29 |
 | Hydrex | — | — | 58.1 | 27 | 58.1 | 20 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
-| Pons | — | — | 65.2 | 22 | 65.2 | 17 |
-| THORSwap | — | — | 75.0 | 16 | 40.2 | 24 |
-| RamsesX | — | — | 69.3 | 18 | 69.3 | 12 |
+| Pons | — | — | 65.2 | 22 | 65.2 | 16 |
+| THORSwap | — | — | 75.0 | 15 | 40.2 | 24 |
+| RamsesX | — | — | 69.3 | 17 | 69.3 | 11 |
 | Venus | — | — | 29.0 | 40 | 29.0 | 28 |
-| SSV Network | — | — | 69.6 | 17 | 69.6 | 11 |
+| SSV Network | — | — | 69.6 | 16 | 69.6 | 10 |
 | Railgun | — | — | 39.5 | 34 | 39.5 | 25 |
 | dYdX | — | — | 90.9 | 6 | 15.2 | 32 |
-| Fables | — | — | 75.0 | 15 | 75.0 | 10 |
+| Fables | — | — | 75.0 | 14 | 75.0 | 9 |
 | Grvt | — | — | non calculable | non calculable | à compléter | à compléter |
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
 
