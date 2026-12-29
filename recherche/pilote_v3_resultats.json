@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-29T11:38:18.220287+00:00",
+  "date_recalcul": "2026-12-29T12:06:04.724986+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -6077,31 +6077,31 @@
           "exclusions": [],
           "periodes_gardees": [
             {
-              "du": "2026-03-04",
+              "du": "2026-02-25",
               "au": null,
-              "raison": "Récompenses des stakers suspendues jusqu'à 90 $ ; GMX rachetés gardés en trésorerie",
+              "raison": "Récompenses des stakers suspendues jusqu'à 90 $ ; GMX rachetés gardés en trésorerie. Dès la semaine du 25/02 au 03/03 : ses 38 837 GMX sont allés dans un contrat du projet le 04/03, pas aux stakers (tx 0x6d73d095…b0a9)",
               "source": "https://gov.gmx.io/t/a-strategic-plan-to-neutralize-cex-supply-overhang-and-restore-gmx-price-discovery-revised/5042"
             }
           ]
         },
-        "retenu_365j": 2426622.0,
+        "retenu_365j": 2129070.0,
         "retenu_90j": 0.0,
         "retenu_30j": 0.0,
-        "exclu_365j": 12109561.0,
+        "exclu_365j": 12407113.0,
         "exclusions_365j": [],
         "periodes_365j": [
           {
             "indice": 0,
-            "du": "2026-03-04",
+            "du": "2026-02-25",
             "au": "2026-12-15",
-            "montant": 12109561.0,
-            "raison": "Récompenses des stakers suspendues jusqu'à 90 $ ; GMX rachetés gardés en trésorerie"
+            "montant": 12407113.0,
+            "raison": "Récompenses des stakers suspendues jusqu'à 90 $ ; GMX rachetés gardés en trésorerie. Dès la semaine du 25/02 au 03/03 : ses 38 837 GMX sont allés dans un contrat du projet le 04/03, pas aux stakers (tx 0x6d73d095…b0a9)"
           }
         ]
       },
       "part_frais_365j": 0.4170250834012272,
       "taux_HR_365j": 0.6558611414700751,
-      "taux_retenu_365j": 0.10948727563737995,
+      "taux_retenu_365j": 0.0960619634789747,
       "part_frais_90j": 0.7574500866420553,
       "taux_HR_90j": 0.8880656598334831,
       "taux_retenu_90j": 0.0,
@@ -6109,7 +6109,7 @@
       "taux_HR_30j": 0.8538260022659061,
       "taux_retenu_30j": 0.0,
       "score_E2_brut": 63.178522704519594,
-      "score_E21": 10.54681226304641
+      "score_E21": 9.253563836841593
     },
     "sun": {
       "nom": "SUN",
@@ -38769,13 +38769,13 @@
       "lighter": 18,
       "jupiter": 40,
       "aave": 40,
-      "gmx": 34,
+      "gmx": 35,
       "sun": 30,
       "reserve-protocol": 2,
       "curve": 7,
       "raydium": 40,
       "o1-exchange": "à compléter",
-      "thorchain": 35,
+      "thorchain": 34,
       "sky": 26,
       "geodnet": 23,
       "debridge": 40,

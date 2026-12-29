@@ -793,11 +793,11 @@
     "gmx": {
       "statut": "en_verification",
       "motif": null,
-      "score": 10.54681226304641,
+      "score": 9.253563836841593,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.10948727563737995,
+        "365j": 0.0960619634789747,
         "90j": 0.0,
         "30j": 0.0
       },
@@ -808,24 +808,53 @@
         "30j": 2515550
       },
       "retenu_usd": {
-        "365j": 2426622.0,
+        "365j": 2129070.0,
         "90j": 0.0,
         "30j": 0.0
       },
-      "exclu_usd": 12109561.0,
-      "garde_usd": 12109561.0,
+      "exclu_usd": 12407113.0,
+      "garde_usd": 12407113.0,
       "raison_exclusion": {
-        "fr": "Les GMX rachetés depuis le 04/03/2026 sont gardés en trésorerie, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
-        "en": "GMX bought back since 4 Mar 2026 are kept in the treasury, with no burn or distribution: they do not count in the score and are shown separately."
+        "fr": "Les GMX rachetés depuis le 25/02/2026 sont gardés en trésorerie, sans burn ni distribution : ils ne comptent pas dans le score et sont affichés à part.",
+        "en": "GMX bought back since 25 Feb 2026 are kept in the treasury, with no burn or distribution: they do not count in the score and are shown separately."
       },
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Une part des frais de GMX (27 sur 37 des frais du protocole) rachète des GMX. Jusqu'au 03/03/2026, ces GMX étaient distribués aux stakers (comptés). Depuis le 04/03/2026, un plan voté par la gouvernance suspend les récompenses des stakers jusqu'à un prix de 90 $ : les rachats sont gardés en trésorerie (exclus du score, affichés à part).",
-        "en": "Part of GMX fees (27 out of 37 of protocol fees) buys back GMX. Until 3 Mar 2026, these GMX were distributed to stakers (counted). Since 4 Mar 2026, a governance-approved plan suspends staker rewards until a price of $90: buybacks are kept in the treasury (excluded from the score, shown separately)."
+        "fr": "Une part des frais de GMX (27 sur 37 des frais du protocole) rachète des GMX. Jusqu'au 24/02/2026, ces GMX étaient distribués chaque mercredi aux stakers (comptés ; versements lus on-chain, dernier le 25/02). Un plan voté par la gouvernance suspend les récompenses des stakers jusqu'à un prix de 90 $ : les rachats sont gardés en trésorerie (exclus du score, affichés à part). Ceux de la semaine du 25/02 au 03/03 n'ont déjà plus été distribués : ils ont été envoyés le 04/03 dans un contrat du projet.",
+        "en": "Part of GMX fees (27 out of 37 of protocol fees) buys back GMX. Until 24 Feb 2026, these GMX were distributed to stakers every Wednesday (counted; payments read on-chain, the last one on 25 Feb). A governance-approved plan suspends staker rewards until a price of $90: buybacks are kept in the treasury (excluded from the score, shown separately). Those of the week of 25 Feb to 3 Mar were already not distributed: they were sent to a project contract on 4 Mar."
       },
       "garde": [
+        {
+          "adresse": "0x68863dDE14303BcED249cA8ec6AF85d4694dea6A",
+          "chaine": "Arbitrum",
+          "lien": "https://arbiscan.io/address/0x68863dDE14303BcED249cA8ec6AF85d4694dea6A",
+          "contrat": {
+            "fr": "Contrat GmxTimelock, qui a reçu 38 837 GMX rachetés le 04/03/2026. Il en détenait 142 672 le 29/12/2026 ; aucune sortie de plus de 5 000 GMX depuis mars 2026 d'après l'explorateur Blockscout.",
+            "en": "GmxTimelock contract, which received 38,837 bought-back GMX on 4 Mar 2026. It held 142,672 GMX on 29 Dec 2026; no outflow above 5,000 GMX since March 2026 according to the Blockscout explorer."
+          },
+          "qui_peut_retirer": {
+            "fr": "Son administrateur, le Safe (multisig) 0x2c247a44928d66041d9f7b11a69d7a84d25207ba : 3 signatures sur 4 propriétaires (identités non publiées).",
+            "en": "Its administrator, the Safe (multisig) 0x2c247a44928d66041d9f7b11a69d7a84d25207ba: 3 signatures out of 4 owners (identities not published)."
+          },
+          "delai": {
+            "fr": "Délai réglé dans le contrat : 1 jour.",
+            "en": "Delay set in the contract: 1 day."
+          },
+          "contournement": null,
+          "verrou": "declaration",
+          "verifie_le": "2026-12-29",
+          "sources": [
+            {
+              "label": {
+                "fr": "Arbiscan : contrat GmxTimelock",
+                "en": "Arbiscan: GmxTimelock contract"
+              },
+              "url": "https://arbiscan.io/address/0x68863dDE14303BcED249cA8ec6AF85d4694dea6A"
+            }
+          ]
+        },
         {
           "adresse": "0x729D09932cc56934DBE4E3cB2ab8BbF657dE1609",
           "chaine": "Arbitrum",
@@ -930,13 +959,20 @@
         },
         {
           "label": {
+            "fr": "Arbiscan : rachats de la semaine du 25/02 envoyés au contrat GmxTimelock",
+            "en": "Arbiscan: buybacks of the week of 25 Feb sent to the GmxTimelock contract"
+          },
+          "url": "https://arbiscan.io/tx/0x6d73d0959265ab2439d3534b22beb8002b0768dc09f7f7db9886fd75f2fcb0a9"
+        },
+        {
+          "label": {
             "fr": "Forum GMX : plan stratégique (version révisée)",
             "en": "GMX forum: strategic plan (revised)"
           },
           "url": "https://gov.gmx.io/t/a-strategic-plan-to-neutralize-cex-supply-overhang-and-restore-gmx-price-discovery-revised/5042"
         }
       ],
-      "verifie_le": "2026-12-18"
+      "verifie_le": "2026-12-29"
     },
     "sky": {
       "statut": "en_verification",

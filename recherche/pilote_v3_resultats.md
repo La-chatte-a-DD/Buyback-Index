@@ -179,14 +179,14 @@ Circulation CoinGecko (2025-12-18) — 10 358 952.6 → 10 753 709.0 · Dilution
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| gmx | 365 | 53 146 700.0 | 22 163 507.0 | 14 536 183.0 | 41.7% | 65.6% | 2 426 622.0 | 10.9% |
+| gmx | 365 | 53 146 700.0 | 22 163 507.0 | 14 536 183.0 | 41.7% | 65.6% | 2 129 070.0 | 9.6% |
 | gmx | 90 | 13 273 000.0 | 10 053 635.0 | 8 928 288.0 | 75.7% | 88.8% | 0.0 | 0.0% |
 | gmx | 30 (actuel) | 3 469 946.0 | 2 515 550.0 | 2 147 842.0 | 72.5% | 85.4% | 0.0 | 0.0% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 Rachats gardés (Holders Revenue retiré jour par jour) :
-- du 2026-03-04 au fin de la fenêtre — 12 109 561.0 $ du 2026-03-04 au 2026-12-15 : Récompenses des stakers suspendues jusqu'à 90 $ ; GMX rachetés gardés en trésorerie · source : https://gov.gmx.io/t/a-strategic-plan-to-neutralize-cex-supply-overhang-and-restore-gmx-price-discovery-revised/5042
+- du 2026-02-25 au fin de la fenêtre — 12 407 113.0 $ du 2026-02-25 au 2026-12-15 : Récompenses des stakers suspendues jusqu'à 90 $ ; GMX rachetés gardés en trésorerie. Dès la semaine du 25/02 au 03/03 : ses 38 837 GMX sont allés dans un contrat du projet le 04/03, pas aux stakers (tx 0x6d73d095…b0a9) · source : https://gov.gmx.io/t/a-strategic-plan-to-neutralize-cex-supply-overhang-and-restore-gmx-price-discovery-revised/5042
 
 ## SUN
 
@@ -873,13 +873,13 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Lighter | 69.0 | 10 | 90.8 | 8 | 64.2 | 18 |
 | Jupiter | 68.0 | 11 | 39.4 | 35 | 0.0 | 40 |
 | Aave | 66.0 | 12 | 14.0 | 44 | 0.0 | 40 |
-| GMX | 64.0 | 13 | 63.2 | 23 | 10.5 | 34 |
+| GMX | 64.0 | 13 | 63.2 | 23 | 9.3 | 35 |
 | SUN | 64.0 | 13 | 23.8 | 42 | 23.8 | 30 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 11 | 79.9 | 7 |
 | Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 35 |
+| THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 34 |
 | Sky | 58.0 | 20 | 30.2 | 37 | 30.2 | 26 |
 | Geodnet | 57.0 | 21 | 46.6 | 31 | 46.6 | 23 |
 | deBridge | 57.0 | 21 | 58.4 | 26 | 0.0 | 40 |
