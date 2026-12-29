@@ -2291,34 +2291,37 @@
     "curve": {
       "statut": "en_verification",
       "motif": null,
-      "score": 87.43165227564356,
+      "score": 79.875748253246,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.9711949153285253,
-        "90j": 0.9540503760002542,
-        "30j": 0.9449140526732259
+        "365j": 0.8872635772345393,
+        "90j": 0.8903166165357711,
+        "30j": 0.8862506515280952
       },
       "facteur_dilution": 0.9002482498177837,
       "revenus_usd": {
-        "365j": 23439456.53,
-        "90j": 5212480.52,
-        "30j": 1526823.5199999998
+        "365j": 18185954.900000002,
+        "90j": 3996497.5199999996,
+        "30j": 1286053.5199999998
       },
       "retenu_usd": {
-        "365j": 22764281.0,
-        "90j": 4972969.0,
-        "30j": 1442717.0
+        "365j": 16135735.4,
+        "90j": 3558148.15,
+        "30j": 1139765.77
       },
-      "exclu_usd": 0.0,
+      "exclu_usd": 6628545.6,
       "garde_usd": null,
-      "raison_exclusion": null,
+      "raison_exclusion": {
+        "fr": "Environ 5,3 M$ de primes Votium, versées aux détenteurs de CVX bloqués (retirées aussi des revenus), et 1,4 M$ de frais comptés par DefiLlama mais pas arrivés dans le contrat de distribution des veCRV pendant la période.",
+        "en": "About $5.3M of Votium incentives, paid to holders of locked CVX (also removed from revenue), and $1.4M of fees counted by DefiLlama but which did not reach the veCRV distribution contract during the period."
+      },
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Chaque semaine, la part des frais des pools gardée par le protocole (en général la moitié des frais) et une part des intérêts de crvUSD sont distribuées aux détenteurs de veCRV (CRV bloqués) ; environ 10 % vont à la trésorerie de la DAO. DefiLlama compte aussi les primes (bribes) versées par des tiers aux votants veCRV, dans les revenus comme dans la part reversée. Compté : le Holders Revenue de DefiLlama.",
-        "en": "Every week, the protocol's share of pool fees (usually half of the fee) and part of crvUSD interest are distributed to veCRV holders (locked CRV); about 10% goes to the DAO treasury. DefiLlama also counts bribes paid by third parties to veCRV voters, in revenue as well as in the share returned. Counted: DefiLlama's Holders Revenue."
+        "fr": "Chaque semaine, la part des frais des pools gardée par le protocole (en général la moitié des frais) et une part des intérêts de crvUSD sont distribuées aux détenteurs de veCRV (CRV bloqués) ; environ 10 % vont à la trésorerie de la DAO. Des tiers versent aussi des primes de vote (bribes) aux votants. Compté : les frais arrivés dans le contrat de distribution des veCRV d'après la blockchain (6,5 M$) et les primes de DefiLlama versées aux veCRV (9,6 M$, comptées aussi dans les revenus). Les primes Votium (environ 5,3 M$, estimées avant le 12/07/2026), que DefiLlama ajoute, vont aux détenteurs de CVX bloqués, un autre token : elles sont retirées des montants reversés et des revenus.",
+        "en": "Every week, the protocol's share of pool fees (usually half of the fee) and part of crvUSD interest are distributed to veCRV holders (locked CRV); about 10% goes to the DAO treasury. Third parties also pay vote incentives (bribes) to voters. Counted: the fees that reached the veCRV distribution contract according to the blockchain ($6.5M) and DefiLlama's incentives paid to veCRV ($9.6M, also counted in revenue). The Votium incentives (about $5.3M, estimated before 12 Jul 2026), which DefiLlama adds, go to holders of locked CVX, another token: they are removed from the amounts returned and from revenue."
       },
       "garde": null,
       "circulation": {
@@ -2352,13 +2355,27 @@
         },
         {
           "label": {
+            "fr": "Notre lecture on-chain : frais versés aux veCRV et primes Votium",
+            "en": "Our on-chain reading: fees paid to veCRV and Votium incentives"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_curve.json"
+        },
+        {
+          "label": {
+            "fr": "Lettre d'information de Curve : Votium paie les votes des CVX bloqués",
+            "en": "Curve newsletter: Votium pays for the votes of locked CVX"
+          },
+          "url": "https://curve.substack.com/p/lto-votium"
+        },
+        {
+          "label": {
             "fr": "DefiLlama : méthodologie de Curve DEX (part des veCRV)",
             "en": "DefiLlama: Curve DEX methodology (veCRV share)"
           },
           "url": "https://defillama.com/protocol/curve-dex"
         }
       ],
-      "verifie_le": "2026-12-17"
+      "verifie_le": "2026-12-28"
     },
     "lido": {
       "statut": "rachats_gardes",

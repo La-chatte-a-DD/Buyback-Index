@@ -220,11 +220,13 @@ Circulation CoinGecko (2025-12-18) — 1 435 693 234.3 → 1 594 774 813.0 · Di
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| curve-finance | 365 | 56 088 385.8 | 23 439 456.5 | 22 764 281.0 | 41.8% | 97.1% | 22 764 281.0 | 97.1% |
-| curve-finance | 90 | 14 763 133.8 | 5 212 480.5 | 4 972 969.0 | 35.3% | 95.4% | 4 972 969.0 | 95.4% |
-| curve-finance | 30 (actuel) | 6 029 619.8 | 1 526 823.5 | 1 442 717.0 | 25.3% | 94.5% | 1 442 717.0 | 94.5% |
+| curve-finance | 365 | 56 088 385.8 | 23 439 456.5 | 22 764 281.0 | 41.8% | 97.1% | 16 135 735.4 | 88.7% |
+| curve-finance | 90 | 14 763 133.8 | 5 212 480.5 | 4 972 969.0 | 35.3% | 95.4% | 3 558 148.1 | 89.0% |
+| curve-finance | 30 (actuel) | 6 029 619.8 | 1 526 823.5 | 1 442 717.0 | 25.3% | 94.5% | 1 139 765.8 | 88.6% |
 
-Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
+
+Retiré aussi des revenus — 5 253 501.6 $ sur 365 j, 1 215 983.0 $ sur 90 j, 240 770.0 $ sur 30 j : Primes de vote Votium : payées par des tiers aux détenteurs de CVX bloqués, un autre token, et déjà comptées pour Convex (décision du 28/12/2026) · source : https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_curve.json
 
 ## Raydium
 
@@ -874,7 +876,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | GMX | 64.0 | 13 | 63.2 | 23 | 10.5 | 34 |
 | SUN | 64.0 | 13 | 23.8 | 42 | 23.8 | 30 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 2 |
-| Curve Finance | 59.0 | 16 | 87.4 | 11 | 87.4 | 6 |
+| Curve Finance | 59.0 | 16 | 87.4 | 11 | 79.9 | 7 |
 | Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
 | THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 35 |
@@ -886,7 +888,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Pyth Network | 55.0 | 25 | 49.7 | 28 | 0.0 | 40 |
 | NEAR Protocol | 53.0 | 26 | 87.9 | 10 | 0.0 | 40 |
 | edgeX | 53.0 | 26 | 49.1 | 29 | 49.1 | 21 |
-| Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 7 |
+| Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 6 |
 | World Liberty Financial | 51.0 | 29 | 7.7 | 47 | 3.9 | 36 |
 | Derive | 51.0 | 29 | 42.2 | 32 | 0.0 | 40 |
 | LayerZero | 51.0 | 29 | 30.9 | 36 | 0.0 | 40 |

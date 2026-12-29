@@ -350,7 +350,8 @@ def controler(ident, p):
     """Vérifie que les chiffres du pilote sont cohérents entre eux avant de les publier."""
     revenus = p["defillama"][p["slug"]]["Revenue"]
     for d in DUREES:
-        revenu, retenu, taux = revenus[d]["somme"], p["retenu"][f"retenu_{d}"], p[f"taux_retenu_{d}"]
+        revenu, retenu, taux = (pilote.revenu_retenu(revenus[d]["somme"], p["retenu"], d), p["retenu"][f"retenu_{d}"],
+                                p[f"taux_retenu_{d}"])
         if not all(isinstance(v, (int, float)) for v in (revenu, retenu, taux)) or revenu <= 0:
             raise ErreurNotes(f"{ident} : revenu, retenu ou taux manquant sur {d}")
         if not proche(retenu / revenu, taux):
@@ -530,7 +531,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         "motif_detail": None,
         "taux": {d: p[f"taux_retenu_{d}"] for d in DUREES},
         "facteur_dilution": facteur,
-        "revenus_usd": {d: p["defillama"][p["slug"]]["Revenue"][d]["somme"] for d in DUREES},
+        "revenus_usd": {d: pilote.revenu_retenu(p["defillama"][p["slug"]]["Revenue"][d]["somme"], p["retenu"], d) for d in DUREES},
         "retenu_usd": {d: p["retenu"][f"retenu_{d}"] for d in DUREES},
         "exclu_usd": exclu,
         "garde_usd": garde_usd,

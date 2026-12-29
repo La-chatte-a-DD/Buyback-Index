@@ -290,6 +290,22 @@ class TestPiloteGeneralise(unittest.TestCase):
         r = p.retenu_calcule(None, hr, fin)
         self.assertEqual(p.calculs(mesures(100, 50, 200), r, 1)["score_E21"], p.ATTENTE)
 
+    def test_revenus_exclus(self):
+        # Curve : primes payées aux détenteurs d'un autre token, retirées du reversé et des revenus.
+        fin = date(2026, 12, 15)
+        regle = {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 30, "retenu_90j": 10, "retenu_30j": 5, "exclu_365j": 20,
+                 "revenus_exclus": {"365j": 20, "90j": 0, "30j": 0, "raison": "autre token", "source": "https://exemple.org"}}
+        m = mesures(80, 50, 200)
+        r = p.retenu_calcule(regle, m["HoldersRevenue"], fin)
+        c = p.calculs(m, r, 1)
+        self.assertAlmostEqual(c["taux_retenu_365j"], 30 / 60)
+        self.assertAlmostEqual(c["taux_HR_365j"], 50 / 80)  # chiffres de DefiLlama inchangés
+        self.assertAlmostEqual(c["part_frais_365j"], 80 / 200)
+        self.assertEqual(p.revenu_retenu(80, p.retenu_calcule(None, m["HoldersRevenue"], fin), "365j"), 80)
+        self.assertTrue(p.revenus_exclus_valides(regle["revenus_exclus"]))
+        for faux in ({"365j": -1}, {"365j": None}, {"raison": " "}, {"source": "http://exemple.org"}, {"autre": 1}):
+            self.assertFalse(p.revenus_exclus_valides({**regle["revenus_exclus"], **faux}), faux)
+
     def test_reglages_du_depot_complets(self):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
         self.assertEqual(len(liste), len(p.lire(p.RACINE / "fiches.json")["fiches"]))
