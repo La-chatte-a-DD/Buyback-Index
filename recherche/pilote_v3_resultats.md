@@ -888,7 +888,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Pyth Network | 55.0 | 25 | 49.7 | 28 | 0.0 | 40 |
 | NEAR Protocol | 53.0 | 26 | 87.9 | 10 | 0.0 | 40 |
 | edgeX | 53.0 | 26 | 49.1 | 29 | 49.1 | 21 |
-| Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 7 |
+| Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 6 |
 | World Liberty Financial | 51.0 | 29 | 7.7 | 47 | 3.9 | 36 |
 | Derive | 51.0 | 29 | 42.2 | 32 | 0.0 | 40 |
 | LayerZero | 51.0 | 29 | 30.9 | 36 | 0.0 | 40 |
