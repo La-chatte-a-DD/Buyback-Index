@@ -861,7 +861,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 4 |
 | Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 3 |
-| PancakeSwap | 74.0 | 3 | 65.7 | 20 | 65.7 | 14 |
+| PancakeSwap | 74.0 | 3 | 67.3 | 20 | 65.1 | 17 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
 | PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 15 |
 | Render Network | 72.0 | 6 | 88.5 | 9 | 88.5 | 5 |
@@ -918,7 +918,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Grvt | — | — | non calculable | non calculable | à compléter | à compléter |
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
 
-- Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
+- Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
 - Changements de rang score_E2_brut → score_E21 — 47 (sur 49 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour

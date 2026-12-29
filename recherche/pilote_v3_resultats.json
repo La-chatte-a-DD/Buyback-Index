@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-29T09:24:31.955928+00:00",
+  "date_recalcul": "2026-12-29T09:47:13.037179+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -38736,7 +38736,7 @@
     "score_E21": {
       "hyperliquid": 4,
       "uniswap": 3,
-      "pancakeswap": 14,
+      "pancakeswap": 17,
       "aero": "non calculable",
       "pulsex": 15,
       "render": 5,
