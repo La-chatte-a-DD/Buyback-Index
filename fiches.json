@@ -106,7 +106,12 @@
     "fr": "Fondateur public (Jeff Yan)",
     "en": "Public founder (Jeff Yan)"
    },
-   "alertes": [],
+   "alertes": [
+    {
+     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les intérêts des réserves d'USDC quand ils sont produits ; le score les compte quand ils sont versés à l'Assistance Fund, une fois par mois",
+     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts the interest on USDC reserves when it accrues; the score counts it when it is paid to the Assistance Fund, once a month"
+    }
+   ],
    "programme": [
     {
      "fr": "Achats automatiques par l'Assistance Fund avec ~99 % des frais",

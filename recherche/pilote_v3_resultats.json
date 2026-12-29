@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-28T22:50:19.500569+00:00",
+  "date_recalcul": "2026-12-29T09:24:31.955928+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -334,31 +334,35 @@
       },
       "retenu": {
         "regle": {
-          "regle": "holders_revenue",
-          "exclusions": [],
-          "statut": "provisoire : mécanisme vérifié (Assistance Fund, adresse système 0xfefefefefefefefefefefefefefefefefefefefe sans clé privée, HYPE reconnus brûlés par vote des validateurs, 85 % pour, décembre 2025) ; montants = Holders Revenue DefiLlama ; contrôle on-chain du solde de l'adresse à faire",
+          "regle": "manuel",
+          "date_fin": "2026-12-15",
+          "retenu_365j": 715183183.66,
+          "retenu_90j": 255068796.66,
+          "retenu_30j": 93707604.8,
+          "exclu_365j": 9635387.34,
+          "statut": "Holders Revenue DefiLlama, avec les intérêts USDC (AQAv2) comptés quand ils sont versés à l'Assistance Fund et non quand ils sont produits (recherche/distribution_hyperliquid.py, décision du 28/12/2026) ; mécanisme vérifié : Assistance Fund, adresse système 0xfefefefefefefefefefefefefefefefefefefefe sans clé privée, HYPE reconnus brûlés par vote des validateurs, 85 % pour, décembre 2025",
           "sources": [
+            "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_hyperliquid.json",
             "https://crypto.news/hyper-foundation-confirms-hype-burn-as-validators-back-assistance-fund-vote/",
             "https://www.theblock.co/news/defi/2025-12-17-hyper-foundation-proposes-removing-1-billion-hype-tokens-from-circulating-supply-by-zeroing-out-hyperliquids-assistance-fund-383091"
           ]
         },
-        "retenu_365j": 724818571.0,
-        "retenu_90j": 254649856.0,
-        "retenu_30j": 92637276.0,
-        "exclu_365j": 0.0,
-        "exclusions_365j": []
+        "retenu_365j": 715183183.66,
+        "retenu_90j": 255068796.66,
+        "retenu_30j": 93707604.8,
+        "exclu_365j": 9635387.34
       },
       "part_frais_365j": 0.7898364290937221,
       "taux_HR_365j": 1.0,
-      "taux_retenu_365j": 1.0,
+      "taux_retenu_365j": 0.98670648390437,
       "part_frais_90j": 0.7826741893875104,
       "taux_HR_90j": 1.0,
-      "taux_retenu_90j": 1.0,
+      "taux_retenu_90j": 1.001645163545665,
       "part_frais_30j": 0.7595721823302999,
       "taux_HR_30j": 1.0,
-      "taux_retenu_30j": 1.0,
+      "taux_retenu_30j": 1.01155397531335,
       "score_E2_brut": 100,
-      "score_E21": 100
+      "score_E21": 98.670648390437
     },
     "uniswap": {
       "nom": "Uniswap",
@@ -38688,8 +38692,8 @@
       "godl": "non calculable"
     },
     "score_E21": {
-      "hyperliquid": 1,
-      "uniswap": 4,
+      "hyperliquid": 4,
+      "uniswap": 3,
       "pancakeswap": 14,
       "aero": "non calculable",
       "pulsex": 16,
@@ -38702,7 +38706,7 @@
       "aave": 40,
       "gmx": 34,
       "sun": 30,
-      "reserve-protocol": 3,
+      "reserve-protocol": 2,
       "curve": 6,
       "raydium": 40,
       "o1-exchange": "à compléter",
@@ -38755,7 +38759,7 @@
     },
     "score_E2_brut → score_E21": {
       "projets_compares": 49,
-      "changements": 44
+      "changements": 47
     }
   },
   "anomalies": [

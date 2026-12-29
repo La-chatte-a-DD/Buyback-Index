@@ -471,7 +471,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         prudent = pilote.score(p["taux_retenu_365j"], retenue["facteur_dilution_prudent"])
         if affiche(prudent) != affiche(score_mesure):
             # Décision du 17/12/2026 : la note prend la borne la moins favorable de la reconstitution
-            # (exemple : Hyperliquid, 100,0 avec l'estimation centrale, 99,9 avec la borne prudente).
+            # (exemple : Hyperliquid, 98,7 avec l'estimation centrale, 98,6 avec la borne prudente).
             score_mesure, facteur = prudent, retenue["facteur_dilution_prudent"]
     statut, motif, score, fourchette = statut_et_score(source, score_mesure, regle)
     exclusion = verifier_texte(saisie.get("exclusion"), f"{ident} / exclusion", facultatif=True)

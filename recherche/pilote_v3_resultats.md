@@ -10,11 +10,11 @@ Circulation retenue (circulation_hyperliquid.json, 2025-12-18) — 300 998 267.7
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hyperliquid | 365 | 917 681 869.7 | 724 818 571.0 | 724 818 571.0 | 79.0% | 100.0% | 724 818 571.0 | 100.0% |
-| hyperliquid | 90 | 325 358 699.0 | 254 649 856.0 | 254 649 856.0 | 78.3% | 100.0% | 254 649 856.0 | 100.0% |
-| hyperliquid | 30 (actuel) | 121 959 806.0 | 92 637 276.0 | 92 637 276.0 | 76.0% | 100.0% | 92 637 276.0 | 100.0% |
+| hyperliquid | 365 | 917 681 869.7 | 724 818 571.0 | 724 818 571.0 | 79.0% | 100.0% | 715 183 183.7 | 98.7% |
+| hyperliquid | 90 | 325 358 699.0 | 254 649 856.0 | 254 649 856.0 | 78.3% | 100.0% | 255 068 796.7 | 100.2% |
+| hyperliquid | 30 (actuel) | 121 959 806.0 | 92 637 276.0 | 92 637 276.0 | 76.0% | 100.0% | 93 707 604.8 | 101.2% |
 
-Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
 
 ## Uniswap
 
@@ -855,8 +855,8 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
-| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
-| Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 4 |
+| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 4 |
+| Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 3 |
 | PancakeSwap | 74.0 | 3 | 65.7 | 20 | 65.7 | 14 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
 | PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 16 |
@@ -869,7 +869,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Aave | 66.0 | 12 | 14.0 | 44 | 0.0 | 40 |
 | GMX | 64.0 | 13 | 63.2 | 23 | 10.5 | 34 |
 | SUN | 64.0 | 13 | 23.8 | 42 | 23.8 | 30 |
-| Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 3 |
+| Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 2 |
 | Curve Finance | 59.0 | 16 | 87.4 | 11 | 87.4 | 6 |
 | Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
@@ -915,7 +915,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
 
 - Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 44 (sur 49 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 47 (sur 49 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
