@@ -822,8 +822,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Une part des frais de GMX (27 sur 37 des frais du protocole) rachète des GMX. Jusqu'au 24/02/2026, ces GMX étaient distribués chaque mercredi aux stakers (comptés ; versements lus on-chain, dernier le 25/02). Un plan voté par la gouvernance suspend depuis les récompenses des stakers jusqu'à un prix de 90 $ : les rachats sont gardés en trésorerie (exclus du score, affichés à part), dès ceux de la semaine du 25/02 au 03/03, envoyés le 04/03 dans un contrat du projet.",
-        "en": "Part of GMX fees (27 out of 37 of protocol fees) buys back GMX. Until 24 Feb 2026, these GMX were distributed to stakers every Wednesday (counted; payments read on-chain, the last one on 25 Feb). Since then, a governance-approved plan suspends staker rewards until a price of $90: buybacks are kept in the treasury (excluded from the score, shown separately), starting with those of the week of 25 Feb to 3 Mar, sent to a project contract on 4 Mar."
+        "fr": "Une part des frais de GMX (27 sur 37 des frais du protocole) rachète des GMX. Jusqu'au 24/02/2026, ces GMX étaient distribués chaque mercredi aux stakers (comptés ; versements lus on-chain, dernier le 25/02). Un plan voté par la gouvernance suspend les récompenses des stakers jusqu'à un prix de 90 $ : les rachats sont gardés en trésorerie (exclus du score, affichés à part). Ceux de la semaine du 25/02 au 03/03 n'ont déjà plus été distribués : ils ont été envoyés le 04/03 dans un contrat du projet.",
+        "en": "Part of GMX fees (27 out of 37 of protocol fees) buys back GMX. Until 24 Feb 2026, these GMX were distributed to stakers every Wednesday (counted; payments read on-chain, the last one on 25 Feb). A governance-approved plan suspends staker rewards until a price of $90: buybacks are kept in the treasury (excluded from the score, shown separately). Those of the week of 25 Feb to 3 Mar were already not distributed: they were sent to a project contract on 4 Mar."
       },
       "garde": [
         {
@@ -831,8 +831,8 @@
           "chaine": "Arbitrum",
           "lien": "https://arbiscan.io/address/0x68863dDE14303BcED249cA8ec6AF85d4694dea6A",
           "contrat": {
-            "fr": "Contrat GmxTimelock, qui a reçu 38 837 GMX rachetés le 04/03/2026. Il en détenait 142 672 le 29/12/2026 ; aucune sortie de plus de 5 000 GMX depuis mars 2026.",
-            "en": "GmxTimelock contract, which received 38,837 bought-back GMX on 4 Mar 2026. It held 142,672 GMX on 29 Dec 2026; no outflow above 5,000 GMX since March 2026."
+            "fr": "Contrat GmxTimelock, qui a reçu 38 837 GMX rachetés le 04/03/2026. Il en détenait 142 672 le 29/12/2026 ; aucune sortie de plus de 5 000 GMX depuis mars 2026 d'après l'explorateur Blockscout.",
+            "en": "GmxTimelock contract, which received 38,837 bought-back GMX on 4 Mar 2026. It held 142,672 GMX on 29 Dec 2026; no outflow above 5,000 GMX since March 2026 according to the Blockscout explorer."
           },
           "qui_peut_retirer": {
             "fr": "Son administrateur, le Safe (multisig) 0x2c247a44928d66041d9f7b11a69d7a84d25207ba : 3 signatures sur 4 propriétaires (identités non publiées).",
