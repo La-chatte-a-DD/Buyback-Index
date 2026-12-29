@@ -876,7 +876,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | GMX | 64.0 | 13 | 63.2 | 23 | 10.5 | 34 |
 | SUN | 64.0 | 13 | 23.8 | 42 | 23.8 | 30 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 2 |
-| Curve Finance | 59.0 | 16 | 87.4 | 11 | 87.4 | 6 |
+| Curve Finance | 59.0 | 16 | 87.4 | 11 | 79.9 | 7 |
 | Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
 | THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 35 |
