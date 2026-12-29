@@ -744,11 +744,11 @@ Circulation retenue (circulation_ramses.json, 2025-12-15) — 68 643 258.1 → 9
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ramsesx | 365 | 8 202 060.8 | 2 695 069.9 | 2 588 013.1 | 32.9% | 96.0% | 2 588 013.1 | 96.0% |
-| ramsesx | 90 | 3 082 360.9 | 961 410.2 | 923 691.1 | 31.2% | 96.1% | 923 691.1 | 96.1% |
-| ramsesx | 30 (actuel) | 758 853.7 | 243 716.1 | 240 599.6 | 32.1% | 98.7% | 240 599.6 | 98.7% |
+| ramsesx | 365 | 8 202 060.8 | 2 695 069.9 | 2 588 013.1 | 32.9% | 96.0% | 2 500 530.9 | 92.8% |
+| ramsesx | 90 | 3 082 360.9 | 961 410.2 | 923 691.1 | 31.2% | 96.1% | 859 241.4 | 89.4% |
+| ramsesx | 30 (actuel) | 758 853.7 | 243 716.1 | 240 599.6 | 32.1% | 98.7% | 192 678.6 | 79.1% |
 
-Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
 
 ## Venus
 
@@ -867,7 +867,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
 | PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 15 |
 | Render Network | 72.0 | 6 | 88.5 | 9 | 88.5 | 5 |
-| Pendle | 72.0 | 6 | 69.3 | 18 | 69.3 | 12 |
+| Pendle | 72.0 | 6 | 69.3 | 18 | 69.3 | 11 |
 | Pump.fun | 71.0 | 8 | 48.4 | 30 | 48.4 | 22 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
 | Lighter | 69.0 | 10 | 90.8 | 8 | 64.2 | 18 |
@@ -892,7 +892,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | World Liberty Financial | 51.0 | 29 | 7.7 | 47 | 3.9 | 36 |
 | Derive | 51.0 | 29 | 42.2 | 32 | 0.0 | 40 |
 | LayerZero | 51.0 | 29 | 30.9 | 36 | 0.0 | 40 |
-| ORE | 50.0 | 32 | 68.1 | 19 | 68.1 | 13 |
+| ORE | 50.0 | 32 | 68.1 | 19 | 68.1 | 12 |
 | Spark | 49.0 | 33 | 41.6 | 33 | 0.0 | 40 |
 | Meteora | 47.0 | 34 | 7.0 | 48 | 2.9 | 37 |
 | Chainlink | 45.0 | 35 | 90.8 | 7 | 0.0 | 40 |
@@ -911,7 +911,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
 | Pons | — | — | 65.2 | 22 | 65.2 | 16 |
 | THORSwap | — | — | 75.0 | 15 | 40.2 | 24 |
-| RamsesX | — | — | 69.3 | 17 | 69.3 | 11 |
+| RamsesX | — | — | 69.3 | 17 | 67.0 | 13 |
 | Venus | — | — | 29.0 | 40 | 29.0 | 28 |
 | SSV Network | — | — | 69.6 | 16 | 69.6 | 10 |
 | Railgun | — | — | 39.5 | 34 | 39.5 | 25 |

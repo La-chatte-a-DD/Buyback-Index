@@ -83,7 +83,7 @@ class TestNotesE21(unittest.TestCase):
     def test_lot3_des_fiches_manquantes(self):
         """28/12/2026 : Pons, THORSwap (versements lus on-chain), RamsesX, Venus (sauts communs), SSV Network."""
         notes = n.generer()["notes"]
-        for ident, valeur in {"pons": "65.2", "thorswap": "40.2", "ramses": "69.3", "venus": "29.0",
+        for ident, valeur in {"pons": "65.2", "thorswap": "40.2", "ramses": "67.0", "venus": "29.0",
                               "ssv-network": "69.6"}.items():
             self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
                              ("en_verification", valeur), ident)

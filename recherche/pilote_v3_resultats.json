@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-29T11:17:50.039572+00:00",
+  "date_recalcul": "2026-12-29T11:38:18.220287+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -35341,26 +35341,34 @@
       },
       "retenu": {
         "regle": {
-          "regle": "holders_revenue",
-          "exclusions": []
+          "regle": "manuel",
+          "date_fin": "2026-12-15",
+          "retenu_365j": 2500530.92,
+          "retenu_90j": 859241.4,
+          "retenu_30j": 192678.64,
+          "exclu_365j": 87482.16,
+          "statut": "paiements lus on-chain sur HyperEVM, tokens brûlés sur Robinhood Chain lus jour par jour, Elysium non compté car son token est distinct (recherche/distribution_ramses.py)",
+          "sources": [
+            "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_ramses.json",
+            "https://www.ramses.xyz/docs/buyback-module"
+          ]
         },
-        "retenu_365j": 2588013.08,
-        "retenu_90j": 923691.05,
-        "retenu_30j": 240599.65,
-        "exclu_365j": 0.0,
-        "exclusions_365j": []
+        "retenu_365j": 2500530.92,
+        "retenu_90j": 859241.4,
+        "retenu_30j": 192678.64,
+        "exclu_365j": 87482.16
       },
       "part_frais_365j": 0.3285844845063249,
       "taux_HR_365j": 0.9602767892577599,
-      "taux_retenu_365j": 0.9602767892577599,
+      "taux_retenu_365j": 0.927816718490987,
       "part_frais_90j": 0.31190708293792885,
       "taux_HR_90j": 0.9607668506117369,
-      "taux_retenu_90j": 0.9607668506117369,
+      "taux_retenu_90j": 0.8937302724685052,
       "part_frais_30j": 0.3211634469200058,
       "taux_HR_30j": 0.9872129072161716,
-      "taux_retenu_30j": 0.9872129072161716,
+      "taux_retenu_30j": 0.790586521438656,
       "score_E2_brut": 69.3301718615135,
-      "score_E21": 69.3301718615135
+      "score_E21": 66.98661601379095
     },
     "venus": {
       "nom": "Venus",
@@ -38755,7 +38763,7 @@
       "aero": "non calculable",
       "pulsex": 15,
       "render": 5,
-      "pendle": 12,
+      "pendle": 11,
       "pump-fun": 22,
       "aster": "à compléter",
       "lighter": 18,
@@ -38780,7 +38788,7 @@
       "world-liberty-financial": 36,
       "derive": 40,
       "layerzero": 40,
-      "ore": 13,
+      "ore": 12,
       "spark": 40,
       "meteora": 37,
       "chainlink": 40,
@@ -38799,7 +38807,7 @@
       "apex": "à compléter",
       "pons": 16,
       "thorswap": 24,
-      "ramses": 11,
+      "ramses": 13,
       "venus": 28,
       "ssv-network": 10,
       "railgun": 25,
