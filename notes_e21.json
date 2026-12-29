@@ -4639,13 +4639,13 @@
     "pulsex": {
       "statut": "note",
       "motif": null,
-      "score": 85.60910805540965,
+      "score": 65.23405615908744,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.8560910805540966,
-        "90j": 0.8560910947993052,
-        "30j": 0.8560856638907183
+        "365j": 0.6523405615908744,
+        "90j": 0.0,
+        "30j": 0.0
       },
       "facteur_dilution": 1,
       "revenus_usd": {
@@ -4654,19 +4654,22 @@
         "30j": 81175.86
       },
       "retenu_usd": {
-        "365j": 2074023.49,
-        "90j": 368110.49,
-        "30j": 69493.49
+        "365j": 1580403.86,
+        "90j": 0.0,
+        "30j": 0.0
       },
-      "exclu_usd": 0.0,
+      "exclu_usd": 493619.63,
       "garde_usd": null,
-      "raison_exclusion": null,
+      "raison_exclusion": {
+        "fr": "Frais comptés par DefiLlama comme rachat et burn, sans burn correspondant sur la blockchain (surtout depuis le 28/08/2026).",
+        "en": "Fees counted by DefiLlama as buyback and burn, with no matching burn on the blockchain (mostly since 28 Aug 2026)."
+      },
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Chaque échange paie 0,29 % de frais ; d'après le site officiel, environ 76 % vont aux fournisseurs de liquidité, 21 % peuvent racheter et brûler des PLSX et 0,01 % du montant échangé va à une adresse. DefiLlama compte 85,6 % du revenu du protocole comme rachat-burn. Pour PulseX v1 (environ 80 % du montant compté), DefiLlama compte toute la commission comme revenu : les montants en dollars seraient alors surestimés, sans changer la part reversée. Compté : le Holders Revenue de DefiLlama.",
-        "en": "Each swap pays a 0.29% fee; according to the official site, about 76% goes to liquidity providers, 21% can buy back and burn PLSX and 0.01% of the traded amount goes to an address. DefiLlama counts 85.6% of protocol revenue as buy-and-burn. For PulseX v1 (about 80% of the counted amount), DefiLlama counts the whole fee as revenue: dollar amounts would then be overstated, without changing the share returned. Counted: DefiLlama's Holders Revenue."
+        "fr": "Chaque échange paie 0,29 % de frais ; d'après le site officiel, environ 76 % vont aux fournisseurs de liquidité, 21 % peuvent racheter et brûler des PLSX et 0,01 % du montant échangé va à une adresse. DefiLlama compte 85,6 % du revenu du protocole comme rachat-burn (2,07 M$), sans vérifier les burns. Compté ici : les PLSX brûlés d'après la blockchain par les deux contrats de rachat de PulseX, soit 1,58 M$. Les burns suivent le montant de DefiLlama jusqu'au 28/08/2026, puis s'arrêtent : aucun burn de ces contrats du 29/08 au 15/12/2026. Les frais perçus depuis compteront s'ils servent à un burn.",
+        "en": "Each swap pays a 0.29% fee; according to the official site, about 76% goes to liquidity providers, 21% can buy back and burn PLSX and 0.01% of the traded amount goes to an address. DefiLlama counts 85.6% of protocol revenue as buy-and-burn ($2.07M), without checking the burns. Counted here: the PLSX burned, according to the blockchain, by PulseX's two buyback contracts, i.e. $1.58M. Burns follow DefiLlama's amount until 28 Aug 2026, then stop: no burn by these contracts from 29 Aug to 15 Dec 2026. Fees collected since then will count if they are used for a burn."
       },
       "garde": null,
       "circulation": {
@@ -4700,6 +4703,13 @@
         },
         {
           "label": {
+            "fr": "Notre lecture on-chain : PLSX brûlés par PulseX, jour par jour",
+            "en": "Our on-chain reading: PLSX burned by PulseX, day by day"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_pulsex.json"
+        },
+        {
+          "label": {
             "fr": "PulseX : site officiel (répartition des frais)",
             "en": "PulseX: official site (fee split)"
           },
@@ -4720,7 +4730,7 @@
           "url": "https://scan.pulsechain.com/tx/0x7a37feea3601fa7875768a138d32fb5de90e4f7bb7c4c4812732bcb254d27a44"
         }
       ],
-      "verifie_le": "2026-12-17"
+      "verifie_le": "2026-12-28"
     },
     "o1-exchange": {
       "statut": "hors_notation",
