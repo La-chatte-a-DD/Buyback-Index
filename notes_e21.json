@@ -7793,13 +7793,10 @@
       "verifie_le": "2026-12-28"
     },
     "veranta": {
-      "statut": "hors_notation",
-      "motif": "sauts",
-      "score": null,
-      "fourchette": [
-        14.213150828334806,
-        15.146418549817811
-      ],
+      "statut": "en_verification",
+      "motif": null,
+      "score": 14.213150828334806,
+      "fourchette": null,
       "motif_detail": null,
       "taux": {
         "365j": 0.22010097185684996,
@@ -7836,8 +7833,8 @@
         "date_fin": "2026-12-15",
         "fin": 399575565.5377469,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 258,0 M → 399,6 M AVNT. Son chiffre actuel est exactement 1 milliard moins le solde du contrat de déblocage (lu on-chain le 29/12/2026) ; il compte encore comme en circulation les 11 M d'AVNT brûlés. La hausse du 29/10/2026 n'est pas expliquée : la note dépend de la façon de la compter. Si elle vient d'un portefeuille que CoinGecko excluait déjà au début de la période, elle serait même d'environ 15,6.",
-          "en": "Circulating supply from CoinGecko: 258.0M → 399.6M AVNT. Its current figure is exactly 1 billion minus the balance of the vesting contract (read on-chain on 29 Dec 2026); it still counts the 11M burned AVNT as circulating. The rise of 29 Oct 2026 is not explained: the score depends on how it is counted. If it comes from a wallet CoinGecko already excluded at the start of the period, it would even be about 15.6."
+          "fr": "Circulation tirée de CoinGecko : 258,0 M → 399,6 M AVNT. Son chiffre est exactement 1 milliard moins le solde du contrat de déblocage, au token près sur 10 des 12 jours contrôlés on-chain depuis février 2026 ; les deux autres sont des retards de mise à jour, expliqués plus bas. Il compte encore comme en circulation les AVNT brûlés (10,5 M au 15/12/2026) ; sans eux, la note serait de 14,6. Au début de la période, la même règle donne 258,2 M, à 0,1 % près du chiffre utilisé.",
+          "en": "Circulating supply from CoinGecko: 258.0M → 399.6M AVNT. Its figure is exactly 1 billion minus the balance of the vesting contract, to the token on 10 of the 12 days checked on-chain since February 2026; the other two are update delays, explained below. It still counts burned AVNT as circulating (10.5M at 15 Dec 2026); without it, the score would be 14.6. At the start of the period, the same rule gives 258.2M, within 0.1% of the figure used."
         },
         "sauts": [
           {
@@ -7866,12 +7863,27 @@
               "2026-04-19"
             ],
             "variation": 0.0,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Aller-retour d'un jour dans les données de CoinGecko : +27 520 606 AVNT, repris en entier le lendemain ; solde nul, sans effet sur la note.",
-              "en": "One-day round trip in CoinGecko's data: +27,520,606 AVNT, fully reversed the next day; zero balance, no effect on the score."
+              "fr": "27 520 606 AVNT sortis du contrat de déblocage le 16/04/2026 à 15 h 13 UTC, puis revenus le 18/04 à 15 h 46 (lu on-chain) ; CoinGecko a compté la sortie le 18/04, avec plus d'un jour de retard, et le retour dès le 19/04. Solde nul.",
+              "en": "27,520,606 AVNT left the vesting contract on 16 Apr 2026 at 15:13 UTC, then came back on 18 Apr at 15:46 (read on-chain); CoinGecko counted the release on 18 Apr, more than a day late, and the return as early as 19 Apr. Zero balance."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Blockscout : sortie (16/04/2026)",
+                  "en": "Blockscout: release (16 Apr 2026)"
+                },
+                "url": "https://base.blockscout.com/tx/0x9806e04f21c2e499d03f0de3a59b2dba418693729e279e634ecf2ce7b4d63962"
+              },
+              {
+                "label": {
+                  "fr": "Blockscout : retour (18/04/2026)",
+                  "en": "Blockscout: return (18 Apr 2026)"
+                },
+                "url": "https://base.blockscout.com/tx/0xcd15004ff150e8e6cf3b140cd995b08d266020907ea0930d31da417dbd8fa28a"
+              }
+            ]
           },
           {
             "dates": [
@@ -7898,20 +7910,23 @@
               "2026-10-29"
             ],
             "variation": 24620406.228915572,
-            "explique": false,
+            "explique": true,
             "texte": {
-              "fr": "Le 28/10/2026, 0,1 M AVNT seulement sont sortis du contrat de déblocage et aucun transfert d'AVNT n'a dépassé 2,4 M (lu on-chain) : CoinGecko a sans doute cessé d'exclure un portefeuille, que nous n'avons pas identifié.",
-              "en": "On 28 Oct 2026, only 0.1M AVNT left the vesting contract and no AVNT transfer exceeded 2.4M (read on-chain): CoinGecko probably stopped excluding a wallet, which we have not identified."
+              "fr": "24 511 972 AVNT sortis du contrat de déblocage le 27/10/2026 entre 23 h et minuit UTC, en 70 versements, puis 108 434 le 28/10 (lu on-chain) : ensemble, exactement la hausse de CoinGecko, qui les a comptés un jour plus tard.",
+              "en": "24,511,972 AVNT left the vesting contract on 27 Oct 2026 between 23:00 and midnight UTC, in 70 payments, then 108,434 on 28 Oct (read on-chain): together, exactly CoinGecko's rise, counted one day later."
             },
-            "sources": []
+            "sources": [
+              {
+                "label": {
+                  "fr": "Notre lecture on-chain : contrat de déblocage et chiffres de CoinGecko",
+                  "en": "Our on-chain reading: vesting contract and CoinGecko's figures"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_veranta.json"
+              }
+            ]
           }
         ],
-        "regle_transition": {
-          "fin_sans_hausses": 374955159.30883133,
-          "fin_sans_baisses": 399575565.5377469,
-          "score_sans_hausses": 15.146418549817811,
-          "score_sans_baisses": 14.213150828334806
-        }
+        "regle_transition": null
       },
       "sources": [
         {
@@ -7955,6 +7970,13 @@
             "en": "Avantis Foundation on X: allocation and vesting"
           },
           "url": "https://x.com/AvantisFdn/status/1960389190480269363"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : contrat de déblocage et chiffres de CoinGecko",
+            "en": "Our on-chain reading: vesting contract and CoinGecko's figures"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_veranta.json"
         }
       ],
       "verifie_le": "2026-12-29"
@@ -8527,6 +8549,405 @@
             "en": "Our on-chain reading: circulating supply"
           },
           "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_tree-news.json"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "orca": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "DefiLlama n'a aucune donnée pour Orca les 20 et 21/03/2026 : les revenus sur 365 jours sont incomplets. À titre d'information, sans ces deux jours : 2,57 M$ reversés pour 7,44 M$ de revenus, et une circulation presque stable (60,2 M → 60,8 M ORCA d'après CoinGecko), soit une note d'environ 34 (33 en comptant 13 % des frais toute l'année : DefiLlama n'en compte que 12 % jusqu'au 11/08/2026).",
+        "en": "DefiLlama has no data for Orca on 20 and 21 Mar 2026: revenue over 365 days is incomplete. For information, without these two days: $2.57M returned for $7.44M of revenue, and an almost stable circulating supply (60.2M → 60.8M ORCA according to CoinGecko), i.e. a score of about 34 (33 if 13% of fees is counted all year: DefiLlama only counts 12% until 11 Aug 2026)."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Orca (DEX sur Solana) prélève 13 % des frais d'échange ; une part rachète des ORCA chaque heure, déposés dans le coffre des stakers (xORCA). Compté : le Holders Revenue de DefiLlama, un calcul (part des frais : 20 %, 40 %, puis 10 % depuis le 30/10/2026), pas une mesure des achats. Contrôle on-chain approché (une lecture du coffre par semaine environ) : 2,4 M ORCA, soit près de 2,9 M$ au prix du moment, contre 2,57 M$ pour DefiLlama. L'écart vient en partie de semaines d'achats plus gros, comme fin février 2026, faits par le même compte de rachat. Les ORCA achetés par le compte que gère l'équipe ne sont pas comptés.",
+        "en": "Orca (a DEX on Solana) takes 13% of swap fees; a share buys back ORCA every hour, deposited into the stakers' vault (xORCA). Counted: DefiLlama's Holders Revenue, a calculation (share of fees: 20%, 40%, then 10% since 30 Oct 2026), not a measure of purchases. Approximate on-chain check (about one reading of the vault per week): 2.4M ORCA, close to $2.9M at the price of the time, versus $2.57M for DefiLlama. Part of the gap comes from weeks of larger purchases, such as late February 2026, made by the same buyback account. ORCA bought by the account the team manages is not counted."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/orca"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/orca"
+        },
+        {
+          "label": {
+            "fr": "Orca : fonctionnement de xORCA",
+            "en": "Orca: how xORCA works"
+          },
+          "url": "https://docs.orca.so/governance/xorca"
+        },
+        {
+          "label": {
+            "fr": "Forum d'Orca : proposition d'octobre 2026 (partage 10/10/80)",
+            "en": "Orca forum: October 2026 proposal (10/10/80 split)"
+          },
+          "url": "https://forums.orca.so/t/tokenholder-proposal-resourcing-orca-for-its-next-phase/1281"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : parts et dates",
+            "en": "DefiLlama code: shares and dates"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/orca/index.ts"
+        },
+        {
+          "label": {
+            "fr": "Solscan : coffre des stakers",
+            "en": "Solscan: stakers' vault"
+          },
+          "url": "https://solscan.io/account/Ce5j11WAsSzM3nkzrw4Kw6v6ic3nbyqpv5eywjYKeKc5"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : relevés du coffre",
+            "en": "Our on-chain reading: vault readings"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot6.json"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "hookit": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "DefiLlama ne suit Hookit que depuis le 27/12/2026 ; sur la période mesurée, qui finit le 15/12/2026, il n'a qu'un seul jour de données (01/10). Les revenus ne peuvent donc pas être calculés. À revoir si l'historique est ajouté.",
+        "en": "DefiLlama has only tracked Hookit since 27 Dec 2026; over the period measured, which ends on 15 Dec 2026, it has a single day of data (1 Oct). Revenue therefore cannot be calculated. To be reviewed if the history is added."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Hookit (lancement de tokens sur Ink) prélève 1 % sur chaque échange. D'après sa documentation, 30 % de cette commission reviennent au protocole (20 % chez les lanceurs partenaires, d'après DefiLlama), qui en consacre 80 % à racheter des HKT, brûlés ; 10 % achètent le token échangé et le distribuent aux détenteurs de HKT. DefiLlama compte ces parts, pas chaque achat. Lu sur l'explorateur d'Ink le 29/12/2026 : 97,1 M HKT ont été retirés de l'offre depuis le lancement, sur 1 milliard.",
+        "en": "Hookit (a token launchpad on Ink) takes 1% on each trade. According to its docs, 30% of this fee goes to the protocol (20% with partner launchpads, according to DefiLlama), which uses 80% of it to buy back HKT, burned; 10% buys the traded token and distributes it to HKT holders. DefiLlama counts these shares, not each purchase. Read on the Ink explorer on 29 Dec 2026: 97.1M HKT have been removed from supply since launch, out of 1 billion."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/hookit"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/hookit"
+        },
+        {
+          "label": {
+            "fr": "Hookit : documentation",
+            "en": "Hookit: docs"
+          },
+          "url": "https://www.hookit.fun/docs"
+        },
+        {
+          "label": {
+            "fr": "Ajout de Hookit à DefiLlama (27/12/2026)",
+            "en": "Addition of Hookit to DefiLlama (27 Dec 2026)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/pull/12500"
+        },
+        {
+          "label": {
+            "fr": "Explorateur d'Ink : contrat HKT et offre",
+            "en": "Ink explorer: HKT contract and supply"
+          },
+          "url": "https://explorer.inkonchain.com/token/0xcf010BA185Fd6ee6027b141e2C32614D673f8258"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "bankr": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 2.5278730939354785,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.025278730939354788,
+        "90j": 0.2564697679750872,
+        "30j": 1.2079389276893442
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 17345491.0,
+        "90j": 1709644.0,
+        "30j": 84621.0
+      },
+      "retenu_usd": {
+        "365j": 438472.0,
+        "90j": 438472.0,
+        "30j": 102217.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": "2026-09-29",
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Bankr (outil d'IA pour échanger et lancer des tokens, surtout sur Base) achète des BNKR chaque semaine avec une partie des revenus des lancements et les verse aux détenteurs qui stakent, depuis le 29/09/2026 : 30 % d'après l'annonce du fondateur ; la documentation indique 0,175 % de chaque échange, sur Base. DefiLlama ne compte aucun versement avant, alors que 95 % des revenus de la période datent d'avant. Compté : le Holders Revenue de DefiLlama, lu dans le contrat de staking ; premier versement retrouvé on-chain (125,0 M BNKR). Non comptés : les BNKR rachetés et gardés par le projet, et 422,8 M BNKR envoyés à l'adresse de burn le 03/09/2026 (environ 99 000 $) par le compte qui a lancé le premier versement aux stakers, car nous n'avons pas établi leur origine ; avec eux, la note serait de 3,1. Comme pour les autres projets, ce que Bankr reçoit pour ses propres BNKR stakés n'est pas déduit.",
+        "en": "Bankr (an AI tool to trade and launch tokens, mainly on Base) buys BNKR every week with part of launch revenue and pays it to holders who stake, since 29 Sep 2026: 30% according to the founder's announcement; the docs state 0.175% of each trade, on Base. DefiLlama counts no payment before, while 95% of the period's revenue predates it. Counted: DefiLlama's Holders Revenue, read in the staking contract; first payment found on-chain (125.0M BNKR). Not counted: BNKR bought back and held by the project, and 422.8M BNKR sent to the burn address on 3 Sep 2026 (about $99,000) by the account that launched the first payment to stakers, because we have not established its origin; with it, the score would be 3.1. As for other projects, what Bankr receives for its own staked BNKR is not deducted."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 100597020637.82642,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 100000000000.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : toute l'offre, fixe, de 100 milliards de BNKR. L'écart du premier jour (100,6 milliards) vient d'un décalage entre son prix et sa market cap. CoinGecko ne retire pas les 3,46 milliards de BNKR de l'adresse de burn (lu on-chain) ; la note ne changerait pas.",
+          "en": "Circulating supply from CoinGecko: the whole supply, fixed at 100 billion BNKR. The gap on the first day (100.6 billion) comes from a lag between its price and its market cap. CoinGecko does not remove the 3.46 billion BNKR at the burn address (read on-chain); the score would not change."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/bankr"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/bankercoin-2"
+        },
+        {
+          "label": {
+            "fr": "Date de début du programme",
+            "en": "Program start date"
+          },
+          "url": "https://base.blockscout.com/tx/0xc4bb37ac3e1bb17907d4f1fc8734f7b1a9dd28c3ec5d94941220355e2775c167"
+        },
+        {
+          "label": {
+            "fr": "Bankr : partage des frais",
+            "en": "Bankr: fee split"
+          },
+          "url": "https://docs.bankr.bot/token-launching/overview/"
+        },
+        {
+          "label": {
+            "fr": "PANews : annonce du fondateur, 30 % pour le staking (22/09/2026)",
+            "en": "PANews: founder's announcement, 30% for staking (22 Sep 2026)"
+          },
+          "url": "https://panews.io/articles/01a0c735-5d68-7544-94c6-59f1a1365947"
+        },
+        {
+          "label": {
+            "fr": "Blockscout : premier versement aux stakers (29/09/2026)",
+            "en": "Blockscout: first payment to stakers (29 Sep 2026)"
+          },
+          "url": "https://base.blockscout.com/tx/0xc4bb37ac3e1bb17907d4f1fc8734f7b1a9dd28c3ec5d94941220355e2775c167"
+        },
+        {
+          "label": {
+            "fr": "Blockscout : burn du 03/09/2026",
+            "en": "Blockscout: burn of 3 Sep 2026"
+          },
+          "url": "https://base.blockscout.com/tx/0xd236f429df5045ea149f60c8757581033c8786c8fa394cf3681f7c9a894befb7"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "aquarius": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Deux données manquent. DefiLlama n'a rien pour le 29/11/2026. Et la circulation de CoinGecko est restée à 35,91 milliards d'AQUA jusqu'au 20/07/2026, puis est passée à 43,87 milliards en un jour : c'est sans doute une mise à jour de son chiffre, car environ 7 M AQUA par jour seulement sont prévus pour les récompenses. Selon la façon de compter cette hausse, la note irait d'environ 80 à 98. À revoir quand nous aurons lu les comptes d'Aquarius on-chain.",
+        "en": "Two pieces of data are missing. DefiLlama has nothing for 29 Nov 2026. And CoinGecko's circulating supply stayed at 35.91 billion AQUA until 20 Jul 2026, then went to 43.87 billion in one day: this is probably an update of its figure, since only about 7M AQUA a day are set aside for rewards. Depending on how this rise is counted, the score would range from about 80 to 98. To be reviewed once we have read Aquarius's accounts on-chain."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Aquarius (DEX sur Stellar) garde la moitié des frais d'échange pour les détenteurs d'AQUA : ils sont convertis en AQUA et versés à ceux qui bloquent leurs AQUA (ICE) et votent. Des projets tiers paient aussi ces votes ; DefiLlama compte les deux. Rien n'est gardé par le protocole d'après DefiLlama, donc revenus et montants reversés sont égaux.",
+        "en": "Aquarius (a DEX on Stellar) keeps half of swap fees for AQUA holders: they are converted into AQUA and paid to those who lock their AQUA (ICE) and vote. Third-party projects also pay for these votes; DefiLlama counts both. The protocol keeps nothing according to DefiLlama, so revenue and amounts returned are equal."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/aquarius-stellar"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/aquarius"
+        },
+        {
+          "label": {
+            "fr": "Aquarius : répartition des AQUA",
+            "en": "Aquarius: AQUA allocation"
+          },
+          "url": "https://docs.aqua.network/aqua-and-ice/aquanomics"
+        },
+        {
+          "label": {
+            "fr": "Aquarius : incitations de vote",
+            "en": "Aquarius: voting incentives"
+          },
+          "url": "https://docs.aqua.network/for-projects/what-are-voting-incentives.md"
+        },
+        {
+          "label": {
+            "fr": "Lumen Loop : partage des frais et proposition 677",
+            "en": "Lumen Loop: fee split and proposal 677"
+          },
+          "url": "https://lumenloop.com/governance/use-10-aquarius-trading-fees-burn-aqua"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "resupply": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 43.71806267175854,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9333510331306101,
+        "90j": 0.9333261876179043,
+        "30j": 0.9333814067006878
+      },
+      "facteur_dilution": 0.46839893159084095,
+      "revenus_usd": {
+        "365j": 859143.55,
+        "90j": 233240.0,
+        "30j": 54084.0
+      },
+      "retenu_usd": {
+        "365j": 801882.52,
+        "90j": 217689.0,
+        "30j": 50481.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Resupply (prêts en stablecoin reUSD, Ethereum) verse chaque semaine 70 % de ses frais, en reUSD, aux détenteurs qui stakent leurs RSUP. Compté : le Holders Revenue de DefiLlama. Contrôle on-chain : environ 757 000 reUSD versés aux stakers sur la même période, contre 802 000 $ comptés d'après les frais ; avec les seuls versements, la note serait de 41,3. Les 25 % destinés aux épargnants en reUSD et au fonds d'assurance ne sont pas dans les revenus de DefiLlama ; en les ajoutant, la note serait de 32,8. Convex et Yearn touchent environ 30 % des versements avec leurs RSUP stakés sans retrait possible ; comme pour les autres projets, cette part n'est pas déduite.",
+        "en": "Resupply (loans in the reUSD stablecoin, Ethereum) pays 70% of its fees every week, in reUSD, to holders who stake their RSUP. Counted: DefiLlama's Holders Revenue. On-chain check: about 757,000 reUSD paid to stakers over the same period, versus $802,000 counted from fees; with payments only, the score would be 41.3. The 25% for reUSD savers and the insurance pool is not in DefiLlama's revenue; adding it, the score would be 32.8. Convex and Yearn receive about 30% of payments through their permanently staked RSUP; as for other projects, this share is not deducted."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 14581086.341512118,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 31129631.94,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 14,6 M → 31,1 M RSUP, avec les déblocages et les émissions. Notre lecture on-chain en est proche : l'offre créée moins les RSUP pas encore débloqués et ceux que Convex et Yearn stakent sans retrait possible passe de 14,3 M à 29,1 M. Avec ces chiffres, la note serait de 45,9.",
+          "en": "Circulating supply from CoinGecko: 14.6M → 31.1M RSUP, with vesting and emissions. Our on-chain reading is close: the supply created minus RSUP not yet vested and the RSUP that Convex and Yearn stake permanently goes from 14.3M to 29.1M. With these figures, the score would be 45.9."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/resupply"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/resupply"
+        },
+        {
+          "label": {
+            "fr": "Resupply : partage des frais",
+            "en": "Resupply: fee split"
+          },
+          "url": "https://docs.resupply.finance/resupply-governance/interactive-blocks"
+        },
+        {
+          "label": {
+            "fr": "Resupply : répartition et émissions",
+            "en": "Resupply: allocation and emissions"
+          },
+          "url": "https://docs.resupply.finance/resupply-governance/tokenomics"
+        },
+        {
+          "label": {
+            "fr": "Etherscan : contrat de staking",
+            "en": "Etherscan: staking contract"
+          },
+          "url": "https://etherscan.io/address/0x22222222E9fE38F6f1FC8C61b25228adB4D8B953"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : versements et offre",
+            "en": "Our on-chain reading: payments and supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot6.json"
         }
       ],
       "verifie_le": "2026-12-29"

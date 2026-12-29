@@ -1,0 +1,110 @@
+{
+  "a_propos": "Circulation d'AVNT : contrôle on-chain du chiffre de CoinGecko. Méthode : en-tête de recherche/circulation_veranta.py.",
+  "calcule_le": "2026-12-29T17:32:14+00:00",
+  "rpc": "https://base.drpc.org",
+  "contrat": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
+  "contrat_de_deblocage": "0x463e616ccb0e92284297039fdb1317d192acca2f",
+  "depart": {
+    "date": "2025-12-18",
+    "bloc": 39613327,
+    "circulation": 258205903.14667928,
+    "coingecko": 258028292
+  },
+  "lectures": [
+    {
+      "date": "2026-02-27",
+      "bloc": 42680527,
+      "solde_deblocage": 741794096.8533207,
+      "coingecko": 258205903,
+      "ecart": 0.14667928218841553
+    },
+    {
+      "date": "2026-03-01",
+      "bloc": 42766927,
+      "solde_deblocage": 680041520.9967548,
+      "coingecko": 319958479,
+      "ecart": 0.003245234489440918
+    },
+    {
+      "date": "2026-04-17",
+      "bloc": 44797327,
+      "solde_deblocage": 652520914.9967548,
+      "coingecko": 319958479,
+      "ecart": 27520606.003245234
+    },
+    {
+      "date": "2026-05-06",
+      "bloc": 45618127,
+      "solde_deblocage": 679841906.86532,
+      "coingecko": 320158093,
+      "ecart": 0.13468003273010254
+    },
+    {
+      "date": "2026-06-26",
+      "bloc": 47821327,
+      "solde_deblocage": 672484843.4874448,
+      "coingecko": 327515157,
+      "ecart": -0.48744475841522217
+    },
+    {
+      "date": "2026-08-07",
+      "bloc": 49635727,
+      "solde_deblocage": 662197667.8740822,
+      "coingecko": 337802332,
+      "ecart": 0.12591779232025146
+    },
+    {
+      "date": "2026-09-02",
+      "bloc": 50758927,
+      "solde_deblocage": 647841659.3132936,
+      "coingecko": 352158341,
+      "ecart": -0.31329357624053955
+    },
+    {
+      "date": "2026-10-01",
+      "bloc": 52011727,
+      "solde_deblocage": 645188399.4513001,
+      "coingecko": 354811601,
+      "ecart": -0.45130014419555664
+    },
+    {
+      "date": "2026-10-22",
+      "bloc": 52918927,
+      "solde_deblocage": 637737688.0537099,
+      "coingecko": 362262312,
+      "ecart": -0.05370986461639404
+    },
+    {
+      "date": "2026-10-28",
+      "bloc": 53178127,
+      "solde_deblocage": 612870896.2826256,
+      "coingecko": 362617131,
+      "ecart": 24511972.717374444
+    },
+    {
+      "date": "2026-10-29",
+      "bloc": 53221327,
+      "solde_deblocage": 612762462.5476857,
+      "coingecko": 387237537,
+      "ecart": 0.45231425762176514
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 70512122,
+      "solde_deblocage": 600424434.4622531,
+      "coingecko": 399575566,
+      "ecart": -0.4622530937194824
+    }
+  ],
+  "sorties_du_27_octobre": {
+    "de": "2026-10-27T23:00:00+00:00",
+    "a": "2026-10-28T00:00:00+00:00",
+    "blocs": [
+      53176327,
+      53178127
+    ],
+    "transferts": 70,
+    "avnt": 24511972.493975904
+  },
+  "burn_fin": 10456027.655392427
+}

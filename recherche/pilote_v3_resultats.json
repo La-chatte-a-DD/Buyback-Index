@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-29T13:58:54.115811+00:00",
+  "date_recalcul": "2026-12-29T17:33:11.215117+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -43236,6 +43236,1394 @@
       "taux_retenu_30j": 1.0,
       "score_E2_brut": 100,
       "score_E21": 100
+    },
+    "orca": {
+      "nom": "Orca",
+      "slug": "orca",
+      "gecko_id": "orca",
+      "score_v2": null,
+      "defillama": {
+        "orca": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/orca?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 59582031.0,
+              "jours_manquants": 2,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 19892698.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 4686366.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/orca?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 7439816.0,
+              "jours_manquants": 2,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 2586051.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 609226.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/orca?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 2573526.0,
+              "jours_manquants": 2,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 677530.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 56236.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/orca/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 60161875.63458746,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 60161875.63458746,
+        "alertes": [
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 60157172.038977005,
+            "apres": 74999594.948979,
+            "variation_pct": 24.672740434648933
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 7,
+            "avant": 60157175.898237,
+            "apres": 74999594.948979,
+            "variation_pct": 24.672732436525482
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 30,
+            "avant": 60157179.77013999,
+            "apres": 74999594.948979,
+            "variation_pct": 24.67272441220107
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 1,
+            "avant": 74999594.948979,
+            "apres": 60157171.619166985,
+            "variation_pct": -19.790004652570563
+          },
+          {
+            "date": "2026-02-17",
+            "jours": 7,
+            "avant": 74999594.948979,
+            "apres": 60157169.47101499,
+            "variation_pct": -19.790007516788688
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 60157142.679703005,
+            "apres": 74999565.29316,
+            "variation_pct": 24.67275198305725
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 7,
+            "avant": 60157161.582921006,
+            "apres": 74999565.29316,
+            "variation_pct": 24.67271280706976
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 74999565.29316,
+            "apres": 60157142.324926995,
+            "variation_pct": -19.79001199569172
+          },
+          {
+            "date": "2026-03-19",
+            "jours": 7,
+            "avant": 74999565.29316,
+            "apres": 60798795.68123901,
+            "variation_pct": -18.9344692284718
+          },
+          {
+            "date": "2026-04-11",
+            "jours": 30,
+            "avant": 74999565.29316,
+            "apres": 60798791.914084,
+            "variation_pct": -18.934474251374255
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 60157172.038977005,
+            "apres": 74999594.948979,
+            "variation_pct": 24.672740434648933,
+            "alertes_7j": 2,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 1,
+            "avant": 74999594.948979,
+            "apres": 60157171.619166985,
+            "variation_pct": -19.790004652570563,
+            "alertes_7j": 1,
+            "alertes_30j": 0
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 60157142.679703005,
+            "apres": 74999565.29316,
+            "variation_pct": 24.67275198305725,
+            "alertes_7j": 2,
+            "alertes_30j": 1
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 74999565.29316,
+            "apres": 60157142.324926995,
+            "variation_pct": -19.79001199569172,
+            "alertes_7j": 1,
+            "alertes_30j": 1
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 60798724.370516,
+        "jours_manquants": 7,
+        "facteur_dilution": 0.989525294444543,
+        "points_ajoutes": [
+          "2025-12-15",
+          "2025-12-16",
+          "2025-12-17",
+          "2025-12-18",
+          "2025-12-20",
+          "2025-12-23",
+          "2025-12-26",
+          "2025-12-29"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 60161875.63458746,
+        "fin": 60798724.370516,
+        "facteur_dilution": 0.989525294444543,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": null,
+        "retenu_90j": 677530.0,
+        "retenu_30j": 56236.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": [],
+        "manque": "Holders Revenue incomplet sur 365 j"
+      },
+      "part_frais_365j": "non calculable",
+      "taux_HR_365j": "non calculable",
+      "taux_retenu_365j": "à compléter",
+      "part_frais_90j": 0.13000001307012252,
+      "taux_HR_90j": 0.26199405966858347,
+      "taux_retenu_90j": 0.26199405966858347,
+      "part_frais_30j": 0.12999966285177042,
+      "taux_HR_30j": 0.0923072882641253,
+      "taux_retenu_30j": 0.0923072882641253,
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    },
+    "hookit": {
+      "nom": "Hookit",
+      "slug": "hookit",
+      "gecko_id": "hookit",
+      "score_v2": null,
+      "defillama": {
+        "hookit": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/hookit?dataType=dailyFees",
+            "methodology": {
+              "Fees": "Trading fees paid on coins launched on hookit: a 1% base fee on every trade, plus each coin's own tax and the temporary sniper tax on early buys. Fees on hookit's own HKT buybacks and on the retired bonding curve launches are excluded.",
+              "UserFees": "Trading fees paid by traders on coins launched on hookit: the 1% base fee, each coin's own tax and the temporary sniper tax on early buys.",
+              "Revenue": "hookit's share of the base fee (30%, or 20% on coins launched through partner launchpads), the 10% of the base fee distributed to HKT holders, and the part of the HKT pool's fees that burns HKT.",
+              "ProtocolRevenue": "20% of hookit's share of the base fee, kept for operations. Since 2026-12-22, 75% of it goes to the Ink Ecosystem Fund.",
+              "HoldersRevenue": "80% of hookit's share of the base fee, used to buy back and burn HKT, plus the 10% of the base fee distributed to HKT holders and the part of the HKT pool's fees that burns HKT.",
+              "SupplySideRevenue": "Fees paid to coin creators and partner launchpads, and fees that fund each coin's own features, such as its burns, liquidity, holder rewards, NFT vault and games."
+            },
+            "365j": {
+              "somme": 242.0,
+              "jours_manquants": 364,
+              "premier_jour": "2026-10-01",
+              "premier_non_nul": "2026-10-01"
+            },
+            "90j": {
+              "somme": 242.0,
+              "jours_manquants": 89,
+              "premier_jour": "2026-10-01",
+              "premier_non_nul": "2026-10-01"
+            },
+            "30j": {
+              "somme": null,
+              "jours_manquants": 30,
+              "premier_jour": null,
+              "premier_non_nul": null
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/hookit?dataType=dailyRevenue",
+            "methodology": {
+              "Fees": "Trading fees paid on coins launched on hookit: a 1% base fee on every trade, plus each coin's own tax and the temporary sniper tax on early buys. Fees on hookit's own HKT buybacks and on the retired bonding curve launches are excluded.",
+              "UserFees": "Trading fees paid by traders on coins launched on hookit: the 1% base fee, each coin's own tax and the temporary sniper tax on early buys.",
+              "Revenue": "hookit's share of the base fee (30%, or 20% on coins launched through partner launchpads), the 10% of the base fee distributed to HKT holders, and the part of the HKT pool's fees that burns HKT.",
+              "ProtocolRevenue": "20% of hookit's share of the base fee, kept for operations. Since 2026-12-22, 75% of it goes to the Ink Ecosystem Fund.",
+              "HoldersRevenue": "80% of hookit's share of the base fee, used to buy back and burn HKT, plus the 10% of the base fee distributed to HKT holders and the part of the HKT pool's fees that burns HKT.",
+              "SupplySideRevenue": "Fees paid to coin creators and partner launchpads, and fees that fund each coin's own features, such as its burns, liquidity, holder rewards, NFT vault and games."
+            },
+            "365j": {
+              "somme": 207.0,
+              "jours_manquants": 364,
+              "premier_jour": "2026-10-01",
+              "premier_non_nul": "2026-10-01"
+            },
+            "90j": {
+              "somme": 207.0,
+              "jours_manquants": 89,
+              "premier_jour": "2026-10-01",
+              "premier_non_nul": "2026-10-01"
+            },
+            "30j": {
+              "somme": null,
+              "jours_manquants": 30,
+              "premier_jour": null,
+              "premier_non_nul": null
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/hookit?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "Fees": "Trading fees paid on coins launched on hookit: a 1% base fee on every trade, plus each coin's own tax and the temporary sniper tax on early buys. Fees on hookit's own HKT buybacks and on the retired bonding curve launches are excluded.",
+              "UserFees": "Trading fees paid by traders on coins launched on hookit: the 1% base fee, each coin's own tax and the temporary sniper tax on early buys.",
+              "Revenue": "hookit's share of the base fee (30%, or 20% on coins launched through partner launchpads), the 10% of the base fee distributed to HKT holders, and the part of the HKT pool's fees that burns HKT.",
+              "ProtocolRevenue": "20% of hookit's share of the base fee, kept for operations. Since 2026-12-22, 75% of it goes to the Ink Ecosystem Fund.",
+              "HoldersRevenue": "80% of hookit's share of the base fee, used to buy back and burn HKT, plus the 10% of the base fee distributed to HKT holders and the part of the HKT pool's fees that burns HKT.",
+              "SupplySideRevenue": "Fees paid to coin creators and partner launchpads, and fees that fund each coin's own features, such as its burns, liquidity, holder rewards, NFT vault and games."
+            },
+            "365j": {
+              "somme": 193.0,
+              "jours_manquants": 364,
+              "premier_jour": "2026-10-01",
+              "premier_non_nul": "2026-10-01"
+            },
+            "90j": {
+              "somme": 193.0,
+              "jours_manquants": 89,
+              "premier_jour": "2026-10-01",
+              "premier_non_nul": "2026-10-01"
+            },
+            "30j": {
+              "somme": null,
+              "jours_manquants": 30,
+              "premier_jour": null,
+              "premier_non_nul": null
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/hookit/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": null,
+        "date_debut_utilisee": "introuvable",
+        "premier_jour": "2026-10-06",
+        "circulation_premier_jour": 929673266.3146813,
+        "alertes": [],
+        "evenements": [],
+        "derives_lentes": [],
+        "circulation_fin": 922405784.3818516,
+        "jours_manquants": 295,
+        "facteur_dilution": "non calculable"
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "introuvable",
+        "debut": null,
+        "fin": 922405784.3818516,
+        "facteur_dilution": "non calculable",
+        "facteur_dilution_prudent": null,
+        "manque": "circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)"
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": null,
+        "retenu_90j": null,
+        "retenu_30j": null,
+        "exclu_365j": 0.0,
+        "exclusions_365j": [],
+        "manque": "Holders Revenue incomplet sur 365 j ; Holders Revenue incomplet sur 90 j ; Holders Revenue incomplet sur 30 j"
+      },
+      "part_frais_365j": "non calculable",
+      "taux_HR_365j": "non calculable",
+      "taux_retenu_365j": "à compléter",
+      "part_frais_90j": "non calculable",
+      "taux_HR_90j": "non calculable",
+      "taux_retenu_90j": "à compléter",
+      "part_frais_30j": "non calculable",
+      "taux_HR_30j": "non calculable",
+      "taux_retenu_30j": "à compléter",
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    },
+    "bankr": {
+      "nom": "Bankr",
+      "slug": "bankr",
+      "gecko_id": "bankercoin-2",
+      "score_v2": null,
+      "defillama": {
+        "bankr": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/bankr?dataType=dailyFees",
+            "methodology": {
+              "Volume": "Trade volume routed through Bankr, taken per chain from the dashboard's dailyVolumeByChain series.",
+              "Fees": "Creator fees plus Bankr's own fees from token launches and integrations. Bankr's fees are the tokens its fee contracts pay to Bankr's three fee addresses on each chain, plus, on Base, Bankr's share of LP fees on Clanker v3 and v3.1 tokens paid through 0xSplits splits and its 40% of the BNKR pool's LP fees paid by the BNKR LP locker, priced with DefiLlama prices; fees paid in tokens launched on Bankr's Doppler launchpad (addresses ending in ba3) are left out. Creator fees come from Bankr's dashboard, per chain.",
+              "Revenue": "Bankr's fees from token launches and integrations, read on-chain per chain since 2026-07-03. Before that, the dashboard's combined figure is reported on Base, plus Bankr's share of Clanker v3 and v3.1 LP fees and the BNKR side of its BNKR pool LP fees, read on-chain, which the dashboard leaves out.",
+              "ProtocolRevenue": "Bankr's fees from token launches and integrations, minus the BNKR it sends from its fee addresses into the BNKR staking stream (negative on the days it funds the stream).",
+              "SupplySideRevenue": "Fees paid out to token creators, split per chain, from Bankr's dashboard.",
+              "HoldersRevenue": "BNKR paid into the BNKR staking reward stream (BnkrStakingV3) since 2026-09-26, on the day it is paid in: from Bankr's fee addresses (out of fees counted in Revenue) or from anyone else."
+            },
+            "365j": {
+              "somme": 40753110.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 3223202.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 162919.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/bankr?dataType=dailyRevenue",
+            "methodology": {
+              "Volume": "Trade volume routed through Bankr, taken per chain from the dashboard's dailyVolumeByChain series.",
+              "Fees": "Creator fees plus Bankr's own fees from token launches and integrations. Bankr's fees are the tokens its fee contracts pay to Bankr's three fee addresses on each chain, plus, on Base, Bankr's share of LP fees on Clanker v3 and v3.1 tokens paid through 0xSplits splits and its 40% of the BNKR pool's LP fees paid by the BNKR LP locker, priced with DefiLlama prices; fees paid in tokens launched on Bankr's Doppler launchpad (addresses ending in ba3) are left out. Creator fees come from Bankr's dashboard, per chain.",
+              "Revenue": "Bankr's fees from token launches and integrations, read on-chain per chain since 2026-07-03. Before that, the dashboard's combined figure is reported on Base, plus Bankr's share of Clanker v3 and v3.1 LP fees and the BNKR side of its BNKR pool LP fees, read on-chain, which the dashboard leaves out.",
+              "ProtocolRevenue": "Bankr's fees from token launches and integrations, minus the BNKR it sends from its fee addresses into the BNKR staking stream (negative on the days it funds the stream).",
+              "SupplySideRevenue": "Fees paid out to token creators, split per chain, from Bankr's dashboard.",
+              "HoldersRevenue": "BNKR paid into the BNKR staking reward stream (BnkrStakingV3) since 2026-09-26, on the day it is paid in: from Bankr's fee addresses (out of fees counted in Revenue) or from anyone else."
+            },
+            "365j": {
+              "somme": 17345491.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 1709644.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 84621.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/bankr?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "Volume": "Trade volume routed through Bankr, taken per chain from the dashboard's dailyVolumeByChain series.",
+              "Fees": "Creator fees plus Bankr's own fees from token launches and integrations. Bankr's fees are the tokens its fee contracts pay to Bankr's three fee addresses on each chain, plus, on Base, Bankr's share of LP fees on Clanker v3 and v3.1 tokens paid through 0xSplits splits and its 40% of the BNKR pool's LP fees paid by the BNKR LP locker, priced with DefiLlama prices; fees paid in tokens launched on Bankr's Doppler launchpad (addresses ending in ba3) are left out. Creator fees come from Bankr's dashboard, per chain.",
+              "Revenue": "Bankr's fees from token launches and integrations, read on-chain per chain since 2026-07-03. Before that, the dashboard's combined figure is reported on Base, plus Bankr's share of Clanker v3 and v3.1 LP fees and the BNKR side of its BNKR pool LP fees, read on-chain, which the dashboard leaves out.",
+              "ProtocolRevenue": "Bankr's fees from token launches and integrations, minus the BNKR it sends from its fee addresses into the BNKR staking stream (negative on the days it funds the stream).",
+              "SupplySideRevenue": "Fees paid out to token creators, split per chain, from Bankr's dashboard.",
+              "HoldersRevenue": "BNKR paid into the BNKR staking reward stream (BnkrStakingV3) since 2026-09-26, on the day it is paid in: from Bankr's fee addresses (out of fees counted in Revenue) or from anyone else."
+            },
+            "365j": {
+              "somme": 438472.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2026-09-29"
+            },
+            "90j": {
+              "somme": 438472.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-29"
+            },
+            "30j": {
+              "somme": 102217.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-17"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/bankercoin-2/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 100597020637.82642,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 100597020637.82642,
+        "alertes": [],
+        "evenements": [],
+        "derives_lentes": [],
+        "circulation_fin": 100000000000.0,
+        "jours_manquants": 9,
+        "facteur_dilution": 1,
+        "points_ajoutes": [
+          "2025-12-15",
+          "2025-12-16",
+          "2025-12-20",
+          "2025-12-23",
+          "2025-12-26",
+          "2025-12-29"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 100597020637.82642,
+        "fin": 100000000000.0,
+        "facteur_dilution": 1,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [],
+          "debut_programme": {
+            "date": "2026-09-29",
+            "source": "https://base.blockscout.com/tx/0xc4bb37ac3e1bb17907d4f1fc8734f7b1a9dd28c3ec5d94941220355e2775c167"
+          }
+        },
+        "retenu_365j": 438472.0,
+        "retenu_90j": 438472.0,
+        "retenu_30j": 102217.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": [],
+        "debut_programme": "2026-09-29"
+      },
+      "part_frais_365j": 0.4256237376730267,
+      "taux_HR_365j": 0.025278730939354788,
+      "taux_retenu_365j": 0.025278730939354788,
+      "part_frais_90j": 0.5304178887950554,
+      "taux_HR_90j": 0.2564697679750872,
+      "taux_retenu_90j": 0.2564697679750872,
+      "part_frais_30j": 0.519405348670198,
+      "taux_HR_30j": 1.2079389276893442,
+      "taux_retenu_30j": 1.2079389276893442,
+      "score_E2_brut": 2.5278730939354785,
+      "score_E21": 2.5278730939354785
+    },
+    "aquarius": {
+      "nom": "Aquarius",
+      "slug": "aquarius-stellar",
+      "gecko_id": "aquarius",
+      "score_v2": null,
+      "defillama": {
+        "aquarius-stellar": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/aquarius-stellar?dataType=dailyFees",
+            "methodology": {
+              "UserFees": "100% of the swap fees",
+              "Fees": "All fees including 100% of the swap fees and external rewards for AQUA holders.",
+              "Revenue": "The protocol's 50% share of swap fees plus external bribes, all distributed to AQUA holders who voted for the markets where they were collected",
+              "ProtocolRevenue": "Share of the fees kept by Aquarius. Currently equals 0.",
+              "HoldersRevenue": "The protocol's 50% share of swap fees plus external bribes, all distributed to AQUA holders who voted for the markets where they were collected.",
+              "SupplySideRevenue": "50% of the swap fees that are shared with the Aquarius liquidity providers"
+            },
+            "365j": {
+              "somme": 1130696.0,
+              "jours_manquants": 1,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 349106.0,
+              "jours_manquants": 1,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 89039.0,
+              "jours_manquants": 1,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/aquarius-stellar?dataType=dailyRevenue",
+            "methodology": {
+              "UserFees": "100% of the swap fees",
+              "Fees": "All fees including 100% of the swap fees and external rewards for AQUA holders.",
+              "Revenue": "The protocol's 50% share of swap fees plus external bribes, all distributed to AQUA holders who voted for the markets where they were collected",
+              "ProtocolRevenue": "Share of the fees kept by Aquarius. Currently equals 0.",
+              "HoldersRevenue": "The protocol's 50% share of swap fees plus external bribes, all distributed to AQUA holders who voted for the markets where they were collected.",
+              "SupplySideRevenue": "50% of the swap fees that are shared with the Aquarius liquidity providers"
+            },
+            "365j": {
+              "somme": 786348.0,
+              "jours_manquants": 1,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 235141.0,
+              "jours_manquants": 1,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 60177.0,
+              "jours_manquants": 1,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/aquarius-stellar?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "UserFees": "100% of the swap fees",
+              "Fees": "All fees including 100% of the swap fees and external rewards for AQUA holders.",
+              "Revenue": "The protocol's 50% share of swap fees plus external bribes, all distributed to AQUA holders who voted for the markets where they were collected",
+              "ProtocolRevenue": "Share of the fees kept by Aquarius. Currently equals 0.",
+              "HoldersRevenue": "The protocol's 50% share of swap fees plus external bribes, all distributed to AQUA holders who voted for the markets where they were collected.",
+              "SupplySideRevenue": "50% of the swap fees that are shared with the Aquarius liquidity providers"
+            },
+            "365j": {
+              "somme": 786348.0,
+              "jours_manquants": 1,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 235141.0,
+              "jours_manquants": 1,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 60177.0,
+              "jours_manquants": 1,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/aquarius/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 35927414516.07959,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 35927414516.07959,
+        "alertes": [
+          {
+            "date": "2026-07-21",
+            "jours": 1,
+            "avant": 35910636013.40065,
+            "apres": 43869041784.4192,
+            "variation_pct": 22.161695404249414
+          },
+          {
+            "date": "2026-07-21",
+            "jours": 7,
+            "avant": 35910636013.40065,
+            "apres": 43869041784.4192,
+            "variation_pct": 22.161695404249414
+          },
+          {
+            "date": "2026-07-21",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43869041784.4192,
+            "variation_pct": 22.161695404249414
+          },
+          {
+            "date": "2026-07-22",
+            "jours": 7,
+            "avant": 35910636013.40065,
+            "apres": 43869280608.958786,
+            "variation_pct": 22.162360456629717
+          },
+          {
+            "date": "2026-07-22",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43869280608.958786,
+            "variation_pct": 22.162360456629717
+          },
+          {
+            "date": "2026-07-23",
+            "jours": 7,
+            "avant": 35910636013.40065,
+            "apres": 43870011288.77722,
+            "variation_pct": 22.164395173637136
+          },
+          {
+            "date": "2026-07-23",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43870011288.77722,
+            "variation_pct": 22.164395173637136
+          },
+          {
+            "date": "2026-07-24",
+            "jours": 7,
+            "avant": 35910636013.40065,
+            "apres": 43919225650.16247,
+            "variation_pct": 22.301441928717942
+          },
+          {
+            "date": "2026-07-24",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43919225650.16247,
+            "variation_pct": 22.301441928717942
+          },
+          {
+            "date": "2026-07-25",
+            "jours": 7,
+            "avant": 35910636013.40065,
+            "apres": 43920271608.14744,
+            "variation_pct": 22.304354597779497
+          },
+          {
+            "date": "2026-07-25",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43920271608.14744,
+            "variation_pct": 22.304354597779497
+          },
+          {
+            "date": "2026-07-26",
+            "jours": 7,
+            "avant": 35910636013.40065,
+            "apres": 43921406581.10009,
+            "variation_pct": 22.30751514595867
+          },
+          {
+            "date": "2026-07-26",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43921406581.10009,
+            "variation_pct": 22.30751514595867
+          },
+          {
+            "date": "2026-07-27",
+            "jours": 7,
+            "avant": 35910636013.40065,
+            "apres": 43920231849.465004,
+            "variation_pct": 22.304243882161934
+          },
+          {
+            "date": "2026-07-27",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43920231849.465004,
+            "variation_pct": 22.304243882161934
+          },
+          {
+            "date": "2026-07-28",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43921261962.966965,
+            "variation_pct": 22.307112429245244
+          },
+          {
+            "date": "2026-07-29",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43922369940.13891,
+            "variation_pct": 22.31019780253557
+          },
+          {
+            "date": "2026-07-30",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43923477971.69132,
+            "variation_pct": 22.313283327258663
+          },
+          {
+            "date": "2026-07-31",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43923573289.03857,
+            "variation_pct": 22.31354875655156
+          },
+          {
+            "date": "2026-08-01",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43924672194.02123,
+            "variation_pct": 22.316608866604344
+          },
+          {
+            "date": "2026-08-02",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43924605723.6107,
+            "variation_pct": 22.316423767096484
+          },
+          {
+            "date": "2026-08-03",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43925708926.54246,
+            "variation_pct": 22.31949584560644
+          },
+          {
+            "date": "2026-08-04",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43925959312.01292,
+            "variation_pct": 22.320193091598867
+          },
+          {
+            "date": "2026-08-05",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43926238118.79643,
+            "variation_pct": 22.320969482146257
+          },
+          {
+            "date": "2026-08-06",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43927380552.89634,
+            "variation_pct": 22.32415080730987
+          },
+          {
+            "date": "2026-08-07",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43928571158.15975,
+            "variation_pct": 22.327466274245534
+          },
+          {
+            "date": "2026-08-08",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43929905941.885506,
+            "variation_pct": 22.331183233547666
+          },
+          {
+            "date": "2026-08-09",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43931151382.230995,
+            "variation_pct": 22.33465139920484
+          },
+          {
+            "date": "2026-08-10",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43931232427.45116,
+            "variation_pct": 22.334877085043797
+          },
+          {
+            "date": "2026-08-11",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43932502798.32069,
+            "variation_pct": 22.338414674489595
+          },
+          {
+            "date": "2026-08-12",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43932879051.23844,
+            "variation_pct": 22.33946242234239
+          },
+          {
+            "date": "2026-08-13",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43933260478.41037,
+            "variation_pct": 22.34052457889062
+          },
+          {
+            "date": "2026-08-14",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43934538837.17048,
+            "variation_pct": 22.34408441213789
+          },
+          {
+            "date": "2026-08-15",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43935821104.72355,
+            "variation_pct": 22.34765513016302
+          },
+          {
+            "date": "2026-08-16",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43937102086.01639,
+            "variation_pct": 22.35122226635175
+          },
+          {
+            "date": "2026-08-17",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43938369764.31831,
+            "variation_pct": 22.354752357830648
+          },
+          {
+            "date": "2026-08-18",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43939265492.9411,
+            "variation_pct": 22.357246684643613
+          },
+          {
+            "date": "2026-08-19",
+            "jours": 30,
+            "avant": 35910636013.40065,
+            "apres": 43940226283.43791,
+            "variation_pct": 22.359922188626477
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-07-21",
+            "jours": 1,
+            "avant": 35910636013.40065,
+            "apres": 43869041784.4192,
+            "variation_pct": 22.161695404249414,
+            "alertes_7j": 7,
+            "alertes_30j": 30
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 44686395752.922935,
+        "jours_manquants": 9,
+        "facteur_dilution": 0.8039899819785662,
+        "points_ajoutes": [
+          "2025-12-15",
+          "2025-12-16",
+          "2025-12-20",
+          "2025-12-23",
+          "2025-12-26",
+          "2025-12-29"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 35927414516.07959,
+        "fin": 44686395752.922935,
+        "facteur_dilution": 0.8039899819785662,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": null,
+        "retenu_90j": null,
+        "retenu_30j": null,
+        "exclu_365j": 0.0,
+        "exclusions_365j": [],
+        "manque": "Holders Revenue incomplet sur 365 j ; Holders Revenue incomplet sur 90 j ; Holders Revenue incomplet sur 30 j"
+      },
+      "part_frais_365j": "non calculable",
+      "taux_HR_365j": "non calculable",
+      "taux_retenu_365j": "à compléter",
+      "part_frais_90j": "non calculable",
+      "taux_HR_90j": "non calculable",
+      "taux_retenu_90j": "à compléter",
+      "part_frais_30j": "non calculable",
+      "taux_HR_30j": "non calculable",
+      "taux_retenu_30j": "à compléter",
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    },
+    "resupply": {
+      "nom": "Resupply",
+      "slug": "resupply",
+      "gecko_id": "resupply",
+      "score_v2": null,
+      "defillama": {
+        "resupply": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/resupply?dataType=dailyFees",
+            "methodology": {
+              "UserFees": "Interest paid by borrowers",
+              "Fees": "Total interest paid by borrowers, borrow mint fees, and collateral redemption fees.",
+              "Revenue": "Protocol and platform share of fees distributed to the DAO treasury and RSUP stakers.",
+              "ProtocolRevenue": "Portion of protocol fees allocated to the DAO treasury based on on-chain splits.",
+              "SupplySideRevenue": "Portion of protocol fees allocated to the insurance pool for lenders and depositors based on on-chain splits.",
+              "HoldersRevenue": "Portion of protocol fees distributed as staking rewards to RSUP stakers based on on-chain splits."
+            },
+            "365j": {
+              "somme": 1145562.15,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 310996.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 72109.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/resupply?dataType=dailyRevenue",
+            "methodology": {
+              "UserFees": "Interest paid by borrowers",
+              "Fees": "Total interest paid by borrowers, borrow mint fees, and collateral redemption fees.",
+              "Revenue": "Protocol and platform share of fees distributed to the DAO treasury and RSUP stakers.",
+              "ProtocolRevenue": "Portion of protocol fees allocated to the DAO treasury based on on-chain splits.",
+              "SupplySideRevenue": "Portion of protocol fees allocated to the insurance pool for lenders and depositors based on on-chain splits.",
+              "HoldersRevenue": "Portion of protocol fees distributed as staking rewards to RSUP stakers based on on-chain splits."
+            },
+            "365j": {
+              "somme": 859143.55,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 233240.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 54084.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/resupply?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "UserFees": "Interest paid by borrowers",
+              "Fees": "Total interest paid by borrowers, borrow mint fees, and collateral redemption fees.",
+              "Revenue": "Protocol and platform share of fees distributed to the DAO treasury and RSUP stakers.",
+              "ProtocolRevenue": "Portion of protocol fees allocated to the DAO treasury based on on-chain splits.",
+              "SupplySideRevenue": "Portion of protocol fees allocated to the insurance pool for lenders and depositors based on on-chain splits.",
+              "HoldersRevenue": "Portion of protocol fees distributed as staking rewards to RSUP stakers based on on-chain splits."
+            },
+            "365j": {
+              "somme": 801882.52,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 217689.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 50481.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/resupply/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 14581086.341512118,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 14581086.341512118,
+        "alertes": [
+          {
+            "date": "2026-01-14",
+            "jours": 30,
+            "avant": 14581086.341512118,
+            "apres": 16181403.699999997,
+            "variation_pct": 10.975295811340217
+          },
+          {
+            "date": "2026-01-15",
+            "jours": 30,
+            "avant": 14588047.91,
+            "apres": 16447312.0,
+            "variation_pct": 12.745119165159089
+          },
+          {
+            "date": "2026-01-19",
+            "jours": 30,
+            "avant": 14913095.519999998,
+            "apres": 16530986.179999998,
+            "variation_pct": 10.848791639738657
+          },
+          {
+            "date": "2026-01-22",
+            "jours": 30,
+            "avant": 14976990.839033885,
+            "apres": 16594105.15,
+            "variation_pct": 10.797324565035456
+          },
+          {
+            "date": "2026-01-25",
+            "jours": 30,
+            "avant": 15284828.150536116,
+            "apres": 16903200.21,
+            "variation_pct": 10.588094570151384
+          },
+          {
+            "date": "2026-01-28",
+            "jours": 30,
+            "avant": 15338500.79408226,
+            "apres": 17043322.76,
+            "variation_pct": 11.114658393312327
+          },
+          {
+            "date": "2026-01-29",
+            "jours": 30,
+            "avant": 15359833.723812643,
+            "apres": 17311308.36,
+            "variation_pct": 12.705050531647018
+          },
+          {
+            "date": "2026-01-30",
+            "jours": 30,
+            "avant": 15406433.856125716,
+            "apres": 17331948.12,
+            "variation_pct": 12.498117876309745
+          },
+          {
+            "date": "2026-01-31",
+            "jours": 30,
+            "avant": 15406419.86,
+            "apres": 17353641.4,
+            "variation_pct": 12.63902683228574
+          },
+          {
+            "date": "2026-02-01",
+            "jours": 30,
+            "avant": 15671034.34,
+            "apres": 17377321.34,
+            "variation_pct": 10.88815813289833
+          },
+          {
+            "date": "2026-02-02",
+            "jours": 30,
+            "avant": 15691848.77,
+            "apres": 17397676.42,
+            "variation_pct": 10.87078823536229
+          },
+          {
+            "date": "2026-02-03",
+            "jours": 30,
+            "avant": 15712822.73,
+            "apres": 17418850.07,
+            "variation_pct": 10.857548445084507
+          },
+          {
+            "date": "2026-02-04",
+            "jours": 30,
+            "avant": 15733698.73,
+            "apres": 17440036.39,
+            "variation_pct": 10.845114612157062
+          },
+          {
+            "date": "2026-02-05",
+            "jours": 30,
+            "avant": 15754619.87,
+            "apres": 17462181.1,
+            "variation_pct": 10.83847940534285
+          },
+          {
+            "date": "2026-02-06",
+            "jours": 30,
+            "avant": 15790507.809999999,
+            "apres": 17730434.01,
+            "variation_pct": 12.285394639249434
+          },
+          {
+            "date": "2026-02-07",
+            "jours": 30,
+            "avant": 15811555.88,
+            "apres": 17752453.38,
+            "variation_pct": 12.275183509644581
+          },
+          {
+            "date": "2026-02-08",
+            "jours": 30,
+            "avant": 16076830.01,
+            "apres": 17773540.49,
+            "variation_pct": 10.553762644405783
+          },
+          {
+            "date": "2026-02-09",
+            "jours": 30,
+            "avant": 16097824.45,
+            "apres": 17794806.9,
+            "variation_pct": 10.5416881347591
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 30,
+            "avant": 16118757.74,
+            "apres": 17815621.92,
+            "variation_pct": 10.527263994973358
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 30,
+            "avant": 16139626.9,
+            "apres": 18169096.54,
+            "variation_pct": 12.574452015368452
+          },
+          {
+            "date": "2026-02-12",
+            "jours": 30,
+            "avant": 16160562.13,
+            "apres": 18107156.58,
+            "variation_pct": 12.045338734760938
+          },
+          {
+            "date": "2026-02-13",
+            "jours": 30,
+            "avant": 16181403.699999997,
+            "apres": 18128552.95,
+            "variation_pct": 12.033253023654568
+          },
+          {
+            "date": "2026-02-14",
+            "jours": 30,
+            "avant": 16447312.0,
+            "apres": 18149769.93,
+            "variation_pct": 10.350979722400838
+          },
+          {
+            "date": "2026-02-15",
+            "jours": 30,
+            "avant": 16467615.8,
+            "apres": 18169096.54,
+            "variation_pct": 10.33228343838334
+          },
+          {
+            "date": "2026-02-16",
+            "jours": 30,
+            "avant": 16489413.489999998,
+            "apres": 18169096.54,
+            "variation_pct": 10.186432956021413
+          },
+          {
+            "date": "2026-02-17",
+            "jours": 30,
+            "avant": 16530470.68,
+            "apres": 18213321.31,
+            "variation_pct": 10.18029469684767
+          },
+          {
+            "date": "2026-02-18",
+            "jours": 30,
+            "avant": 16530986.179999998,
+            "apres": 18234480.39,
+            "variation_pct": 10.304855327149047
+          },
+          {
+            "date": "2026-02-19",
+            "jours": 30,
+            "avant": 16552306.890000002,
+            "apres": 18257239.58,
+            "variation_pct": 10.30027235073815
+          },
+          {
+            "date": "2026-02-20",
+            "jours": 30,
+            "avant": 16572256.180000002,
+            "apres": 18528229.88,
+            "variation_pct": 11.80270011973709
+          },
+          {
+            "date": "2026-02-21",
+            "jours": 30,
+            "avant": 16594105.15,
+            "apres": 18549609.18,
+            "variation_pct": 11.784329509325783
+          },
+          {
+            "date": "2026-02-22",
+            "jours": 30,
+            "avant": 16860399.33,
+            "apres": 18570936.55,
+            "variation_pct": 10.145294820843384
+          },
+          {
+            "date": "2026-02-23",
+            "jours": 30,
+            "avant": 16881231.23,
+            "apres": 18591132.4,
+            "variation_pct": 10.129007456288472
+          },
+          {
+            "date": "2026-02-24",
+            "jours": 30,
+            "avant": 16903200.21,
+            "apres": 18613454.56,
+            "variation_pct": 10.117932277629915
+          },
+          {
+            "date": "2026-02-25",
+            "jours": 30,
+            "avant": 16924009.55,
+            "apres": 18633770.47,
+            "variation_pct": 10.10257595842587
+          },
+          {
+            "date": "2026-02-26",
+            "jours": 30,
+            "avant": 16944060.83,
+            "apres": 18655210.81,
+            "variation_pct": 10.098818678521003
+          },
+          {
+            "date": "2026-02-27",
+            "jours": 30,
+            "avant": 17043322.76,
+            "apres": 18927149.55,
+            "variation_pct": 11.05316619609684
+          },
+          {
+            "date": "2026-03-05",
+            "jours": 30,
+            "avant": 17418850.07,
+            "apres": 19305966.98,
+            "variation_pct": 10.833762862739881
+          },
+          {
+            "date": "2026-03-06",
+            "jours": 30,
+            "avant": 17440036.39,
+            "apres": 19326391.77,
+            "variation_pct": 10.816235343875901
+          },
+          {
+            "date": "2026-03-07",
+            "jours": 30,
+            "avant": 17462181.1,
+            "apres": 19347700.39,
+            "variation_pct": 10.79773070272418
+          }
+        ],
+        "evenements": [],
+        "derives_lentes": [
+          {
+            "premiere_alerte": "2026-01-14",
+            "derniere_alerte": "2026-03-07",
+            "variation_pct": 12.745119165159089,
+            "nombre_alertes": 39
+          }
+        ],
+        "circulation_fin": 31129631.94,
+        "jours_manquants": 9,
+        "facteur_dilution": 0.46839893159084095,
+        "points_ajoutes": [
+          "2025-12-15",
+          "2025-12-16",
+          "2025-12-20",
+          "2025-12-23",
+          "2025-12-26",
+          "2025-12-29"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 14581086.341512118,
+        "fin": 31129631.94,
+        "facteur_dilution": 0.46839893159084095,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": 801882.52,
+        "retenu_90j": 217689.0,
+        "retenu_30j": 50481.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.7499755032932959,
+      "taux_HR_365j": 0.9333510331306101,
+      "taux_retenu_365j": 0.9333510331306101,
+      "part_frais_90j": 0.7499774916719186,
+      "taux_HR_90j": 0.9333261876179043,
+      "taux_retenu_90j": 0.9333261876179043,
+      "part_frais_30j": 0.7500312027624846,
+      "taux_HR_30j": 0.9333814067006878,
+      "taux_retenu_30j": 0.9333814067006878,
+      "score_E2_brut": 43.71806267175854,
+      "score_E21": 43.71806267175854
     }
   },
   "non_telecharges": [],
@@ -43303,7 +44691,12 @@
       "up": null,
       "overtime": null,
       "maple": null,
-      "tree-news": null
+      "tree-news": null,
+      "orca": null,
+      "hookit": null,
+      "bankr": null,
+      "aquarius": null,
+      "resupply": null
     },
     "score_E2_brut": {
       "hyperliquid": 1,
@@ -43316,59 +44709,64 @@
       "pump-fun": 32,
       "aster": "non calculable",
       "lighter": 9,
-      "jupiter": 37,
-      "aave": 49,
+      "jupiter": 38,
+      "aave": 50,
       "gmx": 25,
-      "sun": 45,
+      "sun": 46,
       "reserve-protocol": 4,
       "curve": 12,
       "raydium": 27,
       "o1-exchange": "non calculable",
-      "thorchain": 51,
-      "sky": 40,
+      "thorchain": 52,
+      "sky": 41,
       "geodnet": 33,
       "debridge": 28,
-      "kinetiq": 41,
+      "kinetiq": 42,
       "aethir": "non calculable",
       "pyth": 30,
       "near": 11,
       "edgex": 31,
       "venice": 14,
-      "world-liberty-financial": 52,
-      "derive": 34,
-      "layerzero": 38,
+      "world-liberty-financial": 53,
+      "derive": 35,
+      "layerzero": 39,
       "ore": 21,
-      "spark": 35,
-      "meteora": 53,
+      "spark": 36,
+      "meteora": 54,
       "chainlink": 8,
-      "collector-crypt": 54,
-      "lido": 42,
+      "collector-crypt": 56,
+      "lido": 43,
       "extended": "non calculable",
       "stonkfun": 26,
       "nest": 23,
       "tornado-cash": 1,
       "pharaoh": "non calculable",
-      "usual": 50,
-      "sat-rush": 46,
+      "usual": 51,
+      "sat-rush": 47,
       "convex": 6,
-      "yield-basis": 44,
+      "yield-basis": 45,
       "hydrex": 29,
       "apex": "non calculable",
       "pons": 24,
       "thorswap": 16,
       "ramses": 19,
-      "venus": 43,
+      "venus": 44,
       "ssv-network": 18,
-      "railgun": 36,
+      "railgun": 37,
       "dydx": 7,
       "fables": 15,
       "grvt": "non calculable",
       "godl": "non calculable",
-      "veranta": 48,
+      "veranta": 49,
       "up": 17,
-      "overtime": 39,
-      "maple": 47,
-      "tree-news": 1
+      "overtime": 40,
+      "maple": 48,
+      "tree-news": 1,
+      "orca": "non calculable",
+      "hookit": "non calculable",
+      "bankr": 55,
+      "aquarius": "non calculable",
+      "resupply": 34
     },
     "score_E21": {
       "hyperliquid": 5,
@@ -43381,59 +44779,64 @@
       "pump-fun": 24,
       "aster": "à compléter",
       "lighter": 20,
-      "jupiter": 44,
-      "aave": 44,
-      "gmx": 39,
-      "sun": 33,
+      "jupiter": 46,
+      "aave": 46,
+      "gmx": 40,
+      "sun": 34,
       "reserve-protocol": 3,
       "curve": 8,
-      "raydium": 44,
+      "raydium": 46,
       "o1-exchange": "à compléter",
-      "thorchain": 38,
-      "sky": 29,
+      "thorchain": 39,
+      "sky": 30,
       "geodnet": 25,
-      "debridge": 44,
-      "kinetiq": 30,
-      "aethir": 42,
-      "pyth": 44,
-      "near": 44,
+      "debridge": 46,
+      "kinetiq": 31,
+      "aethir": 44,
+      "pyth": 46,
+      "near": 46,
       "edgex": 23,
       "venice": 7,
-      "world-liberty-financial": 40,
-      "derive": 44,
-      "layerzero": 44,
+      "world-liberty-financial": 41,
+      "derive": 46,
+      "layerzero": 46,
       "ore": 14,
-      "spark": 44,
-      "meteora": 41,
-      "chainlink": 44,
-      "collector-crypt": 43,
-      "lido": 44,
+      "spark": 46,
+      "meteora": 42,
+      "chainlink": 46,
+      "collector-crypt": 45,
+      "lido": 46,
       "extended": "à compléter",
       "stonkfun": 21,
       "nest": 16,
       "tornado-cash": 1,
       "pharaoh": "non calculable",
-      "usual": 37,
-      "sat-rush": 34,
+      "usual": 38,
+      "sat-rush": 35,
       "convex": 9,
-      "yield-basis": 32,
+      "yield-basis": 33,
       "hydrex": 22,
       "apex": "à compléter",
       "pons": 18,
-      "thorswap": 26,
+      "thorswap": 27,
       "ramses": 15,
-      "venus": 31,
+      "venus": 32,
       "ssv-network": 12,
-      "railgun": 27,
-      "dydx": 35,
+      "railgun": 28,
+      "dydx": 36,
       "fables": 10,
       "grvt": "à compléter",
       "godl": "non calculable",
-      "veranta": 36,
+      "veranta": 37,
       "up": 11,
-      "overtime": 28,
-      "maple": 44,
-      "tree-news": 1
+      "overtime": 29,
+      "maple": 46,
+      "tree-news": 1,
+      "orca": "à compléter",
+      "hookit": "à compléter",
+      "bankr": 43,
+      "aquarius": "à compléter",
+      "resupply": 26
     }
   },
   "changements": {
@@ -43442,8 +44845,8 @@
       "changements": 32
     },
     "score_E2_brut → score_E21": {
-      "projets_compares": 54,
-      "changements": 52
+      "projets_compares": 56,
+      "changements": 54
     }
   },
   "anomalies": [
@@ -43539,6 +44942,33 @@
     "up / Revenue (365 j) — 206 j sans donnée",
     "up / HoldersRevenue (365 j) — 206 j sans donnée",
     "up-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3",
-    "tree-capital / CoinGecko — circulation initiale introuvable jusqu’à J+3"
+    "tree-capital / CoinGecko — circulation initiale introuvable jusqu’à J+3",
+    "orca — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "hookit — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "bankr — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "aquarius — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "resupply — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "orca / Fees (365 j) — 2 j sans donnée",
+    "orca / Revenue (365 j) — 2 j sans donnée",
+    "orca / HoldersRevenue (365 j) — 2 j sans donnée",
+    "hookit / Fees (365 j) — 364 j sans donnée",
+    "hookit / Fees (90 j) — 89 j sans donnée",
+    "hookit / Fees (30 j) — 30 j sans donnée",
+    "hookit / Revenue (365 j) — 364 j sans donnée",
+    "hookit / Revenue (90 j) — 89 j sans donnée",
+    "hookit / Revenue (30 j) — 30 j sans donnée",
+    "hookit / HoldersRevenue (365 j) — 364 j sans donnée",
+    "hookit / HoldersRevenue (90 j) — 89 j sans donnée",
+    "hookit / HoldersRevenue (30 j) — 30 j sans donnée",
+    "hookit / CoinGecko — circulation initiale introuvable jusqu’à J+3",
+    "aquarius-stellar / Fees (365 j) — 1 j sans donnée",
+    "aquarius-stellar / Fees (90 j) — 1 j sans donnée",
+    "aquarius-stellar / Fees (30 j) — 1 j sans donnée",
+    "aquarius-stellar / Revenue (365 j) — 1 j sans donnée",
+    "aquarius-stellar / Revenue (90 j) — 1 j sans donnée",
+    "aquarius-stellar / Revenue (30 j) — 1 j sans donnée",
+    "aquarius-stellar / HoldersRevenue (365 j) — 1 j sans donnée",
+    "aquarius-stellar / HoldersRevenue (90 j) — 1 j sans donnée",
+    "aquarius-stellar / HoldersRevenue (30 j) — 1 j sans donnée"
   ]
 }

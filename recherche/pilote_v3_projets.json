@@ -63,6 +63,11 @@
     "up": {"defillama": "up", "reconstitution": "circulation_up.json", "lancement": {"date": "2026-07-10", "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/up-v3/index.ts"}, "debut_protocole": {"date": "2026-07-10", "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/up-v3/index.ts"}},
     "overtime": {"defillama": "overtime"},
     "maple": {"defillama": "maple-finance"},
-    "tree-news": {"defillama": "tree-news", "reconstitution": "circulation_tree-news.json"}
+    "tree-news": {"defillama": "tree-news", "reconstitution": "circulation_tree-news.json"},
+    "orca": {"defillama": "orca"},
+    "hookit": {"defillama": "hookit", "note": "DefiLlama ne suit Hookit que depuis le 27/12/2026 (plus un jour de test, le 01/10) : si l'historique est ajouté, relancer --ajouter hookit avec la date de lancement."},
+    "bankr": {"defillama": "bankr"},
+    "aquarius": {"defillama": "aquarius-stellar"},
+    "resupply": {"defillama": "resupply"}
   }
 }

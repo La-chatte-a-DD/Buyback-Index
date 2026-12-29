@@ -8992,6 +8992,646 @@
    ],
    "verifie_le": "2026-12-29",
    "statut": "beta"
+  },
+  {
+   "id": "orca",
+   "gecko_id": "orca",
+   "nom": "Orca",
+   "symbole": "ORCA",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "13 % des frais d'échange des pools (Solana), dont 1 point pour un fonds climat",
+    "en": "13% of pool swap fees (Solana), of which 1 point for a climate fund"
+   },
+   "resume": {
+    "fr": "Chaque heure, une part des frais du protocole rachète des ORCA, déposés dans le coffre des stakers (xORCA) : chaque xORCA donne alors droit à plus d'ORCA. Cette part est passée de 40 % à 10 % le 30/10/2026.",
+    "en": "Every hour, a share of protocol fees buys back ORCA, deposited into the stakers' vault (xORCA): each xORCA then entitles its holder to more ORCA. This share went from 40% to 10% on 30 Oct 2026."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 29/12/2026 : 75,0 M ORCA existent ; 14,2 M sont sur le compte de la trésorerie communautaire et 10,4 M dans le coffre des stakers.",
+    "en": "Read on-chain on 29 Dec 2026: 75.0M ORCA exist; 14.2M are in the community treasury account and 10.4M in the stakers' vault."
+   },
+   "alertes": [
+    {
+     "fr": "La proposition d'octobre 2026 prévoit de confier à l'équipe les 14,2 M ORCA de la trésorerie, pour des acquisitions, et environ 70 000 SOL, et de supprimer le conseil de gouvernance ; le 29/12/2026, ces ORCA étaient toujours sur le même compte (lu on-chain)",
+     "en": "The October 2026 proposal plans to hand the team the treasury's 14.2M ORCA, for acquisitions, and about 70,000 SOL, and to dissolve the governance council; on 29 Dec 2026, this ORCA was still in the same account (read on-chain)"
+    },
+    {
+     "fr": "Une autre part de 10 % des frais du protocole va à un compte de rachat géré par l'équipe : les ORCA achetés peuvent être brûlés, donnés aux stakers ou servir à rémunérer des contributeurs ; non compté",
+     "en": "Another 10% of protocol fees goes to a buyback account managed by the team: the ORCA bought can be burned, given to stakers or used to pay contributors; not counted"
+    },
+    {
+     "fr": "La documentation d'Orca indique encore 40 % (lu le 29/12/2026)",
+     "en": "Orca's documentation still says 40% (read on 29 Dec 2026)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Avril 2025 : proposition de brûler 25 % de l'offre et de créer xORCA ; il reste 75 M ORCA sur 100 M",
+     "en": "April 2025: proposal to burn 25% of supply and create xORCA; 75M ORCA remain out of 100M"
+    },
+    {
+     "fr": "Part des frais du protocole versée aux stakers : 20 % au départ, 40 % (annonce du 13/01/2026), 10 % depuis le 30/10/2026",
+     "en": "Share of protocol fees paid to stakers: 20% at first, 40% (announced on 13 Jan 2026), 10% since 30 Oct 2026"
+    },
+    {
+     "fr": "Octobre 2026 : fusion avec le protocole de prêt Loopscale annoncée, sous le nom de Formation",
+     "en": "October 2026: merger with the lending protocol Loopscale announced, under the name Formation"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 2,57 M$ de rachats pour les stakers, pour 7,44 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.57M of buybacks for stakers, for $7.44M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat ORCA (Solana)",
+      "en": "ORCA contract (Solana)"
+     },
+     "valeur": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE"
+    },
+    {
+     "label": {
+      "fr": "Coffre des stakers (Solana)",
+      "en": "Stakers' vault (Solana)"
+     },
+     "valeur": "Ce5j11WAsSzM3nkzrw4Kw6v6ic3nbyqpv5eywjYKeKc5"
+    },
+    {
+     "label": {
+      "fr": "Compte qui effectue les rachats (Solana)",
+      "en": "Account that makes the buybacks (Solana)"
+     },
+     "valeur": "CRQd5wvbf6FKVmjHC7on8w4pzFPzudij2BKXRcMCu7aK"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie communautaire (Solana)",
+      "en": "Community treasury (Solana)"
+     },
+     "valeur": "GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Orca : fonctionnement de xORCA",
+      "en": "Orca: how xORCA works"
+     },
+     "url": "https://docs.orca.so/governance/xorca",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum d'Orca : proposition d'octobre 2026 (partage 10/10/80)",
+      "en": "Orca forum: October 2026 proposal (10/10/80 split)"
+     },
+     "url": "https://forums.orca.so/t/tokenholder-proposal-resourcing-orca-for-its-next-phase/1281",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum d'Orca : passage de 20 % à 40 % (13/01/2026)",
+      "en": "Orca forum: increase from 20% to 40% (13 Jan 2026)"
+     },
+     "url": "https://forums.orca.so/t/council-update-increased-xorca-buyback-rewards-fueled-by-protocol-fee-revenue-20-to-40-and-r-d-grant/1129",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum d'Orca : création de xORCA et burn (avril 2025)",
+      "en": "Orca forum: creation of xORCA and burn (April 2025)"
+     },
+     "url": "https://forums.orca.so/t/tokenholder-proposal-for-xorca-initial-development-team-grant-buybacks-and-burn/882",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Solana Compass : fusion avec Loopscale (08/10/2026)",
+      "en": "Solana Compass: merger with Loopscale (8 Oct 2026)"
+     },
+     "url": "https://solanacompass.com/news/orca-and-loopscale-merge-to-form-formation-as-orcas-council-moves-to-re-run-the-orca-tokenholder-vote",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "Solscan : coffre des stakers",
+      "en": "Solscan: stakers' vault"
+     },
+     "url": "https://solscan.io/account/Ce5j11WAsSzM3nkzrw4Kw6v6ic3nbyqpv5eywjYKeKc5",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/orca",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Orca",
+      "en": "DefiLlama code: Orca"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/orca/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "hookit",
+   "gecko_id": "hookit",
+   "nom": "Hookit",
+   "symbole": "HKT",
+   "secteur": "Launchpad",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part du protocole sur la commission de 1 % des échanges des tokens lancés avec Hookit (Ink) : 30 %, ou 20 % s'ils viennent d'un lanceur partenaire (DefiLlama)",
+    "en": "Protocol's share of the 1% fee on trades of tokens launched with Hookit (Ink): 30%, or 20% when they come from a partner launchpad (DefiLlama)"
+   },
+   "resume": {
+    "fr": "D'après la documentation, 80 % de la part du protocole rachètent des HKT, qui sont brûlés. À part, 10 % de la commission achètent les tokens échangés et les distribuent aux détenteurs de HKT.",
+    "en": "According to the docs, 80% of the protocol's share buys back HKT, which is burned. Separately, 10% of the fee buys the traded tokens and distributes them to HKT holders."
+   },
+   "detention": {
+    "fr": "Lu sur l'explorateur d'Ink le 29/12/2026 : il reste 902,9 M HKT sur 1 milliard créé, soit 97,1 M brûlés ; le plus gros compte, non identifié, en détient 57,0 M, soit 6,3 %.",
+    "en": "Read on the Ink explorer on 29 Dec 2026: 902.9M HKT remain out of 1 billion created, i.e. 97.1M burned; the largest account, not identified, holds 57.0M, i.e. 6.3%."
+   },
+   "alertes": [
+    {
+     "fr": "DefiLlama ne suit Hookit que depuis le 27/12/2026 : le montant sur 30 jours et le P/E reposent sur quelques jours seulement",
+     "en": "DefiLlama has only tracked Hookit since 27 Dec 2026: the 30-day amount and the P/E rest on a few days only"
+    },
+    {
+     "fr": "Les rachats sont déclenchés par un robot du projet, seul autorisé à les lancer ; DefiLlama compte la part réservée aux rachats, pas chaque achat",
+     "en": "Buybacks are triggered by the project's own bot, the only one allowed to launch them; DefiLlama counts the share set aside for buybacks, not each purchase"
+    },
+    {
+     "fr": "La documentation ne mentionne ni audit, ni répartition de départ des tokens (lu le 29/12/2026)",
+     "en": "The docs mention neither an audit nor the initial token allocation (read on 29 Dec 2026)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Premiers échanges sur la plateforme le 21/09/2026 (d'après la demande d'ajout à DefiLlama)",
+     "en": "First trades on the platform on 21 Sep 2026 (according to the request to add it to DefiLlama)"
+    },
+    {
+     "fr": "Depuis le 22/12/2026, 75 % de la part gardée pour le fonctionnement vont à l'Ink Ecosystem Fund (DefiLlama)",
+     "en": "Since 22 Dec 2026, 75% of the share kept for operations goes to the Ink Ecosystem Fund (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat HKT (Ink)",
+      "en": "HKT contract (Ink)"
+     },
+     "valeur": "0xcf010BA185Fd6ee6027b141e2C32614D673f8258"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui rachète et brûle (Ink)",
+      "en": "Buyback and burn contract (Ink)"
+     },
+     "valeur": "0xdc0ee353f7e3c13f4f100ddf902c1Ec82C165e83"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Hookit : documentation",
+      "en": "Hookit: docs"
+     },
+     "url": "https://www.hookit.fun/docs",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Explorateur d'Ink : contrat HKT et offre",
+      "en": "Ink explorer: HKT contract and supply"
+     },
+     "url": "https://explorer.inkonchain.com/token/0xcf010BA185Fd6ee6027b141e2C32614D673f8258",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Ajout de Hookit à DefiLlama (27/12/2026)",
+      "en": "Addition of Hookit to DefiLlama (27 Dec 2026)"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/pull/12500",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/hookit",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Hookit",
+      "en": "DefiLlama code: Hookit"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/hookit.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "bankr",
+   "gecko_id": "bankercoin-2",
+   "nom": "Bankr",
+   "symbole": "BNKR",
+   "secteur": "Launchpad",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part de Bankr sur les frais d'échange des tokens lancés avec son outil (Base et Robinhood Chain) et commissions d'intégration",
+    "en": "Bankr's share of swap fees on tokens launched with its tool (Base and Robinhood Chain), plus integration fees"
+   },
+   "resume": {
+    "fr": "Depuis le 29/09/2026, une partie des revenus des lancements de tokens achète chaque semaine des BNKR, versés à ceux qui stakent leurs BNKR : 30 % d'après l'annonce du fondateur. DefiLlama ne compte aucun versement avant cette date.",
+    "en": "Since 29 Sep 2026, part of token launch revenue buys BNKR every week, paid to those who stake their BNKR: 30% according to the founder's announcement. DefiLlama counts no payment before that date."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : sur 100 milliards de BNKR, 24,8 milliards sont stakés et 3,46 milliards sont à l'adresse de burn.",
+    "en": "Read on-chain at 15 Dec 2026: out of 100 billion BNKR, 24.8 billion are staked and 3.46 billion are at the burn address."
+   },
+   "alertes": [
+    {
+     "fr": "Le 28/09/2026, un multisig de Bankr a mis en staking 2,76 milliards de BNKR (lu on-chain), soit environ 11 % des BNKR stakés au 15/12 : tant qu'ils y restent, le projet touche une partie des versements",
+     "en": "On 28 Sep 2026, a Bankr multisig staked 2.76 billion BNKR (read on-chain), about 11% of the BNKR staked at 15 Dec: as long as it stays there, the project receives part of the payments"
+    },
+    {
+     "fr": "95 % des revenus de la période datent d'avant le début des versements ; les versements hebdomadaires sont passés de 51 700 $ le 29/09 à 19 400 $ le 08/12, puis 5 100 $ le 22/12/2026 (DefiLlama)",
+     "en": "95% of the period's revenue predates the start of payments; weekly payments went from $51,700 on 29 Sep to $19,400 on 8 Dec, then $5,100 on 22 Dec 2026 (DefiLlama)"
+    },
+    {
+     "fr": "Une autre part des frais sert à racheter des BNKR et à créer de la liquidité qui appartient au projet : gardés par Bankr, donc non comptés",
+     "en": "Another share of fees is used to buy back BNKR and build liquidity owned by the project: held by Bankr, so not counted"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Token lancé en décembre 2024 ; staking ouvert fin septembre 2026, premier versement le 29/09/2026 : 125,0 M BNKR (lu on-chain)",
+     "en": "Token launched in December 2024; staking opened in late September 2026, first payment on 29 Sep 2026: 125.0M BNKR (read on-chain)"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,44 M$ versés aux stakers, pour 17,35 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.44M paid to stakers, for $17.35M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat BNKR (Base)",
+      "en": "BNKR contract (Base)"
+     },
+     "valeur": "0x22aF33FE49fD1Fa80c7149773dDe5890D3c76F3b"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking (Base)",
+      "en": "Staking contract (Base)"
+     },
+     "valeur": "0x88470240ff0663faefa68b1d7621b472ddd9584a"
+    },
+    {
+     "label": {
+      "fr": "Multisig de Bankr qui stake (Base)",
+      "en": "Bankr multisig that stakes (Base)"
+     },
+     "valeur": "0x5f8da8f88ec81e27f2e22fcb9ca5d926c595e508"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Bankr : partage des frais",
+      "en": "Bankr: fee split"
+     },
+     "url": "https://docs.bankr.bot/token-launching/overview/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "PANews : annonce du fondateur, 30 % pour le staking (22/09/2026)",
+      "en": "PANews: founder's announcement, 30% for staking (22 Sep 2026)"
+     },
+     "url": "https://panews.io/articles/01a0c735-5d68-7544-94c6-59f1a1365947",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "CoinMarketCal : premier versement du 29/09/2026",
+      "en": "CoinMarketCal: first payment of 29 Sep 2026"
+     },
+     "url": "https://coinmarketcal.com/event/staking-rewards-start-97154245-1",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "Blockscout : premier versement aux stakers",
+      "en": "Blockscout: first payment to stakers"
+     },
+     "url": "https://base.blockscout.com/tx/0xc4bb37ac3e1bb17907d4f1fc8734f7b1a9dd28c3ec5d94941220355e2775c167",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Blockscout : BNKR mis en staking par Bankr (28/09/2026)",
+      "en": "Blockscout: BNKR staked by Bankr (28 Sep 2026)"
+     },
+     "url": "https://base.blockscout.com/tx/0x12eb364a5ad1ad6c29b56ba7ac26773994dfe143a4f51c91e2964241a4552ed7",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/bankr",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Bankr",
+      "en": "DefiLlama code: Bankr"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/bankr.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "aquarius",
+   "gecko_id": "aquarius",
+   "nom": "Aquarius",
+   "symbole": "AQUA",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "La moitié des frais d'échange des pools (Stellar) et les incitations de vote payées par des tiers",
+    "en": "Half of pool swap fees (Stellar) and vote incentives paid by third parties"
+   },
+   "resume": {
+    "fr": "La part du protocole sur les frais est convertie en AQUA et versée aux détenteurs qui bloquent leurs AQUA (ICE) et votent ; des projets tiers paient aussi ces votes.",
+    "en": "The protocol's share of fees is converted into AQUA and paid to holders who lock their AQUA (ICE) and vote; third-party projects also pay for these votes."
+   },
+   "detention": {
+    "fr": "Sur 100 milliards d'AQUA, 50 % sont prévus pour les récompenses de liquidité, 20 % sont allés aux airdrops, 10 % aux investisseurs et 10 % à l'équipe. D'après WhaleHub, au 01/11/2026, il restait 37,2 milliards dans le compte des récompenses, et 13,3 milliards étaient bloqués en ICE.",
+    "en": "Out of 100 billion AQUA, 50% is planned for liquidity rewards, 20% went to airdrops, 10% to investors and 10% to the team. According to WhaleHub, at 1 Nov 2026, 37.2 billion remained in the rewards account, and 13.3 billion were locked as ICE."
+   },
+   "alertes": [
+    {
+     "fr": "La circulation publiée par CoinGecko est restée figée au moins de fin décembre 2025 au 20/07/2026, puis a augmenté de 22 % en un jour : la dilution réelle n'est pas encore mesurée",
+     "en": "The circulating supply published by CoinGecko stayed frozen at least from late December 2025 to 20 Jul 2026, then rose 22% in one day: actual dilution is not yet measured"
+    },
+    {
+     "fr": "D'après la documentation, 7 M AQUA sont prévus chaque jour pour les récompenses de liquidité, soit environ 2,6 % de l'offre par an",
+     "en": "According to the docs, 7M AQUA a day are set aside for liquidity rewards, i.e. about 2.6% of supply per year"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Novembre 2026 : proposition 677, adoptée d'après Lumen Loop, pour brûler des AQUA avec 10 % des frais d'échange ; son titre réserve ce burn aux jours à plus de 10 M$ de volume ; application non vérifiée",
+     "en": "November 2026: proposal 677, passed according to Lumen Loop, to burn AQUA with 10% of swap fees; its title limits this burn to days with more than $10M of volume; application not verified"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,79 M$ de revenus, tous versés aux votants (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.79M of revenue, all paid to voters (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Émetteur d'AQUA (Stellar)",
+      "en": "AQUA issuer (Stellar)"
+     },
+     "valeur": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+    },
+    {
+     "label": {
+      "fr": "Compte des récompenses de liquidité (Stellar)",
+      "en": "Liquidity rewards account (Stellar)"
+     },
+     "valeur": "GBU44GPNHLW5GSGE4HDOEFLSSF5A6TF4BAPQ7ZWPB7YTZ2F4I4L22DOM"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Aquarius : répartition des AQUA",
+      "en": "Aquarius: AQUA allocation"
+     },
+     "url": "https://docs.aqua.network/aqua-and-ice/aquanomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Aquarius : incitations de vote",
+      "en": "Aquarius: voting incentives"
+     },
+     "url": "https://docs.aqua.network/for-projects/what-are-voting-incentives.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Aquarius : votes et récompenses",
+      "en": "Aquarius: voting and rewards"
+     },
+     "url": "https://docs.aqua.network/voting-and-rewards/aquarius-voting",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Aquarius : proposition 677 (burn)",
+      "en": "Aquarius: proposal 677 (burn)"
+     },
+     "url": "https://aqua.network/governance/proposal/677/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Lumen Loop : résultat de la proposition 677",
+      "en": "Lumen Loop: outcome of proposal 677"
+     },
+     "url": "https://lumenloop.com/governance/use-10-aquarius-trading-fees-burn-aqua",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "WhaleHub : offre et comptes d'AQUA (01/11/2026)",
+      "en": "WhaleHub: AQUA supply and accounts (1 Nov 2026)"
+     },
+     "url": "https://whalehub.io/blog/aqua-tokenomics",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/aquarius-stellar",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Aquarius",
+      "en": "DefiLlama code: Aquarius"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/aqua-network/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "resupply",
+   "gecko_id": "resupply",
+   "nom": "Resupply",
+   "symbole": "RSUP",
+   "secteur": "Stablecoins et lending",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Intérêts des emprunts et frais de création et de remboursement du stablecoin reUSD (Ethereum)",
+    "en": "Borrowing interest plus minting and redemption fees of the reUSD stablecoin (Ethereum)"
+   },
+   "resume": {
+    "fr": "Chaque semaine, 70 % des frais sont versés en reUSD à ceux qui stakent leurs RSUP. Le reste va aux épargnants en reUSD (15 %), au fonds d'assurance (10 %) et à la trésorerie (5 %).",
+    "en": "Every week, 70% of fees is paid in reUSD to those who stake their RSUP. The rest goes to reUSD savers (15%), the insurance pool (10%) and the treasury (5%)."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 14/12/2026 : 79,4 M RSUP existent, dont 39,9 M pas encore débloqués et 35,2 M stakés ; Convex et Yearn, à l'origine du projet, en stakent 10,4 M sans pouvoir les retirer.",
+    "en": "Read on-chain at 14 Dec 2026: 79.4M RSUP exist, of which 39.9M not yet vested and 35.2M staked; Convex and Yearn, which created the project, stake 10.4M of them and cannot withdraw them."
+   },
+   "alertes": [
+    {
+     "fr": "Offre sans plafond : de 68,8 M à 79,4 M RSUP en un an (lu on-chain), et l'offre en circulation a doublé avec les déblocages et les émissions",
+     "en": "Supply with no cap: from 68.8M to 79.4M RSUP in one year (read on-chain), and circulating supply doubled with vesting and emissions"
+    },
+    {
+     "fr": "Convex et Yearn touchent environ 30 % des versements aux stakers, d'après leur part des RSUP stakés (lu on-chain)",
+     "en": "Convex and Yearn receive about 30% of payments to stakers, based on their share of staked RSUP (read on-chain)"
+    },
+    {
+     "fr": "Piratage de juin 2025 : environ 10 M$ de dette, couverte en partie par un prêt de Yearn de 1,13 M$ à 6 %, à rembourser avec les revenus des RSUP de Convex et Yearn ; reste dû non vérifié",
+     "en": "June 2025 hack: about $10M of bad debt, partly covered by a $1.13M loan from Yearn at 6%, to be repaid with the income of Convex's and Yearn's RSUP; amount still due not verified"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Lancé en mars 2025, à la suite de Prisma",
+     "en": "Launched in March 2025, following on from Prisma"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,80 M$ pour les stakers, pour 0,86 M$ de revenus, sans les 25 % des épargnants et du fonds d'assurance (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.80M for stakers, for $0.86M of revenue, excluding the 25% of savers and the insurance pool (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat RSUP (Ethereum)",
+      "en": "RSUP contract (Ethereum)"
+     },
+     "valeur": "0x419905009e4656fdC02418C7Df35B1E61Ed5F726"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking (Ethereum)",
+      "en": "Staking contract (Ethereum)"
+     },
+     "valeur": "0x22222222E9fE38F6f1FC8C61b25228adB4D8B953"
+    },
+    {
+     "label": {
+      "fr": "Contrat de déblocage (Ethereum)",
+      "en": "Vesting contract (Ethereum)"
+     },
+     "valeur": "0x6666666677B06CB55EbF802BB12f8876360f919c"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Resupply : partage des frais",
+      "en": "Resupply: fee split"
+     },
+     "url": "https://docs.resupply.finance/resupply-governance/interactive-blocks",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Resupply : répartition et émissions",
+      "en": "Resupply: allocation and emissions"
+     },
+     "url": "https://docs.resupply.finance/resupply-governance/tokenomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Resupply : adresses des contrats",
+      "en": "Resupply: contract addresses"
+     },
+     "url": "https://docs.resupply.finance/faq/contract-addresses",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Yearn : prêt pour la dette de Resupply (YIP-86)",
+      "en": "Yearn: loan for Resupply's bad debt (YIP-86)"
+     },
+     "url": "https://gov.yearn.fi/t/yip-86-resupply-bad-debt-repayment-loan/14516",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Bitget (ChainCatcher) : dette couverte et remboursement du prêt",
+      "en": "Bitget (ChainCatcher): bad debt covered and loan repayment"
+     },
+     "url": "https://www.bitget.com/news/detail/12560604890832",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "Etherscan : contrat de staking",
+      "en": "Etherscan: staking contract"
+     },
+     "url": "https://etherscan.io/address/0x22222222E9fE38F6f1FC8C61b25228adB4D8B953",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/resupply",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Resupply",
+      "en": "DefiLlama code: Resupply"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/resupply/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
   }
  ]
 }
