@@ -1,4 +1,5 @@
 import io
+import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -849,6 +850,29 @@ class TestAjout(unittest.TestCase):
         self.assertEqual([i for i, _, _ in telecharger.call_args.args[0]], ["usual"])
         self.assertEqual(p.main(["--ajouter", "inconnu"]), 1)
         self.assertEqual(p.main(["--ajouter"]), 1)
+        ecrire.assert_not_called()
+
+    @patch("pilote_v3.ecrire")
+    @patch("pilote_v3.llama")
+    def test_relire_seulement_les_revenus(self, llama, ecrire):
+        ancien = p.lire(p.RESULTATS)
+        avant = ancien["projets"]["ore"]
+        revise = json.loads(json.dumps(avant["defillama"]["ore-protocol"]))
+        revise["Revenue"]["365j"]["somme"] *= 2
+        llama.return_value = revise
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(p.main(["--revenus", "ore"]), 0)
+        rapport = ecrire.call_args.args[0]
+        self.assertEqual(rapport["date_fin"], ancien["date_fin"])
+        self.assertEqual(rapport["projets"]["ore"]["coingecko"], avant["coingecko"])
+        self.assertAlmostEqual(rapport["projets"]["ore"]["taux_HR_365j"], avant["taux_HR_365j"] / 2)
+        self.assertEqual(rapport["projets"]["uniswap"], ancien["projets"]["uniswap"])
+        # Jours perdus chez DefiLlama, fiche inconnue ou aucune fiche : rien n'est écrit.
+        ecrire.reset_mock()
+        revise["Fees"]["90j"]["jours_manquants"] = 1
+        with redirect_stdout(io.StringIO()):
+            for arguments in (["ore"], ["inconnu"], []):
+                self.assertEqual(p.main(["--revenus", *arguments]), 1, arguments)
         ecrire.assert_not_called()
 
     def test_fiche_courte_sans_note_v2(self):

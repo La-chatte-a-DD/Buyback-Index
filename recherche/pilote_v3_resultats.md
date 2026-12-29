@@ -36,11 +36,15 @@ Circulation CoinGecko (2025-12-18) — 336 131 372.8 → 322 262 608.6 · Diluti
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| pancakeswap | 365 | 155 102 409.5 | 52 269 103.9 | 34 362 956.9 | 33.7% | 65.7% | 34 362 956.9 | 65.7% |
-| pancakeswap | 90 | 34 666 062.4 | 11 559 199.4 | 7 531 903.5 | 33.3% | 65.2% | 7 531 903.5 | 65.2% |
-| pancakeswap | 30 (actuel) | 9 405 053.2 | 3 083 127.8 | 1 973 147.0 | 32.8% | 64.0% | 1 973 147.0 | 64.0% |
+| pancakeswap | 365 | 212 100 558.5 | 70 508 024.9 | 47 472 124.9 | 33.2% | 67.3% | 45 916 604.9 | 65.1% |
+| pancakeswap | 90 | 40 720 086.4 | 13 495 997.4 | 8 923 934.5 | 33.1% | 66.1% | 8 098 304.5 | 60.0% |
+| pancakeswap | 30 (actuel) | 10 587 336.2 | 3 461 411.8 | 2 245 037.0 | 32.7% | 64.9% | 1 989 106.0 | 57.5% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2026-09-16 — 729 890.0 $ (retirée du Holders Revenue ; dans les 365 j) : Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 15/06 au 16/09/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)
+- 2026-11-15 — 569 699.0 $ (retirée du Holders Revenue ; dans les 365 j) : Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 17/09 au 15/11/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)
+- 2026-12-15 — 255 931.0 $ (retirée du Holders Revenue ; dans les 365 j) : Frais du marché de prédiction, comptés par DefiLlama comme rachat de CAKE mais versés à la trésorerie depuis le 15/06/2026 (vote de juin 2026) ; montant du 16/11 au 15/12/2026, daté du dernier jour. À retirer quand DefiLlama aura corrigé ses chiffres passés (correction de son code le 28/12/2026)
 
 ## Aero
 
@@ -279,9 +283,9 @@ Circulation CoinGecko (2025-12-18) — 22 928 956 503.4 → 23 251 586 863.3 · 
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| sky | 365 | 374 381 769.0 | 182 147 198.0 | 57 613 548.0 | 48.7% | 31.6% | 57 613 548.0 | 31.6% |
-| sky | 90 | 82 570 684.0 | 41 865 755.0 | 23 306 081.0 | 50.7% | 55.7% | 23 306 081.0 | 55.7% |
-| sky | 30 (actuel) | 27 133 216.0 | 14 845 312.0 | 11 961 334.0 | 54.7% | 80.6% | 11 961 334.0 | 80.6% |
+| sky | 365 | 380 843 038.0 | 188 083 162.0 | 57 571 940.0 | 49.4% | 30.6% | 57 571 940.0 | 30.6% |
+| sky | 90 | 89 031 953.0 | 47 801 719.0 | 23 264 473.0 | 53.7% | 48.7% | 23 264 473.0 | 48.7% |
+| sky | 30 (actuel) | 27 356 422.0 | 15 693 492.0 | 11 914 968.0 | 57.4% | 75.9% | 11 914 968.0 | 75.9% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
@@ -451,9 +455,9 @@ Circulation CoinGecko (2025-12-18) — 415 798.0 → 530 410.9 · Dilution — 0
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ore-protocol | 365 | 35 700 998.0 | 35 700 998.0 | 35 304 874.0 | 100.0% | 98.9% | 35 304 874.0 | 98.9% |
-| ore-protocol | 90 | 10 085 972.0 | 10 085 972.0 | 9 946 001.0 | 100.0% | 98.6% | 9 946 001.0 | 98.6% |
-| ore-protocol | 30 (actuel) | 2 495 444.0 | 2 495 444.0 | 2 431 379.0 | 100.0% | 97.4% | 2 431 379.0 | 97.4% |
+| ore-protocol | 365 | 39 450 368.0 | 39 450 368.0 | 34 284 153.0 | 100.0% | 86.9% | 34 284 153.0 | 86.9% |
+| ore-protocol | 90 | 11 140 884.0 | 11 140 884.0 | 8 683 522.0 | 100.0% | 77.9% | 8 683 522.0 | 77.9% |
+| ore-protocol | 30 (actuel) | 2 741 773.0 | 2 741 773.0 | 2 108 650.0 | 100.0% | 76.9% | 2 108 650.0 | 76.9% |
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
@@ -857,11 +861,11 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 4 |
 | Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 3 |
-| PancakeSwap | 74.0 | 3 | 65.7 | 20 | 65.7 | 14 |
+| PancakeSwap | 74.0 | 3 | 67.3 | 20 | 65.1 | 17 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
-| PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 16 |
+| PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 15 |
 | Render Network | 72.0 | 6 | 88.5 | 9 | 88.5 | 5 |
-| Pendle | 72.0 | 6 | 69.3 | 19 | 69.3 | 13 |
+| Pendle | 72.0 | 6 | 69.3 | 18 | 69.3 | 12 |
 | Pump.fun | 71.0 | 8 | 48.4 | 30 | 48.4 | 22 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
 | Lighter | 69.0 | 10 | 90.8 | 8 | 64.2 | 18 |
@@ -874,7 +878,7 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
 | THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 35 |
-| Sky | 58.0 | 20 | 31.2 | 36 | 31.2 | 26 |
+| Sky | 58.0 | 20 | 30.2 | 37 | 30.2 | 26 |
 | Geodnet | 57.0 | 21 | 46.6 | 31 | 46.6 | 23 |
 | deBridge | 57.0 | 21 | 58.4 | 26 | 0.0 | 40 |
 | Kinetiq | 56.0 | 23 | 29.6 | 38 | 29.6 | 27 |
@@ -885,8 +889,8 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 7 |
 | World Liberty Financial | 51.0 | 29 | 7.7 | 47 | 3.9 | 36 |
 | Derive | 51.0 | 29 | 42.2 | 32 | 0.0 | 40 |
-| LayerZero | 51.0 | 29 | 30.9 | 37 | 0.0 | 40 |
-| ORE | 50.0 | 32 | 77.5 | 14 | 77.5 | 8 |
+| LayerZero | 51.0 | 29 | 30.9 | 36 | 0.0 | 40 |
+| ORE | 50.0 | 32 | 68.1 | 19 | 68.1 | 13 |
 | Spark | 49.0 | 33 | 41.6 | 33 | 0.0 | 40 |
 | Meteora | 47.0 | 34 | 7.0 | 48 | 2.9 | 37 |
 | Chainlink | 45.0 | 35 | 90.8 | 7 | 0.0 | 40 |
@@ -894,27 +898,27 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 | Lido | 23.0 | 37 | 29.1 | 39 | 0.0 | 40 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
 | StonkFun | — | — | 59.4 | 24 | 59.4 | 19 |
-| nest | — | — | 65.3 | 21 | 65.3 | 15 |
+| nest | — | — | 65.3 | 21 | 65.3 | 14 |
 | Tornado Cash | — | — | 100.0 | 1 | 100.0 | 1 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
 | Usual | — | — | 13.3 | 45 | 13.3 | 33 |
 | Sat Rush | — | — | 23.1 | 43 | 23.1 | 31 |
-| Convex | — | — | 92.3 | 5 | 75.4 | 9 |
+| Convex | — | — | 92.3 | 5 | 75.4 | 8 |
 | Yield Basis | — | — | 26.3 | 41 | 26.3 | 29 |
 | Hydrex | — | — | 58.1 | 27 | 58.1 | 20 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
-| Pons | — | — | 65.2 | 22 | 65.2 | 17 |
-| THORSwap | — | — | 75.0 | 16 | 40.2 | 24 |
-| RamsesX | — | — | 69.3 | 18 | 69.3 | 12 |
+| Pons | — | — | 65.2 | 22 | 65.2 | 16 |
+| THORSwap | — | — | 75.0 | 15 | 40.2 | 24 |
+| RamsesX | — | — | 69.3 | 17 | 69.3 | 11 |
 | Venus | — | — | 29.0 | 40 | 29.0 | 28 |
-| SSV Network | — | — | 69.6 | 17 | 69.6 | 11 |
+| SSV Network | — | — | 69.6 | 16 | 69.6 | 10 |
 | Railgun | — | — | 39.5 | 34 | 39.5 | 25 |
 | dYdX | — | — | 90.9 | 6 | 15.2 | 32 |
-| Fables | — | — | 75.0 | 15 | 75.0 | 10 |
+| Fables | — | — | 75.0 | 14 | 75.0 | 9 |
 | Grvt | — | — | non calculable | non calculable | à compléter | à compléter |
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
 
-- Changements de rang score_v2 → score_E2_brut — 31 (sur 33 projets chiffrés dans les deux colonnes)
+- Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
 - Changements de rang score_E2_brut → score_E21 — 47 (sur 49 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
