@@ -5,7 +5,9 @@ Sources (gratuites, sans clé) :
   - DefiLlama : argent reversé aux détenteurs de tokens sur 30 jours (« Holders Revenue »)
   - DefiLlama : correspondance protocole -> token CoinGecko
   - DefiLlama : détail par libellé, seulement pour retirer la part versée aux détenteurs d'un autre
-    token (parts_exclues de recherche/pilote_v3_retenu.json, ex. stakers de cvxCRV pour Convex)
+    token (parts_exclues de recherche/pilote_v3_retenu.json, ex. stakers de cvxCRV pour Convex ;
+    PRIMES_COMMUNES, ex. primes Votium comptées pour Curve et versées aux détenteurs de CVX)
+  - Blockchain : tokens vraiment brûlés, quand DefiLlama compte des burns sans les vérifier (BURNS_LUS)
   - CoinGecko : prix, market cap, FDV, offres
 
 Lancement : python build.py   (aucune bibliothèque à installer)
@@ -34,6 +36,22 @@ PERP_OVERRIDE = {"Aster"}  # projets classés à tort hors des perp DEX par Defi
 MECH_OVERRIDE = {"hyperliquid": "r", "dydx-chain": "r", "tornado-cash": "d",
                  "gmx": "r", "usual": "d", "ssv-network": "d"}
 
+# Primes payées aux détenteurs d'un autre token, que DefiLlama compte pour les deux projets : un montant de « libelle »
+# est retiré quand il se retrouve, à 1 $ près et à 2 jours près, sous « autre_libelle » de l'autre projet. DefiLlama
+# l'y compte 1 à 2 jours plus tard : en attendant, un montant des 3 derniers jours est retiré aussi, sauf le jour de la
+# semaine où tombent les primes du token lui-même (jour_propre, 2 = mercredi pour les veCRV).
+PRIMES_COMMUNES = {"curve-dao-token": {"fiche": "curve", "slug": "curve-finance", "libelle": "CurveDEX Bribes Revenue",
+                                       "autre_slug": "convex-finance", "autre_libelle": "Bribes Revenue",
+                                       "jour_propre": 2}}
+PRIMES_RETIREES = "primes versées à un autre token"
+# Burns lus on-chain (transferts des contrats de rachat vers l'adresse zéro) à la place du montant de DefiLlama, qui compte
+# une part des frais même quand personne ne déclenche le burn. Même lecture que recherche/distribution_pulsex.py.
+BURNS_LUS = {"pulsex": {"rpc": "https://pulsechain-rpc.publicnode.com", "contrat": "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab",
+                        "decimales": 18, "secondes_par_bloc": 10, "tranche": 10_000,
+                        "emetteurs": ["0xd46bd969d995a122ad5b803a45d309021a647b87", "0xd6ca7ee047a6f45d20d2962e4394e070cf27724f"]}}
+DUREE_MAX_BURNS = 300  # secondes ; au-delà, la lecture est abandonnée pour ne pas retarder les autres tokens
+TRANSFERT = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+
 BUY = re.compile(r"buy ?-?backs?|repurchas|bought|purchas|\bbuy(s|ing)?\b")
 NEG_BURN = re.compile(r"not burned|no \w+ is burned|not burnt")
 
@@ -53,6 +71,22 @@ def get(url, tries=4):
 
 def utc_now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def rpc(url, methode, params):
+    corps = json.dumps({"jsonrpc": "2.0", "id": 1, "method": methode, "params": params}).encode("utf-8")
+    requete = urllib.request.Request(url, data=corps, headers={"Content-Type": "application/json", "User-Agent": "buyback-pe/1.0"})
+    for essai in range(4):
+        try:
+            with urllib.request.urlopen(requete, timeout=30) as reponse:
+                contenu = json.load(reponse)
+            if not isinstance(contenu, dict) or contenu.get("result") is None:
+                raise ValueError(f"réponse JSON-RPC invalide : {str(contenu)[:200]}")
+            return contenu["result"]
+        except (OSError, ValueError, HTTPException) as erreur:
+            if essai == 3:
+                raise ValueError(f"{methode} : {erreur}") from erreur
+            time.sleep(2 * (essai + 1))
 
 
 def eth_call(url, contract, data):
@@ -175,7 +209,35 @@ def parts_autres_tokens():
             retire = sum(x["montant"] for x in p["retenu"]["parts_365j"])
             total = p["defillama"][p["slug"]]["HoldersRevenue"]["365j"]["somme"]
             reglages[p["gecko_id"]] = {"slug": p["slug"], "parts": regle["parts_exclues"], "secours": 1 - retire / total}
+    for gecko, communes in PRIMES_COMMUNES.items():
+        p = projets[communes["fiche"]]
+        retire = regles[communes["fiche"]]["revenus_exclus"]["90j"]
+        reglages[gecko] = {"slug": communes["slug"], "communes": communes,
+                           "parts": [{"libelle": PRIMES_RETIREES, "part": 1, "sur": 1}],
+                           "secours": 1 - retire / p["defillama"][p["slug"]]["HoldersRevenue"]["90j"]["somme"]}
     return reglages
+
+
+def separer_primes(jours, autres, communes):
+    """Déplace sous PRIMES_RETIREES les montants de « libelle » que DefiLlama compte aussi pour l'autre projet.
+    Chaque montant de l'autre projet ne sert qu'une fois. Un montant trop récent pour y être déjà est déplacé aussi, sauf
+    s'il tombe le jour_propre."""
+    recent = max(jour for jour, _ in jours) - timedelta(days=3)
+    libres = [(jour, m[communes["autre_libelle"]]) for jour, m in autres if m.get(communes["autre_libelle"], 0) > 0]
+    resultat = []
+    for jour, montants in jours:
+        valeur = montants.get(communes["libelle"], 0)
+        double = next((x for x in libres if valeur > 0 and abs(x[1] - valeur) <= 1 and abs((x[0] - jour).days) <= 2), None)
+        if double:
+            libres.remove(double)
+        if double or (valeur > 0 and jour > recent and jour.weekday() != communes["jour_propre"]):
+            montants = {**{k: v for k, v in montants.items() if k != communes["libelle"]}, PRIMES_RETIREES: valeur}
+        resultat.append((jour, montants))
+    return resultat
+
+
+def detail_par_libelle(slug):
+    return [(datetime.fromtimestamp(ts, timezone.utc).date(), montants) for ts, montants in get(LIBELLES.format(slug), tries=2)]
 
 
 def fractions_gardees(jours, parts, totaux):
@@ -205,20 +267,63 @@ def fractions_gardees(jours, parts, totaux):
 
 def retirer_autres_tokens(rows, reglages):
     """Retire de r30, r7 et rp la part versée aux détenteurs d'un autre token. Une panne ou un détail
-    incohérent n'arrête jamais la mise à jour : la part moyenne sur les 365 jours du score est alors utilisée."""
+    incohérent n'arrête jamais la mise à jour : la part moyenne mesurée pour le score est alors utilisée."""
     for r in rows:
         reglage = reglages.get(r["id"])
         if reglage is None or r["sl"] != reglage["slug"]:
             continue
         try:
-            jours = [(datetime.fromtimestamp(ts, timezone.utc).date(), montants)
-                     for ts, montants in get(LIBELLES.format(r["sl"]), tries=2)]
+            jours = detail_par_libelle(r["sl"])
+            if "communes" in reglage:
+                jours = separer_primes(jours, detail_par_libelle(reglage["communes"]["autre_slug"]), reglage["communes"])
             fractions = fractions_gardees(jours, reglage["parts"], r)
         except Exception as erreur:  # réseau ou réponse imprévue
-            print(f"::warning::{r['n']} : détail par libellé inutilisable ({erreur}), part moyenne sur 365 jours utilisée")
+            print(f"::warning::{r['n']} : détail par libellé inutilisable ({erreur}), part moyenne du score utilisée")
             fractions = dict.fromkeys(("r30", "r7", "rp"), reglage["secours"])
         for cle, fraction in fractions.items():
             r[cle] *= fraction
+
+
+def lire_burns(reglage):
+    """Tokens brûlés par les contrats de rachat sur les 30 derniers jours (r30), les 7 derniers (r7) et les 30 d'avant (rp).
+    L'âge d'un burn est calculé d'après son numéro de bloc et la durée moyenne d'un bloc sur la période lue."""
+    url, tranche, limite = reglage["rpc"], reglage["tranche"], time.monotonic() + DUREE_MAX_BURNS
+    heure = lambda bloc: int(rpc(url, "eth_getBlockByNumber", [hex(bloc), False])["timestamp"], 16)
+    dernier = int(rpc(url, "eth_blockNumber", []), 16)
+    premier = max(1, dernier - 63 * 86_400 // reglage["secondes_par_bloc"])
+    duree = (heure(dernier) - heure(premier)) / (dernier - premier)
+    if duree * (dernier - premier) < 60 * 86_400:
+        raise ValueError("blocs plus rapides que prévu : moins de 60 jours lus")
+    emetteurs = ["0x" + a[2:].lower().zfill(64) for a in reglage["emetteurs"]]
+    total = {"r30": 0, "r7": 0, "rp": 0}
+    for debut in range(premier, dernier + 1, tranche):
+        if time.monotonic() > limite:
+            raise ValueError(f"lecture trop longue (plus de {DUREE_MAX_BURNS} s)")
+        for e in rpc(url, "eth_getLogs", [{"address": reglage["contrat"], "topics": [TRANSFERT, emetteurs, "0x" + "0" * 64],
+                                           "fromBlock": hex(debut), "toBlock": hex(min(debut + tranche - 1, dernier))}]):
+            age = (dernier - int(e["blockNumber"], 16)) * duree / 86_400
+            montant = int(e["data"], 16) / 10 ** reglage["decimales"]
+            for cle, choisi in (("r30", age < 30), ("r7", age < 7), ("rp", 30 <= age < 60)):
+                total[cle] += montant * choisi
+    return total
+
+
+def remplacer_par_burns_lus(by_id, marche):
+    """Remplace r30, r7 et rp par les burns lus on-chain, au prix actuel. En cas de panne, garde les derniers montants
+    publiés dans data.json ; à défaut, ceux de DefiLlama."""
+    for ident, reglage in BURNS_LUS.items():
+        prix = (marche.get(ident) or {}).get("current_price")
+        if ident not in by_id or not prix:
+            continue
+        try:
+            by_id[ident].update({cle: montant * prix for cle, montant in lire_burns(reglage).items()})
+        except Exception as erreur:  # nœud en panne ou réponse imprévue
+            print(f"::warning::{by_id[ident]['n']} : burns illisibles on-chain ({erreur}), derniers montants publiés gardés")
+            try:
+                ancien = next(x for x in lire("data.json")["items"] if x[4] == ident)
+                by_id[ident].update(r30=ancien[12], r7=ancien[13], rp=ancien[14])
+            except Exception as absent:
+                print(f"::warning::{by_id[ident]['n']} : montants de DefiLlama utilisés ({absent!r})")
 
 
 def main():
@@ -292,6 +397,7 @@ def main():
         for c in get(MARKETS + ",".join(ids[i:i + 200])):
             mk[c["id"]] = c
         time.sleep(3)
+    remplacer_par_burns_lus(by_id, mk)
 
     items = []
     for r in sorted(by_id.values(), key=lambda x: -x["r30"]):

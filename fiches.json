@@ -2575,8 +2575,8 @@
    },
    "alertes": [
     {
-     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte aussi les primes Votium, versées aux détenteurs de CVX et non de CRV ; le score ne les compte pas",
-     "en": "The P/E and the 30-day amounts come from DefiLlama, which also counts Votium incentives, paid to CVX holders and not to CRV holders; the score does not count them"
+     "fr": "DefiLlama compte aussi les primes Votium, versées aux détenteurs de CVX et non de CRV ; le score, le P/E et les montants sur 30 jours ne les comptent pas",
+     "en": "DefiLlama also counts Votium incentives, paid to CVX holders and not to CRV holders; the score, the P/E and the 30-day amounts do not count them"
     },
     {
      "fr": "Du 16/12/2025 au 15/12/2026, 60 % de la valeur reversée aux veCRV vient des primes de vote (bribes), payées par des tiers pour orienter les émissions",
@@ -5254,8 +5254,8 @@
    },
    "alertes": [
     {
-     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte une part des frais sans vérifier les burns ; le score utilise les burns lus on-chain",
-     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts a share of fees without checking the burns; the score uses the burns read on-chain"
+     "fr": "DefiLlama compte une part des frais sans vérifier les burns ; le score, le P/E et les montants sur 30 jours utilisent les burns lus on-chain. Sans burn sur 30 jours, il n'y a pas de P/E",
+     "en": "DefiLlama counts a share of fees without checking the burns; the score, the P/E and the 30-day amounts use the burns read on-chain. With no burn over 30 days, there is no P/E"
     },
     {
      "fr": "Aucun PLSX racheté puis brûlé par les contrats de PulseX du 29/08 au 15/12/2026, d'après la blockchain",
