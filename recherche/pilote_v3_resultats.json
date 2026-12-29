@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-29T19:49:00.115792+00:00",
+  "date_recalcul": "2026-12-29T21:55:18.705067+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -44749,6 +44749,1846 @@
       "taux_retenu_30j": 1.080421196657052,
       "score_E2_brut": 43.71806267175854,
       "score_E21": 39.73765701214824
+    },
+    "thena": {
+      "nom": "THENA",
+      "slug": "thena",
+      "gecko_id": "thena",
+      "score_v2": null,
+      "defillama": {
+        "thena": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/thena?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 1985292.99,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 176947.38,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 57672.25,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/thena?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 1982881.28,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 176947.33,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 57672.25,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/thena?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 1982499.03,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 176947.32,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 57672.25,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/thena/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 120033799.30863307,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 120033799.30863307,
+        "alertes": [
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 124990580.54389603,
+            "apres": 128950116.69058722,
+            "variation_pct": 3.167867634073929
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 124990580.54389603,
+            "apres": 128950116.69058722,
+            "variation_pct": 3.167867634073929,
+            "alertes_7j": 0,
+            "alertes_30j": 0
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 139774597.11773616,
+        "jours_manquants": 14,
+        "facteur_dilution": 0.858766913186129,
+        "points_ajoutes": [
+          "2025-12-15"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 120033799.30863307,
+        "fin": 139774597.11773616,
+        "facteur_dilution": 0.858766913186129,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [],
+          "donnees_incompletes": {
+            "donnee": "montants_reverses",
+            "raison": "DefiLlama compte 100 % des frais d'échange comme reversés aux détenteurs. D'après la documentation, les fournisseurs de liquidité en gardent 87,5 % en mode « Earn Fees » (12,5 % pour la trésorerie), et, dans la structure ARK votée le 17/08/2026, la trésorerie prend 60 % des frais restants : les votants veTHE n'en touchent que 40 %. Avant, une part allait aux stakers de theNFT, qui est un autre actif",
+            "source": "https://docs.thena.fi/thena/the-tokenomics/tokens-the-vethe-thenft"
+          }
+        },
+        "retenu_365j": 1982499.03,
+        "retenu_90j": 176947.32,
+        "retenu_30j": 57672.25,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.9987852120507412,
+      "taux_HR_365j": 0.9998072249691116,
+      "taux_retenu_365j": 0.9998072249691116,
+      "part_frais_90j": 0.9999997174301195,
+      "taux_HR_90j": 0.9999999434860081,
+      "taux_retenu_90j": 0.9999999434860081,
+      "part_frais_30j": 1.0,
+      "taux_HR_30j": 1.0,
+      "taux_retenu_30j": 1.0,
+      "score_E2_brut": 85.86013643679135,
+      "score_E21": 85.86013643679135
+    },
+    "thorwallet": {
+      "nom": "THORWallet",
+      "slug": "thorwallet",
+      "gecko_id": "thor-wallet",
+      "score_v2": null,
+      "defillama": {
+        "thorwallet": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/thorwallet?dataType=dailyFees",
+            "methodology": {
+              "Fees": "All affiliate fees from swaps (THORChain, Maya, Near Intents, 1inch, Unizen, Chainflip, Harbor, etc.) plus perpetual trading close fees.",
+              "UserFees": "Same as Fees - all fees are paid by users.",
+              "Revenue": "Protocol treasury plus distributions to $TITN stakers and raffle pot players.",
+              "ProtocolRevenue": "45% of THORChain/Maya/Near Intents fees + 100% of 1inch/Unizen/Chainflip/Harbor fees + 100% of perpetual close fees, allocated to protocol treasury.",
+              "HoldersRevenue": "50% of THORChain/Maya/Near Intents fees distributed to $TITN stakers plus 5% distributed to in-game raffle pot players."
+            },
+            "365j": {
+              "somme": 856947.0,
+              "jours_manquants": 115,
+              "premier_jour": "2026-04-10",
+              "premier_non_nul": "2026-04-10"
+            },
+            "90j": {
+              "somme": 691060.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 193736.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/thorwallet?dataType=dailyRevenue",
+            "methodology": {
+              "Fees": "All affiliate fees from swaps (THORChain, Maya, Near Intents, 1inch, Unizen, Chainflip, Harbor, etc.) plus perpetual trading close fees.",
+              "UserFees": "Same as Fees - all fees are paid by users.",
+              "Revenue": "Protocol treasury plus distributions to $TITN stakers and raffle pot players.",
+              "ProtocolRevenue": "45% of THORChain/Maya/Near Intents fees + 100% of 1inch/Unizen/Chainflip/Harbor fees + 100% of perpetual close fees, allocated to protocol treasury.",
+              "HoldersRevenue": "50% of THORChain/Maya/Near Intents fees distributed to $TITN stakers plus 5% distributed to in-game raffle pot players."
+            },
+            "365j": {
+              "somme": 856023.0,
+              "jours_manquants": 115,
+              "premier_jour": "2026-04-10",
+              "premier_non_nul": "2026-04-10"
+            },
+            "90j": {
+              "somme": 691060.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 193736.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/thorwallet?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "Fees": "All affiliate fees from swaps (THORChain, Maya, Near Intents, 1inch, Unizen, Chainflip, Harbor, etc.) plus perpetual trading close fees.",
+              "UserFees": "Same as Fees - all fees are paid by users.",
+              "Revenue": "Protocol treasury plus distributions to $TITN stakers and raffle pot players.",
+              "ProtocolRevenue": "45% of THORChain/Maya/Near Intents fees + 100% of 1inch/Unizen/Chainflip/Harbor fees + 100% of perpetual close fees, allocated to protocol treasury.",
+              "HoldersRevenue": "50% of THORChain/Maya/Near Intents fees distributed to $TITN stakers plus 5% distributed to in-game raffle pot players."
+            },
+            "365j": {
+              "somme": 392808.87,
+              "jours_manquants": 115,
+              "premier_jour": "2026-04-10",
+              "premier_non_nul": "2026-04-10"
+            },
+            "90j": {
+              "somme": 348984.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 100223.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/thor-wallet/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 42473771.18815742,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 42473771.18815742,
+        "alertes": [],
+        "evenements": [],
+        "derives_lentes": [],
+        "circulation_fin": 42500000.0,
+        "jours_manquants": 14,
+        "facteur_dilution": 0.9993828514860569,
+        "points_ajoutes": [
+          "2025-12-15"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 42473771.18815742,
+        "fin": 42500000.0,
+        "facteur_dilution": 0.9993828514860569,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": null,
+        "retenu_90j": 348984.0,
+        "retenu_30j": 100223.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": [],
+        "manque": "Holders Revenue incomplet sur 365 j"
+      },
+      "part_frais_365j": "non calculable",
+      "taux_HR_365j": "non calculable",
+      "taux_retenu_365j": "à compléter",
+      "part_frais_90j": 1.0,
+      "taux_HR_90j": 0.5049981188319393,
+      "taux_retenu_90j": 0.5049981188319393,
+      "part_frais_30j": 1.0,
+      "taux_HR_30j": 0.5173173803526449,
+      "taux_retenu_30j": 0.5173173803526449,
+      "score_E2_brut": "non calculable",
+      "score_E21": "à compléter"
+    },
+    "ekubo": {
+      "nom": "Ekubo Protocol",
+      "slug": "ekubo",
+      "gecko_id": "ekubo-protocol",
+      "score_v2": null,
+      "defillama": {
+        "ekubo": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/ekubo?dataType=dailyFees",
+            "methodology": {
+              "UserFees": "Swap fees paid by users",
+              "Fees": "Swap fees paid by users per swap.",
+              "Revenue": "Protocol fee Ekubo takes from the swap fees liquidity providers collect: 10% on the EVM chains and 20% on Starknet. On Ethereum it also includes the fee the older V2 core charges on withdrawn liquidity.",
+              "ProtocolRevenue": "Revenue on Ethereum that is not bought back: all of it before 2026-05-23, and from then the revenue in other tokens, which the buyback contract does not sell.",
+              "HoldersRevenue": "Revenue used to buy back EKUBO for the DAO: all revenue on Starknet, where the bought EKUBO goes to the Governor, and on Ethereum from 2026-05-23 the revenue in ETH, WBTC, USDC, USDT, USDe and BOLD, the tokens the buyback contract sells, with the bought EKUBO sent to the DAO proxy on Ethereum.",
+              "SupplySideRevenue": "Swap fees left to liquidity providers: swap fees paid by users less the protocol fee collected the same day."
+            },
+            "365j": {
+              "somme": 2710910.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 1237802.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 474466.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/ekubo?dataType=dailyRevenue",
+            "methodology": {
+              "UserFees": "Swap fees paid by users",
+              "Fees": "Swap fees paid by users per swap.",
+              "Revenue": "Protocol fee Ekubo takes from the swap fees liquidity providers collect: 10% on the EVM chains and 20% on Starknet. On Ethereum it also includes the fee the older V2 core charges on withdrawn liquidity.",
+              "ProtocolRevenue": "Revenue on Ethereum that is not bought back: all of it before 2026-05-23, and from then the revenue in other tokens, which the buyback contract does not sell.",
+              "HoldersRevenue": "Revenue used to buy back EKUBO for the DAO: all revenue on Starknet, where the bought EKUBO goes to the Governor, and on Ethereum from 2026-05-23 the revenue in ETH, WBTC, USDC, USDT, USDe and BOLD, the tokens the buyback contract sells, with the bought EKUBO sent to the DAO proxy on Ethereum.",
+              "SupplySideRevenue": "Swap fees left to liquidity providers: swap fees paid by users less the protocol fee collected the same day."
+            },
+            "365j": {
+              "somme": 297783.19,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 128099.23,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 41573.15,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/ekubo?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "UserFees": "Swap fees paid by users",
+              "Fees": "Swap fees paid by users per swap.",
+              "Revenue": "Protocol fee Ekubo takes from the swap fees liquidity providers collect: 10% on the EVM chains and 20% on Starknet. On Ethereum it also includes the fee the older V2 core charges on withdrawn liquidity.",
+              "ProtocolRevenue": "Revenue on Ethereum that is not bought back: all of it before 2026-05-23, and from then the revenue in other tokens, which the buyback contract does not sell.",
+              "HoldersRevenue": "Revenue used to buy back EKUBO for the DAO: all revenue on Starknet, where the bought EKUBO goes to the Governor, and on Ethereum from 2026-05-23 the revenue in ETH, WBTC, USDC, USDT, USDe and BOLD, the tokens the buyback contract sells, with the bought EKUBO sent to the DAO proxy on Ethereum.",
+              "SupplySideRevenue": "Swap fees left to liquidity providers: swap fees paid by users less the protocol fee collected the same day."
+            },
+            "365j": {
+              "somme": 156549.17,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2026-05-22"
+            },
+            "90j": {
+              "somme": 119656.89,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 40738.87,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            },
+            "par_jour": {
+              "2025-12-16": 0,
+              "2025-12-17": 0,
+              "2025-12-18": 0,
+              "2025-12-19": 0,
+              "2025-12-20": 0,
+              "2025-12-21": 0,
+              "2025-12-22": 0,
+              "2025-12-23": 0,
+              "2025-12-24": 0,
+              "2025-12-25": 0,
+              "2025-12-26": 0,
+              "2025-12-27": 0,
+              "2025-12-28": 0,
+              "2025-12-29": 0,
+              "2025-12-30": 0,
+              "2025-12-31": 0,
+              "2026-01-01": 0,
+              "2026-01-02": 0,
+              "2026-01-03": 0,
+              "2026-01-04": 0,
+              "2026-01-05": 0,
+              "2026-01-06": 0,
+              "2026-01-07": 0,
+              "2026-01-08": 0,
+              "2026-01-09": 0,
+              "2026-01-10": 0,
+              "2026-01-11": 0,
+              "2026-01-12": 0,
+              "2026-01-13": 0,
+              "2026-01-14": 0,
+              "2026-01-15": 0,
+              "2026-01-16": 0,
+              "2026-01-17": 0,
+              "2026-01-18": 0,
+              "2026-01-19": 0,
+              "2026-01-20": 0,
+              "2026-01-21": 0,
+              "2026-01-22": 0,
+              "2026-01-23": 0,
+              "2026-01-24": 0,
+              "2026-01-25": 0,
+              "2026-01-26": 0,
+              "2026-01-27": 0,
+              "2026-01-28": 0,
+              "2026-01-29": 0,
+              "2026-01-30": 0,
+              "2026-01-31": 0,
+              "2026-02-01": 0,
+              "2026-02-02": 0,
+              "2026-02-03": 0,
+              "2026-02-04": 0,
+              "2026-02-05": 0,
+              "2026-02-06": 0,
+              "2026-02-07": 0,
+              "2026-02-08": 0,
+              "2026-02-09": 0,
+              "2026-02-10": 0,
+              "2026-02-11": 0,
+              "2026-02-12": 0,
+              "2026-02-13": 0,
+              "2026-02-14": 0,
+              "2026-02-15": 0,
+              "2026-02-16": 0,
+              "2026-02-17": 0,
+              "2026-02-18": 0,
+              "2026-02-19": 0,
+              "2026-02-20": 0,
+              "2026-02-21": 0,
+              "2026-02-22": 0,
+              "2026-02-23": 0,
+              "2026-02-24": 0,
+              "2026-02-25": 0,
+              "2026-02-26": 0,
+              "2026-02-27": 0,
+              "2026-02-28": 0,
+              "2026-03-01": 0,
+              "2026-03-02": 0,
+              "2026-03-03": 0,
+              "2026-03-04": 0,
+              "2026-03-05": 0,
+              "2026-03-06": 0,
+              "2026-03-07": 0,
+              "2026-03-08": 0,
+              "2026-03-09": 0,
+              "2026-03-10": 0,
+              "2026-03-11": 0,
+              "2026-03-12": 0,
+              "2026-03-13": 0,
+              "2026-03-14": 0,
+              "2026-03-15": 0,
+              "2026-03-16": 0,
+              "2026-03-17": 0,
+              "2026-03-18": 0,
+              "2026-03-19": 0,
+              "2026-03-20": 0,
+              "2026-03-21": 0,
+              "2026-03-22": 0,
+              "2026-03-23": 0,
+              "2026-03-24": 0,
+              "2026-03-25": 0,
+              "2026-03-26": 0,
+              "2026-03-27": 0,
+              "2026-03-28": 0,
+              "2026-03-29": 0,
+              "2026-03-30": 0,
+              "2026-03-31": 0,
+              "2026-04-01": 0,
+              "2026-04-02": 0,
+              "2026-04-03": 0,
+              "2026-04-04": 0,
+              "2026-04-05": 0,
+              "2026-04-06": 0,
+              "2026-04-07": 0,
+              "2026-04-08": 0,
+              "2026-04-09": 0,
+              "2026-04-10": 0,
+              "2026-04-11": 0,
+              "2026-04-12": 0,
+              "2026-04-13": 0,
+              "2026-04-14": 0,
+              "2026-04-15": 0,
+              "2026-04-16": 0,
+              "2026-04-17": 0,
+              "2026-04-18": 0,
+              "2026-04-19": 0,
+              "2026-04-20": 0,
+              "2026-04-21": 0,
+              "2026-04-22": 0,
+              "2026-04-23": 0,
+              "2026-04-24": 0,
+              "2026-04-25": 0,
+              "2026-04-26": 0,
+              "2026-04-27": 0,
+              "2026-04-28": 0,
+              "2026-04-29": 0,
+              "2026-04-30": 0,
+              "2026-05-01": 0,
+              "2026-05-02": 0,
+              "2026-05-03": 0,
+              "2026-05-04": 0,
+              "2026-05-05": 0,
+              "2026-05-06": 0,
+              "2026-05-07": 0,
+              "2026-05-08": 0,
+              "2026-05-09": 0,
+              "2026-05-10": 0,
+              "2026-05-11": 0,
+              "2026-05-12": 0,
+              "2026-05-13": 0,
+              "2026-05-14": 0,
+              "2026-05-15": 0,
+              "2026-05-16": 0,
+              "2026-05-17": 0,
+              "2026-05-18": 0,
+              "2026-05-19": 0,
+              "2026-05-20": 0,
+              "2026-05-21": 0,
+              "2026-05-22": 1006,
+              "2026-05-23": 359,
+              "2026-05-24": 237,
+              "2026-05-25": 272,
+              "2026-05-26": 353,
+              "2026-05-27": 393,
+              "2026-05-28": 544,
+              "2026-05-29": 294,
+              "2026-05-30": 160,
+              "2026-05-31": 171,
+              "2026-06-01": 409,
+              "2026-06-02": 630,
+              "2026-06-03": 589,
+              "2026-06-04": 940,
+              "2026-06-05": 334,
+              "2026-06-06": 0.8,
+              "2026-06-07": 57,
+              "2026-06-08": 2008,
+              "2026-06-09": 511,
+              "2026-06-10": 1490,
+              "2026-06-11": 23,
+              "2026-06-12": 2.86,
+              "2026-06-13": 0.45,
+              "2026-06-14": 0,
+              "2026-06-15": 22,
+              "2026-06-16": 45,
+              "2026-06-17": 9.37,
+              "2026-06-18": 0.51,
+              "2026-06-19": 1055,
+              "2026-06-20": 59,
+              "2026-06-21": 344,
+              "2026-06-22": 179,
+              "2026-06-23": 692,
+              "2026-06-24": 2041,
+              "2026-06-25": 441,
+              "2026-06-26": 441,
+              "2026-06-27": 189,
+              "2026-06-28": 309,
+              "2026-06-29": 438,
+              "2026-06-30": 282,
+              "2026-07-01": 342,
+              "2026-07-02": 310,
+              "2026-07-03": 215,
+              "2026-07-04": 21,
+              "2026-07-05": 12,
+              "2026-07-06": 393,
+              "2026-07-07": 2.97,
+              "2026-07-08": 262,
+              "2026-07-09": 132,
+              "2026-07-10": 11,
+              "2026-07-11": 27,
+              "2026-07-12": 1096,
+              "2026-07-13": 0.34,
+              "2026-07-14": 384,
+              "2026-07-15": 102,
+              "2026-07-16": 4.11,
+              "2026-07-17": 237,
+              "2026-07-18": 6.08,
+              "2026-07-19": 44,
+              "2026-07-20": 100,
+              "2026-07-21": 43,
+              "2026-07-22": 1225,
+              "2026-07-23": 7.96,
+              "2026-07-24": 11,
+              "2026-07-25": 402,
+              "2026-07-26": 144,
+              "2026-07-27": 191,
+              "2026-07-28": 301,
+              "2026-07-29": 173,
+              "2026-07-30": 414,
+              "2026-07-31": 163,
+              "2026-08-01": 109,
+              "2026-08-02": 190,
+              "2026-08-03": 224,
+              "2026-08-04": 157,
+              "2026-08-05": 226,
+              "2026-08-06": 133,
+              "2026-08-07": 135,
+              "2026-08-08": 56,
+              "2026-08-09": 65,
+              "2026-08-10": 156,
+              "2026-08-11": 127,
+              "2026-08-12": 129,
+              "2026-08-13": 122,
+              "2026-08-14": 102,
+              "2026-08-15": 36,
+              "2026-08-16": 76,
+              "2026-08-17": 128,
+              "2026-08-18": 78,
+              "2026-08-19": 343,
+              "2026-08-20": 470,
+              "2026-08-21": 57,
+              "2026-08-22": 534,
+              "2026-08-23": 330,
+              "2026-08-24": 355,
+              "2026-08-25": 41,
+              "2026-08-26": 25,
+              "2026-08-27": 1308,
+              "2026-08-28": 19,
+              "2026-08-29": 27,
+              "2026-08-30": 468,
+              "2026-08-31": 3.83,
+              "2026-09-01": 689,
+              "2026-09-02": 244,
+              "2026-09-03": 476,
+              "2026-09-04": 462,
+              "2026-09-05": 268,
+              "2026-09-06": 300,
+              "2026-09-07": 296,
+              "2026-09-08": 332,
+              "2026-09-09": 1177,
+              "2026-09-10": 352,
+              "2026-09-11": 472,
+              "2026-09-12": 121,
+              "2026-09-13": 203,
+              "2026-09-14": 327,
+              "2026-09-15": 427,
+              "2026-09-16": 409,
+              "2026-09-17": 537,
+              "2026-09-18": 1549,
+              "2026-09-19": 1588,
+              "2026-09-20": 1752,
+              "2026-09-21": 1544,
+              "2026-09-22": 411,
+              "2026-09-23": 374,
+              "2026-09-24": 335,
+              "2026-09-25": 1007,
+              "2026-09-26": 415,
+              "2026-09-27": 402,
+              "2026-09-28": 403,
+              "2026-09-29": 591,
+              "2026-09-30": 644,
+              "2026-10-01": 324,
+              "2026-10-02": 595,
+              "2026-10-03": 1123,
+              "2026-10-04": 1671,
+              "2026-10-05": 660,
+              "2026-10-06": 173,
+              "2026-10-07": 1011,
+              "2026-10-08": 1563,
+              "2026-10-09": 2548,
+              "2026-10-10": 2531,
+              "2026-10-11": 6448,
+              "2026-10-12": 3021,
+              "2026-10-13": 2119,
+              "2026-10-14": 1647,
+              "2026-10-15": 3884,
+              "2026-10-16": 296,
+              "2026-10-17": 566,
+              "2026-10-18": 879,
+              "2026-10-19": 110,
+              "2026-10-20": 3080,
+              "2026-10-21": 21,
+              "2026-10-22": 727,
+              "2026-10-23": 788,
+              "2026-10-24": 396,
+              "2026-10-25": 953,
+              "2026-10-26": 228,
+              "2026-10-27": 426,
+              "2026-10-28": 322,
+              "2026-10-29": 840,
+              "2026-10-30": 21949,
+              "2026-10-31": 540,
+              "2026-11-01": 91,
+              "2026-11-02": 328,
+              "2026-11-03": 157,
+              "2026-11-04": 233,
+              "2026-11-05": 196,
+              "2026-11-06": 239,
+              "2026-11-07": 9.02,
+              "2026-11-08": 113,
+              "2026-11-09": 0,
+              "2026-11-10": 1408,
+              "2026-11-11": 17,
+              "2026-11-12": 14,
+              "2026-11-13": 683,
+              "2026-11-14": 1845,
+              "2026-11-15": 594,
+              "2026-11-16": 0.02,
+              "2026-11-17": 170,
+              "2026-11-18": 314,
+              "2026-11-19": 302,
+              "2026-11-20": 2609,
+              "2026-11-21": 334,
+              "2026-11-22": 589,
+              "2026-11-23": 796,
+              "2026-11-24": 14.8,
+              "2026-11-25": 40,
+              "2026-11-26": 9.65,
+              "2026-11-27": 498,
+              "2026-11-28": 20.4,
+              "2026-11-29": 109,
+              "2026-11-30": 2980,
+              "2026-12-01": 229,
+              "2026-12-02": 167,
+              "2026-12-03": 4598,
+              "2026-12-04": 3569,
+              "2026-12-05": 4432,
+              "2026-12-06": 5542,
+              "2026-12-07": 4569,
+              "2026-12-08": 1661,
+              "2026-12-09": 1467,
+              "2026-12-10": 1486,
+              "2026-12-11": 962,
+              "2026-12-12": 798,
+              "2026-12-13": 1010,
+              "2026-12-14": 200,
+              "2026-12-15": 1263
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/ekubo-protocol/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 10005760.774824774,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 10005760.774824774,
+        "alertes": [],
+        "evenements": [],
+        "derives_lentes": [],
+        "circulation_fin": 10000000.0,
+        "jours_manquants": 11,
+        "facteur_dilution": 1,
+        "points_ajoutes": [
+          "2025-12-15",
+          "2025-12-18",
+          "2025-12-22",
+          "2025-12-26"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 10005760.774824774,
+        "fin": 10000000.0,
+        "facteur_dilution": 1,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [],
+          "periodes_gardees": [
+            {
+              "du": "2025-12-15",
+              "au": null,
+              "raison": "EKUBO rachetés envoyés à la DAO (Governor sur Starknet, proxy sur Ethereum), réutilisables par vote, ni brûlés ni distribués : toute la fenêtre",
+              "source": "https://blockworks.com/token-transparency/filing/ekubo"
+            }
+          ]
+        },
+        "retenu_365j": 0.0,
+        "retenu_90j": 0.0,
+        "retenu_30j": 0.0,
+        "exclu_365j": 156549.17,
+        "exclusions_365j": [],
+        "periodes_365j": [
+          {
+            "indice": 0,
+            "du": "2025-12-16",
+            "au": "2026-12-15",
+            "montant": 156549.17,
+            "raison": "EKUBO rachetés envoyés à la DAO (Governor sur Starknet, proxy sur Ethereum), réutilisables par vote, ni brûlés ni distribués : toute la fenêtre"
+          }
+        ]
+      },
+      "part_frais_365j": 0.10984621031314208,
+      "taux_HR_365j": 0.5257152695556792,
+      "taux_retenu_365j": 0.0,
+      "part_frais_90j": 0.10348927372875467,
+      "taux_HR_90j": 0.9340953103309052,
+      "taux_retenu_90j": 0.0,
+      "part_frais_30j": 0.0876209254193135,
+      "taux_HR_30j": 0.9799322399192748,
+      "taux_retenu_30j": 0.0,
+      "score_E2_brut": 52.57152695556792,
+      "score_E21": 0.0
+    },
+    "stake-link": {
+      "nom": "stake.link",
+      "slug": "stake.link",
+      "gecko_id": "stake-link",
+      "score_v2": null,
+      "defillama": {
+        "stake.link": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/stake.link?dataType=dailyFees",
+            "methodology": null,
+            "365j": {
+              "somme": 4050899.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-17"
+            },
+            "90j": {
+              "somme": 1184119.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 351652.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/stake.link?dataType=dailyRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 647284.11,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-17"
+            },
+            "90j": {
+              "somme": 198049.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 59089.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/stake.link?dataType=dailyHoldersRevenue",
+            "methodology": null,
+            "365j": {
+              "somme": 489458.25,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-17"
+            },
+            "90j": {
+              "somme": 141802.88,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 42007.88,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/stake-link/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 54456742.39909025,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 54456742.39909025,
+        "alertes": [
+          {
+            "date": "2026-03-10",
+            "jours": 1,
+            "avant": 54355895.65,
+            "apres": 60930650.99,
+            "variation_pct": 12.095753848552404
+          },
+          {
+            "date": "2026-03-10",
+            "jours": 7,
+            "avant": 54417460.78,
+            "apres": 60930650.99,
+            "variation_pct": 11.968934449792975
+          },
+          {
+            "date": "2026-03-10",
+            "jours": 30,
+            "avant": 54538214.2,
+            "apres": 60930650.99,
+            "variation_pct": 11.721023293058243
+          },
+          {
+            "date": "2026-03-11",
+            "jours": 7,
+            "avant": 54407247.54,
+            "apres": 60920437.75,
+            "variation_pct": 11.971181238697158
+          },
+          {
+            "date": "2026-03-11",
+            "jours": 30,
+            "avant": 54330421.940000005,
+            "apres": 60920437.75,
+            "variation_pct": 12.129513400940827
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 7,
+            "avant": 54397034.3,
+            "apres": 60910367.35000001,
+            "variation_pct": 11.973691459131647
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 30,
+            "avant": 54319639.58,
+            "apres": 60910367.35000001,
+            "variation_pct": 12.133231775762107
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 7,
+            "avant": 54386678.21000001,
+            "apres": 60899868.43,
+            "variation_pct": 11.975708821287084
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 30,
+            "avant": 54347572.49,
+            "apres": 60899868.43,
+            "variation_pct": 12.0562807864245
+          },
+          {
+            "date": "2026-03-14",
+            "jours": 7,
+            "avant": 54376464.97,
+            "apres": 60889583.76,
+            "variation_pct": 11.977826792516481
+          },
+          {
+            "date": "2026-03-14",
+            "jours": 30,
+            "avant": 54296590.34,
+            "apres": 60889583.76,
+            "variation_pct": 12.142555137837029
+          },
+          {
+            "date": "2026-03-15",
+            "jours": 7,
+            "avant": 54366180.31000001,
+            "apres": 60879299.02000001,
+            "variation_pct": 11.980092537054679
+          },
+          {
+            "date": "2026-03-15",
+            "jours": 30,
+            "avant": 54285339.19,
+            "apres": 60879299.02000001,
+            "variation_pct": 12.146852038486845
+          },
+          {
+            "date": "2026-03-16",
+            "jours": 7,
+            "avant": 54355895.65,
+            "apres": 60869014.43999999,
+            "variation_pct": 11.982359433350615
+          },
+          {
+            "date": "2026-03-16",
+            "jours": 30,
+            "avant": 54372238.62,
+            "apres": 60869014.43999999,
+            "variation_pct": 11.948700264863204
+          },
+          {
+            "date": "2026-03-17",
+            "jours": 30,
+            "avant": 54361385.52,
+            "apres": 60858801.11000001,
+            "variation_pct": 11.95226267294006
+          },
+          {
+            "date": "2026-03-18",
+            "jours": 30,
+            "avant": 54350304.739999995,
+            "apres": 60843826.33,
+            "variation_pct": 11.947534831798267
+          },
+          {
+            "date": "2026-03-19",
+            "jours": 30,
+            "avant": 54308877.45999999,
+            "apres": 60833541.66,
+            "variation_pct": 12.013992012273867
+          },
+          {
+            "date": "2026-03-20",
+            "jours": 30,
+            "avant": 54298270.63,
+            "apres": 60823185.5,
+            "variation_pct": 12.016800524757334
+          },
+          {
+            "date": "2026-03-21",
+            "jours": 30,
+            "avant": 54287590.06,
+            "apres": 60812972.34,
+            "variation_pct": 12.020025705300208
+          },
+          {
+            "date": "2026-03-22",
+            "jours": 30,
+            "avant": 54277056.98,
+            "apres": 60802616.26,
+            "variation_pct": 12.022684432585462
+          },
+          {
+            "date": "2026-03-23",
+            "jours": 30,
+            "avant": 54266450.15,
+            "apres": 60792331.59,
+            "variation_pct": 12.025628029770813
+          },
+          {
+            "date": "2026-03-24",
+            "jours": 30,
+            "avant": 54255769.66,
+            "apres": 60782046.94,
+            "variation_pct": 12.028724909622822
+          },
+          {
+            "date": "2026-03-25",
+            "jours": 30,
+            "avant": 54245236.50000001,
+            "apres": 60771833.69,
+            "variation_pct": 12.031650355142224
+          },
+          {
+            "date": "2026-03-26",
+            "jours": 30,
+            "avant": 54234556.01,
+            "apres": 60761477.61,
+            "variation_pct": 12.034617926615901
+          },
+          {
+            "date": "2026-03-27",
+            "jours": 30,
+            "avant": 54224022.85,
+            "apres": 60751192.95,
+            "variation_pct": 12.037413966972023
+          },
+          {
+            "date": "2026-03-28",
+            "jours": 30,
+            "avant": 54468955.51,
+            "apres": 60740908.29,
+            "variation_pct": 11.514729300892375
+          },
+          {
+            "date": "2026-03-29",
+            "jours": 30,
+            "avant": 54458599.43,
+            "apres": 60730623.63,
+            "variation_pct": 11.517050136520565
+          },
+          {
+            "date": "2026-03-30",
+            "jours": 30,
+            "avant": 54448528.94,
+            "apres": 60720410.29,
+            "variation_pct": 11.518917906691938
+          },
+          {
+            "date": "2026-03-31",
+            "jours": 30,
+            "avant": 54438172.94,
+            "apres": 60710125.72,
+            "variation_pct": 11.521240411416352
+          },
+          {
+            "date": "2026-04-01",
+            "jours": 30,
+            "avant": 54427816.86,
+            "apres": 60699841.06,
+            "variation_pct": 11.52356379851316
+          },
+          {
+            "date": "2026-04-02",
+            "jours": 30,
+            "avant": 54417460.78,
+            "apres": 60689556.32,
+            "variation_pct": 11.525887922916786
+          },
+          {
+            "date": "2026-04-03",
+            "jours": 30,
+            "avant": 54407247.54,
+            "apres": 60679271.660000004,
+            "variation_pct": 11.527920274571576
+          },
+          {
+            "date": "2026-04-04",
+            "jours": 30,
+            "avant": 54397034.3,
+            "apres": 60668915.66,
+            "variation_pct": 11.529822242533543
+          },
+          {
+            "date": "2026-04-05",
+            "jours": 30,
+            "avant": 54386678.21000001,
+            "apres": 60658630.99,
+            "variation_pct": 11.532149023300303
+          },
+          {
+            "date": "2026-04-06",
+            "jours": 30,
+            "avant": 54376464.97,
+            "apres": 60648346.330000006,
+            "variation_pct": 11.534183701460297
+          },
+          {
+            "date": "2026-04-07",
+            "jours": 30,
+            "avant": 54366180.31000001,
+            "apres": 60638061.580000006,
+            "variation_pct": 11.536365501930172
+          },
+          {
+            "date": "2026-04-08",
+            "jours": 30,
+            "avant": 54355895.65,
+            "apres": 60627847.89,
+            "variation_pct": 11.538678859024564
+          },
+          {
+            "date": "2026-08-11",
+            "jours": 1,
+            "avant": 59410473.02,
+            "apres": 100000000.00000001,
+            "variation_pct": 68.32049118063057
+          },
+          {
+            "date": "2026-08-11",
+            "jours": 7,
+            "avant": 59414472.62,
+            "apres": 100000000.00000001,
+            "variation_pct": 68.30916036160892
+          },
+          {
+            "date": "2026-08-12",
+            "jours": 1,
+            "avant": 100000000.00000001,
+            "apres": 38222456.16905828,
+            "variation_pct": -61.777543830941724
+          },
+          {
+            "date": "2026-08-12",
+            "jours": 7,
+            "avant": 59410473.02,
+            "apres": 38222456.16905828,
+            "variation_pct": -35.663774034939884
+          },
+          {
+            "date": "2026-08-13",
+            "jours": 7,
+            "avant": 59410473.02,
+            "apres": 38222405.017096,
+            "variation_pct": -35.66386013417404
+          },
+          {
+            "date": "2026-08-14",
+            "jours": 7,
+            "avant": 59410473.02,
+            "apres": 38173947.54806678,
+            "variation_pct": -35.74542398405772
+          },
+          {
+            "date": "2026-08-15",
+            "jours": 7,
+            "avant": 59410473.02,
+            "apres": 38183544.21475147,
+            "variation_pct": -35.72927082755709
+          },
+          {
+            "date": "2026-08-15",
+            "jours": 30,
+            "avant": 59604024.64,
+            "apres": 38183544.21475147,
+            "variation_pct": -35.93797659575045
+          },
+          {
+            "date": "2026-08-16",
+            "jours": 7,
+            "avant": 59410473.02,
+            "apres": 38181358.97059508,
+            "variation_pct": -35.73294904125462
+          },
+          {
+            "date": "2026-08-16",
+            "jours": 30,
+            "avant": 59599525.1,
+            "apres": 38181358.97059508,
+            "variation_pct": -35.936806700167686
+          },
+          {
+            "date": "2026-08-17",
+            "jours": 7,
+            "avant": 59410473.02,
+            "apres": 38178186.40607442,
+            "variation_pct": -35.73828911743881
+          },
+          {
+            "date": "2026-08-17",
+            "jours": 30,
+            "avant": 59588311.97,
+            "apres": 38178186.40607442,
+            "variation_pct": -35.93007564084816
+          },
+          {
+            "date": "2026-08-18",
+            "jours": 7,
+            "avant": 100000000.00000001,
+            "apres": 38173228.41391426,
+            "variation_pct": -61.82677158608574
+          },
+          {
+            "date": "2026-08-18",
+            "jours": 30,
+            "avant": 59579027.2,
+            "apres": 38173228.41391426,
+            "variation_pct": -35.928412718503964
+          },
+          {
+            "date": "2026-08-19",
+            "jours": 30,
+            "avant": 59568742.54,
+            "apres": 38170097.19292171,
+            "variation_pct": -35.92260711682682
+          },
+          {
+            "date": "2026-08-20",
+            "jours": 30,
+            "avant": 59558529.3,
+            "apres": 38169177.10391924,
+            "variation_pct": -35.91316381964583
+          },
+          {
+            "date": "2026-08-21",
+            "jours": 30,
+            "avant": 59548173.22,
+            "apres": 37967065.48962779,
+            "variation_pct": -36.24142700505869
+          },
+          {
+            "date": "2026-08-22",
+            "jours": 30,
+            "avant": 59537674.29,
+            "apres": 37979844.22249824,
+            "variation_pct": -36.20872048595058
+          },
+          {
+            "date": "2026-08-23",
+            "jours": 30,
+            "avant": 59527603.89,
+            "apres": 37979844.22249824,
+            "variation_pct": -36.197928791690465
+          },
+          {
+            "date": "2026-08-24",
+            "jours": 30,
+            "avant": 59517319.23,
+            "apres": 37989315.449980795,
+            "variation_pct": -36.17099032438932
+          },
+          {
+            "date": "2026-08-25",
+            "jours": 30,
+            "avant": 59506963.15,
+            "apres": 37989315.449980795,
+            "variation_pct": -36.159882072589355
+          },
+          {
+            "date": "2026-08-26",
+            "jours": 30,
+            "avant": 59496749.91,
+            "apres": 37987493.71371488,
+            "variation_pct": -36.15198515687311
+          },
+          {
+            "date": "2026-08-27",
+            "jours": 30,
+            "avant": 59486465.25,
+            "apres": 37940841.077951446,
+            "variation_pct": -36.219372056315876
+          },
+          {
+            "date": "2026-08-28",
+            "jours": 30,
+            "avant": 59476180.59,
+            "apres": 37940293.00191423,
+            "variation_pct": -36.20926457356728
+          },
+          {
+            "date": "2026-08-29",
+            "jours": 30,
+            "avant": 59465895.92,
+            "apres": 37940280.58091025,
+            "variation_pct": -36.19825280703473
+          },
+          {
+            "date": "2026-08-30",
+            "jours": 30,
+            "avant": 59455611.26,
+            "apres": 37938310.85707517,
+            "variation_pct": -36.190529282138655
+          },
+          {
+            "date": "2026-08-31",
+            "jours": 30,
+            "avant": 59445326.6,
+            "apres": 37936545.82020114,
+            "variation_pct": -36.182458756646575
+          },
+          {
+            "date": "2026-09-01",
+            "jours": 30,
+            "avant": 59435041.94,
+            "apres": 37931280.23636222,
+            "variation_pct": -36.180275140288366
+          },
+          {
+            "date": "2026-09-02",
+            "jours": 30,
+            "avant": 59424685.86,
+            "apres": 37929857.21387656,
+            "variation_pct": -36.17154779204657
+          },
+          {
+            "date": "2026-09-03",
+            "jours": 30,
+            "avant": 59414472.62,
+            "apres": 37913523.56763382,
+            "variation_pct": -36.188066819814814
+          },
+          {
+            "date": "2026-09-04",
+            "jours": 30,
+            "avant": 59410473.02,
+            "apres": 38205760.56763382,
+            "variation_pct": -35.69187615326309
+          },
+          {
+            "date": "2026-09-05",
+            "jours": 30,
+            "avant": 59410473.02,
+            "apres": 38209640.461628065,
+            "variation_pct": -35.68534549663469
+          },
+          {
+            "date": "2026-09-06",
+            "jours": 30,
+            "avant": 59410473.02,
+            "apres": 38209024.127833545,
+            "variation_pct": -35.686382912704936
+          },
+          {
+            "date": "2026-09-07",
+            "jours": 30,
+            "avant": 59410473.02,
+            "apres": 38208993.08656612,
+            "variation_pct": -35.68643516151874
+          },
+          {
+            "date": "2026-09-08",
+            "jours": 30,
+            "avant": 59410473.02,
+            "apres": 38205996.469642594,
+            "variation_pct": -35.69147908184321
+          },
+          {
+            "date": "2026-09-09",
+            "jours": 30,
+            "avant": 59410473.02,
+            "apres": 38206023.89045119,
+            "variation_pct": -35.6914329270035
+          },
+          {
+            "date": "2026-09-10",
+            "jours": 30,
+            "avant": 100000000.00000001,
+            "apres": 38206023.89045119,
+            "variation_pct": -61.793976109548815
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-03-10",
+            "jours": 1,
+            "avant": 54355895.65,
+            "apres": 60930650.99,
+            "variation_pct": 12.095753848552404,
+            "alertes_7j": 7,
+            "alertes_30j": 30
+          },
+          {
+            "date": "2026-08-11",
+            "jours": 1,
+            "avant": 59410473.02,
+            "apres": 100000000.00000001,
+            "variation_pct": 68.32049118063057,
+            "alertes_7j": 8,
+            "alertes_30j": 27
+          },
+          {
+            "date": "2026-08-12",
+            "jours": 1,
+            "avant": 100000000.00000001,
+            "apres": 38222456.16905828,
+            "variation_pct": -61.777543830941724,
+            "alertes_7j": 7,
+            "alertes_30j": 27
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 37946318.423601866,
+        "jours_manquants": 16,
+        "facteur_dilution": 1,
+        "points_ajoutes": [
+          "2025-12-15",
+          "2025-12-18",
+          "2025-12-22",
+          "2025-12-26"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "circulation_stake-link.json",
+        "date_debut": "2025-12-15",
+        "debut": 35434210.84278732,
+        "fin": 37946318.423601866,
+        "facteur_dilution": 0.9337983845291282,
+        "facteur_dilution_prudent": 0.9337983845291282,
+        "regle": "coingecko"
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": []
+        },
+        "retenu_365j": 489458.25,
+        "retenu_90j": 141802.88,
+        "retenu_30j": 42007.88,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.1597877680978963,
+      "taux_HR_365j": 0.7561722007975756,
+      "taux_retenu_365j": 0.7561722007975756,
+      "part_frais_90j": 0.16725430467714816,
+      "taux_HR_90j": 0.7159989699518806,
+      "taux_retenu_90j": 0.7159989699518806,
+      "part_frais_30j": 0.16803260041177073,
+      "taux_HR_30j": 0.7109255529794039,
+      "taux_retenu_30j": 0.7109255529794039,
+      "score_E2_brut": 70.61123795306116,
+      "score_E21": 70.61123795306116
+    },
+    "strike-finance": {
+      "nom": "Strike Finance",
+      "slug": "strike-finance-perpetuals",
+      "gecko_id": "strike-2",
+      "score_v2": null,
+      "defillama": {
+        "strike-finance-perpetuals": {
+          "Fees": {
+            "url": "https://api.llama.fi/summary/fees/strike-finance-perpetuals?dataType=dailyFees",
+            "methodology": {
+              "UserFees": "Fees paid by users",
+              "Fees": "Trading fees paid by traders, before maker rebates, referral rewards and crate rewards.",
+              "Revenue": "Trading fees kept by Strike after maker rebates, referral rewards and crate rewards. On the V1 Cardano pool (until 2026-03-20) all trading fees were revenue.",
+              "ProtocolRevenue": "Fees going to treasury",
+              "HoldersRevenue": "All trading fees kept by Strike after maker rebates, referral rewards and crate rewards, distributed to STRIKE stakers about every 15 days. On the V1 Cardano pool (until 2026-03-20) all trading fees went to STRIKE stakers.",
+              "SupplySideRevenue": "Trading fees paid back to makers as rebates, to referrers as referral rewards, and to traders through daily crates."
+            },
+            "365j": {
+              "somme": 569053.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 269927.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 112808.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "Revenue": {
+            "url": "https://api.llama.fi/summary/fees/strike-finance-perpetuals?dataType=dailyRevenue",
+            "methodology": {
+              "UserFees": "Fees paid by users",
+              "Fees": "Trading fees paid by traders, before maker rebates, referral rewards and crate rewards.",
+              "Revenue": "Trading fees kept by Strike after maker rebates, referral rewards and crate rewards. On the V1 Cardano pool (until 2026-03-20) all trading fees were revenue.",
+              "ProtocolRevenue": "Fees going to treasury",
+              "HoldersRevenue": "All trading fees kept by Strike after maker rebates, referral rewards and crate rewards, distributed to STRIKE stakers about every 15 days. On the V1 Cardano pool (until 2026-03-20) all trading fees went to STRIKE stakers.",
+              "SupplySideRevenue": "Trading fees paid back to makers as rebates, to referrers as referral rewards, and to traders through daily crates."
+            },
+            "365j": {
+              "somme": 354515.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 118932.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 45427.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          },
+          "HoldersRevenue": {
+            "url": "https://api.llama.fi/summary/fees/strike-finance-perpetuals?dataType=dailyHoldersRevenue",
+            "methodology": {
+              "UserFees": "Fees paid by users",
+              "Fees": "Trading fees paid by traders, before maker rebates, referral rewards and crate rewards.",
+              "Revenue": "Trading fees kept by Strike after maker rebates, referral rewards and crate rewards. On the V1 Cardano pool (until 2026-03-20) all trading fees were revenue.",
+              "ProtocolRevenue": "Fees going to treasury",
+              "HoldersRevenue": "All trading fees kept by Strike after maker rebates, referral rewards and crate rewards, distributed to STRIKE stakers about every 15 days. On the V1 Cardano pool (until 2026-03-20) all trading fees went to STRIKE stakers.",
+              "SupplySideRevenue": "Trading fees paid back to makers as rebates, to referrers as referral rewards, and to traders through daily crates."
+            },
+            "365j": {
+              "somme": 354515.0,
+              "jours_manquants": 0,
+              "premier_jour": "2025-12-16",
+              "premier_non_nul": "2025-12-16"
+            },
+            "90j": {
+              "somme": 118932.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-09-17",
+              "premier_non_nul": "2026-09-17"
+            },
+            "30j": {
+              "somme": 45427.0,
+              "jours_manquants": 0,
+              "premier_jour": "2026-11-16",
+              "premier_non_nul": "2026-11-16"
+            }
+          }
+        }
+      },
+      "coingecko": {
+        "url": "https://api.coingecko.com/api/v3/coins/strike-2/market_chart?vs_currency=usd&days=365&interval=daily",
+        "circulation_debut": 17989782.807290923,
+        "date_debut_utilisee": "2025-12-15",
+        "premier_jour": "2025-12-15",
+        "circulation_premier_jour": 17989782.807290923,
+        "alertes": [
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 17999999.999999996,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888914
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 7,
+            "avant": 18000000.0,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888886
+          },
+          {
+            "date": "2026-02-10",
+            "jours": 30,
+            "avant": 18000000.0,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888886
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 7,
+            "avant": 18000000.0,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888886
+          },
+          {
+            "date": "2026-02-11",
+            "jours": 30,
+            "avant": 18000000.0,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888886
+          },
+          {
+            "date": "2026-02-12",
+            "jours": 1,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0
+          },
+          {
+            "date": "2026-02-17",
+            "jours": 7,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0
+          },
+          {
+            "date": "2026-02-18",
+            "jours": 7,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0
+          },
+          {
+            "date": "2026-02-20",
+            "jours": 1,
+            "avant": 18000000.0,
+            "apres": 24999999.999999996,
+            "variation_pct": 38.88888888888887
+          },
+          {
+            "date": "2026-02-20",
+            "jours": 7,
+            "avant": 18000000.0,
+            "apres": 24999999.999999996,
+            "variation_pct": 38.88888888888887
+          },
+          {
+            "date": "2026-02-20",
+            "jours": 30,
+            "avant": 18000000.0,
+            "apres": 24999999.999999996,
+            "variation_pct": 38.88888888888887
+          },
+          {
+            "date": "2026-02-21",
+            "jours": 1,
+            "avant": 24999999.999999996,
+            "apres": 18000000.0,
+            "variation_pct": -27.99999999999999
+          },
+          {
+            "date": "2026-02-27",
+            "jours": 7,
+            "avant": 24999999.999999996,
+            "apres": 18000000.0,
+            "variation_pct": -27.99999999999999
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 18000000.0,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888886
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 7,
+            "avant": 18000000.0,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888886
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 30,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0
+          },
+          {
+            "date": "2026-03-19",
+            "jours": 7,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0
+          },
+          {
+            "date": "2026-03-22",
+            "jours": 30,
+            "avant": 24999999.999999996,
+            "apres": 18000000.0,
+            "variation_pct": -27.99999999999999
+          },
+          {
+            "date": "2026-04-11",
+            "jours": 30,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0
+          }
+        ],
+        "evenements": [
+          {
+            "date": "2026-02-10",
+            "jours": 1,
+            "avant": 17999999.999999996,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888914,
+            "alertes_7j": 3,
+            "alertes_30j": 3
+          },
+          {
+            "date": "2026-02-12",
+            "jours": 1,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0,
+            "alertes_7j": 2,
+            "alertes_30j": 2
+          },
+          {
+            "date": "2026-02-20",
+            "jours": 1,
+            "avant": 18000000.0,
+            "apres": 24999999.999999996,
+            "variation_pct": 38.88888888888887,
+            "alertes_7j": 2,
+            "alertes_30j": 3
+          },
+          {
+            "date": "2026-02-21",
+            "jours": 1,
+            "avant": 24999999.999999996,
+            "apres": 18000000.0,
+            "variation_pct": -27.99999999999999,
+            "alertes_7j": 1,
+            "alertes_30j": 2
+          },
+          {
+            "date": "2026-03-12",
+            "jours": 1,
+            "avant": 18000000.0,
+            "apres": 25000000.0,
+            "variation_pct": 38.888888888888886,
+            "alertes_7j": 2,
+            "alertes_30j": 3
+          },
+          {
+            "date": "2026-03-13",
+            "jours": 1,
+            "avant": 25000000.0,
+            "apres": 18000000.0,
+            "variation_pct": -28.0,
+            "alertes_7j": 1,
+            "alertes_30j": 3
+          }
+        ],
+        "derives_lentes": [],
+        "circulation_fin": 18000000.0,
+        "jours_manquants": 14,
+        "facteur_dilution": 0.999432378182829,
+        "points_ajoutes": [
+          "2025-12-15"
+        ]
+      },
+      "circulation_retenue": {
+        "serie": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 17989782.807290923,
+        "fin": 18000000.0,
+        "facteur_dilution": 0.999432378182829,
+        "facteur_dilution_prudent": null
+      },
+      "retenu": {
+        "regle": {
+          "regle": "holders_revenue",
+          "exclusions": [],
+          "donnees_incompletes": {
+            "donnee": "revenus",
+            "raison": "Du 17/05/2025 au 19/03/2026, DefiLlama affiche exactement 1 419 $ de frais par jour pour Strike V1 : ce n'est pas une mesure. 94 de ces jours tombent dans la période (133 386 $ sur 354 515 $)",
+            "source": "https://defillama.com/protocol/strike-finance-perpetuals"
+          }
+        },
+        "retenu_365j": 354515.0,
+        "retenu_90j": 118932.0,
+        "retenu_30j": 45427.0,
+        "exclu_365j": 0.0,
+        "exclusions_365j": []
+      },
+      "part_frais_365j": 0.6229911800834017,
+      "taux_HR_365j": 1.0,
+      "taux_retenu_365j": 1.0,
+      "part_frais_90j": 0.44060801624142826,
+      "taux_HR_90j": 1.0,
+      "taux_retenu_90j": 1.0,
+      "part_frais_30j": 0.40269307141337496,
+      "taux_HR_30j": 1.0,
+      "taux_retenu_30j": 1.0,
+      "score_E2_brut": 99.94323781828291,
+      "score_E21": 99.94323781828291
     }
   },
   "non_telecharges": [],
@@ -44821,147 +46661,162 @@
       "hookit": null,
       "bankr": null,
       "aquarius": null,
-      "resupply": null
+      "resupply": null,
+      "thena": null,
+      "thorwallet": null,
+      "ekubo": null,
+      "stake-link": null,
+      "strike-finance": null
     },
     "score_E2_brut": {
       "hyperliquid": 1,
-      "uniswap": 5,
-      "pancakeswap": 24,
+      "uniswap": 6,
+      "pancakeswap": 27,
       "aero": "non calculable",
-      "pulsex": 13,
-      "render": 10,
-      "pendle": 22,
-      "pump-fun": 34,
+      "pulsex": 15,
+      "render": 11,
+      "pendle": 25,
+      "pump-fun": 38,
       "aster": "non calculable",
-      "lighter": 9,
-      "jupiter": 40,
-      "aave": 53,
-      "gmx": 27,
-      "sun": 49,
-      "reserve-protocol": 4,
-      "curve": 12,
-      "raydium": 29,
+      "lighter": 10,
+      "jupiter": 44,
+      "aave": 57,
+      "gmx": 30,
+      "sun": 53,
+      "reserve-protocol": 5,
+      "curve": 13,
+      "raydium": 32,
       "o1-exchange": "non calculable",
-      "thorchain": 55,
-      "sky": 44,
-      "geodnet": 35,
-      "debridge": 30,
-      "kinetiq": 45,
+      "thorchain": 59,
+      "sky": 48,
+      "geodnet": 39,
+      "debridge": 33,
+      "kinetiq": 49,
       "aethir": "non calculable",
-      "pyth": 32,
-      "near": 11,
-      "edgex": 33,
-      "venice": 14,
-      "world-liberty-financial": 56,
-      "derive": 37,
-      "layerzero": 42,
-      "ore": 23,
-      "spark": 38,
-      "meteora": 57,
-      "chainlink": 8,
-      "collector-crypt": 59,
-      "lido": 46,
+      "pyth": 36,
+      "near": 12,
+      "edgex": 37,
+      "venice": 16,
+      "world-liberty-financial": 60,
+      "derive": 41,
+      "layerzero": 46,
+      "ore": 26,
+      "spark": 42,
+      "meteora": 61,
+      "chainlink": 9,
+      "collector-crypt": 63,
+      "lido": 50,
       "extended": "non calculable",
-      "stonkfun": 28,
-      "nest": 25,
+      "stonkfun": 31,
+      "nest": 28,
       "tornado-cash": 1,
       "pharaoh": "non calculable",
-      "usual": 54,
-      "sat-rush": 50,
-      "convex": 6,
-      "yield-basis": 48,
-      "hydrex": 31,
-      "apex": 16,
-      "pons": 26,
-      "thorswap": 18,
-      "ramses": 21,
-      "venus": 47,
-      "ssv-network": 20,
-      "railgun": 39,
-      "dydx": 7,
-      "fables": 17,
+      "usual": 58,
+      "sat-rush": 54,
+      "convex": 7,
+      "yield-basis": 52,
+      "hydrex": 34,
+      "apex": 18,
+      "pons": 29,
+      "thorswap": 20,
+      "ramses": 24,
+      "venus": 51,
+      "ssv-network": 23,
+      "railgun": 43,
+      "dydx": 8,
+      "fables": 19,
       "grvt": "non calculable",
       "godl": "non calculable",
-      "veranta": 52,
-      "up": 19,
-      "overtime": 43,
-      "maple": 51,
+      "veranta": 56,
+      "up": 21,
+      "overtime": 47,
+      "maple": 55,
       "tree-news": 1,
-      "orca": 41,
+      "orca": 45,
       "hookit": "non calculable",
-      "bankr": 58,
-      "aquarius": 15,
-      "resupply": 36
+      "bankr": 62,
+      "aquarius": 17,
+      "resupply": 40,
+      "thena": 14,
+      "thorwallet": "non calculable",
+      "ekubo": 35,
+      "stake-link": 22,
+      "strike-finance": 4
     },
     "score_E21": {
-      "hyperliquid": 5,
-      "uniswap": 4,
-      "pancakeswap": 20,
+      "hyperliquid": 6,
+      "uniswap": 5,
+      "pancakeswap": 23,
       "aero": "non calculable",
-      "pulsex": 18,
-      "render": 6,
-      "pendle": 14,
-      "pump-fun": 25,
+      "pulsex": 21,
+      "render": 7,
+      "pendle": 17,
+      "pump-fun": 28,
       "aster": "à compléter",
-      "lighter": 21,
-      "jupiter": 48,
-      "aave": 48,
-      "gmx": 42,
-      "sun": 36,
-      "reserve-protocol": 3,
-      "curve": 9,
-      "raydium": 48,
+      "lighter": 24,
+      "jupiter": 51,
+      "aave": 51,
+      "gmx": 45,
+      "sun": 39,
+      "reserve-protocol": 4,
+      "curve": 11,
+      "raydium": 51,
       "o1-exchange": "à compléter",
-      "thorchain": 41,
-      "sky": 32,
-      "geodnet": 26,
-      "debridge": 48,
-      "kinetiq": 33,
-      "aethir": 46,
-      "pyth": 48,
-      "near": 48,
-      "edgex": 24,
-      "venice": 7,
-      "world-liberty-financial": 43,
-      "derive": 48,
-      "layerzero": 48,
-      "ore": 15,
-      "spark": 48,
-      "meteora": 44,
-      "chainlink": 48,
-      "collector-crypt": 47,
-      "lido": 48,
+      "thorchain": 44,
+      "sky": 35,
+      "geodnet": 29,
+      "debridge": 51,
+      "kinetiq": 36,
+      "aethir": 49,
+      "pyth": 51,
+      "near": 51,
+      "edgex": 27,
+      "venice": 9,
+      "world-liberty-financial": 46,
+      "derive": 51,
+      "layerzero": 51,
+      "ore": 18,
+      "spark": 51,
+      "meteora": 47,
+      "chainlink": 51,
+      "collector-crypt": 50,
+      "lido": 51,
       "extended": "à compléter",
-      "stonkfun": 22,
-      "nest": 17,
+      "stonkfun": 25,
+      "nest": 20,
       "tornado-cash": 1,
       "pharaoh": "non calculable",
-      "usual": 40,
-      "sat-rush": 37,
-      "convex": 10,
-      "yield-basis": 35,
-      "hydrex": 23,
-      "apex": 48,
-      "pons": 19,
-      "thorswap": 27,
-      "ramses": 16,
-      "venus": 34,
-      "ssv-network": 13,
-      "railgun": 29,
-      "dydx": 38,
-      "fables": 11,
+      "usual": 43,
+      "sat-rush": 40,
+      "convex": 12,
+      "yield-basis": 38,
+      "hydrex": 26,
+      "apex": 51,
+      "pons": 22,
+      "thorswap": 30,
+      "ramses": 19,
+      "venus": 37,
+      "ssv-network": 16,
+      "railgun": 32,
+      "dydx": 41,
+      "fables": 13,
       "grvt": "à compléter",
       "godl": "non calculable",
-      "veranta": 39,
-      "up": 12,
-      "overtime": 31,
-      "maple": 48,
+      "veranta": 42,
+      "up": 14,
+      "overtime": 34,
+      "maple": 51,
       "tree-news": 1,
-      "orca": 30,
+      "orca": 33,
       "hookit": "à compléter",
-      "bankr": 45,
-      "aquarius": 8,
-      "resupply": 28
+      "bankr": 48,
+      "aquarius": 10,
+      "resupply": 31,
+      "thena": 8,
+      "thorwallet": "à compléter",
+      "ekubo": 51,
+      "stake-link": 15,
+      "strike-finance": 3
     }
   },
   "changements": {
@@ -44970,8 +46825,8 @@
       "changements": 32
     },
     "score_E2_brut → score_E21": {
-      "projets_compares": 59,
-      "changements": 57
+      "projets_compares": 63,
+      "changements": 60
     }
   },
   "anomalies": [
@@ -45112,6 +46967,14 @@
     "aquarius-stellar / Revenue (30 j) — 1 j sans donnée",
     "aquarius-stellar / HoldersRevenue (365 j) — 1 j sans donnée",
     "aquarius-stellar / HoldersRevenue (90 j) — 1 j sans donnée",
-    "aquarius-stellar / HoldersRevenue (30 j) — 1 j sans donnée"
+    "aquarius-stellar / HoldersRevenue (30 j) — 1 j sans donnée",
+    "thena — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "thorwallet — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "ekubo — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "stake-link — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "strike-finance — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre",
+    "thorwallet / Fees (365 j) — 115 j sans donnée",
+    "thorwallet / Revenue (365 j) — 115 j sans donnée",
+    "thorwallet / HoldersRevenue (365 j) — 115 j sans donnée"
   ]
 }

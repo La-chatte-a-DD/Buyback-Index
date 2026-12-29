@@ -481,5 +481,40 @@
     "chaine": "ethereum",
     "contrat": "0x419905009e4656fdc02418c7df35b1e61ed5f726",
     "lecteur": "evm"
+  },
+  {
+    "id": "thena",
+    "gecko_id": "thena",
+    "chaine": "binance-smart-chain",
+    "contrat": "0xf4c8e32eadec4bfe97e0f595add0f4450a863a11",
+    "lecteur": "evm"
+  },
+  {
+    "id": "thorwallet",
+    "gecko_id": "thor-wallet",
+    "chaine": "base",
+    "contrat": "0xe62bfbe57763ec24c0f130426f34dbce11fc5b06",
+    "lecteur": "evm"
+  },
+  {
+    "id": "ekubo",
+    "gecko_id": "ekubo-protocol",
+    "chaine": "ethereum",
+    "contrat": "0x04c46e830bb56ce22735d5d8fc9cb90309317d0f",
+    "lecteur": "evm"
+  },
+  {
+    "id": "stake-link",
+    "gecko_id": "stake-link",
+    "chaine": "ethereum",
+    "contrat": "0xa95c5ebb86e0de73b4fb8c47a45b792cfea28c23",
+    "lecteur": "evm"
+  },
+  {
+    "id": "strike-finance",
+    "gecko_id": "strike-2",
+    "chaine": "cardano",
+    "contrat": "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275535452494b45",
+    "lecteur": "aucun"
   }
 ]

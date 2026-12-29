@@ -87,6 +87,16 @@ class TestNotesE21(unittest.TestCase):
         self.assertEqual((notes["hookit"]["statut"], notes["hookit"]["motif"]), ("hors_notation", "revenus"))
         self.assertEqual(round(notes["resupply"]["retenu_usd"]["365j"]), 728873)
 
+    def test_lot7_des_fiches_manquantes(self):
+        """29/12/2026 : stake.link (circulation lue on-chain) noté ; Ekubo garde ses rachats ; THENA, THORWallet et
+        Strike Finance hors notation, faute de données fiables chez DefiLlama."""
+        notes = n.generer()["notes"]
+        self.assertEqual((notes["stake-link"]["statut"], str(n.affiche(notes["stake-link"]["score"]))),
+                         ("en_verification", "70.6"))
+        self.assertEqual((notes["ekubo"]["statut"], round(notes["ekubo"]["garde_usd"])), ("rachats_gardes", 156549))
+        for ident, motif in {"thena": "montants_reverses", "thorwallet": "revenus", "strike-finance": "revenus"}.items():
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", motif), ident)
+
     def test_jours_sans_donnee(self):
         """Seuls trois projets ont des jours isolés sans donnée DefiLlama ; ils sont affichés, avec le montant ajouté."""
         notes = n.generer()["notes"]

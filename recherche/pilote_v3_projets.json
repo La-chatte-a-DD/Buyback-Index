@@ -68,6 +68,11 @@
     "hookit": {"defillama": "hookit", "note": "DefiLlama ne suit Hookit que depuis le 27/12/2026 (plus un jour de test, le 01/10) : si l'historique est ajouté, relancer --ajouter hookit avec la date de lancement."},
     "bankr": {"defillama": "bankr"},
     "aquarius": {"defillama": "aquarius-stellar", "reconstitution": "circulation_aquarius.json"},
-    "resupply": {"defillama": "resupply"}
+    "resupply": {"defillama": "resupply"},
+    "thena": {"defillama": "thena"},
+    "thorwallet": {"defillama": "thorwallet", "note": "DefiLlama n'a de données que depuis le 10/04/2026, alors que THORWallet touchait déjà des commissions avant : si l'historique est ajouté, relancer --ajouter thorwallet."},
+    "ekubo": {"defillama": "ekubo"},
+    "stake-link": {"defillama": "stake.link", "reconstitution": "circulation_stake-link.json"},
+    "strike-finance": {"defillama": "strike-finance-perpetuals", "note": "À revoir quand la période ne contiendra plus les jours d'avant le 20/03/2026 (série plate de 1 419 $ par jour chez DefiLlama)."}
   }
 }

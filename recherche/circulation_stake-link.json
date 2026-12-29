@@ -1,0 +1,93 @@
+{
+  "a_propos": "Circulation de stake-link lue on-chain. Méthode : en-tête de recherche/circulation_lot5.py.",
+  "calcule_le": "2026-12-29T21:55:18+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-15",
+  "date_fin": "2026-12-15",
+  "debut": 35434210.84278732,
+  "fin": 37946318.423601866,
+  "facteur_dilution": 0.9337983845291282,
+  "facteur_dilution_prudent": 0.9337983845291282,
+  "lectures": [
+    {
+      "date": "2025-12-15",
+      "bloc": 24014286,
+      "recul_secondes": 0,
+      "offre_totale": "100000000000000000000000000",
+      "exclus": {
+        "tresorerie_de_la_DAO": "26184103370282715221194721",
+        "SDL_stakes": "28381685786929965810978380",
+        "contrat_de_deblocage": "10000000000000000000000000"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "offre_totale": "100000000000000000000000000",
+      "exclus": {
+        "tresorerie_de_la_DAO": "21501141214294884496830696",
+        "SDL_stakes": "30552540362103246538079680",
+        "contrat_de_deblocage": "10000000000000000000000000"
+      }
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2026-08-12",
+      "bloc": 25735201,
+      "recul_secondes": 0,
+      "lue": 38222456.16905827,
+      "coingecko": 38222456,
+      "ecart_pct": 4.423009070109174e-07
+    },
+    {
+      "date": "2026-09-04",
+      "bloc": 25900227,
+      "recul_secondes": 0,
+      "lue": 38205314.976570986,
+      "coingecko": 38205761,
+      "ecart_pct": 0.0011674245384507564
+    },
+    {
+      "date": "2026-10-07",
+      "bloc": 26136783,
+      "recul_secondes": 0,
+      "lue": 38005012.5398258,
+      "coingecko": 38005013,
+      "ecart_pct": 1.2108250069253756e-06
+    },
+    {
+      "date": "2026-10-30",
+      "bloc": 26301845,
+      "recul_secondes": 0,
+      "lue": 37830828.93576965,
+      "coingecko": 37830829,
+      "ecart_pct": 1.697830986913118e-07
+    },
+    {
+      "date": "2026-12-11",
+      "bloc": 26603250,
+      "recul_secondes": 0,
+      "lue": 37992600.39731508,
+      "coingecko": 37992600,
+      "ecart_pct": 1.0457696486554369e-06
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "lue": 37946318.423601866,
+      "coingecko": 37946318,
+      "ecart_pct": 1.116318748550782e-06
+    }
+  ],
+  "rpc": "https://eth.drpc.org",
+  "contrat": "0xa95c5ebb86e0de73b4fb8c47a45b792cfea28c23",
+  "exclus": {
+    "tresorerie_de_la_DAO": "0xB351EC0FEaF4B99FdFD36b484d9EC90D0422493D",
+    "SDL_stakes": "0x0B2eF910ad0b34bf575Eb09d37fd7DA6c148CA4d",
+    "contrat_de_deblocage": "0x2861382ef967e5b539b5bdf9ffcc52fa4056eae6"
+  },
+  "source": "https://docs.stake.link/resources/contracts-and-integrations/"
+}
