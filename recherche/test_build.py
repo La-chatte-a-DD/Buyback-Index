@@ -68,19 +68,31 @@ class TestAutresTokens(unittest.TestCase):
     def test_primes_communes(self):
         """Une prime retrouvée chez l'autre projet (à 1 $ et 2 jours près) est isolée ; les autres restent, une seule fois."""
         jour = lambda n: datetime(2026, 12, n).date()
-        communes = {"libelle": "P", "autre_libelle": "Q"}
-        jours = [(jour(2), {"P": 100, "F": 5}), (jour(7), {"P": 70}), (jour(9), {"P": 70}), (jour(14), {"P": 60}), (jour(15), {"F": 5})]
+        communes = {"libelle": "P", "autre_libelle": "Q", "jour_propre": 2}
+        jours = [(jour(2), {"P": 100, "F": 5}), (jour(7), {"P": 70}), (jour(9), {"P": 70}), (jour(14), {"P": 60}), (jour(18), {"F": 5})]
         autres = [(jour(8), {"Q": 70.6}), (jour(17), {"Q": 60}), (jour(20), {"Z": 1})]
         r = dict(build.separer_primes(jours, autres, communes))
         self.assertEqual(r[jour(7)], {build.PRIMES_RETIREES: 70})
-        self.assertEqual([r[jour(n)] for n in (2, 9, 14, 15)], [{"P": 100, "F": 5}, {"P": 70}, {"P": 60}, {"F": 5}])
+        self.assertEqual([r[jour(n)] for n in (2, 9, 14, 18)], [{"P": 100, "F": 5}, {"P": 70}, {"P": 60}, {"F": 5}])
+
+    def test_prime_trop_recente_pour_l_autre_projet(self):
+        """Lundi 21/12 : pas encore chez l'autre projet, déplacée quand même ; mercredi 23 : prime du token, gardée."""
+        jour = lambda n: datetime(2026, 12, n).date()
+        communes = {"libelle": "P", "autre_libelle": "Q", "jour_propre": 2}
+        for dernier, deplacee in ((21, True), (23, True), (24, False)):
+            jours = [(jour(21), {"P": 50}), (jour(16), {"P": 40}), (jour(dernier), {"P": 30} if dernier == 23 else {"P": 50} if dernier == 21 else {})]
+            r = build.separer_primes(jours, [], communes)
+            self.assertEqual(r[0][1], {build.PRIMES_RETIREES: 50} if deplacee else {"P": 50})
+            self.assertEqual(r[1][1], {"P": 40})
+            if dernier == 23:
+                self.assertEqual(r[2][1], {"P": 30})
 
     def test_primes_communes_retirees_du_total(self):
         minuit = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
         ts = lambda age: int((minuit - timedelta(days=age)).timestamp())
         curve = [[ts(a), {"P": 100, "F": 10} if a in (3, 40) else {"P": 50, "F": 10} if a == 5 else {"F": 10}] for a in range(70, 0, -1)]
         convex = [[ts(a), {"Q": 100} if a in (2, 39) else {"C": 1}] for a in range(70, 0, -1)]
-        reglage = {"crv": {"slug": "curve", "communes": {"libelle": "P", "autre_slug": "convex", "autre_libelle": "Q"},
+        reglage = {"crv": {"slug": "curve", "communes": {"libelle": "P", "autre_slug": "convex", "autre_libelle": "Q", "jour_propre": 2},
                            "parts": [{"libelle": build.PRIMES_RETIREES, "part": 1, "sur": 1}], "secours": 0.5}}
         for reponses, attendu in (([curve, convex], (350, 120, 300)), ([curve, OSError("panne")], (225, 110, 200))):
             r = ligne(id="crv", sl="curve", r30=450, r7=220, rp=400)
@@ -148,6 +160,19 @@ class TestBurnsLus(unittest.TestCase):
             self.assertEqual(build.lire_burns(self.REGLAGE), {"r30": 11, "r7": 1, "rp": 100})
         with patch("build.rpc", side_effect=self.noeud(secondes=5)), self.assertRaises(ValueError):  # moins de 60 jours lus
             build.lire_burns(self.REGLAGE)
+
+    def test_duree_limitee(self):
+        with patch("build.rpc", side_effect=self.noeud()), patch("build.DUREE_MAX_BURNS", -1), self.assertRaises(ValueError):
+            build.lire_burns(self.REGLAGE)
+
+    def test_rpc_reprises(self):
+        rep = lambda objet: io.BytesIO(json.dumps(objet).encode())
+        with patch("build.time.sleep"):
+            with patch("build.urllib.request.urlopen", side_effect=[OSError("coupure"), rep({"error": {"code": 1}}), rep({"result": "0x5"})]):
+                self.assertEqual(build.rpc("http://u", "m", []), "0x5")
+            for reponse in ({"result": None}, [], {"error": "x"}):
+                with patch("build.urllib.request.urlopen", side_effect=lambda *a, **k: rep(reponse)), self.assertRaises(ValueError):
+                    build.rpc("http://u", "m", [])
 
     def test_remplacement_et_pannes(self):
         ligne_plsx = lambda: {"plsx": {"n": "PulseX", "r30": 78, "r7": 18, "rp": 62}}

@@ -37,15 +37,19 @@ MECH_OVERRIDE = {"hyperliquid": "r", "dydx-chain": "r", "tornado-cash": "d",
                  "gmx": "r", "usual": "d", "ssv-network": "d"}
 
 # Primes payées aux détenteurs d'un autre token, que DefiLlama compte pour les deux projets : un montant de « libelle »
-# est retiré quand il se retrouve, à 1 $ près et à 2 jours près, sous « autre_libelle » de l'autre projet.
+# est retiré quand il se retrouve, à 1 $ près et à 2 jours près, sous « autre_libelle » de l'autre projet. DefiLlama
+# l'y compte 1 à 2 jours plus tard : en attendant, un montant des 3 derniers jours est retiré aussi, sauf le jour de la
+# semaine où tombent les primes du token lui-même (jour_propre, 2 = mercredi pour les veCRV).
 PRIMES_COMMUNES = {"curve-dao-token": {"fiche": "curve", "slug": "curve-finance", "libelle": "CurveDEX Bribes Revenue",
-                                       "autre_slug": "convex-finance", "autre_libelle": "Bribes Revenue"}}
+                                       "autre_slug": "convex-finance", "autre_libelle": "Bribes Revenue",
+                                       "jour_propre": 2}}
 PRIMES_RETIREES = "primes versées à un autre token"
 # Burns lus on-chain (transferts des contrats de rachat vers l'adresse zéro) à la place du montant de DefiLlama, qui compte
 # une part des frais même quand personne ne déclenche le burn. Même lecture que recherche/distribution_pulsex.py.
 BURNS_LUS = {"pulsex": {"rpc": "https://pulsechain-rpc.publicnode.com", "contrat": "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab",
                         "decimales": 18, "secondes_par_bloc": 10, "tranche": 10_000,
                         "emetteurs": ["0xd46bd969d995a122ad5b803a45d309021a647b87", "0xd6ca7ee047a6f45d20d2962e4394e070cf27724f"]}}
+DUREE_MAX_BURNS = 300  # secondes ; au-delà, la lecture est abandonnée pour ne pas retarder les autres tokens
 TRANSFERT = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 
 BUY = re.compile(r"buy ?-?backs?|repurchas|bought|purchas|\bbuy(s|ing)?\b")
@@ -216,7 +220,9 @@ def parts_autres_tokens():
 
 def separer_primes(jours, autres, communes):
     """Déplace sous PRIMES_RETIREES les montants de « libelle » que DefiLlama compte aussi pour l'autre projet.
-    Chaque montant de l'autre projet ne sert qu'une fois."""
+    Chaque montant de l'autre projet ne sert qu'une fois. Un montant trop récent pour y être déjà est déplacé aussi, sauf
+    s'il tombe le jour_propre."""
+    recent = max(jour for jour, _ in jours) - timedelta(days=3)
     libres = [(jour, m[communes["autre_libelle"]]) for jour, m in autres if m.get(communes["autre_libelle"], 0) > 0]
     resultat = []
     for jour, montants in jours:
@@ -224,6 +230,7 @@ def separer_primes(jours, autres, communes):
         double = next((x for x in libres if valeur > 0 and abs(x[1] - valeur) <= 1 and abs((x[0] - jour).days) <= 2), None)
         if double:
             libres.remove(double)
+        if double or (valeur > 0 and jour > recent and jour.weekday() != communes["jour_propre"]):
             montants = {**{k: v for k, v in montants.items() if k != communes["libelle"]}, PRIMES_RETIREES: valeur}
         resultat.append((jour, montants))
     return resultat
@@ -280,7 +287,7 @@ def retirer_autres_tokens(rows, reglages):
 def lire_burns(reglage):
     """Tokens brûlés par les contrats de rachat sur les 30 derniers jours (r30), les 7 derniers (r7) et les 30 d'avant (rp).
     L'âge d'un burn est calculé d'après son numéro de bloc et la durée moyenne d'un bloc sur la période lue."""
-    url, tranche = reglage["rpc"], reglage["tranche"]
+    url, tranche, limite = reglage["rpc"], reglage["tranche"], time.monotonic() + DUREE_MAX_BURNS
     heure = lambda bloc: int(rpc(url, "eth_getBlockByNumber", [hex(bloc), False])["timestamp"], 16)
     dernier = int(rpc(url, "eth_blockNumber", []), 16)
     premier = max(1, dernier - 63 * 86_400 // reglage["secondes_par_bloc"])
@@ -290,6 +297,8 @@ def lire_burns(reglage):
     emetteurs = ["0x" + a[2:].lower().zfill(64) for a in reglage["emetteurs"]]
     total = {"r30": 0, "r7": 0, "rp": 0}
     for debut in range(premier, dernier + 1, tranche):
+        if time.monotonic() > limite:
+            raise ValueError(f"lecture trop longue (plus de {DUREE_MAX_BURNS} s)")
         for e in rpc(url, "eth_getLogs", [{"address": reglage["contrat"], "topics": [TRANSFERT, emetteurs, "0x" + "0" * 64],
                                            "fromBlock": hex(debut), "toBlock": hex(min(debut + tranche - 1, dernier))}]):
             age = (dernier - int(e["blockNumber"], 16)) * duree / 86_400
