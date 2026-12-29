@@ -855,8 +855,8 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
-| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 100.0 | 1 |
-| Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 4 |
+| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 4 |
+| Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 3 |
 | PancakeSwap | 74.0 | 3 | 65.7 | 20 | 65.7 | 14 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
 | PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 16 |
