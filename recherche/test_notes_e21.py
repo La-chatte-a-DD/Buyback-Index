@@ -61,8 +61,22 @@ class TestNotesE21(unittest.TestCase):
                          ("en_verification", "65.3", "2025-12-15"))
         torn = notes["tornado-cash"]  # circulation lue on-chain le 28/12/2026 (circulation_ethereum.py)
         self.assertEqual((torn["statut"], str(n.affiche(torn["score"]))), ("en_verification", "100.0"))
-        autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons", "fables")]
+        autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons", "fables", "up")]
         self.assertEqual(autres, [])
+
+    def test_lot5_des_fiches_manquantes(self):
+        """29/12/2026 : Veranta (saut non expliqué), up et Tree News (circulation lue on-chain), Overtime, Maple (gardés)."""
+        notes = n.generer()["notes"]
+        for ident, valeur in {"up": "73.5", "overtime": "30.4", "tree-news": "100.0"}.items():
+            self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
+                             ("en_verification", valeur), ident)
+        self.assertEqual((notes["veranta"]["statut"], notes["veranta"]["motif"]), ("hors_notation", "sauts"))
+        self.assertEqual([str(n.affiche(v)) for v in notes["veranta"]["fourchette"]], ["14.2", "15.1"])
+        up = notes["up"]
+        self.assertEqual((up["jeunesse"]["lancement"], up["circulation"]["date_debut"]), ("2026-07-10", "2026-07-13"))
+        # Maple : montant publié par le projet, pas celui que DefiLlama suppose (2,73 M$)
+        self.assertEqual((notes["maple"]["statut"], notes["maple"]["garde_usd"], len(notes["maple"]["garde"])),
+                         ("rachats_gardes", 1252349, 2))
 
     def test_lot2_des_fiches_manquantes(self):
         """27/12/2026 : Sat Rush (montants incomplets), Convex (part de cvxCRV retirée), Yield Basis, Hydrex, ApeX."""
@@ -178,7 +192,7 @@ class TestNotesE21(unittest.TestCase):
                 if s.get("commun"):
                     declares += 1
                     self.assertIn(gecko[ident], groupes[tuple(s["dates"])], ident)
-        self.assertEqual(declares, 21)
+        self.assertEqual(declares, 22)
         for dates, tokens in groupes.items():
             self.assertTrue(all(t["solde_pct_circulation"] < n.SOLDE_COMMUN_MAX for t in tokens.values()), dates)
 
@@ -666,8 +680,9 @@ class TestGarde(unittest.TestCase):
     def test_absent_par_defaut(self):
         # Garde seulement pour les projets à rachats gardés (montant gardé sur 365 j) ; absente ailleurs.
         # ApeX : rachats gardés, mais Hors notation faute de données, donc sans montant gardé publié.
+        # Tree News : TREE achetés par un compte de l'équipe, hors du Holders Revenue de DefiLlama.
         notes = n.generer()["notes"]
-        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["apex"])
+        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["apex", "tree-news"])
         self.assertIsNotNone(notes["chainlink"]["garde"])
 
     def test_recopie_tel_quel(self):

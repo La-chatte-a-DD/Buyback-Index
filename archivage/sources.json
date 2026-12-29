@@ -411,5 +411,40 @@
     "chaine": "solana",
     "contrat": "GodL6KZ9uuUoQwELggtVzQkKmU1LfqmDokPibPeDKkhF",
     "lecteur": "solana"
+  },
+  {
+    "id": "veranta",
+    "gecko_id": "avantis",
+    "chaine": "base",
+    "contrat": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
+    "lecteur": "evm"
+  },
+  {
+    "id": "up",
+    "gecko_id": "up-2",
+    "chaine": "robinhood",
+    "contrat": "0x57c0e45cb534413d1c20a4240955d6bb250bb4f1",
+    "lecteur": "evm"
+  },
+  {
+    "id": "overtime",
+    "gecko_id": "overtime",
+    "chaine": "ethereum",
+    "contrat": "0x90ce5720c17587d28e4af120ae2d313b3bad1722",
+    "lecteur": "evm"
+  },
+  {
+    "id": "maple",
+    "gecko_id": "syrup",
+    "chaine": "ethereum",
+    "contrat": "0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66",
+    "lecteur": "evm"
+  },
+  {
+    "id": "tree-news",
+    "gecko_id": "tree-capital",
+    "chaine": "ethereum",
+    "contrat": "0xba25b2281214300e4e649fead9a6d6acd25f1c0a",
+    "lecteur": "evm"
   }
 ]

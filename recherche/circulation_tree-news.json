@@ -1,0 +1,77 @@
+{
+  "a_propos": "Circulation de tree-news lue on-chain. Méthode : en-tête de recherche/circulation_lot5.py.",
+  "calcule_le": "2026-12-29T13:18:57+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-15",
+  "date_fin": "2026-12-15",
+  "debut": 93448785.403322,
+  "fin": 89959544.23769774,
+  "facteur_dilution": 1,
+  "facteur_dilution_prudent": 1,
+  "lectures": [
+    {
+      "date": "2025-12-15",
+      "bloc": 24014286,
+      "recul_secondes": 0,
+      "offre_totale": "200000000000000000000000000",
+      "exclus": {
+        "adresse_de_burn": "84428190541695184319876863",
+        "tresorerie": "20000000000000000000000000",
+        "airdrop_non_reclame": "2123024054982817680000000"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "offre_totale": "200000000000000000000000000",
+      "exclus": {
+        "adresse_de_burn": "87904966707319441680647970",
+        "tresorerie": "20012465000000000000000000",
+        "airdrop_non_reclame": "2123024054982817680000000"
+      }
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2026-08-14",
+      "bloc": 25749551,
+      "recul_secondes": 0,
+      "lue": 91034407.350504,
+      "coingecko": 91034407,
+      "ecart_pct": 3.8502365740100686e-07
+    },
+    {
+      "date": "2026-10-15",
+      "bloc": 26194189,
+      "recul_secondes": 0,
+      "lue": 90596628.62252569,
+      "coingecko": 90599924,
+      "ecart_pct": 0.003637285031621307
+    },
+    {
+      "date": "2026-11-15",
+      "bloc": 26416670,
+      "recul_secondes": 0,
+      "lue": 90292118.52496277,
+      "coingecko": 90292119,
+      "ecart_pct": 5.261115099131075e-07
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "lue": 89959544.23769774,
+      "coingecko": 89959544,
+      "ecart_pct": 2.642273733144407e-07
+    }
+  ],
+  "rpc": "https://eth.drpc.org",
+  "contrat": "0xba25b2281214300e4e649fead9a6d6acd25f1c0a",
+  "exclus": {
+    "adresse_de_burn": "0x000000000000000000000000000000000000dEaD",
+    "tresorerie": "0xa0fCF4249fa6b8ea2be8285FF429EBD276adD2dB",
+    "airdrop_non_reclame": "0x01f3bCc12155908Af91D53a782A0211edba9179b"
+  },
+  "source": "https://www.coingecko.com/en/coins/tree-capital"
+}

@@ -857,73 +857,157 @@ Circulation retenue — donnée manquante : circulation CoinGecko introuvable au
 
 Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
+## Veranta
+
+Circulation CoinGecko (2025-12-18) — 258 028 291.9 → 399 575 565.5 · Dilution — 0.6458
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27, 2025-12-28, 2025-12-29
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| veranta | 365 | 11 716 848.0 | 4 582 465.0 | 1 008 605.0 | 39.1% | 22.0% | 1 008 605.0 | 22.0% |
+| veranta | 90 | 2 796 814.0 | 1 281 365.0 | 471 631.0 | 45.8% | 36.8% | 471 631.0 | 36.8% |
+| veranta | 30 (actuel) | 1 137 474.0 | 498 475.0 | 219 768.0 | 43.8% | 44.1% | 219 768.0 | 44.1% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Début du programme — 2026-03-10 (jours sans donnée avant cette date comptés pour 0) · source : https://github.com/DefiLlama/dimension-adapters/blob/master/fees/avantis/index.ts
+
+## up
+
+Circulation CoinGecko (introuvable) — — → 27 142 177.6 · Dilution — non calculable
+
+Token lancé le 2026-07-10 : circulation retenue depuis son premier jour chez CoinGecko (2026-07-13) — 19 962 002.9 → 27 142 177.6 · Dilution — 0.7355
+
+Circulation retenue (circulation_up.json, 2026-07-13) — 19 962 002.9 → 27 142 177.6 · Dilution — 0.7355 (prudent — 0.7355) · CoinGecko sert de contrôle
+
+Protocole lancé le 2026-07-10 — premières données DefiLlama le 2026-07-10, 206 jours d'avant comptés pour 0
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| up | 365 | 4 498 702.2 | 3 217 565.2 | 3 217 565.2 | 71.5% | 100.0% | 3 217 565.2 | 100.0% |
+| up | 90 | 1 508 054.2 | 1 296 731.3 | 1 296 731.3 | 86.0% | 100.0% | 1 296 731.3 | 100.0% |
+| up | 30 (actuel) | 130 549.2 | 109 332.3 | 109 332.3 | 83.7% | 100.0% | 109 332.3 | 100.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Overtime
+
+Circulation CoinGecko (2025-12-18) — 61 351 197.8 → 52 683 062.1 · Dilution — 1.0000
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27, 2025-12-28, 2025-12-29
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| overtime | 365 | 2 609 749.0 | 2 532 027.0 | 769 621.0 | 97.0% | 30.4% | 769 621.0 | 30.4% |
+| overtime | 90 | 764 912.0 | 756 826.0 | 208 932.0 | 98.9% | 27.6% | 208 932.0 | 27.6% |
+| overtime | 30 (actuel) | 259 819.0 | 256 648.0 | 69 600.0 | 98.8% | 27.1% | 69 600.0 | 27.1% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Maple Finance
+
+Circulation CoinGecko (2025-12-18) — 1 138 382 864.4 → 1 167 271 959.2 · Dilution — 0.9753
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2025-12-19, 2025-12-20, 2025-12-21, 2025-12-22, 2025-12-23, 2025-12-24, 2025-12-25, 2025-12-26, 2025-12-27, 2025-12-28, 2025-12-29
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| maple-finance | 365 | 108 846 694.0 | 14 646 311.0 | 2 733 708.0 | 13.5% | 18.7% | 0.0 | 0.0% |
+| maple-finance | 90 | 28 460 986.0 | 4 289 983.0 | 508 077.0 | 15.1% | 11.8% | 0.0 | 0.0% |
+| maple-finance | 30 (actuel) | 9 831 507.0 | 1 485 902.0 | 148 590.0 | 15.1% | 10.0% | 0.0 | 0.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2025-12-16 au fin de la fenêtre — 2 733 708.0 $ du 2025-12-16 au 2026-12-15 ; vraiment dépensé sur 365 j : 1 252 349.0 $ (Rachats publiés par Maple pour juin à novembre 2026 (375 000 + 136 768 + 147 098 + 314 116 + 146 535 + 132 832 $), les seuls de la fenêtre ; DefiLlama suppose une part fixe des revenus. Les SYRUP correspondants sont arrivés du 30/06 au 14/12/2026 sur le compte 0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca (lu on-chain) · source : https://maple.finance/transparency/syrup) : SYRUP rachetés puis gardés par le Syrup Strategic Fund, ni brûlés ni distribués : toute la fenêtre · source : https://community.maple.finance/t/mip-021-a-rules-based-buyback-that-scales-with-revenue/1153
+
+## Tree News
+
+Circulation CoinGecko (introuvable) — — → 89 959 544.2 · Dilution — non calculable
+
+Circulation retenue (circulation_tree-news.json, 2025-12-15) — 93 448 785.4 → 89 959 544.2 · Dilution — 1.0000 (prudent — 1.0000) · CoinGecko sert de contrôle
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| tree-news | 365 | 928 131.0 | 928 131.0 | 928 131.0 | 100.0% | 100.0% | 928 131.0 | 100.0% |
+| tree-news | 90 | 197 032.0 | 197 032.0 | 197 032.0 | 100.0% | 100.0% | 197 032.0 | 100.0% |
+| tree-news | 30 (actuel) | 81 190.0 | 81 190.0 | 81 190.0 | 100.0% | 100.0% | 81 190.0 | 100.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
 ## Classement
 
 Rangs parmi les projets chiffrés dans chaque colonne.
 
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
-| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 4 |
-| Uniswap | 76.0 | 2 | 99.0 | 4 | 99.0 | 3 |
-| PancakeSwap | 74.0 | 3 | 67.3 | 20 | 65.1 | 17 |
+| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 5 |
+| Uniswap | 76.0 | 2 | 99.0 | 5 | 99.0 | 4 |
+| PancakeSwap | 74.0 | 3 | 67.3 | 22 | 65.1 | 19 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
-| PulseX | 73.0 | 4 | 85.6 | 12 | 65.2 | 15 |
-| Render Network | 72.0 | 6 | 88.5 | 9 | 88.5 | 5 |
-| Pendle | 72.0 | 6 | 69.3 | 18 | 69.3 | 11 |
-| Pump.fun | 71.0 | 8 | 48.4 | 30 | 48.4 | 22 |
+| PulseX | 73.0 | 4 | 85.6 | 13 | 65.2 | 17 |
+| Render Network | 72.0 | 6 | 88.5 | 10 | 88.5 | 6 |
+| Pendle | 72.0 | 6 | 69.3 | 20 | 69.3 | 13 |
+| Pump.fun | 71.0 | 8 | 48.4 | 32 | 48.4 | 24 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 8 | 64.2 | 18 |
-| Jupiter | 68.0 | 11 | 39.4 | 35 | 0.0 | 40 |
-| Aave | 66.0 | 12 | 14.0 | 44 | 0.0 | 40 |
-| GMX | 64.0 | 13 | 63.2 | 23 | 9.3 | 35 |
-| SUN | 64.0 | 13 | 23.8 | 42 | 23.8 | 30 |
-| Reserve Protocol | 62.0 | 15 | 99.1 | 3 | 99.1 | 2 |
-| Curve Finance | 59.0 | 16 | 87.4 | 11 | 79.9 | 7 |
-| Raydium | 59.0 | 16 | 59.3 | 25 | 0.0 | 40 |
+| Lighter | 69.0 | 10 | 90.8 | 9 | 64.2 | 20 |
+| Jupiter | 68.0 | 11 | 39.4 | 37 | 0.0 | 44 |
+| Aave | 66.0 | 12 | 14.0 | 49 | 0.0 | 44 |
+| GMX | 64.0 | 13 | 63.2 | 25 | 9.3 | 39 |
+| SUN | 64.0 | 13 | 23.8 | 45 | 23.8 | 33 |
+| Reserve Protocol | 62.0 | 15 | 99.1 | 4 | 99.1 | 3 |
+| Curve Finance | 59.0 | 16 | 87.4 | 12 | 79.9 | 8 |
+| Raydium | 59.0 | 16 | 59.3 | 27 | 0.0 | 44 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 46 | 9.8 | 34 |
-| Sky | 58.0 | 20 | 30.2 | 37 | 30.2 | 26 |
-| Geodnet | 57.0 | 21 | 46.6 | 31 | 46.6 | 23 |
-| deBridge | 57.0 | 21 | 58.4 | 26 | 0.0 | 40 |
-| Kinetiq | 56.0 | 23 | 29.6 | 38 | 29.6 | 27 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 38 |
-| Pyth Network | 55.0 | 25 | 49.7 | 28 | 0.0 | 40 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 10 | 0.0 | 40 |
-| edgeX | 53.0 | 26 | 49.1 | 29 | 49.1 | 21 |
-| Venice | 52.0 | 28 | 85.0 | 13 | 85.0 | 6 |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 47 | 3.9 | 36 |
-| Derive | 51.0 | 29 | 42.2 | 32 | 0.0 | 40 |
-| LayerZero | 51.0 | 29 | 30.9 | 36 | 0.0 | 40 |
-| ORE | 50.0 | 32 | 68.1 | 19 | 68.1 | 12 |
-| Spark | 49.0 | 33 | 41.6 | 33 | 0.0 | 40 |
-| Meteora | 47.0 | 34 | 7.0 | 48 | 2.9 | 37 |
-| Chainlink | 45.0 | 35 | 90.8 | 7 | 0.0 | 40 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 49 | 0.1 | 39 |
-| Lido | 23.0 | 37 | 29.1 | 39 | 0.0 | 40 |
+| THORChain | 59.0 | 16 | 9.8 | 51 | 9.8 | 38 |
+| Sky | 58.0 | 20 | 30.2 | 40 | 30.2 | 29 |
+| Geodnet | 57.0 | 21 | 46.6 | 33 | 46.6 | 25 |
+| deBridge | 57.0 | 21 | 58.4 | 28 | 0.0 | 44 |
+| Kinetiq | 56.0 | 23 | 29.6 | 41 | 29.6 | 30 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 42 |
+| Pyth Network | 55.0 | 25 | 49.7 | 30 | 0.0 | 44 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 11 | 0.0 | 44 |
+| edgeX | 53.0 | 26 | 49.1 | 31 | 49.1 | 23 |
+| Venice | 52.0 | 28 | 85.0 | 14 | 85.0 | 7 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 52 | 3.9 | 40 |
+| Derive | 51.0 | 29 | 42.2 | 34 | 0.0 | 44 |
+| LayerZero | 51.0 | 29 | 30.9 | 38 | 0.0 | 44 |
+| ORE | 50.0 | 32 | 68.1 | 21 | 68.1 | 14 |
+| Spark | 49.0 | 33 | 41.6 | 35 | 0.0 | 44 |
+| Meteora | 47.0 | 34 | 7.0 | 53 | 2.9 | 41 |
+| Chainlink | 45.0 | 35 | 90.8 | 8 | 0.0 | 44 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 54 | 0.1 | 43 |
+| Lido | 23.0 | 37 | 29.1 | 42 | 0.0 | 44 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
-| StonkFun | — | — | 59.4 | 24 | 59.4 | 19 |
-| nest | — | — | 65.3 | 21 | 65.3 | 14 |
+| StonkFun | — | — | 59.4 | 26 | 59.4 | 21 |
+| nest | — | — | 65.3 | 23 | 65.3 | 16 |
 | Tornado Cash | — | — | 100.0 | 1 | 100.0 | 1 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
-| Usual | — | — | 13.3 | 45 | 13.3 | 33 |
-| Sat Rush | — | — | 23.1 | 43 | 23.1 | 31 |
-| Convex | — | — | 92.3 | 5 | 75.4 | 8 |
-| Yield Basis | — | — | 26.3 | 41 | 26.3 | 29 |
-| Hydrex | — | — | 58.1 | 27 | 58.1 | 20 |
+| Usual | — | — | 13.3 | 50 | 13.3 | 37 |
+| Sat Rush | — | — | 23.1 | 46 | 23.1 | 34 |
+| Convex | — | — | 92.3 | 6 | 75.4 | 9 |
+| Yield Basis | — | — | 26.3 | 44 | 26.3 | 32 |
+| Hydrex | — | — | 58.1 | 29 | 58.1 | 22 |
 | ApeX Protocol | — | — | non calculable | non calculable | à compléter | à compléter |
-| Pons | — | — | 65.2 | 22 | 65.2 | 16 |
-| THORSwap | — | — | 75.0 | 15 | 40.2 | 24 |
-| RamsesX | — | — | 69.3 | 17 | 67.0 | 13 |
-| Venus | — | — | 29.0 | 40 | 26.4 | 28 |
-| SSV Network | — | — | 69.6 | 16 | 69.6 | 10 |
-| Railgun | — | — | 39.5 | 34 | 39.5 | 25 |
-| dYdX | — | — | 90.9 | 6 | 15.2 | 32 |
-| Fables | — | — | 75.0 | 14 | 75.0 | 9 |
+| Pons | — | — | 65.2 | 24 | 65.2 | 18 |
+| THORSwap | — | — | 75.0 | 16 | 40.2 | 26 |
+| RamsesX | — | — | 69.3 | 19 | 67.0 | 15 |
+| Venus | — | — | 29.0 | 43 | 26.4 | 31 |
+| SSV Network | — | — | 69.6 | 18 | 69.6 | 12 |
+| Railgun | — | — | 39.5 | 36 | 39.5 | 27 |
+| dYdX | — | — | 90.9 | 7 | 15.2 | 35 |
+| Fables | — | — | 75.0 | 15 | 75.0 | 10 |
 | Grvt | — | — | non calculable | non calculable | à compléter | à compléter |
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
+| Veranta | — | — | 14.2 | 48 | 14.2 | 36 |
+| up | — | — | 73.5 | 17 | 73.5 | 11 |
+| Overtime | — | — | 30.4 | 39 | 30.4 | 28 |
+| Maple Finance | — | — | 18.2 | 47 | 0.0 | 44 |
+| Tree News | — | — | 100.0 | 1 | 100.0 | 1 |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 47 (sur 49 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 52 (sur 54 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -1254,6 +1338,57 @@ Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprise
 | Fables | 2026-11-18 | 26,471,136.14 | 23,645,174.26 | -10.68 % | 8 | 21 |
 | Fables | 2026-11-19 | 23,645,174.26 | 22,359,355.47 | -5.44 % | 8 | 21 |
 | Fables | 2026-11-27 | 21,137,211.93 | 48,764,204.72 | +130.70 % | 7 | 19 |
+| Veranta | 2026-02-28 | 258,205,903.15 | 319,958,479.00 | +23.92 % | 7 | 30 |
+| Veranta | 2026-04-18 | 319,958,479.00 | 347,479,085.00 | +8.60 % | 2 | 0 |
+| Veranta | 2026-04-19 | 347,479,085.00 | 319,958,479.00 | -7.92 % | 1 | 0 |
+| Veranta | 2026-09-01 | 341,652,864.24 | 352,158,340.69 | +3.07 % | 0 | 0 |
+| Veranta | 2026-10-29 | 362,617,131.22 | 387,237,537.45 | +6.79 % | 7 | 0 |
+| up | 2026-08-03 | 500,000,000.00 | 15,649,055.03 | -96.87 % | 7 | 21 |
+| up | 2026-08-06 | 15,179,677.27 | 14,163,901.13 | -6.69 % | 7 | 24 |
+| up | 2026-08-07 | 14,163,901.13 | 15,456,950.17 | +9.13 % | 7 | 25 |
+| up | 2026-08-11 | 15,452,496.20 | 18,329,061.56 | +18.62 % | 8 | 28 |
+| up | 2026-08-14 | 18,101,267.65 | 20,189,348.80 | +11.54 % | 7 | 28 |
+| up | 2026-08-21 | 19,725,541.59 | 20,909,017.84 | +6.00 % | 0 | 21 |
+| up | 2026-09-04 | 19,243,102.72 | 20,254,138.84 | +5.25 % | 0 | 16 |
+| up | 2026-09-11 | 19,399,297.79 | 20,687,953.21 | +6.64 % | 0 | 17 |
+| up | 2026-09-18 | 20,262,733.67 | 21,609,381.98 | +6.65 % | 0 | 22 |
+| up | 2026-09-25 | 20,580,138.93 | 22,129,796.70 | +7.53 % | 1 | 29 |
+| up | 2026-10-02 | 22,028,481.49 | 23,070,216.70 | +4.73 % | 0 | 31 |
+| up | 2026-10-09 | 22,844,386.55 | 23,909,461.47 | +4.66 % | 0 | 30 |
+| up | 2026-10-16 | 23,375,511.74 | 24,428,303.60 | +4.50 % | 0 | 25 |
+| up | 2026-10-23 | 24,398,032.63 | 25,194,894.35 | +3.27 % | 0 | 18 |
+| Maple Finance | 2026-01-01 | 1,145,702,433.61 | 1,075,648,408.70 | -6.11 % | 7 | 1 |
+| Maple Finance | 2026-01-23 | 1,076,197,175.36 | 1,216,127,148.00 | +13.00 % | 7 | 22 |
+| Maple Finance | 2026-03-13 | 1,216,127,148.00 | 1,083,180,781.03 | -10.93 % | 7 | 30 |
+| Maple Finance | 2026-06-27 | 1,113,337,194.90 | 1,244,677,492.51 | +11.80 % | 4 | 20 |
+| Maple Finance | 2026-06-30 | 1,244,677,492.51 | 1,112,837,194.90 | -10.59 % | 3 | 18 |
+| Maple Finance | 2026-07-10 | 1,112,837,194.90 | 1,244,677,492.51 | +11.85 % | 7 | 27 |
+| Maple Finance | 2026-08-12 | 1,244,677,492.51 | 1,167,185,889.55 | -6.23 % | 7 | 0 |
+| Tree News | 2026-01-01 | 101,347,176.39 | 53,374,503.29 | -47.33 % | 2 | 2 |
+| Tree News | 2026-01-28 | 53,158,325.01 | 115,264,254.46 | +116.83 % | 3 | 9 |
+| Tree News | 2026-01-29 | 115,264,254.46 | 53,137,518.41 | -53.90 % | 2 | 9 |
+| Tree News | 2026-02-01 | 53,096,313.16 | 115,218,349.32 | +117.00 % | 3 | 9 |
+| Tree News | 2026-02-02 | 115,218,349.32 | 53,091,290.79 | -53.92 % | 2 | 9 |
+| Tree News | 2026-02-10 | 53,014,076.52 | 115,106,579.77 | +117.12 % | 5 | 10 |
+| Tree News | 2026-02-13 | 115,089,643.76 | 52,954,491.40 | -53.99 % | 4 | 9 |
+| Tree News | 2026-02-16 | 52,934,046.95 | 115,054,852.78 | +117.36 % | 4 | 10 |
+| Tree News | 2026-02-17 | 115,054,852.78 | 52,925,555.73 | -54.00 % | 3 | 9 |
+| Tree News | 2026-02-23 | 52,891,165.04 | 115,014,189.09 | +117.45 % | 2 | 10 |
+| Tree News | 2026-02-24 | 115,014,189.09 | 52,886,348.79 | -54.02 % | 2 | 9 |
+| Tree News | 2026-03-01 | 52,853,006.01 | 114,950,922.07 | +117.49 % | 3 | 9 |
+| Tree News | 2026-03-02 | 114,950,922.07 | 52,825,197.01 | -54.05 % | 2 | 8 |
+| Tree News | 2026-03-04 | 52,787,265.26 | 114,893,771.79 | +117.65 % | 2 | 8 |
+| Tree News | 2026-03-05 | 114,893,771.79 | 52,758,206.68 | -54.08 % | 2 | 7 |
+| Tree News | 2026-03-08 | 52,745,480.84 | 114,860,551.99 | +117.76 % | 3 | 8 |
+| Tree News | 2026-03-09 | 114,860,551.99 | 52,737,527.94 | -54.09 % | 3 | 7 |
+| Tree News | 2026-03-12 | 52,707,483.37 | 114,830,507.43 | +117.86 % | 3 | 8 |
+| Tree News | 2026-03-13 | 114,830,507.43 | 52,660,711.71 | -54.14 % | 2 | 8 |
+| Tree News | 2026-06-27 | 51,442,921.46 | 113,565,945.51 | +120.76 % | 3 | 19 |
+| Tree News | 2026-06-28 | 113,565,945.51 | 51,436,426.13 | -54.71 % | 2 | 19 |
+| Tree News | 2026-06-29 | 51,436,426.13 | 113,559,450.18 | +120.78 % | 3 | 19 |
+| Tree News | 2026-06-30 | 113,559,450.18 | 51,418,256.67 | -54.72 % | 2 | 19 |
+| Tree News | 2026-07-10 | 51,418,250.39 | 113,463,915.66 | +120.67 % | 7 | 28 |
+| Tree News | 2026-08-13 | 113,463,915.66 | 91,037,730.84 | -19.77 % | 7 | 30 |
 
 ## Dérives lentes
 
@@ -1361,6 +1496,16 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - grvt / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - godl-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - godl-2 / CoinGecko — circulation absente le 2026-12-15
+- veranta — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- up — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- overtime — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- maple — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- tree-news — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- up / Fees (365 j) — 206 j sans donnée
+- up / Revenue (365 j) — 206 j sans donnée
+- up / HoldersRevenue (365 j) — 206 j sans donnée
+- up-2 / CoinGecko — circulation initiale introuvable jusqu’à J+3
+- tree-capital / CoinGecko — circulation initiale introuvable jusqu’à J+3
 - Aero / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j

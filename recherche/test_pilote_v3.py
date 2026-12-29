@@ -563,8 +563,8 @@ class TestStatutsEtRegles(unittest.TestCase):
                           {"date": "2026-03-31", "source": SOURCE, "note": "x"}, "2026-03-31", None):
             with self.assertRaises(ValueError, msg=lancement):
                 p.projets_a_calculer(fiches, {"projets": {"a": dict(bon, lancement=lancement)}})
-        with self.assertRaises(ValueError):  # pas encore prévu avec une circulation reconstituée
-            p.projets_a_calculer(fiches, {"projets": {"a": dict(bon, reconstitution="a.json")}})
+        # permis avec une circulation reconstituée (29/12/2026, up)
+        p.projets_a_calculer(fiches, {"projets": {"a": dict(bon, reconstitution="a.json")}})
 
     def test_debut_programme_dans_la_regle(self):
         liste = [("a", fiche("a"), {"defillama": "sa"})]
@@ -735,6 +735,29 @@ class TestStatutsEtRegles(unittest.TestCase):
                                   COINGECKO, fin)
         self.assertEqual(r, p.circulation_retenue({"defillama": "x"}, COINGECKO, fin))
         self.assertNotIn("lancement", r)
+
+    def test_lancement_avec_circulation_reconstituee(self):
+        """Le fichier commence le premier jour de CoinGecko, entre le lancement et 3 jours après."""
+        fin, c = "2026-12-15", dict(COINGECKO, date_debut_utilisee="introuvable", premier_jour="2026-07-13")
+        fichier = {"date_debut": "2026-07-13", "date_fin": fin, "debut": 80.0, "fin": 100.0, "regle": "coingecko",
+                   "facteur_dilution": 0.8, "facteur_dilution_prudent": 0.8}
+
+        def retenue(lancement, c=c, **autres):
+            reglage = {"defillama": "x", "reconstitution": "x.json", "lancement": {"date": lancement, "source": SOURCE}}
+            with patch("pilote_v3.lire", return_value=dict(fichier, **autres)):
+                return p.circulation_retenue(reglage, c, fin)
+
+        r = retenue("2026-07-10")
+        self.assertEqual((r["lancement"], r["date_debut"], r["facteur_dilution"]), ("2026-07-10", "2026-07-13", 0.8))
+        self.assertNotIn("erreur", r)
+        for lancement in ("2026-07-09", "2026-07-14"):  # plus de 3 jours avant, ou après le premier jour
+            self.assertIn("premier jour CoinGecko", retenue(lancement)["erreur"], lancement)
+        self.assertIn("aucun", retenue("2026-07-10", dict(c, premier_jour=None))["erreur"])
+        self.assertIn("pas sur la fenêtre", retenue("2026-07-10", date_debut="2026-07-11")["erreur"])
+        # token de plus d'un an : date sans effet, début = premier jour théorique de la fenêtre
+        r = retenue("2025-01-01", dict(c, premier_jour="2025-12-30"), date_debut="2025-12-15")
+        self.assertNotIn("lancement", r)
+        self.assertNotIn("erreur", r)
 
     def test_rapport_avec_les_nouveaux_cas(self):
         fin, lance = date(2026, 12, 15), date(2026, 10, 1)
@@ -935,6 +958,32 @@ class TestPeriodesGardees(unittest.TestCase):
                   "exclu_365j": 0, "periodes_gardees": [self.periode("2026-10-01", None)]}
         with self.assertRaises(ValueError):  # seulement avec la règle holders_revenue
             p.verifier_retenus({"projets": {"a": manuel}}, liste)
+
+    def test_montant_constate(self):
+        """Rachats estimés par DefiLlama : tout son montant est retiré, le montant vraiment dépensé est affiché."""
+        fin, liste = date(2026, 12, 15), [("a", fiche("a"), {"defillama": "sa"})]
+        constate = {"date_fin": "2026-12-15", "montant": 1200, "raison": "rachats publiés", "source": SOURCE}
+        regle = {"regle": "holders_revenue", "exclusions": [],
+                 "periodes_gardees": [dict(self.periode("2025-12-16", None), constate=constate)]}
+        self.assertEqual(p.verifier_retenus({"projets": {"a": regle}}, liste), {"a": regle})
+        r = p.retenu_calcule(regle, hr_jour_par_jour(fin), fin)
+        self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"], r["exclu_365j"]), (0, 0, 0, 1200))
+        self.assertEqual((r["periodes_365j"][0]["montant"], r["periodes_365j"][0]["constate"]), (3650, 1200))
+        self.assertNotIn("erreur", r)
+        for mauvais in (dict(constate, montant=0), dict(constate, montant=float("inf")), dict(constate, montant="1200"), dict(constate, source="http://x.org"),
+                        dict(constate, raison=" "), dict(constate, date_fin="15/12/2026"), dict(constate, note="x"), 1200):
+            essai = dict(regle, periodes_gardees=[dict(self.periode("2025-12-16", None), constate=mauvais)])
+            with self.assertRaises(ValueError, msg=mauvais):
+                p.verifier_retenus({"projets": {"a": essai}}, liste)
+        # montant sur 365 jours : une seule période, sur toute la fenêtre
+        for periodes in ([dict(self.periode("2026-10-01", None), constate=constate)],
+                         [self.periode("2025-12-16", "2025-12-31"), dict(self.periode("2026-01-01", None), constate=constate)]):
+            r = p.retenu_calcule(dict(regle, periodes_gardees=periodes), hr_jour_par_jour(fin), fin)
+            self.assertIn("toute la fenêtre", r["erreur"])
+        # montant saisi pour une autre fenêtre : à refaire
+        ancien = dict(regle, periodes_gardees=[dict(self.periode("2025-12-16", None),
+                                                    constate=dict(constate, date_fin="2026-12-14"))])
+        self.assertIn("à refaire", p.retenu_calcule(ancien, hr_jour_par_jour(fin), fin)["erreur"])
 
     def test_retenu_sans_les_jours_gardes(self):
         fin = date(2026, 12, 15)

@@ -22,7 +22,8 @@ Règles appliquées (grille E2.1) :
 - rachats gardés sans rien de compté (décision du 16/12/2026) : si le montant retenu sur 365 jours vaut
   0 et que des rachats ont été gardés pendant ces 365 jours (montant gardé > 0), le projet prend le
   statut « rachats_gardes » : pas de note affichée (score null), le calcul ne change pas ; le montant
-  gardé (garde_usd) et le bloc « qui peut retirer » (garde, obligatoire) sont affichés. Un projet
+  gardé (garde_usd ; celui d'une source, « constate », si DefiLlama ne fait que l'estimer) et le bloc
+  « qui peut retirer » (garde, obligatoire) sont affichés. Un projet
   partiellement gardé (montant retenu > 0) garde sa note ;
 - quand la série CoinGecko sert au facteur de dilution, chacun de ses sauts détectés par le pilote
   doit être déclaré dans la saisie, expliqué ou non (sinon arrêt) ;
@@ -492,7 +493,8 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
     if gardees and garde is None:
         raise ErreurNotes(f"{ident} : des rachats sont gardés pendant la période : indiquer qui peut les retirer "
                           "(champ garde de la saisie)")
-    garde_usd = math.fsum(g["montant"] for g in gardees) if gardees else None
+    # Montant vraiment dépensé d'après une source (constate) s'il est saisi, sinon celui de DefiLlama.
+    garde_usd = math.fsum(g.get("constate", g["montant"]) for g in gardees) if gardees else None
     if p["retenu"]["retenu_365j"] == 0 and garde_usd:
         # Rien n'est compté et des rachats sont gardés : statut « Rachats gardés » au lieu d'un 0 nu.
         statut, motif, score, fourchette = "rachats_gardes", None, None, None

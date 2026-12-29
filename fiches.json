@@ -8362,6 +8362,636 @@
    ],
    "verifie_le": "2026-12-28",
    "statut": "beta"
+  },
+  {
+   "id": "veranta",
+   "gecko_id": "avantis",
+   "nom": "Veranta",
+   "symbole": "AVNT",
+   "secteur": "Perp DEX",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part du protocole sur les frais d'ouverture, de fermeture et de gains des positions, et frais de liquidation et d'exécution des ordres (Base)",
+    "en": "Protocol's share of the opening, closing and win fees on positions, plus liquidation and order execution fees (Base)"
+   },
+   "resume": {
+    "fr": "Depuis le 10/03/2026, 30 % des frais d'ouverture, de fermeture et de gains rachètent chaque jour des AVNT, qui sont brûlés ; les frais de liquidation et d'exécution restent au protocole. Ancien nom : Avantis.",
+    "en": "Since 10 Mar 2026, 30% of opening, closing and win fees buy back AVNT every day, which is burned; liquidation and execution fees stay with the protocol. Formerly Avantis."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 29/12/2026 : sur 1 milliard d'AVNT, 592,0 M sont encore dans le contrat de déblocage et 11,2 M ont été envoyés à l'adresse de burn.",
+    "en": "Read on-chain on 29 Dec 2026: out of 1 billion AVNT, 592.0M are still in the vesting contract and 11.2M have been sent to the burn address."
+   },
+   "alertes": [
+    {
+     "fr": "Équipe (13,3 %) et investisseurs (26,6 %) : déblocage chaque mois pendant 30 mois depuis avril 2026",
+     "en": "Team (13.3%) and investors (26.6%): monthly unlocks over 30 months since April 2026"
+    },
+    {
+     "fr": "Hausse de la part à 50 % ou plus annoncée pour le deuxième, puis le troisième trimestre 2026 : la part lue on-chain le 29/12/2026 est toujours de 30 %",
+     "en": "Increase of the share to 50% or more announced for the second, then the third quarter of 2026: the share read on-chain on 29 Dec 2026 is still 30%"
+    },
+    {
+     "fr": "De septembre 2025 au 10/03/2026, le protocole ne prélevait aucune part des frais de trading",
+     "en": "From September 2025 to 10 Mar 2026, the protocol took no share of trading fees"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Rachats et burns quotidiens depuis le 10/03/2026",
+     "en": "Daily buybacks and burns since 10 Mar 2026"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 1,01 M$ consacrés aux rachats, pour 4,58 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $1.01M spent on buybacks, for $4.58M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat AVNT (Base)",
+      "en": "AVNT contract (Base)"
+     },
+     "valeur": "0x696F9436B67233384889472Cd7cD58A6fB5DF4f1"
+    },
+    {
+     "label": {
+      "fr": "Contrat de déblocage (Base)",
+      "en": "Vesting contract (Base)"
+     },
+     "valeur": "0x463e616ccB0E92284297039fDB1317d192acCA2F"
+    },
+    {
+     "label": {
+      "fr": "Compte qui effectue les rachats (Base)",
+      "en": "Account that makes the buybacks (Base)"
+     },
+     "valeur": "0xa75886adA4dE4BA28F2385615216E48e7bEA1410"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Veranta : rachat et burn d'AVNT",
+      "en": "Veranta: AVNT buyback and burn"
+     },
+     "url": "https://docs.veranta.xyz/avnt-token/usdavnt-buyback-and-burn.",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Fondation Avantis sur X : répartition et blocages",
+      "en": "Avantis Foundation on X: allocation and vesting"
+     },
+     "url": "https://x.com/AvantisFdn/status/1960389190480269363",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Odaily (Bitget) : lancement du programme, 12/03/2026",
+      "en": "Odaily (Bitget): program launch, 12 Mar 2026"
+     },
+     "url": "https://www.bitget.com/news/detail/12560605258152",
+     "type": "média"
+    },
+    {
+     "label": {
+      "fr": "Blockscout : AVNT envoyés à l'adresse de burn",
+      "en": "Blockscout: AVNT sent to the burn address"
+     },
+     "url": "https://base.blockscout.com/token/0x696F9436B67233384889472Cd7cD58A6fB5DF4f1?tab=holders",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/veranta",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Veranta",
+      "en": "DefiLlama code: Veranta"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/avantis/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "up",
+   "gecko_id": "up-2",
+   "nom": "up",
+   "symbole": "UP",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais de trading des pools de liquidité stakés (Robinhood Chain)",
+    "en": "Trading fees of staked liquidity pools (Robinhood Chain)"
+   },
+   "resume": {
+    "fr": "Les frais des pools stakés vont en entier aux détenteurs qui bloquent leurs UP (veUP) et votent, dans les tokens de chaque pool ; il n'y a pas de rachat.",
+    "en": "Fees from staked pools go in full to holders who lock their UP (veUP) and vote, in the tokens of each pool; there is no buyback."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 527,5 M UP existent. 452,1 M sont bloqués en veUP, dont 200 M à une adresse sans clé, 224,7 M par le projet et 27,4 M par les autres détenteurs ; 34,6 M sont sur le multisig du projet et 27,1 M en circulation.",
+    "en": "Read on-chain at 15 Dec 2026: 527.5M UP exist. 452.1M are locked as veUP, of which 200M at an address without a key, 224.7M by the project and 27.4M by other holders; 34.6M are in the project multisig and 27.1M are circulating."
+   },
+   "alertes": [
+    {
+     "fr": "Le projet vote avec ses propres veUP et touche des frais comme les autres : il pèse environ la moitié des votes, 49 % en pondérant chaque semaine par ses frais (lu on-chain)",
+     "en": "The project votes with its own veUP and earns fees like the others: it accounts for about half of the votes, 49% when weighting each week by its fees (read on-chain)"
+    },
+    {
+     "fr": "Des UP sont créés chaque semaine et ceux qui ne sont pas attribués sont brûlés : le 24/12/2026, 14,5 M créés et 13,6 M brûlés (lu on-chain) ; 5 % des UP créés vont au projet",
+     "en": "UP is created every week and what is not allocated is burned: on 24 Dec 2026, 14.5M created and 13.6M burned (read on-chain); 5% of the UP created goes to the project"
+    },
+    {
+     "fr": "Audit de Shieldify du 21/07/2026 : trois points de gravité moyenne reconnus par le projet et non corrigés, d'après HoodScan",
+     "en": "Shieldify audit of 21 Jul 2026: three medium-severity findings acknowledged by the project and not fixed, according to HoodScan"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Protocole et token lancés le 10/07/2026",
+     "en": "Protocol and token launched on 10 Jul 2026"
+    },
+    {
+     "fr": "Du 10/07 au 15/12/2026 : 3,22 M$ de frais pour les votants (DefiLlama)",
+     "en": "From 10 Jul to 15 Dec 2026: $3.22M of fees for voters (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat UP (Robinhood Chain)",
+      "en": "UP contract (Robinhood Chain)"
+     },
+     "valeur": "0x57C0E45cB534413D1C20A4240955d6bB250BB4F1"
+    },
+    {
+     "label": {
+      "fr": "Contrat veUP (Robinhood Chain)",
+      "en": "veUP contract (Robinhood Chain)"
+     },
+     "valeur": "0x5d321de36f0bf98d92b291280514f3878582b7b6"
+    },
+    {
+     "label": {
+      "fr": "Multisig du projet, 2 signatures sur 4 (Robinhood Chain)",
+      "en": "Project multisig, 2 of 4 signatures (Robinhood Chain)"
+     },
+     "valeur": "0x0eea30aba3f07abfa20e4b544f55e0f917d9dfd8"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "up : répartition des tokens et veUP",
+      "en": "up: token allocation and veUP"
+     },
+     "url": "https://up33.xyz/docs/tokenomics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "up : présentation",
+      "en": "up: overview"
+     },
+     "url": "https://up33.xyz/docs",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "HoodScan : up, contrats et audit",
+      "en": "HoodScan: up, contracts and audit"
+     },
+     "url": "https://hoodscan.co/project/up",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : part du projet dans les votes",
+      "en": "Our on-chain reading: the project's share of votes"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/votes_up.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Phemex : lecture on-chain de l'offre d'UP (31/08/2026)",
+      "en": "Phemex: on-chain reading of the UP supply (31 Aug 2026)"
+     },
+     "url": "https://phemex.com/blogs/up-token-valuation-gap-circulating-supply",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/up",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : up (pools v3)",
+      "en": "DefiLlama code: up (pools v3)"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/up-v3/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "overtime",
+   "gecko_id": "overtime",
+   "nom": "Overtime",
+   "symbole": "OVER",
+   "secteur": "Paris et marchés prédictifs",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Résultat de la maison (mises moins gains payés) sur le casino et les Speed Markets ; sur les paris sportifs, frais et part des gains jusqu'au 20/07/2026, puis tout le résultat",
+    "en": "House result (stakes minus winnings paid) on the casino and Speed Markets; on sports betting, fees and a share of profits until 20 Jul 2026, then the whole result"
+   },
+   "resume": {
+    "fr": "Une partie des revenus rachète des OVER sur le marché, à rythme fixe ; les OVER rachetés sont ensuite brûlés par lots sur Ethereum. Le reste des revenus va à la trésorerie.",
+    "en": "Part of the revenue buys back OVER on the market at a fixed pace; the OVER bought back is then burned in batches on Ethereum. The rest of the revenue goes to the treasury."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 69,42 M OVER ont été créés, une offre annoncée comme définitive, et 16,7 M sont à l'adresse de burn, soit 52,7 M restants.",
+    "en": "Read on-chain at 15 Dec 2026: 69.42M OVER were created, a supply announced as final, and 16.7M are at the burn address, leaving 52.7M."
+   },
+   "alertes": [
+    {
+     "fr": "Le site annonce que tous les revenus alimentent les rachats ; sur la période, les rachats représentent 30 % des revenus d'après DefiLlama",
+     "en": "The website says all revenue feeds the buybacks; over the period, buybacks amount to 30% of revenue according to DefiLlama"
+    },
+    {
+     "fr": "Les burns sont faits à la main par le compte de la trésorerie, un compte ordinaire à une clé publique (lu on-chain), quelques semaines après les rachats",
+     "en": "Burns are made by hand from the treasury account, an ordinary account with one public key (read on-chain), a few weeks after the buybacks"
+    },
+    {
+     "fr": "Les revenus sont négatifs les jours où les parieurs gagnent plus qu'ils ne perdent ; depuis le 21/07/2026, la trésorerie est la seule à prendre l'autre côté des paris sportifs",
+     "en": "Revenue is negative on days when bettors win more than they lose; since 21 Jul 2026, the treasury alone takes the other side of sports bets"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Token OVER lancé en avril 2025, à la place de THALES",
+     "en": "OVER token launched in April 2025, replacing THALES"
+    },
+    {
+     "fr": "Rythme des rachats en mai 2026 : 200 USDC toutes les 2 heures (gouvernance, OIP-262)",
+     "en": "Buyback pace in May 2026: 200 USDC every 2 hours (governance, OIP-262)"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,77 M$ de rachats, pour 2,53 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.77M of buybacks, for $2.53M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat OVER (Ethereum)",
+      "en": "OVER contract (Ethereum)"
+     },
+     "valeur": "0x90cE5720c17587D28E4AF120aE2d313B3BaD1722"
+    },
+    {
+     "label": {
+      "fr": "Contrat de rachat (Optimism)",
+      "en": "Buyback contract (Optimism)"
+     },
+     "valeur": "0x679C0174f6c288C4bcd5C95C9Ec99D50357C59E7"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie, qui effectue les burns",
+      "en": "Treasury, which makes the burns"
+     },
+     "valeur": "0x1777C6D588fd931751762836811529c0073D6376"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Overtime : le token OVER",
+      "en": "Overtime: the OVER token"
+     },
+     "url": "https://www.overtime.io/over-token",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Overtime, OIP-262 : rythme des rachats",
+      "en": "Overtime, OIP-262: buyback pace"
+     },
+     "url": "https://github.com/thales-markets/overtime-improvement-proposals/blob/main/OIPs/OIP-262.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Overtime, OIP-265 : la trésorerie seule face aux paris",
+      "en": "Overtime, OIP-265: treasury as the only counterparty"
+     },
+     "url": "https://github.com/thales-markets/overtime-improvement-proposals/blob/main/OIPs/OIP-265.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Etherscan : OVER envoyés à l'adresse de burn",
+      "en": "Etherscan: OVER sent to the burn address"
+     },
+     "url": "https://etherscan.io/token/0x90ce5720c17587d28e4af120ae2d313b3bad1722?a=0x000000000000000000000000000000000000dead",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/overtime",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Overtime",
+      "en": "DefiLlama code: Overtime"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/thales/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "maple",
+   "gecko_id": "syrup",
+   "nom": "Maple Finance",
+   "symbole": "SYRUP",
+   "secteur": "Stablecoins et lending",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Commissions sur les intérêts des prêts aux institutions et sur les stratégies de rendement (Ethereum), et activité d'échange de gré à gré",
+    "en": "Fees on the interest of institutional loans and on yield strategies (Ethereum), plus over-the-counter desk activity"
+   },
+   "resume": {
+    "fr": "Une part des revenus de chaque mois rachète des SYRUP pour le Syrup Strategic Fund, un fonds du projet : ils ne sont ni brûlés ni distribués.",
+    "en": "A share of each month's revenue buys back SYRUP for the Syrup Strategic Fund, a project fund: it is neither burned nor distributed."
+   },
+   "detention": {
+    "fr": "D'après la page de transparence, Maple détient 122,05 M SYRUP. Lu on-chain le 15/12/2026 à 0 h UTC : 1 267,9 M SYRUP existent ; trois comptes de Maple en portent 97,3 M.",
+    "en": "According to the transparency page, Maple holds 122.05M SYRUP. Read on-chain on 15 Dec 2026 at 00:00 UTC: 1,267.9M SYRUP exist; three Maple accounts hold 97.3M of them."
+   },
+   "alertes": [
+    {
+     "fr": "Les SYRUP rachetés arrivent sur un compte ordinaire, qui en envoie aussi : du 30/06 au 15/12/2026, il a reçu 8,3 M rachetés et 3,4 M venus d'ailleurs, et envoyé 8,2 M (lu on-chain)",
+     "en": "The SYRUP bought back arrives in an ordinary account, which also sends some out: from 30 Jun to 15 Dec 2026, it received 8.3M bought back and 3.4M from elsewhere, and sent out 8.2M (read on-chain)"
+    },
+    {
+     "fr": "DefiLlama suppose une part fixe des revenus (25 % jusqu'en juin 2026) : son montant, 2,73 M$, dépasse les rachats publiés par Maple, 1,25 M$",
+     "en": "DefiLlama assumes a fixed share of revenue (25% until June 2026): its amount, $2.73M, exceeds the buybacks published by Maple, $1.25M"
+    },
+    {
+     "fr": "La règle actuelle a été votée pour six mois, de juillet à décembre 2026",
+     "en": "The current rule was voted for six months, from July to December 2026"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Juillet 2025 (MIP-019) : 25 % des revenus prévus pour le Syrup Strategic Fund ; aucun rachat publié pour les mois de décembre 2025 à mai 2026",
+     "en": "July 2025 (MIP-019): 25% of revenue planned for the Syrup Strategic Fund; no buyback published for the months of December 2025 to May 2026"
+    },
+    {
+     "fr": "Juillet 2026 (MIP-021) : 10 % des revenus du mois sous 1,5 M$, 20 % de 1,5 à 2 M$, 30 % au-delà",
+     "en": "July 2026 (MIP-021): 10% of the month's revenue below $1.5M, 20% from $1.5M to $2M, 30% above"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 1,25 M$ de rachats publiés (juin à novembre 2026), pour 14,65 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $1.25M of published buybacks (June to November 2026), for $14.65M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat SYRUP (Ethereum)",
+      "en": "SYRUP contract (Ethereum)"
+     },
+     "valeur": "0x643C4E15d7d62Ad0aBeC4a9BD4b001aA3Ef52d66"
+    },
+    {
+     "label": {
+      "fr": "Compte qui reçoit les rachats (Ethereum)",
+      "en": "Account receiving the buybacks (Ethereum)"
+     },
+     "valeur": "0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca"
+    },
+    {
+     "label": {
+      "fr": "Syrup Strategic Fund, multisig 4 sur 6 (Ethereum)",
+      "en": "Syrup Strategic Fund, 4-of-6 multisig (Ethereum)"
+     },
+     "valeur": "0x58be00490d6a5d298d61f24226d2397983ee39a1"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de la DAO, multisig 4 sur 7 (Ethereum)",
+      "en": "DAO treasury, 4-of-7 multisig (Ethereum)"
+     },
+     "valeur": "0xd6d4bcde6c816f17889f1dd3000af0261b03a196"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Maple : page de transparence, rachats publiés",
+      "en": "Maple: transparency page, published buybacks"
+     },
+     "url": "https://maple.finance/transparency/syrup",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum de Maple : MIP-021, règle des rachats",
+      "en": "Maple forum: MIP-021, buyback rule"
+     },
+     "url": "https://community.maple.finance/t/mip-021-a-rules-based-buyback-that-scales-with-revenue/1153",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Alea Research : Maple au T3 2026",
+      "en": "Alea Research: Maple in Q3 2026"
+     },
+     "url": "https://alearesearch.io/reports/benchmark/maple-q3-2026",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Etherscan : compte qui reçoit les rachats",
+      "en": "Etherscan: account receiving the buybacks"
+     },
+     "url": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/maple-finance",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Maple",
+      "en": "DefiLlama code: Maple"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/maple-finance.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
+  },
+  {
+   "id": "tree-news",
+   "gecko_id": "tree-capital",
+   "nom": "Tree News",
+   "symbole": "TREE",
+   "secteur": "Information et données",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Abonnements à Tree News et à son terminal de trading : 500 $ ou 2 500 $ par mois",
+    "en": "Subscriptions to Tree News and its trading terminal: $500 or $2,500 per month"
+   },
+   "resume": {
+    "fr": "Les abonnements se paient en brûlant des TREE ; quand le paiement est fait dans un autre token, il achète des TREE qui sont brûlés dans la même opération.",
+    "en": "Subscriptions are paid by burning TREE; when the payment is made in another token, it buys TREE that is burned in the same operation."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 200 M TREE ont été créés ; 87,9 M sont à l'adresse de burn sur Ethereum (dont 3,5 M arrivés sur la période), 20,0 M dans la trésorerie (multisig 4 sur 6) et 5,4 M dans un compte nommé « assistance fund » par l'équipe.",
+    "en": "Read on-chain at 15 Dec 2026: 200M TREE were created; 87.9M are at the burn address on Ethereum (3.5M of which arrived over the period), 20.0M in the treasury (4-of-6 multisig) and 5.4M in an account named “assistance fund” by the team."
+   },
+   "alertes": [
+    {
+     "fr": "À part des abonnements, le compte « assistance fund » a dépensé 193 200 USDT du 16/12/2025 au 02/01/2026 pour acheter 0,64 M TREE, gardés et non brûlés (lu on-chain) ; ce compte n'a qu'un seul signataire",
+     "en": "Separately from subscriptions, the “assistance fund” account spent 193,200 USDT from 16 Dec 2025 to 2 Jan 2026 to buy 0.64M TREE, held and not burned (read on-chain); this account has a single signer"
+    },
+    {
+     "fr": "Les revenus comptés sont les TREE brûlés, seule recette connue de DefiLlama : nous n'avons trouvé aucune publication sur d'éventuelles autres recettes",
+     "en": "The revenue counted is the TREE burned, the only income known to DefiLlama: we have found no publication about any other income"
+    },
+    {
+     "fr": "Le document de lancement (2023) prévoyait d'envoyer les abonnements à la trésorerie, sans burn ; DefiLlama compte des burns depuis novembre 2024",
+     "en": "The launch paper (2023) planned to send subscriptions to the treasury, with no burn; DefiLlama counts burns since November 2024"
+    },
+    {
+     "fr": "DefiLlama a corrigé son calcul sur Solana le 25/12/2026, sur proposition du fondateur de Tree News, puis recalculé l'historique",
+     "en": "DefiLlama corrected its Solana calculation on 25 Dec 2026, on a proposal from the founder of Tree News, then recomputed the history"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Token lancé le 08/12/2023, toute l'offre étant débloquée",
+     "en": "Token launched on 8 Dec 2023, with the whole supply unlocked"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,93 M$ de TREE brûlés par les abonnés (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.93M of TREE burned by subscribers (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat TREE (Ethereum)",
+      "en": "TREE contract (Ethereum)"
+     },
+     "valeur": "0xba25B2281214300E4e649feAd9A6d6acD25f1c0a"
+    },
+    {
+     "label": {
+      "fr": "Compte assistance.fund.toa.eth (Ethereum)",
+      "en": "Account assistance.fund.toa.eth (Ethereum)"
+     },
+     "valeur": "0x63326D61913D6Dac5207cb720334Ebae7c56a85A"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie treesury.eth (Ethereum)",
+      "en": "Treasury treesury.eth (Ethereum)"
+     },
+     "valeur": "0xa0fCF4249fa6b8ea2be8285FF429EBD276adD2dB"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Tree : abonnements et prix",
+      "en": "Tree: subscriptions and prices"
+     },
+     "url": "https://www.treeofalpha.com/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Compte X du fondateur (message du 25/08/2025 : tous les abonnements brûlent des tokens)",
+      "en": "Founder's X account (post of 25 Aug 2025: all subscriptions burn tokens)"
+     },
+     "url": "https://x.com/Tree_of_Alpha",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Tree : document de lancement (2023)",
+      "en": "Tree: launch paper (2023)"
+     },
+     "url": "https://news.treeofalpha.com/litepaper",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Correction des chiffres Solana chez DefiLlama (25/12/2026)",
+      "en": "Correction of the Solana figures at DefiLlama (25 Dec 2026)"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/pull/12447",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Etherscan : TREE envoyés à l'adresse de burn",
+      "en": "Etherscan: TREE sent to the burn address"
+     },
+     "url": "https://etherscan.io/token/0xba25b2281214300e4e649fead9a6d6acd25f1c0a?a=0x000000000000000000000000000000000000dead",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/tree-news",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Tree News",
+      "en": "DefiLlama code: Tree News"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/tree-news/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-29",
+   "statut": "beta"
   }
  ]
 }
