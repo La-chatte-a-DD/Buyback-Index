@@ -970,11 +970,16 @@ class TestPeriodesGardees(unittest.TestCase):
         self.assertEqual((r["retenu_365j"], r["retenu_90j"], r["retenu_30j"], r["exclu_365j"]), (0, 0, 0, 1200))
         self.assertEqual((r["periodes_365j"][0]["montant"], r["periodes_365j"][0]["constate"]), (3650, 1200))
         self.assertNotIn("erreur", r)
-        for mauvais in (dict(constate, montant=0), dict(constate, montant="1200"), dict(constate, source="http://x.org"),
+        for mauvais in (dict(constate, montant=0), dict(constate, montant=float("inf")), dict(constate, montant="1200"), dict(constate, source="http://x.org"),
                         dict(constate, raison=" "), dict(constate, date_fin="15/12/2026"), dict(constate, note="x"), 1200):
             essai = dict(regle, periodes_gardees=[dict(self.periode("2025-12-16", None), constate=mauvais)])
             with self.assertRaises(ValueError, msg=mauvais):
                 p.verifier_retenus({"projets": {"a": essai}}, liste)
+        # montant sur 365 jours : une seule période, sur toute la fenêtre
+        for periodes in ([dict(self.periode("2026-10-01", None), constate=constate)],
+                         [self.periode("2025-12-16", "2025-12-31"), dict(self.periode("2026-01-01", None), constate=constate)]):
+            r = p.retenu_calcule(dict(regle, periodes_gardees=periodes), hr_jour_par_jour(fin), fin)
+            self.assertIn("toute la fenêtre", r["erreur"])
         # montant saisi pour une autre fenêtre : à refaire
         ancien = dict(regle, periodes_gardees=[dict(self.periode("2025-12-16", None),
                                                     constate=dict(constate, date_fin="2026-12-14"))])

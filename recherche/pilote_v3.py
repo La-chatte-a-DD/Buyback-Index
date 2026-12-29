@@ -186,7 +186,7 @@ def revenus_exclus_valides(v):
 
 
 def constate_valide(v):
-    return (isinstance(v, dict) and set(v) == MONTANT_CONSTATE and date_valide(v["date_fin"]) and nombre(v["montant"])
+    return (isinstance(v, dict) and set(v) == MONTANT_CONSTATE and date_valide(v["date_fin"]) and fini(v["montant"])
             and v["montant"] > 0 and isinstance(v["raison"], str) and bool(v["raison"].strip()) and lien_https(v["source"]))
 
 
@@ -195,7 +195,8 @@ def periodes_valides(periodes):
     dans l'ordre des dates et sans chevauchement (un jour ne peut être retiré deux fois). « libelle »
     facultatif : seul le montant que DefiLlama range sous ce libellé est gardé. « constate » facultatif
     {date_fin, montant, raison, source} : dollars vraiment dépensés en rachats sur les 365 jours finissant à
-    date_fin d'après une source, quand DefiLlama les estime (ex. Maple : part fixe des revenus supposée)."""
+    date_fin d'après une source, quand DefiLlama les estime (ex. Maple : part fixe des revenus supposée) ; il
+    demande une seule période gardée, sur toute la fenêtre (contrôlé au calcul)."""
     if not isinstance(periodes, list) or not periodes:
         return False
     precedent = None
@@ -792,6 +793,9 @@ def periodes_gardees(regle, hr, fin, erreurs):
             ligne = {"indice": indice, "du": du.isoformat(), "au": au.isoformat(),
                      "montant": float(montant), "raison": g["raison"]}
             if "constate" in g and n == 365:
+                if len(periodes) > 1 or du != debut or au != fin:
+                    erreurs.append("périodes gardées : un montant constaté couvre les 365 jours, il demande une seule "
+                                   "période gardée, sur toute la fenêtre")
                 if g["constate"]["date_fin"] != fin.isoformat():
                     erreurs.append(f"périodes gardées : montant constaté saisi pour la fenêtre finissant le "
                                    f"{g['constate']['date_fin']}, à refaire pour celle du {fin.isoformat()}")

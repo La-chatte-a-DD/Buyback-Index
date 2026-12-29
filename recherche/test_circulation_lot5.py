@@ -5,6 +5,7 @@ import unittest
 import circulation_lot3 as lot3
 import circulation_lot5 as c
 import pilote_v3 as pilote
+import votes_up
 
 
 def lecture(jour, total, voter):
@@ -43,6 +44,18 @@ class TestCirculationLot5(unittest.TestCase):
             for x in objet["controles_coingecko"]:
                 self.assertLessEqual(x["ecart_pct"], lot3.ECART_MAX * 100, (ident, x["date"]))
             self.assertEqual(projets[ident]["circulation_retenue"]["serie"], f"circulation_{ident}.json")
+
+
+class TestVotesUp(unittest.TestCase):
+    def test_part_ponderee(self):
+        self.assertEqual(votes_up.part_ponderee([{"part_projet": 0.5, "frais_usd": 300}, {"part_projet": 0.1, "frais_usd": 100}]), 0.4)
+
+    def test_fichier_enregistre(self):
+        objet = json.loads((c.ICI / "votes_up.json").read_text(encoding="utf-8"))
+        self.assertAlmostEqual(objet["part_ponderee_par_les_frais"], votes_up.part_ponderee(objet["semaines"]))
+        self.assertEqual(round(objet["part_ponderee_par_les_frais"], 2), 0.49)  # chiffre écrit dans la fiche
+        for s in objet["semaines"]:
+            self.assertAlmostEqual(s["part_projet"], s["votes_projet"] / s["votes_total"])
 
 
 if __name__ == "__main__":

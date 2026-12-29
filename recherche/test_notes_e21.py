@@ -680,8 +680,9 @@ class TestGarde(unittest.TestCase):
     def test_absent_par_defaut(self):
         # Garde seulement pour les projets à rachats gardés (montant gardé sur 365 j) ; absente ailleurs.
         # ApeX : rachats gardés, mais Hors notation faute de données, donc sans montant gardé publié.
+        # Tree News : TREE achetés par un compte de l'équipe, hors du Holders Revenue de DefiLlama.
         notes = n.generer()["notes"]
-        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["apex"])
+        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["apex", "tree-news"])
         self.assertIsNotNone(notes["chainlink"]["garde"])
 
     def test_recopie_tel_quel(self):

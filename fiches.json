@@ -8498,17 +8498,17 @@
     "en": "Fees from staked pools go in full to holders who lock their UP (veUP) and vote, in the tokens of each pool; there is no buyback."
    },
    "detention": {
-    "fr": "Lu on-chain au 15/12/2026 : 527,5 M UP existent, dont 452,1 M bloqués en veUP, 34,6 M sur un multisig du projet et 27,1 M en circulation. D'après la documentation, 200 M des UP bloqués le sont à une adresse sans clé.",
-    "en": "Read on-chain at 15 Dec 2026: 527.5M UP exist, of which 452.1M locked as veUP, 34.6M in a project multisig and 27.1M circulating. According to the documentation, 200M of the locked UP sit at an address without a key."
+    "fr": "Lu on-chain au 15/12/2026 : 527,5 M UP existent. 452,1 M sont bloqués en veUP, dont 200 M à une adresse sans clé, 224,7 M par le projet et 27,4 M par les autres détenteurs ; 34,6 M sont sur le multisig du projet et 27,1 M en circulation.",
+    "en": "Read on-chain at 15 Dec 2026: 527.5M UP exist. 452.1M are locked as veUP, of which 200M at an address without a key, 224.7M by the project and 27.4M by other holders; 34.6M are in the project multisig and 27.1M are circulating."
    },
    "alertes": [
     {
-     "fr": "Le projet détient aussi des veUP et touche des frais comme les autres : d'après la documentation, ses deux fonds peuvent peser jusqu'à la moitié des votes",
-     "en": "The project also holds veUP and earns fees like the others: according to the documentation, its two funds can account for up to half of the votes"
+     "fr": "Le projet vote avec ses propres veUP et touche des frais comme les autres : il pèse environ la moitié des votes, 49 % en pondérant chaque semaine par ses frais (lu on-chain)",
+     "en": "The project votes with its own veUP and earns fees like the others: it accounts for about half of the votes, 49% when weighting each week by its fees (read on-chain)"
     },
     {
-     "fr": "Des UP sont créés chaque semaine pour les fournisseurs de liquidité : 13,7 M par semaine fin décembre 2026 (lu on-chain), dont une partie est brûlée",
-     "en": "UP is created every week for liquidity providers: 13.7M per week at the end of December 2026 (read on-chain), part of which is burned"
+     "fr": "Des UP sont créés chaque semaine et ceux qui ne sont pas attribués sont brûlés : le 24/12/2026, 14,5 M créés et 13,6 M brûlés (lu on-chain) ; 5 % des UP créés vont au projet",
+     "en": "UP is created every week and what is not allocated is burned: on 24 Dec 2026, 14.5M created and 13.6M burned (read on-chain); 5% of the UP created goes to the project"
     },
     {
      "fr": "Audit de Shieldify du 21/07/2026 : trois points de gravité moyenne reconnus par le projet et non corrigés, d'après HoodScan",
@@ -8575,6 +8575,14 @@
     },
     {
      "label": {
+      "fr": "Notre lecture on-chain : part du projet dans les votes",
+      "en": "Our on-chain reading: the project's share of votes"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/votes_up.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
       "fr": "Phemex : lecture on-chain de l'offre d'UP (31/08/2026)",
       "en": "Phemex: on-chain reading of the UP supply (31 Aug 2026)"
      },
@@ -8609,8 +8617,8 @@
    "secteur": "Paris et marchés prédictifs",
    "format": "courte",
    "sources_revenus": {
-    "fr": "Paris sportifs, casino et Speed Markets : frais et part des gains jusqu'au 20/07/2026, puis tout le résultat de la maison (mises moins gains payés)",
-    "en": "Sports betting, casino and Speed Markets: fees and a share of profits until 20 Jul 2026, then the whole house result (stakes minus winnings paid)"
+    "fr": "Résultat de la maison (mises moins gains payés) sur le casino et les Speed Markets ; sur les paris sportifs, frais et part des gains jusqu'au 20/07/2026, puis tout le résultat",
+    "en": "House result (stakes minus winnings paid) on the casino and Speed Markets; on sports betting, fees and a share of profits until 20 Jul 2026, then the whole result"
    },
    "resume": {
     "fr": "Une partie des revenus rachète des OVER sur le marché, à rythme fixe ; les OVER rachetés sont ensuite brûlés par lots sur Ethereum. Le reste des revenus va à la trésorerie.",
@@ -8630,8 +8638,8 @@
      "en": "Burns are made by hand from the treasury account, an ordinary account with one public key (read on-chain), a few weeks after the buybacks"
     },
     {
-     "fr": "Depuis le 21/07/2026, la trésorerie est la seule à prendre l'autre côté des paris : les revenus peuvent être négatifs quand les parieurs gagnent",
-     "en": "Since 21 Jul 2026, the treasury alone takes the other side of bets: revenue can be negative when bettors win"
+     "fr": "Les revenus sont négatifs les jours où les parieurs gagnent plus qu'ils ne perdent ; depuis le 21/07/2026, la trésorerie est la seule à prendre l'autre côté des paris sportifs",
+     "en": "Revenue is negative on days when bettors win more than they lose; since 21 Jul 2026, the treasury alone takes the other side of sports bets"
     }
    ],
    "programme": [
@@ -8736,17 +8744,17 @@
     "en": "Fees on the interest of institutional loans and on yield strategies (Ethereum), plus over-the-counter desk activity"
    },
    "resume": {
-    "fr": "Une part des revenus de chaque mois rachète des SYRUP, gardés par le Syrup Strategic Fund : ils ne sont ni brûlés ni distribués.",
-    "en": "A share of each month's revenue buys back SYRUP, held by the Syrup Strategic Fund: it is neither burned nor distributed."
+    "fr": "Une part des revenus de chaque mois rachète des SYRUP pour le Syrup Strategic Fund, un fonds du projet : ils ne sont ni brûlés ni distribués.",
+    "en": "A share of each month's revenue buys back SYRUP for the Syrup Strategic Fund, a project fund: it is neither burned nor distributed."
    },
    "detention": {
-    "fr": "D'après la page de transparence, Maple détient 122,05 M SYRUP. Lu on-chain au 15/12/2026 : 1 267,9 M SYRUP existent ; trois comptes de Maple en portent 97,3 M.",
-    "en": "According to the transparency page, Maple holds 122.05M SYRUP. Read on-chain at 15 Dec 2026: 1,267.9M SYRUP exist; three Maple accounts hold 97.3M of them."
+    "fr": "D'après la page de transparence, Maple détient 122,05 M SYRUP. Lu on-chain le 15/12/2026 à 0 h UTC : 1 267,9 M SYRUP existent ; trois comptes de Maple en portent 97,3 M.",
+    "en": "According to the transparency page, Maple holds 122.05M SYRUP. Read on-chain on 15 Dec 2026 at 00:00 UTC: 1,267.9M SYRUP exist; three Maple accounts hold 97.3M of them."
    },
    "alertes": [
     {
-     "fr": "Les SYRUP rachetés arrivent sur un compte ordinaire, qui en envoie aussi : du 30/06 au 15/12/2026, 8,3 M rachetés y sont entrés et 8,2 M SYRUP en sont sortis (lu on-chain)",
-     "en": "The SYRUP bought back arrives in an ordinary account, which also sends some out: from 30 Jun to 15 Dec 2026, 8.3M bought back came in and 8.2M SYRUP went out (read on-chain)"
+     "fr": "Les SYRUP rachetés arrivent sur un compte ordinaire, qui en envoie aussi : du 30/06 au 15/12/2026, il a reçu 8,3 M rachetés et 3,4 M venus d'ailleurs, et envoyé 8,2 M (lu on-chain)",
+     "en": "The SYRUP bought back arrives in an ordinary account, which also sends some out: from 30 Jun to 15 Dec 2026, it received 8.3M bought back and 3.4M from elsewhere, and sent out 8.2M (read on-chain)"
     },
     {
      "fr": "DefiLlama suppose une part fixe des revenus (25 % jusqu'en juin 2026) : son montant, 2,73 M$, dépasse les rachats publiés par Maple, 1,25 M$",
@@ -8759,8 +8767,8 @@
    ],
    "programme": [
     {
-     "fr": "Juillet 2025 (MIP-019) : 25 % des revenus vont au Syrup Strategic Fund ; aucun rachat publié pour les mois de décembre 2025 à mai 2026",
-     "en": "July 2025 (MIP-019): 25% of revenue goes to the Syrup Strategic Fund; no buyback published for the months of December 2025 to May 2026"
+     "fr": "Juillet 2025 (MIP-019) : 25 % des revenus prévus pour le Syrup Strategic Fund ; aucun rachat publié pour les mois de décembre 2025 à mai 2026",
+     "en": "July 2025 (MIP-019): 25% of revenue planned for the Syrup Strategic Fund; no buyback published for the months of December 2025 to May 2026"
     },
     {
      "fr": "Juillet 2026 (MIP-021) : 10 % des revenus du mois sous 1,5 M$, 20 % de 1,5 à 2 M$, 30 % au-delà",
@@ -8870,21 +8878,25 @@
     "en": "Subscriptions are paid by burning TREE; when the payment is made in another token, it buys TREE that is burned in the same operation."
    },
    "detention": {
-    "fr": "Lu on-chain au 15/12/2026 : 200 M TREE ont été créés ; 87,9 M sont à l'adresse de burn sur Ethereum, 20,0 M dans la trésorerie (multisig 4 sur 6) et 5,4 M dans un compte nommé « assistance fund » par l'équipe.",
-    "en": "Read on-chain at 15 Dec 2026: 200M TREE were created; 87.9M are at the burn address on Ethereum, 20.0M in the treasury (4-of-6 multisig) and 5.4M in an account named “assistance fund” by the team."
+    "fr": "Lu on-chain au 15/12/2026 : 200 M TREE ont été créés ; 87,9 M sont à l'adresse de burn sur Ethereum (dont 3,5 M arrivés sur la période), 20,0 M dans la trésorerie (multisig 4 sur 6) et 5,4 M dans un compte nommé « assistance fund » par l'équipe.",
+    "en": "Read on-chain at 15 Dec 2026: 200M TREE were created; 87.9M are at the burn address on Ethereum (3.5M of which arrived over the period), 20.0M in the treasury (4-of-6 multisig) and 5.4M in an account named “assistance fund” by the team."
    },
    "alertes": [
     {
-     "fr": "Les revenus comptés sont les TREE brûlés : si Tree News a d'autres recettes, elles ne sont publiées nulle part et ne sont pas comptées",
-     "en": "The revenue counted is the TREE burned: if Tree News has other income, it is not published anywhere and is not counted"
+     "fr": "À part des abonnements, le compte « assistance fund » a dépensé 193 200 USDT du 16/12/2025 au 02/01/2026 pour acheter 0,64 M TREE, gardés et non brûlés (lu on-chain) ; ce compte n'a qu'un seul signataire",
+     "en": "Separately from subscriptions, the “assistance fund” account spent 193,200 USDT from 16 Dec 2025 to 2 Jan 2026 to buy 0.64M TREE, held and not burned (read on-chain); this account has a single signer"
     },
     {
-     "fr": "Le document de lancement (2023) prévoyait d'envoyer les abonnements à la trésorerie, sans burn ; ils sont brûlés depuis 2024",
-     "en": "The launch paper (2023) planned to send subscriptions to the treasury, with no burn; they have been burned since 2024"
+     "fr": "Les revenus comptés sont les TREE brûlés, seule recette connue de DefiLlama : nous n'avons trouvé aucune publication sur d'éventuelles autres recettes",
+     "en": "The revenue counted is the TREE burned, the only income known to DefiLlama: we have found no publication about any other income"
     },
     {
-     "fr": "DefiLlama a revu le 26/12/2026 ses chiffres sur Solana, sur proposition du fondateur de Tree News",
-     "en": "On 26 Dec 2026 DefiLlama revised its Solana figures, on a proposal from the founder of Tree News"
+     "fr": "Le document de lancement (2023) prévoyait d'envoyer les abonnements à la trésorerie, sans burn ; DefiLlama compte des burns depuis novembre 2024",
+     "en": "The launch paper (2023) planned to send subscriptions to the treasury, with no burn; DefiLlama counts burns since November 2024"
+    },
+    {
+     "fr": "DefiLlama a corrigé son calcul sur Solana le 25/12/2026, sur proposition du fondateur de Tree News, puis recalculé l'historique",
+     "en": "DefiLlama corrected its Solana calculation on 25 Dec 2026, on a proposal from the founder of Tree News, then recomputed the history"
     }
    ],
    "programme": [
@@ -8907,6 +8919,13 @@
     },
     {
      "label": {
+      "fr": "Compte assistance.fund.toa.eth (Ethereum)",
+      "en": "Account assistance.fund.toa.eth (Ethereum)"
+     },
+     "valeur": "0x63326D61913D6Dac5207cb720334Ebae7c56a85A"
+    },
+    {
+     "label": {
       "fr": "Trésorerie treesury.eth (Ethereum)",
       "en": "Treasury treesury.eth (Ethereum)"
      },
@@ -8924,8 +8943,8 @@
     },
     {
      "label": {
-      "fr": "Fondateur de Tree News sur X : tous les abonnements brûlent des tokens",
-      "en": "Tree News founder on X: all subscriptions burn tokens"
+      "fr": "Compte X du fondateur (message du 25/08/2025 : tous les abonnements brûlent des tokens)",
+      "en": "Founder's X account (post of 25 Aug 2025: all subscriptions burn tokens)"
      },
      "url": "https://x.com/Tree_of_Alpha",
      "type": "officiel"

@@ -7836,8 +7836,8 @@
         "date_fin": "2026-12-15",
         "fin": 399575565.5377469,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 258,0 M → 399,6 M AVNT. Son chiffre actuel est exactement 1 milliard moins le solde du contrat de déblocage (lu on-chain le 29/12/2026) ; il compte encore comme en circulation les 11 M d'AVNT brûlés. La hausse du 29/10/2026 n'est pas expliquée : la note dépend de la façon de la compter.",
-          "en": "Circulating supply from CoinGecko: 258.0M → 399.6M AVNT. Its current figure is exactly 1 billion minus the balance of the vesting contract (read on-chain on 29 Dec 2026); it still counts the 11M burned AVNT as circulating. The rise of 29 Oct 2026 is not explained: the score depends on how it is counted."
+          "fr": "Circulation tirée de CoinGecko : 258,0 M → 399,6 M AVNT. Son chiffre actuel est exactement 1 milliard moins le solde du contrat de déblocage (lu on-chain le 29/12/2026) ; il compte encore comme en circulation les 11 M d'AVNT brûlés. La hausse du 29/10/2026 n'est pas expliquée : la note dépend de la façon de la compter. Si elle vient d'un portefeuille que CoinGecko excluait déjà au début de la période, elle serait même d'environ 15,6.",
+          "en": "Circulating supply from CoinGecko: 258.0M → 399.6M AVNT. Its current figure is exactly 1 billion minus the balance of the vesting contract (read on-chain on 29 Dec 2026); it still counts the 11M burned AVNT as circulating. The rise of 29 Oct 2026 is not explained: the score depends on how it is counted. If it comes from a wallet CoinGecko already excluded at the start of the period, it would even be about 15.6."
         },
         "sauts": [
           {
@@ -7995,8 +7995,8 @@
         "jours": 156
       },
       "mecanisme": {
-        "fr": "up (DEX sur Robinhood Chain, lancé le 10/07/2026) verse en entier les frais des pools stakés aux détenteurs qui bloquent leurs UP en veUP et votent, dans les tokens de chaque pool. Il n'y a ni rachat ni burn financé par les frais. Les frais des positions non stakées reviennent à leurs fournisseurs de liquidité et ne sont pas des revenus du protocole : revenus et montants reversés sont donc égaux. Compté : le Holders Revenue de DefiLlama. Une partie revient au projet, dont les deux fonds en veUP peuvent peser jusqu'à la moitié des votes d'après la documentation ; ce qu'il reçoit n'est pas déduit.",
-        "en": "up (DEX on Robinhood Chain, launched on 10 Jul 2026) pays all fees from staked pools to holders who lock their UP as veUP and vote, in the tokens of each pool. There is no buyback or burn funded by fees. Fees from unstaked positions go to their liquidity providers and are not protocol revenue: revenue and amounts returned are therefore equal. Counted: DefiLlama's Holders Revenue. Part of it goes back to the project, whose two veUP funds can account for up to half of the votes according to the documentation; what it receives is not deducted."
+        "fr": "up (DEX sur Robinhood Chain, lancé le 10/07/2026) verse en entier les frais des pools stakés aux détenteurs qui bloquent leurs UP en veUP et votent, dans les tokens de chaque pool. Il n'y a ni rachat ni burn financé par les frais. Les frais des positions non stakées reviennent à leurs fournisseurs de liquidité et ne sont pas des revenus du protocole : revenus et montants reversés sont donc égaux. Compté : le Holders Revenue de DefiLlama. Le projet vote avec ses propres veUP et reçoit donc une partie de ces frais : environ 49 %, d'après sa part des votes de chaque semaine (lue on-chain). Comme pour les autres projets, ce qu'il reçoit n'est pas déduit ; sans cette part, la note serait d'environ 37.",
+        "en": "up (DEX on Robinhood Chain, launched on 10 Jul 2026) pays all fees from staked pools to holders who lock their UP as veUP and vote, in the tokens of each pool. There is no buyback or burn funded by fees. Fees from unstaked positions go to their liquidity providers and are not protocol revenue: revenue and amounts returned are therefore equal. Counted: DefiLlama's Holders Revenue. The project votes with its own veUP and therefore receives part of these fees: about 49%, based on its share of the votes each week (read on-chain). As for other projects, what it receives is not deducted; without this share, the score would be about 37."
       },
       "garde": null,
       "circulation": {
@@ -8007,8 +8007,8 @@
         "date_fin": "2026-12-15",
         "fin": 27142177.628683846,
         "note": {
-          "fr": "Règle actuelle de CoinGecko, lue on-chain aux deux dates : UP créés moins ceux bloqués en veUP, sur le multisig du projet, dans le contrat des émissions et brûlés. Elle redonne son chiffre à 0,001 % près aux cinq jours contrôlés depuis le 03/08/2026 ; avant, CoinGecko affichait les 500 M UP créés. L'offre passe de 20,0 M le 13/07/2026 à un minimum de 14 à 15 M début août, puis à 27,1 M. Les UP bloqués par les votants, 452 M, ne sont pas comptés en circulation.",
-          "en": "CoinGecko's current rule, read on-chain on both dates: UP created minus UP locked as veUP, in the project multisig, in the emissions contract and burned. It matches its figure within 0.001% on the five days checked since 3 Aug 2026; before that, CoinGecko displayed the 500M UP created. Supply goes from 20.0M on 13 Jul 2026 to a low of 14 to 15M in early August, then to 27.1M. The UP locked by voters, 452M, is not counted as circulating."
+          "fr": "Règle actuelle de CoinGecko, lue on-chain aux deux dates : UP créés moins ceux bloqués en veUP, sur le multisig du projet, dans le contrat qui distribue les émissions et brûlés. Elle redonne son chiffre à 0,001 % près aux cinq jours contrôlés depuis le 03/08/2026 ; avant, CoinGecko affichait les 500 M UP créés. L'offre passe de 20,0 M le 13/07/2026 à un minimum de 14 à 15 M début août, puis à 27,1 M. En partant du 03/08/2026, premier chiffre utilisable de CoinGecko, la note serait de 57,7. Les 452 M UP bloqués en veUP ne sont pas comptés en circulation.",
+          "en": "CoinGecko's current rule, read on-chain on both dates: UP created minus UP locked as veUP, in the project multisig, in the contract that distributes emissions and burned. It matches its figure within 0.001% on the five days checked since 3 Aug 2026; before that, CoinGecko displayed the 500M UP created. Supply goes from 20.0M on 13 Jul 2026 to a low of 14 to 15M in early August, then to 27.1M. Starting from 3 Aug 2026, CoinGecko's first usable figure, the score would be 57.7. The 452M UP locked as veUP is not counted as circulating."
         },
         "sauts": [],
         "regle_transition": null
@@ -8041,6 +8041,13 @@
             "en": "up: token allocation and veUP"
           },
           "url": "https://up33.xyz/docs/tokenomics"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : part du projet dans les votes",
+            "en": "Our on-chain reading: the project's share of votes"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/votes_up.json"
         },
         {
           "label": {
@@ -8088,8 +8095,8 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Overtime (paris sportifs) rachète des OVER sur le marché avec une partie de ses revenus, à rythme fixe, puis les brûle par lots sur Ethereum. Compté : le Holders Revenue de DefiLlama, soit les USDC dépensés par le contrat de rachat, environ 4,6 M OVER au prix de chaque jour. Contrôle on-chain : 8,68 M OVER ont été brûlés sur la période, donc plus que les rachats. Les 4 M restants viennent de la trésorerie ; le site annonce qu'une part des mises en OVER est brûlée, mais rien ne permet de séparer ces OVER du stock de la trésorerie : non comptés. Avec tous les burns, au prix du jour du burn, la note serait de 55,7.",
-        "en": "Overtime (sports betting) buys back OVER on the market with part of its revenue, at a fixed pace, then burns it in batches on Ethereum. Counted: DefiLlama's Holders Revenue, i.e. the USDC spent by the buyback contract, about 4.6M OVER at each day's price. On-chain check: 8.68M OVER were burned over the period, so more than the buybacks. The other 4M come from the treasury; the website says a share of bets made in OVER is burned, but nothing makes it possible to separate this OVER from the treasury's stock: not counted. With all burns, at the price on the day of the burn, the score would be 55.7."
+        "fr": "Overtime (paris sportifs) rachète des OVER sur le marché avec une partie de ses revenus, à rythme fixe, puis les brûle par lots sur Ethereum. Compté : le Holders Revenue de DefiLlama, soit les USDC dépensés par le contrat de rachat, environ 4,6 M OVER au prix de chaque jour. Contrôle on-chain : 8,68 M OVER ont été brûlés sur la période, donc plus que les rachats. Les 4 M restants viennent de la trésorerie ; le site annonce qu'une part des mises en OVER est brûlée, mais nous n'avons pas pu séparer ces OVER du stock de la trésorerie : non comptés. Avec tous les burns, au prix du jour du burn, la note serait de 55,7.",
+        "en": "Overtime (sports betting) buys back OVER on the market with part of its revenue, at a fixed pace, then burns it in batches on Ethereum. Counted: DefiLlama's Holders Revenue, i.e. the USDC spent by the buyback contract, about 4.6M OVER at each day's price. On-chain check: 8.68M OVER were burned over the period, so more than the buybacks. The other 4M come from the treasury; the website says a share of bets made in OVER is burned, but we could not separate this OVER from the treasury's stock: not counted. With all burns, at the price on the day of the burn, the score would be 55.7."
       },
       "garde": null,
       "circulation": {
@@ -8170,15 +8177,15 @@
       "exclu_usd": 1252349.0,
       "garde_usd": 1252349.0,
       "raison_exclusion": {
-        "fr": "SYRUP rachetés puis gardés par le Syrup Strategic Fund : ni brûlés ni distribués.",
-        "en": "SYRUP bought back then held by the Syrup Strategic Fund: neither burned nor distributed."
+        "fr": "SYRUP rachetés pour le Syrup Strategic Fund : ni brûlés ni distribués.",
+        "en": "SYRUP bought back for the Syrup Strategic Fund: neither burned nor distributed."
       },
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Maple (prêts aux institutions) consacre une part de ses revenus à racheter des SYRUP : 25 % versés au Syrup Strategic Fund jusqu'en juin 2026, puis 10, 20 ou 30 % selon les revenus du mois. Les SYRUP rachetés restent dans ce fonds, qui peut s'en servir pour ses autres missions : ni brûlés ni distribués, donc non comptés et affichés à part. Montant affiché : les rachats publiés par Maple, dont nous avons retrouvé on-chain les 8,3 M SYRUP. DefiLlama compte 2,73 M$ parce qu'il suppose une part fixe des revenus, alors qu'aucun rachat n'est publié pour les mois de décembre 2025 à mai 2026.",
-        "en": "Maple (loans to institutions) uses a share of its revenue to buy back SYRUP: 25% paid to the Syrup Strategic Fund until June 2026, then 10, 20 or 30% depending on the month's revenue. The SYRUP bought back stays in this fund, which can use it for its other purposes: neither burned nor distributed, so not counted and shown separately. Amount shown: the buybacks published by Maple, whose 8.3M SYRUP we found on-chain. DefiLlama counts $2.73M because it assumes a fixed share of revenue, while no buyback is published for the months of December 2025 to May 2026."
+        "fr": "Maple (prêts aux institutions) consacre une part de ses revenus à racheter des SYRUP : 25 % prévus pour le Syrup Strategic Fund jusqu'en juin 2026, puis 10, 20 ou 30 % selon les revenus du mois. Les SYRUP rachetés vont à ce fonds, qui peut s'en servir pour ses autres missions : ni brûlés ni distribués, donc non comptés et affichés à part. Le compte qui les reçoit en a envoyé presque autant ailleurs. Montant affiché : les rachats publiés par Maple, dont nous avons retrouvé on-chain les 8,3 M SYRUP. DefiLlama compte 2,73 M$ parce qu'il suppose une part fixe des revenus, alors qu'aucun rachat n'est publié pour les mois de décembre 2025 à mai 2026.",
+        "en": "Maple (loans to institutions) uses a share of its revenue to buy back SYRUP: 25% planned for the Syrup Strategic Fund until June 2026, then 10, 20 or 30% depending on the month's revenue. The SYRUP bought back goes to this fund, which can use it for its other purposes: neither burned nor distributed, so not counted and shown separately. The account that receives it has sent almost as much elsewhere. Amount shown: the buybacks published by Maple, whose 8.3M SYRUP we found on-chain. DefiLlama counts $2.73M because it assumes a fixed share of revenue, while no buyback is published for the months of December 2025 to May 2026."
       },
       "garde": [
         {
@@ -8186,8 +8193,8 @@
           "chaine": "Ethereum",
           "lien": "https://etherscan.io/address/0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca",
           "contrat": {
-            "fr": "Compte ordinaire (lu on-chain), ni multisig ni contrat, qui reçoit les SYRUP rachetés. Il en détenait 6,3 M le 15/12/2026.",
-            "en": "Ordinary account (read on-chain), neither a multisig nor a contract, which receives the SYRUP bought back. It held 6.3M on 15 Dec 2026."
+            "fr": "Compte ordinaire (lu on-chain), ni multisig ni contrat, qui reçoit les SYRUP rachetés. Il en détenait 4,5 M le 15/12/2026 au soir.",
+            "en": "Ordinary account (read on-chain), neither a multisig nor a contract, which receives the SYRUP bought back. It held 4.5M at the end of 15 Dec 2026."
           },
           "qui_peut_retirer": {
             "fr": "Le détenteur de sa clé, non publié. Du 30/06 au 15/12/2026, 8,2 M SYRUP en sont sortis (lu on-chain), dont 4,6 M vers FalconX au troisième trimestre d'après Alea Research.",
@@ -8430,10 +8437,40 @@
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Tree News (actualités et terminal de trading) fait payer ses abonnements en TREE brûlés ; un paiement dans un autre token achète des TREE qui sont brûlés dans la même opération. Le fondateur déclare que tous les abonnements sont brûlés. Contrôle on-chain : sur 12 jours tirés au hasard, 25 des 27 burns lus sur Ethereum valent de 440 à 510 $ ou de 2 060 à 2 540 $ au prix du début du jour, donc proches des deux prix d'abonnement (500 et 2 500 $). Compté : le Holders Revenue de DefiLlama. Il est égal aux revenus parce que DefiLlama ne connaît que ces burns ; aucune autre recette n'est publiée.",
-        "en": "Tree News (news and trading terminal) has its subscriptions paid in burned TREE; a payment in another token buys TREE that is burned in the same operation. The founder states that all subscriptions are burned. On-chain check: over 12 randomly drawn days, 25 of the 27 burns read on Ethereum are worth $440 to $510 or $2,060 to $2,540 at the price at the start of the day, so close to the two subscription prices ($500 and $2,500). Counted: DefiLlama's Holders Revenue. It equals revenue because DefiLlama only knows of these burns; no other income is published."
+        "fr": "Tree News (actualités et terminal de trading) fait payer ses abonnements en TREE brûlés ; un paiement dans un autre token achète des TREE qui sont brûlés dans la même opération. Le fondateur déclare que tous les abonnements sont brûlés. Contrôle on-chain : sur 12 jours tirés au hasard, 25 des 27 burns lus sur Ethereum valent de 440 à 510 $ ou de 2 060 à 2 540 $ au prix du début du jour, donc proches des deux prix d'abonnement (500 et 2 500 $). Compté : le Holders Revenue de DefiLlama. Il est égal aux revenus parce que DefiLlama ne connaît que ces burns ; nous n'avons trouvé aucune publication sur d'autres recettes. À part, 0,64 M TREE achetés pour 193 200 USDT par le compte « assistance fund » sont gardés, pas brûlés : non comptés.",
+        "en": "Tree News (news and trading terminal) has its subscriptions paid in burned TREE; a payment in another token buys TREE that is burned in the same operation. The founder states that all subscriptions are burned. On-chain check: over 12 randomly drawn days, 25 of the 27 burns read on Ethereum are worth $440 to $510 or $2,060 to $2,540 at the price at the start of the day, so close to the two subscription prices ($500 and $2,500). Counted: DefiLlama's Holders Revenue. It equals revenue because DefiLlama only knows of these burns; we have found no publication about other income. Separately, 0.64M TREE bought for 193,200 USDT by the “assistance fund” account is held, not burned: not counted."
       },
-      "garde": null,
+      "garde": [
+        {
+          "adresse": "0x63326D61913D6Dac5207cb720334Ebae7c56a85A",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x63326D61913D6Dac5207cb720334Ebae7c56a85A",
+          "contrat": {
+            "fr": "Safe nommé assistance.fund.toa.eth. Il détenait 5,4 M TREE le 15/12/2026, dont 0,64 M achetés sur la période.",
+            "en": "Safe named assistance.fund.toa.eth. It held 5.4M TREE on 15 Dec 2026, of which 0.64M bought over the period."
+          },
+          "qui_peut_retirer": {
+            "fr": "Un seul signataire, le compte toa.eth du fondateur (lu on-chain). L'origine des fonds n'est pas publiée à notre connaissance.",
+            "en": "A single signer, the founder's toa.eth account (read on-chain). To our knowledge, the origin of the funds is not published."
+          },
+          "delai": {
+            "fr": "Aucun lu dans le contrat.",
+            "en": "None read from the contract."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-29",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : mouvements de TREE de ce compte",
+                "en": "Etherscan: TREE movements of this account"
+              },
+              "url": "https://etherscan.io/token/0xba25b2281214300e4e649fead9a6d6acd25f1c0a?a=0x63326D61913D6Dac5207cb720334Ebae7c56a85A"
+            }
+          ]
+        }
+      ],
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-15",
@@ -8472,8 +8509,8 @@
         },
         {
           "label": {
-            "fr": "Fondateur de Tree News sur X : tous les abonnements brûlent des tokens",
-            "en": "Tree News founder on X: all subscriptions burn tokens"
+            "fr": "Compte X du fondateur (message du 25/08/2025 : tous les abonnements brûlent des tokens)",
+            "en": "Founder's X account (post of 25 Aug 2025: all subscriptions burn tokens)"
           },
           "url": "https://x.com/Tree_of_Alpha"
         },

@@ -1,0 +1,195 @@
+{
+  "a_propos": "Part des votes d'up exprimée par le multisig du projet. Méthode : en-tête de recherche/votes_up.py.",
+  "calcule_le": "2026-12-29T13:58:53+00:00",
+  "rpc": "https://robinhood.drpc.org",
+  "contrat_veUP": "0x5d321de36f0bf98d92b291280514f3878582b7b6",
+  "contrat_Voter": "0x7f749fdd351c1ceed82d76d7699cb631eb8332a7",
+  "multisig_du_projet": "0x0eea30aba3f07abfa20e4b544f55e0f917d9dfd8",
+  "part_ponderee_par_les_frais": 0.49328493229942033,
+  "semaines": [
+    {
+      "fin": "2026-07-16",
+      "bloc": 10808623,
+      "votes_projet": 100000000.0,
+      "votes_total": 100178095.5563095,
+      "part_projet": 0.9982222106008254,
+      "frais_usd": 681.9100000000001
+    },
+    {
+      "fin": "2026-07-23",
+      "bloc": 16839558,
+      "votes_projet": 2500000.0,
+      "votes_total": 3935795.5669681565,
+      "part_projet": 0.6351955932319456,
+      "frais_usd": 43898.67
+    },
+    {
+      "fin": "2026-07-30",
+      "bloc": 22867772,
+      "votes_projet": 5000000.0,
+      "votes_total": 8943580.806072442,
+      "part_projet": 0.5590601917081287,
+      "frais_usd": 37547.74
+    },
+    {
+      "fin": "2026-08-06",
+      "bloc": 28900513,
+      "votes_projet": 15000000.0,
+      "votes_total": 24438120.13881072,
+      "part_projet": 0.6137951657000886,
+      "frais_usd": 33173.32
+    },
+    {
+      "fin": "2026-08-13",
+      "bloc": 34942811,
+      "votes_projet": 14000000.0,
+      "votes_total": 28054741.1509771,
+      "part_projet": 0.49902438681072636,
+      "frais_usd": 181477.25999999998
+    },
+    {
+      "fin": "2026-08-20",
+      "bloc": 40972817,
+      "votes_projet": 14000000.0,
+      "votes_total": 28718431.65868373,
+      "part_projet": 0.4874918020032878,
+      "frais_usd": 180070
+    },
+    {
+      "fin": "2026-08-27",
+      "bloc": 46997672,
+      "votes_projet": 15000000.0,
+      "votes_total": 31721794.949170236,
+      "part_projet": 0.47286101004168946,
+      "frais_usd": 170202
+    },
+    {
+      "fin": "2026-09-03",
+      "bloc": 52978909,
+      "votes_projet": 17000000.0,
+      "votes_total": 35019404.33856288,
+      "part_projet": 0.4854451502271795,
+      "frais_usd": 568378
+    },
+    {
+      "fin": "2026-09-10",
+      "bloc": 58958176,
+      "votes_projet": 17000000.0,
+      "votes_total": 36022478.55219997,
+      "part_projet": 0.471927548665631,
+      "frais_usd": 440984
+    },
+    {
+      "fin": "2026-09-17",
+      "bloc": 64920663,
+      "votes_projet": 18000000.0,
+      "votes_total": 37828818.24554192,
+      "part_projet": 0.47582771111601607,
+      "frais_usd": 264421
+    },
+    {
+      "fin": "2026-09-24",
+      "bloc": 70925509,
+      "votes_projet": 18000000.0,
+      "votes_total": 38924889.1046123,
+      "part_projet": 0.46242906310212556,
+      "frais_usd": 316842
+    },
+    {
+      "fin": "2026-10-01",
+      "bloc": 76928631,
+      "votes_projet": 21000000.0,
+      "votes_total": 41004875.61769119,
+      "part_projet": 0.5121342202276974,
+      "frais_usd": 271492
+    },
+    {
+      "fin": "2026-10-08",
+      "bloc": 82878124,
+      "votes_projet": 24500000.0,
+      "votes_total": 47120527.800236955,
+      "part_projet": 0.5199432422290651,
+      "frais_usd": 183602
+    },
+    {
+      "fin": "2026-10-15",
+      "bloc": 88778300,
+      "votes_projet": 24500000.0,
+      "votes_total": 47545329.78509477,
+      "part_projet": 0.5152977192658075,
+      "frais_usd": 126686
+    },
+    {
+      "fin": "2026-10-22",
+      "bloc": 94682495,
+      "votes_projet": 24500000.0,
+      "votes_total": 47829846.10869933,
+      "part_projet": 0.5122324655680613,
+      "frais_usd": 97732
+    },
+    {
+      "fin": "2026-10-29",
+      "bloc": 100473851,
+      "votes_projet": 24500000.0,
+      "votes_total": 47963804.00430544,
+      "part_projet": 0.5108018537854249,
+      "frais_usd": 65602
+    },
+    {
+      "fin": "2026-11-05",
+      "bloc": 106302564,
+      "votes_projet": 24500000.0,
+      "votes_total": 48060594.1048153,
+      "part_projet": 0.5097731406850272,
+      "frais_usd": 53694
+    },
+    {
+      "fin": "2026-11-12",
+      "bloc": 112102864,
+      "votes_projet": 24500000.0,
+      "votes_total": 48168121.98427017,
+      "part_projet": 0.5086351510237569,
+      "frais_usd": 51904
+    },
+    {
+      "fin": "2026-11-19",
+      "bloc": 117797215,
+      "votes_projet": 24500000.0,
+      "votes_total": 48684306.50902815,
+      "part_projet": 0.5032422510826287,
+      "frais_usd": 32491
+    },
+    {
+      "fin": "2026-11-26",
+      "bloc": 123352361,
+      "votes_projet": 24500000.0,
+      "votes_total": 48714066.85423333,
+      "part_projet": 0.5029348108691301,
+      "frais_usd": 30162.2
+    },
+    {
+      "fin": "2026-12-03",
+      "bloc": 128552743,
+      "votes_projet": 24500000.0,
+      "votes_total": 48659091.54638127,
+      "part_projet": 0.5035030293701002,
+      "frais_usd": 26167.08
+    },
+    {
+      "fin": "2026-12-10",
+      "bloc": 134292033,
+      "votes_projet": 24500000.0,
+      "votes_total": 49311209.38119365,
+      "part_projet": 0.49684443572669357,
+      "frais_usd": 22932.559999999998
+    },
+    {
+      "fin": "2026-12-17",
+      "bloc": 139895824,
+      "votes_projet": 25500000.0,
+      "votes_total": 50400492.03228756,
+      "part_projet": 0.5059474416175181,
+      "frais_usd": 20202.5
+    }
+  ]
+}
