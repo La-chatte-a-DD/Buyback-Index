@@ -65,18 +65,26 @@ class TestNotesE21(unittest.TestCase):
         self.assertEqual(autres, [])
 
     def test_lot5_des_fiches_manquantes(self):
-        """29/12/2026 : Veranta (saut non expliqué), up et Tree News (circulation lue on-chain), Overtime, Maple (gardés)."""
+        """29/12/2026 : Veranta (sauts expliqués le même jour, lus on-chain), up et Tree News (circulation lue on-chain), Overtime, Maple (gardés)."""
         notes = n.generer()["notes"]
-        for ident, valeur in {"up": "73.5", "overtime": "30.4", "tree-news": "100.0"}.items():
+        for ident, valeur in {"up": "73.5", "overtime": "30.4", "tree-news": "100.0", "veranta": "14.2"}.items():
             self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
                              ("en_verification", valeur), ident)
-        self.assertEqual((notes["veranta"]["statut"], notes["veranta"]["motif"]), ("hors_notation", "sauts"))
-        self.assertEqual([str(n.affiche(v)) for v in notes["veranta"]["fourchette"]], ["14.2", "15.1"])
+        self.assertTrue(all(s["explique"] for s in notes["veranta"]["circulation"]["sauts"]))
         up = notes["up"]
         self.assertEqual((up["jeunesse"]["lancement"], up["circulation"]["date_debut"]), ("2026-07-10", "2026-07-13"))
         # Maple : montant publié par le projet, pas celui que DefiLlama suppose (2,73 M$)
         self.assertEqual((notes["maple"]["statut"], notes["maple"]["garde_usd"], len(notes["maple"]["garde"])),
                          ("rachats_gardes", 1252349, 2))
+
+    def test_lot6_des_fiches_manquantes(self):
+        """29/12/2026 : Bankr, Resupply ; Orca et Aquarius (jours manquants), Hookit (suivi depuis le 27/12) hors notation."""
+        notes = n.generer()["notes"]
+        for ident, valeur in {"bankr": "2.5", "resupply": "43.7"}.items():
+            self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
+                             ("en_verification", valeur), ident)
+        for ident in ("orca", "hookit", "aquarius"):
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "revenus"), ident)
 
     def test_lot2_des_fiches_manquantes(self):
         """27/12/2026 : Sat Rush (montants incomplets), Convex (part de cvxCRV retirée), Yield Basis, Hydrex, ApeX."""

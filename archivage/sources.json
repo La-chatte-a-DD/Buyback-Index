@@ -446,5 +446,40 @@
     "chaine": "ethereum",
     "contrat": "0xba25b2281214300e4e649fead9a6d6acd25f1c0a",
     "lecteur": "evm"
+  },
+  {
+    "id": "orca",
+    "gecko_id": "orca",
+    "chaine": "solana",
+    "contrat": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+    "lecteur": "solana"
+  },
+  {
+    "id": "hookit",
+    "gecko_id": "hookit",
+    "chaine": "ink",
+    "contrat": "0xcf010ba185fd6ee6027b141e2c32614d673f8258",
+    "lecteur": "aucun"
+  },
+  {
+    "id": "bankr",
+    "gecko_id": "bankercoin-2",
+    "chaine": "base",
+    "contrat": "0x22af33fe49fd1fa80c7149773dde5890d3c76f3b",
+    "lecteur": "evm"
+  },
+  {
+    "id": "aquarius",
+    "gecko_id": "aquarius",
+    "chaine": "stellar",
+    "contrat": "AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+    "lecteur": "aucun"
+  },
+  {
+    "id": "resupply",
+    "gecko_id": "resupply",
+    "chaine": "ethereum",
+    "contrat": "0x419905009e4656fdc02418c7df35b1e61ed5f726",
+    "lecteur": "evm"
   }
 ]

@@ -1,0 +1,942 @@
+{
+ "a_propos": "Relevés on-chain hebdomadaires du lot 6. Méthode et calculs : recherche/lectures_lot6.py.",
+ "lu_le": "2026-12-29",
+ "orca": {
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "coffre": "Ce5j11WAsSzM3nkzrw4Kw6v6ic3nbyqpv5eywjYKeKc5",
+  "xORCA": "xorcaYqbXUNz3474ubUMJAdu2xgPsew3rUCe5ughT3N",
+  "compte_de_rachat": "CRQd5wvbf6FKVmjHC7on8w4pzFPzudij2BKXRcMCu7aK",
+  "releves": [
+   {
+    "heure": "2025-12-16T00:14:50Z",
+    "taux": 1.2663577356007145,
+    "coffre": 5997576.957683,
+    "prix_moyen_jusqu_au_suivant": 1.0891143705828823
+   },
+   {
+    "heure": "2025-12-23T00:51:45Z",
+    "taux": 1.2746053661142336,
+    "coffre": 5817873.005038,
+    "prix_moyen_jusqu_au_suivant": 1.1279471864136406
+   },
+   {
+    "heure": "2025-12-30T02:54:19Z",
+    "taux": 1.2864864754870482,
+    "coffre": 6013208.555875,
+    "prix_moyen_jusqu_au_suivant": 1.11318540524941
+   },
+   {
+    "heure": "2026-01-06T01:42:50Z",
+    "taux": 1.2955034237842316,
+    "coffre": 6199085.157991,
+    "prix_moyen_jusqu_au_suivant": 1.1972381986806708
+   },
+   {
+    "heure": "2026-01-13T00:25:37Z",
+    "taux": 1.3067662119502141,
+    "coffre": 6610694.77104,
+    "prix_moyen_jusqu_au_suivant": 1.1692383907647073
+   },
+   {
+    "heure": "2026-01-20T00:19:32Z",
+    "taux": 1.316107970323966,
+    "coffre": 6759889.791154,
+    "prix_moyen_jusqu_au_suivant": 1.0652352066759683
+   },
+   {
+    "heure": "2026-01-27T02:13:36Z",
+    "taux": 1.3279910413043485,
+    "coffre": 6887458.178248,
+    "prix_moyen_jusqu_au_suivant": 1.0021798996576898
+   },
+   {
+    "heure": "2026-02-03T00:39:10Z",
+    "taux": 1.3439532857965297,
+    "coffre": 7101441.513529,
+    "prix_moyen_jusqu_au_suivant": 0.826695900574168
+   },
+   {
+    "heure": "2026-02-10T01:27:21Z",
+    "taux": 1.3654678502757553,
+    "coffre": 7690138.007159,
+    "prix_moyen_jusqu_au_suivant": 0.7771382969295207
+   },
+   {
+    "heure": "2026-02-17T00:47:20Z",
+    "taux": 1.3759210911650555,
+    "coffre": 7891758.178233,
+    "prix_moyen_jusqu_au_suivant": 1.1308855244123655
+   },
+   {
+    "heure": "2026-02-24T00:00:14Z",
+    "taux": 1.3832537736317423,
+    "coffre": 7916995.346258,
+    "prix_moyen_jusqu_au_suivant": 0.9149781450913411
+   },
+   {
+    "heure": "2026-03-03T00:00:00Z",
+    "taux": 1.4091938592186026,
+    "coffre": 7591321.267548,
+    "prix_moyen_jusqu_au_suivant": 0.9163565502457104
+   },
+   {
+    "heure": "2026-03-10T00:25:37Z",
+    "taux": 1.4196448761958476,
+    "coffre": 7873367.790408,
+    "prix_moyen_jusqu_au_suivant": 0.9377800147780533
+   },
+   {
+    "heure": "2026-03-17T00:12:14Z",
+    "taux": 1.4292063378653426,
+    "coffre": 7701869.121314,
+    "prix_moyen_jusqu_au_suivant": 0.9484197056837911
+   },
+   {
+    "heure": "2026-03-24T01:42:30Z",
+    "taux": 1.4377493133250387,
+    "coffre": 8681460.634125,
+    "prix_moyen_jusqu_au_suivant": 0.8927861998230895
+   },
+   {
+    "heure": "2026-03-31T00:22:13Z",
+    "taux": 1.4441648068853516,
+    "coffre": 8855641.406237,
+    "prix_moyen_jusqu_au_suivant": 0.8500419077359135
+   },
+   {
+    "heure": "2026-04-07T00:07:22Z",
+    "taux": 1.4529787173874902,
+    "coffre": 8880791.195083,
+    "prix_moyen_jusqu_au_suivant": 0.8876081742083477
+   },
+   {
+    "heure": "2026-04-14T04:47:30Z",
+    "taux": 1.4598529716549373,
+    "coffre": 9006778.892163,
+    "prix_moyen_jusqu_au_suivant": 0.9645390184247707
+   },
+   {
+    "heure": "2026-04-28T00:42:54Z",
+    "taux": 1.4729663782099638,
+    "coffre": 9236668.562973,
+    "prix_moyen_jusqu_au_suivant": 1.8703500857010706
+   },
+   {
+    "heure": "2026-05-05T00:33:58Z",
+    "taux": 1.4770972380497294,
+    "coffre": 7761175.659567,
+    "prix_moyen_jusqu_au_suivant": 1.6567216456664582
+   },
+   {
+    "heure": "2026-05-12T02:16:34Z",
+    "taux": 1.4839668007424531,
+    "coffre": 6320385.495477,
+    "prix_moyen_jusqu_au_suivant": 1.5104508273518655
+   },
+   {
+    "heure": "2026-05-19T02:20:09Z",
+    "taux": 1.4903063509589718,
+    "coffre": 6329608.596605,
+    "prix_moyen_jusqu_au_suivant": 1.4239221225569099
+   },
+   {
+    "heure": "2026-05-26T02:37:16Z",
+    "taux": 1.4957711921968035,
+    "coffre": 6320813.49322,
+    "prix_moyen_jusqu_au_suivant": 1.3007293263692343
+   },
+   {
+    "heure": "2026-06-02T00:06:10Z",
+    "taux": 1.5016880766541894,
+    "coffre": 6366955.510467,
+    "prix_moyen_jusqu_au_suivant": 1.1079337223683434
+   },
+   {
+    "heure": "2026-06-09T01:12:25Z",
+    "taux": 1.5141224661521016,
+    "coffre": 7514998.47678,
+    "prix_moyen_jusqu_au_suivant": 1.0821168310740592
+   },
+   {
+    "heure": "2026-06-16T00:49:38Z",
+    "taux": 1.5214734695834322,
+    "coffre": 7789177.85559,
+    "prix_moyen_jusqu_au_suivant": 1.1989410540063756
+   },
+   {
+    "heure": "2026-06-23T00:24:49Z",
+    "taux": 1.5282432022534862,
+    "coffre": 7645717.742026,
+    "prix_moyen_jusqu_au_suivant": 1.1588502237875165
+   },
+   {
+    "heure": "2026-06-30T00:15:36Z",
+    "taux": 1.5372752016831204,
+    "coffre": 7768709.420916,
+    "prix_moyen_jusqu_au_suivant": 1.2219000673743514
+   },
+   {
+    "heure": "2026-07-07T09:00:02Z",
+    "taux": 1.5449192765956394,
+    "coffre": 7730172.388036,
+    "prix_moyen_jusqu_au_suivant": 1.2059570458912585
+   },
+   {
+    "heure": "2026-07-14T03:29:10Z",
+    "taux": 1.5501462627355795,
+    "coffre": 7839192.234695,
+    "prix_moyen_jusqu_au_suivant": 1.1813865789616858
+   },
+   {
+    "heure": "2026-07-21T01:20:22Z",
+    "taux": 1.5548575959164976,
+    "coffre": 7586040.079728,
+    "prix_moyen_jusqu_au_suivant": 1.187846230212379
+   },
+   {
+    "heure": "2026-07-28T02:28:48Z",
+    "taux": 1.5587326034854778,
+    "coffre": 7593521.483146,
+    "prix_moyen_jusqu_au_suivant": 1.133116555034517
+   },
+   {
+    "heure": "2026-08-04T00:12:08Z",
+    "taux": 1.5631274470515713,
+    "coffre": 7628735.863366,
+    "prix_moyen_jusqu_au_suivant": 1.0773456938847519
+   },
+   {
+    "heure": "2026-08-11T00:05:03Z",
+    "taux": 1.5678662333375115,
+    "coffre": 7656134.424081,
+    "prix_moyen_jusqu_au_suivant": 1.03596091615105
+   },
+   {
+    "heure": "2026-08-18T01:31:03Z",
+    "taux": 1.5727756186455024,
+    "coffre": 7731587.30716,
+    "prix_moyen_jusqu_au_suivant": 1.166742843780824
+   },
+   {
+    "heure": "2026-08-25T02:37:52Z",
+    "taux": 1.5875213903263623,
+    "coffre": 7952285.261193,
+    "prix_moyen_jusqu_au_suivant": 1.282571166897553
+   },
+   {
+    "heure": "2026-09-01T00:53:54Z",
+    "taux": 1.5985864146700044,
+    "coffre": 8054235.567944,
+    "prix_moyen_jusqu_au_suivant": 1.2806909489815987
+   },
+   {
+    "heure": "2026-09-08T00:47:49Z",
+    "taux": 1.613082364699424,
+    "coffre": 8319304.412777,
+    "prix_moyen_jusqu_au_suivant": 1.434067536461805
+   },
+   {
+    "heure": "2026-09-15T02:11:21Z",
+    "taux": 1.6377806134988293,
+    "coffre": 8610708.96553,
+    "prix_moyen_jusqu_au_suivant": 1.3910949670663126
+   },
+   {
+    "heure": "2026-09-22T02:54:32Z",
+    "taux": 1.6540835226764878,
+    "coffre": 8756124.764748,
+    "prix_moyen_jusqu_au_suivant": 1.6116788976401464
+   },
+   {
+    "heure": "2026-09-29T01:34:12Z",
+    "taux": 1.6678582308274355,
+    "coffre": 9331903.735046,
+    "prix_moyen_jusqu_au_suivant": 1.7466694724375003
+   },
+   {
+    "heure": "2026-10-06T00:21:54Z",
+    "taux": 1.6799280589214354,
+    "coffre": 11287275.466833,
+    "prix_moyen_jusqu_au_suivant": 2.5465013195489954
+   },
+   {
+    "heure": "2026-10-13T00:45:21Z",
+    "taux": 1.6869015735922388,
+    "coffre": 10600644.906231,
+    "prix_moyen_jusqu_au_suivant": 1.9343818534511676
+   },
+   {
+    "heure": "2026-10-20T00:43:46Z",
+    "taux": 1.6941934333919855,
+    "coffre": 9704837.621574,
+    "prix_moyen_jusqu_au_suivant": 1.7938997215261818
+   },
+   {
+    "heure": "2026-10-27T00:21:23Z",
+    "taux": 1.701101875367894,
+    "coffre": 10827439.393645,
+    "prix_moyen_jusqu_au_suivant": 1.6859848490236535
+   },
+   {
+    "heure": "2026-10-30T01:26:39Z",
+    "taux": 1.704580781553006,
+    "coffre": 10933337.930432,
+    "prix_moyen_jusqu_au_suivant": 1.5382730709714685
+   },
+   {
+    "heure": "2026-11-03T00:35:47Z",
+    "taux": 1.7058251430128333,
+    "coffre": 11014628.001432,
+    "prix_moyen_jusqu_au_suivant": 1.3793618882905474
+   },
+   {
+    "heure": "2026-11-10T00:13:05Z",
+    "taux": 1.70792327332222,
+    "coffre": 10845604.615103,
+    "prix_moyen_jusqu_au_suivant": 1.2458486118360592
+   },
+   {
+    "heure": "2026-11-17T08:14:12Z",
+    "taux": 1.710207154442472,
+    "coffre": 10632015.034639,
+    "prix_moyen_jusqu_au_suivant": 1.1558837214322204
+   },
+   {
+    "heure": "2026-11-24T00:28:38Z",
+    "taux": 1.7121805822184946,
+    "coffre": 10878604.571922,
+    "prix_moyen_jusqu_au_suivant": 1.2004369068659853
+   },
+   {
+    "heure": "2026-12-01T04:07:31Z",
+    "taux": 1.713582325304777,
+    "coffre": 10807634.83822,
+    "prix_moyen_jusqu_au_suivant": 1.1599609750490807
+   },
+   {
+    "heure": "2026-12-08T00:09:46Z",
+    "taux": 1.716894001068855,
+    "coffre": 10702649.871833,
+    "prix_moyen_jusqu_au_suivant": 1.0273027792583844
+   },
+   {
+    "heure": "2026-12-15T00:09:36Z",
+    "taux": 1.7185652221198173,
+    "coffre": 10475644.011921,
+    "prix_moyen_jusqu_au_suivant": 0.9396247306413078
+   },
+   {
+    "heure": "2026-12-16T04:07:51Z",
+    "taux": 1.7188429182767373,
+    "coffre": 10476448.919735
+   }
+  ]
+ },
+ "resupply": {
+  "rpc": "https://eth.drpc.org",
+  "contrat": "0x419905009e4656fdC02418C7Df35B1E61Ed5F726",
+  "contrat_de_staking": "0x22222222E9fE38F6f1FC8C61b25228adB4D8B953",
+  "contrat_de_deblocage": "0x6666666677B06CB55EbF802BB12f8876360f919c",
+  "convex": "0xCCCCCccc94bFeCDd365b4Ee6B86108fC91848901",
+  "yearn": "0x12341234B35c8a48908c716266db79CAeA0100E8",
+  "releves": [
+   {
+    "date": "2025-12-15",
+    "bloc": 24014279,
+    "fin_de_periode": 1766016023,
+    "rythme_par_seconde": 0.05914494814965406,
+    "offre_totale": 68791881.03871441,
+    "pas_encore_debloques": 49957062.67305634,
+    "stakes": 13971905.328388408
+   },
+   {
+    "date": "2025-12-22",
+    "bloc": 24064423,
+    "fin_de_periode": 1766620871,
+    "rythme_par_seconde": 0.06288505980864181,
+    "offre_totale": 69033501.3516027,
+    "pas_encore_debloques": 49843496.77298426,
+    "stakes": 14009862.5664653
+   },
+   {
+    "date": "2025-12-29",
+    "bloc": 24114577,
+    "fin_de_periode": 1767225623,
+    "rythme_par_seconde": 0.03777824985761559,
+    "offre_totale": 69275970.31660981,
+    "pas_encore_debloques": 49718458.22834077,
+    "stakes": 14438634.777429722
+   },
+   {
+    "date": "2026-01-05",
+    "bloc": 24164736,
+    "fin_de_periode": 1767830435,
+    "rythme_par_seconde": 0.03451056467980683,
+    "offre_totale": 69519290.9144885,
+    "pas_encore_debloques": 49563991.79610539,
+    "stakes": 15088226.538798511
+   },
+   {
+    "date": "2026-01-12",
+    "bloc": 24214906,
+    "fin_de_periode": 1768435223,
+    "rythme_par_seconde": 0.04240762745574786,
+    "offre_totale": 69763466.13646096,
+    "pas_encore_debloques": 49393575.0637503,
+    "stakes": 15486138.112365084
+   },
+   {
+    "date": "2026-01-19",
+    "bloc": 24265090,
+    "fin_de_periode": 1769040047,
+    "rythme_par_seconde": 0.04312842028340817,
+    "offre_totale": 70008498.98425557,
+    "pas_encore_debloques": 49274100.12223794,
+    "stakes": 15744563.935562734
+   },
+   {
+    "date": "2026-01-26",
+    "bloc": 24315279,
+    "fin_de_periode": 1769644835,
+    "rythme_par_seconde": 0.057374562309418176,
+    "offre_totale": 70254392.47014377,
+    "pas_encore_debloques": 49154813.572579175,
+    "stakes": 16205107.47520706
+   },
+   {
+    "date": "2026-02-02",
+    "bloc": 24365448,
+    "fin_de_periode": 1770249659,
+    "rythme_par_seconde": 0.03956300059663652,
+    "offre_totale": 70501149.61697713,
+    "pas_encore_debloques": 48341828.47496775,
+    "stakes": 18030806.922281396
+   },
+   {
+    "date": "2026-02-09",
+    "bloc": 24415485,
+    "fin_de_periode": 1770854459,
+    "rythme_par_seconde": 0.03524970553703664,
+    "offre_totale": 70748773.4582245,
+    "pas_encore_debloques": 48199401.93056538,
+    "stakes": 19034824.06332661
+   },
+   {
+    "date": "2026-02-16",
+    "bloc": 24465655,
+    "fin_de_periode": 1771459271,
+    "rythme_par_seconde": 0.046526453238114246,
+    "offre_totale": 70997267.0380093,
+    "pas_encore_debloques": 48078460.89846339,
+    "stakes": 19244810.254163012
+   },
+   {
+    "date": "2026-02-23",
+    "bloc": 24515862,
+    "fin_de_periode": 1772064023,
+    "rythme_par_seconde": 0.021732623526951093,
+    "offre_totale": 71246633.4111469,
+    "pas_encore_debloques": 47949853.151423834,
+    "stakes": 19483972.505632997
+   },
+   {
+    "date": "2026-03-02",
+    "bloc": 24566035,
+    "fin_de_periode": 1772668847,
+    "rythme_par_seconde": 0.019480601907264482,
+    "offre_totale": 71496875.64318226,
+    "pas_encore_debloques": 47839999.53616391,
+    "stakes": 19655518.10477157
+   },
+   {
+    "date": "2026-03-09",
+    "bloc": 24616191,
+    "fin_de_periode": 1773273635,
+    "rythme_par_seconde": 0.01859367900232028,
+    "offre_totale": 71747996.81042756,
+    "pas_encore_debloques": 47329421.45300826,
+    "stakes": 20155544.760157716
+   },
+   {
+    "date": "2026-03-16",
+    "bloc": 24666336,
+    "fin_de_periode": 1773878447,
+    "rythme_par_seconde": 0.01763616056502086,
+    "offre_totale": 72000000.0,
+    "pas_encore_debloques": 47154007.04219741,
+    "stakes": 20704113.821593862
+   },
+   {
+    "date": "2026-03-23",
+    "bloc": 24716494,
+    "fin_de_periode": 1774483223,
+    "rythme_par_seconde": 0.015723125312995967,
+    "offre_totale": 72180298.93398027,
+    "pas_encore_debloques": 47039382.92163043,
+    "stakes": 20932527.692813735
+   },
+   {
+    "date": "2026-03-30",
+    "bloc": 24766694,
+    "fin_de_periode": 1775088023,
+    "rythme_par_seconde": 0.01620535824166758,
+    "offre_totale": 72361049.36387159,
+    "pas_encore_debloques": 46952836.70543082,
+    "stakes": 21011767.73140423
+   },
+   {
+    "date": "2026-04-06",
+    "bloc": 24816905,
+    "fin_de_periode": 1775692859,
+    "rythme_par_seconde": 0.018130222192313444,
+    "offre_totale": 72542252.42028826,
+    "pas_encore_debloques": 46128188.53797712,
+    "stakes": 21070927.88868319
+   },
+   {
+    "date": "2026-04-13",
+    "bloc": 24867126,
+    "fin_de_periode": 1776297635,
+    "rythme_par_seconde": 0.01772076909427506,
+    "offre_totale": 72723909.23667586,
+    "pas_encore_debloques": 46064680.519186854,
+    "stakes": 21141024.452219103
+   },
+   {
+    "date": "2026-04-20",
+    "bloc": 24917380,
+    "fin_de_periode": 1776902423,
+    "rythme_par_seconde": 0.01729423004300884,
+    "offre_totale": 72906020.94931823,
+    "pas_encore_debloques": 45496040.711609535,
+    "stakes": 21634211.402222328
+   },
+   {
+    "date": "2026-04-27",
+    "bloc": 24967649,
+    "fin_de_periode": 1777507247,
+    "rythme_par_seconde": 0.016326894869243005,
+    "offre_totale": 73088588.6973447,
+    "pas_encore_debloques": 45400765.614519484,
+    "stakes": 21833974.727041088
+   },
+   {
+    "date": "2026-05-04",
+    "bloc": 25017909,
+    "fin_de_periode": 1778112047,
+    "rythme_par_seconde": 0.015990083632506025,
+    "offre_totale": 73271613.62273712,
+    "pas_encore_debloques": 45307614.291070655,
+    "stakes": 21915675.668986786
+   },
+   {
+    "date": "2026-05-11",
+    "bloc": 25068137,
+    "fin_de_periode": 1778716823,
+    "rythme_par_seconde": 0.015784001677707896,
+    "offre_totale": 73455096.87033705,
+    "pas_encore_debloques": 45232927.27752177,
+    "stakes": 22023640.602658227
+   },
+   {
+    "date": "2026-05-18",
+    "bloc": 25118363,
+    "fin_de_periode": 1779321647,
+    "rythme_par_seconde": 0.015599551164814441,
+    "offre_totale": 73639039.58785288,
+    "pas_encore_debloques": 44863488.09772578,
+    "stakes": 23460179.008332036
+   },
+   {
+    "date": "2026-05-25",
+    "bloc": 25168593,
+    "fin_de_periode": 1779926435,
+    "rythme_par_seconde": 0.015425873869618426,
+    "offre_totale": 73823442.92586707,
+    "pas_encore_debloques": 44769688.522452205,
+    "stakes": 23880328.56633285
+   },
+   {
+    "date": "2026-06-01",
+    "bloc": 25218799,
+    "fin_de_periode": 1780531223,
+    "rythme_par_seconde": 0.014760702500967973,
+    "offre_totale": 74008308.03784329,
+    "pas_encore_debloques": 44675718.38512136,
+    "stakes": 24219257.618100364
+   },
+   {
+    "date": "2026-06-08",
+    "bloc": 25268968,
+    "fin_de_periode": 1781136083,
+    "rythme_par_seconde": 0.01509684245369718,
+    "offre_totale": 74193636.08013368,
+    "pas_encore_debloques": 44374214.49072228,
+    "stakes": 24571884.995295983
+   },
+   {
+    "date": "2026-06-15",
+    "bloc": 25319174,
+    "fin_de_periode": 1781740823,
+    "rythme_par_seconde": 0.015314522988807928,
+    "offre_totale": 74379428.21198602,
+    "pas_encore_debloques": 44290829.464138955,
+    "stakes": 24885492.231407203
+   },
+   {
+    "date": "2026-06-22",
+    "bloc": 25369410,
+    "fin_de_periode": 1782345623,
+    "rythme_par_seconde": 0.014815058065735924,
+    "offre_totale": 74565685.59555107,
+    "pas_encore_debloques": 44156125.422958806,
+    "stakes": 25077235.19478613
+   },
+   {
+    "date": "2026-06-29",
+    "bloc": 25419598,
+    "fin_de_periode": 1782950423,
+    "rythme_par_seconde": 0.0147530881954526,
+    "offre_totale": 74752409.39588977,
+    "pas_encore_debloques": 44061915.23587335,
+    "stakes": 24442519.07439924
+   },
+   {
+    "date": "2026-07-06",
+    "bloc": 25469765,
+    "fin_de_periode": 1783555223,
+    "rythme_par_seconde": 0.014607376663151893,
+    "offre_totale": 74939600.78098056,
+    "pas_encore_debloques": 43998575.68121901,
+    "stakes": 24491692.07367832
+   },
+   {
+    "date": "2026-07-13",
+    "bloc": 25519987,
+    "fin_de_periode": 1784160035,
+    "rythme_par_seconde": 0.014431735950653307,
+    "offre_totale": 75127260.92172664,
+    "pas_encore_debloques": 43886113.61798756,
+    "stakes": 24635025.585074
+   },
+   {
+    "date": "2026-07-20",
+    "bloc": 25570201,
+    "fin_de_periode": 1784764823,
+    "rythme_par_seconde": 0.014411299063825364,
+    "offre_totale": 75315390.99196339,
+    "pas_encore_debloques": 43796922.01102045,
+    "stakes": 25466521.019221667
+   },
+   {
+    "date": "2026-07-27",
+    "bloc": 25620420,
+    "fin_de_periode": 1785369623,
+    "rythme_par_seconde": 0.014307020579057294,
+    "offre_totale": 75503992.1684656,
+    "pas_encore_debloques": 43131414.49603731,
+    "stakes": 26575217.68763844
+   },
+   {
+    "date": "2026-08-03",
+    "bloc": 25670640,
+    "fin_de_periode": 1785974471,
+    "rythme_par_seconde": 0.0143913994959547,
+    "offre_totale": 75693065.63095489,
+    "pas_encore_debloques": 43047553.283894464,
+    "stakes": 27204572.02291491
+   },
+   {
+    "date": "2026-08-10",
+    "bloc": 25720868,
+    "fin_de_periode": 1786579223,
+    "rythme_par_seconde": 0.01431251689911076,
+    "offre_totale": 75882612.56210713,
+    "pas_encore_debloques": 42965131.503736384,
+    "stakes": 27781418.710763015
+   },
+   {
+    "date": "2026-08-17",
+    "bloc": 25771073,
+    "fin_de_periode": 1787184035,
+    "rythme_par_seconde": 0.014496140556204606,
+    "offre_totale": 76072634.14755972,
+    "pas_encore_debloques": 42906784.789081834,
+    "stakes": 27673195.80303472
+   },
+   {
+    "date": "2026-08-24",
+    "bloc": 25821306,
+    "fin_de_periode": 1787788823,
+    "rythme_par_seconde": 0.016620094307649543,
+    "offre_totale": 76263131.57591912,
+    "pas_encore_debloques": 42733643.36335722,
+    "stakes": 29283793.6813259
+   },
+   {
+    "date": "2026-08-31",
+    "bloc": 25871533,
+    "fin_de_periode": 1788393647,
+    "rythme_par_seconde": 0.02087454891212684,
+    "offre_totale": 76454106.03876823,
+    "pas_encore_debloques": 42635826.905831024,
+    "stakes": 29641139.02853624
+   },
+   {
+    "date": "2026-09-07",
+    "bloc": 25921756,
+    "fin_de_periode": 1788998423,
+    "rythme_par_seconde": 0.02162048317718443,
+    "offre_totale": 76645558.73067386,
+    "pas_encore_debloques": 42526628.10690373,
+    "stakes": 29890444.337694056
+   },
+   {
+    "date": "2026-09-14",
+    "bloc": 25971962,
+    "fin_de_periode": 1789603223,
+    "rythme_par_seconde": 0.02547399515618685,
+    "offre_totale": 76837490.84919418,
+    "pas_encore_debloques": 42449297.18747448,
+    "stakes": 30239909.79389776
+   },
+   {
+    "date": "2026-09-21",
+    "bloc": 26022168,
+    "fin_de_periode": 1790208035,
+    "rythme_par_seconde": 0.025573175707233654,
+    "offre_totale": 77029903.59488626,
+    "pas_encore_debloques": 42364278.599026404,
+    "stakes": 30421894.631664272
+   },
+   {
+    "date": "2026-09-28",
+    "bloc": 26072222,
+    "fin_de_periode": 1790812823,
+    "rythme_par_seconde": 0.02523580070422488,
+    "offre_totale": 77222798.17131351,
+    "pas_encore_debloques": 42270632.143134974,
+    "stakes": 30391347.335437734
+   },
+   {
+    "date": "2026-10-05",
+    "bloc": 26122442,
+    "fin_de_periode": 1791417635,
+    "rythme_par_seconde": 0.025553441157744855,
+    "offre_totale": 77416175.78505325,
+    "pas_encore_debloques": 42175812.230026856,
+    "stakes": 30429619.174115505
+   },
+   {
+    "date": "2026-10-12",
+    "bloc": 26172658,
+    "fin_de_periode": 1792022471,
+    "rythme_par_seconde": 0.028156550603588203,
+    "offre_totale": 77610037.6457043,
+    "pas_encore_debloques": 42059337.88214552,
+    "stakes": 30788834.420664545
+   },
+   {
+    "date": "2026-10-19",
+    "bloc": 26222895,
+    "fin_de_periode": 1792627223,
+    "rythme_par_seconde": 0.029979814554611895,
+    "offre_totale": 77804384.96589445,
+    "pas_encore_debloques": 41119819.902962215,
+    "stakes": 31865960.91037061
+   },
+   {
+    "date": "2026-10-26",
+    "bloc": 26273135,
+    "fin_de_periode": 1793232023,
+    "rythme_par_seconde": 0.02787504126848092,
+    "offre_totale": 77999218.96128808,
+    "pas_encore_debloques": 41012683.57174371,
+    "stakes": 31401981.49808985
+   },
+   {
+    "date": "2026-11-02",
+    "bloc": 26323366,
+    "fin_de_periode": 1793836823,
+    "rythme_par_seconde": 0.02881810108392906,
+    "offre_totale": 78194540.85059384,
+    "pas_encore_debloques": 40852397.23426807,
+    "stakes": 31780716.13153853
+   },
+   {
+    "date": "2026-11-09",
+    "bloc": 26373602,
+    "fin_de_periode": 1794441647,
+    "rythme_par_seconde": 0.0295963512553683,
+    "offre_totale": 78390351.85557216,
+    "pas_encore_debloques": 40762541.706012994,
+    "stakes": 32132917.147929594
+   },
+   {
+    "date": "2026-11-16",
+    "bloc": 26423854,
+    "fin_de_periode": 1795046435,
+    "rythme_par_seconde": 0.02598585886007282,
+    "offre_totale": 78586653.20104297,
+    "pas_encore_debloques": 40671602.14657608,
+    "stakes": 32073674.944595408
+   },
+   {
+    "date": "2026-11-23",
+    "bloc": 26474105,
+    "fin_de_periode": 1795651235,
+    "rythme_par_seconde": 0.026530205901147998,
+    "offre_totale": 78783446.11489333,
+    "pas_encore_debloques": 40598547.350729816,
+    "stakes": 32416099.638755318
+   },
+   {
+    "date": "2026-11-30",
+    "bloc": 26524359,
+    "fin_de_periode": 1796256035,
+    "rythme_par_seconde": 0.02422160228483805,
+    "offre_totale": 78980731.82808511,
+    "pas_encore_debloques": 40053184.088862605,
+    "stakes": 33260615.5112972
+   },
+   {
+    "date": "2026-12-07",
+    "bloc": 26574609,
+    "fin_de_periode": 1796860823,
+    "rythme_par_seconde": 0.019765316803606194,
+    "offre_totale": 79178511.5746627,
+    "pas_encore_debloques": 39954575.68323214,
+    "stakes": 35033670.68747054
+   },
+   {
+    "date": "2026-12-14",
+    "bloc": 26624786,
+    "fin_de_periode": 1797465623,
+    "rythme_par_seconde": 0.018560541692399797,
+    "offre_totale": 79376786.59176071,
+    "pas_encore_debloques": 39885787.20483162,
+    "stakes": 35182533.73711675
+   }
+  ],
+  "circulation": [
+   {
+    "date": "2025-12-15",
+    "bloc": 24014279,
+    "offre_totale": 68791881.03871441,
+    "pas_encore_debloques": 49957062.67305634,
+    "stakes_convex": 3011118,
+    "stakes_yearn": 1511826
+   },
+   {
+    "date": "2026-12-14",
+    "bloc": 26624786,
+    "offre_totale": 79376786.59176071,
+    "pas_encore_debloques": 39885787.20483162,
+    "stakes_convex": 6905999,
+    "stakes_yearn": 3505180
+   }
+  ]
+ },
+ "autres_lectures": [
+  {
+   "projet": "orca",
+   "chaine": "Solana",
+   "lu_le": "2026-12-29",
+   "quoi": "Offre d'ORCA",
+   "adresse": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+   "valeur": 74999491.677716
+  },
+  {
+   "projet": "orca",
+   "chaine": "Solana",
+   "lu_le": "2026-12-29",
+   "quoi": "ORCA dans le coffre des stakers",
+   "adresse": "Ce5j11WAsSzM3nkzrw4Kw6v6ic3nbyqpv5eywjYKeKc5",
+   "valeur": 10437238.418091
+  },
+  {
+   "projet": "orca",
+   "chaine": "Solana",
+   "lu_le": "2026-12-29",
+   "quoi": "ORCA de la trésorerie communautaire",
+   "adresse": "GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV",
+   "valeur": 14200768.337139
+  },
+  {
+   "projet": "orca",
+   "chaine": "Solana",
+   "lu_le": "2026-12-29",
+   "quoi": "Achats horaires du compte de rachat versés au coffre, le 28/12/2026 à 0 h 09, 1 h 09, 2 h 09 et 3 h 09 UTC",
+   "adresse": "CRQd5wvbf6FKVmjHC7on8w4pzFPzudij2BKXRcMCu7aK",
+   "valeur": [
+    184.347183,
+    89.094302,
+    84.087785,
+    48.207908
+   ]
+  },
+  {
+   "projet": "orca",
+   "chaine": "Solana",
+   "lu_le": "2026-12-29",
+   "quoi": "Achat plus gros du même compte, le 26/02/2026 à 15 h 41 UTC",
+   "adresse": "CRQd5wvbf6FKVmjHC7on8w4pzFPzudij2BKXRcMCu7aK",
+   "valeur": 20664.163924
+  },
+  {
+   "projet": "bankr",
+   "chaine": "Base",
+   "bloc": 70512122,
+   "quoi": "BNKR à l'adresse de burn le 15/12/2026 à 0 h UTC",
+   "adresse": "0x000000000000000000000000000000000000dEaD",
+   "valeur": 3463070698
+  },
+  {
+   "projet": "bankr",
+   "chaine": "Base",
+   "bloc": 70512122,
+   "quoi": "BNKR stakés (totalStaked) le 15/12/2026 à 0 h UTC",
+   "adresse": "0x88470240ff0663faefa68b1d7621b472ddd9584a",
+   "valeur": 24759325314.289196
+  },
+  {
+   "projet": "bankr",
+   "chaine": "Base",
+   "bloc": 51882230,
+   "quoi": "BNKR mis en staking par le multisig de Bankr le 28/09/2026",
+   "transaction": "0x12eb364a5ad1ad6c29b56ba7ac26773994dfe143a4f51c91e2964241a4552ed7",
+   "valeur": 2762543474.728508
+  },
+  {
+   "projet": "bankr",
+   "chaine": "Base",
+   "quoi": "Premier versement aux stakers, le 29/09/2026",
+   "transaction": "0xc4bb37ac3e1bb17907d4f1fc8734f7b1a9dd28c3ec5d94941220355e2775c167",
+   "valeur": 124969995
+  },
+  {
+   "projet": "bankr",
+   "chaine": "Base",
+   "bloc": 50806792,
+   "quoi": "BNKR envoyés à l'adresse de burn le 03/09/2026 (non comptés)",
+   "transaction": "0xd236f429df5045ea149f60c8757581033c8786c8fa394cf3681f7c9a894befb7",
+   "valeur": 422844156.13791233
+  },
+  {
+   "projet": "hookit",
+   "chaine": "Ink",
+   "lu_le": "2026-12-29",
+   "quoi": "Offre de HKT (explorateur d'Ink)",
+   "adresse": "0xcf010BA185Fd6ee6027b141e2C32614D673f8258",
+   "valeur": 902864558.7022111
+  },
+  {
+   "projet": "hookit",
+   "chaine": "Ink",
+   "lu_le": "2026-12-29",
+   "quoi": "HKT du plus gros compte (explorateur d'Ink)",
+   "adresse": "0x6a6536a9A883fC0f575fD0eE88957130F004DCD5",
+   "valeur": 57002392.56876437
+  }
+ ]
+}
