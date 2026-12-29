@@ -27,6 +27,10 @@ sourcée dans la règle) : les jours sans Holders Revenue avant cette date compt
 Protocole lancé pendant la fenêtre (debut_protocole : date sourcée dans les réglages) : les jours sans
 donnée DefiLlama avant son premier jour de données comptent pour 0 (frais, revenus et Holders Revenue),
 si ce premier jour tombe entre le lancement et 3 jours après.
+Jours sans donnée isolés (règle du 29/12/2026, la même pour tous) : jusqu'à 3 jours sans donnée DefiLlama sur
+365, au milieu de la série, sont acceptés s'ils ne peuvent pas changer la part reversée de plus d'un point ;
+ces jours sont comptés avec le plus gros revenu des 15 jours voisins et rien de reversé, donc au
+désavantage du projet (voir jours_acceptes()).
 Donnée manquante (circulation introuvable, Holders Revenue incomplet) : champ « manque » ; saisie
 incohérente : champ « erreur ». notes_e21.py met le projet « Hors notation » dans le premier cas et
 s'arrête dans le second. Donnée que DefiLlama ne compte qu'en partie d'après une source, sans jour
@@ -99,6 +103,9 @@ RACINE_REGLAGES = {"a_propos", "projets"}  # clés permises à la racine de pilo
 # Revenue de la période et Holders Revenue des jours gardés, quand toute la période est gardée) :
 # exemple réel, Jupiter le 17/12/2026, 36 240 751,54 $ contre 36 240 751,54000001 $.
 ARRONDI = 1e-9
+JOURS_ACCEPTES = 3  # jours sans donnée sur 365, voir jours_acceptes()
+VOISINS = 15  # jours avant et après un jour sans donnée, pour borner ce qui a pu s'y passer
+ECART_ACCEPTE = 0.01  # part reversée : un point au plus entre les deux cas extrêmes
 TOLERANCE_DEBUT = 3  # jours : la circulation du début peut être prise jusqu'à 3 jours après le premier jour voulu ; même délai entre le lancement d'un protocole et ses premières données DefiLlama
 
 
@@ -241,7 +248,8 @@ def score(ratio, facteur):
 def fenetre(points, fin, duree, label, anomalies):
     """Somme d'une période de `duree` jours finissant à `fin`, nombre de jours sans donnée, premier
     jour qui a une donnée et premier jour qui a une donnée non nulle (pour vérifier la date de début
-    d'un programme)."""
+    d'un programme). S'il manque 1 à 3 jours : leurs dates et la somme de leurs plafonds, un plafond étant
+    la plus grosse valeur des 15 jours d'avant et des 15 jours d'après (trous, voir jours_acceptes())."""
     valeurs = [points.get(fin - i * JOUR) for i in range(duree)]
     manque = valeurs.count(None)
     if manque:
@@ -249,8 +257,14 @@ def fenetre(points, fin, duree, label, anomalies):
     total = math.fsum(v for v in valeurs if v is not None) if manque < duree else None
     premier = next((fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i] is not None), None)
     non_nul = next((fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i]), None)
-    return {"somme": total, "jours_manquants": manque, "premier_jour": str(premier) if premier else None,
-            "premier_non_nul": str(non_nul) if non_nul else None}
+    resultat = {"somme": total, "jours_manquants": manque, "premier_jour": str(premier) if premier else None,
+                "premier_non_nul": str(non_nul) if non_nul else None}
+    if 0 < manque <= JOURS_ACCEPTES and premier:
+        absents = [fin - i * JOUR for i in range(duree - 1, -1, -1) if valeurs[i] is None]
+        plafonds = [max((points[jour + k * JOUR] for k in range(-VOISINS, VOISINS + 1)
+                         if points.get(jour + k * JOUR) is not None), default=0) for jour in absents]
+        resultat["trous"] = {"dates": [str(jour) for jour in absents], "plafond": math.fsum(plafonds)}
+    return resultat
 
 
 def obtenir(url, label, anomalies, gecko=False):
@@ -502,6 +516,41 @@ def depuis_debut_protocole(mesures, reglage, fin):
             if nom == "Revenue" and n == 365:
                 applique.update(premier_jour=str(max(premier, lance)), jours_a_zero=periode["jours_manquants"])
     return retenues, applique
+
+
+def jours_acceptes(mesures, regle, fin):
+    """Jours sans donnée isolés (règle du 29/12/2026) : 1 à 3 jours sur 365 où DefiLlama n'a publié ni revenus
+    ni Holders Revenue, au milieu de la série (ni le premier ni le dernier jour de la fenêtre). Ce jour-là, chaque
+    montant était entre 0 et la plus grosse valeur des 15 jours voisins, son plafond. On compare la part
+    reversée la plus basse possible (revenus au plafond, rien de reversé) et la plus haute (montant reversé à son
+    plafond, revenus égaux à ce montant ; 0 si les rachats de ces jours sont gardés, donc jamais comptés, ou si le
+    montant est écrit à la main). Écart d'un point au plus : les jours sont acceptés, avec la part la plus basse.
+    Sinon, la donnée reste manquante.
+    Renvoie (mesures à utiliser, {dates, revenus_ajoutes, ecart}) ou (mesures, None)."""
+    revenu, hr = mesures["Revenue"]["365j"], mesures["HoldersRevenue"]["365j"]
+    trous, trous_hr = revenu.get("trous"), hr.get("trous")
+    if (regle is None or not trous or not trous_hr or trous["dates"] != trous_hr["dates"]
+            or revenu["premier_jour"] != str(fin - 364 * JOUR) or fin.isoformat() in trous["dates"]):
+        return mesures, None
+    retenues = {nom: dict(mesure) for nom, mesure in mesures.items()}
+    for n in DUREES:
+        for nom in ("Revenue", "HoldersRevenue"):
+            periode = mesures[nom][f"{n}j"]
+            if periode["jours_manquants"]:
+                ajout = periode["trous"]["plafond"] if nom == "Revenue" else 0
+                retenues[nom][f"{n}j"] = dict(periode, somme=periode["somme"] + ajout, jours_manquants=0)
+    retenu = retenu_calcule(regle, retenues["HoldersRevenue"], fin)
+    reverse, revenus = retenu["retenu_365j"], revenu_retenu(revenu["somme"], retenu, "365j")
+    if reverse is None or revenus <= 0 or trous["plafond"] < 0:
+        return mesures, None
+    gardes = [g for g in regle.get("periodes_gardees", []) if "libelle" not in g]
+    jamais_compte = regle["regle"] == "manuel" or all(
+        any(g["du"] <= jour <= (g["au"] or jour) for g in gardes) for jour in trous["dates"])
+    plafond = 0 if jamais_compte else max(0, trous_hr["plafond"])
+    ecart = min(1, (reverse + plafond) / (revenus + plafond)) - min(1, reverse / (revenus + trous["plafond"]))
+    if ecart > ECART_ACCEPTE:
+        return mesures, None
+    return retenues, {"dates": trous["dates"], "revenus_ajoutes": trous["plafond"], "ecart": ecart}
 
 
 def mesures_absentes():
@@ -1039,6 +1088,7 @@ def calculer(donnees, liste, retenus, fin):
         retenue = circulation_retenue(reglage, d["coingecko"], fin.isoformat())
         facteur = retenue["facteur_dilution"]
         mesures, protocole = depuis_debut_protocole(d["defillama"][slug] if slug else mesures_absentes(), reglage, fin)
+        mesures, acceptes = jours_acceptes(mesures, retenus.get(ident), fin)
         retenu = retenu_calcule(retenus.get(ident), mesures["HoldersRevenue"], fin)
         projets[ident] = {
             "nom": fiche["nom"], "slug": slug, "gecko_id": fiche["gecko_id"], "score_v2": fiche.get("score"),
@@ -1047,6 +1097,8 @@ def calculer(donnees, liste, retenus, fin):
         }
         if protocole:
             projets[ident]["debut_protocole"] = protocole
+        if acceptes:
+            projets[ident]["jours_acceptes"] = acceptes
         comparaisons = {}
         for autre in reglage.get("comparaison", []):
             resultat = calculs(d["defillama"][autre], VIDE, facteur)
@@ -1199,6 +1251,10 @@ def markdown(rapport):
                 f"premières données DefiLlama le {d['premier_jour']}, {d['jours_a_zero']} jours d'avant comptés pour 0"
                 if d["premier_jour"] else "sans effet sur les revenus des 365 jours")
             lignes.append(f"\nProtocole lancé le {d['date']} — {effet}")
+        if p.get("jours_acceptes"):
+            j = p["jours_acceptes"]
+            lignes.append(f"\nJours sans donnée acceptés — {', '.join(j['dates'])} : {afficher(j['revenus_ajoutes'])} $ de "
+                          f"revenus ajoutés et rien de reversé (écart possible sur la part reversée : {j['ecart']:.2%})")
         if not p["defillama"]:
             lignes.extend(["", "Pas de slug DefiLlama : revenus non calculables.", ""])
             continue

@@ -1,7 +1,8 @@
 """Contrôles on-chain du lot 6 : achats d'ORCA versés aux stakers et reUSD versés aux stakers de RSUP.
 
 Relit les relevés hebdomadaires enregistrés dans lectures_lot6.json (aucune requête réseau) et refait les
-totaux cités dans les notes. Ces totaux sont des contrôles : les notes utilisent les montants de DefiLlama.
+totaux cités dans les notes. Pour Orca, c'est un contrôle : la note utilise
+le montant de DefiLlama. Pour Resupply, la note utilise ces versements (voir distribution_resupply.py).
 
 - Orca : chaque semaine (sauf celle du 21/04/2026), taux d'échange ORCA ÷ xORCA lu dans une mise en staking (transaction Solana citée par
   son heure) et solde du coffre. ORCA achetés pour les stakers entre deux relevés = xORCA existants (solde du

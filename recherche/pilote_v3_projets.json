@@ -48,7 +48,7 @@
     "convex": {"defillama": "convex-finance"},
     "yield-basis": {"defillama": "yield-basis", "reconstitution": "circulation_yield-basis.json"},
     "hydrex": {"defillama": "hydrex"},
-    "apex": {"defillama": "apex-protocol", "note": "DefiLlama n'a pas de donnée les 21 et 22/08/2026 (vérifié le 27/12/2026) : si ces jours sont ajoutés, relancer --ajouter apex ; la fiche passera en « Rachats gardés »."},
+    "apex": {"defillama": "apex-protocol"},
     "pons": {"defillama": "pons", "lancement": {"date": "2026-07-13", "source": "https://docs.ponsfamily.com/developers/v1-tokens"}, "debut_protocole": {"date": "2026-07-13", "source": "https://docs.ponsfamily.com/developers/v1-tokens"}, "note": "La documentation donne le bloc de lancement de PONS (8 963 150) et le premier bloc du protocole (8 600 612) sur Robinhood Chain : 13/07/2026 à 20 h 42 et 10 h 37 UTC d'après l'explorateur Blockscout."},
     "thorswap": {"defillama": "thorswap", "reconstitution": "circulation_thorswap.json"},
     "ramses": {"defillama": "ramsesx", "reconstitution": "circulation_ramses.json", "note": "Le slug de data.json (ramses-exchange-hl) est refusé par l'API de DefiLlama : on prend le parent, ramsesx."},
@@ -67,7 +67,7 @@
     "orca": {"defillama": "orca"},
     "hookit": {"defillama": "hookit", "note": "DefiLlama ne suit Hookit que depuis le 27/12/2026 (plus un jour de test, le 01/10) : si l'historique est ajouté, relancer --ajouter hookit avec la date de lancement."},
     "bankr": {"defillama": "bankr"},
-    "aquarius": {"defillama": "aquarius-stellar"},
+    "aquarius": {"defillama": "aquarius-stellar", "reconstitution": "circulation_aquarius.json"},
     "resupply": {"defillama": "resupply"}
   }
 }

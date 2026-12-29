@@ -159,6 +159,6 @@
     "hookit": {"regle": "holders_revenue", "exclusions": []},
     "bankr": {"regle": "holders_revenue", "exclusions": [], "debut_programme": {"date": "2026-09-29", "source": "https://base.blockscout.com/tx/0xc4bb37ac3e1bb17907d4f1fc8734f7b1a9dd28c3ec5d94941220355e2775c167"}},
     "aquarius": {"regle": "holders_revenue", "exclusions": []},
-    "resupply": {"regle": "holders_revenue", "exclusions": []}
+    "resupply": {"regle": "manuel", "date_fin": "2026-12-15", "retenu_365j": 728873.39, "retenu_90j": 199554.1, "retenu_30j": 58433.5, "exclu_365j": 0, "statut": "versements lus on-chain (recherche/distribution_resupply.py), le Holders Revenue de DefiLlama étant théorique (70 % des frais)", "sources": ["https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_resupply.json", "https://docs.resupply.finance/resupply-governance/interactive-blocks"]}
   }
 }
