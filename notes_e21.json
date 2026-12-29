@@ -9239,6 +9239,472 @@
         }
       ],
       "verifie_le": "2026-12-29"
+    },
+    "thena": {
+      "statut": "hors_notation",
+      "motif": "montants_reverses",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Montants reversés non mesurés : le chiffre de DefiLlama comprend des frais gardés par la trésorerie et par les fournisseurs de liquidité, d'après la documentation du projet. Nous avons lu les contrats qui versent les incitations de vote : les frais d'échange n'y passent pas, et nous n'avons pas trouvé où ils sont versés. À revoir si DefiLlama corrige son calcul ou si le projet publie les versements.",
+        "en": "Amounts returned not measured: DefiLlama's figure includes fees kept by the treasury and by liquidity providers, according to the project's docs. We read the contracts that pay voting incentives: swap fees do not go through them, and we have not found where they are paid. To be reviewed if DefiLlama corrects its calculation or if the project publishes the payments."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "THENA (DEX sur BNB Chain) verse une part de ses frais d'échange aux détenteurs qui bloquent leurs THE en veTHE et votent. D'après la documentation, ils touchent 40 % des frais concernés, contre 60 % pour la trésorerie, dans la structure ARK votée en août 2026. Les fournisseurs de liquidité peuvent aussi choisir de garder eux-mêmes 87,5 % des frais de leur position ; le reste va à la trésorerie. DefiLlama ne fait pas ces distinctions : il compte tous les frais d'échange comme des revenus versés aux détenteurs (1,98 M$).",
+        "en": "THENA (a DEX on BNB Chain) pays part of its swap fees to holders who lock their THE as veTHE and vote. According to the docs, they receive 40% of the fees concerned, versus 60% for the treasury, under the ARK structure voted in August 2026. Liquidity providers can also choose to keep 87.5% of their position's fees themselves; the rest goes to the treasury. DefiLlama does not make these distinctions: it counts all swap fees as revenue paid to holders ($1.98M)."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/thena"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/thena"
+        },
+        {
+          "label": {
+            "fr": "THENA : THE, veTHE et theNFT",
+            "en": "THENA: THE, veTHE and theNFT"
+          },
+          "url": "https://docs.thena.fi/thena/the-tokenomics/tokens-the-vethe-thenft"
+        },
+        {
+          "label": {
+            "fr": "THENA : modes de rémunération des fournisseurs de liquidité",
+            "en": "THENA: reward modes for liquidity providers"
+          },
+          "url": "https://docs.thena.fi/thena"
+        },
+        {
+          "label": {
+            "fr": "Outposts : résultat du vote ARK (17/08/2026)",
+            "en": "Outposts: ARK vote result (17 Aug 2026)"
+          },
+          "url": "https://outposts.io/article/the-ark-initiative-passes-governance-vote-with-65-1-cmt1icfe1000h04ky2apfncxu"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : THENA V3,3",
+            "en": "DefiLlama code: THENA V3,3"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/thena-integral.ts"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "thorwallet": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "DefiLlama n'a de données que depuis le 10/04/2026 : 115 jours manquent sur 365, alors que le projet versait déjà des récompenses aux stakers de TITN avant cette date. Les revenus de la période ne sont donc pas connus. À revoir si l'historique est ajouté, ou à partir d'avril 2027.",
+        "en": "DefiLlama only has data since 10 Apr 2026: 115 days out of 365 are missing, although the project was already paying rewards to TITN stakers before that date. Revenue for the period is therefore not known. To be reviewed if the history is added, or from April 2027."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "THORWallet (portefeuille et échanges entre blockchains) touche une commission sur les échanges. D'après DefiLlama, qui reprend les chiffres du projet, 50 % des commissions THORChain, Maya et Near Intents vont en USDC aux stakers de TITN et 5 % aux joueurs d'une loterie ; le reste et les autres commissions vont à la trésorerie. DefiLlama compte la loterie parmi les montants reversés.",
+        "en": "THORWallet (a wallet with cross-chain swaps) earns a commission on swaps. According to DefiLlama, which uses the project's figures, 50% of THORChain, Maya and Near Intents commissions go to TITN stakers in USDC and 5% to players of a raffle; the rest and the other commissions go to the treasury. DefiLlama counts the raffle among the amounts returned."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/thorwallet"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/thor-wallet"
+        },
+        {
+          "label": {
+            "fr": "THORWallet : page du TITN et conditions des versements",
+            "en": "THORWallet: TITN page and payment terms"
+          },
+          "url": "https://www.thorwallet.org/titn"
+        },
+        {
+          "label": {
+            "fr": "THORWallet : cotation et récompenses des stakers (novembre 2025)",
+            "en": "THORWallet: listing and staker rewards (November 2025)"
+          },
+          "url": "https://thorwalletdex.substack.com/p/titn-token-has-been-listed-on-worlds"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : THORWallet",
+            "en": "DefiLlama code: THORWallet"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/thorwallet/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "ekubo": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 297783.19,
+        "90j": 128099.23,
+        "30j": 41573.15
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 156549.17,
+      "garde_usd": 156549.17,
+      "raison_exclusion": {
+        "fr": "EKUBO rachetés et gardés par la DAO : ni brûlés ni distribués.",
+        "en": "EKUBO bought back and held by the DAO: neither burned nor distributed."
+      },
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Ekubo (DEX sur Starknet et Ethereum) utilise ses revenus pour racheter des EKUBO, envoyés à la DAO. Ils ne sont ni brûlés ni distribués, et un vote peut les réutiliser : ils ne sont donc pas comptés. Montant affiché : celui de DefiLlama, qui ne compte aucun rachat du 30/11/2025 au 21/05/2026. Sur Starknet, les revenus de la période jusqu'à cette date étaient d'environ 103 000 $ : le vrai montant est sans doute plus élevé.",
+        "en": "Ekubo (a DEX on Starknet and Ethereum) uses its revenue to buy back EKUBO, sent to the DAO. It is neither burned nor distributed, and a vote can reuse it: it is therefore not counted. Amount shown: DefiLlama's, which counts no buyback from 30 Nov 2025 to 21 May 2026. On Starknet, revenue in the period up to that date was about $103,000: the real amount is probably higher."
+      },
+      "garde": [
+        {
+          "adresse": "0x053499f7aa2706395060fe72d00388803fb2dcc111429891ad7b2d9dcea29acd",
+          "chaine": "Starknet",
+          "lien": "https://voyager.online/contract/0x053499f7aa2706395060fe72d00388803fb2dcc111429891ad7b2d9dcea29acd",
+          "contrat": {
+            "fr": "« Governor », contrat de vote et trésorerie de la DAO ; il reçoit les EKUBO rachetés sur Starknet. Il en détenait environ 841 800 le 29/12/2026, rachats plus anciens compris (lu sur Voyager).",
+            "en": "“Governor”, the DAO's voting contract and treasury; it receives the EKUBO bought back on Starknet. It held about 841,800 on 29 Dec 2026, including older buybacks (read on Voyager)."
+          },
+          "qui_peut_retirer": {
+            "fr": "Une proposition adoptée par les détenteurs qui stakent leurs EKUBO : au moins 3,25 M EKUBO pour, et plus de voix pour que contre.",
+            "en": "A proposal passed by holders who stake their EKUBO: at least 3.25M EKUBO in favour, and more votes for than against."
+          },
+          "delai": {
+            "fr": "Vote de 4 jours, puis 1 heure avant l'exécution (réglages lus dans le contrat).",
+            "en": "4-day vote, then 1 hour before execution (settings read in the contract)."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-29",
+          "sources": [
+            {
+              "label": {
+                "fr": "Voyager : contrat de la DAO",
+                "en": "Voyager: DAO contract"
+              },
+              "url": "https://voyager.online/contract/0x053499f7aa2706395060fe72d00388803fb2dcc111429891ad7b2d9dcea29acd"
+            },
+            {
+              "label": {
+                "fr": "Blockworks : déclaration de transparence d'Ekubo",
+                "en": "Blockworks: Ekubo transparency filing"
+              },
+              "url": "https://blockworks.com/token-transparency/filing/ekubo"
+            }
+          ]
+        },
+        {
+          "adresse": "0x1E0EF4162e42C9bF820c307218c4E41cCcA6E9CC",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x1E0EF4162e42C9bF820c307218c4E41cCcA6E9CC",
+          "contrat": {
+            "fr": "Proxy de la DAO sur Ethereum ; il reçoit les EKUBO rachetés avec les revenus d'Ethereum. Il en détenait 29 742 le 29/12/2026 (lu on-chain).",
+            "en": "DAO proxy on Ethereum; it receives the EKUBO bought back with Ethereum revenue. It held 29,742 on 29 Dec 2026 (read on-chain)."
+          },
+          "qui_peut_retirer": {
+            "fr": "La même DAO, par une proposition adoptée sur Starknet.",
+            "en": "The same DAO, through a proposal passed on Starknet."
+          },
+          "delai": {
+            "fr": "Celui du vote sur Starknet, plus le temps du message vers Ethereum.",
+            "en": "That of the vote on Starknet, plus the time for the message to reach Ethereum."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-29",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : proxy de la DAO",
+                "en": "Etherscan: DAO proxy"
+              },
+              "url": "https://etherscan.io/address/0x1E0EF4162e42C9bF820c307218c4E41cCcA6E9CC"
+            },
+            {
+              "label": {
+                "fr": "Blockworks : déclaration de transparence d'Ekubo",
+                "en": "Blockworks: Ekubo transparency filing"
+              },
+              "url": "https://blockworks.com/token-transparency/filing/ekubo"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 10005760.774824774,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 10000000.0,
+        "note": {
+          "fr": "CoinGecko indique 10 M EKUBO au début comme à la fin : toute l'offre créée, qui est fixe. Les EKUBO gardés par la DAO y sont comptés. Sans effet ici, car rien n'est compté comme reversé.",
+          "en": "CoinGecko shows 10M EKUBO at both the start and the end: the whole supply created, which is fixed. EKUBO held by the DAO is included. No effect here, since nothing is counted as returned."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/ekubo"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/ekubo-protocol"
+        },
+        {
+          "label": {
+            "fr": "Ekubo : rachats avec les revenus",
+            "en": "Ekubo: revenue buybacks"
+          },
+          "url": "https://ekubo.org/governance/revenue-buybacks"
+        },
+        {
+          "label": {
+            "fr": "Blockworks : déclaration de transparence d'Ekubo",
+            "en": "Blockworks: Ekubo transparency filing"
+          },
+          "url": "https://blockworks.com/token-transparency/filing/ekubo"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Ekubo",
+            "en": "DefiLlama code: Ekubo"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/ekubo/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "stake-link": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 70.61123795306116,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.7561722007975756,
+        "90j": 0.7159989699518806,
+        "30j": 0.7109255529794039
+      },
+      "facteur_dilution": 0.9337983845291282,
+      "revenus_usd": {
+        "365j": 647284.11,
+        "90j": 198049.0,
+        "30j": 59089.0
+      },
+      "retenu_usd": {
+        "365j": 489458.25,
+        "90j": 141802.88,
+        "30j": 42007.88
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "stake.link (staking liquide du LINK et du POL) prélève des frais sur les récompenses de staking. Une part est versée en stLINK et stPOL aux détenteurs qui stakent leurs SDL. Compté : le Holders Revenue de DefiLlama, qui additionne chaque versement lu on-chain vers les pools de récompenses des stakers de SDL. Les revenus comprennent cette part et celle des contributeurs et autres comptes du projet ; les parts des opérateurs et de la liquidité Curve n'y sont pas. DefiLlama ne suit pas encore le pool stESP, plus récent.",
+        "en": "stake.link (liquid staking of LINK and POL) takes fees on staking rewards. Part of them is paid in stLINK and stPOL to holders who stake their SDL. Counted: DefiLlama's Holders Revenue, which adds up every payment read on-chain to the reward pools of SDL stakers. Revenue includes this share and that of contributors and other project accounts; the shares of node operators and Curve liquidity are not included. DefiLlama does not yet track the newer stESP pool."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 35434210.84278732,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 37946318.423601866,
+        "note": {
+          "fr": "Règle actuelle de CoinGecko, lue on-chain aux deux dates : 100 M SDL créés, moins ceux de la trésorerie, ceux qui sont stakés et 10 M d'un contrat de déblocage. L'offre passe de 35,4 M à 37,9 M SDL. La règle redonne le chiffre de CoinGecko à 0,002 % près aux six jours contrôlés depuis le 12/08/2026 ; avant, il comptait les SDL stakés (54,3 M le 30/12/2025). Rien n'a encore été retiré du contrat de déblocage, alors que son calendrier sur 4 ans, commencé le 21/09/2023, en a libéré 81 % ; en comptant cette part comme en circulation, la note serait de 67,4.",
+          "en": "CoinGecko's current rule, read on-chain on both dates: 100M SDL created, minus those in the treasury, those staked and 10M in a vesting contract. Supply goes from 35.4M to 37.9M SDL. The rule gives CoinGecko's figure within 0.002% on the six days checked since 12 Aug 2026; before that, it counted staked SDL (54.3M on 30 Dec 2025). Nothing has been withdrawn from the vesting contract yet, although its 4-year schedule, started on 21 Sep 2023, has released 81% of it; counting that part as circulating, the score would be 67.4."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/stake.link"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/stake-link"
+        },
+        {
+          "label": {
+            "fr": "stake.link : frais, répartition du SDL et adresses",
+            "en": "stake.link: fees, SDL allocation and addresses"
+          },
+          "url": "https://docs.stake.link/faq/"
+        },
+        {
+          "label": {
+            "fr": "stake.link : fonctionnement du reSDL",
+            "en": "stake.link: how reSDL works"
+          },
+          "url": "https://docs.stake.link/guides/what-is-resdl/"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : stake.link",
+            "en": "DefiLlama code: stake.link"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/stakedotlink/index.ts"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_stake-link.json"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "strike-finance": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Revenus non mesurés sur une partie de la période : du 16/12/2025 au 19/03/2026, soit 94 jours, DefiLlama affiche exactement 1 419 $ par jour pour la V1. C'est un montant fixe, pas une mesure, et il pèse 38 % des revenus affichés sur la période. À revoir quand la période ne contiendra plus ces jours, fin mars 2027.",
+        "en": "Revenue not measured for part of the period: from 16 Dec 2025 to 19 Mar 2026, i.e. 94 days, DefiLlama shows exactly $1,419 per day for V1. This is a fixed amount, not a measurement, and it makes up 38% of the revenue shown for the period. To be reviewed when the period no longer contains these days, in late March 2027."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Strike Finance (contrats perpétuels, Cardano) indique verser 100 % de ses revenus nets aux détenteurs qui stakent leurs STRIKE, tous les 15 jours. Depuis la V2, les chiffres se recoupent : du 01/06 au 13/12/2026, le projet a publié 14 versements, soit 201 249 $, pour 206 586 $ de revenus comptés par DefiLlama sur les jours correspondants (97 %). Ces versements sont crédités hors blockchain, donc non vérifiables.",
+        "en": "Strike Finance (perpetual contracts, Cardano) says it pays 100% of its net revenue to holders who stake their STRIKE, every 15 days. Since V2, the figures match: from 1 Jun to 13 Dec 2026, the project published 14 payments, i.e. $201,249, for $206,586 of revenue counted by DefiLlama over the corresponding days (97%). These payments are credited off-chain, so they cannot be verified."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/strike-finance-perpetuals"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/strike-2"
+        },
+        {
+          "label": {
+            "fr": "Strike : règles des versements aux stakers",
+            "en": "Strike: rules for payments to stakers"
+          },
+          "url": "https://docs.strikefinance.org/tokenomics/markdown"
+        },
+        {
+          "label": {
+            "fr": "Strike : montant de chaque versement",
+            "en": "Strike: amount of each payment"
+          },
+          "url": "https://app.strikefinance.org/staking"
+        },
+        {
+          "label": {
+            "fr": "DefiLlama : série des frais de Strike",
+            "en": "DefiLlama: Strike fee series"
+          },
+          "url": "https://defillama.com/protocol/strike-finance-perpetuals"
+        },
+        {
+          "label": {
+            "fr": "Notre relevé : versements publiés et série de DefiLlama",
+            "en": "Our record: published payments and DefiLlama series"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot7.json"
+        }
+      ],
+      "verifie_le": "2026-12-29"
     }
   }
 }

@@ -700,6 +700,75 @@
      "market_cap": 3679977.677916747
     }
    }
+  },
+  "ekubo-protocol": {
+   "source": "https://www.coingecko.com/en/coins/ekubo-protocol/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 3.0187773017960917,
+     "market_cap": 30205163.5142427
+    },
+    "2025-12-18": {
+     "prix": 2.405830059639756,
+     "market_cap": 24063633.5916616
+    },
+    "2025-12-22": {
+     "prix": 2.4596117322486215,
+     "market_cap": 24596133.37146019
+    },
+    "2025-12-26": {
+     "prix": 2.339361624204763,
+     "market_cap": 23393785.46206389
+    }
+   }
+  },
+  "stake-link": {
+   "source": "https://www.coingecko.com/en/coins/stake-link/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.5490016563449472,
+     "market_cap": 29896841.776250664
+    },
+    "2025-12-18": {
+     "prix": 0.3902797924868302,
+     "market_cap": 21206270.886963144
+    },
+    "2025-12-22": {
+     "prix": 0.3558234819211819,
+     "market_cap": 19356670.012131784
+    },
+    "2025-12-26": {
+     "prix": 0.36997882131694815,
+     "market_cap": 20106689.68715659
+    }
+   }
+  },
+  "thena": {
+   "source": "https://www.coingecko.com/en/coins/thena/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.17783735551684038,
+     "market_cap": 21346493.441686448
+    }
+   }
+  },
+  "thor-wallet": {
+   "source": "https://www.coingecko.com/en/coins/thor-wallet/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.091175578834124,
+     "market_cap": 3872570.6733483914
+    }
+   }
+  },
+  "strike-2": {
+   "source": "https://www.coingecko.com/en/coins/strike-2/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.6244638540657707,
+     "market_cap": 11233969.10564703
+    }
+   }
   }
  }
 }
