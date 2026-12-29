@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-29T12:06:04.724986+00:00",
+  "date_recalcul": "2026-12-29T12:32:29.389978+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -35589,26 +35589,42 @@
       },
       "retenu": {
         "regle": {
-          "regle": "holders_revenue",
-          "exclusions": []
+          "regle": "manuel",
+          "date_fin": "2026-12-15",
+          "retenu_365j": 1398565.26,
+          "retenu_90j": 359148.98,
+          "retenu_30j": 220227.0,
+          "exclu_365j": 511536.74,
+          "revenus_exclus": {
+            "365j": 1278841.85,
+            "90j": 1101220.06,
+            "30j": 0,
+            "raison": "Intérêts jamais payés de l'ancien marché TUSD (vTUSDOLD), comptés comme revenus par DefiLlama",
+            "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_venus.json"
+          },
+          "statut": "Holders Revenue de DefiLlama sans les intérêts jamais payés du marché vTUSDOLD (recherche/distribution_venus.py)",
+          "sources": [
+            "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_venus.json",
+            "https://github.com/VenusProtocol/venus-protocol/issues/717",
+            "https://community.venus.io/t/bnb-chain-prime-rewards-allocation-october-2026/5968"
+          ]
         },
-        "retenu_365j": 1910102.0,
-        "retenu_90j": 799637.0,
+        "retenu_365j": 1398565.26,
+        "retenu_90j": 359148.98,
         "retenu_30j": 220227.0,
-        "exclu_365j": 0.0,
-        "exclusions_365j": []
+        "exclu_365j": 511536.74
       },
       "part_frais_365j": 0.37398543744160406,
       "taux_HR_365j": 0.2923811108064608,
-      "taux_retenu_365j": 0.2923811108064608,
+      "taux_retenu_365j": 0.26618668205372775,
       "part_frais_90j": 0.5230004595314276,
       "taux_HR_90j": 0.30948255289819726,
-      "taux_retenu_90j": 0.30948255289819726,
+      "taux_retenu_90j": 0.24224806845990998,
       "part_frais_30j": 0.5986284193243587,
       "taux_HR_30j": 0.21350371878946445,
       "taux_retenu_30j": 0.21350371878946445,
       "score_E2_brut": 28.972699360059355,
-      "score_E21": 28.972699360059355
+      "score_E21": 26.377034725404513
     },
     "ssv-network": {
       "nom": "SSV Network",
