@@ -78,13 +78,34 @@ class TestNotesE21(unittest.TestCase):
                          ("rachats_gardes", 1252349, 2))
 
     def test_lot6_des_fiches_manquantes(self):
-        """29/12/2026 : Bankr, Resupply ; Orca et Aquarius (jours manquants), Hookit (suivi depuis le 27/12) hors notation."""
+        """29/12/2026 : Bankr, Resupply (versements lus on-chain), Orca et Aquarius (jours sans donnée acceptés,
+        circulation d'Aquarius lue on-chain) ; Hookit (suivi depuis le 27/12) hors notation."""
         notes = n.generer()["notes"]
-        for ident, valeur in {"bankr": "2.5", "resupply": "43.7"}.items():
+        for ident, valeur in {"bankr": "2.5", "resupply": "39.7", "orca": "33.8", "aquarius": "83.8"}.items():
             self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))),
                              ("en_verification", valeur), ident)
-        for ident in ("orca", "hookit", "aquarius"):
-            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", "revenus"), ident)
+        self.assertEqual((notes["hookit"]["statut"], notes["hookit"]["motif"]), ("hors_notation", "revenus"))
+        self.assertEqual(round(notes["resupply"]["retenu_usd"]["365j"]), 728873)
+
+    def test_jours_sans_donnee(self):
+        """Seuls trois projets ont des jours isolés sans donnée DefiLlama ; ils sont affichés, avec le montant ajouté."""
+        notes = n.generer()["notes"]
+        self.assertEqual({i: x["jours_sans_donnee"]["dates"] for i, x in notes.items() if x["jours_sans_donnee"]},
+                         {"orca": ["2026-03-20", "2026-03-21"], "apex": ["2026-08-21", "2026-08-22"],
+                          "aquarius": ["2026-11-29"]})
+        orca = notes["orca"]
+        self.assertEqual(orca["jours_sans_donnee"]["revenus_ajoutes"], 86954)
+        self.assertEqual(orca["revenus_usd"]["365j"], 7439816 + 86954)
+        self.assertEqual(orca["retenu_usd"]["365j"], 2573526)
+
+    def test_jours_sans_donnee_controles(self):
+        for faux in ([], {"dates": [], "revenus_ajoutes": 1}, {"dates": ["2026-03-21", "2026-03-20"], "revenus_ajoutes": 1},
+                     {"dates": ["2026-12-15"], "revenus_ajoutes": 1}, {"dates": ["2026-03-20"], "revenus_ajoutes": -1},
+                     {"dates": ["2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23"], "revenus_ajoutes": 1}):
+            objet = n.generer()
+            objet["notes"]["orca"]["jours_sans_donnee"] = faux
+            with self.assertRaises(n.ErreurNotes, msg=faux):
+                n.valider(objet)
 
     def test_lot2_des_fiches_manquantes(self):
         """27/12/2026 : Sat Rush (montants incomplets), Convex (part de cvxCRV retirée), Yield Basis, Hydrex, ApeX."""
@@ -99,7 +120,8 @@ class TestNotesE21(unittest.TestCase):
         convex = notes["convex"]
         self.assertEqual((convex["statut"], str(n.affiche(convex["score"]))), ("en_verification", "75.4"))
         self.assertEqual(round(convex["exclu_usd"]), 1820245)
-        self.assertEqual((notes["apex"]["statut"], notes["apex"]["motif"]), ("hors_notation", "revenus"))
+        # ApeX : les deux jours sans donnée ne changent rien, tous les APEX rachetés étant gardés (29/12/2026)
+        self.assertEqual((notes["apex"]["statut"], notes["apex"]["garde_usd"]), ("rachats_gardes", 3283255))
         self.assertEqual(notes["apex"]["garde"][0]["verrou"], "declaration")
 
     def test_lot3_des_fiches_manquantes(self):
@@ -200,7 +222,7 @@ class TestNotesE21(unittest.TestCase):
                 if s.get("commun"):
                     declares += 1
                     self.assertIn(gecko[ident], groupes[tuple(s["dates"])], ident)
-        self.assertEqual(declares, 22)
+        self.assertEqual(declares, 24)
         for dates, tokens in groupes.items():
             self.assertTrue(all(t["solde_pct_circulation"] < n.SOLDE_COMMUN_MAX for t in tokens.values()), dates)
 
@@ -687,10 +709,9 @@ class TestGarde(unittest.TestCase):
 
     def test_absent_par_defaut(self):
         # Garde seulement pour les projets à rachats gardés (montant gardé sur 365 j) ; absente ailleurs.
-        # ApeX : rachats gardés, mais Hors notation faute de données, donc sans montant gardé publié.
         # Tree News : TREE achetés par un compte de l'équipe, hors du Holders Revenue de DefiLlama.
         notes = n.generer()["notes"]
-        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["apex", "tree-news"])
+        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["tree-news"])
         self.assertIsNotNone(notes["chainlink"]["garde"])
 
     def test_recopie_tel_quel(self):

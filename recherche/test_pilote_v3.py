@@ -57,7 +57,7 @@ class TestPilote(unittest.TestCase):
         points = {fin: 4, fin - 2 * p.JOUR: 0, fin - 3 * p.JOUR: 7}
         self.assertEqual(p.fenetre(points, fin, 3, "HR", anomalies),
                          {"somme": 4, "jours_manquants": 1, "premier_jour": "2026-01-01",
-                      "premier_non_nul": "2026-01-03"})
+                      "premier_non_nul": "2026-01-03", "trous": {"dates": ["2026-01-02"], "plafond": 7}})
         self.assertEqual(len(anomalies), 1)
         self.assertIsNone(p.fenetre({}, fin, 1, "HR", anomalies)["somme"])
 
@@ -792,6 +792,66 @@ def hr_jour_par_jour(fin, valeur=10, manquants=()):
         hr[f"{n}j"] = {"somme": valeur * (n - absents), "jours_manquants": absents, "premier_jour": str(jours[-1])}
     hr["par_jour"] = par_jour
     return hr
+
+
+class TestJoursAcceptes(unittest.TestCase):
+    """Un à trois jours isolés sans donnée DefiLlama (règle du 29/12/2026)."""
+    FIN = date(2026, 12, 15)
+    REGLE = {"regle": "holders_revenue", "exclusions": []}
+    GARDE = {"du": "2025-12-15", "au": None, "raison": "gardés", "source": "https://exemple.org"}
+
+    def mesures(self, trous, part=0.5, pic=None, trous_hr=None):
+        """Revenus de 100 $ par jour, dont `part` reversée ; pic : {jour: revenus}."""
+        jours = [self.FIN - i * p.JOUR for i in range(400)]
+        revenus = {j: (pic or {}).get(j, 100) for j in jours}
+        series = {"Fees": (revenus, 1, trous), "Revenue": (revenus, 1, trous),
+                  "HoldersRevenue": (revenus, part, trous if trous_hr is None else trous_hr)}
+        mesures = {m: {f"{n}j": p.fenetre({j: v * k for j, v in r.items() if j not in t}, self.FIN, n, "x", [])
+                       for n in p.DUREES} for m, (r, k, t) in series.items()}
+        mesures["HoldersRevenue"]["par_jour"] = {str(j): v * part for j, v in revenus.items() if j in jours[:365] and j not in trous}
+        return mesures
+
+    def test_compte_au_desavantage_du_projet(self):
+        trous = {date(2026, 3, 20), date(2026, 3, 21)}
+        brutes = self.mesures(trous, pic={date(2026, 3, 30): 200, date(2026, 4, 10): 5000})  # le 10/04 est à plus de 15 jours
+        retenues, applique = p.jours_acceptes(brutes, self.REGLE, self.FIN)
+        self.assertEqual((applique["dates"], applique["revenus_ajoutes"]), (["2026-03-20", "2026-03-21"], 400))
+        self.assertEqual(brutes["Revenue"]["365j"]["jours_manquants"], 2)  # données d'origine inchangées
+        revenus = 361 * 100 + 200 + 5000
+        self.assertEqual(retenues["Revenue"]["365j"]["somme"], revenus + 400)
+        self.assertEqual(retenues["HoldersRevenue"]["365j"], dict(brutes["HoldersRevenue"]["365j"], jours_manquants=0))
+        self.assertAlmostEqual(applique["ecart"], (revenus / 2 + 200) / (revenus + 200) - revenus / 2 / (revenus + 400))
+        self.assertEqual(retenues["Revenue"]["90j"], brutes["Revenue"]["90j"])  # aucun trou sur 90 jours
+        retenu = p.retenu_calcule(self.REGLE, retenues["HoldersRevenue"], self.FIN)
+        self.assertAlmostEqual(p.calculs(retenues, retenu, 1)["score_E21"], 100 * revenus / 2 / (revenus + 400))
+
+    def test_periode_courte(self):
+        retenues, _ = p.jours_acceptes(self.mesures({date(2026, 11, 29)}), self.REGLE, self.FIN)
+        self.assertEqual([retenues["Revenue"][f"{n}j"]["somme"] for n in p.DUREES], [36500, 9000, 3000])
+        self.assertEqual([retenues["HoldersRevenue"][f"{n}j"]["jours_manquants"] for n in p.DUREES], [0, 0, 0])
+
+    def test_donnee_qui_reste_manquante(self):
+        trou, jour = {date(2026, 3, 20)}, p.JOUR
+        for cas, mesures in {
+            "quatre jours": self.mesures({date(2026, 3, 20) + i * jour for i in range(4)}),
+            "premier jour de la fenêtre": self.mesures({self.FIN - 364 * jour}),
+            "dernier jour de la fenêtre": self.mesures({self.FIN}),
+            "jours différents": self.mesures(trou, trous_hr={date(2026, 3, 21)}),
+            "seulement les revenus": self.mesures(trou, trous_hr=set()),
+            "écart de plus d'un point": self.mesures(trou, pic={date(2026, 3, 25): 2000}),
+            "aucun jour": self.mesures(set()),
+        }.items():
+            self.assertEqual(p.jours_acceptes(mesures, self.REGLE, self.FIN), (mesures, None), cas)
+        self.assertIsNone(p.jours_acceptes(self.mesures(trou), None, self.FIN)[1])  # fiche sans règle
+
+    def test_rachats_gardes(self):
+        """Rien n'est compté quand tous les rachats sont gardés : le jour manquant ne change pas la note."""
+        mesures = self.mesures({date(2026, 3, 20)}, part=1, pic={date(2026, 3, 25): 2000})
+        self.assertIsNone(p.jours_acceptes(mesures, self.REGLE, self.FIN)[1])
+        garde = dict(self.REGLE, periodes_gardees=[self.GARDE])
+        self.assertEqual(p.jours_acceptes(mesures, garde, self.FIN)[1]["ecart"], 0)
+        avant = dict(self.REGLE, periodes_gardees=[dict(self.GARDE, au="2026-03-01")])  # plus gardés ce jour-là
+        self.assertIsNone(p.jours_acceptes(mesures, avant, self.FIN)[1])
 
 
 class TestDebutProtocole(unittest.TestCase):

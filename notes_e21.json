@@ -35,6 +35,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les frais de la plateforme financent l'Assistance Fund, qui rachète des HYPE. Ces HYPE restent sur une adresse système sans clé privée (0xfefe…fefe) ; en décembre 2025, les validateurs ont voté pour les considérer comme brûlés (85 % pour). DefiLlama compte la totalité des revenus du protocole comme reversée. Depuis le 27/08/2026, ces revenus comprennent les intérêts des réserves d'USDC, versés une fois par mois à l'Assistance Fund. Compté : le Holders Revenue de DefiLlama, sauf ces intérêts, comptés seulement quand ils sont versés (45,4 M$ versés sur 55,0 M$). Sur 90 ou 30 jours, le taux peut dépasser 100 %, car un versement couvre le mois précédent.",
@@ -155,6 +156,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Pump.fun rachète des PUMP avec une partie de ses revenus. Jusqu'au 28/04/2026, les PUMP rachetés étaient gardés, puis ils ont tous été brûlés ce jour-là ; depuis, 50 % du revenu net servent à racheter et brûler automatiquement, pendant un an. Un rachat gardé puis brûlé compte à sa date d'achat. Compté : le Holders Revenue de DefiLlama.",
@@ -310,6 +312,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": {
         "lancement": "2025-12-30",
         "depuis": "2025-12-30",
@@ -454,6 +457,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "50 % du revenu on-chain de Jupiter achète des JUP, envoyés au Litterbox Trust depuis le 17/02/2025. Ces JUP sont gardés, ni brûlés ni distribués : le Litterbox détenait 203 574 039 JUP le 18/12/2026. Le seul burn du Litterbox (environ 130 M JUP, vote de novembre 2025) porte sur des achats d'avant la période.",
@@ -593,6 +597,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis avril 2025 (programme « Buy and Distribute »), une part des revenus d'Aave rachète des AAVE, envoyés à l'Ecosystem Reserve, une réserve que la DAO utilise pour des récompenses et des paiements. Ces AAVE ne sont ni brûlés ni distribués aux détenteurs. Rachats suspendus depuis le 19/04/2026 par un vote de la DAO.",
@@ -820,6 +825,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais de GMX (27 sur 37 des frais du protocole) rachète des GMX. Jusqu'au 24/02/2026, ces GMX étaient distribués chaque mercredi aux stakers (comptés ; versements lus on-chain, dernier le 25/02). Un plan voté par la gouvernance suspend les récompenses des stakers jusqu'à un prix de 90 $ : les rachats sont gardés en trésorerie (exclus du score, affichés à part). Ceux de la semaine du 25/02 au 03/03 n'ont déjà plus été distribués : ils ont été envoyés le 04/03 dans un contrat du projet.",
@@ -1001,6 +1007,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Le Smart Burn Engine rachète des SKY avec l'excédent du protocole et les brûle ; une autre part des revenus est versée en USDS aux stakers de SKY. Le rachat ponctuel de 5,25 M USDS du 19/11/2026 (tout brûlé) est compté. Les SKY distribués aux détenteurs d'USDS augmentent l'offre : ils pèsent dans la dilution. Compté : le Holders Revenue de DefiLlama (rachats + récompenses des stakers).",
@@ -1080,6 +1087,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "À chaque tour de minage, une part du SOL engagé va à la trésorerie, qui achète des ORE sur le marché : 90 % sont « enterrés » (terme du projet : « buried », retirés de la circulation, mais qui peuvent être réémis tant que l'offre est sous le plafond de 3 M) et 10 % sont distribués aux stakers. Depuis septembre 2026, une part du SOL (jusqu'à 15 %) va au gestionnaire de liquidité. S'y ajoutent des frais d'administration de 1 % du SOL engagé, versés à un compte du projet : DefiLlama les compte dans les revenus, pas dans les montants reversés. Compté : le Holders Revenue de DefiLlama.",
@@ -1165,6 +1173,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le 09/11/2026, World Liberty Financial rachète des WLFI sur Aster avec les rendements des réserves de l'USD1 (portefeuille public de rachat). 100 M WLFI ont été brûlés le 20/11/2026, après un rachat de 5 M$ terminé le 19/11 : seuls ces 5 M$ sont comptés. Le reste des rachats (1,77 M$ achetés jusqu'au 19/11, puis tout depuis le 20/11) n'est pas brûlé : exclu du score et affiché à part.",
@@ -1369,6 +1378,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Le token XTEN d'Extended (plateforme de contrats perpétuels) est sur le marché depuis fin novembre 2026. Son émetteur, Extended Ecosystem Limited, a acheté 10 M XTEN du 30/11 au 09/12/2026 (1 247 438 $) pour occuper des places de validateur, puis a lancé un programme de rachat d'environ 6,25 M$ dont tous les XTEN doivent être brûlés : 2 476 921 XTEN achetés du 09 au 14/12/2026 pour 362 095 $, d'après le compte officiel d'Extended. Séparément, la branche logicielle de Circle s'est engagée à acheter 7,5 M$ de XTEN sur deux ans, avec une période de blocage : ce sont les achats d'un partenaire, pas des revenus du protocole.",
@@ -1438,6 +1448,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le vote « UNIfication » de décembre 2025, une part des frais des pools est envoyée au TokenJar ; pour retirer ces frais, il faut brûler des UNI via le Firepit (adresse 0x…dEaD). Compté : le Holders Revenue de DefiLlama, qui correspond à la totalité des revenus du protocole.",
@@ -1527,6 +1538,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Chaque semaine, PancakeSwap rachète et brûle des CAKE avec une part des frais de ses produits (doc officielle, avant le vote de juin 2026 : 15 à 23 % des frais d'échange, 20 % des profits des contrats perpétuels, 100 % des frais de CAKE.PAD, 20 % de la loterie). Les burns des émissions non distribuées ne sont pas payés par les revenus : ils ne sont pas comptés. Un vote de juin 2026 permet d'envoyer les frais des produits annexes (hors AMM v2, v3 et Infinity) à la trésorerie ; DefiLlama l'a constaté pour les prédictions. Compté : le Holders Revenue de DefiLlama, sans les frais de prédiction depuis le 15/06/2026. La loterie et StableSwap (0,1 M$ depuis cette date) restent comptés, faute de constat.",
@@ -2000,6 +2012,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le 17/06/2026, 99 % des frais quotidiens rachètent des ASTER distribués aux stakers veASTER ; un burn de même taille est pris sur les réserves (non payé par les revenus). Avant : programmes de rachat « Stage 5 » (décembre 2025) et « Stage 6 » (février 2026), dont une part gardée en réserve.",
@@ -2062,6 +2075,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le 23/02/2026, les frais de NEAR Intents rachètent des NEAR, envoyés au portefeuille buybacks.multisignature.near. Ces NEAR sont gardés : le portefeuille en détenait 2 936 619 le 18/12/2026, et aucun burn n'est visible.",
@@ -2167,6 +2181,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les revenus en dehors de la chaîne (entreprises) et une part des frais des services on-chain sont convertis en LINK et envoyés à la Chainlink Reserve. Ces LINK ne sont ni brûlés ni distribués : la réserve détenait 7 214 030 LINK le 17/12/2026. Chainlink annonce aucun retrait pendant plusieurs années, mais ce n'est pas inscrit dans le contrat.",
@@ -2285,6 +2300,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les frais d'échange vont aux votants qui bloquent leurs tokens (veAERO, devenus sAERO après la fusion) : c'est une distribution, comptée. Compté : le Holders Revenue de DefiLlama.",
@@ -2354,6 +2370,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Chaque semaine, la part des frais des pools gardée par le protocole (en général la moitié des frais) et une part des intérêts de crvUSD sont distribuées aux détenteurs de veCRV (CRV bloqués) ; environ 10 % vont à la trésorerie de la DAO. Des tiers versent aussi des primes de vote (bribes) aux votants. Compté : les frais arrivés dans le contrat de distribution des veCRV d'après la blockchain (6,5 M$) et les primes de DefiLlama versées aux veCRV (9,6 M$, comptées aussi dans les revenus). Les primes Votium (environ 5,3 M$, estimées avant le 12/07/2026), que DefiLlama ajoute, vont aux détenteurs de CVX bloqués, un autre token : elles sont retirées des montants reversés et des revenus.",
@@ -2443,6 +2460,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "La DAO Lido achète des LDO avec des stETH de sa trésorerie : programme d'accumulation en 2026, puis mécanisme automatique NEST (en service depuis le 14/08/2026, mode « trésorerie seule »). Les LDO achetés vont à l'Agent de la DAO, sa trésorerie : ni brûlés ni distribués.",
@@ -2565,6 +2583,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Venice (plateforme d'IA) rachète et brûle des VVV sur Base à chaque nouvel abonnement payant (depuis le 15/04/2026 : 1 $ au lancement, puis 2 $ pour Pro, 5 $ pour Pro+, 10 $ pour Max) et par des rachats payés par les revenus, environ chaque mois depuis novembre 2025. DefiLlama compte ces burns (6,20 M$ sur la période), mais pas le revenu des abonnements, de l'API et des crédits, payé hors chaîne.",
@@ -2641,6 +2660,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "12 % des frais de trading de Raydium rachètent des RAY, envoyés à l'adresse de rachat publiée par la documentation officielle. Ces RAY sont gardés, jamais brûlés ni distribués : l'adresse détenait 89 773 112 RAY le 18/12/2026.",
@@ -2753,6 +2773,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis la règle OP-PIP-87 (décembre 2025), une part des revenus de Pyth (100 % depuis octobre 2026) achète des PYTH chaque mois. Le Pythian Council exécute les achats et renvoie les PYTH au Trésor de la DAO (OP-PIP-136). Ils sont gardés, ni brûlés ni distribués : le Conseil ne peut ni les vendre, ni emprunter dessus, ni les distribuer sans un nouveau vote de la DAO.",
@@ -2936,6 +2957,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "D'après la méthodologie de DefiLlama, 80 % des revenus du réseau rachètent et brûlent des GEOD. Compté : le Holders Revenue de DefiLlama.",
@@ -3065,6 +3087,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Burn-Mint Equilibrium : chaque travail de rendu payé brûle des RENDER (95 % du prix ; 5 % de frais vont à OTOY). Les émissions de l'année sont fixées par vote (environ 5,9 M RENDER du 20/12/2025 au 19/12/2026). Compté : le Holders Revenue de DefiLlama.",
@@ -3177,6 +3200,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais de Derive (25 %, puis 35 % d'après la documentation officielle) rachète des DRV chaque semaine. Ces DRV renforcent la trésorerie de la DAO Derive : ils sont gardés, ni brûlés ni distribués. Une proposition de burn des rachats (septembre 2025) n'a été ni votée ni exécutée.",
@@ -3333,6 +3357,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "100 % des revenus du protocole rachètent des DBR, versés au Reserve Fund de deBridge, une trésorerie qui peut placer ses avoirs (Kamino, Aave, Lido) d'après le blog officiel. Ces DBR sont gardés : le fonds détenait 755 429 632 DBR le 18/12/2026.",
@@ -3533,6 +3558,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Meteora reverse une part des frais en USDC aux stakers et aux parrains de MET (Referral Staking), comptée le jour où elle est réclamée. Compté : le Holders Revenue de DefiLlama pour Meteora DLMM ; les rachats de MET gardés par le portefeuille de rachat (solde et positions de liquidité) ne sont pas comptés.",
@@ -3755,6 +3781,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis mars 2026 (plan SAEP-06 voté en novembre 2025, ajusté par SAEP-09), une part de l'excédent de la trésorerie de Spark (le SubProxy) rachète des SPK sur le marché, par un ordre étalé sur 90 jours. Les SPK achetés sont renvoyés au SubProxy et gardés en réserve, ni brûlés ni distribués : 203 814 464 SPK au total d'après la proposition SAEP-27. Cette proposition prévoit de les brûler, puis de distribuer 70 % des rachats suivants aux stakers et d'en brûler 30 % ; exécution au plus tôt le 21/12/2026, après la période. Le 20/12/2026, l'offre totale de SPK (9 991 613 907) montre que ce burn n'a pas eu lieu.",
@@ -4132,6 +4159,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Jusqu'au 20/01/2026, les revenus allaient aux détenteurs de vePENDLE ; depuis le lancement de sPENDLE, jusqu'à 80 % des revenus rachètent des PENDLE distribués aux stakers sPENDLE (10 % trésorerie, 10 % fonctionnement). Une distribution aux stakers compte comme valeur reversée. Compté : le Holders Revenue de DefiLlama.",
@@ -4236,6 +4264,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les ventes de packs (gacha) financent des rachats de CARDS sur Raydium par un robot de rachat ; la part en CARDS des frais de liquidité réclamés par la trésorerie s'y ajoute. Ces CARDS sont envoyés sur un compte de burn puis brûlés par lots : 22 485 690 CARDS le 29/08/2026, 3 055 864 le 01/10/2026, 1 981 943 le 03/11/2026 et 1 009 764 le 04/12/2026 (lus on-chain). Ils comptent à leur date d'achat. Dans les données de la période, DefiLlama ne compte ces rachats qu'à partir du 06/10/2026, alors que son code date le premier robot d'avril 2026 : le montant compté est sans doute incomplet. Compté : le Holders Revenue de DefiLlama.",
@@ -4433,6 +4462,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis le rachat de Stargate (août 2025), ses revenus, nets des frais de fonctionnement, rachètent des ZRO chaque mois : 50 % jusqu'en mars 2026, 100 % depuis avril 2026 (blog officiel). D'après DefiLlama, ces ZRO arrivent au contrat multisig 0x6ac5…d28f, qui les garde : il en détenait 2 875 566 le 20/12/2026, à peu près les 2,9 M ZRO rachetés annoncés par LayerZero. Aucun burn de ces ZRO n'est annoncé. Le « fee switch » (frais de protocole qui rachèteraient et brûleraient des ZRO) n'est pas actif. Le moteur d'échange ATLAS, lancé début décembre 2026, doit racheter et brûler des ZRO avec une partie de ses frais : non compté par DefiLlama.",
@@ -4629,6 +4659,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Les revenus de Kinetiq rachètent des KNTQ : 100 % des revenus de Markets et de Launch, 70 % des revenus KIP-2 (depuis avril 2026) et la part de commission des validateurs. Les KNTQ rachetés ont d'abord été distribués aux stakers sKNTQ ; ils sont désormais brûlés à l'adresse de burn d'Hyperliquid. Les deux sont comptés.",
@@ -4739,6 +4770,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Chaque échange paie 0,29 % de frais ; d'après le site officiel, environ 76 % vont aux fournisseurs de liquidité, 21 % peuvent racheter et brûler des PLSX et 0,01 % du montant échangé va à une adresse. DefiLlama compte 85,6 % du revenu du protocole comme rachat-burn (2,07 M$), sans vérifier les burns. Compté ici : les PLSX brûlés d'après la blockchain par les deux contrats de rachat de PulseX, soit 1,58 M$. Les burns suivent le montant de DefiLlama jusqu'au 28/08/2026, puis s'arrêtent : aucun burn de ces contrats du 29/08 au 15/12/2026. Les frais perçus depuis compteront s'ils servent à un burn.",
@@ -4823,6 +4855,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "La documentation officielle du token O indique qu'aucun rachat n'est garanti, et aucun programme de rachat n'est publié. DefiLlama compte un petit Holders Revenue seulement depuis octobre 2026.",
@@ -4885,6 +4918,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais de swap est brûlée en RUNE : 5 % jusqu'au 11/09/2026, 1 % depuis le 12/09/2026. Compté : le Holders Revenue de DefiLlama (THORChain DEX). La part des frais versée aux stakers de TCY, un autre token, n'est pas comptée pour RUNE.",
@@ -5042,6 +5076,7 @@
       "raison_exclusion": null,
       "debut_programme": "2026-11-03",
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Depuis novembre 2026, une part des frais du réseau (payés par les clients qui réservent de la puissance de calcul) sert chaque jour à brûler des ATH, envoyés à l'adresse 0x…dEaD (contrat de burn 0xf8ec…f531 sur Arbitrum). Aucun rachat avant. Le 03/11/2026 est le premier burn compté par DefiLlama ; le blog officiel annonce seulement « novembre », et son bilan du 11/11/2026 (4 364 413 ATH brûlés au total) correspond aux burns comptés par DefiLlama du 03/11 au 11/11 (environ 4,33 M ATH au prix du jour) : aucun burn avant le 03/11. Avant cette date, le montant compté est 0. Compté : le Holders Revenue de DefiLlama.",
@@ -5234,6 +5269,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des revenus de SunSwap V2, de SunPump et de SunX rachète des SUN, brûlés par cycles de plusieurs mois : 678 547 188 SUN brûlés au total du 15/12/2021 au 25/07/2026 d'après l'annonce officielle du 51e cycle (9 025 027 SUN pour la période du 25/04 au 25/07/2026). DefiLlama ne compte que la part des frais de SunSwap V2 (1/6 des frais d'échange), et seulement depuis le 01/05/2026.",
@@ -5307,6 +5343,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Une part des frais des Index DTF (frais de plateforme) sert à racheter et brûler des RSR, et une part des rendements des Yield DTF est versée aux stakers de RSR (qui couvrent les pertes en cas de défaut). Les RSR de la trésorerie brûlés à la suite du vote du 25/09/2026 ne sont pas payés par les revenus : non comptés. Compté : le Holders Revenue de DefiLlama, égal ici à tout le revenu du protocole.",
@@ -5379,6 +5416,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": {
         "lancement": "2026-03-31",
         "depuis": "2026-04-02",
@@ -5486,6 +5524,7 @@
         "date": "2026-07-23",
         "premier_jour": "2026-07-25"
       },
+      "jours_sans_donnee": null,
       "jeunesse": {
         "lancement": "2026-07-23",
         "depuis": "2026-08-07",
@@ -5590,6 +5629,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "nest (DEX) verse les frais d'échange de ses pools sur HyperEVM aux détenteurs de NEST bloqués (veNEST) qui votent. Sur ses pools Elysium, comptées par DefiLlama depuis novembre 2026, 90 % des frais restent aux fournisseurs de liquidité et 10 % vont au projet. Il n'y a pas de burn. Une partie des veNEST appartient à des poches du projet, bloquées définitivement, qui reçoivent donc une partie des frais comptés ici : HYPE Engine (environ 27 % des veNEST ; ses frais achètent des HYPE), équipe, fonds écosystème et fonds d'assistance (les frais de ces deux fonds financent notamment des rachats de NEST, non comptés à part). La part versée à ces poches n'est pas déduite du montant compté.",
@@ -5711,6 +5751,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "À chaque retrait passant par un relayer inscrit sur Ethereum, des TORN sont prélevés sur le dépôt de ce relayer et distribués aux détenteurs qui ont bloqué leurs TORN dans la gouvernance, en proportion de leur part. Aucun TORN n'est brûlé ni racheté par le protocole. Compté : le Holders Revenue de DefiLlama, égal au revenu du protocole (aucune part ne va à une trésorerie).",
@@ -5781,6 +5822,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Pharaoh (DEX sur Avalanche) verse par défaut 100 % des frais des pools ouvertes au vote aux détenteurs de xPHAR (PHAR convertis) qui votent, chaque semaine. DefiLlama y ajoute les incitations de vote payées par des tiers. Convertir des PHAR en xPHAR brûle 50 % des PHAR, et la sortie directe en brûle encore 50 %, d'après la documentation. Des PHAR sont émis chaque semaine pour les fournisseurs de liquidité.",
@@ -5854,6 +5896,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Usual (émetteur du stablecoin USD0) verse chaque semaine en USD0 une part de ses revenus, 30 % d'après la documentation, aux détenteurs qui bloquent leurs USUALx (USUAL déposés) ; le reste va à la trésorerie de la DAO et ne compte pas. S'y ajoutent les pénalités en USUAL payées pour débloquer les bUSD0 avant terme : un tiers brûlé, un tiers aux USUALx, un tiers aux USUAL Star, le token de l'équipe et des investisseurs. Compté : le Holders Revenue de DefiLlama, qui inclut ces trois tiers. Sur 90 et 30 jours, le taux mesuré dépasse 30 % ; la part des pénalités et celle des versements en USD0 n'ont pas été séparées.",
@@ -6051,6 +6094,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Sat Rush (jeu de minage de Bitcoin sur Solana) prélève des frais sur les mises des joueurs. Une part rachète des RUSH sur le marché et les brûle, une autre est versée en Bitcoin aux détenteurs qui stakent leurs RUSH ; le reste des revenus va au protocole. Pendant la période mesurée, DefiLlama compte pour les détenteurs un tiers des frais du protocole (71 % rachat et burn, 29 % stakers), à partir du 17/09/2026 : c'est la part réservée aux rachats, pas une mesure de chaque achat. Le partage a changé en décembre 2026, après la période.",
@@ -6134,6 +6178,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Convex prélève 17 % des CRV gagnés par ses déposants : 10 % pour les stakers de cvxCRV, 4,5 % pour ceux de CVX, 2 % pour la trésorerie et 0,5 % pour celui qui lance la récolte (lu dans le contrat le 27/12/2026). Les détenteurs de CVX bloqués (vlCVX) touchent aussi des incitations de vote payées par des tiers via Votium : 7,26 M$ sur la période, soit la plus grande partie du montant. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, moins la part des stakers de cvxCRV.",
@@ -6423,6 +6468,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Yield Basis (pools à levier sur Bitcoin et ETH) garde une part des frais d'échange, plus grande quand davantage de dépôts sont stakés. Cette part est versée aux détenteurs de YB bloqués (veYB), chaque versement étant étalé sur 4 semaines. Depuis juillet 2026, une fraction (15 %, lu dans le contrat le 27/12/2026) va à une réserve du protocole et ne compte pas. Il n'y a ni rachat ni burn. Compté : le Holders Revenue de DefiLlama, soit les montants envoyés au contrat de distribution.",
@@ -6523,6 +6569,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Hydrex (DEX sur Base) verse ses frais d'échange aux détenteurs de HYDX bloqués qui votent (1,35 M$ sur la période), auxquels s'ajoutent des incitations de vote payées par des tiers (0,53 M$). Du 22/09 au 15/12/2026, des USDC de la réserve du protocole leur ont aussi été versés : environ 100 000 par semaine, puis 67 624 le 15/12, soit 1,27 M$ ; aucun autre versement de ce type n'est compté depuis, au 27/12/2026. D'après la documentation, cette réserve reçoit les USDC payés pour convertir des oHYDX en HYDX (0,82 M$ pendant la période). Le total versé (3,15 M$) dépasse donc les revenus de la période (2,70 M$) ; le taux est plafonné à 100 %. Il n'y a pas de rachat compté.",
@@ -6604,27 +6651,46 @@
       "verifie_le": "2026-12-27"
     },
     "apex": {
-      "statut": "hors_notation",
-      "motif": "revenus",
+      "statut": "rachats_gardes",
+      "motif": null,
       "score": null,
       "fourchette": null,
-      "motif_detail": {
-        "fr": "DefiLlama n'a aucune donnée pour ApeX les 21 et 22/08/2026 : les revenus sur 365 jours sont incomplets. Avec des données complètes, le projet serait affiché « Rachats gardés », sans note, car les APEX rachetés sont gardés.",
-        "en": "DefiLlama has no data for ApeX on 21 and 22 Aug 2026: revenue over 365 days is incomplete. With complete data, the project would be shown as “Buybacks held”, without a score, because the APEX bought back is held."
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
       },
-      "taux": null,
-      "facteur_dilution": null,
-      "revenus_usd": null,
-      "retenu_usd": null,
-      "exclu_usd": null,
-      "garde_usd": null,
-      "raison_exclusion": null,
+      "facteur_dilution": 0.8059400943695597,
+      "revenus_usd": {
+        "365j": 3320821.0,
+        "90j": 644506.0,
+        "30j": 307732.0
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 3283255.0,
+      "garde_usd": 3283255.0,
+      "raison_exclusion": {
+        "fr": "APEX rachetés et gardés à l'adresse du « Gorilla Bid Fund » : ni brûlés ni distribués.",
+        "en": "APEX bought back and held at the “Gorilla Bid Fund” address: neither burned nor distributed."
+      },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": {
+        "dates": [
+          "2026-08-21",
+          "2026-08-22"
+        ],
+        "revenus_ajoutes": 37566.0
+      },
       "jeunesse": null,
       "mecanisme": {
-        "fr": "ApeX (contrats perpétuels) rachète des APEX avec une part de ses revenus et les envoie à une adresse publique, le « Gorilla Bid Fund », avec un blocage annoncé de 3 ans. Ils ne sont ni brûlés ni distribués. DefiLlama ne mesure pas ces achats : il compte 50 % des frais, soit 3,28 M$ sur la période. Exemple en août 2026 : 200 000 APEX rachetés d'après l'annonce du projet, soit environ 58 000 $ au cours quotidien le plus haut du mois, contre 196 000 $ comptés par DefiLlama (sans le 21 ni le 22/08).",
-        "en": "ApeX (perpetual contracts) buys back APEX with part of its revenue and sends it to a public address, the “Gorilla Bid Fund”, with an announced 3-year lock. The tokens are neither burned nor distributed. DefiLlama does not measure these purchases: it counts 50% of fees, i.e. $3.28M over the period. Example in August 2026: 200,000 APEX bought back according to the project's announcement, about $58,000 at the month's highest daily price, versus $196,000 counted by DefiLlama (without 21 and 22 Aug)."
+        "fr": "ApeX (contrats perpétuels) rachète des APEX avec une part de ses revenus et les envoie à une adresse publique, le « Gorilla Bid Fund », avec un blocage annoncé de 3 ans. Ils ne sont ni brûlés ni distribués, donc non comptés. Montant affiché : celui de DefiLlama (50 % des frais, 3,28 M$), qui ne mesure pas les achats. Le vrai montant peut être plus faible : en août 2026, 200 000 APEX rachetés d'après l'annonce du projet, soit environ 58 000 $ au cours quotidien le plus haut du mois, contre 196 000 $ comptés par DefiLlama. Il peut aussi être plus élevé, car le programme prévoit d'utiliser aussi 12 M$ de revenus passés.",
+        "en": "ApeX (perpetual contracts) buys back APEX with part of its revenue and sends it to a public address, the “Gorilla Bid Fund”, with an announced 3-year lock. The tokens are neither burned nor distributed, so not counted. Amount shown: DefiLlama's (50% of fees, $3.28M), which does not measure purchases. The real amount may be lower: in August 2026, 200,000 APEX bought back according to the project's announcement, about $58,000 at the month's highest daily price, versus $196,000 counted by DefiLlama. It may also be higher, since the program also plans to use $12M of past revenue."
       },
       "garde": [
         {
@@ -6671,7 +6737,62 @@
           ]
         }
       ],
-      "circulation": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 127268480.17956755,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 157913077.0,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 127,3 M → 157,9 M APEX. Trois hausses en un jour ne sont pas expliquées ; elles ne changent rien ici, car le projet n'a pas de note.",
+          "en": "Circulating supply from CoinGecko: 127.3M → 157.9M APEX. Three one-day rises are not explained; they change nothing here, since the project has no score."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-09"
+            ],
+            "variation": 11000006.0,
+            "explique": false,
+            "texte": {
+              "fr": "Cause non établie.",
+              "en": "Cause not established."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-07-15"
+            ],
+            "variation": 7784835.0,
+            "explique": false,
+            "texte": {
+              "fr": "Cause non établie.",
+              "en": "Cause not established."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-09-09"
+            ],
+            "variation": 8825836.0,
+            "explique": false,
+            "texte": {
+              "fr": "Cause non établie.",
+              "en": "Cause not established."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 130302400.0,
+          "fin_sans_baisses": 157913077.0,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
       "sources": [
         {
           "label": {
@@ -6707,9 +6828,16 @@
             "en": "DefiLlama code: ApeX Omni"
           },
           "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/apex-omni.ts"
+        },
+        {
+          "label": {
+            "fr": "Metaverse Post : annonce du programme (12 M$ de revenus passés)",
+            "en": "Metaverse Post: program announcement ($12M of past revenue)"
+          },
+          "url": "https://mpost.io/apex-protocol-launches-12m-apex-buyback-program-to-reinforce-long-term-ecosystem-commitment/"
         }
       ],
-      "verifie_le": "2026-12-27"
+      "verifie_le": "2026-12-29"
     },
     "pons": {
       "statut": "en_verification",
@@ -6741,6 +6869,7 @@
         "date": "2026-07-13",
         "premier_jour": "2026-07-13"
       },
+      "jours_sans_donnee": null,
       "jeunesse": {
         "lancement": "2026-07-13",
         "depuis": "2026-07-15",
@@ -6831,6 +6960,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "THORSwap annonce verser 55 % de ses revenus aux stakers et fournisseurs de liquidité de THOR (en USDC ou en THOR) et consacrer 20 % à racheter puis brûler des THOR. DefiLlama compte ces 75 % sans mesurer les versements (3,41 M$). Compté ici : ce qui est arrivé d'après la blockchain, soit 1,36 M$ aux stakers et 0,47 M$ de THOR brûlés, 40,2 % des revenus. Les versements suivaient la règle annoncée jusqu'à mi-mai 2026 ; ils se sont presque arrêtés de mi-mai à mi-juillet, puis de début septembre à début novembre. Le 15/12/2026, 79 881 USDC non versés se trouvaient dans l'ancien contrat de distribution (V5) ; ils compteront s'ils sont versés.",
@@ -6920,6 +7050,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "RamsesX (DEX) attribue les frais d'échange de ses pools aux détenteurs de RAM convertis en xRAM qui votent, auxquels s'ajoutent des incitations de vote payées par des tiers. Sur Robinhood Chain, la part du protocole rachète des RAM envoyés à une adresse de burn. Compté d'après la blockchain : 2,03 M$ reçus par les votants sur HyperEVM, et 0,47 M$ de tokens brûlés sur Robinhood Chain, lus jour par jour à l'adresse de burn et valorisés au prix du jour. Du 16/08 au 14/10/2026, des utilisateurs, dont un signataire du Safe (multisig) du projet, brûlaient du r33 (xRAM liquide) pour recevoir les frais accumulés (0,23 M$) ; depuis le 14/10, un module achète des RAM et les brûle (0,24 M$). 1 million de r33 brûlés par ce Safe le 02/09/2026 (environ 0,15 M$), sans frais reçus en échange, ne sont pas comptés : rien ne les relie aux revenus. Avec eux, la note serait de 70,9. Sur Elysium, les frais rachètent un autre token, « Elysium RAM », sans pont avec RAM d'après la documentation officielle : ils ne sont pas comptés. Une partie des xRAM vient de la part de la trésorerie au lancement (23 % des RAM) ; ce qu'elle reçoit n'est pas déduit.",
@@ -7016,6 +7147,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Venus (prêts et emprunts, surtout sur BNB Chain) consacre 40 % de ses revenus d'intérêts et 20 % des pénalités de liquidation de BNB Chain aux utilisateurs qui stakent des XVS. Jusqu'en juin 2026, la moitié de la part des intérêts et toute celle des liquidations rachetaient des XVS versés aux stakers du coffre ; depuis le 01/07/2026, tout va au programme Prime. Le reste va à la trésorerie et à un fonds de risque ; jusqu'au 29/01/2026, une partie finançait aussi un burn de BNB, non compté. Il n'y a pas de burn de XVS. Compté : le Holders Revenue de DefiLlama, calculé avec les parts lues dans le contrat qui répartit les revenus, sans les intérêts jamais payés d'un ancien marché (TUSD) : 1,28 M$ retirés des revenus et 0,51 M$ du reversé. Ce marché n'avait plus de liquidités et son taux s'emballait, jusqu'à ce que Venus le mette à zéro le 01/10/2026. Pour septembre 2026, Venus annonce 58 000 $ pour les stakers, DefiLlama en compte 405 000. Avec les chiffres de DefiLlama, la note serait de 29,0.",
@@ -7187,6 +7319,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "SSV Network (infrastructure de validateurs Ethereum) verse depuis le 22/04/2026 tous ses frais de réseau, en ETH, aux détenteurs qui stakent leurs SSV (cSSV) : 1,55 M$ sur la période. Avant, ces frais allaient à la DAO, qui en brûlait la moitié chaque mois : 0,49 M$ de SSV brûlés de janvier à avril 2026, pour 0,96 M$ de frais. Compté : le Holders Revenue de DefiLlama, soit ces deux montants.",
@@ -7287,6 +7420,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Railgun (transferts privés) prélève 0,25 % à l'entrée et à la sortie des fonds. Sur Ethereum et Arbitrum, ces frais vont à la DAO, dont la trésorerie verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL : 2 % jusqu'en juillet 2026, 4,2 % depuis. C'est une fraction de tout le stock, qui contient aussi des frais d'années passées. Il n'y a ni rachat ni burn. Les revenus comptés comprennent 0,18 M$ de Polygon et BNB Chain, qui ont leurs propres tokens ; sans eux, la note serait de 41,2. Compté : le Holders Revenue de DefiLlama, soit les WETH et DAI reçus par le contrat qui paie les stakers sur Ethereum. Les RAIL versés en plus par la trésorerie ne viennent pas des frais : non comptés.",
@@ -7404,6 +7538,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "dYdX (contrats perpétuels) partage ses frais nets ainsi depuis le vote du 13/11/2025 : 75 % rachètent des DYDX, 15 % vont aux stakers, 5 % à la trésorerie de la DAO et 5 % au coffre de liquidité. Les DYDX rachetés sont stakés et gardés sur un compte géré par la Treasury SubDAO : ils ne sont ni brûlés ni distribués, donc non comptés et affichés à part. Compté : la part de DefiLlama versée aux stakers, avant la commission des validateurs. Une partie revient à la DAO, qui stake aussi : environ 44 000 $ au premier semestre 2026 d'après son bilan, soit un cinquième du montant compté sur ce semestre ; ce qu'elle reçoit n'est pas déduit.",
@@ -7540,6 +7675,7 @@
         "date": "2026-08-18",
         "premier_jour": "2026-08-18"
       },
+      "jours_sans_donnee": null,
       "jeunesse": {
         "lancement": "2026-10-20",
         "depuis": "2026-10-26",
@@ -7696,6 +7832,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "L'émetteur du token GRVT (plateforme de contrats perpétuels) rachète des GRVT sur le marché par un intermédiaire, puis les brûle avec la fonction du contrat. Des rachats mensuels sont prévus, mais montant et date restent à la discrétion de la Fondation, qui alloue les fonds, et de l'émetteur ; la part des revenus utilisée n'est pas annoncée. Lu on-chain : 2,0 M GRVT brûlés au 15/12/2026 et 2,8 M au 28/12/2026, sur 1 milliard.",
@@ -7753,6 +7890,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "GODL (jeu de minage sur Solana) prélève 10 % des SOL des cases perdantes à chaque tour pour racheter des GODL. D'après la documentation, 10 % des GODL achetés vont aux stakers et des GODL brûlés peuvent être recréés tant que l'offre reste sous 2,1 M ; d'après DefiLlama, le reste des achats est brûlé. À part, 1,2 % des SOL misés achètent de l'or tokenisé pour les stakers et les détenteurs de GODL non réclamés. DefiLlama ne mesure pas les achats : il compte 99 % des SOL reçus par la trésorerie.",
@@ -7819,6 +7957,7 @@
       "raison_exclusion": null,
       "debut_programme": "2026-03-10",
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Veranta (contrats perpétuels, ex-Avantis) consacre depuis le 10/03/2026 sa part des frais d'ouverture, de fermeture et de gains, 30 %, à des rachats quotidiens d'AVNT envoyés à l'adresse de burn. Les frais de liquidation et d'exécution des ordres sont comptés dans les revenus mais restent au protocole ; avant le 10/03/2026, rien n'était reversé. Compté : le Holders Revenue de DefiLlama. Contrôle on-chain : converti en AVNT au prix de chaque jour, il donne 11,14 M du 10/03 au 28/12/2026 ; l'adresse de burn en contient 11,17 M.",
@@ -8011,6 +8150,7 @@
         "date": "2026-07-10",
         "premier_jour": "2026-07-10"
       },
+      "jours_sans_donnee": null,
       "jeunesse": {
         "lancement": "2026-07-10",
         "depuis": "2026-07-13",
@@ -8115,6 +8255,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Overtime (paris sportifs) rachète des OVER sur le marché avec une partie de ses revenus, à rythme fixe, puis les brûle par lots sur Ethereum. Compté : le Holders Revenue de DefiLlama, soit les USDC dépensés par le contrat de rachat, environ 4,6 M OVER au prix de chaque jour. Contrôle on-chain : 8,68 M OVER ont été brûlés sur la période, donc plus que les rachats. Les 4 M restants viennent de la trésorerie ; le site annonce qu'une part des mises en OVER est brûlée, mais nous n'avons pas pu séparer ces OVER du stock de la trésorerie : non comptés. Avec tous les burns, au prix du jour du burn, la note serait de 55,7.",
@@ -8204,6 +8345,7 @@
       },
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Maple (prêts aux institutions) consacre une part de ses revenus à racheter des SYRUP : 25 % prévus pour le Syrup Strategic Fund jusqu'en juin 2026, puis 10, 20 ou 30 % selon les revenus du mois. Les SYRUP rachetés vont à ce fonds, qui peut s'en servir pour ses autres missions : ni brûlés ni distribués, donc non comptés et affichés à part. Le compte qui les reçoit en a envoyé presque autant ailleurs. Montant affiché : les rachats publiés par Maple, dont nous avons retrouvé on-chain les 8,3 M SYRUP. DefiLlama compte 2,73 M$ parce qu'il suppose une part fixe des revenus, alors qu'aucun rachat n'est publié pour les mois de décembre 2025 à mai 2026.",
@@ -8457,10 +8599,11 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Tree News (actualités et terminal de trading) fait payer ses abonnements en TREE brûlés ; un paiement dans un autre token achète des TREE qui sont brûlés dans la même opération. Le fondateur déclare que tous les abonnements sont brûlés. Contrôle on-chain : sur 12 jours tirés au hasard, 25 des 27 burns lus sur Ethereum valent de 440 à 510 $ ou de 2 060 à 2 540 $ au prix du début du jour, donc proches des deux prix d'abonnement (500 et 2 500 $). Compté : le Holders Revenue de DefiLlama. Il est égal aux revenus parce que DefiLlama ne connaît que ces burns ; nous n'avons trouvé aucune publication sur d'autres recettes. À part, 0,64 M TREE achetés pour 193 200 USDT par le compte « assistance fund » sont gardés, pas brûlés : non comptés.",
-        "en": "Tree News (news and trading terminal) has its subscriptions paid in burned TREE; a payment in another token buys TREE that is burned in the same operation. The founder states that all subscriptions are burned. On-chain check: over 12 randomly drawn days, 25 of the 27 burns read on Ethereum are worth $440 to $510 or $2,060 to $2,540 at the price at the start of the day, so close to the two subscription prices ($500 and $2,500). Counted: DefiLlama's Holders Revenue. It equals revenue because DefiLlama only knows of these burns; we have found no publication about other income. Separately, 0.64M TREE bought for 193,200 USDT by the “assistance fund” account is held, not burned: not counted."
+        "fr": "Tree News (actualités et terminal de trading) fait payer ses abonnements en TREE brûlés : d'après sa documentation, l'abonné brûle des TREE pour obtenir des crédits. Le fondateur déclare que tous les abonnements sont brûlés. Contrôle on-chain : sur 12 jours tirés au hasard, 25 des 27 burns lus sur Ethereum valent de 440 à 510 $ ou de 2 060 à 2 540 $ au prix du début du jour, donc proches des deux prix d'abonnement (500 et 2 500 $). Compté : le Holders Revenue de DefiLlama. Il est égal aux revenus parce que DefiLlama ne connaît que ces burns. Nous n'avons trouvé aucune source montrant d'autres recettes pendant la période, mais elles ne sont pas vérifiables : l'accès à vie par NFT (100 NFT, aucun créé pendant la période) peut rapporter des commissions de revente. À part, 0,64 M TREE achetés pour 193 200 USDT par le compte « assistance fund » sont gardés, pas brûlés : non comptés. Ces USDT étaient déjà sur le compte avant la période, et leur origine n'est pas publiée.",
+        "en": "Tree News (news and trading terminal) has its subscriptions paid in burned TREE: according to its documentation, subscribers burn TREE to obtain credits. The founder states that all subscriptions are burned. On-chain check: over 12 randomly drawn days, 25 of the 27 burns read on Ethereum are worth $440 to $510 or $2,060 to $2,540 at the price at the start of the day, so close to the two subscription prices ($500 and $2,500). Counted: DefiLlama's Holders Revenue. It equals revenue because DefiLlama only knows of these burns. We have found no source showing other income during the period, but this cannot be verified: lifetime access by NFT (100 NFTs, none created during the period) can bring in resale fees. Separately, 0.64M TREE bought for 193,200 USDT by the “assistance fund” account is held, not burned: not counted. This USDT was already in the account before the period, and its origin is not published."
       },
       "garde": [
         {
@@ -8531,6 +8674,13 @@
         },
         {
           "label": {
+            "fr": "Tree : documentation des abonnements (crédits et NFT)",
+            "en": "Tree: subscription documentation (credits and NFT)"
+          },
+          "url": "https://docs.treeofalpha.com/welcome/how-to-subscribe"
+        },
+        {
+          "label": {
             "fr": "Compte X du fondateur (message du 25/08/2025 : tous les abonnements brûlent des tokens)",
             "en": "Founder's X account (post of 25 Aug 2025: all subscriptions burn tokens)"
           },
@@ -8554,30 +8704,116 @@
       "verifie_le": "2026-12-29"
     },
     "orca": {
-      "statut": "hors_notation",
-      "motif": "revenus",
-      "score": null,
+      "statut": "en_verification",
+      "motif": null,
+      "score": 33.83349129720567,
       "fourchette": null,
-      "motif_detail": {
-        "fr": "DefiLlama n'a aucune donnée pour Orca les 20 et 21/03/2026 : les revenus sur 365 jours sont incomplets. À titre d'information, sans ces deux jours : 2,57 M$ reversés pour 7,44 M$ de revenus, et une circulation presque stable (60,2 M → 60,8 M ORCA d'après CoinGecko), soit une note d'environ 34 (33 en comptant 13 % des frais toute l'année : DefiLlama n'en compte que 12 % jusqu'au 11/08/2026).",
-        "en": "DefiLlama has no data for Orca on 20 and 21 Mar 2026: revenue over 365 days is incomplete. For information, without these two days: $2.57M returned for $7.44M of revenue, and an almost stable circulating supply (60.2M → 60.8M ORCA according to CoinGecko), i.e. a score of about 34 (33 if 13% of fees is counted all year: DefiLlama only counts 12% until 11 Aug 2026)."
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.3419163864446502,
+        "90j": 0.26199405966858347,
+        "30j": 0.0923072882641253
       },
-      "taux": null,
-      "facteur_dilution": null,
-      "revenus_usd": null,
-      "retenu_usd": null,
-      "exclu_usd": null,
+      "facteur_dilution": 0.989525294444543,
+      "revenus_usd": {
+        "365j": 7526770.0,
+        "90j": 2586051.0,
+        "30j": 609226.0
+      },
+      "retenu_usd": {
+        "365j": 2573526.0,
+        "90j": 677530.0,
+        "30j": 56236.0
+      },
+      "exclu_usd": 0.0,
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": {
+        "dates": [
+          "2026-03-20",
+          "2026-03-21"
+        ],
+        "revenus_ajoutes": 86954.0
+      },
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Orca (DEX sur Solana) prélève 13 % des frais d'échange ; une part rachète des ORCA chaque heure, déposés dans le coffre des stakers (xORCA). Compté : le Holders Revenue de DefiLlama, un calcul (part des frais : 20 %, 40 %, puis 10 % depuis le 30/10/2026), pas une mesure des achats. Contrôle on-chain approché (une lecture du coffre par semaine environ) : 2,4 M ORCA, soit près de 2,9 M$ au prix du moment, contre 2,57 M$ pour DefiLlama. L'écart vient en partie de semaines d'achats plus gros, comme fin février 2026, faits par le même compte de rachat. Les ORCA achetés par le compte que gère l'équipe ne sont pas comptés.",
-        "en": "Orca (a DEX on Solana) takes 13% of swap fees; a share buys back ORCA every hour, deposited into the stakers' vault (xORCA). Counted: DefiLlama's Holders Revenue, a calculation (share of fees: 20%, 40%, then 10% since 30 Oct 2026), not a measure of purchases. Approximate on-chain check (about one reading of the vault per week): 2.4M ORCA, close to $2.9M at the price of the time, versus $2.57M for DefiLlama. Part of the gap comes from weeks of larger purchases, such as late February 2026, made by the same buyback account. ORCA bought by the account the team manages is not counted."
+        "fr": "Orca (DEX sur Solana) prélève 13 % des frais d'échange ; une part rachète des ORCA chaque heure, déposés dans le coffre des stakers (xORCA). Compté : le Holders Revenue de DefiLlama, un calcul (part des frais : 20 %, 40 %, puis 10 % depuis le 30/10/2026), pas une mesure des achats. Contrôle on-chain approché (une lecture du coffre par semaine environ) : 2,4 M ORCA, soit près de 2,9 M$ au prix du moment, contre 2,57 M$ pour DefiLlama. L'écart vient en partie de semaines d'achats plus gros, comme fin février 2026, faits par le même compte de rachat. DefiLlama ne compte que 12 % des frais dans les revenus jusqu'au 11/08/2026 ; avec 13 % toute l'année, la note serait de 32,5. Les ORCA achetés par le compte que gère l'équipe ne sont pas comptés.",
+        "en": "Orca (a DEX on Solana) takes 13% of swap fees; a share buys back ORCA every hour, deposited into the stakers' vault (xORCA). Counted: DefiLlama's Holders Revenue, a calculation (share of fees: 20%, 40%, then 10% since 30 Oct 2026), not a measure of purchases. Approximate on-chain check (about one reading of the vault per week): 2.4M ORCA, close to $2.9M at the price of the time, versus $2.57M for DefiLlama. Part of the gap comes from weeks of larger purchases, such as late February 2026, made by the same buyback account. DefiLlama only counts 12% of fees as revenue until 11 Aug 2026; with 13% all year, the score would be 32.5. ORCA bought by the account the team manages is not counted."
       },
       "garde": null,
-      "circulation": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 60161875.63458746,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 60798724.370516,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko, presque stable : 60,2 M → 60,8 M ORCA. Deux fois, elle est montée à 75,0 M (tous les ORCA créés) avant de revenir le lendemain : ces sauts communs à d'autres tokens ne changent pas la mesure.",
+          "en": "Circulating supply from CoinGecko, almost stable: 60.2M → 60.8M ORCA. Twice, it rose to 75.0M (all ORCA created) before returning the next day: these jumps, shared with other tokens, do not change the measurement."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-02-10",
+              "2026-02-11"
+            ],
+            "variation": -0.4198100194334984,
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : +14,8 M ORCA, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +14.8M ORCA, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-03-12",
+              "2026-03-13"
+            ],
+            "variation": -0.3547760099172592,
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : +14,8 M ORCA, repris le lendemain. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +14.8M ORCA, reversed the next day. Other tokens unrelated to this project jump and return on the same dates."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
+          }
+        ],
+        "regle_transition": null
+      },
       "sources": [
         {
           "label": {
@@ -8649,6 +8885,7 @@
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Hookit (lancement de tokens sur Ink) prélève 1 % sur chaque échange. D'après sa documentation, 30 % de cette commission reviennent au protocole (20 % chez les lanceurs partenaires, d'après DefiLlama), qui en consacre 80 % à racheter des HKT, brûlés ; 10 % achètent le token échangé et le distribuent aux détenteurs de HKT. DefiLlama compte ces parts, pas chaque achat. Lu sur l'explorateur d'Ink le 29/12/2026 : 97,1 M HKT ont été retirés de l'offre depuis le lancement, sur 1 milliard.",
@@ -8722,6 +8959,7 @@
       "raison_exclusion": null,
       "debut_programme": "2026-09-29",
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
         "fr": "Bankr (outil d'IA pour échanger et lancer des tokens, surtout sur Base) achète des BNKR chaque semaine avec une partie des revenus des lancements et les verse aux détenteurs qui stakent, depuis le 29/09/2026 : 30 % d'après l'annonce du fondateur ; la documentation indique 0,175 % de chaque échange, sur Base. DefiLlama ne compte aucun versement avant, alors que 95 % des revenus de la période datent d'avant. Compté : le Holders Revenue de DefiLlama, lu dans le contrat de staking ; premier versement retrouvé on-chain (125,0 M BNKR). Non comptés : les BNKR rachetés et gardés par le projet, et 422,8 M BNKR envoyés à l'adresse de burn le 03/09/2026 (environ 99 000 $) par le compte qui a lancé le premier versement aux stakers, car nous n'avons pas établi leur origine ; avec eux, la note serait de 3,1. Comme pour les autres projets, ce que Bankr reçoit pour ses propres BNKR stakés n'est pas déduit.",
@@ -8796,30 +9034,58 @@
       "verifie_le": "2026-12-29"
     },
     "aquarius": {
-      "statut": "hors_notation",
-      "motif": "revenus",
-      "score": null,
+      "statut": "en_verification",
+      "motif": null,
+      "score": 83.8165787746331,
       "fourchette": null,
-      "motif_detail": {
-        "fr": "Deux données manquent. DefiLlama n'a rien pour le 29/11/2026. Et la circulation de CoinGecko est restée à 35,91 milliards d'AQUA jusqu'au 20/07/2026, puis est passée à 43,87 milliards en un jour : c'est sans doute une mise à jour de son chiffre, car environ 7 M AQUA par jour seulement sont prévus pour les récompenses. Selon la façon de compter cette hausse, la note irait d'environ 80 à 98. À revoir quand nous aurons lu les comptes d'Aquarius on-chain.",
-        "en": "Two pieces of data are missing. DefiLlama has nothing for 29 Nov 2026. And CoinGecko's circulating supply stayed at 35.91 billion AQUA until 20 Jul 2026, then went to 43.87 billion in one day: this is probably an update of its figure, since only about 7M AQUA a day are set aside for rewards. Depending on how this rise is counted, the score would range from about 80 to 98. To be reviewed once we have read Aquarius's accounts on-chain."
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9961375581614828,
+        "90j": 0.9871992946807171,
+        "30j": 0.9517761680321387
       },
-      "taux": null,
-      "facteur_dilution": null,
-      "revenus_usd": null,
-      "retenu_usd": null,
-      "exclu_usd": null,
+      "facteur_dilution": 0.8414157069765428,
+      "revenus_usd": {
+        "365j": 789397.0,
+        "90j": 238190.0,
+        "30j": 63226.0
+      },
+      "retenu_usd": {
+        "365j": 786348.0,
+        "90j": 235141.0,
+        "30j": 60177.0
+      },
+      "exclu_usd": 0.0,
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": {
+        "dates": [
+          "2026-11-29"
+        ],
+        "revenus_ajoutes": 3049.0
+      },
       "jeunesse": null,
       "mecanisme": {
         "fr": "Aquarius (DEX sur Stellar) garde la moitié des frais d'échange pour les détenteurs d'AQUA : ils sont convertis en AQUA et versés à ceux qui bloquent leurs AQUA (ICE) et votent. Des projets tiers paient aussi ces votes ; DefiLlama compte les deux. Rien n'est gardé par le protocole d'après DefiLlama, donc revenus et montants reversés sont égaux.",
         "en": "Aquarius (a DEX on Stellar) keeps half of swap fees for AQUA holders: they are converted into AQUA and paid to those who lock their AQUA (ICE) and vote. Third-party projects also pay for these votes; DefiLlama counts both. The protocol keeps nothing according to DefiLlama, so revenue and amounts returned are equal."
       },
       "garde": null,
-      "circulation": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 37600165002,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 44686787625,
+        "note": {
+          "fr": "Règle actuelle de CoinGecko, lue on-chain aux deux dates : AQUA existants moins ceux des onze comptes d'allocation publiés par Aquarius. L'offre passe de 37,6 à 44,7 milliards. La règle redonne le chiffre de CoinGecko à 0,06 % près aux six jours contrôlés depuis le 22/07/2026 ; avant, son chiffre restait figé à 35,9 milliards. Principale hausse : 5,1 milliards sortis du compte des investisseurs le 24/04/2026. Sur ce total, 4,1 milliards n'ont pas bougé d'un nouveau compte qui partage trois signataires avec l'ancien ; CoinGecko les compte en circulation, la note aussi. Sans eux, elle serait de 92,3.",
+          "en": "CoinGecko's current rule, read on-chain on both dates: existing AQUA minus the AQUA in the eleven allocation accounts published by Aquarius. Supply goes from 37.6 to 44.7 billion. The rule gives CoinGecko's figure within 0.06% on the six days checked since 22 Jul 2026; before that, its figure stayed frozen at 35.9 billion. Main rise: 5.1 billion left the investors' account on 24 Apr 2026. Of this total, 4.1 billion has not moved from a new account that shares three signers with the old one; CoinGecko counts it as circulating, and so does the score. Without it, the score would be 92.3."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
       "sources": [
         {
           "label": {
@@ -8855,6 +9121,20 @@
             "en": "Lumen Loop: fee split and proposal 677"
           },
           "url": "https://lumenloop.com/governance/use-10-aquarius-trading-fees-burn-aqua"
+        },
+        {
+          "label": {
+            "fr": "Stellar Expert : nouveau compte de 4,1 milliards d'AQUA",
+            "en": "Stellar Expert: new account with 4.1 billion AQUA"
+          },
+          "url": "https://stellar.expert/explorer/public/account/GCIOELMGLNV7I5YPSU3XTH5ACLSJ5KSVMCSXKZMZVZEG2VRMOFTVQKRE"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_aquarius.json"
         }
       ],
       "verifie_le": "2026-12-29"
@@ -8862,13 +9142,13 @@
     "resupply": {
       "statut": "en_verification",
       "motif": null,
-      "score": 43.71806267175854,
+      "score": 39.73765701214824,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.9333510331306101,
-        "90j": 0.9333261876179043,
-        "30j": 0.9333814067006878
+        "365j": 0.8483720677411825,
+        "90j": 0.8555740867775682,
+        "30j": 1.080421196657052
       },
       "facteur_dilution": 0.46839893159084095,
       "revenus_usd": {
@@ -8877,19 +9157,20 @@
         "30j": 54084.0
       },
       "retenu_usd": {
-        "365j": 801882.52,
-        "90j": 217689.0,
-        "30j": 50481.0
+        "365j": 728873.39,
+        "90j": 199554.1,
+        "30j": 58433.5
       },
       "exclu_usd": 0.0,
       "garde_usd": null,
       "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
+      "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Resupply (prêts en stablecoin reUSD, Ethereum) verse chaque semaine 70 % de ses frais, en reUSD, aux détenteurs qui stakent leurs RSUP. Compté : le Holders Revenue de DefiLlama. Contrôle on-chain : environ 757 000 reUSD versés aux stakers sur la même période, contre 802 000 $ comptés d'après les frais ; avec les seuls versements, la note serait de 41,3. Les 25 % destinés aux épargnants en reUSD et au fonds d'assurance ne sont pas dans les revenus de DefiLlama ; en les ajoutant, la note serait de 32,8. Convex et Yearn touchent environ 30 % des versements avec leurs RSUP stakés sans retrait possible ; comme pour les autres projets, cette part n'est pas déduite.",
-        "en": "Resupply (loans in the reUSD stablecoin, Ethereum) pays 70% of its fees every week, in reUSD, to holders who stake their RSUP. Counted: DefiLlama's Holders Revenue. On-chain check: about 757,000 reUSD paid to stakers over the same period, versus $802,000 counted from fees; with payments only, the score would be 41.3. The 25% for reUSD savers and the insurance pool is not in DefiLlama's revenue; adding it, the score would be 32.8. Convex and Yearn receive about 30% of payments through their permanently staked RSUP; as for other projects, this share is not deducted."
+        "fr": "Resupply (prêts en stablecoin reUSD, Ethereum) annonce verser chaque semaine 70 % de ses frais, en reUSD, aux détenteurs qui stakent leurs RSUP. DefiLlama compte ces 70 % sans mesurer les versements (0,80 M$). Compté ici : ce que le contrat de staking a versé d'après la blockchain, soit 756 879 reUSD, ou 0,73 M$ au prix de chaque jour (0,96 $ en moyenne). Avec le chiffre de DefiLlama, la note serait de 43,7. Sur 30 jours, les versements dépassent les revenus : ils sont fixés semaine par semaine et suivent les frais avec retard. Les 25 % destinés aux épargnants en reUSD et au fonds d'assurance ne sont pas dans les revenus de DefiLlama ; en les ajoutant, la note serait de 29,8. Convex et Yearn touchent environ 30 % des versements avec leurs RSUP stakés sans retrait possible ; comme pour les autres projets, cette part n'est pas déduite.",
+        "en": "Resupply (loans in the reUSD stablecoin, Ethereum) says it pays 70% of its fees every week, in reUSD, to holders who stake their RSUP. DefiLlama counts this 70% without measuring payments ($0.80M). Counted here: what the staking contract paid according to the blockchain, i.e. 756,879 reUSD, or $0.73M at each day's price ($0.96 on average). With DefiLlama's figure, the score would be 43.7. Over 30 days, payments exceed revenue: they are set week by week and follow fees with a delay. The 25% for reUSD savers and the insurance pool is not in DefiLlama's revenue; adding it, the score would be 29.8. Convex and Yearn receive about 30% of payments through their permanently staked RSUP; as for other projects, this share is not deducted."
       },
       "garde": null,
       "circulation": {
@@ -8900,8 +9181,8 @@
         "date_fin": "2026-12-15",
         "fin": 31129631.94,
         "note": {
-          "fr": "Circulation tirée de CoinGecko : 14,6 M → 31,1 M RSUP, avec les déblocages et les émissions. Notre lecture on-chain en est proche : l'offre créée moins les RSUP pas encore débloqués et ceux que Convex et Yearn stakent sans retrait possible passe de 14,3 M à 29,1 M. Avec ces chiffres, la note serait de 45,9.",
-          "en": "Circulating supply from CoinGecko: 14.6M → 31.1M RSUP, with vesting and emissions. Our on-chain reading is close: the supply created minus RSUP not yet vested and the RSUP that Convex and Yearn stake permanently goes from 14.3M to 29.1M. With these figures, the score would be 45.9."
+          "fr": "Circulation tirée de CoinGecko : 14,6 M → 31,1 M RSUP, avec les déblocages et les émissions. Notre lecture on-chain en est proche : l'offre créée moins les RSUP pas encore débloqués et ceux que Convex et Yearn stakent sans retrait possible passe de 14,3 M à 29,1 M. Avec ces chiffres, la note serait de 41,8.",
+          "en": "Circulating supply from CoinGecko: 14.6M → 31.1M RSUP, with vesting and emissions. Our on-chain reading is close: the supply created minus RSUP not yet vested and the RSUP that Convex and Yearn stake permanently goes from 14.3M to 29.1M. With these figures, the score would be 41.8."
         },
         "sauts": [],
         "regle_transition": null
@@ -8944,8 +9225,15 @@
         },
         {
           "label": {
-            "fr": "Notre lecture on-chain : versements et offre",
-            "en": "Our on-chain reading: payments and supply"
+            "fr": "Notre lecture on-chain : versements en dollars",
+            "en": "Our on-chain reading: payments in dollars"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_resupply.json"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : relevés du contrat et offre",
+            "en": "Our on-chain reading: contract readings and supply"
           },
           "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot6.json"
         }

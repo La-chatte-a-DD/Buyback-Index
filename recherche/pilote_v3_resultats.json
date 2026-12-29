@@ -1,6 +1,6 @@
 {
   "date_calcul": "2026-12-17T09:01:34.713598+00:00",
-  "date_recalcul": "2026-12-29T17:33:11.215117+00:00",
+  "date_recalcul": "2026-12-29T19:49:00.115792+00:00",
   "date_fin": "2026-12-15",
   "date_debut_circulation": "2025-12-15",
   "projets": {
@@ -32315,7 +32315,14 @@
               "somme": 6566518.0,
               "jours_manquants": 2,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-08-21",
+                  "2026-08-22"
+                ],
+                "plafond": 75132.0
+              }
             },
             "90j": {
               "somme": 1289018.0,
@@ -32337,7 +32344,14 @@
               "somme": 3283255.0,
               "jours_manquants": 2,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-08-21",
+                  "2026-08-22"
+                ],
+                "plafond": 37566.0
+              }
             },
             "90j": {
               "somme": 644506.0,
@@ -32359,7 +32373,14 @@
               "somme": 3283255.0,
               "jours_manquants": 2,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-08-21",
+                  "2026-08-22"
+                ],
+                "plafond": 37566.0
+              }
             },
             "90j": {
               "somme": 644506.0,
@@ -32984,7 +33005,7 @@
             }
           ]
         },
-        "retenu_365j": null,
+        "retenu_365j": 0.0,
         "retenu_90j": 0.0,
         "retenu_30j": 0.0,
         "exclu_365j": 3283255.0,
@@ -32997,20 +33018,27 @@
             "montant": 3283255.0,
             "raison": "APEX rachetés gardés à l'adresse 0x18A4…527B (multisig, blocage de 3 ans annoncé), ni brûlés ni distribués : toute la fenêtre"
           }
-        ],
-        "manque": "Holders Revenue incomplet sur 365 j"
+        ]
       },
       "part_frais_365j": "non calculable",
-      "taux_HR_365j": "non calculable",
-      "taux_retenu_365j": "à compléter",
+      "taux_HR_365j": 0.9886877371589736,
+      "taux_retenu_365j": 0.0,
       "part_frais_90j": 0.4999976726469297,
       "taux_HR_90j": 1.0,
       "taux_retenu_90j": 0.0,
       "part_frais_30j": 0.49999837521487783,
       "taux_HR_30j": 1.0,
       "taux_retenu_30j": 0.0,
-      "score_E2_brut": "non calculable",
-      "score_E21": "à compléter"
+      "score_E2_brut": 79.68230881879296,
+      "score_E21": 0.0,
+      "jours_acceptes": {
+        "dates": [
+          "2026-08-21",
+          "2026-08-22"
+        ],
+        "revenus_ajoutes": 37566.0,
+        "ecart": 0.0
+      }
     },
     "pons": {
       "nom": "Pons",
@@ -43251,7 +43279,14 @@
               "somme": 59582031.0,
               "jours_manquants": 2,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-03-20",
+                  "2026-03-21"
+                ],
+                "plafond": 724620.0
+              }
             },
             "90j": {
               "somme": 19892698.0,
@@ -43273,7 +43308,14 @@
               "somme": 7439816.0,
               "jours_manquants": 2,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-03-20",
+                  "2026-03-21"
+                ],
+                "plafond": 86954.0
+              }
             },
             "90j": {
               "somme": 2586051.0,
@@ -43295,7 +43337,14 @@
               "somme": 2573526.0,
               "jours_manquants": 2,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-03-20",
+                  "2026-03-21"
+                ],
+                "plafond": 34780.0
+              }
             },
             "90j": {
               "somme": 677530.0,
@@ -43456,24 +43505,31 @@
           "regle": "holders_revenue",
           "exclusions": []
         },
-        "retenu_365j": null,
+        "retenu_365j": 2573526.0,
         "retenu_90j": 677530.0,
         "retenu_30j": 56236.0,
         "exclu_365j": 0.0,
-        "exclusions_365j": [],
-        "manque": "Holders Revenue incomplet sur 365 j"
+        "exclusions_365j": []
       },
       "part_frais_365j": "non calculable",
-      "taux_HR_365j": "non calculable",
-      "taux_retenu_365j": "à compléter",
+      "taux_HR_365j": 0.3419163864446502,
+      "taux_retenu_365j": 0.3419163864446502,
       "part_frais_90j": 0.13000001307012252,
       "taux_HR_90j": 0.26199405966858347,
       "taux_retenu_90j": 0.26199405966858347,
       "part_frais_30j": 0.12999966285177042,
       "taux_HR_30j": 0.0923072882641253,
       "taux_retenu_30j": 0.0923072882641253,
-      "score_E2_brut": "non calculable",
-      "score_E21": "à compléter"
+      "score_E2_brut": 33.83349129720567,
+      "score_E21": 33.83349129720567,
+      "jours_acceptes": {
+        "dates": [
+          "2026-03-20",
+          "2026-03-21"
+        ],
+        "revenus_ajoutes": 86954.0,
+        "ecart": 0.007039731049860498
+      }
     },
     "hookit": {
       "nom": "Hookit",
@@ -43791,19 +43847,37 @@
               "somme": 1130696.0,
               "jours_manquants": 1,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 5100.0
+              }
             },
             "90j": {
               "somme": 349106.0,
               "jours_manquants": 1,
               "premier_jour": "2026-09-17",
-              "premier_non_nul": "2026-09-17"
+              "premier_non_nul": "2026-09-17",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 5100.0
+              }
             },
             "30j": {
               "somme": 89039.0,
               "jours_manquants": 1,
               "premier_jour": "2026-11-16",
-              "premier_non_nul": "2026-11-16"
+              "premier_non_nul": "2026-11-16",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 5100.0
+              }
             }
           },
           "Revenue": {
@@ -43820,19 +43894,37 @@
               "somme": 786348.0,
               "jours_manquants": 1,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 3049.0
+              }
             },
             "90j": {
               "somme": 235141.0,
               "jours_manquants": 1,
               "premier_jour": "2026-09-17",
-              "premier_non_nul": "2026-09-17"
+              "premier_non_nul": "2026-09-17",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 3049.0
+              }
             },
             "30j": {
               "somme": 60177.0,
               "jours_manquants": 1,
               "premier_jour": "2026-11-16",
-              "premier_non_nul": "2026-11-16"
+              "premier_non_nul": "2026-11-16",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 3049.0
+              }
             }
           },
           "HoldersRevenue": {
@@ -43849,19 +43941,37 @@
               "somme": 786348.0,
               "jours_manquants": 1,
               "premier_jour": "2025-12-16",
-              "premier_non_nul": "2025-12-16"
+              "premier_non_nul": "2025-12-16",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 3049.0
+              }
             },
             "90j": {
               "somme": 235141.0,
               "jours_manquants": 1,
               "premier_jour": "2026-09-17",
-              "premier_non_nul": "2026-09-17"
+              "premier_non_nul": "2026-09-17",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 3049.0
+              }
             },
             "30j": {
               "somme": 60177.0,
               "jours_manquants": 1,
               "premier_jour": "2026-11-16",
-              "premier_non_nul": "2026-11-16"
+              "premier_non_nul": "2026-11-16",
+              "trous": {
+                "dates": [
+                  "2026-11-29"
+                ],
+                "plafond": 3049.0
+              }
             }
           }
         }
@@ -44165,36 +44275,43 @@
         ]
       },
       "circulation_retenue": {
-        "serie": "coingecko",
+        "serie": "circulation_aquarius.json",
         "date_debut": "2025-12-15",
-        "debut": 35927414516.07959,
-        "fin": 44686395752.922935,
-        "facteur_dilution": 0.8039899819785662,
-        "facteur_dilution_prudent": null
+        "debut": 37600165002,
+        "fin": 44686787625,
+        "facteur_dilution": 0.8414157069765428,
+        "facteur_dilution_prudent": 0.8414157069765428,
+        "regle": "coingecko"
       },
       "retenu": {
         "regle": {
           "regle": "holders_revenue",
           "exclusions": []
         },
-        "retenu_365j": null,
-        "retenu_90j": null,
-        "retenu_30j": null,
+        "retenu_365j": 786348.0,
+        "retenu_90j": 235141.0,
+        "retenu_30j": 60177.0,
         "exclu_365j": 0.0,
-        "exclusions_365j": [],
-        "manque": "Holders Revenue incomplet sur 365 j ; Holders Revenue incomplet sur 90 j ; Holders Revenue incomplet sur 30 j"
+        "exclusions_365j": []
       },
       "part_frais_365j": "non calculable",
-      "taux_HR_365j": "non calculable",
-      "taux_retenu_365j": "à compléter",
+      "taux_HR_365j": 0.9961375581614828,
+      "taux_retenu_365j": 0.9961375581614828,
       "part_frais_90j": "non calculable",
-      "taux_HR_90j": "non calculable",
-      "taux_retenu_90j": "à compléter",
+      "taux_HR_90j": 0.9871992946807171,
+      "taux_retenu_90j": 0.9871992946807171,
       "part_frais_30j": "non calculable",
-      "taux_HR_30j": "non calculable",
-      "taux_retenu_30j": "à compléter",
-      "score_E2_brut": "non calculable",
-      "score_E21": "à compléter"
+      "taux_HR_30j": 0.9517761680321387,
+      "taux_retenu_30j": 0.9517761680321387,
+      "score_E2_brut": 83.8165787746331,
+      "score_E21": 83.8165787746331,
+      "jours_acceptes": {
+        "dates": [
+          "2026-11-29"
+        ],
+        "revenus_ajoutes": 3049.0,
+        "ecart": 0.00386244183851725
+      }
     },
     "resupply": {
       "nom": "Resupply",
@@ -44604,26 +44721,34 @@
       },
       "retenu": {
         "regle": {
-          "regle": "holders_revenue",
-          "exclusions": []
+          "regle": "manuel",
+          "date_fin": "2026-12-15",
+          "retenu_365j": 728873.39,
+          "retenu_90j": 199554.1,
+          "retenu_30j": 58433.5,
+          "exclu_365j": 0,
+          "statut": "versements lus on-chain (recherche/distribution_resupply.py), le Holders Revenue de DefiLlama étant théorique (70 % des frais)",
+          "sources": [
+            "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_resupply.json",
+            "https://docs.resupply.finance/resupply-governance/interactive-blocks"
+          ]
         },
-        "retenu_365j": 801882.52,
-        "retenu_90j": 217689.0,
-        "retenu_30j": 50481.0,
-        "exclu_365j": 0.0,
-        "exclusions_365j": []
+        "retenu_365j": 728873.39,
+        "retenu_90j": 199554.1,
+        "retenu_30j": 58433.5,
+        "exclu_365j": 0.0
       },
       "part_frais_365j": 0.7499755032932959,
       "taux_HR_365j": 0.9333510331306101,
-      "taux_retenu_365j": 0.9333510331306101,
+      "taux_retenu_365j": 0.8483720677411825,
       "part_frais_90j": 0.7499774916719186,
       "taux_HR_90j": 0.9333261876179043,
-      "taux_retenu_90j": 0.9333261876179043,
+      "taux_retenu_90j": 0.8555740867775682,
       "part_frais_30j": 0.7500312027624846,
       "taux_HR_30j": 0.9333814067006878,
-      "taux_retenu_30j": 0.9333814067006878,
+      "taux_retenu_30j": 1.080421196657052,
       "score_E2_brut": 43.71806267175854,
-      "score_E21": 43.71806267175854
+      "score_E21": 39.73765701214824
     }
   },
   "non_telecharges": [],
@@ -44701,142 +44826,142 @@
     "score_E2_brut": {
       "hyperliquid": 1,
       "uniswap": 5,
-      "pancakeswap": 22,
+      "pancakeswap": 24,
       "aero": "non calculable",
       "pulsex": 13,
       "render": 10,
-      "pendle": 20,
-      "pump-fun": 32,
+      "pendle": 22,
+      "pump-fun": 34,
       "aster": "non calculable",
       "lighter": 9,
-      "jupiter": 38,
-      "aave": 50,
-      "gmx": 25,
-      "sun": 46,
+      "jupiter": 40,
+      "aave": 53,
+      "gmx": 27,
+      "sun": 49,
       "reserve-protocol": 4,
       "curve": 12,
-      "raydium": 27,
+      "raydium": 29,
       "o1-exchange": "non calculable",
-      "thorchain": 52,
-      "sky": 41,
-      "geodnet": 33,
-      "debridge": 28,
-      "kinetiq": 42,
+      "thorchain": 55,
+      "sky": 44,
+      "geodnet": 35,
+      "debridge": 30,
+      "kinetiq": 45,
       "aethir": "non calculable",
-      "pyth": 30,
+      "pyth": 32,
       "near": 11,
-      "edgex": 31,
+      "edgex": 33,
       "venice": 14,
-      "world-liberty-financial": 53,
-      "derive": 35,
-      "layerzero": 39,
-      "ore": 21,
-      "spark": 36,
-      "meteora": 54,
+      "world-liberty-financial": 56,
+      "derive": 37,
+      "layerzero": 42,
+      "ore": 23,
+      "spark": 38,
+      "meteora": 57,
       "chainlink": 8,
-      "collector-crypt": 56,
-      "lido": 43,
+      "collector-crypt": 59,
+      "lido": 46,
       "extended": "non calculable",
-      "stonkfun": 26,
-      "nest": 23,
+      "stonkfun": 28,
+      "nest": 25,
       "tornado-cash": 1,
       "pharaoh": "non calculable",
-      "usual": 51,
-      "sat-rush": 47,
+      "usual": 54,
+      "sat-rush": 50,
       "convex": 6,
-      "yield-basis": 45,
-      "hydrex": 29,
-      "apex": "non calculable",
-      "pons": 24,
-      "thorswap": 16,
-      "ramses": 19,
-      "venus": 44,
-      "ssv-network": 18,
-      "railgun": 37,
+      "yield-basis": 48,
+      "hydrex": 31,
+      "apex": 16,
+      "pons": 26,
+      "thorswap": 18,
+      "ramses": 21,
+      "venus": 47,
+      "ssv-network": 20,
+      "railgun": 39,
       "dydx": 7,
-      "fables": 15,
+      "fables": 17,
       "grvt": "non calculable",
       "godl": "non calculable",
-      "veranta": 49,
-      "up": 17,
-      "overtime": 40,
-      "maple": 48,
+      "veranta": 52,
+      "up": 19,
+      "overtime": 43,
+      "maple": 51,
       "tree-news": 1,
-      "orca": "non calculable",
+      "orca": 41,
       "hookit": "non calculable",
-      "bankr": 55,
-      "aquarius": "non calculable",
-      "resupply": 34
+      "bankr": 58,
+      "aquarius": 15,
+      "resupply": 36
     },
     "score_E21": {
       "hyperliquid": 5,
       "uniswap": 4,
-      "pancakeswap": 19,
+      "pancakeswap": 20,
       "aero": "non calculable",
-      "pulsex": 17,
+      "pulsex": 18,
       "render": 6,
-      "pendle": 13,
-      "pump-fun": 24,
+      "pendle": 14,
+      "pump-fun": 25,
       "aster": "à compléter",
-      "lighter": 20,
-      "jupiter": 46,
-      "aave": 46,
-      "gmx": 40,
-      "sun": 34,
+      "lighter": 21,
+      "jupiter": 48,
+      "aave": 48,
+      "gmx": 42,
+      "sun": 36,
       "reserve-protocol": 3,
-      "curve": 8,
-      "raydium": 46,
+      "curve": 9,
+      "raydium": 48,
       "o1-exchange": "à compléter",
-      "thorchain": 39,
-      "sky": 30,
-      "geodnet": 25,
-      "debridge": 46,
-      "kinetiq": 31,
-      "aethir": 44,
-      "pyth": 46,
-      "near": 46,
-      "edgex": 23,
+      "thorchain": 41,
+      "sky": 32,
+      "geodnet": 26,
+      "debridge": 48,
+      "kinetiq": 33,
+      "aethir": 46,
+      "pyth": 48,
+      "near": 48,
+      "edgex": 24,
       "venice": 7,
-      "world-liberty-financial": 41,
-      "derive": 46,
-      "layerzero": 46,
-      "ore": 14,
-      "spark": 46,
-      "meteora": 42,
-      "chainlink": 46,
-      "collector-crypt": 45,
-      "lido": 46,
+      "world-liberty-financial": 43,
+      "derive": 48,
+      "layerzero": 48,
+      "ore": 15,
+      "spark": 48,
+      "meteora": 44,
+      "chainlink": 48,
+      "collector-crypt": 47,
+      "lido": 48,
       "extended": "à compléter",
-      "stonkfun": 21,
-      "nest": 16,
+      "stonkfun": 22,
+      "nest": 17,
       "tornado-cash": 1,
       "pharaoh": "non calculable",
-      "usual": 38,
-      "sat-rush": 35,
-      "convex": 9,
-      "yield-basis": 33,
-      "hydrex": 22,
-      "apex": "à compléter",
-      "pons": 18,
+      "usual": 40,
+      "sat-rush": 37,
+      "convex": 10,
+      "yield-basis": 35,
+      "hydrex": 23,
+      "apex": 48,
+      "pons": 19,
       "thorswap": 27,
-      "ramses": 15,
-      "venus": 32,
-      "ssv-network": 12,
-      "railgun": 28,
-      "dydx": 36,
-      "fables": 10,
+      "ramses": 16,
+      "venus": 34,
+      "ssv-network": 13,
+      "railgun": 29,
+      "dydx": 38,
+      "fables": 11,
       "grvt": "à compléter",
       "godl": "non calculable",
-      "veranta": 37,
-      "up": 11,
-      "overtime": 29,
-      "maple": 46,
+      "veranta": 39,
+      "up": 12,
+      "overtime": 31,
+      "maple": 48,
       "tree-news": 1,
-      "orca": "à compléter",
+      "orca": 30,
       "hookit": "à compléter",
-      "bankr": 43,
-      "aquarius": "à compléter",
-      "resupply": 26
+      "bankr": 45,
+      "aquarius": 8,
+      "resupply": 28
     }
   },
   "changements": {
@@ -44845,8 +44970,8 @@
       "changements": 32
     },
     "score_E2_brut → score_E21": {
-      "projets_compares": 56,
-      "changements": 54
+      "projets_compares": 59,
+      "changements": 57
     }
   },
   "anomalies": [
@@ -44961,6 +45086,24 @@
     "hookit / HoldersRevenue (90 j) — 89 j sans donnée",
     "hookit / HoldersRevenue (30 j) — 30 j sans donnée",
     "hookit / CoinGecko — circulation initiale introuvable jusqu’à J+3",
+    "aquarius-stellar / Fees (365 j) — 1 j sans donnée",
+    "aquarius-stellar / Fees (90 j) — 1 j sans donnée",
+    "aquarius-stellar / Fees (30 j) — 1 j sans donnée",
+    "aquarius-stellar / Revenue (365 j) — 1 j sans donnée",
+    "aquarius-stellar / Revenue (90 j) — 1 j sans donnée",
+    "aquarius-stellar / Revenue (30 j) — 1 j sans donnée",
+    "aquarius-stellar / HoldersRevenue (365 j) — 1 j sans donnée",
+    "aquarius-stellar / HoldersRevenue (90 j) — 1 j sans donnée",
+    "aquarius-stellar / HoldersRevenue (30 j) — 1 j sans donnée",
+    "orca — montants DefiLlama relus le 2026-12-29, sur la même fenêtre (chiffres révisés)",
+    "apex — montants DefiLlama relus le 2026-12-29, sur la même fenêtre (chiffres révisés)",
+    "aquarius — montants DefiLlama relus le 2026-12-29, sur la même fenêtre (chiffres révisés)",
+    "apex-protocol / Fees (365 j) — 2 j sans donnée",
+    "apex-protocol / Revenue (365 j) — 2 j sans donnée",
+    "apex-protocol / HoldersRevenue (365 j) — 2 j sans donnée",
+    "orca / Fees (365 j) — 2 j sans donnée",
+    "orca / Revenue (365 j) — 2 j sans donnée",
+    "orca / HoldersRevenue (365 j) — 2 j sans donnée",
     "aquarius-stellar / Fees (365 j) — 1 j sans donnée",
     "aquarius-stellar / Fees (90 j) — 1 j sans donnée",
     "aquarius-stellar / Fees (30 j) — 1 j sans donnée",

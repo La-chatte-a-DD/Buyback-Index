@@ -7207,8 +7207,8 @@
    },
    "alertes": [
     {
-     "fr": "Montant des rachats de DefiLlama, utilisé pour le P/E, probablement surestimé : il suppose 50 % des frais, sans mesurer les achats",
-     "en": "DefiLlama's buyback amount, used for the P/E, is probably overestimated: it assumes 50% of fees and does not measure purchases"
+     "fr": "Montant des rachats de DefiLlama, utilisé pour le P/E, à prendre avec prudence : il suppose 50 % des frais, sans mesurer les achats",
+     "en": "DefiLlama's buyback amount, used for the P/E, should be treated with caution: it assumes 50% of fees and does not measure purchases"
     }
    ],
    "programme": [
@@ -7221,8 +7221,8 @@
      "en": "Buyback announced for August 2026: 200,000 APEX"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026, DefiLlama compte 3,28 M$, soit 50 % des frais (deux jours manquants)",
-     "en": "From 16 Dec 2025 to 15 Dec 2026, DefiLlama counts $3.28M, i.e. 50% of fees (two days missing)"
+     "fr": "Du 16/12/2025 au 15/12/2026, DefiLlama compte 3,28 M$, soit 50 % des frais (sans le 21 ni le 22/08/2026, jours sans donnée)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026, DefiLlama counts $3.28M, i.e. 50% of fees (without 21 and 22 Aug 2026, days with no data)"
     }
    ],
    "preuves": [
@@ -7290,7 +7290,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-27",
+   "verifie_le": "2026-12-29",
    "statut": "beta"
   },
   {
@@ -8887,8 +8887,8 @@
      "en": "Separately from subscriptions, the “assistance fund” account spent 193,200 USDT from 16 Dec 2025 to 2 Jan 2026 to buy 0.64M TREE, held and not burned (read on-chain); this account has a single signer"
     },
     {
-     "fr": "Les revenus comptés sont les TREE brûlés, seule recette connue de DefiLlama : nous n'avons trouvé aucune publication sur d'éventuelles autres recettes",
-     "en": "The revenue counted is the TREE burned, the only income known to DefiLlama: we have found no publication about any other income"
+     "fr": "Les revenus comptés sont les TREE brûlés, seule recette connue de DefiLlama : nous n'avons trouvé aucune source montrant d'autres recettes pendant la période, mais ce n'est pas vérifiable (ex. commissions sur la revente des 100 NFT qui donnent un accès à vie)",
+     "en": "The revenue counted is the TREE burned, the only income known to DefiLlama: we have found no source showing other income during the period, but this cannot be verified (e.g. fees on resales of the 100 NFTs that give lifetime access)"
     },
     {
      "fr": "Le document de lancement (2023) prévoyait d'envoyer les abonnements à la trésorerie, sans burn ; DefiLlama compte des burns depuis novembre 2024",
@@ -8939,6 +8939,14 @@
       "en": "Tree: subscriptions and prices"
      },
      "url": "https://www.treeofalpha.com/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Tree : documentation des abonnements (crédits et NFT)",
+      "en": "Tree: subscription documentation (credits and NFT)"
+     },
+     "url": "https://docs.treeofalpha.com/welcome/how-to-subscribe",
      "type": "officiel"
     },
     {
@@ -9040,8 +9048,8 @@
      "en": "October 2026: merger with the lending protocol Loopscale announced, under the name Formation"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 2,57 M$ de rachats pour les stakers, pour 7,44 M$ de revenus (DefiLlama)",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.57M of buybacks for stakers, for $7.44M of revenue (DefiLlama)"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 2,57 M$ de rachats pour les stakers, pour 7,44 M$ de revenus (DefiLlama, sans le 20 ni le 21/03/2026, jours sans donnée)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.57M of buybacks for stakers, for $7.44M of revenue (DefiLlama, without 20 and 21 Mar 2026, days with no data)"
     }
    ],
    "preuves": [
@@ -9390,13 +9398,13 @@
     "en": "The protocol's share of fees is converted into AQUA and paid to holders who lock their AQUA (ICE) and vote; third-party projects also pay for these votes."
    },
    "detention": {
-    "fr": "Sur 100 milliards d'AQUA, 50 % sont prévus pour les récompenses de liquidité, 20 % sont allés aux airdrops, 10 % aux investisseurs et 10 % à l'équipe. D'après WhaleHub, au 01/11/2026, il restait 37,2 milliards dans le compte des récompenses, et 13,3 milliards étaient bloqués en ICE.",
-    "en": "Out of 100 billion AQUA, 50% is planned for liquidity rewards, 20% went to airdrops, 10% to investors and 10% to the team. According to WhaleHub, at 1 Nov 2026, 37.2 billion remained in the rewards account, and 13.3 billion were locked as ICE."
+    "fr": "Lu on-chain le 29/12/2026 : 99,9 milliards d'AQUA existent, dont 37,2 dans le compte des récompenses, 5,8 dans celui de l'équipe, 4,8 dans celui des votes et 3,8 dans celui de la DAO. D'après WhaleHub, au 01/11/2026, 13,3 milliards étaient bloqués en ICE.",
+    "en": "Read on-chain on 29 Dec 2026: 99.9 billion AQUA exist, of which 37.2 in the rewards account, 5.8 in the team's, 4.8 in the voting account and 3.8 in the DAO's. According to WhaleHub, at 1 Nov 2026, 13.3 billion were locked as ICE."
    },
    "alertes": [
     {
-     "fr": "La circulation publiée par CoinGecko est restée figée au moins de fin décembre 2025 au 20/07/2026, puis a augmenté de 22 % en un jour : la dilution réelle n'est pas encore mesurée",
-     "en": "The circulating supply published by CoinGecko stayed frozen at least from late December 2025 to 20 Jul 2026, then rose 22% in one day: actual dilution is not yet measured"
+     "fr": "Offre en circulation : de 37,6 à 44,7 milliards d'AQUA en un an (lu on-chain), surtout parce que 5,1 milliards sont sortis du compte des investisseurs le 24/04/2026 ; 4,1 milliards sont restés depuis sur un nouveau compte qui partage trois signataires avec l'ancien",
+     "en": "Circulating supply: from 37.6 to 44.7 billion AQUA in one year (read on-chain), mainly because 5.1 billion left the investors' account on 24 Apr 2026; 4.1 billion has since stayed in a new account that shares three signers with the old one"
     },
     {
      "fr": "D'après la documentation, 7 M AQUA sont prévus chaque jour pour les récompenses de liquidité, soit environ 2,6 % de l'offre par an",
@@ -9480,6 +9488,14 @@
     },
     {
      "label": {
+      "fr": "Stellar Expert : nouveau compte de 4,1 milliards d'AQUA",
+      "en": "Stellar Expert: new account with 4.1 billion AQUA"
+     },
+     "url": "https://stellar.expert/explorer/public/account/GCIOELMGLNV7I5YPSU3XTH5ACLSJ5KSVMCSXKZMZVZEG2VRMOFTVQKRE",
+     "type": "on-chain"
+    },
+    {
+     "label": {
       "fr": "DefiLlama : revenus et montants reversés",
       "en": "DefiLlama: revenue and amounts returned"
      },
@@ -9537,8 +9553,8 @@
      "en": "Launched in March 2025, following on from Prisma"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 0,80 M$ pour les stakers, pour 0,86 M$ de revenus, sans les 25 % des épargnants et du fonds d'assurance (DefiLlama)",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.80M for stakers, for $0.86M of revenue, excluding the 25% of savers and the insurance pool (DefiLlama)"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,73 M$ versés aux stakers (lu on-chain ; 0,80 M$ d'après DefiLlama), pour 0,86 M$ de revenus, sans les 25 % des épargnants et du fonds d'assurance",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.73M paid to stakers (read on-chain; $0.80M according to DefiLlama), for $0.86M of revenue, excluding the 25% of savers and the insurance pool"
     }
    ],
    "preuves": [

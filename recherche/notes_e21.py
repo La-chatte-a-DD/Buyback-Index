@@ -59,6 +59,10 @@ Règles appliquées (grille E2.1) :
 - protocole lancé pendant la période (debut_protocole dans pilote_v3_projets.json, date sourcée) : revenus
   et montants reversés comptés 0 avant ses premières données DefiLlama, au plus 3 jours après le lancement
   (calculé par le pilote), date affichée (champ debut_protocole) ;
+- jours sans donnée isolés (règle du 29/12/2026, la même pour tous, calculée par le pilote : jours_acceptes()) :
+  jusqu'à 3 jours sans donnée DefiLlama sur 365 ne bloquent plus la note s'ils ne peuvent pas changer la
+  part reversée de plus d'un point ; ils sont comptés au désavantage du projet (revenus du plus gros des 15
+  jours voisins, rien de reversé). Les jours et le montant ajouté sont affichés (champ jours_sans_donnee) ;
 - rachats gardés (réserve, trésorerie…) : champ garde de la saisie, facultatif, recopié tel quel après
   contrôle du format : pour chaque adresse, qui peut retirer les tokens, délai, rôle de contournement,
   verrou (code, declaration ou aucun), date de vérification et sources. Obligatoire quand une période
@@ -73,6 +77,7 @@ Format de notes_e21.json :
    "exclu_usd" (ou null), "garde_usd" (rachats gardés sur 365 jours, inclus dans exclu_usd ; null
    s'il n'y a pas de période gardée), "raison_exclusion" ({fr, en} ou null), "debut_programme" (date ou null),
    "debut_protocole" (null ou {"date", "premier_jour" = premières données de DefiLlama}),
+   "jours_sans_donnee" (null ou {"dates", "revenus_ajoutes" = dollars ajoutés aux revenus sur 365 j}),
    "jeunesse" ({"lancement", "depuis", "jours"} ou null), "mecanisme" ({fr, en}),
    "garde" (null ou [{"adresse", "chaine", "lien", "contrat", "qui_peut_retirer", "delai" ({fr, en}),
      "contournement" ({fr, en} ou null), "verrou", "verifie_le", "sources"}]),
@@ -85,7 +90,7 @@ Format de notes_e21.json :
 Statut « rachats_gardes » : score, fourchette et motif null, retenu_usd["365j"] = 0, garde_usd > 0, garde
 renseignée ; les autres chiffres sont présents comme pour un projet noté.
 Quand une donnée manque, taux, facteur_dilution, revenus_usd, retenu_usd, exclu_usd, garde_usd, raison_exclusion,
-debut_programme, debut_protocole, jeunesse et circulation valent null.
+debut_programme, debut_protocole, jours_sans_donnee, jeunesse et circulation valent null.
 
 Usage : python recherche/notes_e21.py              écrit notes_e21.json
         python recherche/notes_e21.py --verifier   vérifie que notes_e21.json est à jour
@@ -108,7 +113,7 @@ DUREES = ("365j", "90j", "30j")
 STATUT_PAR_SOURCE = {"outil": "note", "api_officielle": "note", "coingecko": "en_verification"}
 MOTIFS_MANQUE = ("revenus", "montants_reverses", "circulation")  # dans l'ordre où on les cherche
 CHIFFRES = ("taux", "facteur_dilution", "revenus_usd", "retenu_usd", "exclu_usd", "garde_usd", "raison_exclusion",
-            "debut_programme", "debut_protocole", "jeunesse", "circulation")  # null quand une donnée manque
+            "debut_programme", "debut_protocole", "jours_sans_donnee", "jeunesse", "circulation")  # null quand une donnée manque
 STATUTS = ("note", "en_verification", "rachats_gardes", "hors_notation")
 CLES_NOTE = ("statut", "motif", "score", "fourchette", "motif_detail", *CHIFFRES[:-1], "mecanisme", "garde",
              "circulation", "sources", "verifie_le")
@@ -312,7 +317,8 @@ def donnee_manquante(p):
         return "revenus", "DefiLlama ne suit pas le projet (pas de slug)"
     revenu = p["defillama"][p["slug"]]["Revenue"]["365j"]
     protocole = p.get("debut_protocole") or {}  # jours d'avant le lancement comptés pour 0 : ils ne manquent pas
-    if (revenu["jours_manquants"] and not protocole.get("premier_jour")) or not chiffre(revenu["somme"]) or revenu["somme"] <= 0:
+    accepte = protocole.get("premier_jour") or p.get("jours_acceptes")  # quelques jours isolés : voir pilote_v3.py
+    if (revenu["jours_manquants"] and not accepte) or not chiffre(revenu["somme"]) or revenu["somme"] <= 0:
         return "revenus", f"Revenue de DefiLlama incomplet ou nul sur 365 j ({revenu['jours_manquants']} j sans donnée)"
     if declare and declare["donnee"] == "revenus":
         return "revenus", f"déclaré incomplet : {declare['raison']} (source : {declare['source']})"
@@ -335,24 +341,33 @@ def verifier_calcul(ident, p, retenu_saisi, reglage, date_fin):
         raise ErreurNotes(f"{ident} : pilote_v3_projets.json ou le fichier de circulation reconstituée a changé "
                           "depuis le calcul du pilote ; relancer python recherche/pilote_v3.py --recalculer")
     if p["slug"]:
-        _, protocole = pilote.depuis_debut_protocole(p["defillama"][p["slug"]], reglage, date.fromisoformat(date_fin))
+        mesures, protocole = pilote.depuis_debut_protocole(p["defillama"][p["slug"]], reglage, date.fromisoformat(date_fin))
         if protocole != p.get("debut_protocole"):
             raise ErreurNotes(f"{ident} : debut_protocole (pilote_v3_projets.json) a changé depuis le calcul ; "
                               "relancer python recherche/pilote_v3.py --recalculer")
         if protocole and protocole.get("erreur"):
             raise ErreurNotes(f"{ident} : {protocole['erreur']}")
+        if pilote.jours_acceptes(mesures, retenu_saisi, date.fromisoformat(date_fin))[1] != p.get("jours_acceptes"):
+            raise ErreurNotes(f"{ident} : jours sans donnée acceptés différents de ceux du calcul ; "
+                              "relancer python recherche/pilote_v3.py --recalculer")
     if p["retenu"].get("erreur"):
         raise ErreurNotes(f"{ident} : montant retenu : {p['retenu']['erreur']}")
     if p["circulation_retenue"].get("erreur"):
         raise ErreurNotes(f"{ident} : circulation retenue par le pilote : {p['circulation_retenue']['erreur']}")
 
 
+def revenus_utilises(p, duree):
+    """Revenus qui servent au taux : ceux de DefiLlama, plus le montant prudent des jours sans donnée acceptés,
+    moins les montants payés par des tiers (revenus_exclus)."""
+    periode = p["defillama"][p["slug"]]["Revenue"][duree]
+    ajout = periode["trous"]["plafond"] if p.get("jours_acceptes") and periode["jours_manquants"] else 0
+    return pilote.revenu_retenu(periode["somme"] + ajout if chiffre(periode["somme"]) else None, p["retenu"], duree)
+
+
 def controler(ident, p):
     """Vérifie que les chiffres du pilote sont cohérents entre eux avant de les publier."""
-    revenus = p["defillama"][p["slug"]]["Revenue"]
     for d in DUREES:
-        revenu, retenu, taux = (pilote.revenu_retenu(revenus[d]["somme"], p["retenu"], d), p["retenu"][f"retenu_{d}"],
-                                p[f"taux_retenu_{d}"])
+        revenu, retenu, taux = revenus_utilises(p, d), p["retenu"][f"retenu_{d}"], p[f"taux_retenu_{d}"]
         if not all(isinstance(v, (int, float)) for v in (revenu, retenu, taux)) or revenu <= 0:
             raise ErreurNotes(f"{ident} : revenu, retenu ou taux manquant sur {d}")
         if not proche(retenu / revenu, taux):
@@ -521,6 +536,7 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         if reglage["debut_protocole"]["source"] not in [s["url"] for s in automatiques]:  # même lien que le token : une fois
             automatiques.append({"label": {"fr": "Date de lancement du protocole", "en": "Protocol launch date"},
                                  "url": reglage["debut_protocole"]["source"]})
+    acceptes = p.get("jours_acceptes")
     debut_programme = p["retenu"].get("debut_programme")
     if debut_programme:
         automatiques.append({"label": {"fr": "Date de début du programme", "en": "Program start date"},
@@ -533,13 +549,14 @@ def note_projet(ident, saisie, p, gecko_id, retenu_saisi, reglage, date_fin):
         "motif_detail": None,
         "taux": {d: p[f"taux_retenu_{d}"] for d in DUREES},
         "facteur_dilution": facteur,
-        "revenus_usd": {d: pilote.revenu_retenu(p["defillama"][p["slug"]]["Revenue"][d]["somme"], p["retenu"], d) for d in DUREES},
+        "revenus_usd": {d: revenus_utilises(p, d) for d in DUREES},
         "retenu_usd": {d: p["retenu"][f"retenu_{d}"] for d in DUREES},
         "exclu_usd": exclu,
         "garde_usd": garde_usd,
         "raison_exclusion": exclusion,
         "debut_programme": debut_programme,
         "debut_protocole": protocole,
+        "jours_sans_donnee": {k: acceptes[k] for k in ("dates", "revenus_ajoutes")} if acceptes else None,
         "jeunesse": jeunesse,
         "mecanisme": verifier_texte(saisie.get("mecanisme"), f"{ident} / mecanisme"),
         "garde": garde,
@@ -670,6 +687,11 @@ def valider(objet):
                              and objet["date_debut"] < d["premier_jour"] <= objet["date_fin"]
                              and jours_entre(d["date"], d["premier_jour"]) <= pilote.TOLERANCE_DEBUT),
                f"{ou} : début du protocole")
+        d = n["jours_sans_donnee"]
+        exiger(d is None or (isinstance(d, dict) and set(d) == {"dates", "revenus_ajoutes"} and isinstance(d["dates"], list)
+                             and 0 < len(d["dates"]) <= pilote.JOURS_ACCEPTES and d["dates"] == sorted(set(d["dates"]))
+                             and all(est_date(j) and objet["date_debut"] < j < objet["date_fin"] for j in d["dates"])
+                             and nombre(d["revenus_ajoutes"]) and d["revenus_ajoutes"] >= 0), f"{ou} : jours sans donnée")
         exiger(nombre(n.get("facteur_dilution")) and 0 < n["facteur_dilution"] <= 1, f"{ou} : facteur")
         exiger(n.get("exclu_usd") is None or (nombre(n["exclu_usd"]) and n["exclu_usd"] >= 0), f"{ou} : exclu")
         exiger(n.get("raison_exclusion") is None or texte(n["raison_exclusion"]), f"{ou} : raison")
