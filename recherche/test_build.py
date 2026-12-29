@@ -65,6 +65,30 @@ class TestAutresTokens(unittest.TestCase):
                 self.assertAlmostEqual(r[cle], total * 0.8)
             self.assertIn("::warning::", sortie)
 
+    def test_primes_communes(self):
+        """Une prime retrouvée chez l'autre projet (à 1 $ et 2 jours près) est isolée ; les autres restent, une seule fois."""
+        jour = lambda n: datetime(2026, 12, n).date()
+        communes = {"libelle": "P", "autre_libelle": "Q"}
+        jours = [(jour(2), {"P": 100, "F": 5}), (jour(7), {"P": 70}), (jour(9), {"P": 70}), (jour(14), {"P": 60}), (jour(15), {"F": 5})]
+        autres = [(jour(8), {"Q": 70.6}), (jour(17), {"Q": 60}), (jour(20), {"Z": 1})]
+        r = dict(build.separer_primes(jours, autres, communes))
+        self.assertEqual(r[jour(7)], {build.PRIMES_RETIREES: 70})
+        self.assertEqual([r[jour(n)] for n in (2, 9, 14, 15)], [{"P": 100, "F": 5}, {"P": 70}, {"P": 60}, {"F": 5}])
+
+    def test_primes_communes_retirees_du_total(self):
+        minuit = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+        ts = lambda age: int((minuit - timedelta(days=age)).timestamp())
+        curve = [[ts(a), {"P": 100, "F": 10} if a in (3, 40) else {"P": 50, "F": 10} if a == 5 else {"F": 10}] for a in range(70, 0, -1)]
+        convex = [[ts(a), {"Q": 100} if a in (2, 39) else {"C": 1}] for a in range(70, 0, -1)]
+        reglage = {"crv": {"slug": "curve", "communes": {"libelle": "P", "autre_slug": "convex", "autre_libelle": "Q"},
+                           "parts": [{"libelle": build.PRIMES_RETIREES, "part": 1, "sur": 1}], "secours": 0.5}}
+        for reponses, attendu in (([curve, convex], (350, 120, 300)), ([curve, OSError("panne")], (225, 110, 200))):
+            r = ligne(id="crv", sl="curve", r30=450, r7=220, rp=400)
+            with patch("build.get", side_effect=reponses), redirect_stdout(io.StringIO()):
+                build.retirer_autres_tokens([r], reglage)
+            for cle, valeur in zip(("r30", "r7", "rp"), attendu):
+                self.assertAlmostEqual(r[cle], valeur)
+
     def test_periode_sans_versement(self):
         jours = [(datetime(2026, 1, 1).date(), {"CRV": 0})]
         totaux = {"r30": 0, "r7": 0, "rp": 0}
@@ -76,6 +100,10 @@ class TestAutresTokens(unittest.TestCase):
             convex = build.parts_autres_tokens()["convex-finance"]
         self.assertEqual((convex["slug"], [p["libelle"] for p in convex["parts"]]), ("convex-finance", ["CRV Revenue"]))
         self.assertTrue(0.5 < convex["secours"] < 1)
+        with patch("build.lire", side_effect=lambda chemin: lire(RACINE / chemin)):
+            curve = build.parts_autres_tokens()["curve-dao-token"]
+        self.assertEqual(curve["slug"], "curve-finance")
+        self.assertTrue(0.5 < curve["secours"] < 1)
 
     def test_reglages_illisibles_ne_bloquent_pas_le_site(self):
         protocole = {"defillamaId": "1", "name": "Convex", "slug": "convex", "category": "Yield", "total30d": 50000,
@@ -94,6 +122,52 @@ class TestAutresTokens(unittest.TestCase):
             items = json.loads(sortie.read_text(encoding="utf-8"))["items"]
         self.assertEqual((len(items), len(items[0]), items[0][12:15]), (1, 17, [50000, 9000, 40000]))
         self.assertIn("::warning::", texte.getvalue())
+
+
+class TestBurnsLus(unittest.TestCase):
+    REGLAGE = {"rpc": "u", "contrat": "0xc", "decimales": 2, "secondes_par_bloc": 10, "tranche": 10_000, "emetteurs": ["0xAB"]}
+
+    def noeud(self, secondes=10):
+        dernier, jour = 1_000_000, 8640
+        burns = {dernier - 2 * jour: 100, dernier - 20 * jour: 1000, dernier - 45 * jour: 10_000, dernier - 61 * jour: 100_000}
+
+        def rpc(url, methode, params):
+            if methode == "eth_blockNumber":
+                return hex(dernier)
+            if methode == "eth_getBlockByNumber":
+                return {"timestamp": hex(int(params[0], 16) * secondes)}
+            filtre = params[0]
+            self.assertEqual(filtre["topics"], [build.TRANSFERT, ["0x" + "ab".zfill(64)], "0x" + "0" * 64])
+            a, b = int(filtre["fromBlock"], 16), int(filtre["toBlock"], 16)
+            self.assertLess(b - a, 10_000)
+            return [{"blockNumber": hex(n), "data": hex(v)} for n, v in burns.items() if a <= n <= b]
+        return rpc
+
+    def test_periodes(self):
+        with patch("build.rpc", side_effect=self.noeud()):
+            self.assertEqual(build.lire_burns(self.REGLAGE), {"r30": 11, "r7": 1, "rp": 100})
+        with patch("build.rpc", side_effect=self.noeud(secondes=5)), self.assertRaises(ValueError):  # moins de 60 jours lus
+            build.lire_burns(self.REGLAGE)
+
+    def test_remplacement_et_pannes(self):
+        ligne_plsx = lambda: {"plsx": {"n": "PulseX", "r30": 78, "r7": 18, "rp": 62}}
+        marche, publie = {"plsx": {"current_price": 0.5}}, {"items": [["PulseX", *[0] * 3, "plsx", *[0] * 7, 3, 2, 1]]}
+        montants = lambda d: tuple(d["plsx"][k] for k in ("r30", "r7", "rp"))
+        with patch.object(build, "BURNS_LUS", {"plsx": self.REGLAGE}), redirect_stdout(io.StringIO()) as sortie:
+            with patch("build.lire_burns", return_value={"r30": 10, "r7": 0, "rp": 4}):
+                build.remplacer_par_burns_lus(d := ligne_plsx(), marche)
+                self.assertEqual(montants(d), (5, 0, 2))
+                build.remplacer_par_burns_lus(d := ligne_plsx(), {})  # sans prix : le token ne sera pas publié
+                self.assertEqual(montants(d), (78, 18, 62))
+            self.assertEqual(sortie.getvalue(), "")
+            with patch("build.lire_burns", side_effect=ValueError("panne")):
+                with patch("build.lire", return_value=publie):
+                    build.remplacer_par_burns_lus(d := ligne_plsx(), marche)
+                    self.assertEqual(montants(d), (3, 2, 1))
+                with patch("build.lire", side_effect=OSError("absent")):
+                    build.remplacer_par_burns_lus(d := ligne_plsx(), marche)
+                    self.assertEqual(montants(d), (78, 18, 62))
+            self.assertIn("::warning::", sortie.getvalue())
 
 
 if __name__ == "__main__":
