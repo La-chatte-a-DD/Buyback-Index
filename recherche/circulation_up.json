@@ -1,0 +1,88 @@
+{
+  "a_propos": "Circulation de up lue on-chain. Méthode : en-tête de recherche/circulation_lot5.py.",
+  "calcule_le": "2026-12-29T13:19:42+00:00",
+  "regle": "coingecko",
+  "date_debut": "2026-07-13",
+  "date_fin": "2026-12-15",
+  "debut": 19962002.940785043,
+  "fin": 27142177.628683846,
+  "facteur_dilution": 0.7354606256680453,
+  "facteur_dilution_prudent": 0.7354606256680453,
+  "lectures": [
+    {
+      "date": "2026-07-13",
+      "bloc": 8219250,
+      "recul_secondes": 0,
+      "offre_totale": "500000000000000000000000000",
+      "exclus": {
+        "contrat_veUP": "437500020000000000000000000",
+        "multisig_du_projet": "42537977059214955755116877",
+        "contrat_Voter": "0",
+        "adresse_de_burn": "0"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 138250271,
+      "recul_secondes": 0,
+      "offre_totale": "527532139039130593459887924",
+      "exclus": {
+        "contrat_veUP": "452070284693746267443315335",
+        "multisig_du_projet": "34593005333669480904777369",
+        "contrat_Voter": "13726619984095914423500394",
+        "adresse_de_burn": "51398935083969110383"
+      }
+    }
+  ],
+  "controles_coingecko": [
+    {
+      "date": "2026-08-03",
+      "bloc": 26314521,
+      "recul_secondes": 0,
+      "lue": 15649055.032070737,
+      "coingecko": 15649055,
+      "ecart_pct": 2.0493722274750326e-07
+    },
+    {
+      "date": "2026-08-07",
+      "bloc": 29763006,
+      "recul_secondes": 0,
+      "lue": 15456950.17310292,
+      "coingecko": 15456950,
+      "ecart_pct": 1.1199034810616126e-06
+    },
+    {
+      "date": "2026-10-01",
+      "bloc": 76928651,
+      "recul_secondes": 0,
+      "lue": 22028481.492715452,
+      "coingecko": 22028481,
+      "ecart_pct": 2.2367200536166365e-06
+    },
+    {
+      "date": "2026-11-01",
+      "bloc": 102953058,
+      "recul_secondes": 0,
+      "lue": 25824115.087457445,
+      "coingecko": 25824115,
+      "ecart_pct": 3.386658065096526e-07
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 138250271,
+      "recul_secondes": 0,
+      "lue": 27142177.628683846,
+      "coingecko": 27142178,
+      "ecart_pct": 1.368041113725127e-06
+    }
+  ],
+  "rpc": "https://robinhood.drpc.org",
+  "contrat": "0x57c0e45cb534413d1c20a4240955d6bb250bb4f1",
+  "exclus": {
+    "contrat_veUP": "0x5d321de36f0bf98d92b291280514f3878582b7b6",
+    "multisig_du_projet": "0x0eea30aba3f07abfa20e4b544f55e0f917d9dfd8",
+    "contrat_Voter": "0x7f749fdd351c1ceed82d76d7699cb631eb8332a7",
+    "adresse_de_burn": "0x000000000000000000000000000000000000dEaD"
+  },
+  "source": "https://up33.xyz/docs/tokenomics"
+}

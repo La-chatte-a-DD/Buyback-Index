@@ -58,6 +58,11 @@
     "dydx": {"defillama": "dydx"},
     "fables": {"defillama": "fables", "lancement": {"date": "2026-10-20", "source": "https://www.tokenpost.com/news/technology/25802"}, "debut_protocole": {"date": "2026-08-18", "source": "https://www.bittime.com/en/blog/apa-itu-fables-fables-fungsi-token-dan-tokenomics"}, "debut_circulation": {"date": "2026-10-26", "source": "https://www.coingecko.com/en/coins/fables", "raison": {"fr": "Premier chiffre utilisable de CoinGecko : market cap négative le 24/10/2026 et nulle le 25/10.", "en": "First usable CoinGecko figure: negative market cap on 24 Oct 2026 and zero on 25 Oct."}}},
     "grvt": {"defillama": "grvt", "note": "DefiLlama n'a ni frais ni revenus pour Grvt, seulement les rachats (depuis le 22/11/2026)."},
-    "godl": {"defillama": "godl-protocol"}
+    "godl": {"defillama": "godl-protocol"},
+    "veranta": {"defillama": "veranta"},
+    "up": {"defillama": "up", "reconstitution": "circulation_up.json", "lancement": {"date": "2026-07-10", "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/up-v3/index.ts"}, "debut_protocole": {"date": "2026-07-10", "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/up-v3/index.ts"}},
+    "overtime": {"defillama": "overtime"},
+    "maple": {"defillama": "maple-finance"},
+    "tree-news": {"defillama": "tree-news", "reconstitution": "circulation_tree-news.json"}
   }
 }

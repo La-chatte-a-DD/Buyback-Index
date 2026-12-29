@@ -7791,6 +7791,708 @@
         }
       ],
       "verifie_le": "2026-12-28"
+    },
+    "veranta": {
+      "statut": "hors_notation",
+      "motif": "sauts",
+      "score": null,
+      "fourchette": [
+        14.213150828334806,
+        15.146418549817811
+      ],
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.22010097185684996,
+        "90j": 0.36806920744674626,
+        "30j": 0.44088068609258235
+      },
+      "facteur_dilution": 0.6457559323081411,
+      "revenus_usd": {
+        "365j": 4582465.0,
+        "90j": 1281365.0,
+        "30j": 498475.0
+      },
+      "retenu_usd": {
+        "365j": 1008605.0,
+        "90j": 471631.0,
+        "30j": 219768.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": "2026-03-10",
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Veranta (contrats perpétuels, ex-Avantis) consacre depuis le 10/03/2026 sa part des frais d'ouverture, de fermeture et de gains, 30 %, à des rachats quotidiens d'AVNT envoyés à l'adresse de burn. Les frais de liquidation et d'exécution des ordres sont comptés dans les revenus mais restent au protocole ; avant le 10/03/2026, rien n'était reversé. Compté : le Holders Revenue de DefiLlama. Contrôle on-chain : converti en AVNT au prix de chaque jour, il donne 11,14 M du 10/03 au 28/12/2026 ; l'adresse de burn en contient 11,17 M.",
+        "en": "Veranta (perpetual contracts, formerly Avantis) has used its share of opening, closing and win fees, 30%, since 10 Mar 2026 for daily AVNT buybacks sent to the burn address. Liquidation and order execution fees are counted in revenue but stay with the protocol; before 10 Mar 2026, nothing was returned. Counted: DefiLlama's Holders Revenue. On-chain check: converted into AVNT at each day's price, it gives 11.14M from 10 Mar to 28 Dec 2026; the burn address holds 11.17M."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 258028291.85138047,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 399575565.5377469,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 258,0 M → 399,6 M AVNT. Son chiffre actuel est exactement 1 milliard moins le solde du contrat de déblocage (lu on-chain le 29/12/2026) ; il compte encore comme en circulation les 11 M d'AVNT brûlés. La hausse du 29/10/2026 n'est pas expliquée : la note dépend de la façon de la compter.",
+          "en": "Circulating supply from CoinGecko: 258.0M → 399.6M AVNT. Its current figure is exactly 1 billion minus the balance of the vesting contract (read on-chain on 29 Dec 2026); it still counts the 11M burned AVNT as circulating. The rise of 29 Oct 2026 is not explained: the score depends on how it is counted."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-02-28"
+            ],
+            "variation": 61752575.85656595,
+            "explique": true,
+            "texte": {
+              "fr": "61 752 576 AVNT sortis du contrat de déblocage vers deux multisigs le 27/02/2026 à 13 h 36 UTC (lu on-chain) : exactement la hausse de CoinGecko.",
+              "en": "61,752,576 AVNT left the vesting contract for two multisigs on 27 Feb 2026 at 13:36 UTC (read on-chain): exactly CoinGecko's rise."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Blockscout : sortie du contrat de déblocage (27/02/2026)",
+                  "en": "Blockscout: release from the vesting contract (27 Feb 2026)"
+                },
+                "url": "https://base.blockscout.com/tx/0x2811dcdcae59e936fc4099dcdb8f22f29dac047f2ea041a18923bf557539b746"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-04-18",
+              "2026-04-19"
+            ],
+            "variation": 0.0,
+            "explique": false,
+            "texte": {
+              "fr": "Aller-retour d'un jour dans les données de CoinGecko : +27 520 606 AVNT, repris en entier le lendemain ; solde nul, sans effet sur la note.",
+              "en": "One-day round trip in CoinGecko's data: +27,520,606 AVNT, fully reversed the next day; zero balance, no effect on the score."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-09-01"
+            ],
+            "variation": 10505476.451259613,
+            "explique": true,
+            "texte": {
+              "fr": "10,5 M AVNT sortis du contrat de déblocage vers un multisig le 31/08/2026 à 20 h 59 UTC (lu on-chain).",
+              "en": "10.5M AVNT left the vesting contract for a multisig on 31 Aug 2026 at 20:59 UTC (read on-chain)."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Blockscout : sortie du contrat de déblocage (31/08/2026)",
+                  "en": "Blockscout: release from the vesting contract (31 Aug 2026)"
+                },
+                "url": "https://base.blockscout.com/tx/0x2c0324e40dc3254be45ae07c41a0d0cd1d7b1648cd1f8d8a4b6284cf7bc9ed7d"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-10-29"
+            ],
+            "variation": 24620406.228915572,
+            "explique": false,
+            "texte": {
+              "fr": "Le 28/10/2026, 0,1 M AVNT seulement sont sortis du contrat de déblocage et aucun transfert d'AVNT n'a dépassé 2,4 M (lu on-chain) : CoinGecko a sans doute cessé d'exclure un portefeuille, que nous n'avons pas identifié.",
+              "en": "On 28 Oct 2026, only 0.1M AVNT left the vesting contract and no AVNT transfer exceeded 2.4M (read on-chain): CoinGecko probably stopped excluding a wallet, which we have not identified."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 374955159.30883133,
+          "fin_sans_baisses": 399575565.5377469,
+          "score_sans_hausses": 15.146418549817811,
+          "score_sans_baisses": 14.213150828334806
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/veranta"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/avantis"
+        },
+        {
+          "label": {
+            "fr": "Date de début du programme",
+            "en": "Program start date"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/avantis/index.ts"
+        },
+        {
+          "label": {
+            "fr": "Veranta : rachat et burn d'AVNT",
+            "en": "Veranta: AVNT buyback and burn"
+          },
+          "url": "https://docs.veranta.xyz/avnt-token/usdavnt-buyback-and-burn."
+        },
+        {
+          "label": {
+            "fr": "Odaily (Bitget) : lancement du programme, 12/03/2026",
+            "en": "Odaily (Bitget): program launch, 12 Mar 2026"
+          },
+          "url": "https://www.bitget.com/news/detail/12560605258152"
+        },
+        {
+          "label": {
+            "fr": "Fondation Avantis sur X : répartition et blocages",
+            "en": "Avantis Foundation on X: allocation and vesting"
+          },
+          "url": "https://x.com/AvantisFdn/status/1960389190480269363"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "up": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 73.54606256680452,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 1.0,
+        "90j": 1.0,
+        "30j": 1.0
+      },
+      "facteur_dilution": 0.7354606256680453,
+      "revenus_usd": {
+        "365j": 3217565.24,
+        "90j": 1296731.34,
+        "30j": 109332.34
+      },
+      "retenu_usd": {
+        "365j": 3217565.24,
+        "90j": 1296731.34,
+        "30j": 109332.34
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": {
+        "date": "2026-07-10",
+        "premier_jour": "2026-07-10"
+      },
+      "jeunesse": {
+        "lancement": "2026-07-10",
+        "depuis": "2026-07-13",
+        "jours": 156
+      },
+      "mecanisme": {
+        "fr": "up (DEX sur Robinhood Chain, lancé le 10/07/2026) verse en entier les frais des pools stakés aux détenteurs qui bloquent leurs UP en veUP et votent, dans les tokens de chaque pool. Il n'y a ni rachat ni burn financé par les frais. Les frais des positions non stakées reviennent à leurs fournisseurs de liquidité et ne sont pas des revenus du protocole : revenus et montants reversés sont donc égaux. Compté : le Holders Revenue de DefiLlama. Une partie revient au projet, dont les deux fonds en veUP peuvent peser jusqu'à la moitié des votes d'après la documentation ; ce qu'il reçoit n'est pas déduit.",
+        "en": "up (DEX on Robinhood Chain, launched on 10 Jul 2026) pays all fees from staked pools to holders who lock their UP as veUP and vote, in the tokens of each pool. There is no buyback or burn funded by fees. Fees from unstaked positions go to their liquidity providers and are not protocol revenue: revenue and amounts returned are therefore equal. Counted: DefiLlama's Holders Revenue. Part of it goes back to the project, whose two veUP funds can account for up to half of the votes according to the documentation; what it receives is not deducted."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2026-07-13",
+        "debut": 19962002.940785043,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 27142177.628683846,
+        "note": {
+          "fr": "Règle actuelle de CoinGecko, lue on-chain aux deux dates : UP créés moins ceux bloqués en veUP, sur le multisig du projet, dans le contrat des émissions et brûlés. Elle redonne son chiffre à 0,001 % près aux cinq jours contrôlés depuis le 03/08/2026 ; avant, CoinGecko affichait les 500 M UP créés. L'offre passe de 20,0 M le 13/07/2026 à un minimum de 14 à 15 M début août, puis à 27,1 M. Les UP bloqués par les votants, 452 M, ne sont pas comptés en circulation.",
+          "en": "CoinGecko's current rule, read on-chain on both dates: UP created minus UP locked as veUP, in the project multisig, in the emissions contract and burned. It matches its figure within 0.001% on the five days checked since 3 Aug 2026; before that, CoinGecko displayed the 500M UP created. Supply goes from 20.0M on 13 Jul 2026 to a low of 14 to 15M in early August, then to 27.1M. The UP locked by voters, 452M, is not counted as circulating."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/up"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/up-2"
+        },
+        {
+          "label": {
+            "fr": "Date de lancement du token",
+            "en": "Token launch date"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/up-v3/index.ts"
+        },
+        {
+          "label": {
+            "fr": "up : répartition des tokens et veUP",
+            "en": "up: token allocation and veUP"
+          },
+          "url": "https://up33.xyz/docs/tokenomics"
+        },
+        {
+          "label": {
+            "fr": "up : présentation",
+            "en": "up: overview"
+          },
+          "url": "https://up33.xyz/docs"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_up.json"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "overtime": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 30.39544996953034,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.3039544996953034,
+        "90j": 0.2760634544796294,
+        "30j": 0.2711885539727565
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 2532027.0,
+        "90j": 756826.0,
+        "30j": 256648.0
+      },
+      "retenu_usd": {
+        "365j": 769621.0,
+        "90j": 208932.0,
+        "30j": 69600.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Overtime (paris sportifs) rachète des OVER sur le marché avec une partie de ses revenus, à rythme fixe, puis les brûle par lots sur Ethereum. Compté : le Holders Revenue de DefiLlama, soit les USDC dépensés par le contrat de rachat, environ 4,6 M OVER au prix de chaque jour. Contrôle on-chain : 8,68 M OVER ont été brûlés sur la période, donc plus que les rachats. Les 4 M restants viennent de la trésorerie ; le site annonce qu'une part des mises en OVER est brûlée, mais rien ne permet de séparer ces OVER du stock de la trésorerie : non comptés. Avec tous les burns, au prix du jour du burn, la note serait de 55,7.",
+        "en": "Overtime (sports betting) buys back OVER on the market with part of its revenue, at a fixed pace, then burns it in batches on Ethereum. Counted: DefiLlama's Holders Revenue, i.e. the USDC spent by the buyback contract, about 4.6M OVER at each day's price. On-chain check: 8.68M OVER were burned over the period, so more than the buybacks. The other 4M come from the treasury; the website says a share of bets made in OVER is burned, but nothing makes it possible to separate this OVER from the treasury's stock: not counted. With all burns, at the price on the day of the burn, the score would be 55.7."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 61351197.777946845,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 52683062.132361285,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 61,4 M → 52,7 M OVER, en baisse. Son chiffre est celui de l'offre créée (69,42 M) moins les OVER à l'adresse de burn sur Ethereum, lus on-chain ; il compte aussi les OVER de la trésorerie.",
+          "en": "Circulating supply from CoinGecko: 61.4M → 52.7M OVER, falling. Its figure is the supply created (69.42M) minus the OVER at the burn address on Ethereum, read on-chain; it also counts the treasury's OVER."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/overtime"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/overtime"
+        },
+        {
+          "label": {
+            "fr": "Overtime : le token OVER",
+            "en": "Overtime: the OVER token"
+          },
+          "url": "https://www.overtime.io/over-token"
+        },
+        {
+          "label": {
+            "fr": "Overtime, OIP-262 : rythme des rachats",
+            "en": "Overtime, OIP-262: buyback pace"
+          },
+          "url": "https://github.com/thales-markets/overtime-improvement-proposals/blob/main/OIPs/OIP-262.md"
+        },
+        {
+          "label": {
+            "fr": "Etherscan : OVER envoyés à l'adresse de burn",
+            "en": "Etherscan: OVER sent to the burn address"
+          },
+          "url": "https://etherscan.io/token/0x90ce5720c17587d28e4af120ae2d313b3bad1722?a=0x000000000000000000000000000000000000dead"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "maple": {
+      "statut": "rachats_gardes",
+      "motif": null,
+      "score": null,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "facteur_dilution": 0.9752507592520682,
+      "revenus_usd": {
+        "365j": 14646311.01,
+        "90j": 4289983.0,
+        "30j": 1485902.0
+      },
+      "retenu_usd": {
+        "365j": 0.0,
+        "90j": 0.0,
+        "30j": 0.0
+      },
+      "exclu_usd": 1252349.0,
+      "garde_usd": 1252349.0,
+      "raison_exclusion": {
+        "fr": "SYRUP rachetés puis gardés par le Syrup Strategic Fund : ni brûlés ni distribués.",
+        "en": "SYRUP bought back then held by the Syrup Strategic Fund: neither burned nor distributed."
+      },
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Maple (prêts aux institutions) consacre une part de ses revenus à racheter des SYRUP : 25 % versés au Syrup Strategic Fund jusqu'en juin 2026, puis 10, 20 ou 30 % selon les revenus du mois. Les SYRUP rachetés restent dans ce fonds, qui peut s'en servir pour ses autres missions : ni brûlés ni distribués, donc non comptés et affichés à part. Montant affiché : les rachats publiés par Maple, dont nous avons retrouvé on-chain les 8,3 M SYRUP. DefiLlama compte 2,73 M$ parce qu'il suppose une part fixe des revenus, alors qu'aucun rachat n'est publié pour les mois de décembre 2025 à mai 2026.",
+        "en": "Maple (loans to institutions) uses a share of its revenue to buy back SYRUP: 25% paid to the Syrup Strategic Fund until June 2026, then 10, 20 or 30% depending on the month's revenue. The SYRUP bought back stays in this fund, which can use it for its other purposes: neither burned nor distributed, so not counted and shown separately. Amount shown: the buybacks published by Maple, whose 8.3M SYRUP we found on-chain. DefiLlama counts $2.73M because it assumes a fixed share of revenue, while no buyback is published for the months of December 2025 to May 2026."
+      },
+      "garde": [
+        {
+          "adresse": "0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca",
+          "contrat": {
+            "fr": "Compte ordinaire (lu on-chain), ni multisig ni contrat, qui reçoit les SYRUP rachetés. Il en détenait 6,3 M le 15/12/2026.",
+            "en": "Ordinary account (read on-chain), neither a multisig nor a contract, which receives the SYRUP bought back. It held 6.3M on 15 Dec 2026."
+          },
+          "qui_peut_retirer": {
+            "fr": "Le détenteur de sa clé, non publié. Du 30/06 au 15/12/2026, 8,2 M SYRUP en sont sortis (lu on-chain), dont 4,6 M vers FalconX au troisième trimestre d'après Alea Research.",
+            "en": "The holder of its key, not published. From 30 Jun to 15 Dec 2026, 8.2M SYRUP went out (read on-chain), of which 4.6M to FalconX in the third quarter according to Alea Research."
+          },
+          "delai": {
+            "fr": "Aucun.",
+            "en": "None."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-29",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : mouvements de SYRUP de ce compte",
+                "en": "Etherscan: SYRUP movements of this account"
+              },
+              "url": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca"
+            },
+            {
+              "label": {
+                "fr": "Alea Research : Maple au T3 2026",
+                "en": "Alea Research: Maple in Q3 2026"
+              },
+              "url": "https://alearesearch.io/reports/benchmark/maple-q3-2026"
+            }
+          ]
+        },
+        {
+          "adresse": "0x58be00490d6a5d298d61f24226d2397983ee39a1",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0x58be00490d6a5d298d61f24226d2397983ee39a1",
+          "contrat": {
+            "fr": "Multisig (Safe) du Syrup Strategic Fund. Il détenait 64,1 M SYRUP le 16/12/2025 et 48,6 M le 15/12/2026.",
+            "en": "Multisig (Safe) of the Syrup Strategic Fund. It held 64.1M SYRUP on 16 Dec 2025 and 48.6M on 15 Dec 2026."
+          },
+          "qui_peut_retirer": {
+            "fr": "4 signataires sur 6 (lu on-chain). Identités non publiées.",
+            "en": "4 of 6 signers (read on-chain). Identities not published."
+          },
+          "delai": {
+            "fr": "Aucun lu dans le contrat.",
+            "en": "None read from the contract."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2026-12-29",
+          "sources": [
+            {
+              "label": {
+                "fr": "Etherscan : signataires et seuil du multisig",
+                "en": "Etherscan: multisig signers and threshold"
+              },
+              "url": "https://etherscan.io/address/0x58be00490d6a5d298d61f24226d2397983ee39a1#readProxyContract"
+            },
+            {
+              "label": {
+                "fr": "Forum de Maple : MIP-021, usage du fonds",
+                "en": "Maple forum: MIP-021, use of the fund"
+              },
+              "url": "https://community.maple.finance/t/mip-021-a-rules-based-buyback-that-scales-with-revenue/1153"
+            }
+          ]
+        }
+      ],
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-18",
+        "debut": 1138382864.4449852,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 1167271959.1810675,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 1 138,4 M → 1 167,3 M SYRUP, figée depuis le 21/08/2026 d'après Alea Research. L'offre créée, lue on-chain, passe de 1 216,1 M à 1 267,9 M. Rien n'étant compté, ces chiffres sont sans effet ici.",
+          "en": "Circulating supply from CoinGecko: 1,138.4M → 1,167.3M SYRUP, frozen since 21 Aug 2026 according to Alea Research. The supply created, read on-chain, goes from 1,216.1M to 1,267.9M. As nothing is counted, these figures have no effect here."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-01-01"
+            ],
+            "variation": -70054024.90867639,
+            "explique": false,
+            "texte": {
+              "fr": "−70,1 M SYRUP chez CoinGecko, alors que l'offre créée n'a pas bougé ce jour-là (lu on-chain) : changement de décompte probable, non confirmé.",
+              "en": "−70.1M SYRUP at CoinGecko, while the supply created did not move that day (read on-chain): probable change in the count, not confirmed."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-01-23"
+            ],
+            "variation": 139929972.6362276,
+            "explique": false,
+            "texte": {
+              "fr": "+139,9 M SYRUP chez CoinGecko, alors que l'offre créée n'a pas bougé ce jour-là (lu on-chain) : changement de décompte probable, non confirmé.",
+              "en": "+139.9M SYRUP at CoinGecko, while the supply created did not move that day (read on-chain): probable change in the count, not confirmed."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-03-13"
+            ],
+            "variation": -132946366.96622753,
+            "explique": false,
+            "texte": {
+              "fr": "−132,9 M SYRUP chez CoinGecko, alors que l'offre créée n'a pas bougé ce jour-là (lu on-chain) : changement de décompte probable, non confirmé.",
+              "en": "−132.9M SYRUP at CoinGecko, while the supply created did not move that day (read on-chain): probable change in the count, not confirmed."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-06-27",
+              "2026-06-30"
+            ],
+            "variation": -500000.0,
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : +131,3 M SYRUP, repris trois jours plus tard. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: +131.3M SYRUP, reversed three days later. Other tokens unrelated to this project jump and return on the same dates."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              },
+              {
+                "label": {
+                  "fr": "CoinGecko : calcul de l'offre en circulation",
+                  "en": "CoinGecko: how circulating supply is calculated"
+                },
+                "url": "https://support.coingecko.com/hc/en-us/articles/32294647667865"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-07-10"
+            ],
+            "variation": 131840297.60622764,
+            "explique": false,
+            "texte": {
+              "fr": "+131,8 M SYRUP chez CoinGecko, alors que l'offre créée n'a pas bougé ce jour-là (lu on-chain) : changement de décompte probable, non confirmé.",
+              "en": "+131.8M SYRUP at CoinGecko, while the supply created did not move that day (read on-chain): probable change in the count, not confirmed."
+            },
+            "sources": []
+          },
+          {
+            "dates": [
+              "2026-08-12"
+            ],
+            "variation": -77491602.96003151,
+            "explique": false,
+            "texte": {
+              "fr": "−77,5 M SYRUP chez CoinGecko, alors que l'offre créée n'a pas bougé ce jour-là (lu on-chain) : changement de décompte probable, non confirmé.",
+              "en": "−77.5M SYRUP at CoinGecko, while the supply created did not move that day (read on-chain): probable change in the count, not confirmed."
+            },
+            "sources": []
+          }
+        ],
+        "regle_transition": {
+          "fin_sans_hausses": 895501688.9386122,
+          "fin_sans_baisses": 1447763954.016003,
+          "score_sans_hausses": 0.0,
+          "score_sans_baisses": 0.0
+        }
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/maple-finance"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/syrup"
+        },
+        {
+          "label": {
+            "fr": "Maple : page de transparence, rachats publiés",
+            "en": "Maple: transparency page, published buybacks"
+          },
+          "url": "https://maple.finance/transparency/syrup"
+        },
+        {
+          "label": {
+            "fr": "Forum de Maple : MIP-021, règle des rachats",
+            "en": "Maple forum: MIP-021, buyback rule"
+          },
+          "url": "https://community.maple.finance/t/mip-021-a-rules-based-buyback-that-scales-with-revenue/1153"
+        },
+        {
+          "label": {
+            "fr": "Alea Research : Maple au T3 2026",
+            "en": "Alea Research: Maple in Q3 2026"
+          },
+          "url": "https://alearesearch.io/reports/benchmark/maple-q3-2026"
+        }
+      ],
+      "verifie_le": "2026-12-29"
+    },
+    "tree-news": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 100,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 1.0,
+        "90j": 1.0,
+        "30j": 1.0
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 928131.0,
+        "90j": 197032.0,
+        "30j": 81190.0
+      },
+      "retenu_usd": {
+        "365j": 928131.0,
+        "90j": 197032.0,
+        "30j": 81190.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Tree News (actualités et terminal de trading) fait payer ses abonnements en TREE brûlés ; un paiement dans un autre token achète des TREE qui sont brûlés dans la même opération. Le fondateur déclare que tous les abonnements sont brûlés. Contrôle on-chain : sur 12 jours tirés au hasard, 25 des 27 burns lus sur Ethereum valent de 440 à 510 $ ou de 2 060 à 2 540 $ au prix du début du jour, donc proches des deux prix d'abonnement (500 et 2 500 $). Compté : le Holders Revenue de DefiLlama. Il est égal aux revenus parce que DefiLlama ne connaît que ces burns ; aucune autre recette n'est publiée.",
+        "en": "Tree News (news and trading terminal) has its subscriptions paid in burned TREE; a payment in another token buys TREE that is burned in the same operation. The founder states that all subscriptions are burned. On-chain check: over 12 randomly drawn days, 25 of the 27 burns read on Ethereum are worth $440 to $510 or $2,060 to $2,540 at the price at the start of the day, so close to the two subscription prices ($500 and $2,500). Counted: DefiLlama's Holders Revenue. It equals revenue because DefiLlama only knows of these burns; no other income is published."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 93448785.403322,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 89959544.23769774,
+        "note": {
+          "fr": "Règle actuelle de CoinGecko, lue on-chain aux deux dates : 200 M TREE créés moins ceux brûlés sur Ethereum, dans la trésorerie et jamais réclamés. Elle redonne son chiffre à 0,004 % près aux quatre jours contrôlés depuis le 14/08/2026. Avant, CoinGecko changeait souvent de décompte (de 51 M à 115 M d'un jour à l'autre) sans mouvement on-chain. L'offre baisse de 93,4 M à 90,0 M.",
+          "en": "CoinGecko's current rule, read on-chain on both dates: 200M TREE created minus those burned on Ethereum, in the treasury and never claimed. It matches its figure within 0.004% on the four days checked since 14 Aug 2026. Before that, CoinGecko often changed its count (from 51M to 115M from one day to the next) with no on-chain movement. Supply falls from 93.4M to 90.0M."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/tree-news"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/tree-capital"
+        },
+        {
+          "label": {
+            "fr": "Tree : abonnements et prix",
+            "en": "Tree: subscriptions and prices"
+          },
+          "url": "https://www.treeofalpha.com/"
+        },
+        {
+          "label": {
+            "fr": "Fondateur de Tree News sur X : tous les abonnements brûlent des tokens",
+            "en": "Tree News founder on X: all subscriptions burn tokens"
+          },
+          "url": "https://x.com/Tree_of_Alpha"
+        },
+        {
+          "label": {
+            "fr": "Correction des chiffres Solana chez DefiLlama (25/12/2026)",
+            "en": "Correction of the Solana figures at DefiLlama (25 Dec 2026)"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/pull/12447"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_tree-news.json"
+        }
+      ],
+      "verifie_le": "2026-12-29"
     }
   }
 }

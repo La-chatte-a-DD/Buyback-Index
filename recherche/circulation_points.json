@@ -1,5 +1,5 @@
 {
- "a_propos": "Prix et market cap CoinGecko (USD, 0 h UTC) de jours que l'API publique ne donne plus (elle s'arrête aux 365 derniers jours), relevés les 27 et 28/12/2026 avec l'outil d'historique de CoinGecko (get-coin-history). Lu par recherche/pilote_v3.py : circulation = market cap ÷ prix, utilisée seulement si l'API n'a pas ce jour.",
+ "a_propos": "Prix et market cap CoinGecko (USD, 0 h UTC) de jours que l'API publique ne donne plus (elle s'arrête aux 365 derniers jours), relevés du 27 au 29/12/2026 avec l'outil d'historique de CoinGecko (get-coin-history). Lu par recherche/pilote_v3.py : circulation = market cap ÷ prix, utilisée seulement si l'API n'a pas ce jour.",
  "points": {
   "usual": {
    "source": "https://www.coingecko.com/en/coins/usual/historical_data",
@@ -415,6 +415,165 @@
     "2025-12-28": {
      "prix": 0.17454301888183163,
      "market_cap": 142035218.51804736
+    }
+   }
+  },
+  "avantis": {
+   "source": "https://www.coingecko.com/en/coins/avantis/historical_data",
+   "jours": {
+    "2025-12-18": {
+     "prix": 0.23724905412601408,
+     "market_cap": 61216968.17949112
+    },
+    "2025-12-19": {
+     "prix": 0.22940753375034817,
+     "market_cap": 59227639.97899829
+    },
+    "2025-12-20": {
+     "prix": 0.26082072236797665,
+     "market_cap": 67335341.16936457
+    },
+    "2025-12-21": {
+     "prix": 0.2582034943170192,
+     "market_cap": 66662850.51455666
+    },
+    "2025-12-22": {
+     "prix": 0.2467367718996447,
+     "market_cap": 63688173.45167955
+    },
+    "2025-12-23": {
+     "prix": 0.26507749369876993,
+     "market_cap": 68563447.43916337
+    },
+    "2025-12-24": {
+     "prix": 0.32252050517988196,
+     "market_cap": 82842350.34541775
+    },
+    "2025-12-25": {
+     "prix": 0.3718418727496443,
+     "market_cap": 96037883.719235
+    },
+    "2025-12-26": {
+     "prix": 0.33928811714770646,
+     "market_cap": 87609213.23408459
+    },
+    "2025-12-27": {
+     "prix": 0.39469163724421674,
+     "market_cap": 101908836.93008256
+    },
+    "2025-12-28": {
+     "prix": 0.3963677763189553,
+     "market_cap": 102395735.37755686
+    },
+    "2025-12-29": {
+     "prix": 0.37603522175161475,
+     "market_cap": 97266014.10621984
+    }
+   }
+  },
+  "overtime": {
+   "source": "https://www.coingecko.com/en/coins/overtime/historical_data",
+   "jours": {
+    "2025-12-18": {
+     "prix": 0.2844857125540891,
+     "market_cap": 17453539.215906058
+    },
+    "2025-12-19": {
+     "prix": 0.28590194549084635,
+     "market_cap": 17562463.83240208
+    },
+    "2025-12-20": {
+     "prix": 0.2904099665098237,
+     "market_cap": 17819610.541789293
+    },
+    "2025-12-21": {
+     "prix": 0.29221071057785253,
+     "market_cap": 17872242.17366595
+    },
+    "2025-12-22": {
+     "prix": 0.28948115231737515,
+     "market_cap": 17762845.549642857
+    },
+    "2025-12-23": {
+     "prix": 0.29033825223106174,
+     "market_cap": 17810975.30310568
+    },
+    "2025-12-24": {
+     "prix": 0.28756018542644035,
+     "market_cap": 17669545.60279248
+    },
+    "2025-12-25": {
+     "prix": 0.28510283874605247,
+     "market_cap": 17498336.61906616
+    },
+    "2025-12-26": {
+     "prix": 0.28226274179717953,
+     "market_cap": 17333282.69292321
+    },
+    "2025-12-27": {
+     "prix": 0.28218611109075753,
+     "market_cap": 17313728.306615192
+    },
+    "2025-12-28": {
+     "prix": 0.28173587619982055,
+     "market_cap": 17301879.104259204
+    },
+    "2025-12-29": {
+     "prix": 0.28111588496335976,
+     "market_cap": 17246752.271293957
+    }
+   }
+  },
+  "syrup": {
+   "source": "https://www.coingecko.com/en/coins/syrup/historical_data",
+   "jours": {
+    "2025-12-18": {
+     "prix": 0.27347558503659436,
+     "market_cap": 311319919.84972644
+    },
+    "2025-12-19": {
+     "prix": 0.27311436910649944,
+     "market_cap": 310454534.29309964
+    },
+    "2025-12-20": {
+     "prix": 0.3176107696648404,
+     "market_cap": 362939491.3883605
+    },
+    "2025-12-21": {
+     "prix": 0.3252713799101166,
+     "market_cap": 371059602.7978422
+    },
+    "2025-12-22": {
+     "prix": 0.3467748623548712,
+     "market_cap": 396261020.67344856
+    },
+    "2025-12-23": {
+     "prix": 0.3315362149512011,
+     "market_cap": 378811647.0395285
+    },
+    "2025-12-24": {
+     "prix": 0.3146913367480118,
+     "market_cap": 361447330.9066247
+    },
+    "2025-12-25": {
+     "prix": 0.3083452004488499,
+     "market_cap": 354462510.18459576
+    },
+    "2025-12-26": {
+     "prix": 0.3341950323092888,
+     "market_cap": 383959040.9982688
+    },
+    "2025-12-27": {
+     "prix": 0.3396565385192961,
+     "market_cap": 390553068.6006157
+    },
+    "2025-12-28": {
+     "prix": 0.33718047531048967,
+     "market_cap": 387523002.3167603
+    },
+    "2025-12-29": {
+     "prix": 0.3254542653498892,
+     "market_cap": 374274085.34830725
     }
    }
   }

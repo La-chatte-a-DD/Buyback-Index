@@ -20,6 +20,8 @@ Token lancé pendant la fenêtre (date de lancement sourcée dans les réglages)
 est celle de son premier jour chez CoinGecko. Début de mesure choisi (debut_circulation : date, raison
 bilingue et source dans les réglages, ex. edgeX : premier chiffre fiable après une correction de
 CoinGecko) : la circulation du début est celle de ce jour-là, le badge garde la date de lancement.
+Token lancé pendant la fenêtre avec une circulation reconstituée (ex. up : CoinGecko a d'abord publié toute
+l'offre créée) : elle commence le premier jour de CoinGecko, au plus 3 jours après le lancement.
 Programme commencé pendant la fenêtre (date de début
 sourcée dans la règle) : les jours sans Holders Revenue avant cette date comptent pour 0.
 Protocole lancé pendant la fenêtre (debut_protocole : date sourcée dans les réglages) : les jours sans
@@ -78,6 +80,7 @@ REGLES = ("holders_revenue", "manuel")
 MONTANTS_MANUELS = tuple(f"retenu_{n}j" for n in DUREES) + ("exclu_365j",)
 EXCLUSION = {"date", "montant", "dans_holders_revenue", "raison"}
 PERIODE_GARDEE = {"du", "au", "raison", "source"}  # rachats gardés (ni brûlés ni distribués) pendant une période
+MONTANT_CONSTATE = {"date_fin", "montant", "raison", "source"}  # facultatif : dollars vraiment dépensés d'après une source
 # « libelle » en plus (facultatif) : seul le montant de ce libellé DefiLlama est gardé (ex. dYdX : les rachats sont
 # gardés, les récompenses des stakers sont versées).
 # Part d'un libellé DefiLlama versée aux détenteurs d'un autre token (ex. Convex : stakers de cvxCRV).
@@ -182,15 +185,23 @@ def revenus_exclus_valides(v):
             and all(fini(v[f"{n}j"]) and v[f"{n}j"] >= 0 for n in DUREES))
 
 
+def constate_valide(v):
+    return (isinstance(v, dict) and set(v) == MONTANT_CONSTATE and date_valide(v["date_fin"]) and nombre(v["montant"])
+            and v["montant"] > 0 and isinstance(v["raison"], str) and bool(v["raison"].strip()) and lien_https(v["source"]))
+
+
 def periodes_valides(periodes):
     """periodes_gardees = [{du, au (date ou null = jusqu'à la fin de la fenêtre), raison, source}],
     dans l'ordre des dates et sans chevauchement (un jour ne peut être retiré deux fois). « libelle »
-    facultatif : seul le montant que DefiLlama range sous ce libellé est gardé."""
+    facultatif : seul le montant que DefiLlama range sous ce libellé est gardé. « constate » facultatif
+    {date_fin, montant, raison, source} : dollars vraiment dépensés en rachats sur les 365 jours finissant à
+    date_fin d'après une source, quand DefiLlama les estime (ex. Maple : part fixe des revenus supposée)."""
     if not isinstance(periodes, list) or not periodes:
         return False
     precedent = None
     for g in periodes:
-        if not (isinstance(g, dict) and set(g) - {"libelle"} == PERIODE_GARDEE and date_valide(g["du"])
+        if not (isinstance(g, dict) and set(g) - {"libelle", "constate"} == PERIODE_GARDEE and date_valide(g["du"])
+                and ("constate" not in g or constate_valide(g["constate"]))
                 and (isinstance(g.get("libelle", "-"), str) and g.get("libelle", "-").strip())
                 and (g["au"] is None or date_valide(g["au"])) and isinstance(g["raison"], str)
                 and g["raison"].strip() and lien_https(g["source"])):
@@ -524,8 +535,6 @@ def projets_a_calculer(fiches, reglages):
             erreurs.append("reconstitution : nom d'un fichier .json de recherche/ attendu")
         if "lancement" in r and not date_sourcee(r["lancement"]):
             erreurs.append("lancement : {date (AAAA-MM-JJ), source (lien https officiel)} attendu")
-        if "lancement" in r and fichier is not None:
-            erreurs.append("lancement avec une circulation reconstituée : pas encore prévu")
         if "debut_circulation" in r and not debut_circulation_valide(r["debut_circulation"], r.get("lancement")):
             erreurs.append("debut_circulation : {date (AAAA-MM-JJ, après le lancement), source (lien https), "
                            "raison {fr, en}} attendu")
@@ -546,7 +555,7 @@ def verifier_retenus(retenus, liste):
     chiffrer), dans_holders_revenue (vrai ou faux), raison}] et, si le programme a commencé pendant la
     période, debut_programme {date, source} (aucune exclusion comptée dans le Holders Revenue avant
     cette date), et si des rachats comptés par DefiLlama sont gardés (ni brûlés ni distribués),
-    periodes_gardees [{du, au (ou null), raison, source, libelle (facultatif)}] ; si une part d'un libellé de DefiLlama revient
+    periodes_gardees [{du, au (ou null), raison, source, libelle (facultatif), constate (facultatif)}] ; si une part d'un libellé de DefiLlama revient
     aux détenteurs d'un autre token, parts_exclues [{libelle, part, sur, raison, source}] ; ou regle = manuel avec date_fin et
     retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null), et si des tiers paient aussi les
     détenteurs d'un autre token, revenus_exclus {365j, 90j, 30j, raison, source}. Pour les deux règles, si une source
@@ -580,7 +589,7 @@ def verifier_retenus(retenus, liste):
                 raise ValueError(f"{ou} : exclusions = liste de {{{', '.join(sorted(EXCLUSION))}}} attendue")
             if "periodes_gardees" in r and not periodes_valides(r["periodes_gardees"]):
                 raise ValueError(f"{ou} : periodes_gardees = liste non vide de {{du, au (date ou null), raison, "
-                                 "source (lien https), libelle (facultatif)}}, dans l'ordre des dates et sans chevauchement, attendue")
+                                 "source (lien https), libelle (facultatif), constate (facultatif)}}, dans l'ordre des dates et sans chevauchement, attendue")
             if "parts_exclues" in r and (not parts_valides(r["parts_exclues"]) or "periodes_gardees" in r
                                          or any(e["dans_holders_revenue"] for e in exclusions)):
                 raise ValueError(f"{ou} : parts_exclues = liste non vide de {{libelle, part, sur (0 < part ≤ sur), raison, "
@@ -698,7 +707,7 @@ def retenu_calcule(regle, hr, fin):
     if gardes is not None:
         resultat["periodes_365j"] = gardes["365j"]
         if resultat["exclu_365j"] is not None:  # sinon : exclusion datée non chiffrée, ou somme qui déborde (déjà notée)
-            resultat["exclu_365j"] = float(resultat["exclu_365j"] + math.fsum(g["montant"] for g in gardes["365j"]))
+            resultat["exclu_365j"] = float(resultat["exclu_365j"] + math.fsum(g.get("constate", g["montant"]) for g in gardes["365j"]))
     parts = parts_exclues(regle, hr, erreurs)
     if regle.get("parts_exclues"):
         resultat["parts_365j"] = parts["365j"] if parts else []
@@ -734,7 +743,9 @@ def periodes_gardees(regle, hr, fin, erreurs):
     """Holders Revenue des jours gardés, par période de 365, 90 et 30 jours : {"365j": [{indice (rang
     dans periodes_gardees), du, au, montant, raison}], ...}, seulement pour les périodes qui touchent
     la fenêtre (du et au = premier et dernier jours comptés). Période avec « libelle » : montant de ce
-    libellé seulement ; la somme de tous les libellés doit alors redonner le Holders Revenue.
+    libellé seulement ; la somme de tous les libellés doit alors redonner le Holders Revenue. Période avec
+    « constate » : tout le Holders Revenue des jours gardés est retiré du montant retenu (montant), mais
+    c'est le montant vraiment dépensé (constate) qui est affiché comme racheté et gardé sur 365 jours.
     None s'il n'y a pas de période gardée, ou si le détail jour par jour manque ou est incohérent (erreur)."""
     periodes = regle.get("periodes_gardees")
     if not periodes:
@@ -778,8 +789,14 @@ def periodes_gardees(regle, hr, fin, erreurs):
                 continue
             valeurs = detail[g["libelle"]] if "libelle" in g else par_jour
             montant = math.fsum(v for jour, v in valeurs.items() if du <= date.fromisoformat(jour) <= au)
-            liste.append({"indice": indice, "du": du.isoformat(), "au": au.isoformat(),
-                          "montant": float(montant), "raison": g["raison"]})
+            ligne = {"indice": indice, "du": du.isoformat(), "au": au.isoformat(),
+                     "montant": float(montant), "raison": g["raison"]}
+            if "constate" in g and n == 365:
+                if g["constate"]["date_fin"] != fin.isoformat():
+                    erreurs.append(f"périodes gardées : montant constaté saisi pour la fenêtre finissant le "
+                                   f"{g['constate']['date_fin']}, à refaire pour celle du {fin.isoformat()}")
+                ligne["constate"] = float(g["constate"]["montant"])
+            liste.append(ligne)
         resultat[f"{n}j"] = liste
     return resultat
 
@@ -882,9 +899,17 @@ def donnees_enregistrees(ancien, liste):
     return donnees
 
 
-def debut_attendu(c, date_fin):
+def debut_attendu(c, date_fin, lance=None):
     """Premier jour d'une circulation reconstituée : celui que CoinGecko a utilisé, ou, si CoinGecko n'a
-    aucune circulation au début (ex. PulseX), le premier jour théorique de la fenêtre (fin − 365 jours)."""
+    aucune circulation au début (ex. PulseX), le premier jour théorique de la fenêtre (fin − 365 jours).
+    Token lancé pendant la fenêtre (lance, date sourcée) : son premier jour chez CoinGecko, comme pour une
+    série CoinGecko (depuis_lancement), au plus 3 jours après le lancement ; ValueError sinon."""
+    if lance and lance > date.fromisoformat(date_fin) - 365 * JOUR:
+        premier = date.fromisoformat(c["premier_jour"]) if c.get("premier_jour") else None
+        if premier is None or not lance <= premier <= lance + TOLERANCE_DEBUT * JOUR:
+            raise ValueError(f"premier jour CoinGecko ({premier or 'aucun'}) pas entre le lancement ({lance}) et "
+                             f"{TOLERANCE_DEBUT} jours après")
+        return str(premier)
     if c.get("date_debut_utilisee") not in (None, "introuvable"):
         return c["date_debut_utilisee"]
     return str(date.fromisoformat(date_fin) - 365 * JOUR)
@@ -975,9 +1000,9 @@ def circulation_retenue(reglage, c, date_fin):
     (le téléchargement serait perdu) : l'erreur est notée et la note devient non calculable. Une
     circulation CoinGecko introuvable au début ou à la fin est notée comme donnée manquante (manque)."""
     fichier = reglage.get("reconstitution")
+    lancement = reglage.get("lancement")
+    lance = date.fromisoformat(lancement["date"]) if lancement else None
     if not fichier:
-        lancement = reglage.get("lancement")
-        lance = date.fromisoformat(lancement["date"]) if lancement else None
         if reglage.get("debut_circulation"):
             return depuis_debut_choisi(reglage["debut_circulation"]["date"], lance, c, date_fin)
         if lance and lance > date.fromisoformat(date_fin) - 365 * JOUR:
@@ -992,10 +1017,11 @@ def circulation_retenue(reglage, c, date_fin):
             manques.append(f"circulation CoinGecko absente le {date_fin}")
         return dict(retenue, manque=" ; ".join(manques)) if manques else retenue
     try:
-        r = lire_reconstitution(fichier, debut_attendu(c, date_fin), date_fin)
+        r = lire_reconstitution(fichier, debut_attendu(c, date_fin, lance), date_fin)
     except (OSError, ValueError) as erreur:
         return {"serie": fichier, "erreur": str(erreur), "facteur_dilution": NC}
-    return {"serie": fichier, **{k: r[k] for k in ("date_debut", "debut", "fin", "facteur_dilution",
+    jeune = {"lancement": lance.isoformat()} if lance and lance > date.fromisoformat(date_fin) - 365 * JOUR else {}
+    return {"serie": fichier, **jeune, **{k: r[k] for k in ("date_debut", "debut", "fin", "facteur_dilution",
                                                     "facteur_dilution_prudent", "regle") if k in r}}
 
 
@@ -1114,6 +1140,8 @@ def lignes_retenu(retenu):
             for indice, g in enumerate(regle["periodes_gardees"]):
                 vu = comptes.get(indice)
                 montant = f"{afficher(vu['montant'])} $ du {vu['du']} au {vu['au']}" if vu else "hors des 365 j"
+                if vu and "constate" in vu:
+                    montant += f" ; vraiment dépensé sur 365 j : {afficher(vu['constate'])} $ ({g['constate']['raison']} · source : {g['constate']['source']})"
                 seul = f" (libellé « {g['libelle']} » seulement)" if "libelle" in g else ""
                 lignes.append(f"- du {g['du']} au {g['au'] or 'fin de la fenêtre'}{seul} — {montant} : {g['raison']} · "
                               f"source : {g['source']}")

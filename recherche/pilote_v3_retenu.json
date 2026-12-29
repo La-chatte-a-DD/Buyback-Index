@@ -149,6 +149,11 @@
     "dydx": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-16", "au": null, "libelle": "Token Buy Back", "raison": "DYDX rachetés, stakés et gardés sur le compte de rachat de la Treasury SubDAO, ni brûlés ni distribués : toute la fenêtre", "source": "https://buyback.dydx.trade/"}]},
     "fables": {"regle": "holders_revenue", "exclusions": []},
     "grvt": {"regle": "holders_revenue", "exclusions": []},
-    "godl": {"regle": "holders_revenue", "exclusions": []}
+    "godl": {"regle": "holders_revenue", "exclusions": []},
+    "veranta": {"regle": "holders_revenue", "exclusions": [], "debut_programme": {"date": "2026-03-10", "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/avantis/index.ts"}},
+    "up": {"regle": "holders_revenue", "exclusions": []},
+    "overtime": {"regle": "holders_revenue", "exclusions": []},
+    "maple": {"regle": "holders_revenue", "exclusions": [], "periodes_gardees": [{"du": "2025-12-16", "au": null, "raison": "SYRUP rachetés puis gardés par le Syrup Strategic Fund, ni brûlés ni distribués : toute la fenêtre", "source": "https://community.maple.finance/t/mip-021-a-rules-based-buyback-that-scales-with-revenue/1153", "constate": {"date_fin": "2026-12-15", "montant": 1252349, "raison": "Rachats publiés par Maple pour juin à novembre 2026 (375 000 + 136 768 + 147 098 + 314 116 + 146 535 + 132 832 $), les seuls de la fenêtre ; DefiLlama suppose une part fixe des revenus. Les SYRUP correspondants sont arrivés du 30/06 au 14/12/2026 sur le compte 0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca (lu on-chain)", "source": "https://maple.finance/transparency/syrup"}}]},
+    "tree-news": {"regle": "holders_revenue", "exclusions": []}
   }
 }
