@@ -8,16 +8,17 @@ DefiLlama compte les frais des pools au moment où ils sont attribués, sur plus
 - Robinhood Chain : la part du protocole finit en tokens envoyés à l'adresse de burn. Le solde de cette adresse est lu
   chaque jour à 0 h UTC (robinhood.drpc.org garde l'historique) ; les tokens brûlés dans la journée sont comptés au
   prix moyen du jour :
-  · du 16/08 au 14/10/2026 (« Sarcophagus ») : r33 (xRAM liquide), brûlés par des tiers qui reçoivent en échange les
-    frais accumulés. Prix = prix du RAM × prix du r33 en RAM dans le pool r33/RAM le plus liquide ce jour-là ;
+  · du 16/08 au 14/10/2026 (« Sarcophagus ») : r33 (xRAM liquide), brûlés par des utilisateurs (dont un signataire du
+    Safe du projet) qui reçoivent en échange les frais accumulés. Prix = prix du RAM × prix du r33 en RAM dans le pool r33/RAM le plus liquide ce jour-là ;
   · depuis le 14/10/2026 (module de rachat) : RAM achetés puis brûlés dans la même transaction ;
-  · 1 000 000 r33 brûlés le 02/09/2026 par un Safe, sans frais reçus en échange, ne sont pas comptés : rien ne les relie
+  · 1 000 000 r33 brûlés le 02/09/2026 par le Safe du projet, sans frais reçus en échange, ne sont pas comptés : rien ne les relie
     aux revenus du protocole (BURNS_HORS_FRAIS) ;
 - Elysium : non compté. Le token racheté, « Elysium RAM », est un autre contrat, sans pont avec RAM d'après la
   documentation officielle (même règle que cvxCRV pour Convex). Ces frais restent dans les revenus.
 - Arbitrum (4 933 $ chez DefiLlama, ancienne version de Ramses) : non mesuré, non compté.
-Limites : le prix du r33 est lu une fois par jour ; avant le 19/08/2026, aucun pool n'est lisible et le premier prix connu
-est utilisé (moins de 0,03 M r33).
+Limites : les prix sont lus une fois par jour. Les jours où aucun pool r33/RAM n'a de liquidité à 0 h UTC, le dernier prix
+connu est repris (le premier prix connu avant le 19/08/2026). Le 31/08 et le 14/10/2026, où le prix du RAM a fortement
+varié dans la journée, des prix lus heure par heure donneraient une note de 66,9 au lieu de 67,0.
 
 Usage : python recherche/distribution_ramses.py   (5 à 10 minutes ; écrit distribution_ramses.json ; reporter ensuite les
         montants dans pilote_v3_retenu.json, règle « manuel »)
