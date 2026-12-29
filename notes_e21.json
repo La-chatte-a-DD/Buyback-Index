@@ -6989,37 +6989,34 @@
     "venus": {
       "statut": "en_verification",
       "motif": null,
-      "score": 26.377034725404513,
+      "score": 28.972699360059355,
       "fourchette": null,
       "motif_detail": null,
       "taux": {
-        "365j": 0.26618668205372775,
-        "90j": 0.24224806845990998,
+        "365j": 0.2923811108064608,
+        "90j": 0.30948255289819726,
         "30j": 0.21350371878946445
       },
       "facteur_dilution": 0.9909224053546192,
       "revenus_usd": {
-        "365j": 5254076.76,
-        "90j": 1482566.9500000002,
+        "365j": 6532918.61,
+        "90j": 2583787.0100000002,
         "30j": 1031490.23
       },
       "retenu_usd": {
-        "365j": 1398565.26,
-        "90j": 359148.98,
+        "365j": 1910102.0,
+        "90j": 799637.0,
         "30j": 220227.0
       },
-      "exclu_usd": 511536.74,
+      "exclu_usd": 0.0,
       "garde_usd": null,
-      "raison_exclusion": {
-        "fr": "Part des intérêts jamais payés de l'ancien marché TUSD que DefiLlama attribue aux stakers (0,51 M$).",
-        "en": "Share of the never-paid interest of the old TUSD market that DefiLlama assigns to stakers ($0.51M)."
-      },
+      "raison_exclusion": null,
       "debut_programme": null,
       "debut_protocole": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Venus (prêts et emprunts, surtout sur BNB Chain) consacre 40 % de ses revenus d'intérêts et 20 % des pénalités de liquidation de BNB Chain aux utilisateurs qui stakent des XVS. Jusqu'en juin 2026, la moitié de la part des intérêts et toute celle des liquidations rachetaient des XVS versés aux stakers du coffre ; depuis le 01/07/2026, tout va au programme Prime. Le reste va à la trésorerie et à un fonds de risque ; jusqu'au 29/01/2026, une partie finançait aussi un burn de BNB, non compté. Il n'y a pas de burn de XVS. Compté : le Holders Revenue de DefiLlama, calculé avec les parts lues dans le contrat qui répartit les revenus, sans les intérêts jamais payés d'un ancien marché (TUSD) : 1,28 M$ retirés des revenus et 0,51 M$ du reversé. Ce marché n'avait plus de liquidités et son taux s'emballait, jusqu'à ce que Venus le mette à zéro le 01/10/2026. Pour septembre 2026, Venus annonce 58 000 $ pour les stakers, DefiLlama en compte 405 000. Avec les chiffres de DefiLlama, la note serait de 29,0.",
-        "en": "Venus (lending and borrowing, mostly on BNB Chain) gives 40% of its interest revenue and 20% of liquidation penalties on BNB Chain to users who stake XVS. Until June 2026, half of the interest share and all of the liquidation share bought back XVS paid to vault stakers; since 1 Jul 2026, everything goes to the Prime program. The rest goes to the treasury and a risk fund; until 29 Jan 2026, part of it also funded a BNB burn, not counted. There is no XVS burn. Counted: DefiLlama's Holders Revenue, calculated with the shares read from the contract that splits revenue, without the never-paid interest of an old market (TUSD): $1.28M removed from revenue and $0.51M from the amount returned. This market had no liquidity left and its rate was spiralling until Venus set it to zero on 1 Oct 2026. For September 2026, Venus announces $58,000 for stakers, DefiLlama counts $405,000. With DefiLlama's figures, the score would be 29.0."
+        "fr": "Venus (prêts et emprunts, surtout sur BNB Chain) consacre 40 % de ses revenus d'intérêts et 20 % des pénalités de liquidation de BNB Chain aux utilisateurs qui stakent des XVS. Jusqu'en juin 2026, la moitié de la part des intérêts et toute celle des liquidations rachetaient des XVS versés aux stakers du coffre ; depuis le 01/07/2026, tout va au programme Prime. Le reste va à la trésorerie et à un fonds de risque ; jusqu'au 29/01/2026, une partie finançait aussi un burn de BNB, non compté. Il n'y a pas de burn de XVS. Compté : le Holders Revenue de DefiLlama, calculé avec les parts lues dans le contrat qui répartit les revenus.",
+        "en": "Venus (lending and borrowing, mostly on BNB Chain) gives 40% of its interest revenue and 20% of liquidation penalties on BNB Chain to users who stake XVS. Until June 2026, half of the interest share and all of the liquidation share bought back XVS paid to vault stakers; since 1 Jul 2026, everything goes to the Prime program. The rest goes to the treasury and a risk fund; until 29 Jan 2026, part of it also funded a BNB burn, not counted. There is no XVS burn. Counted: DefiLlama's Holders Revenue, calculated with the shares read from the contract that splits revenue."
       },
       "garde": null,
       "circulation": {
@@ -7110,34 +7107,6 @@
         },
         {
           "label": {
-            "fr": "Notre lecture on-chain : intérêts jamais payés",
-            "en": "Our on-chain reading: never-paid interest"
-          },
-          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_venus.json"
-        },
-        {
-          "label": {
-            "fr": "Venus : problème de taux du marché vTUSDOLD",
-            "en": "Venus: vTUSDOLD market rate issue"
-          },
-          "url": "https://github.com/VenusProtocol/venus-protocol/issues/717"
-        },
-        {
-          "label": {
-            "fr": "Venus : revenus de septembre 2026",
-            "en": "Venus: September 2026 revenue"
-          },
-          "url": "https://community.venus.io/t/bnb-chain-prime-rewards-allocation-october-2026/5968"
-        },
-        {
-          "label": {
-            "fr": "Venus : revenus d'octobre 2026",
-            "en": "Venus: October 2026 revenue"
-          },
-          "url": "https://community.venus.io/t/bnb-chain-prime-rewards-allocation-november-2026/6013"
-        },
-        {
-          "label": {
             "fr": "Venus : partage des revenus",
             "en": "Venus: revenue split"
           },
@@ -7158,7 +7127,7 @@
           "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/venus-finance.ts"
         }
       ],
-      "verifie_le": "2026-12-29"
+      "verifie_le": "2026-12-28"
     },
     "ssv-network": {
       "statut": "en_verification",

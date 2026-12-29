@@ -758,13 +758,11 @@ Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-18, 2
 
 | Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| venus | 365 | 17 468 377.0 | 6 532 918.6 | 1 910 102.0 | 37.4% | 29.2% | 1 398 565.3 | 26.6% |
-| venus | 90 | 4 940 315.0 | 2 583 787.0 | 799 637.0 | 52.3% | 30.9% | 359 149.0 | 24.2% |
+| venus | 365 | 17 468 377.0 | 6 532 918.6 | 1 910 102.0 | 37.4% | 29.2% | 1 910 102.0 | 29.2% |
+| venus | 90 | 4 940 315.0 | 2 583 787.0 | 799 637.0 | 52.3% | 30.9% | 799 637.0 | 30.9% |
 | venus | 30 (actuel) | 1 723 089.3 | 1 031 490.2 | 220 227.0 | 59.9% | 21.4% | 220 227.0 | 21.4% |
 
-Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
-
-Retiré aussi des revenus — 1 278 841.9 $ sur 365 j, 1 101 220.1 $ sur 90 j, 0.0 $ sur 30 j : Intérêts jamais payés de l'ancien marché TUSD (vTUSDOLD), comptés comme revenus par DefiLlama · source : https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_venus.json
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
 
 ## SSV Network
 
