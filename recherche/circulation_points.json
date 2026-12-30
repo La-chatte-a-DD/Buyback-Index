@@ -769,6 +769,83 @@
      "market_cap": 11233969.10564703
     }
    }
+  },
+  "yearn-finance": {
+   "source": "https://www.coingecko.com/en/coins/yearn-finance/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 3466.5717159654173,
+     "market_cap": 121652882.4633388
+    }
+   }
+  },
+  "metaplex": {
+   "source": "https://www.coingecko.com/en/coins/metaplex/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.07635775100377751,
+     "market_cap": 42055320.278914645
+    },
+    "2025-12-18": {
+     "prix": 0.0677068411333382,
+     "market_cap": 37352410.733670376
+    },
+    "2025-12-22": {
+     "prix": 0.057328502095843906,
+     "market_cap": 31655097.04160052
+    },
+    "2025-12-26": {
+     "prix": 0.049936552996370565,
+     "market_cap": 27524923.054239348
+    }
+   }
+  },
+  "origin-protocol": {
+   "source": "https://www.coingecko.com/en/coins/origin-protocol/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.03311410718011653,
+     "market_cap": 21546955.870365396
+    },
+    "2025-12-18": {
+     "prix": 0.030076574639004774,
+     "market_cap": 19551133.23235177
+    },
+    "2025-12-22": {
+     "prix": 0.0311405899517641,
+     "market_cap": 20276492.318009093
+    },
+    "2025-12-26": {
+     "prix": 0.02895852790452264,
+     "market_cap": 19013382.343368035
+    }
+   }
+  },
+  "chainflip": {
+   "source": "https://www.coingecko.com/en/coins/chainflip/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.41253695564146026,
+     "market_cap": 27277027.694410667
+    },
+    "2025-12-18": {
+     "prix": 0.41265505056797464,
+     "market_cap": 27589329.77205961
+    },
+    "2025-12-26": {
+     "prix": 0.4419856264729091,
+     "market_cap": 29440598.554083623
+    }
+   }
+  },
+  "nxm": {
+   "source": "https://www.coingecko.com/en/coins/nxm/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 75.00365367528018,
+     "market_cap": 142867919.87230244
+    }
+   }
   }
  }
 }

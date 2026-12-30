@@ -10214,6 +10214,652 @@
    ],
    "verifie_le": "2026-12-29",
    "statut": "beta"
+  },
+  {
+   "id": "yearn",
+   "gecko_id": "yearn-finance",
+   "nom": "Yearn",
+   "symbole": "YFI",
+   "secteur": "Marchés de rendement",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Commissions sur le rendement des coffres, sur les positions CRV bloquées (yLockers) et sur la gestion de coffres Morpho",
+    "en": "Fees on vault yield, on locked CRV positions (yLockers) and on the management of Morpho vaults"
+   },
+   "resume": {
+    "fr": "Depuis février 2026, 80 % des revenus sont versés en yvUSDC aux détenteurs qui stakent leurs YFI (stYFI) ou qui ont migré un ancien blocage. 10 % vont à la trésorerie et 10 % aux victimes du piratage de yETH.",
+    "en": "Since February 2026, 80% of revenue is paid in yvUSDC to holders who stake their YFI (stYFI) or migrated an older lock. 10% goes to the treasury and 10% to victims of the yETH hack."
+   },
+   "detention": {
+    "fr": "Offre fixe de 36 666 YFI. Lu on-chain au 15/12/2026 : 1 636 sont stakés (stYFI), 1 528 encore bloqués dans l'ancien système (veYFI) et 776 dans la trésorerie.",
+    "en": "Fixed supply of 36,666 YFI. Read on-chain at 15 Dec 2026: 1,636 are staked (stYFI), 1,528 are still locked in the old system (veYFI) and 776 are in the treasury."
+   },
+   "alertes": [
+    {
+     "fr": "DefiLlama ne compte qu'une partie des revenus et des versements : le montant sur 30 jours est trop bas, et le P/E trop élevé",
+     "en": "DefiLlama counts only part of revenue and payments: the 30-day amount is too low, and the P/E too high"
+    },
+    {
+     "fr": "D'après le contrat comptable de Yearn, les coûts des équipes dépassent les revenus : 3,78 M$ contre 2,43 M$ du 13/11/2025 au 14/10/2026",
+     "en": "According to Yearn's accounting contract, team costs exceed revenue: $3.78M versus $2.43M from 13 Nov 2025 to 14 Oct 2026"
+    },
+    {
+     "fr": "Piratage de yETH le 30/11/2025 (environ 9 M$) : la part de 10 % versée aux victimes s'arrêtera quand elles seront remboursées (vote YIP-90)",
+     "en": "yETH hack on 30 Nov 2025 (about $9M): the 10% share paid to victims will stop once they are made whole (YIP-90 vote)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Octobre 2025 : le vote YIP-88 remplace les blocages de 4 ans (veYFI) par stYFI, avec 90 % des revenus pour les stakers",
+     "en": "October 2025: the YIP-88 vote replaces 4-year locks (veYFI) with stYFI, with 90% of revenue for stakers"
+    },
+    {
+     "fr": "Décembre 2025 : le vote YIP-90 ramène cette part à 80 % le temps de rembourser yETH",
+     "en": "December 2025: the YIP-90 vote cuts this share to 80% while yETH is being repaid"
+    },
+    {
+     "fr": "Du 05/02 au 09/12/2026 : 1,82 M$ prévus pour les stakers dans le contrat de versement (lu on-chain)",
+     "en": "From 5 Feb to 9 Dec 2026: $1.82M allocated to stakers in the payment contract (read on-chain)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat YFI (Ethereum)",
+      "en": "YFI contract (Ethereum)"
+     },
+     "valeur": "0x0bc529c00C6401aEF6D220BE8C6Ea1667F6Ad93e"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking, stYFI (Ethereum)",
+      "en": "Staking contract, stYFI (Ethereum)"
+     },
+     "valeur": "0x42b25284E8ae427D79da78b65DFFC232aAECc016"
+    },
+    {
+     "label": {
+      "fr": "Contrat de versement aux stakers (Ethereum)",
+      "en": "Contract that pays stakers (Ethereum)"
+     },
+     "valeur": "0xd31911a33a5577Be233Dc096F6F5a7e496fF5934"
+    },
+    {
+     "label": {
+      "fr": "Contrat comptable : revenus et coûts des équipes (Ethereum)",
+      "en": "Accounting contract: team revenue and costs (Ethereum)"
+     },
+     "valeur": "0x1c221980AAb2E52Ccc02180E0c171Ca5E5ffDFD6"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Yearn : staking stYFI",
+      "en": "Yearn: stYFI staking"
+     },
+     "url": "https://docs.yearn.fi/contributing/governance/styfi",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Yearn : vote YIP-88, stYFI et partage des revenus",
+      "en": "Yearn: YIP-88 vote, stYFI and revenue split"
+     },
+     "url": "https://gov.yearn.fi/t/yip-88-governance-overhaul-styfi/14552",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Yearn : vote YIP-90, remboursement de yETH",
+      "en": "Yearn: YIP-90 vote, yETH recovery"
+     },
+     "url": "https://docs.yearn.fi/contributing/governance/yips/yip-90",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Yearn : adresses des contrats stYFI",
+      "en": "Yearn: stYFI contract addresses"
+     },
+     "url": "https://docs.yearn.fi/developers/addresses/styfi-contracts",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : versements, revenus et coûts",
+      "en": "Our on-chain reading: payments, revenue and costs"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot8.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/yearn",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Yearn Finance",
+      "en": "DefiLlama code: Yearn Finance"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/yearn-finance.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "metaplex",
+   "gecko_id": "metaplex",
+   "nom": "Metaplex",
+   "symbole": "MPLX",
+   "secteur": "Infrastructure",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais de création de tokens et de NFT sur Solana (Token Metadata, Core), et frais de lancement de tokens (Genesis)",
+    "en": "Fees for creating tokens and NFTs on Solana (Token Metadata, Core), and token launch fees (Genesis)"
+   },
+   "resume": {
+    "fr": "Chaque mois, la moitié des frais du mois précédent rachète des MPLX pour la trésorerie de la DAO, qui les garde : ils ne sont ni brûlés ni distribués. L'autre moitié va à la fondation Metaplex.",
+    "en": "Every month, half of the previous month's fees buys back MPLX for the DAO treasury, which holds it: it is neither burned nor distributed. The other half goes to the Metaplex Foundation."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 29/12/2026 : sur 1 Md MPLX, la DAO en détient 306,8 M en direct, dont 146,8 M à l'adresse des rachats. Fin septembre, la DAO et la fondation en détenaient ensemble 55,8 % (Blockworks).",
+    "en": "Read on-chain on 29 Dec 2026: out of 1B MPLX, the DAO directly holds 306.8M, of which 146.8M at the buyback address. At the end of September, the DAO and the foundation together held 55.8% (Blockworks)."
+   },
+   "alertes": [
+    {
+     "fr": "Des MPLX sont déjà ressortis de l'adresse des rachats : 9,1 M entre le 20/12/2025 et le 27/08/2026, dont 7,8 M le 13/03/2026 ; 0,6 M y sont revenus (lu on-chain)",
+     "en": "MPLX has already left the buyback address: 9.1M between 20 Dec 2025 and 27 Aug 2026, of which 7.8M on 13 Mar 2026; 0.6M came back (read on-chain)"
+    },
+    {
+     "fr": "La DAO a aussi placé des MPLX en liquidité sur des marchés d'échange : 21,7 M à la mi-octobre 2026 (Metaplex)",
+     "en": "The DAO has also deployed MPLX as liquidity on trading venues: 21.7M in mid-October 2026 (Metaplex)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Rachats mensuels depuis juin 2024",
+     "en": "Monthly buybacks since June 2024"
+    },
+    {
+     "fr": "Revenus mensuels d'après DefiLlama : 0,61 M$ en janvier 2026, 0,11 M$ en novembre",
+     "en": "Monthly revenue according to DefiLlama: $0.61M in January 2026, $0.11M in November"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026, DefiLlama compte 1,48 M$ de rachats, pour 2,96 M$ de revenus",
+     "en": "From 16 Dec 2025 to 15 Dec 2026, DefiLlama counts $1.48M of buybacks, for $2.96M of revenue"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat MPLX (Solana)",
+      "en": "MPLX contract (Solana)"
+     },
+     "valeur": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de la DAO, rachats (Solana)",
+      "en": "DAO treasury, buybacks (Solana)"
+     },
+     "valeur": "E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de la DAO, allocation de départ (Solana)",
+      "en": "DAO treasury, launch allocation (Solana)"
+     },
+     "valeur": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Metaplex : frais du protocole et part de la DAO",
+      "en": "Metaplex: protocol fees and DAO share"
+     },
+     "url": "https://www.metaplex.com/docs/protocol-fees",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Metaplex : bilan de septembre 2026",
+      "en": "Metaplex: September 2026 round-up"
+     },
+     "url": "https://www.metaplex.foundation/blog/articles/metaplex-september-round-up-2026",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence de Metaplex",
+      "en": "Blockworks: Metaplex transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/metaplex",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : rapport du 3e trimestre 2026",
+      "en": "Blockworks: Q3 2026 report"
+     },
+     "url": "https://blockworks.com/api/investor-report/metaplex-token-holder-report-q3-2026/pdf",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Solscan : adresse des rachats",
+      "en": "Solscan: buyback address"
+     },
+     "url": "https://solscan.io/account/E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/metaplex",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Metaplex",
+      "en": "DefiLlama code: Metaplex"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/metaplex.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "origin-protocol",
+   "gecko_id": "origin-protocol",
+   "nom": "Origin Protocol",
+   "symbole": "OGN",
+   "secteur": "Staking liquide",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Commission de 20 % sur le rendement des produits Origin : OETH et Super OETH, OUSD, coffres ARM",
+    "en": "20% fee on the yield of Origin products: OETH and Super OETH, OUSD, ARM vaults"
+   },
+   "resume": {
+    "fr": "Les frais rachètent des OGN sur le marché, versés à ceux qui les stakent (xOGN). La DAO y ajoute une partie de ses propres actifs. La plupart de ces versements vont à des coffres liés au projet, qui stakent aussi.",
+    "en": "Fees buy back OGN on the market, paid to those who stake it (xOGN). The DAO adds part of its own assets. Most of these payments go to vaults linked to the project, which also stake."
+   },
+   "detention": {
+    "fr": "Au 15/12/2026 : 1,41 Md OGN existent, dont 546,7 M stakés (lu on-chain) et 749,7 M en circulation d'après CoinGecko, qui reprend le décompte d'Origin.",
+    "en": "At 15 Dec 2026: 1.41B OGN exist, of which 546.7M are staked (read on-chain) and 749.7M are circulating according to CoinGecko, which uses Origin's own count."
+   },
+   "alertes": [
+    {
+     "fr": "88 % des OGN versés en un an sont allés au coffre d'administration d'Origin (32 %) et à neuf coffres qui ont au moins deux signataires en commun avec lui (lu on-chain)",
+     "en": "88% of the OGN paid over one year went to Origin's admin vault (32%) and to nine vaults that share at least two signers with it (read on-chain)"
+    },
+    {
+     "fr": "Du 08 au 10/10/2026, 61,5 M OGN sont sortis de quatre de ces coffres, jusque-là hors circulation ; 25 M ont été envoyés vers Binance (lu on-chain)",
+     "en": "From 8 to 10 Oct 2026, 61.5M OGN left four of these vaults, previously outside circulating supply; 25M was sent to Binance (read on-chain)"
+    },
+    {
+     "fr": "Avant leur utilisation, les frais passaient par un coffre où une seule signature sur 3 suffit. Sur Ethereum, un contrat automatique le remplace depuis octobre 2026 pour OETH et OUSD ; il permet de garder jusqu'à 50 % des frais pour le fonctionnement, réglage à 0 % aujourd'hui",
+     "en": "Before being used, fees went through a vault where a single signature out of 3 is enough. On Ethereum, an automatic contract has replaced it since October 2026 for OETH and OUSD; it allows up to 50% of fees to be kept for operations, currently set to 0%"
+    },
+    {
+     "fr": "Une partie des rachats vient des actifs de la DAO : elle s'arrêtera quand ils seront épuisés",
+     "en": "Part of the buybacks comes from DAO assets: it will stop when they run out"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Juin 2025 : un vote affecte 100 % des revenus aux rachats, et plus de 3 M$ d'actifs de la DAO",
+     "en": "June 2025: a vote allocates 100% of revenue to buybacks, plus over $3M of DAO assets"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 75,2 M OGN versés aux stakers, soit 1,75 M$ (lu on-chain), pour 0,69 M$ de revenus (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: 75.2M OGN paid to stakers, i.e. $1.75M (read on-chain), for $0.69M of revenue (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat OGN (Ethereum)",
+      "en": "OGN contract (Ethereum)"
+     },
+     "valeur": "0x8207c1FfC5B6804F6024322CcF34F29c3541Ae26"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking, xOGN (Ethereum)",
+      "en": "Staking contract, xOGN (Ethereum)"
+     },
+     "valeur": "0x63898b3b6Ef3d39332082178656E9862bee45C57"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui partage les frais (Ethereum)",
+      "en": "Contract that splits fees (Ethereum)"
+     },
+     "valeur": "0xbbE561181D831e2a0fAd54C2c27F159a20B60464"
+    },
+    {
+     "label": {
+      "fr": "Coffre de rachat (Ethereum, Base)",
+      "en": "Buyback vault (Ethereum, Base)"
+     },
+     "valeur": "0xBB077E716A5f1F1B63ed5244eBFf5214E50fec8c"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Origin : staking des OGN",
+      "en": "Origin: OGN staking"
+     },
+     "url": "https://docs.originprotocol.com/ogn/staking",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Origin : vote sur les rachats avec 100 % des revenus",
+      "en": "Origin: vote on buybacks with 100% of revenue"
+     },
+     "url": "https://governance.originprotocol.com/t/allocate-100-of-protocol-revenue-to-ogn-buybacks-for-xogn-distribution/157",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Origin : rachats avec les actifs de la DAO",
+      "en": "Origin: buybacks with DAO assets"
+     },
+     "url": "https://www.originprotocol.com/ogn-buyback-announcement",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Origin : bilan de novembre 2026",
+      "en": "Origin: November 2026 update"
+     },
+     "url": "https://www.originprotocol.com/blog/november-2026-token-holder-update",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Origin : adresses des contrats",
+      "en": "Origin: contract addresses"
+     },
+     "url": "https://docs.originprotocol.com/registry/contracts",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : versements aux stakers et sorties d'octobre 2026",
+      "en": "Our on-chain reading: payments to stakers and October 2026 outflows"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot8.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/origin-protocol",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Origin",
+      "en": "DefiLlama code: Origin"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/helpers/origin-protocol.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "chainflip",
+   "gecko_id": "chainflip",
+   "nom": "Chainflip",
+   "symbole": "FLIP",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais de réseau de 0,1 % sur les échanges entre blockchains",
+    "en": "0.1% network fee on swaps between blockchains"
+   },
+   "resume": {
+    "fr": "Tous les frais de réseau rachètent des FLIP, brûlés automatiquement. Une mise à jour annoncée, FLIP 2.1, doit les verser aux stakers au lieu de les brûler, et arrêter les émissions.",
+    "en": "All network fees buy back FLIP, burned automatically. An announced upgrade, FLIP 2.1, is due to pay it to stakers instead of burning it, and to end emissions."
+   },
+   "detention": {
+    "fr": "Offre existante : 93,7 M FLIP le 15/12/2025, 86,1 M le 15/12/2026 (lu on-chain). À cette date, 28,1 M sont déposés dans le contrat du réseau.",
+    "en": "Existing supply: 93.7M FLIP on 15 Dec 2025, 86.1M on 15 Dec 2026 (read on-chain). On that date, 28.1M are deposited in the network's contract."
+   },
+   "alertes": [
+    {
+     "fr": "Piratage du 21/11/2026 : environ 12,3 M$ volés. Le protocole est resté arrêté près d'un mois, sans frais ni burn",
+     "en": "Hack on 21 Nov 2026: about $12.3M stolen. The protocol stayed paused for nearly a month, with no fees and no burn"
+    },
+    {
+     "fr": "Fonds de remboursement annoncé le 15/12/2026 : Chainflip Labs y apporte 12,5 M FLIP de sa trésorerie, distribués à partir de fin mai 2027",
+     "en": "Recovery fund announced on 15 Dec 2026: Chainflip Labs contributes 12.5M FLIP from its treasury, distributed from the end of May 2027"
+    },
+    {
+     "fr": "CoinGecko compte 25 M FLIP de trésorerie en circulation depuis le 04/03/2026 : la market cap affichée a augmenté ce jour-là sans mouvement de tokens",
+     "en": "CoinGecko has counted 25M treasury FLIP as circulating since 4 Mar 2026: the market cap shown rose that day with no token movement"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Burns publiés par Chainflip : 3,17 M FLIP au 2e trimestre 2026, 2,35 M au 3e",
+     "en": "Burns published by Chainflip: 3.17M FLIP in Q2 2026, 2.35M in Q3"
+    },
+    {
+     "fr": "10/11/2026 : le code de FLIP 2.1 est livré, sans date d'activation",
+     "en": "10 Nov 2026: the FLIP 2.1 code ships, with no activation date"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 3,17 M$ de frais de réseau, utilisés pour les rachats brûlés (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $3.17M of network fees, used for burned buybacks (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat FLIP (Ethereum)",
+      "en": "FLIP contract (Ethereum)"
+     },
+     "valeur": "0x826180541412D574cf1336d22c0C0a287822678A"
+    },
+    {
+     "label": {
+      "fr": "Contrat du réseau, dépôts de FLIP (Ethereum)",
+      "en": "Network contract, FLIP deposits (Ethereum)"
+     },
+     "valeur": "0x6995Ab7c4D7F4B03f467Cf4c8E920427d9621DBd"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Chainflip : tokenomics",
+      "en": "Chainflip: tokenomics"
+     },
+     "url": "https://docs.chainflip.io/protocol/token-economics/current-token-economics-2025-and-beyond",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Chainflip : rapport du 3e trimestre 2026",
+      "en": "Chainflip: Q3 2026 report"
+     },
+     "url": "https://chainflip.io/blog/chainflip-q3-2026-report",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Chainflip : présentation de FLIP 2.1",
+      "en": "Chainflip: introducing FLIP 2.1"
+     },
+     "url": "https://chainflip.io/blog/introducing-flip-2-1-fixed-supply-revenue-backed-staking",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Chainflip : rapport sur le piratage du 21/11/2026",
+      "en": "Chainflip: report on the 21 Nov 2026 hack"
+     },
+     "url": "https://chainflip.io/blog/incident-report-vault-exploit-21-november-2026-part-2",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "crypto.news : reprise du réseau et fonds de remboursement",
+      "en": "crypto.news: network restart and recovery fund"
+     },
+     "url": "https://crypto.news/chainflip-restores-deposits-withdrawals-after-hack/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/chainflip",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Chainflip",
+      "en": "DefiLlama code: Chainflip"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/chainflip/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "nexus-mutual",
+   "gecko_id": "nxm",
+   "nom": "Nexus Mutual",
+   "symbole": "NXM",
+   "secteur": "Assurance",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Primes payées pour s'assurer contre les piratages et les pannes de protocoles crypto",
+    "en": "Premiums paid for cover against hacks and failures of crypto protocols"
+   },
+   "resume": {
+    "fr": "La moitié de chaque prime reste dans le fonds commun, qui paie les sinistres. L'autre moitié est versée en NXM nouvellement créés aux détenteurs qui stakent pour garantir les contrats.",
+    "en": "Half of each premium stays in the shared capital pool, which pays claims. The other half is paid in newly minted NXM to holders who stake to back the cover."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 1 497 367 NXM existent. Seuls les membres, à l'identité vérifiée, peuvent en détenir ; 331 554 sont déposés contre des wNXM, qui s'échangent librement.",
+    "en": "Read on-chain at 15 Dec 2026: 1,497,367 NXM exist. Only members, with a verified identity, can hold them; 331,554 are deposited against wNXM, which trade freely."
+   },
+   "alertes": [
+    {
+     "fr": "Le P/E affiché part des primes gardées dans le fonds commun, que DefiLlama compte comme reversées : ce n'est ni un rachat ni un versement",
+     "en": "The P/E shown is based on premiums kept in the capital pool, which DefiLlama counts as returned: this is neither a buyback nor a payment"
+    },
+    {
+     "fr": "Les NXM stakés peuvent être brûlés pour payer un sinistre (documentation)",
+     "en": "Staked NXM can be burned to pay a claim (docs)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Les membres peuvent rendre leurs NXM au fonds contre de l'ETH, sous leur valeur comptable ; ces NXM sont brûlés",
+     "en": "Members can return their NXM to the pool for ETH, below book value; this NXM is burned"
+    },
+    {
+     "fr": "Du 15/12/2025 au 15/12/2026, l'offre est passée de 1 904 813 à 1 497 367 NXM (lu on-chain)",
+     "en": "From 15 Dec 2025 to 15 Dec 2026, supply went from 1,904,813 to 1,497,367 NXM (read on-chain)"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 2,88 M$ de primes, sinistres déduits (DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $2.88M of premiums, net of claims (DefiLlama)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat NXM (Ethereum)",
+      "en": "NXM contract (Ethereum)"
+     },
+     "valeur": "0xd7c49CEE7E9188cCa6AD8FF264C1DA2e69D4Cf3B"
+    },
+    {
+     "label": {
+      "fr": "Contrat wNXM (Ethereum)",
+      "en": "wNXM contract (Ethereum)"
+     },
+     "valeur": "0x0d438F3b5175Bebc262bF23753C1E53d03432bDE"
+    },
+    {
+     "label": {
+      "fr": "Fonds commun, Capital Pool (Ethereum)",
+      "en": "Capital Pool (Ethereum)"
+     },
+     "valeur": "0xcafea91714e55756C125B509274eDE9Bc91697CB"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Nexus Mutual : staking et partage des primes",
+      "en": "Nexus Mutual: staking and premium split"
+     },
+     "url": "https://docs.nexusmutual.io/protocol/staking/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Nexus Mutual : modèle du NXM et rachats par le fonds",
+      "en": "Nexus Mutual: NXM model and redemptions by the pool"
+     },
+     "url": "https://docs.nexusmutual.io/protocol/nxm-token/token-model",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Nexus Mutual : où va chaque prime",
+      "en": "Nexus Mutual: where each premium goes"
+     },
+     "url": "https://nexusmutual.io/defi-insurance",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/nexus-mutual",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Nexus Mutual",
+      "en": "DefiLlama code: Nexus Mutual"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/nexus-mutual.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
   }
  ]
 }

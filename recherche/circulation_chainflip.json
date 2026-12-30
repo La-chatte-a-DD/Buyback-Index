@@ -1,0 +1,92 @@
+{
+  "a_propos": "Circulation de Chainflip lue on-chain. Méthode : en-tête de recherche/circulation_chainflip.py.",
+  "calcule_le": "2026-12-29T23:23:25+00:00",
+  "regle": "coingecko",
+  "date_debut": "2025-12-15",
+  "date_fin": "2026-12-15",
+  "debut": 91120204.07113044,
+  "fin": 86082189.87275325,
+  "facteur_dilution": 1,
+  "facteur_dilution_prudent": 1,
+  "lectures": [
+    {
+      "date": "2025-12-15",
+      "bloc": 24014286,
+      "recul_secondes": 0,
+      "offre_totale": "93662494071130438682830972",
+      "exclus": {}
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "recul_secondes": 0,
+      "offre_totale": "86082189872753241989395848",
+      "exclus": {}
+    }
+  ],
+  "equipe_bloquee": {
+    "2025-12-15": 2542290,
+    "2026-12-15": 0
+  },
+  "tresorerie_retiree_avant_le_2026-03-04": 25000000,
+  "controles_coingecko": [
+    {
+      "date": "2026-03-05",
+      "bloc": 24587538,
+      "offre_totale": "92516145989581113885929818",
+      "equipe_bloquee": 1625969,
+      "lue": 90890176.98958111,
+      "coingecko": 90890177,
+      "ecart_pct": 1.1463163751557204e-08
+    },
+    {
+      "date": "2026-05-15",
+      "bloc": 25096820,
+      "offre_totale": "90800100392578943062164085",
+      "equipe_bloquee": 1375969,
+      "lue": 89424131.39257894,
+      "coingecko": 89424131,
+      "ecart_pct": 4.3900783008865574e-07
+    },
+    {
+      "date": "2026-07-15",
+      "bloc": 25534325,
+      "offre_totale": "89633707827041886962613066",
+      "equipe_bloquee": 825969,
+      "lue": 88807738.8270419,
+      "coingecko": 88807739,
+      "ecart_pct": 1.947556671488826e-07
+    },
+    {
+      "date": "2026-10-01",
+      "bloc": 26093738,
+      "offre_totale": "88366445043747261283112403",
+      "equipe_bloquee": 0,
+      "lue": 88366445.04374726,
+      "coingecko": 88366445,
+      "ecart_pct": 4.950664322933562e-08
+    },
+    {
+      "date": "2026-11-15",
+      "bloc": 26416670,
+      "offre_totale": "86404716698417342788489282",
+      "equipe_bloquee": 0,
+      "lue": 86404716.69841734,
+      "coingecko": 86404717,
+      "ecart_pct": 3.490349564927442e-07
+    },
+    {
+      "date": "2026-12-15",
+      "bloc": 26631967,
+      "offre_totale": "86082189872753241989395848",
+      "equipe_bloquee": 0,
+      "lue": 86082189.87275325,
+      "coingecko": 86082190,
+      "ecart_pct": 1.4782006729774366e-07
+    }
+  ],
+  "rpc": "https://eth.drpc.org",
+  "contrat": "0x826180541412D574cf1336d22c0C0a287822678A",
+  "exclus": {},
+  "source": "https://docs.chainflip.io/protocol/token-economics/current-token-economics-2025-and-beyond"
+}

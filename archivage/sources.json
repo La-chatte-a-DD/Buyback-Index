@@ -516,5 +516,40 @@
     "chaine": "cardano",
     "contrat": "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275535452494b45",
     "lecteur": "aucun"
+  },
+  {
+    "id": "yearn",
+    "gecko_id": "yearn-finance",
+    "chaine": "ethereum",
+    "contrat": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+    "lecteur": "evm"
+  },
+  {
+    "id": "metaplex",
+    "gecko_id": "metaplex",
+    "chaine": "solana",
+    "contrat": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+    "lecteur": "solana"
+  },
+  {
+    "id": "origin-protocol",
+    "gecko_id": "origin-protocol",
+    "chaine": "ethereum",
+    "contrat": "0x8207c1ffc5b6804f6024322ccf34f29c3541ae26",
+    "lecteur": "evm"
+  },
+  {
+    "id": "chainflip",
+    "gecko_id": "chainflip",
+    "chaine": "ethereum",
+    "contrat": "0x826180541412d574cf1336d22c0c0a287822678a",
+    "lecteur": "evm"
+  },
+  {
+    "id": "nexus-mutual",
+    "gecko_id": "nxm",
+    "chaine": "ethereum",
+    "contrat": "0xd7c49cee7e9188cca6ad8ff264c1da2e69d4cf3b",
+    "lecteur": "evm"
   }
 ]
