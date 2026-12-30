@@ -10272,6 +10272,613 @@
         }
       ],
       "verifie_le": "2026-12-30"
+    },
+    "metronome": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 11.090058358267122,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.11090058358267121,
+        "90j": 0.36070952861443206,
+        "30j": 0.12313236879978512
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 7837069.58,
+        "90j": 356084.3,
+        "30j": 249447.0
+      },
+      "retenu_usd": {
+        "365j": 869135.59,
+        "90j": 128443.0,
+        "30j": 30715.0
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Metronome permet d'emprunter des actifs synthétiques (msUSD, msETH, msBTC) contre une garantie. Tous ses revenus vont à la trésorerie ; chaque mois, la DAO verse des MET aux détenteurs qui bloquent les leurs (esMET). La documentation parle d'« une part » des revenus, sans pourcentage : ici, 11,1 % sur un an. DefiLlama lit ces versements on-chain ; nous avons retrouvé les douze, soit 1,45 M MET. 85 % des revenus comptés sont des commissions d'échange entre actifs synthétiques. D'après Metronome, ce module d'échange a aussi laissé en circulation des actifs synthétiques sans garantie en face (environ 6 367 msETH et 4,57 M msUSD au 30/07/2026) ; ce coût n'est pas déduit des revenus.",
+        "en": "Metronome lets users borrow synthetic assets (msUSD, msETH, msBTC) against collateral. All its revenue goes to the treasury; every month, the DAO pays MET to holders who lock theirs (esMET). The docs mention “a portion” of revenue, with no percentage: here, 11.1% over one year. DefiLlama reads these payments on-chain; we found all twelve, i.e. 1.45M MET. 85% of the revenue counted is swap fees between synthetic assets. According to Metronome, this swap module also left synthetic assets in circulation with no backing (about 6,367 msETH and 4.57M msUSD as of 30 Jul 2026); this cost is not deducted from revenue."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 8662475.117352145,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 7671347.1566875065,
+        "note": {
+          "fr": "Circulation tirée de CoinGecko : 8,66 M → 7,67 M MET, donc pas de dilution. L'offre totale est fixe (14,38 M) ; la baisse vient surtout de MET rentrés dans la trésorerie, qui ne sont pas brûlés et peuvent ressortir.",
+          "en": "Circulating supply from CoinGecko: 8.66M → 7.67M MET, so no dilution. Total supply is fixed (14.38M); the fall comes mainly from MET that went back into the treasury, which is not burned and can leave it again."
+        },
+        "sauts": [
+          {
+            "dates": [
+              "2026-02-10",
+              "2026-02-12"
+            ],
+            "variation": 0.0,
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : pendant deux jours, la circulation affichée devient l'offre totale (14,38 M MET, trésorerie comprise), puis revient au chiffre d'avant. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: for two days, the displayed circulating supply becomes the total supply (14.38M MET, treasury included), then returns to the previous figure. Other tokens unrelated to this project jump and return on the same dates."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-03-12",
+              "2026-03-13"
+            ],
+            "variation": 0.0,
+            "explique": true,
+            "texte": {
+              "fr": "Saut commun de CoinGecko : pendant un jour, la circulation affichée devient l'offre totale (14,38 M MET, trésorerie comprise), puis revient au chiffre d'avant. D'autres tokens sans lien avec ce projet sautent puis reviennent aux mêmes dates.",
+              "en": "Shared CoinGecko jump: for one day, the displayed circulating supply becomes the total supply (14.38M MET, treasury included), then returns to the previous figure. Other tokens unrelated to this project jump and return on the same dates."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Relevé des sauts communs (nos calculs, tokens et montants)",
+                  "en": "Record of the shared jumps (our calculations, tokens and amounts)"
+                },
+                "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/sauts_communs.json"
+              }
+            ]
+          },
+          {
+            "dates": [
+              "2026-12-12"
+            ],
+            "variation": -850000.0,
+            "explique": true,
+            "texte": {
+              "fr": "Mouvement réel, lu on-chain : le 11/12/2026, un portefeuille du projet envoie 850 000 MET à la trésorerie, après les avoir retirés de pools d'échange. CoinGecko retire exactement ce montant de la circulation.",
+              "en": "Real movement, read on-chain: on 11 Dec 2026, a project wallet sent 850,000 MET to the treasury, after withdrawing it from trading pools. CoinGecko removes exactly this amount from circulating supply."
+            },
+            "sources": [
+              {
+                "label": {
+                  "fr": "Etherscan : envoi de 850 000 MET à la trésorerie",
+                  "en": "Etherscan: transfer of 850,000 MET to the treasury"
+                },
+                "url": "https://etherscan.io/tx/0x4537a142bf0ee2ce1456d65d8a62df0dd37a446b958bf6503c8a5abbae87c666"
+              }
+            ]
+          }
+        ],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/metronome"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/metronome"
+        },
+        {
+          "label": {
+            "fr": "Metronome : partage des revenus avec les esMET",
+            "en": "Metronome: revenue share with esMET"
+          },
+          "url": "https://docs.metronome.io/tokenomics/revenue-share"
+        },
+        {
+          "label": {
+            "fr": "Metronome : écart entre msETH, msUSD et leurs garanties",
+            "en": "Metronome: gap between msETH, msUSD and their backing"
+          },
+          "url": "https://paragraph.com/@metronomedao/post-mortem-msethmsusd-underbacking"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : versements et soldes",
+            "en": "Our on-chain reading: payments and balances"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Metronome",
+            "en": "DefiLlama code: Metronome"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/metronome-synth/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-30"
+    },
+    "kittenswap": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 98.13979019056276,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9813979019056277,
+        "90j": 0.8694098378157858,
+        "30j": 0.7991620375943729
+      },
+      "facteur_dilution": 1,
+      "revenus_usd": {
+        "365j": 703576.55,
+        "90j": 84860.91,
+        "30j": 37214.08
+      },
+      "retenu_usd": {
+        "365j": 690488.55,
+        "90j": 73778.91,
+        "30j": 29740.08
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Kittenswap (DEX sur HyperEVM) verse chaque semaine les frais des pools ouvertes au vote aux détenteurs de KITTEN bloqués (veKITTEN) qui votent. Dans les autres pools, les fournisseurs de liquidité gardent presque tous les frais (0,2 M$ sur un an) ; le projet en reçoit 0,01 M$. DefiLlama calcule ces frais d'après les échanges ; nous avons lu ce que reçoit vraiment le contrat qui les répartit : 0,65 M$, contre 0,66 M$ chez DefiLlama pour les mêmes pools. S'y ajoutent 0,03 M$ de frais d'anciennes pools, non contrôlés. La trésorerie du projet détenait 11 % des votes au début de la période et 26 % à la fin : comme pour les autres projets, la part qui peut lui revenir n'est pas déduite. Sans elle, la note serait d'environ 76 (estimation d'après ses votes, mois par mois). Il n'y a ni rachat ni burn.",
+        "en": "Kittenswap (a DEX on HyperEVM) pays every week the fees of pools open to voting to locked KITTEN holders (veKITTEN) who vote. In other pools, liquidity providers keep almost all the fees ($0.2M over one year); the project receives $0.01M. DefiLlama computes these fees from trades; we read what the contract that splits them really receives: $0.65M, versus $0.66M at DefiLlama for the same pools. Another $0.03M of fees from old pools was not checked. The project treasury held 11% of the votes at the start of the period and 26% at the end: as for other projects, the share that can go to it is not deducted. Without it, the score would be about 76 (estimate based on its votes, month by month). There is no buyback or burn."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 365036838.97901714,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 283543550.89312017,
+        "note": {
+          "fr": "Règle de CoinGecko, lue on-chain aux deux dates : offre totale − KITTEN bloqués en veKITTEN, soit 365,0 M → 283,5 M. Elle redonne son chiffre à 115 jours contrôlés (écart de moins de 0,05 %). Les 18 autres jours, de janvier à mars 2026, CoinGecko affiche l'offre totale, tokens bloqués compris : ses hausses et ses baisses de ces jours-là ne sont pas des mouvements de tokens. Le facteur est de 1 parce que les blocages ont augmenté plus vite que l'offre totale, passée de 1 379 M à 2 221 M (+61 %). Ces tokens sont bloqués 2 ans au plus. Le 15/12/2025, CoinGecko affichait 367,2 M (0,6 % de plus), sans effet sur la note.",
+          "en": "CoinGecko's rule, read on-chain on both dates: total supply − KITTEN locked as veKITTEN, i.e. 365.0M → 283.5M. It gives its figure on 115 days checked (gap below 0.05%). On the other 18 days, from January to March 2026, CoinGecko displays total supply, locked tokens included: its rises and falls on those days are not token movements. The factor is 1 because locks grew faster than total supply, which went from 1,379M to 2,221M (+61%). These tokens are locked for 2 years at most. On 15 Dec 2025, CoinGecko displayed 367.2M (0.6% more), with no effect on the score."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/kittenswap-finance"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/kittenswap"
+        },
+        {
+          "label": {
+            "fr": "Kittenswap : le token KITTEN et les veKITTEN",
+            "en": "Kittenswap: the KITTEN token and veKITTEN"
+          },
+          "url": "https://docs.kittenswap.finance/tokenomics/kitten-token.md"
+        },
+        {
+          "label": {
+            "fr": "Kittenswap : répartition de départ et émissions",
+            "en": "Kittenswap: initial distribution and emissions"
+          },
+          "url": "https://docs.kittenswap.finance/tokenomics/initial-distribution.md"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : frais reçus et votes de la trésorerie",
+            "en": "Our on-chain reading: fees received and treasury votes"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_kittenswap.json"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Kittenswap Algebra",
+            "en": "DefiLlama code: Kittenswap Algebra"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/kittenswap-algebra/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-30"
+    },
+    "blackhole": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 63.278595050511925,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 1.0,
+        "90j": 1.0,
+        "30j": 1.0
+      },
+      "facteur_dilution": 0.6327859505051192,
+      "revenus_usd": {
+        "365j": 5065077.38,
+        "90j": 224135.65,
+        "30j": 37915.65
+      },
+      "retenu_usd": {
+        "365j": 5065077.38,
+        "90j": 224135.65,
+        "30j": 37915.65
+      },
+      "exclu_usd": 0.0,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Blackhole (DEX sur Avalanche) verse chaque semaine les frais de ses pools aux détenteurs de BLACK bloqués (veBLACK) qui votent, ou qui ont détruit leurs BLACK contre un droit de vote permanent (Supermassive). Les fournisseurs de liquidité reçoivent à la place des BLACK créés pour eux. DefiLlama calcule ces frais d'après les échanges et les compte en entier comme reversés. Contrôle sur quatre semaines (versements du 19/11 au 10/12/2026) : nous lisons on-chain 40 271 $ dans les six principaux tokens, pour 43 410 $ chez DefiLlama. L'historique plus ancien n'est pas lisible sur le nœud public d'Avalanche. L'équipe et la fondation ont reçu des droits de vote permanents au lancement ; ce qui leur revient n'est pas publié par écrit et n'est pas déduit.",
+        "en": "Blackhole (a DEX on Avalanche) pays every week the fees of its pools to locked BLACK holders (veBLACK) who vote, or who destroyed their BLACK in exchange for a permanent voting right (Supermassive). Liquidity providers receive newly created BLACK instead. DefiLlama computes these fees from trades and counts them in full as returned. Check over four weeks (payments from 19 Nov to 10 Dec 2026): we read on-chain $40,271 in the six main tokens, versus $43,410 at DefiLlama. Older history cannot be read on Avalanche's public node. The team and the foundation received permanent voting rights at launch; what goes to them is not published in writing and is not deducted."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 214547117.5414115,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 339051645.14185244,
+        "note": {
+          "fr": "Règle de CoinGecko, reconstituée on-chain : offre totale − BLACK bloqués, soit 214,5 M → 339,1 M. Nous avons relu toutes les créations, destructions et mises en blocage de BLACK sur la période : le résultat redonne le chiffre de CoinGecko à 348 des 352 jours comparés (écart de moins de 0,05 %). Ses variations de plus de 3 % sont donc de vrais mouvements : des BLACK créés chaque jeudi, moins ceux que leurs détenteurs détruisent contre un droit de vote permanent. Seul écart notable, 2,4 % le 11/02/2026, un jour où CoinGecko se trompe aussi pour d'autres tokens. Le jour de départ, il affichait 215,2 M : la note serait de 63,5 au lieu de 63,3.",
+          "en": "CoinGecko's rule, rebuilt on-chain: total supply − locked BLACK, i.e. 214.5M → 339.1M. We re-read every creation, destruction and locking of BLACK over the period: the result gives CoinGecko's figure on 348 of the 352 days compared (gap below 0.05%). Its changes above 3% are therefore real movements: BLACK created every Thursday, minus BLACK destroyed by holders in exchange for a permanent voting right. The only notable gap is 2.4% on 11 Feb 2026, a day when CoinGecko is also wrong for other tokens. On the starting day, it displayed 215.2M: the score would be 63.5 instead of 63.3."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/blackhole"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/blackhole"
+        },
+        {
+          "label": {
+            "fr": "Blackhole : fonctionnement (frais versés aux votants)",
+            "en": "Blackhole: how it works (fees paid to voters)"
+          },
+          "url": "https://docs.blackhole.xyz/"
+        },
+        {
+          "label": {
+            "fr": "Blackhole : émissions",
+            "en": "Blackhole: emissions"
+          },
+          "url": "https://docs.blackhole.xyz/emissions.md"
+        },
+        {
+          "label": {
+            "fr": "Blackhole : lancement et tokens de l'équipe",
+            "en": "Blackhole: launch and team tokens"
+          },
+          "url": "https://paragraph.com/@blackholedex/blackhole-mainnet-launch"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : quatre semaines de versements",
+            "en": "Our on-chain reading: four weeks of payments"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation jour par jour",
+            "en": "Our on-chain reading: circulating supply day by day"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_blackhole.json"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Blackhole CLMM",
+            "en": "DefiLlama code: Blackhole CLMM"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/blackhole-CL.ts"
+        }
+      ],
+      "verifie_le": "2026-12-30"
+    },
+    "shadow-exchange": {
+      "statut": "en_verification",
+      "motif": null,
+      "score": 67.88296301349894,
+      "fourchette": null,
+      "motif_detail": null,
+      "taux": {
+        "365j": 0.9914714697227659,
+        "90j": 0.9927810174284806,
+        "30j": 0.9949094821781627
+      },
+      "facteur_dilution": 0.6846688491447999,
+      "revenus_usd": {
+        "365j": 609974.97,
+        "90j": 131030.93,
+        "30j": 29851.58
+      },
+      "retenu_usd": {
+        "365j": 604772.78,
+        "90j": 130085.02,
+        "30j": 29699.62
+      },
+      "exclu_usd": 441678.69,
+      "garde_usd": null,
+      "raison_exclusion": {
+        "fr": "Frais comptés deux fois par DefiLlama jusqu'au 11/08/2026, sous le nom d'incitations de vote (0,44 M$). Ils sont aussi retirés des revenus.",
+        "en": "Fees counted twice by DefiLlama until 11 Aug 2026, under the name of vote incentives ($0.44M). They are also removed from revenue."
+      },
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Shadow (DEX sur Sonic) verse les frais des pools ouvertes au vote aux détenteurs de xSHADOW (SHADOW convertis) qui votent. S'y ajoutent les pénalités payées par ceux qui sortent de xSHADOW avant la fin. Jusqu'au 11/08/2026, DefiLlama compte ces frais deux fois : une fois d'après les échanges, une fois sous le nom d'incitations de vote, quand ils arrivent aux contrats des votants. Nous l'avons vérifié on-chain : du 16/12/2025 au 31/07/2026, 0,41 M$ sont sortis du principal contrat de collecte, dans les principaux tokens. Sur les mêmes pools, DefiLlama compte 0,38 M$ de frais, plus 0,40 M$ d'« incitations ». Ce double est retiré des montants et des revenus. La trésorerie du projet détenait 44 % des votes au début de la période et 40 % à la fin : comme pour les autres projets, la part qui peut lui revenir n'est pas déduite. Sans elle, la note serait d'environ 39 (estimation d'après ses votes, mois par mois).",
+        "en": "Shadow (a DEX on Sonic) pays the fees of pools open to voting to xSHADOW holders (converted SHADOW) who vote, plus the penalties paid by those who leave xSHADOW early. Until 11 Aug 2026, DefiLlama counts these fees twice: once from trades, and once as vote incentives, when they reach the voters' contracts. We checked this on-chain: from 16 Dec 2025 to 31 Jul 2026, $0.41M left the main fee collector, in the main tokens. On the same pools, DefiLlama counts $0.38M of fees, plus $0.40M of “incentives”. This duplicate is removed from both amounts and revenue. The project treasury held 44% of the votes at the start of the period and 40% at the end: as for other projects, the share that can go to it is not deducted. Without it, the score would be about 39 (estimate based on its votes, month by month)."
+      },
+      "garde": null,
+      "circulation": {
+        "source": "coingecko",
+        "date_debut": "2025-12-15",
+        "debut": 689606.0628932002,
+        "debut_choisi": null,
+        "date_fin": "2026-12-15",
+        "fin": 1007211.0973860828,
+        "note": {
+          "fr": "Règle de CoinGecko, lue on-chain aux deux dates : offre totale − SHADOW convertis en xSHADOW, soit 0,69 M → 1,01 M. Elle redonne son chiffre aux 11 jours contrôlés où il montre la circulation. Les 10 et 11/02, le 12/03 et le 27/06/2026, il affiche à la place l'offre totale, exactement : ce ne sont pas des mouvements de tokens. L'offre totale est stable (4,18 M → 4,17 M) ; la hausse vient de xSHADOW redevenus des SHADOW.",
+          "en": "CoinGecko's rule, read on-chain on both dates: total supply − SHADOW converted into xSHADOW, i.e. 0.69M → 1.01M. It gives its figure on the 11 days checked when it shows circulating supply. On 10 and 11 Feb, 12 Mar and 27 Jun 2026, it displays total supply instead, exactly: these are not token movements. Total supply is stable (4.18M → 4.17M); the rise comes from xSHADOW converted back into SHADOW."
+        },
+        "sauts": [],
+        "regle_transition": null
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/shadow-exchange"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/shadow-2"
+        },
+        {
+          "label": {
+            "fr": "Shadow : xSHADOW, frais et sorties",
+            "en": "Shadow: xSHADOW, fees and exits"
+          },
+          "url": "https://docs.shadow.so/pages/xshadow"
+        },
+        {
+          "label": {
+            "fr": "Shadow : adresses des contrats",
+            "en": "Shadow: contract addresses"
+          },
+          "url": "https://docs.shadow.so/pages/contract-addresses"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : frais versés, double compte et votes",
+            "en": "Our on-chain reading: fees paid, double count and votes"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : circulation",
+            "en": "Our on-chain reading: circulating supply"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_shadow-exchange.json"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Shadow Exchange",
+            "en": "DefiLlama code: Shadow Exchange"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/shadow-exchange.ts"
+        }
+      ],
+      "verifie_le": "2026-12-30"
+    },
+    "vvs-finance": {
+      "statut": "hors_notation",
+      "motif": "montants_reverses",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Montants reversés non mesurés sur toute la période : du 07/09 au 28/12/2026, nous lisons on-chain 85 114 $ de VVS versés aux xVVS, contre 117 227 $ chez DefiLlama, soit 27 % de moins. Le nœud public de Cronos ne garde qu'environ quatre mois d'historique : le reste de la période ne peut pas être contrôlé. À titre indicatif, les chiffres de DefiLlama donneraient environ 68,5, et environ 50 avec 27 % de moins. À revoir si DefiLlama lit les rachats, ou si l'historique devient lisible.",
+        "en": "Amounts returned not measured over the whole period: from 7 Sep to 28 Dec 2026, we read on-chain $85,114 of VVS paid to xVVS, versus $117,227 at DefiLlama, i.e. 27% less. Cronos's public node keeps only about four months of history: the rest of the period cannot be checked. For information, DefiLlama's figures would give about 68.5, and about 50 with 27% less. To be reviewed if DefiLlama reads the buybacks, or if the history becomes readable."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "VVS Finance (DEX sur Cronos) annonce que 0,08 % du montant échangé dans ses pools classiques rachète des VVS, versés aux détenteurs qui les stakent (xVVS). Lu on-chain, un contrat transforme bien sa part des frais en VVS ; il en verse 80 % aux xVVS et 20 % à la trésorerie. La part du protocole sur les pools concentrées va en entier au projet. DefiLlama ne lit pas ces rachats : il applique 0,08 % au montant échangé.",
+        "en": "VVS Finance (a DEX on Cronos) says that 0.08% of the amount traded in its classic pools buys back VVS, paid to holders who stake it (xVVS). Read on-chain, a contract does turn its share of fees into VVS; it pays 80% to xVVS and 20% to the treasury. The protocol's share of concentrated pool fees goes entirely to the project. DefiLlama does not read these buybacks: it applies 0.08% to the amount traded."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/vvs-finance"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/vvs-finance"
+        },
+        {
+          "label": {
+            "fr": "Notre lecture on-chain : rachats versés aux xVVS",
+            "en": "Our on-chain reading: buybacks paid to xVVS"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+        },
+        {
+          "label": {
+            "fr": "VVS Finance : lancement de xVVS et des rachats",
+            "en": "VVS Finance: launch of xVVS and buybacks"
+          },
+          "url": "https://medium.com/vvs-finance/xvvs-is-almost-here-our-yield-bearing-governance-token-8fd59f7c2ad8"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : VVS Finance",
+            "en": "DefiLlama code: VVS Finance"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/factory/uniSubgraph.ts"
+        }
+      ],
+      "verifie_le": "2026-12-30"
+    },
+    "stake-dao": {
+      "statut": "hors_notation",
+      "motif": "revenus",
+      "score": null,
+      "fourchette": null,
+      "motif_detail": {
+        "fr": "Revenus incomplets : de juin à novembre 2026, DefiLlama compte 0,47 M$, contre 0,71 M$ dans les rapports mensuels de Stake DAO (0,52 M$ de commissions, plus 0,19 M$ versés aux détenteurs). L'écart est proche des commissions de Votemarket (0,26 M$), absentes du calcul de DefiLlama. Nous ne pouvons pas utiliser les rapports à la place : ceux de janvier à mai 2026 donnent les commissions dans des images, sans chiffre en texte. À titre indicatif, de juin à novembre, 27 % des revenus publiés ont été versés aux détenteurs qui stakent.",
+        "en": "Revenue incomplete: from June to November 2026, DefiLlama counts $0.47M, versus $0.71M in Stake DAO's monthly reports ($0.52M of fees, plus $0.19M paid to holders). The gap is close to Votemarket fees ($0.26M), which are missing from DefiLlama's calculation. We cannot use the reports instead: those from January to May 2026 give fees in images, with no figure in text. For information, from June to November, 27% of published revenue was paid to holders who stake."
+      },
+      "taux": null,
+      "facteur_dilution": null,
+      "revenus_usd": null,
+      "retenu_usd": null,
+      "exclu_usd": null,
+      "garde_usd": null,
+      "raison_exclusion": null,
+      "debut_programme": null,
+      "debut_protocole": null,
+      "jours_sans_donnee": null,
+      "jeunesse": null,
+      "mecanisme": {
+        "fr": "Stake DAO prélève des commissions sur le rendement de ses stratégies et de ses tokens bloqués (surtout Curve), et sur Votemarket, sa place de marché de votes. Une partie est versée chaque semaine en USDC aux détenteurs qui stakent leurs SDT ; le reste va à la trésorerie. DefiLlama lit on-chain les versements aux détenteurs, et ils concordent avec les rapports de Stake DAO (0,19 M$ de juin à novembre 2026). Il y ajoute des incitations de vote (0,12 M$ de janvier à mi-décembre 2026) que les rapports ne comptent pas comme versées aux détenteurs.",
+        "en": "Stake DAO charges fees on the yield of its strategies and locked tokens (mainly Curve), and on Votemarket, its vote marketplace. Part of them is paid every week in USDC to holders who stake their SDT; the rest goes to the treasury. DefiLlama reads payments to holders on-chain, and they match Stake DAO's reports ($0.19M from June to November 2026). It adds vote incentives ($0.12M from January to mid-December 2026) that the reports do not count as paid to holders."
+      },
+      "garde": null,
+      "circulation": null,
+      "sources": [
+        {
+          "label": {
+            "fr": "DefiLlama : revenus du protocole (Revenue et Holders Revenue)",
+            "en": "DefiLlama: protocol revenue (Revenue and Holders Revenue)"
+          },
+          "url": "https://defillama.com/protocol/stake-dao"
+        },
+        {
+          "label": {
+            "fr": "CoinGecko : offre en circulation",
+            "en": "CoinGecko: circulating supply"
+          },
+          "url": "https://www.coingecko.com/en/coins/stake-dao"
+        },
+        {
+          "label": {
+            "fr": "Stake DAO : rapport de novembre 2026",
+            "en": "Stake DAO: November 2026 report"
+          },
+          "url": "https://gov.stakedao.org/t/stake-dao-association-november-2026-report/1241"
+        },
+        {
+          "label": {
+            "fr": "Stake DAO : rapport de juin 2026",
+            "en": "Stake DAO: June 2026 report"
+          },
+          "url": "https://gov.stakedao.org/t/stake-dao-association-june-2026-report/1143"
+        },
+        {
+          "label": {
+            "fr": "Notre relevé : rapports et DefiLlama, mois par mois",
+            "en": "Our record: reports and DefiLlama, month by month"
+          },
+          "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+        },
+        {
+          "label": {
+            "fr": "Code de DefiLlama : Stake DAO",
+            "en": "DefiLlama code: Stake DAO"
+          },
+          "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/stakedao/index.ts"
+        }
+      ],
+      "verifie_le": "2026-12-30"
     }
   }
 }

@@ -1,0 +1,204 @@
+{
+ "a_propos": "Circulation de shadow-exchange lue on-chain. Méthode : en-tête de recherche/circulation_lot9.py.",
+ "calcule_le": "2026-12-30T11:07:22+00:00",
+ "regle": "coingecko",
+ "date_debut": "2025-12-15",
+ "date_fin": "2026-12-15",
+ "debut": 689606.0628932002,
+ "fin": 1007211.0973860828,
+ "facteur_dilution": 0.6846688491447999,
+ "facteur_dilution_prudent": 0.6846688491447999,
+ "lectures": [
+  {
+   "date": "2025-12-15",
+   "bloc": 57949818,
+   "recul_secondes": 0,
+   "offre_totale": "4178140025676133753505372",
+   "exclus": {
+    "contrat_xSHADOW": "3488533962782933553839177"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "bloc": 84095303,
+   "recul_secondes": 0,
+   "offre_totale": "4171395513871855183184507",
+   "exclus": {
+    "contrat_xSHADOW": "3164184416485772486658684"
+   }
+  }
+ ],
+ "controles_coingecko": [
+  {
+   "date": "2026-02-09",
+   "bloc": 62356087,
+   "recul_secondes": 0,
+   "offre_totale": "4270824938685453811439783",
+   "lue": 779996.6695658262,
+   "coingecko": 779972.3910148521,
+   "ecart_pct": 0.0031127449193979473,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-02-10",
+   "bloc": 62433430,
+   "recul_secondes": 0,
+   "offre_totale": "4270824938685453811439783",
+   "lue": 780392.8297003544,
+   "coingecko": 4270824.938685453,
+   "ecart_pct": 2.220446049250313e-14,
+   "offre_totale_affichee": true,
+   "exception": false
+  },
+  {
+   "date": "2026-02-11",
+   "bloc": 62659264,
+   "recul_secondes": -90000,
+   "offre_totale": "4287101313652944163077044",
+   "lue": 795140.7772561681,
+   "coingecko": 4287101.313652944,
+   "ecart_pct": 0.0,
+   "offre_totale_affichee": true,
+   "exception": false
+  },
+  {
+   "date": "2026-02-12",
+   "bloc": 62652888,
+   "recul_secondes": 0,
+   "offre_totale": "4270824938685453811439783",
+   "lue": 778514.7203710917,
+   "coingecko": 778514.9196006954,
+   "ecart_pct": 2.559098080112676e-05,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-02-26",
+   "bloc": 63738692,
+   "recul_secondes": 0,
+   "offre_totale": "4303377688620434514714305",
+   "lue": 816620.4609052232,
+   "coingecko": 816621.6710225036,
+   "ecart_pct": 0.00014818579072706228,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-02-27",
+   "bloc": 63816212,
+   "recul_secondes": 0,
+   "offre_totale": "4319654063587924866351566",
+   "lue": 841348.0991660237,
+   "coingecko": 841348.0991660231,
+   "ecart_pct": 6.661338147750939e-14,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-03-11",
+   "bloc": 64927291,
+   "recul_secondes": 0,
+   "offre_totale": "4332675163561917147661374",
+   "lue": 844524.5246158263,
+   "coingecko": 844524.5246158266,
+   "ecart_pct": 2.220446049250313e-14,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-03-12",
+   "bloc": 65055013,
+   "recul_secondes": 0,
+   "offre_totale": "4332675163561917147661374",
+   "lue": 844423.3807861508,
+   "coingecko": 4332675.163561917,
+   "ecart_pct": 0.0,
+   "offre_totale_affichee": true,
+   "exception": false
+  },
+  {
+   "date": "2026-03-13",
+   "bloc": 65177424,
+   "recul_secondes": 0,
+   "offre_totale": "4343092043541110972709220",
+   "lue": 854427.3042804776,
+   "coingecko": 854427.3042804779,
+   "ecart_pct": 4.440892098500626e-14,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-06-26",
+   "bloc": 74689455,
+   "recul_secondes": 0,
+   "offre_totale": "3924679677113364624010591",
+   "lue": 978983.3128001794,
+   "coingecko": 978983.3128001783,
+   "ecart_pct": 1.1102230246251565e-13,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-06-27",
+   "bloc": 74759187,
+   "recul_secondes": 0,
+   "offre_totale": "3924679677113364624010591",
+   "lue": 936256.5278898781,
+   "coingecko": 3924679.677113364,
+   "ecart_pct": 2.220446049250313e-14,
+   "offre_totale_affichee": true,
+   "exception": false
+  },
+  {
+   "date": "2026-06-28",
+   "bloc": 74827724,
+   "recul_secondes": 0,
+   "offre_totale": "3924679677113364624010591",
+   "lue": 933029.553702341,
+   "coingecko": 933040.0537023405,
+   "ecart_pct": 0.001125353617748015,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-12-12",
+   "bloc": 83982499,
+   "recul_secondes": 0,
+   "offre_totale": "4171395513871855183184507",
+   "lue": 1058063.1432043228,
+   "coingecko": 1058063.14764019,
+   "ecart_pct": 4.192440949957188e-07,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-12-13",
+   "bloc": 84017138,
+   "recul_secondes": 0,
+   "offre_totale": "4171395513871855183184507",
+   "lue": 1013803.2181928079,
+   "coingecko": 1013803.2181928077,
+   "ecart_pct": 2.220446049250313e-14,
+   "offre_totale_affichee": false,
+   "exception": false
+  },
+  {
+   "date": "2026-12-15",
+   "bloc": 84095303,
+   "recul_secondes": 0,
+   "offre_totale": "4171395513871855183184507",
+   "lue": 1007211.0973860828,
+   "coingecko": 1007211.0973860826,
+   "ecart_pct": 2.220446049250313e-14,
+   "offre_totale_affichee": false,
+   "exception": false
+  }
+ ],
+ "rpc": "https://sonic-rpc.publicnode.com",
+ "contrat": "0x3333b97138d4b086720b5ae8a7844b1345a33333",
+ "exclus": {
+  "contrat_xSHADOW": "0x5050bc082FF4A74Fb6B0B04385dEfdDB114b2424"
+ },
+ "source": "https://docs.shadow.so/pages/contract-addresses"
+}

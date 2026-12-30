@@ -1178,6 +1178,102 @@ Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il cont
 
 Donnée déclarée incomplète (montants_reverses, projet hors notation) — DefiLlama compte comme reversée la moitié des primes qui reste dans le fonds commun de la mutuelle (Capital Pool). D'après la documentation, elle sert à payer les sinistres : ce n'est ni un rachat ni une distribution. Les versements réels (NXM créés pour les stakers, ETH rendu aux membres qui quittent le fonds) ne sont pas dans son chiffre · source : https://docs.nexusmutual.io/protocol/staking/
 
+## Metronome
+
+Circulation CoinGecko (2025-12-15) — 8 662 475.1 → 7 671 347.2 · Dilution — 1.0000
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-22
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| metronome | 365 | 7 837 069.6 | 7 837 069.6 | 869 135.6 | 100.0% | 11.1% | 869 135.6 | 11.1% |
+| metronome | 90 | 356 084.3 | 356 084.3 | 128 443.0 | 100.0% | 36.1% | 128 443.0 | 36.1% |
+| metronome | 30 (actuel) | 249 447.0 | 249 447.0 | 30 715.0 | 100.0% | 12.3% | 30 715.0 | 12.3% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Kittenswap
+
+Circulation CoinGecko (2025-12-15) — 367 155 161.7 → 283 543 550.9 · Dilution — 1.0000
+
+Circulation retenue (circulation_kittenswap.json, 2025-12-15) — 365 036 839.0 → 283 543 550.9 · Dilution — 1.0000 (prudent — 1.0000) · CoinGecko sert de contrôle
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-22
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| kittenswap-finance | 365 | 900 807.6 | 703 576.6 | 690 488.6 | 78.1% | 98.1% | 690 488.6 | 98.1% |
+| kittenswap-finance | 90 | 244 611.9 | 84 860.9 | 73 778.9 | 34.7% | 86.9% | 73 778.9 | 86.9% |
+| kittenswap-finance | 30 (actuel) | 154 766.1 | 37 214.1 | 29 740.1 | 24.0% | 79.9% | 29 740.1 | 79.9% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Blackhole
+
+Circulation CoinGecko (2025-12-15) — 215 189 810.9 → 339 054 406.6 · Dilution — 0.6347
+
+Circulation retenue (circulation_blackhole.json, 2025-12-15) — 214 547 117.5 → 339 051 645.1 · Dilution — 0.6328 (prudent — 0.6328) · CoinGecko sert de contrôle
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-22
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| blackhole | 365 | 5 090 584.0 | 5 065 077.4 | 5 065 077.4 | 99.5% | 100.0% | 5 065 077.4 | 100.0% |
+| blackhole | 90 | 230 060.6 | 224 135.6 | 224 135.6 | 97.4% | 100.0% | 224 135.6 | 100.0% |
+| blackhole | 30 (actuel) | 39 005.6 | 37 915.7 | 37 915.7 | 97.2% | 100.0% | 37 915.7 | 100.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Shadow Exchange
+
+Circulation CoinGecko (2025-12-15) — 689 315.2 → 1 007 211.1 · Dilution — 0.6844
+
+Circulation retenue (circulation_shadow-exchange.json, 2025-12-15) — 689 606.1 → 1 007 211.1 · Dilution — 0.6847 (prudent — 0.6847) · CoinGecko sert de contrôle
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-22
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| shadow-exchange | 365 | 1 160 520.3 | 1 051 653.7 | 1 046 432.4 | 90.6% | 99.5% | 604 772.8 | 99.1% |
+| shadow-exchange | 90 | 155 216.5 | 131 030.9 | 130 086.6 | 84.4% | 99.3% | 130 085.0 | 99.3% |
+| shadow-exchange | 30 (actuel) | 33 037.8 | 29 851.6 | 29 700.9 | 90.4% | 99.5% | 29 699.6 | 99.5% |
+
+Montant retenu — écrit à la main pour la fenêtre finissant le 2026-12-15
+
+Retiré aussi des revenus — 441 678.7 $ sur 365 j, 0.0 $ sur 90 j, 0.0 $ sur 30 j : Frais comptés deux fois par DefiLlama jusqu'au 11/08/2026 : son libellé « Bribes Revenue » additionne les versements au contrat des votants, qui sont ces mêmes frais (lu on-chain) · source : https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json
+
+## VVS Finance
+
+Circulation CoinGecko (2025-12-15) — 42 904 577 271 952.0 → 43 550 331 272 463.0 · Dilution — 0.9852
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-22
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| vvs-finance | 365 | 1 498 438.0 | 478 621.2 | 332 805.0 | 31.9% | 69.5% | 332 805.0 | 69.5% |
+| vvs-finance | 90 | 523 588.0 | 162 190.1 | 100 129.0 | 31.0% | 61.7% | 100 129.0 | 61.7% |
+| vvs-finance | 30 (actuel) | 144 926.0 | 46 838.2 | 33 937.0 | 32.3% | 72.5% | 33 937.0 | 72.5% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Donnée déclarée incomplète (montants_reverses, projet hors notation) — DefiLlama ne mesure pas les rachats : il applique 0,08 % au montant échangé. Du 07/09 au 28/12/2026, 85 114 $ ont été versés aux détenteurs de xVVS d'après notre lecture on-chain, contre 117 227 $ chez DefiLlama. Le reste de la période n'est pas lisible sur le nœud public de Cronos · source : https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json
+
+## Stake DAO
+
+Circulation CoinGecko (2025-12-15) — 66 611 986.6 → 68 645 059.9 · Dilution — 0.9704
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-22
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| stake-dao | 365 | 1 207 791.6 | 1 051 364.9 | 550 568.6 | 87.0% | 52.4% | 550 568.6 | 52.4% |
+| stake-dao | 90 | 255 306.0 | 243 146.9 | 115 243.0 | 95.2% | 47.4% | 115 243.0 | 47.4% |
+| stake-dao | 30 (actuel) | 70 866.0 | 66 191.0 | 27 808.0 | 93.4% | 42.0% | 27 808.0 | 42.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Donnée déclarée incomplète (revenus, projet hors notation) — De juin à novembre 2026, DefiLlama compte 0,47 M$ de revenus, contre 0,71 M$ dans les rapports mensuels de Stake DAO (commissions et versements aux détenteurs qui stakent) ; l'écart est proche des commissions de Votemarket, absentes de son calcul · source : https://gov.stakedao.org/t/stake-dao-association-november-2026-report/1241
+
 ## Classement
 
 Rangs parmi les projets chiffrés dans chaque colonne.
@@ -1186,85 +1282,91 @@ Rangs parmi les projets chiffrés dans chaque colonne.
 |---|---:|---:|---:|---:|---:|---:|
 | Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 8 |
 | Uniswap | 76.0 | 2 | 99.0 | 8 | 99.0 | 7 |
-| PancakeSwap | 74.0 | 3 | 67.3 | 30 | 65.1 | 26 |
+| PancakeSwap | 74.0 | 3 | 67.3 | 33 | 65.1 | 29 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
-| PulseX | 73.0 | 4 | 85.6 | 18 | 65.2 | 24 |
-| Render Network | 72.0 | 6 | 88.5 | 13 | 88.5 | 9 |
-| Pendle | 72.0 | 6 | 69.3 | 28 | 69.3 | 20 |
-| Pump.fun | 71.0 | 8 | 48.4 | 43 | 48.4 | 32 |
+| PulseX | 73.0 | 4 | 85.6 | 19 | 65.2 | 27 |
+| Render Network | 72.0 | 6 | 88.5 | 14 | 88.5 | 10 |
+| Pendle | 72.0 | 6 | 69.3 | 29 | 69.3 | 21 |
+| Pump.fun | 71.0 | 8 | 48.4 | 48 | 48.4 | 37 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 12 | 64.2 | 27 |
-| Jupiter | 68.0 | 11 | 39.4 | 49 | 0.0 | 55 |
-| Aave | 66.0 | 12 | 14.0 | 62 | 0.0 | 55 |
-| GMX | 64.0 | 13 | 63.2 | 33 | 9.3 | 49 |
-| SUN | 64.0 | 13 | 23.8 | 58 | 23.8 | 43 |
+| Lighter | 69.0 | 10 | 90.8 | 13 | 64.2 | 30 |
+| Jupiter | 68.0 | 11 | 39.4 | 54 | 0.0 | 61 |
+| Aave | 66.0 | 12 | 14.0 | 67 | 0.0 | 61 |
+| GMX | 64.0 | 13 | 63.2 | 37 | 9.3 | 55 |
+| SUN | 64.0 | 13 | 23.8 | 63 | 23.8 | 48 |
 | Reserve Protocol | 62.0 | 15 | 99.1 | 7 | 99.1 | 6 |
-| Curve Finance | 59.0 | 16 | 87.4 | 15 | 79.9 | 14 |
-| Raydium | 59.0 | 16 | 59.3 | 35 | 0.0 | 55 |
+| Curve Finance | 59.0 | 16 | 87.4 | 16 | 79.9 | 15 |
+| Raydium | 59.0 | 16 | 59.3 | 39 | 0.0 | 61 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 64 | 9.8 | 48 |
-| Sky | 58.0 | 20 | 30.2 | 53 | 30.2 | 39 |
-| Geodnet | 57.0 | 21 | 46.6 | 44 | 46.6 | 33 |
-| deBridge | 57.0 | 21 | 58.4 | 36 | 0.0 | 55 |
-| Kinetiq | 56.0 | 23 | 29.6 | 54 | 29.6 | 40 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 53 |
-| Pyth Network | 55.0 | 25 | 49.7 | 41 | 0.0 | 55 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 14 | 0.0 | 55 |
-| edgeX | 53.0 | 26 | 49.1 | 42 | 49.1 | 31 |
-| Venice | 52.0 | 28 | 85.0 | 19 | 85.0 | 12 |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 65 | 3.9 | 50 |
-| Derive | 51.0 | 29 | 42.2 | 46 | 0.0 | 55 |
-| LayerZero | 51.0 | 29 | 30.9 | 51 | 0.0 | 55 |
-| ORE | 50.0 | 32 | 68.1 | 29 | 68.1 | 21 |
-| Spark | 49.0 | 33 | 41.6 | 47 | 0.0 | 55 |
-| Meteora | 47.0 | 34 | 7.0 | 66 | 2.9 | 51 |
-| Chainlink | 45.0 | 35 | 90.8 | 11 | 0.0 | 55 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 68 | 0.1 | 54 |
-| Lido | 23.0 | 37 | 29.1 | 55 | 0.0 | 55 |
+| THORChain | 59.0 | 16 | 9.8 | 70 | 9.8 | 54 |
+| Sky | 58.0 | 20 | 30.2 | 58 | 30.2 | 44 |
+| Geodnet | 57.0 | 21 | 46.6 | 49 | 46.6 | 38 |
+| deBridge | 57.0 | 21 | 58.4 | 40 | 0.0 | 61 |
+| Kinetiq | 56.0 | 23 | 29.6 | 59 | 29.6 | 45 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 59 |
+| Pyth Network | 55.0 | 25 | 49.7 | 46 | 0.0 | 61 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 15 | 0.0 | 61 |
+| edgeX | 53.0 | 26 | 49.1 | 47 | 49.1 | 36 |
+| Venice | 52.0 | 28 | 85.0 | 20 | 85.0 | 13 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 71 | 3.9 | 56 |
+| Derive | 51.0 | 29 | 42.2 | 51 | 0.0 | 61 |
+| LayerZero | 51.0 | 29 | 30.9 | 56 | 0.0 | 61 |
+| ORE | 50.0 | 32 | 68.1 | 32 | 68.1 | 23 |
+| Spark | 49.0 | 33 | 41.6 | 52 | 0.0 | 61 |
+| Meteora | 47.0 | 34 | 7.0 | 72 | 2.9 | 57 |
+| Chainlink | 45.0 | 35 | 90.8 | 12 | 0.0 | 61 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 74 | 0.1 | 60 |
+| Lido | 23.0 | 37 | 29.1 | 60 | 0.0 | 61 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
-| StonkFun | — | — | 59.4 | 34 | 59.4 | 28 |
-| nest | — | — | 65.3 | 31 | 65.3 | 23 |
+| StonkFun | — | — | 59.4 | 38 | 59.4 | 32 |
+| nest | — | — | 65.3 | 34 | 65.3 | 26 |
 | Tornado Cash | — | — | 100.0 | 1 | 100.0 | 1 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
-| Usual | — | — | 13.3 | 63 | 13.3 | 47 |
-| Sat Rush | — | — | 23.1 | 59 | 23.1 | 44 |
-| Convex | — | — | 92.3 | 9 | 75.4 | 15 |
-| Yield Basis | — | — | 26.3 | 57 | 26.3 | 42 |
-| Hydrex | — | — | 58.1 | 37 | 58.1 | 29 |
-| ApeX Protocol | — | — | 79.7 | 21 | 0.0 | 55 |
-| Pons | — | — | 65.2 | 32 | 65.2 | 25 |
-| THORSwap | — | — | 75.0 | 23 | 40.2 | 34 |
-| RamsesX | — | — | 69.3 | 27 | 67.0 | 22 |
-| Venus | — | — | 29.0 | 56 | 26.4 | 41 |
-| SSV Network | — | — | 69.6 | 26 | 69.6 | 19 |
-| Railgun | — | — | 39.5 | 48 | 39.5 | 36 |
-| dYdX | — | — | 90.9 | 10 | 15.2 | 45 |
-| Fables | — | — | 75.0 | 22 | 75.0 | 16 |
+| Usual | — | — | 13.3 | 68 | 13.3 | 52 |
+| Sat Rush | — | — | 23.1 | 64 | 23.1 | 49 |
+| Convex | — | — | 92.3 | 10 | 75.4 | 16 |
+| Yield Basis | — | — | 26.3 | 62 | 26.3 | 47 |
+| Hydrex | — | — | 58.1 | 41 | 58.1 | 33 |
+| ApeX Protocol | — | — | 79.7 | 22 | 0.0 | 61 |
+| Pons | — | — | 65.2 | 35 | 65.2 | 28 |
+| THORSwap | — | — | 75.0 | 24 | 40.2 | 39 |
+| RamsesX | — | — | 69.3 | 28 | 67.0 | 25 |
+| Venus | — | — | 29.0 | 61 | 26.4 | 46 |
+| SSV Network | — | — | 69.6 | 27 | 69.6 | 20 |
+| Railgun | — | — | 39.5 | 53 | 39.5 | 41 |
+| dYdX | — | — | 90.9 | 11 | 15.2 | 50 |
+| Fables | — | — | 75.0 | 23 | 75.0 | 17 |
 | Grvt | — | — | non calculable | non calculable | à compléter | à compléter |
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
-| Veranta | — | — | 14.2 | 61 | 14.2 | 46 |
-| up | — | — | 73.5 | 24 | 73.5 | 17 |
-| Overtime | — | — | 30.4 | 52 | 30.4 | 38 |
-| Maple Finance | — | — | 18.2 | 60 | 0.0 | 55 |
+| Veranta | — | — | 14.2 | 66 | 14.2 | 51 |
+| up | — | — | 73.5 | 25 | 73.5 | 18 |
+| Overtime | — | — | 30.4 | 57 | 30.4 | 43 |
+| Maple Finance | — | — | 18.2 | 65 | 0.0 | 61 |
 | Tree News | — | — | 100.0 | 1 | 100.0 | 1 |
-| Orca | — | — | 33.8 | 50 | 33.8 | 37 |
+| Orca | — | — | 33.8 | 55 | 33.8 | 42 |
 | Hookit | — | — | non calculable | non calculable | à compléter | à compléter |
-| Bankr | — | — | 2.5 | 67 | 2.5 | 52 |
-| Aquarius | — | — | 83.8 | 20 | 83.8 | 13 |
-| Resupply | — | — | 43.7 | 45 | 39.7 | 35 |
-| THENA | — | — | 85.9 | 17 | 85.9 | 11 |
+| Bankr | — | — | 2.5 | 73 | 2.5 | 58 |
+| Aquarius | — | — | 83.8 | 21 | 83.8 | 14 |
+| Resupply | — | — | 43.7 | 50 | 39.7 | 40 |
+| THENA | — | — | 85.9 | 18 | 85.9 | 12 |
 | THORWallet | — | — | non calculable | non calculable | à compléter | à compléter |
-| Ekubo Protocol | — | — | 52.6 | 39 | 0.0 | 55 |
-| stake.link | — | — | 70.6 | 25 | 70.6 | 18 |
+| Ekubo Protocol | — | — | 52.6 | 43 | 0.0 | 61 |
+| stake.link | — | — | 70.6 | 26 | 70.6 | 19 |
 | Strike Finance | — | — | 99.9 | 6 | 99.9 | 4 |
-| Yearn | — | — | 57.0 | 38 | 57.0 | 30 |
-| Metaplex | — | — | 50.0 | 40 | 0.0 | 55 |
-| Origin Protocol | — | — | 86.8 | 16 | 86.8 | 10 |
+| Yearn | — | — | 57.0 | 42 | 57.0 | 34 |
+| Metaplex | — | — | 50.0 | 45 | 0.0 | 61 |
+| Origin Protocol | — | — | 86.8 | 17 | 86.8 | 11 |
 | Chainflip | — | — | 100.0 | 1 | 99.6 | 5 |
 | Nexus Mutual | — | — | 100.0 | 1 | 100.0 | 1 |
+| Metronome | — | — | 11.1 | 69 | 11.1 | 53 |
+| Kittenswap | — | — | 98.1 | 9 | 98.1 | 9 |
+| Blackhole | — | — | 63.3 | 36 | 63.3 | 31 |
+| Shadow Exchange | — | — | 68.1 | 31 | 67.9 | 24 |
+| VVS Finance | — | — | 68.5 | 30 | 68.5 | 22 |
+| Stake DAO | — | — | 50.8 | 44 | 50.8 | 35 |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 65 (sur 68 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 69 (sur 74 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -1666,6 +1768,139 @@ Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprise
 | Origin Protocol | 2026-10-09 | 693,148,651.00 | 730,533,328.00 | +5.39 % | 7 | 4 |
 | Chainflip | 2026-03-04 | 65,955,783.68 | 90,910,807.79 | +37.84 % | 7 | 30 |
 | Nexus Mutual | 2026-10-16 | 1,646,714.78 | 1,586,815.27 | -3.64 % | 0 | 0 |
+| Metronome | 2026-02-10 | 8,778,585.72 | 14,377,915.31 | +63.78 % | 3 | 2 |
+| Metronome | 2026-02-12 | 14,377,915.31 | 8,778,585.72 | -38.94 % | 2 | 1 |
+| Metronome | 2026-03-12 | 8,778,585.72 | 14,377,915.31 | +63.78 % | 2 | 2 |
+| Metronome | 2026-03-13 | 14,377,915.31 | 8,778,585.72 | -38.94 % | 1 | 2 |
+| Metronome | 2026-12-12 | 8,521,347.16 | 7,671,347.16 | -9.97 % | 4 | 4 |
+| Kittenswap | 2026-01-02 | 370,474,517.51 | 383,439,793.29 | +3.50 % | 0 | 2 |
+| Kittenswap | 2026-01-03 | 383,439,793.29 | 369,169,889.11 | -3.72 % | 0 | 3 |
+| Kittenswap | 2026-01-09 | 369,001,397.86 | 385,672,847.30 | +4.52 % | 0 | 3 |
+| Kittenswap | 2026-01-16 | 379,031,153.83 | 395,115,528.20 | +4.24 % | 0 | 6 |
+| Kittenswap | 2026-01-18 | 395,077,671.42 | 379,533,931.30 | -3.93 % | 0 | 8 |
+| Kittenswap | 2026-01-23 | 376,773,655.33 | 393,372,214.24 | +4.41 % | 4 | 10 |
+| Kittenswap | 2026-01-26 | 393,258,965.22 | 1,486,880,366.47 | +278.09 % | 5 | 11 |
+| Kittenswap | 2026-01-29 | 1,486,880,366.47 | 387,873,271.24 | -73.91 % | 4 | 11 |
+| Kittenswap | 2026-01-30 | 387,873,271.24 | 1,503,871,876.13 | +287.72 % | 5 | 11 |
+| Kittenswap | 2026-02-01 | 1,503,871,876.13 | 391,188,796.63 | -73.99 % | 4 | 9 |
+| Kittenswap | 2026-02-02 | 391,188,796.63 | 1,503,871,876.13 | +284.44 % | 5 | 10 |
+| Kittenswap | 2026-02-03 | 1,503,871,876.13 | 390,925,547.76 | -74.01 % | 6 | 9 |
+| Kittenswap | 2026-02-06 | 380,100,038.85 | 396,678,253.92 | +4.36 % | 5 | 9 |
+| Kittenswap | 2026-02-10 | 396,619,892.06 | 1,520,693,470.70 | +283.41 % | 4 | 10 |
+| Kittenswap | 2026-02-12 | 1,536,514,180.39 | 396,055,320.12 | -74.22 % | 4 | 9 |
+| Kittenswap | 2026-02-13 | 396,055,320.12 | 409,512,121.88 | +3.40 % | 5 | 9 |
+| Kittenswap | 2026-02-14 | 409,512,121.88 | 1,536,514,180.39 | +275.21 % | 6 | 10 |
+| Kittenswap | 2026-02-15 | 1,536,514,180.39 | 395,321,945.48 | -74.27 % | 5 | 9 |
+| Kittenswap | 2026-02-16 | 395,321,945.48 | 1,536,514,180.39 | +288.67 % | 6 | 10 |
+| Kittenswap | 2026-02-18 | 1,536,514,180.39 | 385,939,130.53 | -74.88 % | 6 | 9 |
+| Kittenswap | 2026-02-19 | 385,939,130.53 | 1,536,514,180.39 | +298.12 % | 5 | 10 |
+| Kittenswap | 2026-02-21 | 1,552,176,682.98 | 396,763,055.26 | -74.44 % | 3 | 9 |
+| Kittenswap | 2026-02-26 | 395,884,189.22 | 1,552,176,682.98 | +292.08 % | 3 | 9 |
+| Kittenswap | 2026-02-28 | 1,567,682,560.54 | 410,356,911.52 | -73.82 % | 4 | 10 |
+| Kittenswap | 2026-03-01 | 410,356,911.52 | 1,567,682,560.54 | +282.03 % | 5 | 11 |
+| Kittenswap | 2026-03-03 | 1,567,682,560.54 | 394,114,077.91 | -74.86 % | 3 | 12 |
+| Kittenswap | 2026-03-06 | 393,909,631.99 | 409,073,668.23 | +3.85 % | 3 | 11 |
+| Kittenswap | 2026-03-09 | 408,943,068.49 | 1,583,033,379.33 | +287.10 % | 2 | 12 |
+| Kittenswap | 2026-03-10 | 1,583,033,379.33 | 408,814,017.62 | -74.18 % | 2 | 11 |
+| Kittenswap | 2026-03-12 | 408,429,981.50 | 1,583,033,379.33 | +287.59 % | 3 | 12 |
+| Kittenswap | 2026-03-13 | 1,583,033,379.33 | 418,644,822.05 | -73.55 % | 2 | 12 |
+| Kittenswap | 2026-03-20 | 402,480,889.19 | 417,304,070.13 | +3.68 % | 0 | 8 |
+| Kittenswap | 2026-03-27 | 415,854,969.89 | 429,498,066.58 | +3.28 % | 0 | 6 |
+| Kittenswap | 2026-04-03 | 416,928,317.06 | 431,552,562.24 | +3.51 % | 0 | 2 |
+| Kittenswap | 2026-04-10 | 425,326,026.25 | 439,286,199.02 | +3.28 % | 0 | 1 |
+| Kittenswap | 2026-04-17 | 425,955,009.33 | 439,695,375.21 | +3.23 % | 0 | 0 |
+| Kittenswap | 2026-04-24 | 434,700,353.70 | 450,365,153.31 | +3.60 % | 0 | 0 |
+| Kittenswap | 2026-04-27 | 450,335,146.07 | 435,005,860.89 | -3.40 % | 0 | 0 |
+| Kittenswap | 2026-05-01 | 434,745,616.51 | 448,494,528.56 | +3.16 % | 0 | 0 |
+| Kittenswap | 2026-05-08 | 445,305,804.47 | 458,745,197.15 | +3.02 % | 0 | 3 |
+| Kittenswap | 2026-05-15 | 437,552,555.64 | 451,670,607.69 | +3.23 % | 0 | 10 |
+| Kittenswap | 2026-05-22 | 443,743,706.68 | 460,473,863.89 | +3.77 % | 0 | 17 |
+| Kittenswap | 2026-05-29 | 441,622,256.43 | 458,064,105.78 | +3.72 % | 2 | 24 |
+| Kittenswap | 2026-06-04 | 457,600,974.76 | 397,459,269.81 | -13.14 % | 8 | 30 |
+| Kittenswap | 2026-06-06 | 408,623,700.94 | 381,694,695.17 | -6.59 % | 7 | 31 |
+| Kittenswap | 2026-06-18 | 382,399,893.12 | 315,040,234.22 | -17.61 % | 7 | 31 |
+| Kittenswap | 2026-06-19 | 315,040,234.22 | 303,725,502.89 | -3.59 % | 7 | 31 |
+| Kittenswap | 2026-06-26 | 302,777,189.07 | 278,579,062.40 | -7.99 % | 7 | 29 |
+| Kittenswap | 2026-07-03 | 268,378,395.41 | 287,880,376.11 | +7.27 % | 0 | 22 |
+| Kittenswap | 2026-07-04 | 287,880,376.11 | 278,508,031.36 | -3.26 % | 1 | 21 |
+| Kittenswap | 2026-07-10 | 262,657,543.96 | 273,567,000.70 | +4.15 % | 2 | 15 |
+| Kittenswap | 2026-07-11 | 273,567,000.70 | 263,453,837.55 | -3.70 % | 2 | 14 |
+| Kittenswap | 2026-07-17 | 254,579,523.47 | 275,294,341.67 | +8.14 % | 0 | 8 |
+| Kittenswap | 2026-07-18 | 275,294,341.67 | 265,239,080.00 | -3.65 % | 0 | 7 |
+| Kittenswap | 2026-07-23 | 263,483,470.57 | 255,562,134.12 | -3.01 % | 0 | 2 |
+| Kittenswap | 2026-07-24 | 255,562,134.12 | 275,963,025.61 | +7.98 % | 0 | 1 |
+| Kittenswap | 2026-07-31 | 262,100,570.96 | 275,935,862.80 | +5.28 % | 0 | 0 |
+| Kittenswap | 2026-08-07 | 264,109,861.82 | 276,518,132.50 | +4.70 % | 0 | 0 |
+| Kittenswap | 2026-08-08 | 276,518,132.50 | 267,598,797.64 | -3.23 % | 0 | 0 |
+| Kittenswap | 2026-08-14 | 263,459,569.59 | 274,705,953.41 | +4.27 % | 0 | 0 |
+| Kittenswap | 2026-08-20 | 269,027,606.63 | 259,438,423.72 | -3.56 % | 0 | 0 |
+| Kittenswap | 2026-08-21 | 259,438,423.72 | 273,593,430.85 | +5.46 % | 0 | 0 |
+| Kittenswap | 2026-08-28 | 261,165,754.98 | 276,269,001.45 | +5.78 % | 0 | 1 |
+| Kittenswap | 2026-09-04 | 270,281,823.93 | 285,351,285.01 | +5.58 % | 6 | 1 |
+| Kittenswap | 2026-09-05 | 285,351,285.01 | 257,514,837.40 | -9.76 % | 6 | 2 |
+| Kittenswap | 2026-09-11 | 255,666,724.57 | 271,395,630.40 | +6.15 % | 0 | 8 |
+| Kittenswap | 2026-09-18 | 264,462,336.33 | 279,157,796.28 | +5.56 % | 0 | 15 |
+| Kittenswap | 2026-09-25 | 273,913,141.49 | 288,791,022.47 | +5.43 % | 0 | 22 |
+| Kittenswap | 2026-10-02 | 281,996,229.27 | 296,911,913.65 | +5.29 % | 0 | 28 |
+| Kittenswap | 2026-10-09 | 292,065,484.70 | 306,770,770.69 | +5.03 % | 0 | 31 |
+| Kittenswap | 2026-10-16 | 301,617,288.57 | 316,146,360.53 | +4.82 % | 0 | 29 |
+| Kittenswap | 2026-10-23 | 311,494,041.35 | 325,880,194.35 | +4.62 % | 0 | 22 |
+| Kittenswap | 2026-10-30 | 319,238,196.13 | 332,787,415.88 | +4.24 % | 0 | 15 |
+| Kittenswap | 2026-11-06 | 327,867,350.00 | 341,723,691.08 | +4.23 % | 0 | 10 |
+| Kittenswap | 2026-11-19 | 322,072,562.05 | 309,616,008.90 | -3.87 % | 7 | 11 |
+| Kittenswap | 2026-12-10 | 289,764,785.17 | 280,156,034.35 | -3.32 % | 0 | 6 |
+| Blackhole | 2026-01-02 | 217,811,930.49 | 229,543,360.14 | +5.39 % | 0 | 1 |
+| Blackhole | 2026-01-09 | 221,005,751.70 | 232,255,659.45 | +5.09 % | 0 | 1 |
+| Blackhole | 2026-01-16 | 222,504,321.86 | 234,879,421.81 | +5.56 % | 0 | 1 |
+| Blackhole | 2026-01-23 | 227,471,904.28 | 239,446,787.33 | +5.26 % | 0 | 1 |
+| Blackhole | 2026-01-30 | 229,968,736.17 | 241,260,291.35 | +4.91 % | 0 | 1 |
+| Blackhole | 2026-02-06 | 230,915,122.38 | 242,943,032.62 | +5.21 % | 0 | 2 |
+| Blackhole | 2026-02-13 | 229,935,822.51 | 241,280,913.66 | +4.93 % | 2 | 8 |
+| Blackhole | 2026-02-17 | 232,964,545.25 | 224,305,029.41 | -3.72 % | 2 | 12 |
+| Blackhole | 2026-02-20 | 218,455,390.31 | 230,459,107.31 | +5.49 % | 0 | 15 |
+| Blackhole | 2026-02-26 | 224,532,052.65 | 214,939,541.87 | -4.27 % | 1 | 21 |
+| Blackhole | 2026-02-27 | 214,939,541.87 | 226,462,229.31 | +5.36 % | 2 | 22 |
+| Blackhole | 2026-03-05 | 218,901,209.52 | 204,112,238.43 | -6.76 % | 7 | 28 |
+| Blackhole | 2026-03-06 | 204,112,238.43 | 211,034,362.35 | +3.39 % | 6 | 28 |
+| Blackhole | 2026-03-12 | 205,674,337.84 | 199,490,249.78 | -3.01 % | 0 | 29 |
+| Blackhole | 2026-03-13 | 199,490,249.78 | 208,694,364.62 | +4.61 % | 1 | 29 |
+| Blackhole | 2026-03-19 | 203,434,803.99 | 193,729,959.23 | -4.77 % | 7 | 28 |
+| Blackhole | 2026-03-20 | 193,729,959.23 | 167,758,525.98 | -13.41 % | 7 | 28 |
+| Blackhole | 2026-03-27 | 164,764,519.61 | 175,974,840.87 | +6.80 % | 5 | 26 |
+| Blackhole | 2026-04-02 | 175,046,581.90 | 168,659,657.96 | -3.65 % | 0 | 21 |
+| Blackhole | 2026-04-03 | 168,659,657.96 | 179,843,977.85 | +6.63 % | 0 | 20 |
+| Blackhole | 2026-04-09 | 178,040,939.45 | 171,161,666.37 | -3.86 % | 0 | 15 |
+| Blackhole | 2026-04-10 | 171,161,666.37 | 182,098,589.86 | +6.39 % | 0 | 14 |
+| Blackhole | 2026-04-17 | 178,526,079.73 | 189,560,693.89 | +6.18 % | 0 | 8 |
+| Blackhole | 2026-04-24 | 181,823,001.31 | 192,492,876.94 | +5.87 % | 0 | 4 |
+| Blackhole | 2026-04-30 | 187,369,416.70 | 175,968,341.03 | -6.08 % | 0 | 3 |
+| Blackhole | 2026-05-01 | 175,968,341.03 | 186,802,433.46 | +6.16 % | 0 | 3 |
+| Blackhole | 2026-05-08 | 181,783,946.87 | 192,451,136.86 | +5.87 % | 0 | 2 |
+| Blackhole | 2026-05-14 | 190,226,916.73 | 179,540,083.98 | -5.62 % | 0 | 2 |
+| Blackhole | 2026-05-15 | 179,540,083.98 | 188,796,966.71 | +5.16 % | 0 | 2 |
+| Blackhole | 2026-05-22 | 185,358,403.42 | 195,554,857.01 | +5.50 % | 0 | 4 |
+| Blackhole | 2026-05-28 | 193,504,965.26 | 186,288,731.36 | -3.73 % | 0 | 6 |
+| Blackhole | 2026-05-29 | 186,288,731.36 | 196,452,682.14 | +5.46 % | 0 | 7 |
+| Blackhole | 2026-06-05 | 190,993,099.98 | 200,988,851.24 | +5.23 % | 0 | 13 |
+| Blackhole | 2026-06-12 | 193,750,906.60 | 203,796,797.49 | +5.18 % | 0 | 20 |
+| Blackhole | 2026-06-19 | 202,984,833.91 | 213,103,440.24 | +4.98 % | 0 | 26 |
+| Blackhole | 2026-06-26 | 209,192,721.06 | 218,404,202.40 | +4.40 % | 0 | 30 |
+| Blackhole | 2026-07-03 | 215,538,184.08 | 225,694,289.37 | +4.71 % | 0 | 30 |
+| Blackhole | 2026-07-10 | 225,187,132.73 | 234,106,198.05 | +3.96 % | 0 | 30 |
+| Blackhole | 2026-07-24 | 233,264,154.87 | 242,824,687.23 | +4.10 % | 0 | 28 |
+| Blackhole | 2026-07-31 | 241,751,785.43 | 251,410,124.41 | +4.00 % | 0 | 26 |
+| Blackhole | 2026-08-07 | 249,103,444.92 | 257,790,625.78 | +3.49 % | 0 | 20 |
+| Blackhole | 2026-08-14 | 255,376,589.34 | 264,770,360.65 | +3.68 % | 0 | 16 |
+| Blackhole | 2026-08-21 | 262,748,215.80 | 271,492,153.37 | +3.33 % | 0 | 9 |
+| Blackhole | 2026-09-04 | 266,636,920.32 | 275,506,396.00 | +3.33 % | 0 | 1 |
+| Shadow Exchange | 2026-02-10 | 779,972.39 | 4,270,824.94 | +447.56 % | 3 | 3 |
+| Shadow Exchange | 2026-02-12 | 4,287,101.31 | 778,514.92 | -81.84 % | 2 | 2 |
+| Shadow Exchange | 2026-02-27 | 816,621.67 | 841,348.10 | +3.03 % | 0 | 2 |
+| Shadow Exchange | 2026-03-12 | 844,524.52 | 4,332,675.16 | +413.03 % | 2 | 2 |
+| Shadow Exchange | 2026-03-13 | 4,332,675.16 | 854,427.30 | -80.28 % | 1 | 2 |
+| Shadow Exchange | 2026-06-27 | 978,983.31 | 3,924,679.68 | +300.89 % | 2 | 2 |
+| Shadow Exchange | 2026-06-28 | 3,924,679.68 | 933,040.05 | -76.23 % | 1 | 1 |
+| Shadow Exchange | 2026-12-13 | 1,058,063.15 | 1,013,803.22 | -4.18 % | 0 | 0 |
 
 ## Dérives lentes
 
@@ -1689,6 +1924,7 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 | Fables | 2026-12-08 | 2026-12-09 | +5.51 % | 2 |
 | Resupply | 2026-01-14 | 2026-03-07 | +12.75 % | 39 |
 | Metaplex | 2026-01-07 | 2026-01-07 | -5.50 % | 1 |
+| Blackhole | 2026-10-23 | 2026-11-14 | +10.84 % | 8 |
 
 ## Anomalies
 
@@ -1843,6 +2079,13 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - origin-protocol — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
 - chainflip — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
 - nexus-mutual — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- metronome — fiche téléchargée après les autres, le 2026-12-30, sur la même fenêtre
+- kittenswap — fiche téléchargée après les autres, le 2026-12-30, sur la même fenêtre
+- blackhole — fiche téléchargée après les autres, le 2026-12-30, sur la même fenêtre
+- shadow-exchange — fiche téléchargée après les autres, le 2026-12-30, sur la même fenêtre
+- vvs-finance — fiche téléchargée après les autres, le 2026-12-30, sur la même fenêtre
+- stake-dao — fiche téléchargée après les autres, le 2026-12-30, sur la même fenêtre
+- vvs-finance / CoinGecko — HTTP Error 429: Too Many Requests
 - Aero / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j

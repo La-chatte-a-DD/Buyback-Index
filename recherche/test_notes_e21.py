@@ -107,6 +107,16 @@ class TestNotesE21(unittest.TestCase):
         for ident, motif in {"yearn": "revenus", "nexus-mutual": "montants_reverses"}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", motif), ident)
 
+    def test_lot9_des_fiches_manquantes(self):
+        """30/12/2026 : Metronome, Kittenswap, Blackhole et Shadow Exchange (sans les frais comptés deux fois) notés ; VVS Finance
+        et Stake DAO hors notation, DefiLlama ne mesurant pas la bonne donnée."""
+        notes = n.generer()["notes"]
+        for ident, valeur in {"metronome": "11.1", "kittenswap": "98.1", "blackhole": "63.3", "shadow-exchange": "67.9"}.items():
+            self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))), ("en_verification", valeur))
+        self.assertEqual(round(notes["shadow-exchange"]["exclu_usd"]), 441679)
+        for ident, motif in {"vvs-finance": "montants_reverses", "stake-dao": "revenus"}.items():
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", motif), ident)
+
     def test_jours_sans_donnee(self):
         """Seuls trois projets ont des jours isolés sans donnée DefiLlama ; ils sont affichés, avec le montant ajouté."""
         notes = n.generer()["notes"]
@@ -242,7 +252,7 @@ class TestNotesE21(unittest.TestCase):
                 if s.get("commun"):
                     declares += 1
                     self.assertIn(gecko[ident], groupes[tuple(s["dates"])], ident)
-        self.assertEqual(declares, 24)
+        self.assertEqual(declares, 26)
         for dates, tokens in groupes.items():
             self.assertTrue(all(t["solde_pct_circulation"] < n.SOLDE_COMMUN_MAX for t in tokens.values()), dates)
 

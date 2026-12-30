@@ -78,6 +78,12 @@
     "metaplex": {"defillama": "metaplex"},
     "origin-protocol": {"defillama": "origin-protocol"},
     "chainflip": {"defillama": "chainflip", "reconstitution": "circulation_chainflip.json"},
-    "nexus-mutual": {"defillama": "nexus-mutual"}
+    "nexus-mutual": {"defillama": "nexus-mutual"},
+    "metronome": {"defillama": "metronome"},
+    "kittenswap": {"defillama": "kittenswap-finance", "reconstitution": "circulation_kittenswap.json", "note": "Le slug de data.json (kittenswap) est refusé par l'API de DefiLlama : on prend le parent, kittenswap-finance."},
+    "blackhole": {"defillama": "blackhole", "reconstitution": "circulation_blackhole.json"},
+    "shadow-exchange": {"defillama": "shadow-exchange", "reconstitution": "circulation_shadow-exchange.json"},
+    "vvs-finance": {"defillama": "vvs-finance", "note": "À revoir si DefiLlama lit les rachats on-chain, ou quand nos lectures (lectures_lot9.py) couvriront toute la période : le nœud public de Cronos ne garde qu'environ quatre mois."},
+    "stake-dao": {"defillama": "stake-dao", "note": "À revoir si DefiLlama ajoute les commissions de Votemarket, ou si les rapports de janvier à mai 2026 donnent les commissions en texte (elles sont dans des images)."}
   }
 }

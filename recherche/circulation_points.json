@@ -1,5 +1,5 @@
 {
- "a_propos": "Prix et market cap CoinGecko (USD, 0 h UTC) de jours que l'API publique ne donne plus (elle s'arrête aux 365 derniers jours), relevés du 27 au 29/12/2026 avec l'outil d'historique de CoinGecko (get-coin-history). Lu par recherche/pilote_v3.py : circulation = market cap ÷ prix, utilisée seulement si l'API n'a pas ce jour.",
+ "a_propos": "Prix et market cap CoinGecko (USD, 0 h UTC) de jours que l'API publique ne donne plus (elle s'arrête aux 365 derniers jours), relevés du 27 au 30/12/2026 avec l'outil d'historique de CoinGecko (get-coin-history). Lu par recherche/pilote_v3.py : circulation = market cap ÷ prix, utilisée seulement si l'API n'a pas ce jour.",
  "points": {
   "usual": {
    "source": "https://www.coingecko.com/en/coins/usual/historical_data",
@@ -844,6 +844,84 @@
     "2025-12-15": {
      "prix": 75.00365367528018,
      "market_cap": 142867919.87230244
+    }
+   }
+  },
+  "metronome": {
+   "source": "https://www.coingecko.com/en/coins/metronome/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.4888686968268163,
+     "market_cap": 4234812.921914665
+    },
+    "2025-12-22": {
+     "prix": 0.4711849050615029,
+     "market_cap": 4077454.7634268543
+    }
+   }
+  },
+  "kittenswap": {
+   "source": "https://www.coingecko.com/en/coins/kittenswap/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.0014758468427840928,
+     "market_cap": 541864.7862570265
+    },
+    "2025-12-22": {
+     "prix": 0.001220707882370735,
+     "market_cap": 435094.15372468694
+    }
+   }
+  },
+  "blackhole": {
+   "source": "https://www.coingecko.com/en/coins/blackhole/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.06813705238141991,
+     "market_cap": 14662399.414332464
+    },
+    "2025-12-22": {
+     "prix": 0.05952173174189427,
+     "market_cap": 12956743.477050005
+    }
+   }
+  },
+  "shadow-2": {
+   "source": "https://www.coingecko.com/en/coins/shadow-2/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 1.63031887923045,
+     "market_cap": 1123803.5812751644
+    },
+    "2025-12-22": {
+     "prix": 1.6811382343946235,
+     "market_cap": 1177325.2279604468
+    }
+   }
+  },
+  "vvs-finance": {
+   "source": "https://www.coingecko.com/en/coins/vvs-finance/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 1.959668551070791e-06,
+     "market_cap": 84078750.77683088
+    },
+    "2025-12-22": {
+     "prix": 1.9323757561339753e-06,
+     "market_cap": 82467306.55370954
+    }
+   }
+  },
+  "stake-dao": {
+   "source": "https://www.coingecko.com/en/coins/stake-dao/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.2662274679522297,
+     "market_cap": 17733940.53387301
+    },
+    "2025-12-22": {
+     "prix": 0.25932888079825756,
+     "market_cap": 17267350.298693787
     }
    }
   }
