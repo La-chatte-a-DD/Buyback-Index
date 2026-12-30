@@ -924,6 +924,71 @@
      "market_cap": 17267350.298693787
     }
    }
+  },
+  "quickswap": {
+   "source": "https://www.coingecko.com/en/coins/quickswap/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.01142737916761274,
+     "market_cap": 8082802.996434874
+    },
+    "2025-12-22": {
+     "prix": 0.010446798790655834,
+     "market_cap": 7371444.55405411
+    }
+   }
+  },
+  "rocket-pool": {
+   "source": "https://www.coingecko.com/en/coins/rocket-pool/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 2.0403364232438888,
+     "market_cap": 44689832.64636584
+    },
+    "2025-12-22": {
+     "prix": 1.8538861555565724,
+     "market_cap": 40714825.312550634
+    }
+   }
+  },
+  "beefy-finance": {
+   "source": "https://www.coingecko.com/en/coins/beefy-finance/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 106.69800180194488,
+     "market_cap": 8524476.077333065
+    },
+    "2025-12-22": {
+     "prix": 103.46738326844572,
+     "market_cap": 8289601.380868608
+    }
+   }
+  },
+  "livepeer": {
+   "source": "https://www.coingecko.com/en/coins/livepeer/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 3.466562147872054,
+     "market_cap": 165166706.39872772
+    },
+    "2025-12-22": {
+     "prix": 3.0860647776214107,
+     "market_cap": 147773414.5345236
+    }
+   }
+  },
+  "minswap": {
+   "source": "https://www.coingecko.com/en/coins/minswap/historical_data",
+   "jours": {
+    "2025-12-15": {
+     "prix": 0.008394028629803471,
+     "market_cap": 14762338.386034075
+    },
+    "2025-12-22": {
+     "prix": 0.008739226205472458,
+     "market_cap": 15239204.452827653
+    }
+   }
   }
  }
 }
