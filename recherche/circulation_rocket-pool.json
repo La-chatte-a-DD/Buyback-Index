@@ -1,0 +1,65 @@
+{
+ "a_propos": "Circulation de rocket-pool lue on-chain. Méthode : en-tête de recherche/circulation_lot10.py.",
+ "calcule_le": "2026-12-30T14:12:18+00:00",
+ "regle": "coingecko",
+ "date_debut": "2025-12-15",
+ "date_fin": "2026-12-15",
+ "debut": 21952350.249081403,
+ "fin": 23046846.68948792,
+ "facteur_dilution": 0.952509926622381,
+ "facteur_dilution_prudent": 0.952509926622381,
+ "lectures": [
+  {
+   "date": "2025-12-15",
+   "bloc": 24014286,
+   "recul_secondes": 0,
+   "offre_totale": "21952350249081402200902722",
+   "exclus": {}
+  },
+  {
+   "date": "2026-12-15",
+   "bloc": 26631967,
+   "recul_secondes": 0,
+   "offre_totale": "23046846689487920756648589",
+   "exclus": {}
+  }
+ ],
+ "controles_coingecko": [
+  {
+   "date": "2026-03-15",
+   "bloc": 24659164,
+   "recul_secondes": 0,
+   "lue": 22283476.397650674,
+   "coingecko": 22283476,
+   "ecart_pct": 1.7845091848656125e-06
+  },
+  {
+   "date": "2026-06-15",
+   "bloc": 25319173,
+   "recul_secondes": 0,
+   "lue": 22535094.653922163,
+   "coingecko": 22535095,
+   "ecart_pct": 1.5357283222883211e-06
+  },
+  {
+   "date": "2026-09-15",
+   "bloc": 25979137,
+   "recul_secondes": 0,
+   "lue": 22789554.10722051,
+   "coingecko": 22789554,
+   "ecart_pct": 4.70480943093321e-07
+  },
+  {
+   "date": "2026-12-15",
+   "bloc": 26631967,
+   "recul_secondes": 0,
+   "lue": 23046846.68948792,
+   "coingecko": 23046846.68948792,
+   "ecart_pct": 0.0
+  }
+ ],
+ "rpc": "https://eth.drpc.org",
+ "contrat": "0xD33526068D116cE69F19A9ee46F0bd304F21A51f",
+ "exclus": {},
+ "source": "https://www.coingecko.com/en/coins/rocket-pool"
+}

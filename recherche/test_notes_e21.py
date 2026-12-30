@@ -61,7 +61,7 @@ class TestNotesE21(unittest.TestCase):
                          ("en_verification", "65.3", "2025-12-15"))
         torn = notes["tornado-cash"]  # circulation lue on-chain le 28/12/2026 (circulation_ethereum.py)
         self.assertEqual((torn["statut"], str(n.affiche(torn["score"]))), ("en_verification", "100.0"))
-        autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons", "fables", "up")]
+        autres = [i for i, note in notes.items() if note["debut_protocole"] and i not in ("stonkfun", "pons", "fables", "up", "topaz")]
         self.assertEqual(autres, [])
 
     def test_lot5_des_fiches_manquantes(self):
@@ -117,11 +117,24 @@ class TestNotesE21(unittest.TestCase):
         for ident, motif in {"vvs-finance": "montants_reverses", "stake-dao": "revenus"}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", motif), ident)
 
+    def test_lot10_des_fiches_manquantes(self):
+        """30/12/2026 : Rocket Pool (versements pas encore faits exclus, jour oublié par DefiLlama ajouté), Topaz (depuis le lancement en mai), Beefy et Livepeer (part vraiment partagée
+        avec les stakers) notés ; Quickswap et Minswap hors notation. Toutes les fiches du classement sont faites."""
+        notes = n.generer()["notes"]
+        for ident, valeur in {"rocket-pool": "83.1", "topaz": "37.2", "beefy": "35.6", "livepeer": "12.4"}.items():
+            self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))), ("en_verification", valeur))
+        for ident, motif in {"quickswap": "montants_reverses", "minswap": "revenus"}.items():
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", motif), ident)
+        self.assertEqual((notes["rocket-pool"]["debut_programme"], round(notes["rocket-pool"]["exclu_usd"])), ("2026-06-21", 17414))
+        topaz = notes["topaz"]
+        self.assertEqual((topaz["debut_protocole"], topaz["circulation"]["date_debut"]), ({"date": "2026-05-17", "premier_jour": "2026-05-18"}, "2026-05-18"))
+        self.assertEqual(len(notes), 90)
+
     def test_jours_sans_donnee(self):
-        """Seuls trois projets ont des jours isolés sans donnée DefiLlama ; ils sont affichés, avec le montant ajouté."""
+        """Seuls quatre projets ont des jours isolés sans donnée DefiLlama ; ils sont affichés, avec le montant ajouté."""
         notes = n.generer()["notes"]
         self.assertEqual({i: x["jours_sans_donnee"]["dates"] for i, x in notes.items() if x["jours_sans_donnee"]},
-                         {"orca": ["2026-03-20", "2026-03-21"], "apex": ["2026-08-21", "2026-08-22"],
+                         {"orca": ["2026-03-20", "2026-03-21"], "apex": ["2026-08-21", "2026-08-22"], "beefy": ["2026-08-31"],
                           "aquarius": ["2026-11-29"]})
         orca = notes["orca"]
         self.assertEqual(orca["jours_sans_donnee"]["revenus_ajoutes"], 86954)

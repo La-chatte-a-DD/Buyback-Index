@@ -84,6 +84,12 @@
     "blackhole": {"defillama": "blackhole", "reconstitution": "circulation_blackhole.json"},
     "shadow-exchange": {"defillama": "shadow-exchange", "reconstitution": "circulation_shadow-exchange.json"},
     "vvs-finance": {"defillama": "vvs-finance", "note": "À revoir si DefiLlama lit les rachats on-chain, ou quand nos lectures (lectures_lot9.py) couvriront toute la période : le nœud public de Cronos ne garde qu'environ quatre mois."},
-    "stake-dao": {"defillama": "stake-dao", "note": "À revoir si DefiLlama ajoute les commissions de Votemarket, ou si les rapports de janvier à mai 2026 donnent les commissions en texte (elles sont dans des images)."}
+    "stake-dao": {"defillama": "stake-dao", "note": "À revoir si DefiLlama ajoute les commissions de Votemarket, ou si les rapports de janvier à mai 2026 donnent les commissions en texte (elles sont dans des images)."},
+    "quickswap": {"defillama": "quickswap", "note": "À revoir si DefiLlama lit les burns on-chain, ou quand nos lectures (lectures_lot10.py) couvriront toute la période : le nœud public de Polygon ne garde qu'environ cinq semaines."},
+    "rocket-pool": {"defillama": "rocket-pool", "reconstitution": "circulation_rocket-pool.json"},
+    "topaz": {"defillama": "topaz", "reconstitution": "circulation_topaz.json", "lancement": {"date": "2026-05-17", "source": "https://bscscan.com/tx/0x6111403c5a4c3944236ce79e9a75dea159f54a7a851a1465e977f63c970a4b0e"}, "debut_protocole": {"date": "2026-05-17", "source": "https://bscscan.com/tx/0x6111403c5a4c3944236ce79e9a75dea159f54a7a851a1465e977f63c970a4b0e"}, "note": "Lancement lu on-chain : premier blocage de TOPAZ le 17/05/2026 à 3 h 26 UTC. Circulation depuis le lendemain (50,0 M, lue on-chain). Depuis le premier chiffre utilisable de CoinGecko (19/06/2026 ; -1 le 15/06, 0 du 16 au 18/06), la note serait de 52,8."},
+    "beefy": {"defillama": "beefy", "reconstitution": "circulation_beefy.json"},
+    "livepeer": {"defillama": "livepeer"},
+    "minswap": {"defillama": "minswap", "note": "À recalculer dès que la fenêtre commencera après le 01/01/2026, premier jour de DefiLlama pour Minswap DEX. Le total du parent (minswap) cache ce trou : l'agrégateur, lui, a des données."}
   }
 }

@@ -358,7 +358,7 @@ def verifier_calcul(ident, p, retenu_saisi, reglage, date_fin):
 
 def revenus_utilises(p, duree):
     """Revenus qui servent au taux : ceux de DefiLlama, plus le montant prudent des jours sans donnée acceptés,
-    moins les montants payés par des tiers (revenus_exclus)."""
+    moins les montants payés par des tiers (revenus_exclus), plus ceux que DefiLlama a oubliés (revenus_oublies)."""
     periode = p["defillama"][p["slug"]]["Revenue"][duree]
     ajout = periode["trous"]["plafond"] if p.get("jours_acceptes") and periode["jours_manquants"] else 0
     return pilote.revenu_retenu(periode["somme"] + ajout if chiffre(periode["somme"]) else None, p["retenu"], duree)

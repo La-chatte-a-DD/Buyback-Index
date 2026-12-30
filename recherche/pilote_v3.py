@@ -93,6 +93,7 @@ ECART_LIBELLES = 1e-3  # écart relatif permis entre la somme des libellés et l
 # Règle manuelle : montants comptés dans les revenus de DefiLlama mais payés par des tiers aux détenteurs d'un autre
 # token (ex. Curve : primes Votium, versées aux CVX bloqués) : retirés des revenus aussi, pas seulement du reversé.
 REVENUS_EXCLUS = {*(f"{n}j" for n in DUREES), "raison", "source"}
+REVENU_OUBLIE = {"date", "montant", "raison", "source"}
 # Donnée incomplète chez DefiLlama, montrée par une source (ex. rachats non comptés avant une date) :
 # notes_e21.py met alors le projet « Hors notation » avec ce motif, même si aucun jour ne manque.
 DONNEES_INCOMPLETES = {"donnee", "raison", "source"}
@@ -190,6 +191,14 @@ def revenus_exclus_valides(v):
     return (isinstance(v, dict) and set(v) == REVENUS_EXCLUS and lien_https(v["source"])
             and isinstance(v["raison"], str) and v["raison"].strip() != ""
             and all(fini(v[f"{n}j"]) and v[f"{n}j"] >= 0 for n in DUREES))
+
+
+def revenus_oublies_valides(v):
+    """revenus_oublies = [{date, montant (dollars à ajouter, positif), raison, source (lien https)}], une date une seule fois."""
+    return (isinstance(v, list) and len(v) > 0
+            and all(isinstance(e, dict) and set(e) == REVENU_OUBLIE and date_valide(e["date"]) and fini(e["montant"])
+                    and e["montant"] > 0 and isinstance(e["raison"], str) and e["raison"].strip() and lien_https(e["source"]) for e in v)
+            and len({e["date"] for e in v}) == len(v))
 
 
 def constate_valide(v):
@@ -459,9 +468,10 @@ def evenements(brutes):
 
 def revenu_retenu(revenu, retenu, cle):
     """Revenus d'une période (cle = "365j"…), sans les montants payés par des tiers aux détenteurs d'un autre
-    token (revenus_exclus, règle manuelle). None si les revenus manquent."""
+    token (revenus_exclus, règle manuelle), et avec ceux que DefiLlama a oubliés d'après notre lecture on-chain
+    (revenus_oublies). None si les revenus manquent."""
     exclus = ((retenu.get("regle") or {}).get("revenus_exclus") or {}).get(cle, 0)
-    return None if revenu is None else revenu - exclus
+    return None if revenu is None else revenu - exclus + (retenu.get("revenus_oublies") or {}).get(cle, 0)
 
 
 def calculs(mesures, retenu, facteur):
@@ -606,7 +616,8 @@ def verifier_retenus(retenus, liste):
     période, debut_programme {date, source} (aucune exclusion comptée dans le Holders Revenue avant
     cette date), et si des rachats comptés par DefiLlama sont gardés (ni brûlés ni distribués),
     periodes_gardees [{du, au (ou null), raison, source, libelle (facultatif), constate (facultatif)}] ; si une part d'un libellé de DefiLlama revient
-    aux détenteurs d'un autre token, parts_exclues [{libelle, part, sur, raison, source}] ; ou regle = manuel avec date_fin et
+    aux détenteurs d'un autre token, parts_exclues [{libelle, part, sur, raison, source}] ; si notre lecture on-chain montre un
+    jour où DefiLlama a oublié des revenus, revenus_oublies [{date, montant à ajouter, raison, source}] ; ou regle = manuel avec date_fin et
     retenu_365j, retenu_90j, retenu_30j, exclu_365j (positifs ou null), et si des tiers paient aussi les
     détenteurs d'un autre token, revenus_exclus {365j, 90j, 30j, raison, source}. Pour les deux règles, si une source
     montre que DefiLlama ne compte qu'une partie des revenus ou des montants reversés :
@@ -630,7 +641,10 @@ def verifier_retenus(retenus, liste):
             if not (date_valide(r.get("date_fin")) and all(c in r and montant_ou_null(r[c]) for c in MONTANTS_MANUELS)):
                 raise ValueError(f"{ou} : date_fin et {', '.join(MONTANTS_MANUELS)} attendus (nombre positif ou null)")
         else:
-            permis = {"regle", "exclusions", "debut_programme", "periodes_gardees", "parts_exclues", "donnees_incompletes", "statut", "sources"}
+            permis = {"regle", "exclusions", "debut_programme", "periodes_gardees", "parts_exclues", "revenus_oublies", "donnees_incompletes", "statut", "sources"}
+            if "revenus_oublies" in r and not revenus_oublies_valides(r["revenus_oublies"]):
+                raise ValueError(f"{ou} : revenus_oublies = liste non vide de {{date, montant (positif), raison, source (lien "
+                                 "https)}}, une date une seule fois, attendue")
             exclusions = r.get("exclusions")
             if not isinstance(exclusions, list) or not all(
                     isinstance(e, dict) and set(e) == EXCLUSION and date_valide(e["date"])
@@ -714,7 +728,8 @@ def retenu_calcule(regle, hr, fin):
       récompenses des stakers versées) ;
       Part versée aux détenteurs d'un autre token (parts_exclues) : une fraction du montant de chaque
       libellé DefiLlama indiqué est aussi retirée, sur chaque période (libelles, téléchargés seulement
-      pour ces fiches) ;
+      pour ces fiches). Revenus oubliés par DefiLlama (revenus_oublies) : ajoutés aux revenus de chaque période qui
+      contient leur date, jamais au montant retenu ;
     - manuel : montants écrits à la main, valables seulement pour la fenêtre qui finit à date_fin.
     Sans règle, le montant reste vide (« à compléter »). Si le calcul est impossible, le montant reste
     vide et la raison est notée : « manque » pour une donnée manquante (Holders Revenue incomplet),
@@ -731,9 +746,9 @@ def retenu_calcule(regle, hr, fin):
                                          f"à refaire pour celle du {fin.isoformat()}")
         return dict(resultat, **{c: None if regle[c] is None else float(regle[c]) for c in MONTANTS_MANUELS})
 
-    def dans(n):
+    def dans(n, liste="exclusions"):
         debut = fin - (n - 1) * JOUR  # mêmes jours que fenetre() : de fin − (n − 1) jours à fin
-        return [e for e in regle["exclusions"] if debut <= date.fromisoformat(e["date"]) <= fin]
+        return [e for e in regle[liste] if debut <= date.fromisoformat(e["date"]) <= fin]
 
     def total(exclusions):
         """Somme des montants, ou None si l'un n'est pas chiffré."""
@@ -741,6 +756,8 @@ def retenu_calcule(regle, hr, fin):
 
     programme = regle.get("debut_programme")
     lance = date.fromisoformat(programme["date"]) if programme else None
+    if regle.get("revenus_oublies"):
+        resultat["revenus_oublies"] = {f"{n}j": float(sum(e["montant"] for e in dans(n, "revenus_oublies"))) for n in DUREES}
     annee = dans(365)
     resultat["exclusions_365j"] = annee
     if lance and fin - 364 * JOUR < lance <= fin:
@@ -956,13 +973,14 @@ def debut_attendu(c, date_fin, lance=None):
     """Premier jour d'une circulation reconstituée : celui que CoinGecko a utilisé, ou, si CoinGecko n'a
     aucune circulation au début (ex. PulseX), le premier jour théorique de la fenêtre (fin − 365 jours).
     Token lancé pendant la fenêtre (lance, date sourcée) : son premier jour chez CoinGecko, comme pour une
-    série CoinGecko (depuis_lancement), au plus 3 jours après le lancement ; ValueError sinon."""
+    série CoinGecko (depuis_lancement), au plus 3 jours après le lancement. Si CoinGecko commence plus tard
+    (ex. Topaz, un mois après), le lendemain du lancement à 0 h UTC : la dilution se mesure depuis le premier
+    jour du token, et notre lecture on-chain le permet. ValueError si CoinGecko n'a rien, ou commence avant."""
     if lance and lance > date.fromisoformat(date_fin) - 365 * JOUR:
         premier = date.fromisoformat(c["premier_jour"]) if c.get("premier_jour") else None
-        if premier is None or not lance <= premier <= lance + TOLERANCE_DEBUT * JOUR:
-            raise ValueError(f"premier jour CoinGecko ({premier or 'aucun'}) pas entre le lancement ({lance}) et "
-                             f"{TOLERANCE_DEBUT} jours après")
-        return str(premier)
+        if premier is None or premier < lance:
+            raise ValueError(f"premier jour CoinGecko ({premier or 'aucun'}) absent ou avant le lancement ({lance})")
+        return str(premier if premier <= lance + TOLERANCE_DEBUT * JOUR else lance + JOUR)
     if c.get("date_debut_utilisee") not in (None, "introuvable"):
         return c["date_debut_utilisee"]
     return str(date.fromisoformat(date_fin) - 365 * JOUR)
@@ -1179,6 +1197,8 @@ def lignes_retenu(retenu):
                                f"90 j, {afficher(e['30j'])} $ sur 30 j : {e['raison']} · source : {e['source']}"])
     else:
         lignes = ["", "Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient"]
+        for e in regle.get("revenus_oublies", []):
+            lignes.extend(["", f"Ajouté aux revenus — {afficher(e['montant'])} $ le {e['date']} : {e['raison']} · source : {e['source']}"])
         if "debut_programme" in regle:
             effet = ("jours sans donnée avant cette date comptés pour 0" if retenu.get("debut_programme")
                      else "avant la période, sans effet")

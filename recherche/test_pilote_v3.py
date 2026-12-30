@@ -306,6 +306,28 @@ class TestPiloteGeneralise(unittest.TestCase):
         for faux in ({"365j": -1}, {"365j": None}, {"raison": " "}, {"source": "http://exemple.org"}, {"autre": 1}):
             self.assertFalse(p.revenus_exclus_valides({**regle["revenus_exclus"], **faux}), faux)
 
+    def test_revenus_oublies(self):
+        # Rocket Pool : un jour oublié par DefiLlama, lu on-chain, ajouté aux revenus seulement.
+        fin = date(2026, 12, 15)
+        regle = {"regle": "holders_revenue", "exclusions": [], "revenus_oublies": [
+            {"date": "2026-11-29", "montant": 20, "raison": "lu on-chain", "source": "https://exemple.org"},
+            {"date": "2026-03-01", "montant": 5, "raison": "lu on-chain", "source": "https://exemple.org"},
+            {"date": "2025-12-15", "montant": 99, "raison": "avant la période", "source": "https://exemple.org"}]}
+        m = mesures(80, 50, 200)
+        r = p.retenu_calcule(regle, m["HoldersRevenue"], fin)
+        self.assertEqual(r["revenus_oublies"], {"365j": 25, "90j": 20, "30j": 20})
+        self.assertEqual(r["retenu_365j"], 50)
+        c = p.calculs(m, r, 1)
+        self.assertAlmostEqual(c["taux_retenu_365j"], 50 / 105)
+        self.assertAlmostEqual(c["taux_HR_365j"], 50 / 80)  # chiffres de DefiLlama inchangés
+        self.assertIn("Ajouté aux revenus — 20", "\n".join(p.lignes_retenu(r)))
+        bon = regle["revenus_oublies"]
+        self.assertTrue(p.revenus_oublies_valides(bon))
+        for faux in ([], [bon[0], bon[0]], [{**bon[0], "montant": 0}], [{**bon[0], "source": "http://exemple.org"}], [{**bon[0], "raison": " "}], [{**bon[0], "autre": 1}]):
+            self.assertFalse(p.revenus_oublies_valides(faux), faux)
+        with self.assertRaisesRegex(ValueError, "revenus_oublies"):
+            p.verifier_retenus({"projets": {"x": {**regle, "revenus_oublies": []}}}, [("x", {}, {})])
+
     def test_reglages_du_depot_complets(self):
         liste = p.projets_a_calculer(p.lire(p.RACINE / "fiches.json"), p.lire(p.ICI / "pilote_v3_projets.json"))
         self.assertEqual(len(liste), len(p.lire(p.RACINE / "fiches.json")["fiches"]))
@@ -737,7 +759,8 @@ class TestStatutsEtRegles(unittest.TestCase):
         self.assertNotIn("lancement", r)
 
     def test_lancement_avec_circulation_reconstituee(self):
-        """Le fichier commence le premier jour de CoinGecko, entre le lancement et 3 jours après."""
+        """Le fichier commence le premier jour de CoinGecko s'il tombe au plus 3 jours après le lancement, sinon (Topaz) le lendemain
+        du lancement."""
         fin, c = "2026-12-15", dict(COINGECKO, date_debut_utilisee="introuvable", premier_jour="2026-07-13")
         fichier = {"date_debut": "2026-07-13", "date_fin": fin, "debut": 80.0, "fin": 100.0, "regle": "coingecko",
                    "facteur_dilution": 0.8, "facteur_dilution_prudent": 0.8}
@@ -750,8 +773,11 @@ class TestStatutsEtRegles(unittest.TestCase):
         r = retenue("2026-07-10")
         self.assertEqual((r["lancement"], r["date_debut"], r["facteur_dilution"]), ("2026-07-10", "2026-07-13", 0.8))
         self.assertNotIn("erreur", r)
-        for lancement in ("2026-07-09", "2026-07-14"):  # plus de 3 jours avant, ou après le premier jour
-            self.assertIn("premier jour CoinGecko", retenue(lancement)["erreur"], lancement)
+        self.assertIn("premier jour CoinGecko", retenue("2026-07-14")["erreur"])  # CoinGecko commence avant le lancement
+        # CoinGecko commence plus de 3 jours après le lancement : lecture on-chain du lendemain du lancement, pas une autre date
+        r = retenue("2026-07-09", date_debut="2026-07-10")
+        self.assertEqual((r["lancement"], r["date_debut"]), ("2026-07-09", "2026-07-10"))
+        self.assertIn("pas sur la fenêtre", retenue("2026-07-09")["erreur"])
         self.assertIn("aucun", retenue("2026-07-10", dict(c, premier_jour=None))["erreur"])
         self.assertIn("pas sur la fenêtre", retenue("2026-07-10", date_debut="2026-07-11")["erreur"])
         # token de plus d'un an : date sans effet, début = premier jour théorique de la fenêtre

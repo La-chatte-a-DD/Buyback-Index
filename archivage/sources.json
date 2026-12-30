@@ -593,5 +593,47 @@
     "chaine": "ethereum",
     "contrat": "0x73968b9a57c6e53d41345fd57a6e6ae27d6cdb2f",
     "lecteur": "evm"
+  },
+  {
+    "id": "quickswap",
+    "gecko_id": "quickswap",
+    "chaine": "polygon-pos",
+    "contrat": "0xb5c064f955d8e7f38fe0460c556a72987494ee17",
+    "lecteur": "evm"
+  },
+  {
+    "id": "rocket-pool",
+    "gecko_id": "rocket-pool",
+    "chaine": "ethereum",
+    "contrat": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f",
+    "lecteur": "evm"
+  },
+  {
+    "id": "topaz",
+    "gecko_id": "topaz",
+    "chaine": "binance-smart-chain",
+    "contrat": "0xdf002282c1474c9592780618adda7eaa99998abd",
+    "lecteur": "evm"
+  },
+  {
+    "id": "beefy",
+    "gecko_id": "beefy-finance",
+    "chaine": "ethereum",
+    "contrat": "0xb1f1ee126e9c96231cc3d3fad7c08b4cf873b1f1",
+    "lecteur": "evm"
+  },
+  {
+    "id": "livepeer",
+    "gecko_id": "livepeer",
+    "chaine": "arbitrum-one",
+    "contrat": "0x289ba1701c2f088cf0faf8b3705246331cb8a839",
+    "lecteur": "evm"
+  },
+  {
+    "id": "minswap",
+    "gecko_id": "minswap",
+    "chaine": "cardano",
+    "contrat": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+    "lecteur": "aucun"
   }
 ]

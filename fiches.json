@@ -11667,6 +11667,683 @@
    ],
    "verifie_le": "2026-12-30",
    "statut": "beta"
+  },
+  {
+   "id": "quickswap",
+   "gecko_id": "quickswap",
+   "nom": "Quickswap",
+   "symbole": "QUICK",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part des frais d'échange gardée par le projet, surtout sur Polygon : un sixième dans ses pools classiques, environ 13 % dans ses pools concentrées",
+    "en": "Share of swap fees kept by the project, mainly on Polygon: one sixth in its classic pools, about 13% in its concentrated pools"
+   },
+   "resume": {
+    "fr": "Les revenus sont partagés entre la fondation et la DAO. Avec sa part, la DAO rachète des QUICK : la plupart sont brûlés, le reste va à la trésorerie et à un autre portefeuille. Un vote d'août 2026 a ramené la part de la DAO de 70 à 20 %.",
+    "en": "Revenue is split between the foundation and the DAO. With its share, the DAO buys back QUICK: most of it is burned, the rest goes to the treasury and to another wallet. A vote in August 2026 cut the DAO's share from 70 to 20%."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 30/12/2026, sur 1 Md de QUICK : 155 M à l'adresse de burn et 245 M dans la trésorerie de la DAO (coffre à 3 signatures sur 5).",
+    "en": "Read on-chain on 30 Dec 2026, out of 1B QUICK: 155M at the burn address and 245M in the DAO treasury (vault requiring 3 of 5 signatures)."
+   },
+   "alertes": [
+    {
+     "fr": "DefiLlama ne mesure pas les rachats : il compte une part fixe des revenus (70 % depuis juillet 2026). Du 21/11 au 29/12/2026, les QUICK brûlés valent 10 974 $ d'après la blockchain, contre 36 802 $ chez DefiLlama : le P/E affiché est donc trop bas",
+     "en": "DefiLlama does not measure the buybacks: it counts a fixed share of revenue (70% since July 2026). From 21 Nov to 29 Dec 2026, the QUICK burned is worth $10,974 according to the blockchain, versus $36,802 at DefiLlama: the P/E shown is therefore too low"
+    },
+    {
+     "fr": "Depuis août 2026, 80 % des revenus vont à la fondation. La mesure, prévue pour trois mois, a été prolongée de trois mois en novembre, avec 60 % des voix",
+     "en": "Since August 2026, 80% of revenue goes to the foundation. The measure, planned for three months, was extended by three months in November, with 60% of the votes"
+    },
+    {
+     "fr": "Tous les QUICK brûlés ne viennent pas de rachats : 20 M sortaient de la trésorerie (vote de juillet 2026), et 15,8 M, brûlés le 08/12/2026, étaient d'anciens QUICK jamais convertis",
+     "en": "Not all burned QUICK comes from buybacks: 20M came from the treasury (July 2026 vote), and 15.8M, burned on 8 Dec 2026, was old QUICK that was never converted"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Juin 2025 : la DAO vote l'usage de sa part, à partir de novembre 2025 : 50 % pour les fournisseurs de liquidité, 40 % brûlés, 10 % en liquidité gardée par la trésorerie",
+     "en": "June 2025: the DAO votes on the use of its share, from November 2025: 50% for liquidity providers, 40% burned, 10% as liquidity held by the treasury"
+    },
+    {
+     "fr": "Août puis novembre 2026 : part de la DAO à 20 %, pour trois mois à chaque fois",
+     "en": "August then November 2026: DAO share at 20%, for three months each time"
+    },
+    {
+     "fr": "Du 21/11 au 29/12/2026 : 4,2 M QUICK brûlés par les portefeuilles qui reçoivent les frais (lu on-chain). Leur valeur égale 21 % des revenus de ces jours",
+     "en": "From 21 Nov to 29 Dec 2026: 4.2M QUICK burned by the wallets that receive the fees (read on-chain). Its value equals 21% of revenue on those days"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat QUICK (Polygon)",
+      "en": "QUICK contract (Polygon)"
+     },
+     "valeur": "0xB5C064F955D8e7F38fE0460C556a72987494eE17"
+    },
+    {
+     "label": {
+      "fr": "Adresse de burn (Polygon)",
+      "en": "Burn address (Polygon)"
+     },
+     "valeur": "0x000000000000000000000000000000000000dEaD"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille qui reçoit les frais des pools classiques (Polygon)",
+      "en": "Wallet that receives the fees of classic pools (Polygon)"
+     },
+     "valeur": "0x98081c719f3f77e997833b709448180d1c393348"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de la DAO (Polygon)",
+      "en": "DAO treasury (Polygon)"
+     },
+     "valeur": "0x861d45bf90fcd16646459487af406ffd9f2af15c"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "QuickSwap : usage de la part de la DAO (juin 2025)",
+      "en": "QuickSwap: use of the DAO share (June 2025)"
+     },
+     "url": "https://blog.quickswap.exchange/posts/governance-proposal-quick-tokenomics-update-the-ultimate-refresh",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "QuickSwap : vote de novembre 2026, 80 % pour la fondation",
+      "en": "QuickSwap: November 2026 vote, 80% for the foundation"
+     },
+     "url": "https://snapshot.org/#/s:quickvote.eth/proposal/0x5f63f0a2d3c12a0eae3ce70577a32c4001dd035464f03ce18c8656e40edc76d1",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : QUICK brûlés du 21/11 au 29/12/2026",
+      "en": "Our on-chain reading: QUICK burned from 21 Nov to 29 Dec 2026"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/quickswap",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Quickswap V2",
+      "en": "DefiLlama code: Quickswap V2"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/quickswap-v2.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "rocket-pool",
+   "gecko_id": "rocket-pool",
+   "nom": "Rocket Pool",
+   "symbole": "RPL",
+   "secteur": "Staking liquide",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part des récompenses de staking Ethereum réservée aux détenteurs : 9 % de ce que rapporte l'ETH des détenteurs de rETH, dans les validateurs du nouveau modèle (« megapools »)",
+    "en": "Share of Ethereum staking rewards reserved for holders: 9% of what the ETH of rETH holders earns, in validators of the new model (“megapools”)"
+   },
+   "resume": {
+    "fr": "Depuis la mise à jour Saturn 1, cette part est versée en ETH, toutes les quatre semaines, aux opérateurs de validateurs qui stakent des RPL dans leur megapool. Les autres RPL ne reçoivent pas cette part.",
+    "en": "Since the Saturn 1 upgrade, this share has been paid in ETH, every four weeks, to validator operators who stake RPL in their megapool. Other RPL does not receive this share."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 23,05 M RPL existent, dont 3,67 M stakés dans des megapools et 4,60 M stakés selon l'ancien modèle, sans part des récompenses en ETH.",
+    "en": "Read on-chain at 15 Dec 2026: 23.05M RPL exist, of which 3.67M are staked in megapools and 4.60M under the old model, with no share of the ETH rewards."
+   },
+   "alertes": [
+    {
+     "fr": "Les revenus comptés ici sont seulement la part réservée aux détenteurs, sans les commissions des opérateurs : le taux est donc élevé par construction. L'écart avec 100 % vient d'un montant pas encore versé à la fin de la période",
+     "en": "The revenue counted here is only the share reserved for holders, without the operators' commissions: the rate is therefore high by construction. The gap with 100% comes from an amount not yet paid at the end of the period"
+    },
+    {
+     "fr": "L'offre de RPL augmente de 5 % par an (lu on-chain) : les tokens créés vont surtout aux opérateurs qui stakent des RPL et à la DAO",
+     "en": "RPL supply grows by 5% per year (read on-chain): the tokens created mainly go to operators who stake RPL and to the DAO"
+    },
+    {
+     "fr": "Le montant dépend du nombre de megapools et varie beaucoup : 22,2 ETH versés le 24/09/2026, 8,4 ETH le 22/10",
+     "en": "The amount depends on the number of megapools and varies a lot: 22.2 ETH paid on 24 Sep 2026, 8.4 ETH on 22 Oct"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "18/02/2026 : lancement de Saturn 1",
+     "en": "18 Feb 2026: Saturn 1 launch"
+    },
+    {
+     "fr": "21/06/2026 : premier montant réservé aux détenteurs",
+     "en": "21 Jun 2026: first amount set aside for holders"
+    },
+    {
+     "fr": "Du 02/07 au 19/11/2026 : six versements, 52,8 ETH au total. Le suivant, de 11,15 ETH, date du 17/12/2026",
+     "en": "From 2 Jul to 19 Nov 2026: six payments, 52.8 ETH in total. The next one, of 11.15 ETH, was on 17 Dec 2026"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat RPL (Ethereum)",
+      "en": "RPL contract (Ethereum)"
+     },
+     "valeur": "0xD33526068D116cE69F19A9ee46F0bd304F21A51f"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui distribue les récompenses (Ethereum)",
+      "en": "Contract that distributes the rewards (Ethereum)"
+     },
+     "valeur": "0xCBa5951FC706fc783b7C142DAe8576EBe29C41FD"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Rocket Pool : partage des revenus (RPIP-46)",
+      "en": "Rocket Pool: revenue split (RPIP-46)"
+     },
+     "url": "https://rpips.rocketpool.net/RPIPs/RPIP-46",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Rocket Pool : Saturn 1",
+      "en": "Rocket Pool: Saturn 1"
+     },
+     "url": "https://saturn.rocketpool.net",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : versements",
+      "en": "Our on-chain reading: payments"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : circulation",
+      "en": "Our on-chain reading: circulating supply"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_rocket-pool.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/rocket-pool",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Rocket Pool",
+      "en": "DefiLlama code: Rocket Pool"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/rocketpool.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "topaz",
+   "gecko_id": "topaz",
+   "nom": "Topaz",
+   "symbole": "TOPAZ",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange de ses pools, surtout sur BNB Chain, et incitations déposées pour attirer les votes",
+    "en": "Swap fees of its pools, mainly on BNB Chain, and incentives deposited to attract votes"
+   },
+   "resume": {
+    "fr": "Chaque semaine, les frais des pools ouvertes au vote sont versés aux détenteurs qui bloquent leurs TOPAZ (veTOPAZ) et votent. Les fournisseurs de liquidité y sont payés en TOPAZ créés pour eux.",
+    "en": "Every week, the fees of pools open to voting are paid to holders who lock their TOPAZ (veTOPAZ) and vote. Liquidity providers there are paid in newly created TOPAZ."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 1 067 M TOPAZ existent, dont au moins 943 M bloqués (88 %). Le projet détenait au moins 13 % des votes, contre au moins 22 % au lancement.",
+    "en": "Read on-chain at 15 Dec 2026: 1,067M TOPAZ exist, of which at least 943M are locked (88%). The project held at least 13% of the votes, versus at least 22% at launch."
+   },
+   "alertes": [
+    {
+     "fr": "L'offre totale a plus que doublé en sept mois : 500 M TOPAZ au lancement, 1 067 M le 15/12/2026 (lu on-chain)",
+     "en": "Total supply more than doubled in seven months: 500M TOPAZ at launch, 1,067M on 15 Dec 2026 (read on-chain)"
+    },
+    {
+     "fr": "L'offre en circulation est passée de 50 M au lancement (18/05/2026, lu on-chain) à 134 M le 15/12/2026 : la dilution est mesurée depuis ce premier jour. CoinGecko ne publie un chiffre utilisable que depuis le 19/06 ; en partant de là, la note serait de 52,8",
+     "en": "Circulating supply went from 50M at launch (18 May 2026, read on-chain) to 134M on 15 Dec 2026: dilution is measured from that first day. CoinGecko only publishes a usable figure since 19 Jun; starting from there, the score would be 52.8"
+    },
+    {
+     "fr": "Le projet vote avec ses propres veTOPAZ : une partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite ; sans elle, la note serait au plus d'environ 31 (estimation d'après ses votes)",
+     "en": "The project votes with its own veTOPAZ: part of the fees counted here can therefore go to it. As for other projects, this share is not deducted; without it, the score would be about 31 at most (estimate based on its votes)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Frais versés aux votants depuis le lancement, en mai 2026",
+     "en": "Fees paid to voters since launch, in May 2026"
+    },
+    {
+     "fr": "Du 18/05 au 15/12/2026 : 0,43 M$ d'après DefiLlama, dont 0,07 M$ d'incitations, presque toutes en TOPAZ",
+     "en": "From 18 May to 15 Dec 2026: $0.43M according to DefiLlama, including $0.07M of incentives, almost all in TOPAZ"
+    },
+    {
+     "fr": "Frais mensuels : 0,09 M$ en septembre 2026, 0,04 M$ en novembre",
+     "en": "Monthly fees: $0.09M in September 2026, $0.04M in November"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat TOPAZ (BNB Chain)",
+      "en": "TOPAZ contract (BNB Chain)"
+     },
+     "valeur": "0xdf002282C1474C9592780618Adda7EaA99998Abd"
+    },
+    {
+     "label": {
+      "fr": "Contrat de blocage, veTOPAZ (BNB Chain)",
+      "en": "Locking contract, veTOPAZ (BNB Chain)"
+     },
+     "valeur": "0xe951ac65efe86682311ab0d8995e7a58750c5eb3"
+    },
+    {
+     "label": {
+      "fr": "Contrat de vote qui répartit les frais (BNB Chain)",
+      "en": "Voting contract that splits the fees (BNB Chain)"
+     },
+     "valeur": "0x2F80F810a114223AC69E34E84E735CaD515dAD67"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille du projet (BNB Chain)",
+      "en": "Project wallet (BNB Chain)"
+     },
+     "valeur": "0xf407739e81574a3c9a3195bcb85ee694c94e540c"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Topaz : le token TOPAZ",
+      "en": "Topaz: the TOPAZ token"
+     },
+     "url": "https://www.topazdex.com/topaz",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Circle : présentation de Topaz par le projet",
+      "en": "Circle: Topaz presented by the project"
+     },
+     "url": "https://partners.circle.com/partner/topaz-dex",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : frais versés, offre et votes du projet",
+      "en": "Our on-chain reading: fees paid, supply and project votes"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : circulation",
+      "en": "Our on-chain reading: circulating supply"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_topaz.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/topaz",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Topaz CL",
+      "en": "DefiLlama code: Topaz CL"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/topaz-cl/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "beefy",
+   "gecko_id": "beefy-finance",
+   "nom": "Beefy",
+   "symbole": "BIFI",
+   "secteur": "Marchés de rendement",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Commission sur les gains de ses coffres de rendement, sur une vingtaine de blockchains",
+    "en": "Fee on the gains of its yield vaults, on about twenty blockchains"
+   },
+   "resume": {
+    "fr": "Les commissions arrivent sur Ethereum. Chaque semaine, un contrat en verse 36 % en ETH aux détenteurs qui stakent leurs BIFI et 64 % à la trésorerie.",
+    "en": "Fees arrive on Ethereum. Every week, a contract pays 36% of them in ETH to holders who stake their BIFI and 64% to the treasury."
+   },
+   "detention": {
+    "fr": "Offre fixe de 80 000 BIFI. Lu on-chain au 15/12/2026 : 68 712 sont stakés (86 %) et 1 512 sont dans la trésorerie.",
+    "en": "Fixed supply of 80,000 BIFI. Read on-chain at 15 Dec 2026: 68,712 are staked (86%) and 1,512 are in the treasury."
+   },
+   "alertes": [
+    {
+     "fr": "Le partage 36 / 64 est un réglage du contrat, que son propriétaire peut modifier. Il était le même au début et à la fin de la période (lu on-chain)",
+     "en": "The 36 / 64 split is a setting of the contract, which its owner can change. It was the same at the start and at the end of the period (read on-chain)"
+    },
+    {
+     "fr": "DefiLlama estime les versements (0,38 M$ sur un an) ; nous lisons on-chain 199 ETH, soit 0,43 M$. Le taux de 36 % ne change pas, mais le P/E affiché est sans doute un peu trop élevé",
+     "en": "DefiLlama estimates the payments ($0.38M over one year); we read 199 ETH on-chain, i.e. $0.43M. The 36% rate does not change, but the P/E shown is probably slightly too high"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Versements hebdomadaires aux stakers, en ETH, dans deux formules : ETH à réclamer (rBIFI), ou BIFI rachetés et ajoutés automatiquement (mooBIFI)",
+     "en": "Weekly payments to stakers, in ETH, in two forms: ETH to claim (rBIFI), or BIFI bought back and added automatically (mooBIFI)"
+    },
+    {
+     "fr": "Du 19/12/2025 au 11/12/2026 : 52 versements, 199 ETH (lu on-chain)",
+     "en": "From 19 Dec 2025 to 11 Dec 2026: 52 payments, 199 ETH (read on-chain)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat BIFI (Ethereum)",
+      "en": "BIFI contract (Ethereum)"
+     },
+     "valeur": "0xB1F1ee126e9c96231Cc3d3fAD7C08b4cf873b1f1"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui partage les commissions (Ethereum)",
+      "en": "Contract that splits the fees (Ethereum)"
+     },
+     "valeur": "0x65f2145693bE3E75B8cfB2E318A3a74D057e6c7B"
+    },
+    {
+     "label": {
+      "fr": "Pool des stakers, rBIFI (Ethereum)",
+      "en": "Staker pool, rBIFI (Ethereum)"
+     },
+     "valeur": "0xb1f131437e314614313aab3a3016fa05c1b0e087"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie (Ethereum)",
+      "en": "Treasury (Ethereum)"
+     },
+     "valeur": "0xc9C61194682a3A5f56BF9Cd5B59EE63028aB6041"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Beefy : le token BIFI et son staking",
+      "en": "Beefy: the BIFI token and its staking"
+     },
+     "url": "https://docs.beefy.finance/ecosystem/bifi-token",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : les 52 versements",
+      "en": "Our on-chain reading: the 52 payments"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/beefy",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Beefy",
+      "en": "DefiLlama code: Beefy"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/beefy/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "livepeer",
+   "gecko_id": "livepeer",
+   "nom": "Livepeer",
+   "symbole": "LPT",
+   "secteur": "Infrastructure",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Paiements en ETH des clients pour du calcul vidéo et IA",
+    "en": "Payments in ETH from clients for video and AI computing"
+   },
+   "resume": {
+    "fr": "Les clients paient en ETH les opérateurs (« orchestrators ») qui font le calcul. Chaque opérateur choisit la part qu'il partage avec les LPT stakés chez lui, les siens compris ; il garde le reste.",
+    "en": "Clients pay in ETH the operators (“orchestrators”) who do the computing. Each operator chooses the share it passes on to the LPT staked with it, its own included; it keeps the rest."
+   },
+   "detention": {
+    "fr": "Lu on-chain : 47,6 M LPT existaient le 15/12/2025 et 60,0 M le 15/12/2026. Au 30/12/2026, 30,1 M étaient stakés (50 %).",
+    "en": "Read on-chain: 47.6M LPT existed on 15 Dec 2025 and 60.0M on 15 Dec 2026. On 30 Dec 2026, 30.1M were staked (50%)."
+   },
+   "alertes": [
+    {
+     "fr": "DefiLlama compte 100 % des paiements comme reversés aux détenteurs (0,60 M$ sur un an). Lu on-chain, les opérateurs n'en partagent que 15,6 % avec les LPT stakés (0,09 M$) et gardent le reste pour leur travail. Avec 100 %, la note serait de 79,4. Le P/E affiché, qui utilise le chiffre de DefiLlama sur 30 jours, est donc trop bas : sur les 30 jours finissant le 15/12/2026, 9 % des paiements ont été partagés",
+     "en": "DefiLlama counts 100% of the payments as returned to holders ($0.60M over one year). Read on-chain, operators pass on only 15.6% of them to staked LPT ($0.09M) and keep the rest for their work. With 100%, the score would be 79.4. The P/E shown, which uses DefiLlama's figure over 30 days, is therefore too low: over the 30 days ending on 15 Dec 2026, 9% of the payments were passed on"
+    },
+    {
+     "fr": "L'offre a augmenté de 26 % en un an (lu on-chain) : le protocole crée des LPT à chaque round, environ toutes les 21 heures, surtout pour les LPT stakés",
+     "en": "Supply rose 26% in one year (read on-chain): the protocol creates LPT every round, about every 21 hours, mainly for staked LPT"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Le partage est fixé par chaque opérateur : de 0 à 100 % de ses paiements, et il peut le changer",
+     "en": "The share is set by each operator: from 0 to 100% of its payments, and it can change it"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 40,5 ETH partagés avec les LPT stakés (lu on-chain)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: 40.5 ETH passed on to staked LPT (read on-chain)"
+    },
+    {
+     "fr": "Montant mensuel partagé : 24 000 $ en janvier 2026, 2 200 $ en novembre",
+     "en": "Monthly amount passed on: $24,000 in January 2026, $2,200 in November"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat LPT (Arbitrum)",
+      "en": "LPT contract (Arbitrum)"
+     },
+     "valeur": "0x289ba1701C2F088cf0faf8B3705246331cB8A839"
+    },
+    {
+     "label": {
+      "fr": "Contrat LPT (Ethereum)",
+      "en": "LPT contract (Ethereum)"
+     },
+     "valeur": "0x58b6A8A3302369DAEc383334672404Ee733aB239"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking, qui répartit les paiements (Arbitrum)",
+      "en": "Staking contract, which splits the payments (Arbitrum)"
+     },
+     "valeur": "0x35Bcf3c30594191d53231E4FF333E8A770453e40"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui reçoit les paiements (Arbitrum)",
+      "en": "Contract that receives the payments (Arbitrum)"
+     },
+     "valeur": "0xa8bB618B1520E284046F3dFc448851A1Ff26e41B"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Livepeer : partage des paiements et création de LPT",
+      "en": "Livepeer: payment split and LPT creation"
+     },
+     "url": "https://docs.livepeer.org/v2/about/concepts/governance-and-economics",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : paiements partagés avec les LPT stakés",
+      "en": "Our on-chain reading: payments passed on to staked LPT"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_livepeer.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : offre de LPT",
+      "en": "Our on-chain reading: LPT supply"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/livepeer",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Livepeer",
+      "en": "DefiLlama code: Livepeer"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/livepeer/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "minswap",
+   "gecko_id": "minswap",
+   "nom": "Minswap",
+   "symbole": "MIN",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Part des frais d'échange réservée aux détenteurs (0,05 % sur 0,3 % dans les pools classiques), frais d'exécution des ordres et agrégateur, sur Cardano",
+    "en": "Share of swap fees reserved for holders (0.05% of 0.3% in classic pools), order execution fees and aggregator, on Cardano"
+   },
+   "resume": {
+    "fr": "D'après la documentation, la part réservée aux détenteurs est versée en ADA à ceux qui stakent leurs MIN, le mois suivant. Les frais d'exécution des ordres vont au projet.",
+    "en": "According to the docs, the share reserved for holders is paid in ADA to those who stake their MIN, the following month. Order execution fees go to the project."
+   },
+   "detention": {
+    "fr": "D'après CoinGecko, au 30/12/2026 : 1 740 M MIN en circulation, sur 2 446 M existants. La liste des portefeuilles hors circulation n'est pas publiée.",
+    "en": "According to CoinGecko, at 30 Dec 2026: 1,740M MIN circulating, out of 2,446M existing. The list of wallets excluded from circulating supply is not published."
+   },
+   "alertes": [
+    {
+     "fr": "DefiLlama n'a pas de données sur les pools de Minswap avant le 01/01/2026 : il manque 16 jours sur 365. Avec les chiffres publiés par Minswap pour ces jours, la note serait d'environ 56",
+     "en": "DefiLlama has no data on Minswap's pools before 1 Jan 2026: 16 days out of 365 are missing. With the figures published by Minswap for those days, the score would be about 56"
+    },
+    {
+     "fr": "Les montants viennent de Minswap lui-même (DefiLlama reprend son API). Nous n'avons pas vérifié les versements on-chain",
+     "en": "The amounts come from Minswap itself (DefiLlama uses its API). We have not checked the payments on-chain"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Du 01/01 au 15/12/2026 : 0,46 M$ réservés aux détenteurs, sur 0,85 M$ de revenus (DefiLlama)",
+     "en": "From 1 Jan to 15 Dec 2026: $0.46M reserved for holders, out of $0.85M of revenue (DefiLlama)"
+    },
+    {
+     "fr": "Montant mensuel : 0,07 M$ en janvier 2026, 0,02 M$ en août, 0,03 M$ en novembre",
+     "en": "Monthly amount: $0.07M in January 2026, $0.02M in August, $0.03M in November"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Identifiant du token MIN (Cardano)",
+      "en": "MIN token identifier (Cardano)"
+     },
+     "valeur": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Minswap : staking des MIN",
+      "en": "Minswap: MIN staking"
+     },
+     "url": "https://docs.minswap.org/min-token/usdmin-tokenomics/fee-switch",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre relevé : jours manquants et chiffres de Minswap",
+      "en": "Our record: missing days and Minswap figures"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/minswap",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Minswap",
+      "en": "DefiLlama code: Minswap"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/minswap/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
   }
  ]
 }

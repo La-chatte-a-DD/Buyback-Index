@@ -1,0 +1,38 @@
+{
+ "a_propos": "Circulation de Topaz depuis le lancement. Méthode : en-tête de recherche/circulation_lot10.py.",
+ "calcule_le": "2026-12-30T15:20:31+00:00",
+ "regle": "coingecko",
+ "date_debut": "2026-05-18",
+ "date_fin": "2026-12-15",
+ "debut": 50000000.0,
+ "fin": 134293772.57197678,
+ "facteur_dilution": 0.37231808327673377,
+ "facteur_dilution_prudent": 0.37231808327673377,
+ "source_debut": "notre lecture on-chain (lectures_lot10.json)",
+ "source_fin": "CoinGecko",
+ "lecture_debut": {
+  "offre": 500000000,
+  "bloques": 450000000,
+  "circulation": 50000000
+ },
+ "controles_coingecko": [
+  {
+   "date": "2026-06-19",
+   "lue": 70881679,
+   "coingecko": 70873465,
+   "ecart_pct": 0.011589668996703217
+  },
+  {
+   "date": "2026-06-25",
+   "lue": 56537118,
+   "coingecko": 56539833,
+   "ecart_pct": 0.0048019243353625285
+  },
+  {
+   "date": "2026-12-30",
+   "lue": 142198520,
+   "coingecko": 142219973,
+   "ecart_pct": 0.015084379182095375
+  }
+ ]
+}
