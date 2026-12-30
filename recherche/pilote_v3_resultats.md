@@ -1097,88 +1097,174 @@ Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il cont
 
 Donnée déclarée incomplète (revenus, projet hors notation) — Du 17/05/2025 au 19/03/2026, DefiLlama affiche exactement 1 419 $ de frais par jour pour Strike V1 : ce n'est pas une mesure. 94 de ces jours tombent dans la période (133 386 $ sur 354 515 $) · source : https://defillama.com/protocol/strike-finance-perpetuals
 
+## Yearn
+
+Circulation CoinGecko (2025-12-15) — 35 093.1 → 35 870.4 · Dilution — 0.9783
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| yearn | 365 | 9 513 627.0 | 591 200.0 | 344 272.0 | 6.2% | 58.2% | 344 272.0 | 58.2% |
+| yearn | 90 | 2 501 135.0 | 133 973.0 | 100 893.0 | 5.4% | 75.3% | 100 893.0 | 75.3% |
+| yearn | 30 (actuel) | 916 620.0 | 45 210.0 | 36 257.0 | 4.9% | 80.2% | 36 257.0 | 80.2% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Donnée déclarée incomplète (revenus, projet hors notation) — DefiLlama ne compte qu'environ un quart des revenus : 0,60 M$ du 13/11/2025 au 14/10/2026, contre 2,43 M$ enregistrés par le contrat comptable de Yearn pour les mêmes jours. Ce contrat ne contient encore rien pour les jours depuis le 15/10/2026 · source : https://etherscan.io/address/0x1c221980aab2e52ccc02180e0c171ca5e5ffdfd6#readContract
+
+## Metaplex
+
+Circulation CoinGecko (2025-12-15) — 550 766 879.9 → 470 617 901.0 · Dilution — 1.0000
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-18, 2025-12-22, 2025-12-26
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| metaplex | 365 | 2 956 535.0 | 2 956 535.0 | 1 478 258.0 | 100.0% | 50.0% | 0.0 | 0.0% |
+| metaplex | 90 | 415 235.0 | 415 235.0 | 207 616.0 | 100.0% | 50.0% | 0.0 | 0.0% |
+| metaplex | 30 (actuel) | 81 010.0 | 81 010.0 | 40 504.0 | 100.0% | 50.0% | 0.0 | 0.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Rachats gardés (Holders Revenue retiré jour par jour) :
+- du 2025-12-15 au fin de la fenêtre — 1 478 258.0 $ du 2025-12-16 au 2026-12-15 : MPLX rachetés gardés par la trésorerie de la DAO (adresse E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK), ni brûlés ni distribués : toute la fenêtre · source : https://www.metaplex.com/docs/protocol-fees
+
+## Origin Protocol
+
+Circulation CoinGecko (2025-12-15) — 650 688 111.7 → 749 676 693.0 · Dilution — 0.8680
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-18, 2025-12-22, 2025-12-26
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| origin-protocol | 365 | 3 463 942.4 | 691 376.9 | 691 376.9 | 20.0% | 100.0% | 691 376.9 | 100.0% |
+| origin-protocol | 90 | 738 096.0 | 147 622.6 | 147 622.6 | 20.0% | 100.0% | 147 622.6 | 100.0% |
+| origin-protocol | 30 (actuel) | 189 445.0 | 37 888.1 | 37 888.1 | 20.0% | 100.0% | 37 888.1 | 100.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+## Chainflip
+
+Circulation CoinGecko (2025-12-15) — 66 120 204.1 → 86 082 189.9 · Dilution — 0.7681
+
+Circulation retenue (circulation_chainflip.json, 2025-12-15) — 91 120 204.1 → 86 082 189.9 · Dilution — 1.0000 (prudent — 1.0000) · CoinGecko sert de contrôle
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15, 2025-12-18, 2025-12-26
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| chainflip | 365 | 15 166 496.0 | 3 172 896.0 | 3 172 896.0 | 20.9% | 100.0% | 3 159 760.0 | 99.6% |
+| chainflip | 90 | 5 904 816.0 | 1 094 523.0 | 1 094 523.0 | 18.5% | 100.0% | 1 081 387.0 | 98.8% |
+| chainflip | 30 (actuel) | 737 415.0 | 144 157.0 | 144 157.0 | 19.5% | 100.0% | 131 021.0 | 90.9% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+- 2026-11-21 — 13 136.0 $ (retirée du Holders Revenue ; dans les 365 j) : Frais du jour du piratage, pas encore brûlés sur Ethereum à la fin de la période : offre totale de FLIP inchangée du 21/11 au 15/12/2026 (lectures_lot8.json). À retirer au prochain téléchargement si le burn a eu lieu
+
+## Nexus Mutual
+
+Circulation CoinGecko (2025-12-15) — 1 904 812.8 → 1 497 617.3 · Dilution — 1.0000
+
+Points CoinGecko relevés à la main (circulation_points.json) — 2025-12-15
+
+| Slug | Jours | Fees ($) | Revenue ($) | HR ($) | Part des frais conservée | Taux HR | Retenu ($) | Taux retenu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| nexus-mutual | 365 | 2 879 409.3 | 1 439 705.8 | 1 439 705.8 | 50.0% | 100.0% | 1 439 705.8 | 100.0% |
+| nexus-mutual | 90 | 371 466.2 | 185 733.6 | 185 733.6 | 50.0% | 100.0% | 185 733.6 | 100.0% |
+| nexus-mutual | 30 (actuel) | 87 687.1 | 43 842.1 | 43 842.1 | 50.0% | 100.0% | 43 842.1 | 100.0% |
+
+Montant retenu — Holders Revenue de DefiLlama, moins les exclusions qu'il contient
+
+Donnée déclarée incomplète (montants_reverses, projet hors notation) — DefiLlama compte comme reversée la moitié des primes qui reste dans le fonds commun de la mutuelle (Capital Pool). D'après la documentation, elle sert à payer les sinistres : ce n'est ni un rachat ni une distribution. Les versements réels (NXM créés pour les stakers, ETH rendu aux membres qui quittent le fonds) ne sont pas dans son chiffre · source : https://docs.nexusmutual.io/protocol/staking/
+
 ## Classement
 
 Rangs parmi les projets chiffrés dans chaque colonne.
 
 | Projet | v2 | Rang | E2 brut | Rang | E2.1 | Rang |
 |---|---:|---:|---:|---:|---:|---:|
-| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 6 |
-| Uniswap | 76.0 | 2 | 99.0 | 6 | 99.0 | 5 |
-| PancakeSwap | 74.0 | 3 | 67.3 | 27 | 65.1 | 23 |
+| Hyperliquid | 95.0 | 1 | 100.0 | 1 | 98.7 | 8 |
+| Uniswap | 76.0 | 2 | 99.0 | 8 | 99.0 | 7 |
+| PancakeSwap | 74.0 | 3 | 67.3 | 30 | 65.1 | 26 |
 | Aero | 73.0 | 4 | non calculable | non calculable | non calculable | non calculable |
-| PulseX | 73.0 | 4 | 85.6 | 15 | 65.2 | 21 |
-| Render Network | 72.0 | 6 | 88.5 | 11 | 88.5 | 7 |
-| Pendle | 72.0 | 6 | 69.3 | 25 | 69.3 | 17 |
-| Pump.fun | 71.0 | 8 | 48.4 | 38 | 48.4 | 28 |
+| PulseX | 73.0 | 4 | 85.6 | 18 | 65.2 | 24 |
+| Render Network | 72.0 | 6 | 88.5 | 13 | 88.5 | 9 |
+| Pendle | 72.0 | 6 | 69.3 | 28 | 69.3 | 20 |
+| Pump.fun | 71.0 | 8 | 48.4 | 43 | 48.4 | 32 |
 | Aster | 71.0 | 8 | non calculable | non calculable | à compléter | à compléter |
-| Lighter | 69.0 | 10 | 90.8 | 10 | 64.2 | 24 |
-| Jupiter | 68.0 | 11 | 39.4 | 44 | 0.0 | 51 |
-| Aave | 66.0 | 12 | 14.0 | 57 | 0.0 | 51 |
-| GMX | 64.0 | 13 | 63.2 | 30 | 9.3 | 45 |
-| SUN | 64.0 | 13 | 23.8 | 53 | 23.8 | 39 |
-| Reserve Protocol | 62.0 | 15 | 99.1 | 5 | 99.1 | 4 |
-| Curve Finance | 59.0 | 16 | 87.4 | 13 | 79.9 | 11 |
-| Raydium | 59.0 | 16 | 59.3 | 32 | 0.0 | 51 |
+| Lighter | 69.0 | 10 | 90.8 | 12 | 64.2 | 27 |
+| Jupiter | 68.0 | 11 | 39.4 | 49 | 0.0 | 55 |
+| Aave | 66.0 | 12 | 14.0 | 62 | 0.0 | 55 |
+| GMX | 64.0 | 13 | 63.2 | 33 | 9.3 | 49 |
+| SUN | 64.0 | 13 | 23.8 | 58 | 23.8 | 43 |
+| Reserve Protocol | 62.0 | 15 | 99.1 | 7 | 99.1 | 6 |
+| Curve Finance | 59.0 | 16 | 87.4 | 15 | 79.9 | 14 |
+| Raydium | 59.0 | 16 | 59.3 | 35 | 0.0 | 55 |
 | o1.exchange | 59.0 | 16 | non calculable | non calculable | à compléter | à compléter |
-| THORChain | 59.0 | 16 | 9.8 | 59 | 9.8 | 44 |
-| Sky | 58.0 | 20 | 30.2 | 48 | 30.2 | 35 |
-| Geodnet | 57.0 | 21 | 46.6 | 39 | 46.6 | 29 |
-| deBridge | 57.0 | 21 | 58.4 | 33 | 0.0 | 51 |
-| Kinetiq | 56.0 | 23 | 29.6 | 49 | 29.6 | 36 |
-| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 49 |
-| Pyth Network | 55.0 | 25 | 49.7 | 36 | 0.0 | 51 |
-| NEAR Protocol | 53.0 | 26 | 87.9 | 12 | 0.0 | 51 |
-| edgeX | 53.0 | 26 | 49.1 | 37 | 49.1 | 27 |
-| Venice | 52.0 | 28 | 85.0 | 16 | 85.0 | 9 |
-| World Liberty Financial | 51.0 | 29 | 7.7 | 60 | 3.9 | 46 |
-| Derive | 51.0 | 29 | 42.2 | 41 | 0.0 | 51 |
-| LayerZero | 51.0 | 29 | 30.9 | 46 | 0.0 | 51 |
-| ORE | 50.0 | 32 | 68.1 | 26 | 68.1 | 18 |
-| Spark | 49.0 | 33 | 41.6 | 42 | 0.0 | 51 |
-| Meteora | 47.0 | 34 | 7.0 | 61 | 2.9 | 47 |
-| Chainlink | 45.0 | 35 | 90.8 | 9 | 0.0 | 51 |
-| Collector Crypt | 41.0 | 36 | 0.2 | 63 | 0.1 | 50 |
-| Lido | 23.0 | 37 | 29.1 | 50 | 0.0 | 51 |
+| THORChain | 59.0 | 16 | 9.8 | 64 | 9.8 | 48 |
+| Sky | 58.0 | 20 | 30.2 | 53 | 30.2 | 39 |
+| Geodnet | 57.0 | 21 | 46.6 | 44 | 46.6 | 33 |
+| deBridge | 57.0 | 21 | 58.4 | 36 | 0.0 | 55 |
+| Kinetiq | 56.0 | 23 | 29.6 | 54 | 29.6 | 40 |
+| Aethir | 56.0 | 23 | non calculable | non calculable | 0.5 | 53 |
+| Pyth Network | 55.0 | 25 | 49.7 | 41 | 0.0 | 55 |
+| NEAR Protocol | 53.0 | 26 | 87.9 | 14 | 0.0 | 55 |
+| edgeX | 53.0 | 26 | 49.1 | 42 | 49.1 | 31 |
+| Venice | 52.0 | 28 | 85.0 | 19 | 85.0 | 12 |
+| World Liberty Financial | 51.0 | 29 | 7.7 | 65 | 3.9 | 50 |
+| Derive | 51.0 | 29 | 42.2 | 46 | 0.0 | 55 |
+| LayerZero | 51.0 | 29 | 30.9 | 51 | 0.0 | 55 |
+| ORE | 50.0 | 32 | 68.1 | 29 | 68.1 | 21 |
+| Spark | 49.0 | 33 | 41.6 | 47 | 0.0 | 55 |
+| Meteora | 47.0 | 34 | 7.0 | 66 | 2.9 | 51 |
+| Chainlink | 45.0 | 35 | 90.8 | 11 | 0.0 | 55 |
+| Collector Crypt | 41.0 | 36 | 0.2 | 68 | 0.1 | 54 |
+| Lido | 23.0 | 37 | 29.1 | 55 | 0.0 | 55 |
 | Extended | 21.0 | 38 | non calculable | non calculable | à compléter | à compléter |
-| StonkFun | — | — | 59.4 | 31 | 59.4 | 25 |
-| nest | — | — | 65.3 | 28 | 65.3 | 20 |
+| StonkFun | — | — | 59.4 | 34 | 59.4 | 28 |
+| nest | — | — | 65.3 | 31 | 65.3 | 23 |
 | Tornado Cash | — | — | 100.0 | 1 | 100.0 | 1 |
 | Pharaoh Exchange | — | — | non calculable | non calculable | non calculable | non calculable |
-| Usual | — | — | 13.3 | 58 | 13.3 | 43 |
-| Sat Rush | — | — | 23.1 | 54 | 23.1 | 40 |
-| Convex | — | — | 92.3 | 7 | 75.4 | 12 |
-| Yield Basis | — | — | 26.3 | 52 | 26.3 | 38 |
-| Hydrex | — | — | 58.1 | 34 | 58.1 | 26 |
-| ApeX Protocol | — | — | 79.7 | 18 | 0.0 | 51 |
-| Pons | — | — | 65.2 | 29 | 65.2 | 22 |
-| THORSwap | — | — | 75.0 | 20 | 40.2 | 30 |
-| RamsesX | — | — | 69.3 | 24 | 67.0 | 19 |
-| Venus | — | — | 29.0 | 51 | 26.4 | 37 |
-| SSV Network | — | — | 69.6 | 23 | 69.6 | 16 |
-| Railgun | — | — | 39.5 | 43 | 39.5 | 32 |
-| dYdX | — | — | 90.9 | 8 | 15.2 | 41 |
-| Fables | — | — | 75.0 | 19 | 75.0 | 13 |
+| Usual | — | — | 13.3 | 63 | 13.3 | 47 |
+| Sat Rush | — | — | 23.1 | 59 | 23.1 | 44 |
+| Convex | — | — | 92.3 | 9 | 75.4 | 15 |
+| Yield Basis | — | — | 26.3 | 57 | 26.3 | 42 |
+| Hydrex | — | — | 58.1 | 37 | 58.1 | 29 |
+| ApeX Protocol | — | — | 79.7 | 21 | 0.0 | 55 |
+| Pons | — | — | 65.2 | 32 | 65.2 | 25 |
+| THORSwap | — | — | 75.0 | 23 | 40.2 | 34 |
+| RamsesX | — | — | 69.3 | 27 | 67.0 | 22 |
+| Venus | — | — | 29.0 | 56 | 26.4 | 41 |
+| SSV Network | — | — | 69.6 | 26 | 69.6 | 19 |
+| Railgun | — | — | 39.5 | 48 | 39.5 | 36 |
+| dYdX | — | — | 90.9 | 10 | 15.2 | 45 |
+| Fables | — | — | 75.0 | 22 | 75.0 | 16 |
 | Grvt | — | — | non calculable | non calculable | à compléter | à compléter |
 | GODL | — | — | non calculable | non calculable | non calculable | non calculable |
-| Veranta | — | — | 14.2 | 56 | 14.2 | 42 |
-| up | — | — | 73.5 | 21 | 73.5 | 14 |
-| Overtime | — | — | 30.4 | 47 | 30.4 | 34 |
-| Maple Finance | — | — | 18.2 | 55 | 0.0 | 51 |
+| Veranta | — | — | 14.2 | 61 | 14.2 | 46 |
+| up | — | — | 73.5 | 24 | 73.5 | 17 |
+| Overtime | — | — | 30.4 | 52 | 30.4 | 38 |
+| Maple Finance | — | — | 18.2 | 60 | 0.0 | 55 |
 | Tree News | — | — | 100.0 | 1 | 100.0 | 1 |
-| Orca | — | — | 33.8 | 45 | 33.8 | 33 |
+| Orca | — | — | 33.8 | 50 | 33.8 | 37 |
 | Hookit | — | — | non calculable | non calculable | à compléter | à compléter |
-| Bankr | — | — | 2.5 | 62 | 2.5 | 48 |
-| Aquarius | — | — | 83.8 | 17 | 83.8 | 10 |
-| Resupply | — | — | 43.7 | 40 | 39.7 | 31 |
-| THENA | — | — | 85.9 | 14 | 85.9 | 8 |
+| Bankr | — | — | 2.5 | 67 | 2.5 | 52 |
+| Aquarius | — | — | 83.8 | 20 | 83.8 | 13 |
+| Resupply | — | — | 43.7 | 45 | 39.7 | 35 |
+| THENA | — | — | 85.9 | 17 | 85.9 | 11 |
 | THORWallet | — | — | non calculable | non calculable | à compléter | à compléter |
-| Ekubo Protocol | — | — | 52.6 | 35 | 0.0 | 51 |
-| stake.link | — | — | 70.6 | 22 | 70.6 | 15 |
-| Strike Finance | — | — | 99.9 | 4 | 99.9 | 3 |
+| Ekubo Protocol | — | — | 52.6 | 39 | 0.0 | 55 |
+| stake.link | — | — | 70.6 | 25 | 70.6 | 18 |
+| Strike Finance | — | — | 99.9 | 6 | 99.9 | 4 |
+| Yearn | — | — | 57.0 | 38 | 57.0 | 30 |
+| Metaplex | — | — | 50.0 | 40 | 0.0 | 55 |
+| Origin Protocol | — | — | 86.8 | 16 | 86.8 | 10 |
+| Chainflip | — | — | 100.0 | 1 | 99.6 | 5 |
+| Nexus Mutual | — | — | 100.0 | 1 | 100.0 | 1 |
 
 - Changements de rang score_v2 → score_E2_brut — 32 (sur 33 projets chiffrés dans les deux colonnes)
-- Changements de rang score_E2_brut → score_E21 — 60 (sur 63 projets chiffrés dans les deux colonnes)
+- Changements de rang score_E2_brut → score_E21 — 65 (sur 68 projets chiffrés dans les deux colonnes)
 
 ## Sauts sur 1 jour
 
@@ -1575,6 +1661,11 @@ Chaque fenêtre de 7 ou 30 jours compte pour chaque saut inclus, bornes comprise
 | Strike Finance | 2026-02-21 | 25,000,000.00 | 18,000,000.00 | -28.00 % | 1 | 2 |
 | Strike Finance | 2026-03-12 | 18,000,000.00 | 25,000,000.00 | +38.89 % | 2 | 3 |
 | Strike Finance | 2026-03-13 | 25,000,000.00 | 18,000,000.00 | -28.00 % | 1 | 3 |
+| Yearn | 2026-02-10 | 35,071.80 | 36,666.00 | +4.55 % | 0 | 0 |
+| Metaplex | 2026-07-17 | 509,983,508.00 | 467,043,027.00 | -8.42 % | 7 | 0 |
+| Origin Protocol | 2026-10-09 | 693,148,651.00 | 730,533,328.00 | +5.39 % | 7 | 4 |
+| Chainflip | 2026-03-04 | 65,955,783.68 | 90,910,807.79 | +37.84 % | 7 | 30 |
+| Nexus Mutual | 2026-10-16 | 1,646,714.78 | 1,586,815.27 | -3.64 % | 0 | 0 |
 
 ## Dérives lentes
 
@@ -1597,6 +1688,7 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 | RamsesX | 2026-11-28 | 2026-12-12 | +10.86 % | 5 |
 | Fables | 2026-12-08 | 2026-12-09 | +5.51 % | 2 |
 | Resupply | 2026-01-14 | 2026-03-07 | +12.75 % | 39 |
+| Metaplex | 2026-01-07 | 2026-01-07 | -5.50 % | 1 |
 
 ## Anomalies
 
@@ -1746,6 +1838,11 @@ Fenêtres sans saut qui se chevauchent. Variation la plus forte en valeur absolu
 - thorwallet / Fees (365 j) — 115 j sans donnée
 - thorwallet / Revenue (365 j) — 115 j sans donnée
 - thorwallet / HoldersRevenue (365 j) — 115 j sans donnée
+- yearn — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- metaplex — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- origin-protocol — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- chainflip — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
+- nexus-mutual — fiche téléchargée après les autres, le 2026-12-29, sur la même fenêtre
 - Aero / circulation retenue — donnée manquante : circulation CoinGecko introuvable au début de la période (jusqu'à 3 jours après)
 - Aster / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j
 - o1.exchange / montant retenu — donnée manquante : Holders Revenue incomplet sur 365 j

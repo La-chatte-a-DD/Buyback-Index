@@ -97,6 +97,16 @@ class TestNotesE21(unittest.TestCase):
         for ident, motif in {"thena": "montants_reverses", "thorwallet": "revenus", "strike-finance": "revenus"}.items():
             self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", motif), ident)
 
+    def test_lot8_des_fiches_manquantes(self):
+        """30/12/2026 : Origin (hausse d'octobre 2026 expliquée) et Chainflip (circulation lue on-chain) notés ; Metaplex
+        garde ses rachats ; Yearn et Nexus Mutual hors notation, DefiLlama ne mesurant pas la bonne donnée."""
+        notes = n.generer()["notes"]
+        for ident, valeur in {"origin-protocol": "86.8", "chainflip": "99.6"}.items():
+            self.assertEqual((notes[ident]["statut"], str(n.affiche(notes[ident]["score"]))), ("en_verification", valeur))
+        self.assertEqual((notes["metaplex"]["statut"], round(notes["metaplex"]["garde_usd"])), ("rachats_gardes", 1478258))
+        for ident, motif in {"yearn": "revenus", "nexus-mutual": "montants_reverses"}.items():
+            self.assertEqual((notes[ident]["statut"], notes[ident]["motif"]), ("hors_notation", motif), ident)
+
     def test_jours_sans_donnee(self):
         """Seuls trois projets ont des jours isolés sans donnée DefiLlama ; ils sont affichés, avec le montant ajouté."""
         notes = n.generer()["notes"]
