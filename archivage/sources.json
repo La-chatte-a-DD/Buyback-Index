@@ -551,5 +551,47 @@
     "chaine": "ethereum",
     "contrat": "0xd7c49cee7e9188cca6ad8ff264c1da2e69d4cf3b",
     "lecteur": "evm"
+  },
+  {
+    "id": "metronome",
+    "gecko_id": "metronome",
+    "chaine": "ethereum",
+    "contrat": "0x2ebd53d035150f328bd754d6dc66b99b0edb89aa",
+    "lecteur": "evm"
+  },
+  {
+    "id": "kittenswap",
+    "gecko_id": "kittenswap",
+    "chaine": "hyperevm",
+    "contrat": "0x618275f8efe54c2afa87bfb9f210a52f0ff89364",
+    "lecteur": "evm"
+  },
+  {
+    "id": "blackhole",
+    "gecko_id": "blackhole",
+    "chaine": "avalanche",
+    "contrat": "0xcd94a87696fac69edae3a70fe5725307ae1c43f6",
+    "lecteur": "evm"
+  },
+  {
+    "id": "shadow-exchange",
+    "gecko_id": "shadow-2",
+    "chaine": "sonic",
+    "contrat": "0x3333b97138d4b086720b5ae8a7844b1345a33333",
+    "lecteur": "evm"
+  },
+  {
+    "id": "vvs-finance",
+    "gecko_id": "vvs-finance",
+    "chaine": "cronos",
+    "contrat": "0x2d03bece6747adc00e1a131bba1469c15fd11e03",
+    "lecteur": "evm"
+  },
+  {
+    "id": "stake-dao",
+    "gecko_id": "stake-dao",
+    "chaine": "ethereum",
+    "contrat": "0x73968b9a57c6e53d41345fd57a6e6ae27d6cdb2f",
+    "lecteur": "evm"
   }
 ]

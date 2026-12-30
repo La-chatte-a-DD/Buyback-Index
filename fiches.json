@@ -10860,6 +10860,813 @@
    ],
    "verifie_le": "2026-12-30",
    "statut": "beta"
+  },
+  {
+   "id": "metronome",
+   "gecko_id": "metronome",
+   "nom": "Metronome",
+   "symbole": "MET",
+   "secteur": "Stablecoins et lending",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Commissions d'échange entre ses actifs synthétiques (msUSD, msETH, msBTC), intérêts des emprunts et gains de liquidité de la trésorerie",
+    "en": "Swap fees between its synthetic assets (msUSD, msETH, msBTC), borrowing interest and liquidity gains of the treasury"
+   },
+   "resume": {
+    "fr": "Tous les revenus vont à la trésorerie. Chaque mois, la DAO verse des MET aux détenteurs qui bloquent les leurs (esMET). Il n'y a pas de pourcentage publié : le montant est fixé par la DAO.",
+    "en": "All revenue goes to the treasury. Every month, the DAO pays MET to holders who lock theirs (esMET). No percentage is published: the amount is set by the DAO."
+   },
+   "detention": {
+    "fr": "Offre fixe de 14,38 M MET. Lu on-chain au 15/12/2026 : 5,05 M dans la trésorerie, 0,39 M dans un autre coffre du projet et 2,48 M bloqués (esMET).",
+    "en": "Fixed supply of 14.38M MET. Read on-chain at 15 Dec 2026: 5.05M in the treasury, 0.39M in another project vault and 2.48M locked (esMET)."
+   },
+   "alertes": [
+    {
+     "fr": "Au 30/07/2026, Metronome annonçait plus d'actifs synthétiques en circulation que de dettes pour les garantir : un écart d'environ 6 367 msETH et 4,57 M msUSD, né dans le module d'échange",
+     "en": "As of 30 Jul 2026, Metronome reported more synthetic assets in circulation than debt backing them: a gap of about 6,367 msETH and 4.57M msUSD, which arose in the swap module"
+    },
+    {
+     "fr": "Le module d'échange entre actifs synthétiques fournit 85 % des revenus comptés sur un an (6,66 M$ sur 7,84 M$). Il a rapporté 0,29 M$ en juillet 2026, 0,06 M$ d'août à novembre et 0,08 M$ du 1er au 15 décembre",
+     "en": "The swap module between synthetic assets provides 85% of the revenue counted over one year ($6.66M of $7.84M). It brought in $0.29M in July 2026, $0.06M from August to November and $0.08M from 1 to 15 December"
+    },
+    {
+     "fr": "Les 100 000 MET versés le 10/11/2026 aux détenteurs qui bloquent les leurs sortaient d'un coffre du projet quelques minutes avant (lu on-chain) ; la documentation parle de rachats sur le marché, sans date d'achat",
+     "en": "The 100,000 MET paid on 10 Nov 2026 to holders who lock theirs had left a project vault a few minutes earlier (read on-chain); the docs mention market buybacks, with no purchase date"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Mars 2025 : la DAO vote le versement de MET aux esMET, avec un objectif de départ de 25 000 à 100 000 $ par mois",
+     "en": "March 2025: the DAO votes to pay MET to esMET, with an initial target of $25,000 to $100,000 per month"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 12 versements, 1,45 M MET (0,87 M$ d'après DefiLlama)",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: 12 payments, 1.45M MET ($0.87M according to DefiLlama)"
+    },
+    {
+     "fr": "Versement mensuel : 0,11 M$ de mai à juillet 2026, 0,03 M$ en décembre",
+     "en": "Monthly payment: $0.11M from May to July 2026, $0.03M in December"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat MET (Ethereum)",
+      "en": "MET contract (Ethereum)"
+     },
+     "valeur": "0x2Ebd53d035150f328bd754D6DC66B99B0eDB89aa"
+    },
+    {
+     "label": {
+      "fr": "Contrat de blocage, esMET (Ethereum)",
+      "en": "Locking contract, esMET (Ethereum)"
+     },
+     "valeur": "0xa28d70795a61dc925d4c220762a4344803876bb8"
+    },
+    {
+     "label": {
+      "fr": "Contrat de versement aux esMET (Ethereum)",
+      "en": "Contract that pays esMET (Ethereum)"
+     },
+     "valeur": "0x33f081A0f0240d0ed7e45C36848c01D7Ad8038E9"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie (Ethereum)",
+      "en": "Treasury (Ethereum)"
+     },
+     "valeur": "0xd1DE3F9CD4AE2F23DA941a67cA4C739f8dD9Af33"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Metronome : partage des revenus avec les esMET",
+      "en": "Metronome: revenue share with esMET"
+     },
+     "url": "https://docs.metronome.io/tokenomics/revenue-share",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Metronome : écart entre msETH, msUSD et leurs garanties (30/07/2026)",
+      "en": "Metronome: gap between msETH, msUSD and their backing (30 Jul 2026)"
+     },
+     "url": "https://paragraph.com/@metronomedao/post-mortem-msethmsusd-underbacking",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Metronome : modèle de revenus",
+      "en": "Metronome: revenue model"
+     },
+     "url": "https://docs.metronome.io/metronome-synth/metronome-revenue-model",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : les 12 versements",
+      "en": "Our on-chain reading: the 12 payments"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/metronome",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Metronome",
+      "en": "DefiLlama code: Metronome"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/metronome-synth/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "kittenswap",
+   "gecko_id": "kittenswap",
+   "nom": "Kittenswap",
+   "symbole": "KITTEN",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange de ses pools, surtout sur HyperEVM",
+    "en": "Swap fees of its pools, mainly on HyperEVM"
+   },
+   "resume": {
+    "fr": "Chaque semaine, les frais des pools ouvertes au vote sont versés aux détenteurs qui bloquent leurs KITTEN (veKITTEN) et votent. Les fournisseurs de liquidité y sont payés en KITTEN créés pour eux.",
+    "en": "Every week, the fees of pools open to voting are paid to holders who lock their KITTEN (veKITTEN) and vote. Liquidity providers there are paid in newly created KITTEN."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 2 221 M KITTEN existent, dont 1 938 M bloqués (87 %). La trésorerie du projet détenait 26 % des votes, contre 11 % un an plus tôt.",
+    "en": "Read on-chain at 15 Dec 2026: 2,221M KITTEN exist, of which 1,938M are locked (87%). The project treasury held 26% of the votes, versus 11% one year earlier."
+   },
+   "alertes": [
+    {
+     "fr": "L'offre totale a augmenté de 61 % en un an (1 379 M → 2 221 M, lu on-chain). La note utilise l'offre en circulation, qui a baissé : les tokens bloqués n'y comptent pas",
+     "en": "Total supply rose 61% in one year (1,379M → 2,221M, read on-chain). The score uses circulating supply, which fell: locked tokens are not counted in it"
+    },
+    {
+     "fr": "La trésorerie du projet détenait de 10 à 29 % des votes selon les mois : une partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite ; sans elle, la note serait d'environ 76 (estimation d'après ses votes)",
+     "en": "The project treasury held 10 to 29% of the votes depending on the month: part of the fees counted here can therefore go to it. As for other projects, this share is not deducted; without it, the score would be about 76 (estimate based on its votes)"
+    },
+    {
+     "fr": "Un blocage dure de 1 semaine à 2 ans : les tokens bloqués pourront revenir en circulation",
+     "en": "A lock lasts from 1 week to 2 years: locked tokens may return to circulation"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Frais versés aux votants depuis 2025, 100 % des frais des pools ouvertes au vote d'après la documentation",
+     "en": "Fees paid to voters since 2025, 100% of the fees of pools open to voting according to the docs"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,69 M$ versés d'après DefiLlama ; nous retrouvons on-chain 0,65 M$ passés par le contrat de vote",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.69M paid according to DefiLlama; we find on-chain $0.65M that went through the voting contract"
+    },
+    {
+     "fr": "Montant mensuel : 0,17 M$ en juin 2026, 0,02 M$ en novembre",
+     "en": "Monthly amount: $0.17M in June 2026, $0.02M in November"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat KITTEN (HyperEVM)",
+      "en": "KITTEN contract (HyperEVM)"
+     },
+     "valeur": "0x618275f8efe54c2afa87bfb9f210a52f0ff89364"
+    },
+    {
+     "label": {
+      "fr": "Contrat de blocage, veKITTEN (HyperEVM)",
+      "en": "Locking contract, veKITTEN (HyperEVM)"
+     },
+     "valeur": "0x29d3a21ff35a519e00cf6d272f2ad897b109bd84"
+    },
+    {
+     "label": {
+      "fr": "Contrat de vote qui répartit les frais (HyperEVM)",
+      "en": "Voting contract that splits the fees (HyperEVM)"
+     },
+     "valeur": "0xb7F7053F7e6c210e6777D5BA758E4b3ECa6C88A0"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie du projet (HyperEVM)",
+      "en": "Project treasury (HyperEVM)"
+     },
+     "valeur": "0x5FFF54dEeB9CDBC7Af6299B05766b6DfA05b016b"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Kittenswap : le token KITTEN et les veKITTEN",
+      "en": "Kittenswap: the KITTEN token and veKITTEN"
+     },
+     "url": "https://docs.kittenswap.finance/tokenomics/kitten-token.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Kittenswap : répartition de départ et émissions",
+      "en": "Kittenswap: initial distribution and emissions"
+     },
+     "url": "https://docs.kittenswap.finance/tokenomics/initial-distribution.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Kittenswap : adresses des contrats",
+      "en": "Kittenswap: contract addresses"
+     },
+     "url": "https://docs.kittenswap.finance/tokenomics/deployed-contracts.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : frais versés et votes de la trésorerie",
+      "en": "Our on-chain reading: fees paid and treasury votes"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : circulation",
+      "en": "Our on-chain reading: circulating supply"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_kittenswap.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/kittenswap-finance",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Kittenswap Algebra",
+      "en": "DefiLlama code: Kittenswap Algebra"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/kittenswap-algebra/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "blackhole",
+   "gecko_id": "blackhole",
+   "nom": "Blackhole",
+   "symbole": "BLACK",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange de ses pools sur Avalanche",
+    "en": "Swap fees of its pools on Avalanche"
+   },
+   "resume": {
+    "fr": "Chaque semaine, les frais des pools sont versés aux détenteurs qui bloquent leurs BLACK (veBLACK) et votent, ou qui les ont détruits contre un droit de vote permanent. Les fournisseurs de liquidité sont payés en BLACK créés pour eux.",
+    "en": "Every week, pool fees are paid to holders who lock their BLACK (veBLACK) and vote, or who destroyed it in exchange for a permanent voting right. Liquidity providers are paid in newly created BLACK."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 343,7 M BLACK existent, dont 4,7 M bloqués. Environ 1 014 M ont été détruits depuis le lancement contre des droits de vote permanents (lu le 30/12/2026).",
+    "en": "Read on-chain at 15 Dec 2026: 343.7M BLACK exist, of which 4.7M are locked. About 1,014M have been destroyed since launch in exchange for permanent voting rights (read on 30 Dec 2026)."
+   },
+   "alertes": [
+    {
+     "fr": "L'équipe et la fondation ont reçu des droits de vote permanents au lancement : une partie des frais comptés ici peut donc leur revenir. Le projet ne donne pas leur part par écrit ; elle n'est pas déduite",
+     "en": "The team and the foundation received permanent voting rights at launch: part of the fees counted here can therefore go to them. The project does not give their share in writing; it is not deducted"
+    },
+    {
+     "fr": "L'offre en circulation a augmenté de 58 % en un an (214,5 M → 339,1 M) : chaque semaine, des BLACK sont créés pour les fournisseurs de liquidité, et 5 % des émissions vont à la fondation",
+     "en": "Circulating supply rose 58% in one year (214.5M → 339.1M): every week, BLACK is created for liquidity providers, and 5% of emissions go to the foundation"
+    },
+    {
+     "fr": "Frais versés par mois d'après DefiLlama : 1,16 M$ en janvier 2026, 0,06 M$ en novembre",
+     "en": "Fees paid per month according to DefiLlama: $1.16M in January 2026, $0.06M in November"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Frais versés aux votants depuis le lancement, en juillet 2025",
+     "en": "Fees paid to voters since launch, in July 2025"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 5,07 M$ versés d'après DefiLlama",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $5.07M paid according to DefiLlama"
+    },
+    {
+     "fr": "Contrôle on-chain sur quatre semaines (versements du 19/11 au 10/12/2026) : 40 271 $ dans les six principaux tokens, pour 43 410 $ chez DefiLlama",
+     "en": "On-chain check over four weeks (payments from 19 Nov to 10 Dec 2026): $40,271 in the six main tokens, versus $43,410 at DefiLlama"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat BLACK (Avalanche)",
+      "en": "BLACK contract (Avalanche)"
+     },
+     "valeur": "0xcd94a87696fac69edae3a70fe5725307ae1c43f6"
+    },
+    {
+     "label": {
+      "fr": "Contrat de blocage, VotingEscrow (Avalanche)",
+      "en": "Locking contract, VotingEscrow (Avalanche)"
+     },
+     "valeur": "0xEac562811cc6abDbB2c9EE88719eCA4eE79Ad763"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui gère les pools et leurs versements (Avalanche)",
+      "en": "Contract managing pools and their payments (Avalanche)"
+     },
+     "valeur": "0x59aa177312Ff6Bdf39C8Af6F46dAe217bf76CBf6"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Blackhole : fonctionnement (frais versés aux votants)",
+      "en": "Blackhole: how it works (fees paid to voters)"
+     },
+     "url": "https://docs.blackhole.xyz/",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Blackhole : récompenses",
+      "en": "Blackhole: rewards"
+     },
+     "url": "https://docs.blackhole.xyz/protocol-design/rewards.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Blackhole : émissions",
+      "en": "Blackhole: emissions"
+     },
+     "url": "https://docs.blackhole.xyz/emissions.md",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Blackhole : lancement et tokens de l'équipe",
+      "en": "Blackhole: launch and team tokens"
+     },
+     "url": "https://paragraph.com/@blackholedex/blackhole-mainnet-launch",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : quatre semaines de versements",
+      "en": "Our on-chain reading: four weeks of payments"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : circulation jour par jour",
+      "en": "Our on-chain reading: circulating supply day by day"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_blackhole.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/blackhole",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Blackhole CLMM",
+      "en": "DefiLlama code: Blackhole CLMM"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/blackhole-CL.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "shadow-exchange",
+   "gecko_id": "shadow-2",
+   "nom": "Shadow Exchange",
+   "symbole": "SHADOW",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Frais d'échange de ses pools sur Sonic, et pénalités de sortie anticipée de xSHADOW",
+    "en": "Swap fees of its pools on Sonic, and early exit penalties from xSHADOW"
+   },
+   "resume": {
+    "fr": "Les frais des pools ouvertes au vote sont versés aux détenteurs qui convertissent leurs SHADOW en xSHADOW et votent. Sortir tout de suite de xSHADOW coûte la moitié des tokens, redistribuée aux autres ; en 180 jours, la sortie est sans pénalité.",
+    "en": "The fees of pools open to voting are paid to holders who convert their SHADOW into xSHADOW and vote. Leaving xSHADOW immediately costs half of the tokens, redistributed to the others; over 180 days, there is no penalty."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 4,17 M SHADOW existent, dont 3,16 M convertis en xSHADOW. La trésorerie du projet détenait 40 % des votes, contre 44 % un an plus tôt.",
+    "en": "Read on-chain at 15 Dec 2026: 4.17M SHADOW exist, of which 3.16M are converted into xSHADOW. The project treasury held 40% of the votes, versus 44% one year earlier."
+   },
+   "alertes": [
+    {
+     "fr": "La trésorerie du projet détenait de 40 à 44 % des votes : une grande partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite ; sans elle, la note serait d'environ 39 (estimation d'après ses votes)",
+     "en": "The project treasury held 40 to 44% of the votes: a large part of the fees counted here can therefore go to it. As for other projects, this share is not deducted; without it, the score would be about 39 (estimate based on its votes)"
+    },
+    {
+     "fr": "DefiLlama compte deux fois les mêmes frais jusqu'au 11/08/2026 (0,44 M$ de trop sur un an). Nous retirons ce double ; le montant sur 30 jours n'est plus touché",
+     "en": "DefiLlama counts the same fees twice until 11 Aug 2026 ($0.44M too much over one year). We remove this duplicate; the 30-day amount is no longer affected"
+    },
+    {
+     "fr": "L'offre en circulation a augmenté de 46 % en un an (0,69 M → 1,01 M), alors que l'offre totale est stable : des xSHADOW sont redevenus des SHADOW",
+     "en": "Circulating supply rose 46% in one year (0.69M → 1.01M) while total supply is stable: xSHADOW was converted back into SHADOW"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Frais versés aux votants depuis janvier 2025",
+     "en": "Fees paid to voters since January 2025"
+    },
+    {
+     "fr": "Du 16/12/2025 au 15/12/2026 : 0,60 M$ versés, sans le double compte. Lu on-chain : 0,56 M$ sortis du principal contrat de collecte, dans les principaux tokens",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $0.60M paid, without the double count. Read on-chain: $0.56M left the main fee collector, in the main tokens"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat SHADOW (Sonic)",
+      "en": "SHADOW contract (Sonic)"
+     },
+     "valeur": "0x3333b97138D4b086720b5aE8A7844b1345a33333"
+    },
+    {
+     "label": {
+      "fr": "Contrat xSHADOW (Sonic)",
+      "en": "xSHADOW contract (Sonic)"
+     },
+     "valeur": "0x5050bc082FF4A74Fb6B0B04385dEfdDB114b2424"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui collecte et verse les frais (Sonic)",
+      "en": "Contract that collects and pays the fees (Sonic)"
+     },
+     "valeur": "0x949e7b2f3f66eae761a9397346ddbd719f046c0e"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie du projet (Sonic)",
+      "en": "Project treasury (Sonic)"
+     },
+     "valeur": "0xE25E95F75432A79D31256CC3026E24AAA5540882"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Shadow : xSHADOW, frais et sorties",
+      "en": "Shadow: xSHADOW, fees and exits"
+     },
+     "url": "https://docs.shadow.so/pages/xshadow",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Shadow : fonctionnement du x(3,3)",
+      "en": "Shadow: how x(3,3) works"
+     },
+     "url": "https://docs.shadow.so/pages/x-33",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Shadow : adresses des contrats",
+      "en": "Shadow: contract addresses"
+     },
+     "url": "https://docs.shadow.so/pages/contract-addresses",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : frais versés, double compte et votes de la trésorerie",
+      "en": "Our on-chain reading: fees paid, double count and treasury votes"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : circulation",
+      "en": "Our on-chain reading: circulating supply"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/circulation_shadow-exchange.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/shadow-exchange",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Shadow Exchange",
+      "en": "DefiLlama code: Shadow Exchange"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/shadow-exchange.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "vvs-finance",
+   "gecko_id": "vvs-finance",
+   "nom": "VVS Finance",
+   "symbole": "VVS",
+   "secteur": "DEX et agrégateur",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Un tiers des frais d'échange de ses pools classiques (0,1 % sur 0,3 %) et un quart de ceux de ses pools concentrées, sur Cronos",
+    "en": "One third of the swap fees of its classic pools (0.1% of 0.3%) and one quarter of those of its concentrated pools, on Cronos"
+   },
+   "resume": {
+    "fr": "D'après le projet, 0,08 % du montant échangé dans les pools classiques rachète des VVS, versés aux détenteurs qui les stakent (xVVS). Lu on-chain, un contrat rachète bien des VVS et en verse 80 % aux xVVS, 20 % à la trésorerie.",
+    "en": "According to the project, 0.08% of the amount traded in classic pools buys back VVS, paid to holders who stake it (xVVS). Read on-chain, a contract does buy back VVS and pays 80% to xVVS, 20% to the treasury."
+   },
+   "detention": {
+    "fr": "Lu on-chain le 30/12/2026, sur 95 109 Md VVS existants : 20 398 Md dans le contrat de l'équipe, 15 261 Md dans le contrat des récompenses et 4 229 Md stakés (xVVS). Aucun VVS n'est plus créé.",
+    "en": "Read on-chain on 30 Dec 2026, out of 95,109B existing VVS: 20,398B in the team contract, 15,261B in the rewards contract and 4,229B staked (xVVS). No more VVS is being created."
+   },
+   "alertes": [
+    {
+     "fr": "DefiLlama ne mesure pas les rachats : il applique 0,08 % au montant échangé. Du 07/09 au 28/12/2026, nous lisons on-chain 85 114 $ versés aux xVVS, contre 117 227 $ chez DefiLlama : le P/E affiché est donc sans doute trop bas",
+     "en": "DefiLlama does not measure the buybacks: it applies 0.08% to the amount traded. From 7 Sep to 28 Dec 2026, we read on-chain $85,114 paid to xVVS, versus $117,227 at DefiLlama: the P/E shown is therefore probably too low"
+    },
+    {
+     "fr": "D'après CoinGecko, 54 % des VVS sont hors circulation. Le contrat de l'équipe, le plus gros détenteur, n'a fait aucun mouvement de début septembre à fin décembre 2026 (lu on-chain)",
+     "en": "According to CoinGecko, 54% of VVS is outside circulating supply. The team contract, the largest holder, made no movement from early September to late December 2026 (read on-chain)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Rachats versés aux xVVS, annoncés en mars 2022",
+     "en": "Buybacks paid to xVVS, announced in March 2022"
+    },
+    {
+     "fr": "Du 07/09 au 28/12/2026 : 115,8 Md VVS versés aux xVVS (lu on-chain). 1 xVVS vaut 1,53 VVS fin décembre, contre 1,49 début septembre",
+     "en": "From 7 Sep to 28 Dec 2026: 115.8B VVS paid to xVVS (read on-chain). 1 xVVS is worth 1.53 VVS at the end of December, versus 1.49 in early September"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat VVS (Cronos)",
+      "en": "VVS contract (Cronos)"
+     },
+     "valeur": "0x2D03bECE6747ADC00E1a131BBA1469C15fD11e03"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking, xVVS (Cronos)",
+      "en": "Staking contract, xVVS (Cronos)"
+     },
+     "valeur": "0x7fE4DB9063b7Dd7ba55313B9c258070bEd2C143A"
+    },
+    {
+     "label": {
+      "fr": "Contrat qui rachète les VVS (Cronos)",
+      "en": "Contract that buys back VVS (Cronos)"
+     },
+     "valeur": "0x3bc41521a7bf38b279fc5c3bd6c0dc290767b115"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "VVS Finance : lancement de xVVS et des rachats",
+      "en": "VVS Finance: launch of xVVS and buybacks"
+     },
+     "url": "https://medium.com/vvs-finance/xvvs-is-almost-here-our-yield-bearing-governance-token-8fd59f7c2ad8",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "VVS Finance : émissions divisées par deux chaque année",
+      "en": "VVS Finance: emissions halved every year"
+     },
+     "url": "https://medium.com/vvs-finance/vvs-yearly-emission-halving-and-2022-year-review-245864d46214",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Cronos Explorer : principaux détenteurs de VVS",
+      "en": "Cronos Explorer: main VVS holders"
+     },
+     "url": "https://explorer.cronos.com/token/0x2D03bECE6747ADC00E1a131BBA1469C15fD11e03?tab=holders",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain : rachats versés aux xVVS",
+      "en": "Our on-chain reading: buybacks paid to xVVS"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/vvs-finance",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : VVS Finance",
+      "en": "DefiLlama code: VVS Finance"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/factory/uniSubgraph.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
+  },
+  {
+   "id": "stake-dao",
+   "gecko_id": "stake-dao",
+   "nom": "Stake DAO",
+   "symbole": "SDT",
+   "secteur": "Marchés de rendement",
+   "format": "courte",
+   "sources_revenus": {
+    "fr": "Commissions sur le rendement des stratégies et des tokens bloqués (surtout Curve), et sur Votemarket, sa place de marché de votes",
+    "en": "Fees on the yield of strategies and locked tokens (mainly Curve), and on Votemarket, its vote marketplace"
+   },
+   "resume": {
+    "fr": "Une partie des commissions est versée chaque semaine en USDC aux détenteurs qui stakent leurs SDT (vlSDT, qui remplace veSDT depuis avril 2026). Le reste va à la trésorerie de la DAO, qui a aussi racheté des SDT jusqu'en août 2026.",
+    "en": "Part of the fees is paid every week in USDC to holders who stake their SDT (vlSDT, which replaced veSDT in April 2026). The rest goes to the DAO treasury, which also bought back SDT until August 2026."
+   },
+   "detention": {
+    "fr": "Lu on-chain au 15/12/2026 : 70,6 M SDT existent sur Ethereum, dont 42,5 M stakés (vlSDT) et 5,1 M encore bloqués dans l'ancien système (veSDT).",
+    "en": "Read on-chain at 15 Dec 2026: 70.6M SDT exist on Ethereum, of which 42.5M are staked (vlSDT) and 5.1M are still locked in the old system (veSDT)."
+   },
+   "alertes": [
+    {
+     "fr": "DefiLlama ne compte qu'une partie des revenus : 0,47 M$ de juin à novembre 2026, contre 0,71 M$ dans les rapports mensuels de Stake DAO. L'écart est proche des commissions de Votemarket (0,26 M$), absentes de son calcul",
+     "en": "DefiLlama counts only part of revenue: $0.47M from June to November 2026, versus $0.71M in Stake DAO's monthly reports. The gap is close to Votemarket fees ($0.26M), which are missing from its calculation"
+    },
+    {
+     "fr": "DefiLlama ajoute aux versements des incitations de vote (0,12 M$ de janvier à mi-décembre 2026) que les rapports de Stake DAO ne comptent pas comme versées aux détenteurs : le P/E affiché est donc sans doute trop bas",
+     "en": "DefiLlama adds to payments vote incentives ($0.12M from January to mid-December 2026) that Stake DAO's reports do not count as paid to holders: the P/E shown is therefore probably too low"
+    },
+    {
+     "fr": "Les rapports ne disent pas ce que deviennent les SDT rachetés jusqu'en août 2026. Depuis septembre, cet argent va à la liquidité du SDT",
+     "en": "The reports do not say what becomes of the SDT bought back until August 2026. Since September, this money goes to SDT liquidity"
+    },
+    {
+     "fr": "Le 27/05/2026, un attaquant a pris le contrôle d'un compte technique de Stake DAO et créé de faux vsdCRV, un de ses produits. La DAO a ensuite voté une compensation d'environ 1,54 M sdCRV pour les adresses touchées (vote SDGP-70)",
+     "en": "On 27 May 2026, an attacker took control of a Stake DAO technical account and created fake vsdCRV, one of its products. The DAO then voted compensation of about 1.54M sdCRV for the affected addresses (SDGP-70 vote)"
+    }
+   ],
+   "programme": [
+    {
+     "fr": "Avril 2026 : vlSDT remplace veSDT, avec une sortie en 8 semaines au lieu d'un blocage de 4 ans au plus (vote SDGP-63)",
+     "en": "April 2026: vlSDT replaces veSDT, with an 8-week exit instead of a lock of up to 4 years (SDGP-63 vote)"
+    },
+    {
+     "fr": "De juin à novembre 2026 : 0,19 M$ versés aux détenteurs qui stakent, d'après les rapports de Stake DAO",
+     "en": "From June to November 2026: $0.19M paid to holders who stake, according to Stake DAO's reports"
+    },
+    {
+     "fr": "Rachats de SDT mis en pause en septembre 2026",
+     "en": "SDT buybacks paused in September 2026"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat SDT (Ethereum)",
+      "en": "SDT contract (Ethereum)"
+     },
+     "valeur": "0x73968b9a57c6E53d41345FD57a6E6ae27d6CDB2F"
+    },
+    {
+     "label": {
+      "fr": "Contrat de staking, vlSDT (Ethereum)",
+      "en": "Staking contract, vlSDT (Ethereum)"
+     },
+     "valeur": "0x94818A7baa7e9F5dC62ce4da1B52ef9a760b80B8"
+    },
+    {
+     "label": {
+      "fr": "Ancien contrat de blocage, veSDT (Ethereum)",
+      "en": "Old locking contract, veSDT (Ethereum)"
+     },
+     "valeur": "0x0C30476f66034E11782938DF8e4384970B6c9e8a"
+    }
+   ],
+   "sources": [
+    {
+     "label": {
+      "fr": "Stake DAO : le token SDT et vlSDT",
+      "en": "Stake DAO: the SDT token and vlSDT"
+     },
+     "url": "https://docs.stakedao.org/sdt",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Stake DAO : passage de veSDT à vlSDT",
+      "en": "Stake DAO: move from veSDT to vlSDT"
+     },
+     "url": "https://app.stakedao.org/blog/migrating-from-vesdt-to-vlsdt",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Stake DAO : rapport de juin 2026",
+      "en": "Stake DAO: June 2026 report"
+     },
+     "url": "https://gov.stakedao.org/t/stake-dao-association-june-2026-report/1143",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Stake DAO : rapport de novembre 2026",
+      "en": "Stake DAO: November 2026 report"
+     },
+     "url": "https://gov.stakedao.org/t/stake-dao-association-november-2026-report/1241",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Stake DAO : compte rendu de l'incident vsdCRV du 27/05/2026",
+      "en": "Stake DAO: report on the vsdCRV incident of 27 May 2026"
+     },
+     "url": "https://www.stakedao.org/blog/incident-disclosure-27-05-2026",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Stake DAO : compensation des adresses touchées (vote SDGP-70)",
+      "en": "Stake DAO: compensation of affected addresses (SDGP-70 vote)"
+     },
+     "url": "https://gov.stakedao.org/t/sdgp-70-authorize-a-voluntary-ex-gratia-support-distribution-to-users-affected-by-the-may-27-2026-vsdcrv-incident/1134",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Notre relevé : rapports de Stake DAO et DefiLlama, mois par mois",
+      "en": "Our record: Stake DAO's reports and DefiLlama, month by month"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : revenus et montants reversés",
+      "en": "DefiLlama: revenue and amounts returned"
+     },
+     "url": "https://defillama.com/protocol/stake-dao",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Stake DAO",
+      "en": "DefiLlama code: Stake DAO"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/stakedao/index.ts",
+     "type": "agrégateur"
+    }
+   ],
+   "verifie_le": "2026-12-30",
+   "statut": "beta"
   }
  ]
 }

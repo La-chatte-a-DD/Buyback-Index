@@ -1,0 +1,3195 @@
+{
+ "a_propos": "Circulation de Blackhole reconstituée on-chain. Méthode : en-tête de recherche/circulation_blackhole.py.",
+ "calcule_le": "2026-12-30T11:03:21+00:00",
+ "regle": "coingecko",
+ "date_debut": "2025-12-15",
+ "date_fin": "2026-12-15",
+ "debut": 214547117.5414115,
+ "fin": 339051645.14185244,
+ "facteur_dilution": 0.6327859505051192,
+ "facteur_dilution_prudent": 0.6327859505051192,
+ "jours_controles": 352,
+ "jours_ecartes": [
+  "2025-12-15",
+  "2025-12-22",
+  "2026-01-18",
+  "2026-02-11"
+ ],
+ "rpc": "https://avalanche-c-chain-rpc.publicnode.com",
+ "contrat": "0xcd94a87696fac69edae3a70fe5725307ae1c43f6",
+ "exclus": {
+  "contrat_VotingEscrow": "0xeac562811cc6abdbb2c9ee88719eca4ee79ad763"
+ },
+ "source": "https://docs.blackhole.xyz/technical-amm-documentation",
+ "par_jour": [
+  {
+   "date": "2025-12-15",
+   "offre_totale": 215961061.90186942,
+   "bloques": 1413944.3604579263,
+   "circulation": 214547117.5414115,
+   "coingecko": 215189810.8573113,
+   "recul_secondes": 43200,
+   "ecart_pct": 0.1914
+  },
+  {
+   "date": "2025-12-22",
+   "offre_totale": 218623757.23937345,
+   "bloques": 1371725.7111867818,
+   "circulation": 217252031.52818668,
+   "coingecko": 217680888.94380105,
+   "recul_secondes": 43200,
+   "ecart_pct": 0.1463
+  },
+  {
+   "date": "2025-12-31",
+   "offre_totale": 220604839.84258515,
+   "bloques": 1388170.986370127,
+   "circulation": 219216668.85621503,
+   "coingecko": 219282358.1867663,
+   "recul_secondes": 0,
+   "ecart_pct": 0.03
+  },
+  {
+   "date": "2026-01-01",
+   "offre_totale": 218713422.4335705,
+   "bloques": 1389967.89263347,
+   "circulation": 217323454.54093704,
+   "coingecko": 217811930.48941824,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-01-02",
+   "offre_totale": 230926104.0718423,
+   "bloques": 1391438.5615920848,
+   "circulation": 229534665.51025024,
+   "coingecko": 229543360.13933253,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0038
+  },
+  {
+   "date": "2026-01-03",
+   "offre_totale": 230501175.17998806,
+   "bloques": 1395452.3171832585,
+   "circulation": 229105722.8628048,
+   "coingecko": 229129903.43337595,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0106
+  },
+  {
+   "date": "2026-01-04",
+   "offre_totale": 229383800.4697169,
+   "bloques": 1437365.7330667097,
+   "circulation": 227946434.7366502,
+   "coingecko": 228135339.14342588,
+   "recul_secondes": 3600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-01-05",
+   "offre_totale": 229057209.45630673,
+   "bloques": 1442607.3381330562,
+   "circulation": 227614602.11817366,
+   "coingecko": 227616137.21338072,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0007
+  },
+  {
+   "date": "2026-01-06",
+   "offre_totale": 228508310.53793412,
+   "bloques": 1446634.8051215184,
+   "circulation": 227061675.7328126,
+   "coingecko": 227066586.52660298,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0022
+  },
+  {
+   "date": "2026-01-07",
+   "offre_totale": 227569575.04209033,
+   "bloques": 1446807.9942021114,
+   "circulation": 226122767.0478882,
+   "coingecko": 226219127.8775528,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0426
+  },
+  {
+   "date": "2026-01-08",
+   "offre_totale": 235989328.55948323,
+   "bloques": 1447732.1139548142,
+   "circulation": 234541596.44552842,
+   "coingecko": 221005751.6984809,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0031
+  },
+  {
+   "date": "2026-01-09",
+   "offre_totale": 233696723.03605273,
+   "bloques": 1445296.2965719497,
+   "circulation": 232251426.73948076,
+   "coingecko": 232255659.45120838,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0018
+  },
+  {
+   "date": "2026-01-10",
+   "offre_totale": 230861872.25483295,
+   "bloques": 1445543.3304511877,
+   "circulation": 229416328.92438176,
+   "coingecko": 229427689.9107168,
+   "recul_secondes": 0,
+   "ecart_pct": 0.005
+  },
+  {
+   "date": "2026-01-11",
+   "offre_totale": 230166300.67564914,
+   "bloques": 1451568.9316784802,
+   "circulation": 228714731.74397066,
+   "coingecko": 228724483.04098222,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0043
+  },
+  {
+   "date": "2026-01-12",
+   "offre_totale": 229486416.25743502,
+   "bloques": 1452587.4773039564,
+   "circulation": 228033828.78013107,
+   "coingecko": 228034852.82532313,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-01-13",
+   "offre_totale": 228893280.7827826,
+   "bloques": 1458036.7689600266,
+   "circulation": 227435244.0138226,
+   "coingecko": 227439879.92540717,
+   "recul_secondes": 0,
+   "ecart_pct": 0.002
+  },
+  {
+   "date": "2026-01-14",
+   "offre_totale": 228148324.9561934,
+   "bloques": 1458064.7710910877,
+   "circulation": 226690260.1851023,
+   "coingecko": 226698797.47048384,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0038
+  },
+  {
+   "date": "2026-01-15",
+   "offre_totale": 237371014.14104462,
+   "bloques": 1459589.1077704001,
+   "circulation": 235911425.0332742,
+   "coingecko": 222504321.8580759,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-01-16",
+   "offre_totale": 236339062.4653937,
+   "bloques": 1466642.8871630505,
+   "circulation": 234872419.57823065,
+   "coingecko": 234879421.80881026,
+   "recul_secondes": 0,
+   "ecart_pct": 0.003
+  },
+  {
+   "date": "2026-01-17",
+   "offre_totale": 236123203.9924037,
+   "bloques": 1471584.1215031936,
+   "circulation": 234651619.87090048,
+   "coingecko": 234686654.3823627,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0149
+  },
+  {
+   "date": "2026-01-18",
+   "offre_totale": 234236438.44254637,
+   "bloques": 1470747.9807710533,
+   "circulation": 232765690.4617753,
+   "coingecko": 232491437.62006864,
+   "recul_secondes": 0,
+   "ecart_pct": 0.118
+  },
+  {
+   "date": "2026-01-19",
+   "offre_totale": 233941028.5051465,
+   "bloques": 1470769.4965703487,
+   "circulation": 232470259.00857615,
+   "coingecko": 232474880.26793814,
+   "recul_secondes": 0,
+   "ecart_pct": 0.002
+  },
+  {
+   "date": "2026-01-20",
+   "offre_totale": 233207945.22825074,
+   "bloques": 1479300.3510373847,
+   "circulation": 231728644.87721333,
+   "coingecko": 231732504.22936502,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0017
+  },
+  {
+   "date": "2026-01-21",
+   "offre_totale": 232067903.1354136,
+   "bloques": 1461344.2336996356,
+   "circulation": 230606558.90171394,
+   "coingecko": 230618633.36078244,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0052
+  },
+  {
+   "date": "2026-01-22",
+   "offre_totale": 242228867.1214663,
+   "bloques": 1484003.4647683406,
+   "circulation": 240744863.65669796,
+   "coingecko": 227471904.28462774,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-01-23",
+   "offre_totale": 240938443.60078126,
+   "bloques": 1493398.903505411,
+   "circulation": 239445044.69727585,
+   "coingecko": 239446787.32608274,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0007
+  },
+  {
+   "date": "2026-01-24",
+   "offre_totale": 240198607.7470076,
+   "bloques": 1493925.363485411,
+   "circulation": 238704682.3835222,
+   "coingecko": 238791816.19608757,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0365
+  },
+  {
+   "date": "2026-01-25",
+   "offre_totale": 239746129.65830848,
+   "bloques": 1494004.3687097917,
+   "circulation": 238252125.2895987,
+   "coingecko": 238254014.75037938,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0008
+  },
+  {
+   "date": "2026-01-26",
+   "offre_totale": 239579751.73382726,
+   "bloques": 1503970.42184613,
+   "circulation": 238075781.31198114,
+   "coingecko": 238090631.8643134,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0062
+  },
+  {
+   "date": "2026-01-27",
+   "offre_totale": 239118593.29189998,
+   "bloques": 1528905.501111319,
+   "circulation": 237589687.79078865,
+   "coingecko": 237665538.6083133,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0319
+  },
+  {
+   "date": "2026-01-28",
+   "offre_totale": 237626293.87072176,
+   "bloques": 1529305.501111319,
+   "circulation": 236096988.36961046,
+   "coingecko": 236175727.90865436,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0333
+  },
+  {
+   "date": "2026-01-29",
+   "offre_totale": 244643573.94982794,
+   "bloques": 1536441.0115700634,
+   "circulation": 243107132.93825787,
+   "coingecko": 229968736.16511884,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-01-30",
+   "offre_totale": 242779644.26315132,
+   "bloques": 1540265.7783558248,
+   "circulation": 241239378.4847955,
+   "coingecko": 241260291.35120714,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0087
+  },
+  {
+   "date": "2026-01-31",
+   "offre_totale": 238312762.33023238,
+   "bloques": 1533424.2695157458,
+   "circulation": 236779338.06071663,
+   "coingecko": 236787699.78901815,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0035
+  },
+  {
+   "date": "2026-02-01",
+   "offre_totale": 237372242.22641093,
+   "bloques": 1533427.6361855867,
+   "circulation": 235838814.59022534,
+   "coingecko": 235844355.23778507,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0023
+  },
+  {
+   "date": "2026-02-02",
+   "offre_totale": 236064435.06913656,
+   "bloques": 1541426.4091791103,
+   "circulation": 234523008.65995747,
+   "coingecko": 234535127.04927588,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0052
+  },
+  {
+   "date": "2026-02-03",
+   "offre_totale": 235580741.99510717,
+   "bloques": 1542763.6810896457,
+   "circulation": 234037978.31401753,
+   "coingecko": 234048424.34699798,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0045
+  },
+  {
+   "date": "2026-02-04",
+   "offre_totale": 234862705.4036849,
+   "bloques": 1543007.1403409666,
+   "circulation": 233319698.26334393,
+   "coingecko": 233330982.58041525,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0048
+  },
+  {
+   "date": "2026-02-05",
+   "offre_totale": 232455239.01412848,
+   "bloques": 1543212.7730335423,
+   "circulation": 230912026.24109495,
+   "coingecko": 230915122.38033387,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0013
+  },
+  {
+   "date": "2026-02-06",
+   "offre_totale": 244470899.19662318,
+   "bloques": 1555352.7466881946,
+   "circulation": 242915546.449935,
+   "coingecko": 242943032.62054852,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0113
+  },
+  {
+   "date": "2026-02-07",
+   "offre_totale": 242519888.808605,
+   "bloques": 1620247.4579875546,
+   "circulation": 240899641.35061744,
+   "coingecko": 240900043.33704418,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-02-08",
+   "offre_totale": 242332232.94647098,
+   "bloques": 1632030.1262072648,
+   "circulation": 240700202.8202637,
+   "coingecko": 240701568.71768513,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0006
+  },
+  {
+   "date": "2026-02-09",
+   "offre_totale": 242033404.18854815,
+   "bloques": 1634326.4548687323,
+   "circulation": 240399077.73367944,
+   "coingecko": 240399155.89507,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-02-10",
+   "offre_totale": 241516190.17306453,
+   "bloques": 1638075.6635946862,
+   "circulation": 239878114.50946984,
+   "coingecko": 239885107.71156493,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0029
+  },
+  {
+   "date": "2026-02-11",
+   "offre_totale": 240051776.71759886,
+   "bloques": 1651027.8900046877,
+   "circulation": 238400748.82759416,
+   "coingecko": 232787301.1210254,
+   "recul_secondes": 0,
+   "ecart_pct": 2.4114
+  },
+  {
+   "date": "2026-02-12",
+   "offre_totale": 244467487.45387438,
+   "bloques": 1655226.6807999928,
+   "circulation": 242812260.7730744,
+   "coingecko": 229935822.5147641,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0011
+  },
+  {
+   "date": "2026-02-13",
+   "offre_totale": 242924966.8255977,
+   "bloques": 1663968.4295680495,
+   "circulation": 241260998.39602965,
+   "coingecko": 241280913.65718678,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0083
+  },
+  {
+   "date": "2026-02-14",
+   "offre_totale": 241852380.07047328,
+   "bloques": 1665434.706668581,
+   "circulation": 240186945.3638047,
+   "coingecko": 240290518.6090574,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0431
+  },
+  {
+   "date": "2026-02-15",
+   "offre_totale": 237088398.14274737,
+   "bloques": 1668840.0409807418,
+   "circulation": 235419558.10176662,
+   "coingecko": 235425327.99609026,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0025
+  },
+  {
+   "date": "2026-02-16",
+   "offre_totale": 234633058.447007,
+   "bloques": 1668857.3000677114,
+   "circulation": 232964201.14693928,
+   "coingecko": 232964545.25284404,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-02-17",
+   "offre_totale": 225569919.4186883,
+   "bloques": 1710876.7633684634,
+   "circulation": 223859042.65531984,
+   "coingecko": 224305029.4119115,
+   "recul_secondes": 3600,
+   "ecart_pct": 0.0037
+  },
+  {
+   "date": "2026-02-18",
+   "offre_totale": 222020578.29957175,
+   "bloques": 1720406.9099615635,
+   "circulation": 220300171.38961017,
+   "coingecko": 220300254.89516866,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-02-19",
+   "offre_totale": 220179052.3006067,
+   "bloques": 1723764.7752431496,
+   "circulation": 218455287.52536353,
+   "coingecko": 218455390.3084106,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-02-20",
+   "offre_totale": 232200936.3924707,
+   "bloques": 1751764.4857607856,
+   "circulation": 230449171.9067099,
+   "coingecko": 230459107.3112378,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0043
+  },
+  {
+   "date": "2026-02-21",
+   "offre_totale": 231913156.73574728,
+   "bloques": 1757825.9848271406,
+   "circulation": 230155330.75092012,
+   "coingecko": 230157995.28387827,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0012
+  },
+  {
+   "date": "2026-02-22",
+   "offre_totale": 231833640.8853069,
+   "bloques": 1757384.402419617,
+   "circulation": 230076256.48288727,
+   "coingecko": 230076319.02353418,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-02-23",
+   "offre_totale": 231754170.2111925,
+   "bloques": 1965003.7912484014,
+   "circulation": 229789166.41994408,
+   "coingecko": 229789873.12116012,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-02-24",
+   "offre_totale": 229888802.54384965,
+   "bloques": 1967460.2119064988,
+   "circulation": 227921342.33194315,
+   "coingecko": 227925466.5918009,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0018
+  },
+  {
+   "date": "2026-02-25",
+   "offre_totale": 226499501.1643377,
+   "bloques": 1967456.2119064988,
+   "circulation": 224532044.9524312,
+   "coingecko": 224532052.6474298,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-02-26",
+   "offre_totale": 216907318.16933662,
+   "bloques": 1968118.232291334,
+   "circulation": 214939199.93704528,
+   "coingecko": 214939541.8743429,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-02-27",
+   "offre_totale": 228438136.86329907,
+   "bloques": 1976090.6492637496,
+   "circulation": 226462046.21403533,
+   "coingecko": 226462229.30934626,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-02-28",
+   "offre_totale": 228325769.07194528,
+   "bloques": 1976246.2183061247,
+   "circulation": 226349522.85363916,
+   "coingecko": 226385802.49750057,
+   "recul_secondes": 0,
+   "ecart_pct": 0.016
+  },
+  {
+   "date": "2026-03-01",
+   "offre_totale": 227984512.95101994,
+   "bloques": 1976248.4575663132,
+   "circulation": 226008264.49345362,
+   "coingecko": 226008568.837223,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-03-02",
+   "offre_totale": 226911499.70600706,
+   "bloques": 1978389.5872693388,
+   "circulation": 224933110.11873773,
+   "coingecko": 224933253.72267386,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-03-03",
+   "offre_totale": 226758538.04358667,
+   "bloques": 1978389.5884392573,
+   "circulation": 224780148.45514742,
+   "coingecko": 224782281.52091685,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-03-04",
+   "offre_totale": 220939262.84737682,
+   "bloques": 2044206.0719110304,
+   "circulation": 218895056.7754658,
+   "coingecko": 218901209.51599926,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0028
+  },
+  {
+   "date": "2026-03-05",
+   "offre_totale": 218652288.68293914,
+   "bloques": 2044645.218997553,
+   "circulation": 216607643.4639416,
+   "coingecko": 204112238.43305463,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-06",
+   "offre_totale": 213097602.76380467,
+   "bloques": 2063436.1899540015,
+   "circulation": 211034166.5738507,
+   "coingecko": 211034362.3463716,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-03-07",
+   "offre_totale": 213014614.70690364,
+   "bloques": 2065902.1899540015,
+   "circulation": 210948712.51694965,
+   "coingecko": 210948746.67766178,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-08",
+   "offre_totale": 212809489.39108175,
+   "bloques": 2065906.1977234252,
+   "circulation": 210743583.19335833,
+   "coingecko": 210744928.673946,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0006
+  },
+  {
+   "date": "2026-03-09",
+   "offre_totale": 212767835.63697666,
+   "bloques": 2065908.0677058203,
+   "circulation": 210701927.56927085,
+   "coingecko": 210702466.5412322,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-03-10",
+   "offre_totale": 207974098.02461523,
+   "bloques": 2066006.9772938052,
+   "circulation": 205908091.04732144,
+   "coingecko": 205923719.7095868,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0076
+  },
+  {
+   "date": "2026-03-11",
+   "offre_totale": 207743329.8299087,
+   "bloques": 2068997.743660417,
+   "circulation": 205674332.08624828,
+   "coingecko": 205674337.84175757,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-12",
+   "offre_totale": 201399569.55986682,
+   "bloques": 2050671.686735733,
+   "circulation": 199348897.8731311,
+   "coingecko": 199490249.7843133,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-13",
+   "offre_totale": 210746461.5615695,
+   "bloques": 2053068.4845101754,
+   "circulation": 208693393.07705933,
+   "coingecko": 208694364.62011132,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0005
+  },
+  {
+   "date": "2026-03-14",
+   "offre_totale": 210574408.36942306,
+   "bloques": 2053349.8979919348,
+   "circulation": 208521058.4714311,
+   "coingecko": 208521179.59445417,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-03-15",
+   "offre_totale": 210409027.9864417,
+   "bloques": 2057473.706761694,
+   "circulation": 208351554.27967998,
+   "coingecko": 208355127.5932356,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0017
+  },
+  {
+   "date": "2026-03-16",
+   "offre_totale": 210240001.48334053,
+   "bloques": 2066406.495841469,
+   "circulation": 208173594.98749906,
+   "coingecko": 208173898.32203892,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-03-17",
+   "offre_totale": 205934106.68599856,
+   "bloques": 2092051.0134449624,
+   "circulation": 203842055.6725536,
+   "coingecko": 203847684.52637705,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0028
+  },
+  {
+   "date": "2026-03-18",
+   "offre_totale": 205522778.57691956,
+   "bloques": 2093004.6698739682,
+   "circulation": 203429773.9070456,
+   "coingecko": 203434803.9898599,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0025
+  },
+  {
+   "date": "2026-03-19",
+   "offre_totale": 208071747.32163367,
+   "bloques": 2094100.8390439104,
+   "circulation": 205977646.48258975,
+   "coingecko": 193729959.2324138,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-20",
+   "offre_totale": 169843469.39722756,
+   "bloques": 2088241.8689571493,
+   "circulation": 167755227.52827042,
+   "coingecko": 167758525.97908872,
+   "recul_secondes": 0,
+   "ecart_pct": 0.002
+  },
+  {
+   "date": "2026-03-21",
+   "offre_totale": 169042997.4772438,
+   "bloques": 2087996.100001264,
+   "circulation": 166955001.37724254,
+   "coingecko": 166956920.55070993,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0011
+  },
+  {
+   "date": "2026-03-22",
+   "offre_totale": 168967082.70346424,
+   "bloques": 2087087.353259709,
+   "circulation": 166879995.35020453,
+   "coingecko": 166881730.36416408,
+   "recul_secondes": 0,
+   "ecart_pct": 0.001
+  },
+  {
+   "date": "2026-03-23",
+   "offre_totale": 168851383.1166303,
+   "bloques": 2088900.512103355,
+   "circulation": 166762482.6045269,
+   "coingecko": 166762733.75203505,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-03-24",
+   "offre_totale": 168474484.807137,
+   "bloques": 2090750.4651222054,
+   "circulation": 166383734.3420148,
+   "coingecko": 166383806.6346788,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-25",
+   "offre_totale": 168032410.51779166,
+   "bloques": 2089273.9951222055,
+   "circulation": 165943136.52266946,
+   "coingecko": 165943821.6916364,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-03-26",
+   "offre_totale": 166642826.7276591,
+   "bloques": 2089588.8526748044,
+   "circulation": 164553237.8749843,
+   "coingecko": 164764519.6142214,
+   "recul_secondes": 3600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-27",
+   "offre_totale": 178055615.8530041,
+   "bloques": 2084902.2326943884,
+   "circulation": 175970713.6203097,
+   "coingecko": 175974840.87448183,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0023
+  },
+  {
+   "date": "2026-03-28",
+   "offre_totale": 177631072.3213768,
+   "bloques": 2084931.2642614287,
+   "circulation": 175546141.05711535,
+   "coingecko": 175546153.56471297,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-29",
+   "offre_totale": 177612741.34035614,
+   "bloques": 2105059.8799697137,
+   "circulation": 175507681.46038643,
+   "coingecko": 175507682.9053565,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-03-30",
+   "offre_totale": 177466065.944481,
+   "bloques": 2107014.850540971,
+   "circulation": 175359051.09394002,
+   "coingecko": 175362228.93605104,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0018
+  },
+  {
+   "date": "2026-03-31",
+   "offre_totale": 177286491.52067724,
+   "bloques": 2107140.850540971,
+   "circulation": 175179350.67013624,
+   "coingecko": 175180401.93746725,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0006
+  },
+  {
+   "date": "2026-04-01",
+   "offre_totale": 177149845.57985747,
+   "bloques": 2109927.071274486,
+   "circulation": 175039918.508583,
+   "coingecko": 175046581.89907292,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0038
+  },
+  {
+   "date": "2026-04-02",
+   "offre_totale": 182780643.2306817,
+   "bloques": 2116972.9762428254,
+   "circulation": 180663670.25443888,
+   "coingecko": 168659657.96369225,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-03",
+   "offre_totale": 181961783.61541286,
+   "bloques": 2118571.1990666916,
+   "circulation": 179843212.4163462,
+   "coingecko": 179843977.8514111,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-04-04",
+   "offre_totale": 181617915.7110305,
+   "bloques": 2119148.0888343267,
+   "circulation": 179498767.62219617,
+   "coingecko": 179737458.70396298,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-05",
+   "offre_totale": 181557240.14030632,
+   "bloques": 2119217.2173149884,
+   "circulation": 179438022.92299134,
+   "coingecko": 179438026.1518388,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-06",
+   "offre_totale": 181449527.84011802,
+   "bloques": 2142034.265684463,
+   "circulation": 179307493.57443357,
+   "coingecko": 179307500.51172385,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-07",
+   "offre_totale": 180256881.75887594,
+   "bloques": 2150981.371233521,
+   "circulation": 178105900.3876424,
+   "coingecko": 178105930.42458153,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-08",
+   "offre_totale": 180211687.12213543,
+   "bloques": 2175592.836688678,
+   "circulation": 178036094.28544676,
+   "coingecko": 178040939.44891122,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0027
+  },
+  {
+   "date": "2026-04-09",
+   "offre_totale": 173254710.49146885,
+   "bloques": 2098044.1260973033,
+   "circulation": 171156666.36537156,
+   "coingecko": 171161666.3653715,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0029
+  },
+  {
+   "date": "2026-04-10",
+   "offre_totale": 184325120.11799398,
+   "bloques": 2236451.871903894,
+   "circulation": 182088668.24609008,
+   "coingecko": 182098589.8581546,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0054
+  },
+  {
+   "date": "2026-04-11",
+   "offre_totale": 184218805.30029646,
+   "bloques": 2240424.422338713,
+   "circulation": 181978380.87795776,
+   "coingecko": 181978381.42022216,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-12",
+   "offre_totale": 184072051.0786303,
+   "bloques": 2242249.537339104,
+   "circulation": 181829801.5412912,
+   "coingecko": 181831453.26075685,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-04-13",
+   "offre_totale": 183294407.43351004,
+   "bloques": 2241851.34659065,
+   "circulation": 181052556.08691937,
+   "coingecko": 181052575.24519175,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-14",
+   "offre_totale": 182628315.00018418,
+   "bloques": 2263105.9477690673,
+   "circulation": 180365209.0524151,
+   "coingecko": 180378537.83644012,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0074
+  },
+  {
+   "date": "2026-04-15",
+   "offre_totale": 182476646.35472795,
+   "bloques": 2264324.878367201,
+   "circulation": 180212321.47636074,
+   "coingecko": 180212418.69405028,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-04-16",
+   "offre_totale": 180810349.2915313,
+   "bloques": 2284269.556943472,
+   "circulation": 178526079.73458785,
+   "coingecko": 178526079.73458782,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-17",
+   "offre_totale": 191847858.4690758,
+   "bloques": 2300069.169686495,
+   "circulation": 189547789.2993893,
+   "coingecko": 189560693.8900645,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0068
+  },
+  {
+   "date": "2026-04-18",
+   "offre_totale": 191552750.74335155,
+   "bloques": 2300959.365269066,
+   "circulation": 189251791.37808248,
+   "coingecko": 189252716.40494454,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0005
+  },
+  {
+   "date": "2026-04-19",
+   "offre_totale": 189946890.17379358,
+   "bloques": 2300959.365269066,
+   "circulation": 187645930.80852452,
+   "coingecko": 187646405.35337463,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-04-20",
+   "offre_totale": 189582167.80688488,
+   "bloques": 2319080.880355523,
+   "circulation": 187263086.92652935,
+   "coingecko": 187263212.85417977,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-04-21",
+   "offre_totale": 189450340.44640052,
+   "bloques": 2320842.112738628,
+   "circulation": 187129498.33366188,
+   "coingecko": 187129735.11369637,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-04-22",
+   "offre_totale": 189140446.9853971,
+   "bloques": 2320845.423889464,
+   "circulation": 186819601.56150764,
+   "coingecko": 186819606.61996654,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-23",
+   "offre_totale": 184140903.44421983,
+   "bloques": 2319985.3191331844,
+   "circulation": 181820918.12508664,
+   "coingecko": 181823001.309452,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0011
+  },
+  {
+   "date": "2026-04-24",
+   "offre_totale": 194617821.5376251,
+   "bloques": 2338039.547314995,
+   "circulation": 192279781.9903101,
+   "coingecko": 192492876.9392507,
+   "recul_secondes": 3600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-25",
+   "offre_totale": 190129580.58130893,
+   "bloques": 2339051.4990811707,
+   "circulation": 187790529.08222777,
+   "coingecko": 187792310.78798515,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-04-26",
+   "offre_totale": 190031063.54084438,
+   "bloques": 2346190.1095345053,
+   "circulation": 187684873.43130988,
+   "coingecko": 187684874.4556364,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-04-27",
+   "offre_totale": 189821816.39154157,
+   "bloques": 2347652.046942311,
+   "circulation": 187474164.34459925,
+   "coingecko": 187478415.96515557,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0023
+  },
+  {
+   "date": "2026-04-28",
+   "offre_totale": 189763694.42781696,
+   "bloques": 2347783.918298972,
+   "circulation": 187415910.50951797,
+   "coingecko": 187416526.42886114,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-04-29",
+   "offre_totale": 189717299.78196728,
+   "bloques": 2350017.9344571754,
+   "circulation": 187367281.8475101,
+   "coingecko": 187369416.6988187,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0011
+  },
+  {
+   "date": "2026-04-30",
+   "offre_totale": 178333773.5518952,
+   "bloques": 2365432.520559771,
+   "circulation": 175968341.0313354,
+   "coingecko": 175968341.03133544,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-01",
+   "offre_totale": 189214696.77970287,
+   "bloques": 2412305.6653777617,
+   "circulation": 186802391.1143251,
+   "coingecko": 186802433.46488613,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-02",
+   "offre_totale": 188753040.82723966,
+   "bloques": 2428238.734156931,
+   "circulation": 186324802.09308273,
+   "coingecko": 186381118.03787646,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0302
+  },
+  {
+   "date": "2026-05-03",
+   "offre_totale": 187486450.38982213,
+   "bloques": 2531460.9406472053,
+   "circulation": 184954989.4491749,
+   "coingecko": 184961502.8758224,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0035
+  },
+  {
+   "date": "2026-05-04",
+   "offre_totale": 187239429.8121568,
+   "bloques": 2539486.401335965,
+   "circulation": 184699943.41082084,
+   "coingecko": 184700005.02722824,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-05",
+   "offre_totale": 187127930.42230332,
+   "bloques": 2555419.877232181,
+   "circulation": 184572510.54507115,
+   "coingecko": 184572530.3812798,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-06",
+   "offre_totale": 186154947.82685584,
+   "bloques": 2562874.273621317,
+   "circulation": 183592073.55323455,
+   "coingecko": 183592184.07636198,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-05-07",
+   "offre_totale": 184347215.27457684,
+   "bloques": 2563268.4088323396,
+   "circulation": 181783946.8657445,
+   "coingecko": 181783946.86574447,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-08",
+   "offre_totale": 195017177.91630474,
+   "bloques": 2566057.2513243845,
+   "circulation": 192451120.66498035,
+   "coingecko": 192451136.86150154,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-09",
+   "offre_totale": 193861442.13298842,
+   "bloques": 2586943.3364894884,
+   "circulation": 191274498.79649895,
+   "coingecko": 191274987.5504715,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-05-10",
+   "offre_totale": 193832712.23395473,
+   "bloques": 2624797.7610070547,
+   "circulation": 191207914.47294766,
+   "coingecko": 191207924.6820697,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-11",
+   "offre_totale": 193195395.0031918,
+   "bloques": 2651530.050540511,
+   "circulation": 190543864.9526513,
+   "coingecko": 190550198.90969738,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0033
+  },
+  {
+   "date": "2026-05-12",
+   "offre_totale": 193103497.31084466,
+   "bloques": 2803959.028113273,
+   "circulation": 190299538.28273138,
+   "coingecko": 190299576.35371333,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-13",
+   "offre_totale": 193032735.20703575,
+   "bloques": 2814605.50520335,
+   "circulation": 190218129.70183238,
+   "coingecko": 190226916.72656453,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0046
+  },
+  {
+   "date": "2026-05-14",
+   "offre_totale": 182356168.79814458,
+   "bloques": 2816084.8212835165,
+   "circulation": 179540083.97686106,
+   "coingecko": 179540083.97686097,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-15",
+   "offre_totale": 191611258.81817767,
+   "bloques": 2817810.1199203,
+   "circulation": 188793448.69825736,
+   "coingecko": 188796966.7119507,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0019
+  },
+  {
+   "date": "2026-05-16",
+   "offre_totale": 191578028.57241398,
+   "bloques": 2818116.4837058154,
+   "circulation": 188759912.0887082,
+   "coingecko": 188760226.95046157,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-05-17",
+   "offre_totale": 191474950.71341765,
+   "bloques": 2818221.077679047,
+   "circulation": 188656729.6357386,
+   "coingecko": 188656729.63573855,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-18",
+   "offre_totale": 191117605.52261043,
+   "bloques": 2818221.077679047,
+   "circulation": 188299384.4449314,
+   "coingecko": 188301410.85895646,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0011
+  },
+  {
+   "date": "2026-05-19",
+   "offre_totale": 191021778.79653484,
+   "bloques": 2818475.5642301757,
+   "circulation": 188203303.23230466,
+   "coingecko": 188203303.23230466,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-20",
+   "offre_totale": 190706631.25325066,
+   "bloques": 2818476.845516801,
+   "circulation": 187888154.40773386,
+   "coingecko": 187888154.4077338,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-21",
+   "offre_totale": 188177354.4623924,
+   "bloques": 2818951.0379198124,
+   "circulation": 185358403.42447257,
+   "coingecko": 185358403.42447248,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-22",
+   "offre_totale": 198375549.77622718,
+   "bloques": 2820769.850907062,
+   "circulation": 195554779.92532012,
+   "coingecko": 195554857.01194048,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-23",
+   "offre_totale": 197832691.89049593,
+   "bloques": 2822134.5167560666,
+   "circulation": 195010557.37373984,
+   "coingecko": 195011088.55030504,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-05-24",
+   "offre_totale": 197649930.30188236,
+   "bloques": 2822301.6863491787,
+   "circulation": 194827628.6155332,
+   "coingecko": 194829197.38090312,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0008
+  },
+  {
+   "date": "2026-05-25",
+   "offre_totale": 197534659.472903,
+   "bloques": 2822301.6863491787,
+   "circulation": 194712357.78655386,
+   "coingecko": 194712358.2563407,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-26",
+   "offre_totale": 196709444.50828612,
+   "bloques": 2920542.0052878777,
+   "circulation": 193788902.50299823,
+   "coingecko": 193788987.87512404,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-27",
+   "offre_totale": 196216766.816572,
+   "bloques": 2936487.761815079,
+   "circulation": 193280279.05475694,
+   "coingecko": 193504965.26170132,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-05-28",
+   "offre_totale": 200300824.52432057,
+   "bloques": 2953338.4694282277,
+   "circulation": 197347486.05489233,
+   "coingecko": 186288731.36183143,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0096
+  },
+  {
+   "date": "2026-05-29",
+   "offre_totale": 199406037.3785307,
+   "bloques": 2953488.3216975043,
+   "circulation": 196452549.0568332,
+   "coingecko": 196452682.13701493,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-05-30",
+   "offre_totale": 199195117.54608595,
+   "bloques": 2957992.0807397803,
+   "circulation": 196237125.4653462,
+   "coingecko": 196246954.63002673,
+   "recul_secondes": 0,
+   "ecart_pct": 0.005
+  },
+  {
+   "date": "2026-05-31",
+   "offre_totale": 199171787.209821,
+   "bloques": 2958007.5603872337,
+   "circulation": 196213779.64943376,
+   "coingecko": 196214196.61525717,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-06-01",
+   "offre_totale": 199004301.37147054,
+   "bloques": 3120185.4323150306,
+   "circulation": 195884115.93915552,
+   "coingecko": 195885505.15883496,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0007
+  },
+  {
+   "date": "2026-06-02",
+   "offre_totale": 198982535.0947857,
+   "bloques": 3140922.4596188096,
+   "circulation": 195841612.63516688,
+   "coingecko": 195841644.85267243,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-03",
+   "offre_totale": 198675287.1926224,
+   "bloques": 3142166.6818775823,
+   "circulation": 195533120.5107448,
+   "coingecko": 195535701.9851207,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0013
+  },
+  {
+   "date": "2026-06-04",
+   "offre_totale": 194251024.47752625,
+   "bloques": 3293294.9185542203,
+   "circulation": 190957729.55897203,
+   "coingecko": 190993099.97775197,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0185
+  },
+  {
+   "date": "2026-06-05",
+   "offre_totale": 204232311.3768374,
+   "bloques": 3283995.274595947,
+   "circulation": 200948316.10224146,
+   "coingecko": 200988851.23707536,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0202
+  },
+  {
+   "date": "2026-06-06",
+   "offre_totale": 202314665.2206324,
+   "bloques": 3312712.9283104707,
+   "circulation": 199001952.29232195,
+   "coingecko": 199006798.55239612,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0024
+  },
+  {
+   "date": "2026-06-07",
+   "offre_totale": 201750879.56088024,
+   "bloques": 3313720.613024766,
+   "circulation": 198437158.94785547,
+   "coingecko": 198437494.76892394,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-06-08",
+   "offre_totale": 201444895.96337864,
+   "bloques": 3313722.557836578,
+   "circulation": 198131173.40554208,
+   "coingecko": 198133389.1819896,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0011
+  },
+  {
+   "date": "2026-06-09",
+   "offre_totale": 200865997.2667502,
+   "bloques": 3313793.5825009225,
+   "circulation": 197552203.68424928,
+   "coingecko": 197552277.34509817,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-10",
+   "offre_totale": 200788653.91924623,
+   "bloques": 3313797.5825009225,
+   "circulation": 197474856.3367453,
+   "coingecko": 197478997.11613566,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0021
+  },
+  {
+   "date": "2026-06-11",
+   "offre_totale": 197058120.36388716,
+   "bloques": 3324481.4818839068,
+   "circulation": 193733638.88200325,
+   "coingecko": 193750906.59982687,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0089
+  },
+  {
+   "date": "2026-06-12",
+   "offre_totale": 207110986.57765642,
+   "bloques": 3326763.5778114223,
+   "circulation": 203784222.999845,
+   "coingecko": 203796797.4870427,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0062
+  },
+  {
+   "date": "2026-06-13",
+   "offre_totale": 206748636.91712293,
+   "bloques": 3366764.527546367,
+   "circulation": 203381872.38957658,
+   "coingecko": 203576565.39598092,
+   "recul_secondes": 3600,
+   "ecart_pct": 0.0195
+  },
+  {
+   "date": "2026-06-14",
+   "offre_totale": 206712711.58942637,
+   "bloques": 3366791.9625850515,
+   "circulation": 203345919.6268413,
+   "coingecko": 203346836.43757054,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0005
+  },
+  {
+   "date": "2026-06-15",
+   "offre_totale": 206665820.9839192,
+   "bloques": 3376061.72337817,
+   "circulation": 203289759.26054105,
+   "coingecko": 203305875.1317734,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0079
+  },
+  {
+   "date": "2026-06-16",
+   "offre_totale": 206645823.37526345,
+   "bloques": 3389099.360133755,
+   "circulation": 203256724.0151297,
+   "coingecko": 203256753.08190674,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-17",
+   "offre_totale": 206588266.78140453,
+   "bloques": 3389099.360133755,
+   "circulation": 203199167.4212708,
+   "coingecko": 203199193.64519992,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-18",
+   "offre_totale": 206371361.3153884,
+   "bloques": 3389526.5017368495,
+   "circulation": 202981834.81365156,
+   "coingecko": 202984833.90968326,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0015
+  },
+  {
+   "date": "2026-06-19",
+   "offre_totale": 216519089.36233893,
+   "bloques": 3415780.915368507,
+   "circulation": 213103308.44697043,
+   "coingecko": 213103440.23971862,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-06-20",
+   "offre_totale": 216365354.4583955,
+   "bloques": 3437039.751200444,
+   "circulation": 212928314.70719507,
+   "coingecko": 212930165.96401498,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-06-21",
+   "offre_totale": 216268932.5674598,
+   "bloques": 3437040.453235037,
+   "circulation": 212831892.11422476,
+   "coingecko": 212831894.96437117,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-22",
+   "offre_totale": 216002065.3839852,
+   "bloques": 3437040.553072181,
+   "circulation": 212565024.83091304,
+   "coingecko": 212565069.9806373,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-23",
+   "offre_totale": 215429012.89205027,
+   "bloques": 3064282.4778785273,
+   "circulation": 212364730.41417173,
+   "coingecko": 212404497.72704875,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0187
+  },
+  {
+   "date": "2026-06-24",
+   "offre_totale": 215199969.14962402,
+   "bloques": 3975597.9018735453,
+   "circulation": 211224371.24775046,
+   "coingecko": 211224382.05621183,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-25",
+   "offre_totale": 223578746.31341863,
+   "bloques": 4016210.774638654,
+   "circulation": 219562535.53877997,
+   "coingecko": 209192721.06044784,
+   "recul_secondes": 10800,
+   "ecart_pct": 0.0178
+  },
+  {
+   "date": "2026-06-26",
+   "offre_totale": 221854876.7223092,
+   "bloques": 3452787.6283425963,
+   "circulation": 218402089.0939666,
+   "coingecko": 218404202.40111798,
+   "recul_secondes": 0,
+   "ecart_pct": 0.001
+  },
+  {
+   "date": "2026-06-27",
+   "offre_totale": 221771017.24448845,
+   "bloques": 3452847.0802298253,
+   "circulation": 218318170.16425863,
+   "coingecko": 218334559.2839594,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0075
+  },
+  {
+   "date": "2026-06-28",
+   "offre_totale": 221712831.4824668,
+   "bloques": 3454420.3066849653,
+   "circulation": 218258411.17578182,
+   "coingecko": 218265413.65610763,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0032
+  },
+  {
+   "date": "2026-06-29",
+   "offre_totale": 221664208.2658525,
+   "bloques": 3454420.5733163333,
+   "circulation": 218209787.69253618,
+   "coingecko": 218209787.69253618,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-06-30",
+   "offre_totale": 221582494.1195742,
+   "bloques": 3455420.5733163333,
+   "circulation": 218127073.54625785,
+   "coingecko": 218127073.54625788,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-01",
+   "offre_totale": 219164543.60646966,
+   "bloques": 3457067.5733163333,
+   "circulation": 215707476.03315333,
+   "coingecko": 215708233.70629296,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-07-02",
+   "offre_totale": 229431923.16627365,
+   "bloques": 3457889.4435418053,
+   "circulation": 225974033.72273186,
+   "coingecko": 215538184.0790452,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0454
+  },
+  {
+   "date": "2026-07-03",
+   "offre_totale": 229102268.34127668,
+   "bloques": 3458025.45874531,
+   "circulation": 225644242.88253137,
+   "coingecko": 225694289.36883536,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0222
+  },
+  {
+   "date": "2026-07-04",
+   "offre_totale": 229074828.29587907,
+   "bloques": 3326675.688412145,
+   "circulation": 225748152.60746694,
+   "coingecko": 225748190.71187258,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-05",
+   "offre_totale": 229057598.38537493,
+   "bloques": 3349175.688412145,
+   "circulation": 225708422.6969628,
+   "coingecko": 225732050.09509158,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0105
+  },
+  {
+   "date": "2026-07-06",
+   "offre_totale": 228978358.08412424,
+   "bloques": 3349175.688412145,
+   "circulation": 225629182.3957121,
+   "coingecko": 225642940.12963906,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0061
+  },
+  {
+   "date": "2026-07-07",
+   "offre_totale": 228955001.85384408,
+   "bloques": 3349912.48112574,
+   "circulation": 225605089.37271833,
+   "coingecko": 225614641.23482805,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0042
+  },
+  {
+   "date": "2026-07-08",
+   "offre_totale": 228918513.76355943,
+   "bloques": 3357448.926369299,
+   "circulation": 225561064.83719012,
+   "coingecko": 225561089.85407078,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-09",
+   "offre_totale": 238928561.33113617,
+   "bloques": 3357456.041860144,
+   "circulation": 235571105.28927603,
+   "coingecko": 225187132.72653207,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0198
+  },
+  {
+   "date": "2026-07-10",
+   "offre_totale": 237457308.2761445,
+   "bloques": 3360463.463866266,
+   "circulation": 234096844.81227824,
+   "coingecko": 234106198.04589066,
+   "recul_secondes": 0,
+   "ecart_pct": 0.004
+  },
+  {
+   "date": "2026-07-11",
+   "offre_totale": 236635000.4167621,
+   "bloques": 3360464.6792189805,
+   "circulation": 233274535.7375431,
+   "coingecko": 233274651.67160115,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-12",
+   "offre_totale": 236623983.77725065,
+   "bloques": 3363466.373645263,
+   "circulation": 233260517.40360537,
+   "coingecko": 233260523.320917,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-13",
+   "offre_totale": 236280097.60196233,
+   "bloques": 3363467.2858178313,
+   "circulation": 232916630.3161445,
+   "coingecko": 232920508.97590867,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0017
+  },
+  {
+   "date": "2026-07-14",
+   "offre_totale": 236247391.90380618,
+   "bloques": 3363468.4828385897,
+   "circulation": 232883923.42096758,
+   "coingecko": 232884772.131933,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-07-15",
+   "offre_totale": 235724137.57819065,
+   "bloques": 3384017.4828385897,
+   "circulation": 232340120.09535205,
+   "coingecko": 232340354.17746854,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-07-16",
+   "offre_totale": 234301168.66986495,
+   "bloques": 3385799.7115435763,
+   "circulation": 230915368.95832136,
+   "coingecko": 231419256.9270367,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-17",
+   "offre_totale": 239710271.05018532,
+   "bloques": 2711680.5416862145,
+   "circulation": 236998590.50849912,
+   "coingecko": 237000133.5879683,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0007
+  },
+  {
+   "date": "2026-07-18",
+   "offre_totale": 239296847.11602727,
+   "bloques": 2711680.5416862145,
+   "circulation": 236585166.57434106,
+   "coingecko": 236585228.53050414,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-19",
+   "offre_totale": 239194144.9071518,
+   "bloques": 2712984.5643690513,
+   "circulation": 236481160.34278274,
+   "coingecko": 236482832.31006664,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0007
+  },
+  {
+   "date": "2026-07-20",
+   "offre_totale": 239147756.21149698,
+   "bloques": 2713003.0005786195,
+   "circulation": 236434753.21091834,
+   "coingecko": 236435608.0090501,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-07-21",
+   "offre_totale": 238912115.28290823,
+   "bloques": 2713003.286316329,
+   "circulation": 236199111.9965919,
+   "coingecko": 236200031.37951076,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-07-22",
+   "offre_totale": 238820317.25794253,
+   "bloques": 2713004.353236122,
+   "circulation": 236107312.90470642,
+   "coingecko": 236107778.0220779,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-07-23",
+   "offre_totale": 235966752.17264068,
+   "bloques": 2713011.645638487,
+   "circulation": 233253740.5270022,
+   "coingecko": 233264154.86942452,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0045
+  },
+  {
+   "date": "2026-07-24",
+   "offre_totale": 245537283.6299744,
+   "bloques": 2712922.5992363184,
+   "circulation": 242824361.0307381,
+   "coingecko": 242824687.2327935,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-07-25",
+   "offre_totale": 245358434.02965328,
+   "bloques": 2712923.0319982935,
+   "circulation": 242645510.997655,
+   "coingecko": 242648232.06813014,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0011
+  },
+  {
+   "date": "2026-07-26",
+   "offre_totale": 245270645.17476183,
+   "bloques": 2712923.0319982935,
+   "circulation": 242557722.14276356,
+   "coingecko": 242557768.77569982,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-27",
+   "offre_totale": 244744284.2589178,
+   "bloques": 2712923.097046136,
+   "circulation": 242031361.16187167,
+   "coingecko": 242035381.84604287,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0017
+  },
+  {
+   "date": "2026-07-28",
+   "offre_totale": 244664000.18125287,
+   "bloques": 2712923.097046136,
+   "circulation": 241951077.08420673,
+   "coingecko": 241951079.36290756,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-07-29",
+   "offre_totale": 244637259.28583017,
+   "bloques": 2712923.989254896,
+   "circulation": 241924335.29657528,
+   "coingecko": 241931776.3630437,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0031
+  },
+  {
+   "date": "2026-07-30",
+   "offre_totale": 244455510.74875468,
+   "bloques": 2713868.100220321,
+   "circulation": 241741642.64853436,
+   "coingecko": 241751785.4313095,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0042
+  },
+  {
+   "date": "2026-07-31",
+   "offre_totale": 254122775.58670717,
+   "bloques": 2713907.927875062,
+   "circulation": 251408867.65883213,
+   "coingecko": 251410124.41306114,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0005
+  },
+  {
+   "date": "2026-08-01",
+   "offre_totale": 254025086.47554186,
+   "bloques": 2713908.840448304,
+   "circulation": 251311177.63509357,
+   "coingecko": 251313451.5111243,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-08-02",
+   "offre_totale": 254006104.09552604,
+   "bloques": 2713909.3964583203,
+   "circulation": 251292194.6990677,
+   "coingecko": 251302424.21293578,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0041
+  },
+  {
+   "date": "2026-08-03",
+   "offre_totale": 253873520.23272115,
+   "bloques": 2713913.713852465,
+   "circulation": 251159606.51886868,
+   "coingecko": 251159801.82571673,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-08-04",
+   "offre_totale": 253568125.59530565,
+   "bloques": 2713955.9468491594,
+   "circulation": 250854169.64845648,
+   "coingecko": 250854191.74041104,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-08-05",
+   "offre_totale": 253362073.92962724,
+   "bloques": 2713955.9468491594,
+   "circulation": 250648117.98277807,
+   "coingecko": 250648117.98277804,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-08-06",
+   "offre_totale": 251636776.47769925,
+   "bloques": 2723027.263825082,
+   "circulation": 248913749.21387416,
+   "coingecko": 249103444.91858602,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-08-07",
+   "offre_totale": 260519222.63847396,
+   "bloques": 2732991.3802485205,
+   "circulation": 257786231.25822544,
+   "coingecko": 257790625.77891138,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0017
+  },
+  {
+   "date": "2026-08-08",
+   "offre_totale": 260383962.8622772,
+   "bloques": 2732949.815694909,
+   "circulation": 257651013.0465823,
+   "coingecko": 257651288.43836322,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-08-09",
+   "offre_totale": 260346053.74734947,
+   "bloques": 2732995.0203605564,
+   "circulation": 257613058.7269889,
+   "coingecko": 257613101.48677275,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-08-10",
+   "offre_totale": 260205317.38207576,
+   "bloques": 2710942.9264890556,
+   "circulation": 257494374.4555867,
+   "coingecko": 257494390.94480565,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-08-11",
+   "offre_totale": 258675858.34592044,
+   "bloques": 2710944.052276654,
+   "circulation": 255964914.2936438,
+   "coingecko": 255965065.95736068,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-08-12",
+   "offre_totale": 258446863.69177106,
+   "bloques": 2713673.1615140396,
+   "circulation": 255733190.53025702,
+   "coingecko": 255848028.49259827,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0449
+  },
+  {
+   "date": "2026-08-13",
+   "offre_totale": 267821631.1070687,
+   "bloques": 2715341.15422878,
+   "circulation": 265106289.9528399,
+   "coingecko": 255376589.34048012,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0056
+  },
+  {
+   "date": "2026-08-14",
+   "offre_totale": 267485655.03304574,
+   "bloques": 2715429.860484083,
+   "circulation": 264770225.17256168,
+   "coingecko": 264770360.6465443,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-08-15",
+   "offre_totale": 267412850.5468602,
+   "bloques": 2715430.0428846315,
+   "circulation": 264697420.50397557,
+   "coingecko": 264697989.45355648,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-08-16",
+   "offre_totale": 267404924.40483892,
+   "bloques": 2258435.779114337,
+   "circulation": 265146488.62572458,
+   "coingecko": 265146533.21675086,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-08-17",
+   "offre_totale": 267323326.47234008,
+   "bloques": 2258435.976918131,
+   "circulation": 265064890.49542195,
+   "coingecko": 265123684.23673716,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0222
+  },
+  {
+   "date": "2026-08-18",
+   "offre_totale": 266694174.3988633,
+   "bloques": 2258435.976918131,
+   "circulation": 264435738.42194515,
+   "coingecko": 264556962.70190087,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0458
+  },
+  {
+   "date": "2026-08-19",
+   "offre_totale": 266675112.89351758,
+   "bloques": 2258437.0852228017,
+   "circulation": 264416675.8082948,
+   "coingecko": 264426853.3333732,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0038
+  },
+  {
+   "date": "2026-08-20",
+   "offre_totale": 274663227.2102454,
+   "bloques": 2259757.723782198,
+   "circulation": 272403469.4864632,
+   "coingecko": 262748215.79524088,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-08-21",
+   "offre_totale": 273745597.4205556,
+   "bloques": 2259803.661448004,
+   "circulation": 271485793.7591076,
+   "coingecko": 271492153.3680267,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0023
+  },
+  {
+   "date": "2026-08-22",
+   "offre_totale": 272341281.87508374,
+   "bloques": 2844582.6965766777,
+   "circulation": 269496699.1785071,
+   "coingecko": 269526461.0004432,
+   "recul_secondes": 0,
+   "ecart_pct": 0.011
+  },
+  {
+   "date": "2026-08-23",
+   "offre_totale": 271894983.7483175,
+   "bloques": 2844582.7279691948,
+   "circulation": 269050401.02034825,
+   "coingecko": 269076155.3710715,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0096
+  },
+  {
+   "date": "2026-08-24",
+   "offre_totale": 271691852.44335043,
+   "bloques": 2844582.7279691948,
+   "circulation": 268847269.71538126,
+   "coingecko": 268847269.7279064,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-08-25",
+   "offre_totale": 271182823.53839254,
+   "bloques": 2840321.83239055,
+   "circulation": 268342501.706002,
+   "coingecko": 268342684.93525714,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-08-26",
+   "offre_totale": 270224630.66451496,
+   "bloques": 2840321.83239055,
+   "circulation": 267384308.8321244,
+   "coingecko": 267403163.79926533,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0071
+  },
+  {
+   "date": "2026-08-27",
+   "offre_totale": 268087276.71655366,
+   "bloques": 2842098.709313196,
+   "circulation": 265245178.00724047,
+   "coingecko": 265357393.7576077,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0423
+  },
+  {
+   "date": "2026-08-28",
+   "offre_totale": 275478398.49070716,
+   "bloques": 2859650.100305472,
+   "circulation": 272618748.39040166,
+   "coingecko": 272641819.2654302,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0085
+  },
+  {
+   "date": "2026-08-29",
+   "offre_totale": 275291142.1254166,
+   "bloques": 2859650.6589553314,
+   "circulation": 272431491.46646124,
+   "coingecko": 272474249.59200686,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0157
+  },
+  {
+   "date": "2026-08-30",
+   "offre_totale": 275250428.18555146,
+   "bloques": 2859651.874125117,
+   "circulation": 272390776.31142634,
+   "coingecko": 272415418.441862,
+   "recul_secondes": 0,
+   "ecart_pct": 0.009
+  },
+  {
+   "date": "2026-08-31",
+   "offre_totale": 272017117.2466157,
+   "bloques": 2899660.8513493394,
+   "circulation": 269117456.3952664,
+   "coingecko": 269117705.47952193,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-09-01",
+   "offre_totale": 269811047.77333844,
+   "bloques": 2899661.31442141,
+   "circulation": 266911386.45891705,
+   "coingecko": 266963049.69171384,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0194
+  },
+  {
+   "date": "2026-09-02",
+   "offre_totale": 269778989.2759687,
+   "bloques": 2899661.31442141,
+   "circulation": 266879327.9615473,
+   "coingecko": 266879377.67889446,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-09-03",
+   "offre_totale": 269529694.13433003,
+   "bloques": 2901545.6475037294,
+   "circulation": 266628148.4868263,
+   "coingecko": 266636920.32268652,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0033
+  },
+  {
+   "date": "2026-09-04",
+   "offre_totale": 278288337.6848191,
+   "bloques": 2903664.2573191994,
+   "circulation": 275384673.4274999,
+   "coingecko": 275506395.9981588,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0442
+  },
+  {
+   "date": "2026-09-05",
+   "offre_totale": 278107854.19427514,
+   "bloques": 2903664.2573191994,
+   "circulation": 275204189.9369559,
+   "coingecko": 275209537.4754808,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0019
+  },
+  {
+   "date": "2026-09-06",
+   "offre_totale": 277787775.3820978,
+   "bloques": 2903665.073346839,
+   "circulation": 274884110.3087509,
+   "coingecko": 274906844.58118737,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0083
+  },
+  {
+   "date": "2026-09-07",
+   "offre_totale": 277468066.6857368,
+   "bloques": 2903665.073346839,
+   "circulation": 274564401.6123899,
+   "coingecko": 274564410.91916275,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-09-08",
+   "offre_totale": 276817342.0215322,
+   "bloques": 2982391.5927562737,
+   "circulation": 273834950.4287759,
+   "coingecko": 273835118.2215936,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-09-09",
+   "offre_totale": 276788155.8267573,
+   "bloques": 2982391.5927562737,
+   "circulation": 273805764.23400104,
+   "coingecko": 273805965.0994005,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-09-10",
+   "offre_totale": 276738456.3097875,
+   "bloques": 3210648.1284745354,
+   "circulation": 273527808.181313,
+   "coingecko": 273538112.4078641,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0038
+  },
+  {
+   "date": "2026-09-11",
+   "offre_totale": 284168555.7927472,
+   "bloques": 3264698.360960813,
+   "circulation": 280903857.43178636,
+   "coingecko": 280903999.89841145,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-09-12",
+   "offre_totale": 284130048.6879021,
+   "bloques": 3274721.7232322483,
+   "circulation": 280855326.9646699,
+   "coingecko": 280865276.37545145,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0035
+  },
+  {
+   "date": "2026-09-13",
+   "offre_totale": 284004637.6456742,
+   "bloques": 3274721.7232322483,
+   "circulation": 280729915.922442,
+   "coingecko": 280731034.762521,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-09-14",
+   "offre_totale": 283892939.90969646,
+   "bloques": 3274721.7232322483,
+   "circulation": 280618218.1864642,
+   "coingecko": 280618240.03574,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-09-15",
+   "offre_totale": 283713118.06311315,
+   "bloques": 3274722.1869100705,
+   "circulation": 280438395.87620306,
+   "coingecko": 280466765.1091731,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0101
+  },
+  {
+   "date": "2026-09-16",
+   "offre_totale": 283656205.60816056,
+   "bloques": 3274722.1869100705,
+   "circulation": 280381483.4212505,
+   "coingecko": 280381699.9603702,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-09-17",
+   "offre_totale": 291520906.6578052,
+   "bloques": 3298728.1973923626,
+   "circulation": 288222178.4604128,
+   "coingecko": 278908367.51248693,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0013
+  },
+  {
+   "date": "2026-09-18",
+   "offre_totale": 286090460.0767882,
+   "bloques": 3333726.4584849216,
+   "circulation": 282756733.61830324,
+   "coingecko": 282756866.72313964,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-09-19",
+   "offre_totale": 285799645.55744475,
+   "bloques": 3326727.783037591,
+   "circulation": 282472917.77440715,
+   "coingecko": 282479975.2345162,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0025
+  },
+  {
+   "date": "2026-09-20",
+   "offre_totale": 284688904.151919,
+   "bloques": 3326727.783037591,
+   "circulation": 281362176.3688814,
+   "coingecko": 281362242.169008,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-09-21",
+   "offre_totale": 284584190.06723464,
+   "bloques": 3326737.5659069153,
+   "circulation": 281257452.5013277,
+   "coingecko": 281258871.67512673,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0005
+  },
+  {
+   "date": "2026-09-22",
+   "offre_totale": 283449060.268794,
+   "bloques": 3384315.825598585,
+   "circulation": 280064744.4431954,
+   "coingecko": 280064861.9449779,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-09-23",
+   "offre_totale": 283175013.36554635,
+   "bloques": 3384315.825598585,
+   "circulation": 279790697.53994775,
+   "coingecko": 279799392.2599705,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0031
+  },
+  {
+   "date": "2026-09-24",
+   "offre_totale": 292292204.04169804,
+   "bloques": 3422943.878764798,
+   "circulation": 288869260.16293323,
+   "coingecko": 279643790.5016621,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-09-25",
+   "offre_totale": 291242256.6870282,
+   "bloques": 3418430.9569852813,
+   "circulation": 287823825.73004293,
+   "coingecko": 287834437.9986531,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0037
+  },
+  {
+   "date": "2026-09-26",
+   "offre_totale": 288006770.1300863,
+   "bloques": 3414491.1266245246,
+   "circulation": 284592279.0034618,
+   "coingecko": 284884757.24481267,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0262
+  },
+  {
+   "date": "2026-09-27",
+   "offre_totale": 288001894.3476126,
+   "bloques": 3417661.1579637565,
+   "circulation": 284584233.18964887,
+   "coingecko": 284584270.9901571,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-09-28",
+   "offre_totale": 287939576.1677512,
+   "bloques": 3925646.029337126,
+   "circulation": 284013930.1384141,
+   "coingecko": 284053383.48638856,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0139
+  },
+  {
+   "date": "2026-09-29",
+   "offre_totale": 287736938.89793396,
+   "bloques": 3925646.029337126,
+   "circulation": 283811292.86859685,
+   "coingecko": 283816560.6755621,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0019
+  },
+  {
+   "date": "2026-09-30",
+   "offre_totale": 287724231.2033529,
+   "bloques": 3925648.4752294836,
+   "circulation": 283798582.7281234,
+   "coingecko": 283803629.2961835,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0018
+  },
+  {
+   "date": "2026-10-01",
+   "offre_totale": 296057225.1145774,
+   "bloques": 3927557.917994677,
+   "circulation": 292129667.19658273,
+   "coingecko": 283684318.2190248,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0057
+  },
+  {
+   "date": "2026-10-02",
+   "offre_totale": 295758949.86813366,
+   "bloques": 3891006.691357906,
+   "circulation": 291867943.17677575,
+   "coingecko": 291870611.78930986,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0009
+  },
+  {
+   "date": "2026-10-03",
+   "offre_totale": 295698670.46014565,
+   "bloques": 3967512.505277794,
+   "circulation": 291731157.9548679,
+   "coingecko": 291731194.0258533,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-04",
+   "offre_totale": 295681448.4048631,
+   "bloques": 4007554.7601324464,
+   "circulation": 291673893.6447307,
+   "coingecko": 291673899.5265863,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-05",
+   "offre_totale": 292713590.99158263,
+   "bloques": 4007594.700571702,
+   "circulation": 288705996.2910109,
+   "coingecko": 288706673.98007584,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0002
+  },
+  {
+   "date": "2026-10-06",
+   "offre_totale": 292606587.4430429,
+   "bloques": 4007594.700571702,
+   "circulation": 288598992.7424712,
+   "coingecko": 288598992.7424712,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-07",
+   "offre_totale": 292581464.681096,
+   "bloques": 4007596.411421483,
+   "circulation": 288573868.26967454,
+   "coingecko": 288593494.4973601,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0068
+  },
+  {
+   "date": "2026-10-08",
+   "offre_totale": 292275571.816674,
+   "bloques": 4007596.411421483,
+   "circulation": 288267975.40525246,
+   "coingecko": 288481294.1772721,
+   "recul_secondes": 10800,
+   "ecart_pct": 0.0149
+  },
+  {
+   "date": "2026-10-09",
+   "offre_totale": 300291929.9904895,
+   "bloques": 4048138.201764142,
+   "circulation": 296243791.7887253,
+   "coingecko": 296243820.180109,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-10",
+   "offre_totale": 299881038.1887451,
+   "bloques": 4048139.2791221784,
+   "circulation": 295832898.9096229,
+   "coingecko": 295837170.04705226,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0014
+  },
+  {
+   "date": "2026-10-11",
+   "offre_totale": 299851501.04188865,
+   "bloques": 4048907.1024116413,
+   "circulation": 295802593.939477,
+   "coingecko": 295803867.3100512,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-10-12",
+   "offre_totale": 296625709.9928562,
+   "bloques": 4048959.475242319,
+   "circulation": 292576750.5176139,
+   "coingecko": 292769435.0109448,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0005
+  },
+  {
+   "date": "2026-10-13",
+   "offre_totale": 296188601.26952344,
+   "bloques": 4048959.475242319,
+   "circulation": 292139641.7942811,
+   "coingecko": 292139642.3395458,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-14",
+   "offre_totale": 296146403.04364043,
+   "bloques": 4051578.8535676585,
+   "circulation": 292094824.1900728,
+   "coingecko": 292131998.8929112,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0127
+  },
+  {
+   "date": "2026-10-15",
+   "offre_totale": 304865127.38698995,
+   "bloques": 4051601.0592673346,
+   "circulation": 300813526.3277226,
+   "coingecko": 291843713.88473386,
+   "recul_secondes": 1800,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-10-16",
+   "offre_totale": 304590256.4111288,
+   "bloques": 4093840.590072949,
+   "circulation": 300496415.8210558,
+   "coingecko": 300504345.4748167,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0026
+  },
+  {
+   "date": "2026-10-17",
+   "offre_totale": 304562587.8973533,
+   "bloques": 4093841.6549021485,
+   "circulation": 300468746.2424512,
+   "coingecko": 300468770.97257614,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-18",
+   "offre_totale": 304543594.30387515,
+   "bloques": 4093841.9470460746,
+   "circulation": 300449752.35682905,
+   "coingecko": 300449752.35682905,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-19",
+   "offre_totale": 304500888.09137696,
+   "bloques": 4156421.5289552757,
+   "circulation": 300344466.5624217,
+   "coingecko": 300364551.47937965,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0067
+  },
+  {
+   "date": "2026-10-20",
+   "offre_totale": 304432761.06001985,
+   "bloques": 4156421.5289552757,
+   "circulation": 300276339.53106457,
+   "coingecko": 300328621.40640676,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0174
+  },
+  {
+   "date": "2026-10-21",
+   "offre_totale": 304425017.13631505,
+   "bloques": 4156421.5289552757,
+   "circulation": 300268595.60735977,
+   "coingecko": 300268595.6073597,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-22",
+   "offre_totale": 303899617.7199276,
+   "bloques": 4165993.7234580126,
+   "circulation": 299733623.9964696,
+   "coingecko": 299735353.4658929,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0006
+  },
+  {
+   "date": "2026-10-23",
+   "offre_totale": 312321711.5164651,
+   "bloques": 4166461.5825054003,
+   "circulation": 308155249.9339597,
+   "coingecko": 308152839.18529207,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0008
+  },
+  {
+   "date": "2026-10-24",
+   "offre_totale": 312234485.3398815,
+   "bloques": 4160232.159630955,
+   "circulation": 308074253.1802505,
+   "coingecko": 308083520.1750698,
+   "recul_secondes": 0,
+   "ecart_pct": 0.003
+  },
+  {
+   "date": "2026-10-25",
+   "offre_totale": 312186070.84453297,
+   "bloques": 4161540.5016564317,
+   "circulation": 308024530.34287655,
+   "coingecko": 308025551.3649796,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-10-26",
+   "offre_totale": 312174439.68110526,
+   "bloques": 4158401.897823343,
+   "circulation": 308016037.7832819,
+   "coingecko": 308016054.9423995,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-27",
+   "offre_totale": 312167574.61029416,
+   "bloques": 4158447.857062397,
+   "circulation": 308009126.75323176,
+   "coingecko": 308011282.7692887,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0007
+  },
+  {
+   "date": "2026-10-28",
+   "offre_totale": 311347691.513414,
+   "bloques": 4158448.3269947437,
+   "circulation": 307189243.1864193,
+   "coingecko": 307189243.4850896,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-10-29",
+   "offre_totale": 319171023.47073066,
+   "bloques": 4230136.864648729,
+   "circulation": 314940886.6060819,
+   "coingecko": 306388422.9825103,
+   "recul_secondes": 1800,
+   "ecart_pct": 0.044
+  },
+  {
+   "date": "2026-10-30",
+   "offre_totale": 318677821.9375913,
+   "bloques": 4278786.118038408,
+   "circulation": 314399035.8195529,
+   "coingecko": 314474168.8162503,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0239
+  },
+  {
+   "date": "2026-10-31",
+   "offre_totale": 318625204.4794439,
+   "bloques": 4204692.162018966,
+   "circulation": 314420512.31742495,
+   "coingecko": 314422382.41152775,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0006
+  },
+  {
+   "date": "2026-11-01",
+   "offre_totale": 318599197.9534412,
+   "bloques": 4204692.162018966,
+   "circulation": 314394505.79142225,
+   "coingecko": 314394601.84139717,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-02",
+   "offre_totale": 318317046.6841367,
+   "bloques": 4202132.591537849,
+   "circulation": 314114914.09259886,
+   "coingecko": 314394734.3104306,
+   "recul_secondes": 3600,
+   "ecart_pct": 0.0004
+  },
+  {
+   "date": "2026-11-03",
+   "offre_totale": 314865205.03476495,
+   "bloques": 4202132.591537849,
+   "circulation": 310663072.4432271,
+   "coingecko": 314080794.9692981,
+   "recul_secondes": 3600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-04",
+   "offre_totale": 314744295.9170335,
+   "bloques": 4202132.591537849,
+   "circulation": 310542163.32549566,
+   "coingecko": 310657511.20947325,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0371
+  },
+  {
+   "date": "2026-11-05",
+   "offre_totale": 314547992.0841884,
+   "bloques": 4203025.91196104,
+   "circulation": 310344966.1722273,
+   "coingecko": 310346398.86111945,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0005
+  },
+  {
+   "date": "2026-11-06",
+   "offre_totale": 322905432.1984231,
+   "bloques": 4302061.029767091,
+   "circulation": 318603371.168656,
+   "coingecko": 318611020.21114546,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0024
+  },
+  {
+   "date": "2026-11-07",
+   "offre_totale": 322863958.19372743,
+   "bloques": 4302061.251932744,
+   "circulation": 318561896.9417947,
+   "coingecko": 318562941.41384375,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0003
+  },
+  {
+   "date": "2026-11-08",
+   "offre_totale": 320110415.9196089,
+   "bloques": 4302061.251932744,
+   "circulation": 315808354.66767615,
+   "coingecko": 315808389.2203588,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-09",
+   "offre_totale": 320097318.64006406,
+   "bloques": 4302061.251932744,
+   "circulation": 315795257.3881313,
+   "coingecko": 315800734.8007049,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0017
+  },
+  {
+   "date": "2026-11-10",
+   "offre_totale": 319869799.204323,
+   "bloques": 4291252.251932744,
+   "circulation": 315578546.95239025,
+   "coingecko": 315583644.6930046,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0016
+  },
+  {
+   "date": "2026-11-11",
+   "offre_totale": 319710585.7411225,
+   "bloques": 4291252.729330021,
+   "circulation": 315419333.0117925,
+   "coingecko": 315419448.19565743,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-12",
+   "offre_totale": 319388235.5693085,
+   "bloques": 4291252.729330021,
+   "circulation": 315096982.8399785,
+   "coingecko": 315105511.9374417,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0027
+  },
+  {
+   "date": "2026-11-13",
+   "offre_totale": 325972054.5662093,
+   "bloques": 4320012.869863673,
+   "circulation": 321652041.6963456,
+   "coingecko": 321612094.16445106,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0124
+  },
+  {
+   "date": "2026-11-14",
+   "offre_totale": 325945927.2243391,
+   "bloques": 4320012.869863673,
+   "circulation": 321625914.3544755,
+   "coingecko": 321625923.5416642,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-15",
+   "offre_totale": 325893451.13503844,
+   "bloques": 4320012.869863673,
+   "circulation": 321573438.26517475,
+   "coingecko": 321578495.76384497,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0016
+  },
+  {
+   "date": "2026-11-16",
+   "offre_totale": 325886084.5251043,
+   "bloques": 4320012.869863673,
+   "circulation": 321566071.6552406,
+   "coingecko": 321566344.66910636,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-11-17",
+   "offre_totale": 325863267.4400099,
+   "bloques": 4320012.869863673,
+   "circulation": 321543254.5701462,
+   "coingecko": 321543343.1388772,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-18",
+   "offre_totale": 323369018.2176733,
+   "bloques": 4320012.869863673,
+   "circulation": 319049005.3478096,
+   "coingecko": 319051060.9272264,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0006
+  },
+  {
+   "date": "2026-11-19",
+   "offre_totale": 322119690.767833,
+   "bloques": 4320037.217892713,
+   "circulation": 317799653.5499403,
+   "coingecko": 317935273.6967677,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0427
+  },
+  {
+   "date": "2026-11-20",
+   "offre_totale": 329211198.86951953,
+   "bloques": 4386544.964015947,
+   "circulation": 324824653.9055036,
+   "coingecko": 324824654.0707569,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-21",
+   "offre_totale": 329044139.95771456,
+   "bloques": 4386545.43766957,
+   "circulation": 324657594.520045,
+   "coingecko": 324660150.24676424,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0008
+  },
+  {
+   "date": "2026-11-22",
+   "offre_totale": 328850243.9375566,
+   "bloques": 4386545.43766957,
+   "circulation": 324463698.49988705,
+   "coingecko": 324463809.4175367,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-23",
+   "offre_totale": 328788880.3321831,
+   "bloques": 4386548.545643848,
+   "circulation": 324402331.7865393,
+   "coingecko": 324459032.22072047,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0175
+  },
+  {
+   "date": "2026-11-24",
+   "offre_totale": 328764301.1433741,
+   "bloques": 4386548.545643848,
+   "circulation": 324377752.5977302,
+   "coingecko": 324377752.5977302,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-25",
+   "offre_totale": 328131086.80079806,
+   "bloques": 4386548.545643848,
+   "circulation": 323744538.2551542,
+   "coingecko": 323744538.25515413,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-26",
+   "offre_totale": 336412835.1623584,
+   "bloques": 4387530.611146712,
+   "circulation": 332025304.55121166,
+   "coingecko": 323567084.2635173,
+   "recul_secondes": 600,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-27",
+   "offre_totale": 333327867.87010086,
+   "bloques": 4413147.902888558,
+   "circulation": 328914719.9672123,
+   "coingecko": 328919047.58482975,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0013
+  },
+  {
+   "date": "2026-11-28",
+   "offre_totale": 333288804.85059327,
+   "bloques": 4487010.995592337,
+   "circulation": 328801793.8550009,
+   "coingecko": 328801793.8550009,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-29",
+   "offre_totale": 333217219.4039525,
+   "bloques": 4487010.995592337,
+   "circulation": 328730208.4083601,
+   "coingecko": 328730223.985804,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-11-30",
+   "offre_totale": 333171745.6879461,
+   "bloques": 4487010.995592337,
+   "circulation": 328684734.6923537,
+   "coingecko": 328692471.1517997,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0024
+  },
+  {
+   "date": "2026-12-01",
+   "offre_totale": 333158304.61396784,
+   "bloques": 4487011.47413031,
+   "circulation": 328671293.1398375,
+   "coingecko": 328671301.94755185,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-12-02",
+   "offre_totale": 333034104.79008687,
+   "bloques": 4487011.47413031,
+   "circulation": 328547093.3159566,
+   "coingecko": 328628324.4723675,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0247
+  },
+  {
+   "date": "2026-12-03",
+   "offre_totale": 332888469.54632074,
+   "bloques": 4563223.736782041,
+   "circulation": 328325245.8095387,
+   "coingecko": 328337801.2208993,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0038
+  },
+  {
+   "date": "2026-12-04",
+   "offre_totale": 340826719.44817305,
+   "bloques": 4625561.531743529,
+   "circulation": 336201157.9164295,
+   "coingecko": 336201368.08428127,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-12-05",
+   "offre_totale": 340752466.8769899,
+   "bloques": 4625546.531743529,
+   "circulation": 336126920.3452464,
+   "coingecko": 336136924.1538524,
+   "recul_secondes": 0,
+   "ecart_pct": 0.003
+  },
+  {
+   "date": "2026-12-06",
+   "offre_totale": 340655542.8483434,
+   "bloques": 4625546.531743529,
+   "circulation": 336029996.31659985,
+   "coingecko": 336030028.41834545,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-12-07",
+   "offre_totale": 339925091.48818165,
+   "bloques": 4625546.531743529,
+   "circulation": 335299544.9564381,
+   "coingecko": 335299972.86348337,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-12-08",
+   "offre_totale": 339636021.16457105,
+   "bloques": 4625546.531743529,
+   "circulation": 335010474.6328275,
+   "coingecko": 335021957.4333652,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0034
+  },
+  {
+   "date": "2026-12-09",
+   "offre_totale": 339360707.4645866,
+   "bloques": 4625546.531743529,
+   "circulation": 334735160.932843,
+   "coingecko": 334735204.9116493,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-12-10",
+   "offre_totale": 337160183.61468065,
+   "bloques": 4625838.654498142,
+   "circulation": 332534344.9601825,
+   "coingecko": 332763764.1854499,
+   "recul_secondes": 7200,
+   "ecart_pct": 0.0489
+  },
+  {
+   "date": "2026-12-11",
+   "offre_totale": 344676677.22391564,
+   "bloques": 4696113.507242715,
+   "circulation": 339980563.71667296,
+   "coingecko": 339980874.71047604,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0001
+  },
+  {
+   "date": "2026-12-12",
+   "offre_totale": 344433780.8073668,
+   "bloques": 4696113.507242715,
+   "circulation": 339737667.30012405,
+   "coingecko": 339811965.2782875,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0219
+  },
+  {
+   "date": "2026-12-13",
+   "offre_totale": 344419120.5628703,
+   "bloques": 4696157.91872595,
+   "circulation": 339722962.64414436,
+   "coingecko": 339730060.4317394,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0021
+  },
+  {
+   "date": "2026-12-14",
+   "offre_totale": 343816447.4163167,
+   "bloques": 4696157.91872595,
+   "circulation": 339120289.4975907,
+   "coingecko": 339120313.83560115,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0
+  },
+  {
+   "date": "2026-12-15",
+   "offre_totale": 343747803.0605784,
+   "bloques": 4696157.91872595,
+   "circulation": 339051645.14185244,
+   "coingecko": 339054406.6304382,
+   "recul_secondes": 0,
+   "ecart_pct": 0.0008
+  }
+ ],
+ "evenements_lus": 129092
+}
