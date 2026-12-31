@@ -23,9 +23,9 @@ class Calculs(unittest.TestCase):
         noeud = {"node_operator_address": "a", "bond_providers": {"node_operator_fee": "2000", "providers": [
             {"bond_address": "a", "bond": str(20 * 10 ** 8)}, {"bond_address": "b", "bond": str(80 * 10 ** 8)}]}}
         r = m.partage_noeuds([noeud])
-        self.assertAlmostEqual(r["part_detenteurs"], 0.64)
+        self.assertAlmostEqual(r["part_detenteurs"], 0.84)
         self.assertAlmostEqual(r["part_commission"], 0.16)
-        self.assertAlmostEqual(r["part_operateurs"], 0.2)
+        self.assertAlmostEqual(r["dont_rune_des_operateurs"], 0.2)
         with self.assertRaises(ValueError):
             m.partage_noeuds([])
 
@@ -68,6 +68,10 @@ class Resultats(unittest.TestCase):
             self.assertAlmostEqual(x["aux_detenteurs"], x["offre_totale"] - x["NEST_libres_du_projet"] - projet, places=0)
             self.assertAlmostEqual(x["part_du_projet"], projet / x["veNEST"])
 
+    def test_nest_verrou_depose_dans_le_coffre(self):
+        fonds = [x["veNEST_du_projet"]["fonds_assistance"] for x in self.objet["mesures"]["nest"]["releves"]]
+        self.assertGreater(fonds[-1], 130e6)  # déposé le 08/09/2026 dans le HYPE Engine Vault, toujours au projet
+
     def test_nest_retrouve_la_circulation_du_depot(self):
         ancienne = pilote.lire(pilote.ICI / "circulation_nest.json")["lectures"][0]
         premier = self.objet["mesures"]["nest"]["releves"][0]
@@ -75,7 +79,7 @@ class Resultats(unittest.TestCase):
 
     def test_parts_thorchain(self):
         t = self.objet["mesures"]["thorchain"]
-        self.assertAlmostEqual(t["part_detenteurs"] + t["part_commission"] + t["part_operateurs"], 1)
+        self.assertAlmostEqual(t["part_detenteurs"] + t["part_commission"], 1)
 
 
 if __name__ == "__main__":

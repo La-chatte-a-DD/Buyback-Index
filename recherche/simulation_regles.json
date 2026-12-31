@@ -466,7 +466,7 @@
   "thorchain": {
    "actuelle": 9.80442465047455,
    "revenus_usd": 15498667.73,
-   "reverse_usd": 7183128.09,
+   "reverse_usd": 7183144.09,
    "primes_retirees_usd": 0,
    "travail_ajoute_usd": 8135226,
    "autre_token_ajoute_usd": 1985063,
@@ -478,8 +478,8 @@
    "facteur_actuel": 1,
    "premier_prix": 0,
    "fiabilite": "a_mesurer",
-   "simulee": 46.34665837361814,
-   "avec_intermediaires": 35.44222428230307,
+   "simulee": 46.346761608103826,
+   "avec_intermediaires": 35.442303227796096,
    "intermediaires_usd": 4768442.28,
    "remarque": "Paie des nœuds et part TCY ajoutées aux revenus ; 82 % de cette paie va, au prorata, à ceux qui bloquent des RUNE, le reste est la commission des nœuds : versement aux détenteurs (règle A2 bis, comme dYdX et Livepeer). Commission lue un seul jour ; part du projet à mesurer"
   },
@@ -501,7 +501,7 @@
    "simulee": 5.4385250629564625,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
-   "remarque": "Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; versement du 17/12 compté (règle B6)"
+   "remarque": "Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; note entre 4 et 6 selon la mesure ; versement du 17/12 compté (règle B6)"
   },
   "dydx": {
    "actuelle": 15.158231061842288,
@@ -590,18 +590,18 @@
    "primes_retirees_usd": 0,
    "travail_ajoute_usd": 0,
    "autre_token_ajoute_usd": 0,
-   "part_projet": 0.5552,
+   "part_projet": 0.5866,
    "offre_debut": 162500000.0,
-   "tokens_entres": 1029600000.0,
+   "tokens_entres": 893300000.0,
    "tokens_sortis": 0,
-   "facteur": 0.13631406761177753,
+   "facteur": 0.15391172570562606,
    "facteur_actuel": 0.655490219363214,
    "premier_prix": 0,
    "fiabilite": "estime",
-   "simulee": 5.373718348777466,
+   "simulee": 5.6391237360307995,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
-   "remarque": "Le projet a 56 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$)"
+   "remarque": "Le projet a 59 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$), à refaire dans un script"
   },
   "kittenswap": {
    "actuelle": 98.13979019056276,

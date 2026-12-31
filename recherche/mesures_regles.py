@@ -8,10 +8,12 @@
      validateurs × (1 − 5 % − 9 %)). La commission des opérateurs est la part de ce rendement brut qui leur revient ; 9 % des
      nouveaux validateurs va aux RPL stakés (la seule part que DefiLlama compte).
    Exemple : 100 ETH confiés rapportent 3 ETH ; avec 12 % de commission, 0,36 ETH à l'opérateur et 2,64 aux rETH.
-   Estimation un peu basse : l'ETH qui attend sans rien rapporter et les bonus de commission versés à part ne sont pas comptés.
-2. thorchain (règle A2 bis). Les frais versés aux nœuds sont partagés d'après les RUNE bloqués. Part au prorata des RUNE d'autres
-   personnes que l'opérateur, moins la commission de l'opérateur = versement aux détenteurs. Commission, et RUNE de l'opérateur
-   lui-même (impossible à séparer de son travail) = travail. Lecture des nœuds actifs du jour : pas d'historique.
+   Limite : l'ETH confié aux nouveaux validateurs comprend celui qui attend encore d'être activé et ne rapporte rien (près de la
+   moitié d'avril à octobre 2026). La part des RPL ainsi calculée est donc trop haute (184 ETH, contre 64 vraiment versés) et la
+   commission un peu trop basse. Fourchette d'après la relecture : 950 à 1 310 ETH. À préciser avec getUserCapital de chaque megapool.
+2. thorchain (règle A2 bis). Les frais versés aux nœuds sont partagés d'après les RUNE bloqués. La commission de l'opérateur, prise
+   sur la part des RUNE des autres, est la paie d'un travail ; le reste est versé au prorata des RUNE bloqués, ceux de l'opérateur
+   compris, comme pour dYdX et Livepeer. Lecture des nœuds actifs du jour : pas d'historique.
 3. nest (règles B3 et C1). NEST bloqués par les poches que le projet publie : part des votes chaque mois, pondérée par les frais ;
    NEST aux mains des détenteurs, bloqués compris, au début et à la fin.
 4. blackhole (règle du facteur de dilution). BLACK créés chaque jeudi de la période, lus on-chain (transferts venant de l'adresse
@@ -43,6 +45,8 @@ NOUVEAU_OPERATEUR, NOUVEAU_RPL = 0.05, 0.09  # getCurrentNodeShare, getCurrentVo
 NOEUDS_THOR = "https://gateway.liquify.com/chain/thorchain_api/thorchain/nodes"
 VENEST = nest_.VENEST
 POCHES_BLOQUEES = ("fonds_ecosysteme", "hype_engine", "equipe", "fonds_assistance")
+COFFRE_HYPE = "0x96f7b8ba7580d3e510b0fb3f0e135a743d8eb17a"  # « HYPE Engine Vault » : un verrou qui y est déposé garde son propriétaire, balanceOf(numéro) donne ses NEST
+SOLDE_VERROU = "0x9cc7f708"  # balanceOf(uint256)
 JETON, ETAT_JETON = "0x2f745c59", "0x7c50c498"  # tokenOfOwnerByIndex, getNftState
 
 
@@ -146,7 +150,8 @@ def rocket_pool(date_fin):
 
 
 def partage_noeuds(noeuds):
-    """Parts des RUNE bloqués chez les nœuds actifs : (chez un autre que soi, commission retirée ; commission ; RUNE de l'opérateur)."""
+    """Parts des RUNE bloqués chez les nœuds actifs : détenteurs (tout sauf la commission), commission, et pour information
+    RUNE de l'opérateur lui-même (compris dans la part des détenteurs)."""
     total = autres = commission = 0
     for n in noeuds:
         taux = int(n["bond_providers"]["node_operator_fee"]) / 10_000
@@ -158,8 +163,8 @@ def partage_noeuds(noeuds):
                 commission += v * taux
     if not total:
         raise ValueError("aucun RUNE bloqué")
-    return {"rune_bloques": total, "part_detenteurs": (autres - commission) / total, "part_commission": commission / total,
-            "part_operateurs": 1 - autres / total}
+    return {"rune_bloques": total, "part_detenteurs": 1 - commission / total, "part_commission": commission / total,
+            "dont_rune_des_operateurs": 1 - autres / total}
 
 
 def thorchain(_):
@@ -174,9 +179,16 @@ def lire_nest(jour, dernier):
     lecture = nest_.lire_jour(jour, dernier)
     bloc, bloques = lecture["bloc"], {}
     lire = lambda donnees: int(nest_.appel("eth_call", [{"to": VENEST, "data": donnees}, hex(bloc)])[2:66], 16)
+    coffre = nest_.appel("eth_getCode", [COFFRE_HYPE, hex(bloc)]) != "0x"
+
+    def depose(verrou):
+        """NEST d'un verrou déposés dans le coffre (0 avant sa création)."""
+        return int(nest_.appel("eth_call", [{"to": COFFRE_HYPE, "data": SOLDE_VERROU + mot(verrou)}, hex(bloc)])[2:66], 16) if coffre else 0
+
     for nom in POCHES_BLOQUEES:
         adresse = nest_.POCHES[nom]
-        bloques[nom] = sum(lire(ETAT_JETON + mot(lire(JETON + mot(adresse) + mot(i)))) for i in range(lire(nest_.BALANCE_OF + mot(adresse)))) / nest_.UNITE
+        verrous = [lire(JETON + mot(adresse) + mot(i)) for i in range(lire(nest_.BALANCE_OF + mot(adresse)))]
+        bloques[nom] = (sum(lire(ETAT_JETON + mot(v)) for v in verrous) + sum(depose(v) for v in verrous)) / nest_.UNITE
     total, ve = int(lecture["offre_totale"]) / nest_.UNITE, int(lecture["bloque_venest"]) / nest_.UNITE
     libres = sum(int(v) for v in lecture["poches"].values()) / nest_.UNITE
     return {"date": jour, "bloc": bloc, "offre_totale": total, "veNEST": ve, "veNEST_du_projet": bloques, "NEST_libres_du_projet": libres,

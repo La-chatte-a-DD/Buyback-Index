@@ -46,8 +46,8 @@ Fiabilité : « lu » sur la blockchain, « defillama », « estime », « a_mes
 | Metronome | 11,1 | 11,1 |  | 1.000 → 1.000 | 0 % | a_mesurer | MET versés par la trésorerie : achetés sur le marché ou sortis de son stock, à mesurer |
 | Origin Protocol | 86,8 | 10,4 |  | 0.868 → 0.868 | 88 % | defillama | 88 % des versements vont aux coffres du projet |
 | GMX | 9,3 | 9,3 | 8,6 | 0.963 → 0.963 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
-| Rocket Pool | 83,1 | 5,4 |  | 0.953 → 0.953 | 0 % | a_mesurer | Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; versement du 17/12 compté (règle B6) |
-| nest | 65,3 | 5,4 |  | 0.655 → 0.136 | 56 % | estime | Le projet a 56 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$) |
+| nest | 65,3 | 5,6 |  | 0.655 → 0.154 | 59 % | estime | Le projet a 59 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$), à refaire dans un script |
+| Rocket Pool | 83,1 | 5,4 |  | 0.953 → 0.953 | 0 % | a_mesurer | Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; note entre 4 et 6 selon la mesure ; versement du 17/12 compté (règle B6) |
 | Meteora | 2,9 | 2,9 | 2,9 | 0.847 → 0.847 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
 | Bankr | 2,5 | 2,2 | 0,9 | 1.000 → 1.000 | 12 % | estime | Part du projet : 12 % environ |
 | Aethir | 0,5 | 0,1 |  | 0.778 → 0.778 | 0 % | defillama | Paie des opérateurs de calcul ajoutée aux revenus |

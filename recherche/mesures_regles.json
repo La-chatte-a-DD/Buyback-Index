@@ -3,17 +3,17 @@
  "date_fin": "2026-12-15",
  "mesures": {
   "thorchain": {
-   "calcule_le": "2026-12-31T14:39:35+00:00",
-   "lu_le": "2026-12-31T14:39:35+00:00",
+   "calcule_le": "2026-12-31T15:35:09+00:00",
+   "lu_le": "2026-12-31T15:35:09+00:00",
    "source": "https://gateway.liquify.com/chain/thorchain_api/thorchain/nodes",
    "noeuds_actifs": 93,
-   "rune_bloques": 88182678.4202553,
-   "part_detenteurs": 0.7446365276630417,
-   "part_commission": 0.1818532054463936,
-   "part_operateurs": 0.07351026689056461
+   "rune_bloques": 88184788.49948066,
+   "part_detenteurs": 0.8181487303716002,
+   "part_commission": 0.18185126962839984,
+   "dont_rune_des_operateurs": 0.07350850804848541
   },
   "nest": {
-   "calcule_le": "2026-12-31T14:39:35+00:00",
+   "calcule_le": "2026-12-31T15:35:48+00:00",
    "releves": [
     {
      "date": "2025-12-16",
@@ -174,11 +174,11 @@
       "fonds_ecosysteme": 149166060.92168155,
       "hype_engine": 428301553.2281328,
       "equipe": 175632704.75609666,
-      "fonds_assistance": 0.0
+      "fonds_assistance": 132777454.43261836
      },
      "NEST_libres_du_projet": 89763181.92101838,
-     "part_du_projet": 0.46506268649625554,
-     "aux_detenteurs": 1028461782.2300279
+     "part_du_projet": 0.5470568619259998,
+     "aux_detenteurs": 895684327.7974095
     },
     {
      "date": "2026-11-01",
@@ -189,11 +189,11 @@
       "fonds_ecosysteme": 149166060.92168155,
       "hype_engine": 428301553.2281328,
       "equipe": 175632704.75609666,
-      "fonds_assistance": 0.0
+      "fonds_assistance": 132777454.43261836
      },
      "NEST_libres_du_projet": 93078704.93772084,
-     "part_du_projet": 0.4524898796341427,
-     "aux_detenteurs": 1108017175.820765
+     "part_du_projet": 0.5322673712459204,
+     "aux_detenteurs": 975239721.3881466
     },
     {
      "date": "2026-12-01",
@@ -202,13 +202,13 @@
      "veNEST": 1711070475.8676963,
      "veNEST_du_projet": {
       "fonds_ecosysteme": 149166060.92168155,
-      "hype_engine": 428301553.2281328,
+      "hype_engine": 430608503.40716314,
       "equipe": 175632704.75609666,
-      "fonds_assistance": 0.0
+      "fonds_assistance": 132777454.43261836
      },
      "NEST_libres_du_projet": 97813660.84544541,
-     "part_du_projet": 0.4401340152421298,
-     "aux_detenteurs": 1166644975.3893647
+     "part_du_projet": 0.5190813213390026,
+     "aux_detenteurs": 1031560570.7777159
     },
     {
      "date": "2026-12-16",
@@ -217,16 +217,16 @@
      "veNEST": 1721363959.0507855,
      "veNEST_du_projet": {
       "fonds_ecosysteme": 149166060.92168155,
-      "hype_engine": 428301553.2281328,
+      "hype_engine": 431855196.9873894,
       "equipe": 175632704.75609666,
-      "fonds_assistance": 0.0
+      "fonds_assistance": 132777454.43261836
      },
      "NEST_libres_du_projet": 103067422.47972566,
-     "part_du_projet": 0.4375020837087784,
-     "aux_detenteurs": 1192130070.4255369
+     "part_du_projet": 0.5167015449703307,
+     "aux_detenteurs": 1055798972.2336619
     }
    ],
-   "part_du_projet_ponderee": 0.5551982294018477,
+   "part_du_projet_ponderee": 0.5865660718529776,
    "rpc": "https://hyperliquid-rpc.publicnode.com"
   },
   "blackhole": {

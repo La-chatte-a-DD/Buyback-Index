@@ -292,7 +292,7 @@
    ],
    "corrections_reverse": [
     {
-     "montant": 6655809,
+     "montant": 6655825,
      "fiabilite": "estime",
      "raison": "Part de la paie des nœuds versée au prorata des RUNE bloqués, commission des nœuds retirée (18,2 % du total)",
      "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/mesures_regles.json"
@@ -330,7 +330,7 @@
    "offre": {
     "fiabilite": "lu"
    },
-   "remarque": "Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; versement du 17/12 compté (règle B6)"
+   "remarque": "Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; note entre 4 et 6 selon la mesure ; versement du 17/12 compté (règle B6)"
   },
   "dydx": {
    "corrections_reverse": [
@@ -384,7 +384,7 @@
   },
   "nest": {
    "part_projet": {
-    "valeur": 0.5552,
+    "valeur": 0.5866,
     "fiabilite": "lu",
     "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/mesures_regles.json"
    },
@@ -392,17 +392,16 @@
     {
      "montant": -583000,
      "fiabilite": "estime",
-     "raison": "Reversé lu on-chain le 28/12 : 4,71 M$ contre 5,29 M$ chez DefiLlama ; lecture à refaire dans un script",
-     "source": "claude/versements_reels.md"
+     "raison": "Lecture du 28/12/2026 : 4,71 M$ arrivés contre 5,29 M$ chez DefiLlama ; pas encore dans un script du dépôt",
+     "source": "https://docs.usenest.xyz/protocol-and-security/7.4-contracts"
     }
    ],
    "offre": {
     "debut": 162500000.0,
-    "fin": 1192100000.0,
+    "fin": 1055800000.0,
     "fiabilite": "lu"
    },
-   "fiabilite_revenus": "estime",
-   "remarque": "Le projet a 56 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$)"
+   "remarque": "Le projet a 59 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$), à refaire dans un script"
   },
   "kittenswap": {
    "part_projet": {
