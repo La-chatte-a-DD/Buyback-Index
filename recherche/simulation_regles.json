@@ -238,10 +238,10 @@
    "facteur_actuel": 1,
    "premier_prix": 0,
    "fiabilite": "estime",
-   "simulee": 49.05923975485695,
-   "avec_intermediaires": 33.472754438581184,
-   "intermediaires_usd": 45539452,
-   "remarque": "Aucun déblocage connu depuis le 02/04/2026 : à vérifier (CoinGecko figé)"
+   "simulee": null,
+   "avec_intermediaires": null,
+   "motif": "Revenus pas publiés sur une blockchain (règle D1)",
+   "remarque": "DefiLlama lit les revenus sur le site d'edgeX, pas sur une blockchain. Jusqu'à la mi-2026, les données d'échange n'étaient gardées que par un comité (L2BEAT)"
   },
   "lighter": {
    "actuelle": 64.19695894904277,
@@ -261,7 +261,7 @@
    "simulee": 63.435730186801166,
    "avec_intermediaires": 58.84697205580959,
    "intermediaires_usd": 3531169,
-   "remarque": "Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche)"
+   "remarque": "Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche). Revenus lus par DefiLlama sur le site de Lighter ; les comptes sont publiés sur Ethereum (L2BEAT) mais pas encore lus par nous"
   },
   "thorswap": {
    "actuelle": 40.17371326849493,
@@ -485,10 +485,10 @@
   },
   "rocket-pool": {
    "actuelle": 83.1074864311563,
-   "revenus_usd": 212479.46000000002,
+   "revenus_usd": 2392322.96,
    "reverse_usd": 136593.94,
    "primes_retirees_usd": 0,
-   "travail_ajoute_usd": 75885.52,
+   "travail_ajoute_usd": 2255729.02,
    "autre_token_ajoute_usd": 0,
    "part_projet": 0,
    "offre_debut": 21952350.249081403,
@@ -497,11 +497,11 @@
    "facteur": 0.952509926622381,
    "facteur_actuel": 0.952509926622381,
    "premier_prix": 0,
-   "fiabilite": "a_mesurer",
-   "simulee": 61.23278163755778,
+   "fiabilite": "estime",
+   "simulee": 5.4385250629564625,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
-   "remarque": "Versement du 17/12 compté (règle B6) ; commission des opérateurs sur les nouveaux validateurs (5 % contre 9 % aux RPL) ajoutée, celle des anciens validateurs pas encore mesurée : note bien plus basse"
+   "remarque": "Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; versement du 17/12 compté (règle B6)"
   },
   "dydx": {
    "actuelle": 15.158231061842288,
@@ -590,7 +590,7 @@
    "primes_retirees_usd": 0,
    "travail_ajoute_usd": 0,
    "autre_token_ajoute_usd": 0,
-   "part_projet": 0.555,
+   "part_projet": 0.5552,
    "offre_debut": 162500000.0,
    "tokens_entres": 1029600000.0,
    "tokens_sortis": 0,
@@ -598,7 +598,7 @@
    "facteur_actuel": 0.655490219363214,
    "premier_prix": 0,
    "fiabilite": "estime",
-   "simulee": 5.376134589042202,
+   "simulee": 5.373718348777466,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
    "remarque": "Le projet a 56 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$)"
@@ -691,14 +691,14 @@
    "travail_ajoute_usd": 0,
    "autre_token_ajoute_usd": 0,
    "part_projet": 0.309,
-   "offre_debut": 586000000.0,
-   "tokens_entres": 551000000.0,
+   "offre_debut": 568000000.0,
+   "tokens_entres": 568000000.0,
    "tokens_sortis": 0,
-   "facteur": 0.5153913808267371,
+   "facteur": 0.5,
    "facteur_actuel": 0.6327859505051192,
    "premier_prix": 0,
    "fiabilite": "estime",
-   "simulee": 35.613544415127535,
+   "simulee": 34.550000000000004,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
    "remarque": "31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; émissions d'après le contrat"

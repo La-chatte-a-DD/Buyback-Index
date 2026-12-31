@@ -17,23 +17,21 @@ Fiabilité : « lu » sur la blockchain, « defillama », « estime », « a_mes
 | Tornado Cash | 100,0 | 67,3 |  | 1.000 → 1.000 | 0 % | defillama | Paie des relayers ajoutée aux revenus ; sorties de la gouvernance : 1 700 TORN en un an |
 | PulseX | 65,2 | 65,2 |  | 1.000 → 1.000 | 0 % | defillama | Aucun PLSX ne peut être créé |
 | Pons | 65,2 | 65,2 | 12,7 | 1.000 → 1.000 | 0 % | defillama | Brûle sans rien émettre : aucun token entré |
-| Lighter | 64,2 | 63,4 | 58,8 | 1.000 → 0.988 | 0 % | estime | Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche) |
+| Lighter | 64,2 | 63,4 | 58,8 | 1.000 → 0.988 | 0 % | estime | Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche). Revenus lus par DefiLlama sur le site de Lighter ; les comptes sont publiés sur Ethereum (L2BEAT) mais pas encore lus par nous |
 | stake.link | 70,6 | 62,3 |  | 0.934 → 0.932 | 0 % | a_mesurer | Paie des opérateurs ajoutée ; SDL stakés comptés en circulation ; part du projet à mesurer |
 | PancakeSwap | 65,1 | 62,3 |  | 1.000 → 0.957 | 0 % | estime | CAKE brûlés avec les revenus rajoutés aux tokens entrés |
-| Rocket Pool | 83,1 | 61,2 |  | 0.953 → 0.953 | 0 % | a_mesurer | Versement du 17/12 compté (règle B6) ; commission des opérateurs sur les nouveaux validateurs (5 % contre 9 % aux RPL) ajoutée, celle des anciens validateurs pas encore mesurée : note bien plus basse |
 | StonkFun | 59,4 | 59,4 | 55,3 | 1.000 → 1.000 | 0 % | defillama | Brûle sans rien émettre : aucun token entré |
 | Shadow Exchange | 67,9 | 56,7 |  | 0.685 → 1.000 | 43 % | estime | Le projet a 43 % des votes ; xSHADOW des détenteurs comptés : offre stable |
 | Kittenswap | 98,1 | 56,1 |  | 1.000 → 0.740 | 23 % | estime | Le projet a 23 % des votes ; KITTEN bloqués par les détenteurs comptés |
 | Hydrex | 58,1 | 52,5 |  | 0.581 → 0.525 | 0 % | a_mesurer | Primes retirées ; 4,9 M HYDX brûlés le 21/01 rajoutés ; HYDX bloqués et part du projet à mesurer |
-| edgeX | 49,1 | 49,1 | 33,5 | 1.000 → 1.000 | 0 % | estime | Aucun déblocage connu depuis le 02/04/2026 : à vérifier (CoinGecko figé) |
 | THORChain | 9,8 | 42,5 | 32,5 | 1.000 → 1.000 | 0 % | estime | Paie des nœuds et part TCY ajoutées aux revenus ; 74 % de cette paie va, au prorata, à ceux qui ont bloqué des RUNE chez un nœud tenu par un autre : versement aux détenteurs (règle A2 bis). Le reste est la commission des nœuds ou leur propre mise |
 | Resupply | 39,7 | 40,5 |  | 0.468 → 0.477 | 0 % | a_mesurer | RSUP stakés sans retrait par Convex et Yearn comptés en circulation ; part du projet à mesurer |
 | THORSwap | 40,2 | 40,2 |  | 1.000 → 1.000 | 0 % | a_mesurer | THOR : 500 M créés, aucun nouveau ; part du projet chez les stakers à mesurer |
 | Railgun | 39,5 | 39,5 |  | 0.958 → 0.958 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
 | ORE | 68,1 | 39,3 |  | 0.784 → 0.452 | 0 % | a_mesurer | 90 % des ORE achetés sont enterrés puis peuvent être réémis : rajoutés ; part du projet chez les stakers (10 %) à mesurer |
-| Blackhole | 63,3 | 35,6 |  | 0.633 → 0.515 | 31 % | estime | 31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; émissions d'après le contrat |
 | Beefy | 35,6 | 35,6 |  | 1.000 → 1.000 | 0 % | a_mesurer | Offre fixe ; part du projet chez les stakers à vérifier |
 | Topaz | 37,2 | 35,2 |  | 0.372 → 0.424 | 17 % | estime | Primes retirées ; le projet a au moins 17 % des votes ; TOPAZ bloqués comptés |
+| Blackhole | 63,3 | 34,6 |  | 0.633 → 0.500 | 31 % | estime | 31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; émissions d'après le contrat |
 | Orca | 33,8 | 33,8 |  | 0.990 → 0.990 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
 | Overtime | 30,4 | 30,4 | 29,5 | 1.000 → 1.000 | 0 % | a_mesurer | Aucun OVER créé ; sorties de la trésorerie à mesurer |
 | Sky | 30,2 | 29,2 |  | 0.986 → 0.953 | 0 % | a_mesurer | SKY rachetés puis brûlés rajoutés ; part du projet chez les stakers à mesurer |
@@ -48,9 +46,11 @@ Fiabilité : « lu » sur la blockchain, « defillama », « estime », « a_mes
 | Metronome | 11,1 | 11,1 |  | 1.000 → 1.000 | 0 % | a_mesurer | MET versés par la trésorerie : achetés sur le marché ou sortis de son stock, à mesurer |
 | Origin Protocol | 86,8 | 10,4 |  | 0.868 → 0.868 | 88 % | defillama | 88 % des versements vont aux coffres du projet |
 | GMX | 9,3 | 9,3 | 8,6 | 0.963 → 0.963 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
+| Rocket Pool | 83,1 | 5,4 |  | 0.953 → 0.953 | 0 % | estime | Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; versement du 17/12 compté (règle B6) |
 | nest | 65,3 | 5,4 |  | 0.655 → 0.136 | 56 % | estime | Le projet a 56 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$) |
 | Meteora | 2,9 | 2,9 | 2,9 | 0.847 → 0.847 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
 | Bankr | 2,5 | 2,2 | 0,9 | 1.000 → 1.000 | 12 % | estime | Part du projet : 12 % environ |
 | Aethir | 0,5 | 0,1 |  | 0.778 → 0.778 | 0 % | defillama | Paie des opérateurs de calcul ajoutée aux revenus |
+| edgeX | 49,1 | Hors notation |  | 1.000 → 1.000 | 0 % | estime | DefiLlama lit les revenus sur le site d'edgeX, pas sur une blockchain. Jusqu'à la mi-2026, les données d'échange n'étaient gardées que par un comité (L2BEAT) |
 | Tree News | 100,0 | Hors notation |  | 1.000 → 1.000 | 0 % | defillama | Revenus connus seulement par les tokens brûlés (règle A3) |
 | Usual | 13,3 | Hors notation |  | 0.783 → 0.783 | 0 % | a_mesurer | Décidé le 30/12/2026 : Hors notation jusqu'à une lecture complète |

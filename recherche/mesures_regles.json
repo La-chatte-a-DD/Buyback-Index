@@ -1,0 +1,549 @@
+{
+ "a_propos": "Mesures des règles de notation, version 3. Méthode : en-tête de recherche/mesures_regles.py.",
+ "date_fin": "2026-12-15",
+ "mesures": {
+  "thorchain": {
+   "calcule_le": "2026-12-31T14:39:35+00:00",
+   "lu_le": "2026-12-31T14:39:35+00:00",
+   "source": "https://gateway.liquify.com/chain/thorchain_api/thorchain/nodes",
+   "noeuds_actifs": 93,
+   "rune_bloques": 88182678.4202553,
+   "part_detenteurs": 0.7446365276630417,
+   "part_commission": 0.1818532054463936,
+   "part_operateurs": 0.07351026689056461
+  },
+  "nest": {
+   "calcule_le": "2026-12-31T14:39:35+00:00",
+   "releves": [
+    {
+     "date": "2025-12-16",
+     "bloc": 21949427,
+     "offre_totale": 1065904500.0,
+     "veNEST": 851989848.9442621,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 100000000.0,
+      "hype_engine": 400000000.0,
+      "equipe": 150000000.0,
+      "fonds_assistance": 100000000.0
+     },
+     "NEST_libres_du_projet": 153369607.3643463,
+     "part_du_projet": 0.8802921782804781,
+     "aux_detenteurs": 162534892.63565373
+    },
+    {
+     "date": "2026-01-01",
+     "bloc": 23354779,
+     "offre_totale": 1103862625.0125,
+     "veNEST": 879575633.5221586,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 106203615.73081116,
+      "hype_engine": 403760439.65695286,
+      "equipe": 150000000.0,
+      "fonds_assistance": 101378375.56723003
+     },
+     "NEST_libres_du_projet": 140559680.7528778,
+     "part_du_projet": 0.8655792656582432,
+     "aux_detenteurs": 201960513.30462813
+    },
+    {
+     "date": "2026-02-01",
+     "bloc": 26077472,
+     "offre_totale": 1209485299.847445,
+     "veNEST": 933712066.6931036,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 110461694.22316268,
+      "hype_engine": 408477153.1781668,
+      "equipe": 152424062.87363693,
+      "fonds_assistance": 101378375.56723003
+     },
+     "NEST_libres_du_projet": 139769755.83844417,
+     "part_du_projet": 0.8276012631806164,
+     "aux_detenteurs": 296974258.1668043
+    },
+    {
+     "date": "2026-03-01",
+     "bloc": 28536726,
+     "offre_totale": 1290976190.3152857,
+     "veNEST": 987332916.6435292,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 110461694.22316268,
+      "hype_engine": 408477153.1781668,
+      "equipe": 153811850.60165098,
+      "fonds_assistance": 101378375.56723003
+     },
+     "NEST_libres_du_projet": 140665216.69264215,
+     "part_du_projet": 0.7840608375560776,
+     "aux_detenteurs": 376181900.052433
+    },
+    {
+     "date": "2026-04-01",
+     "bloc": 31259496,
+     "offre_totale": 1381050770.0270908,
+     "veNEST": 1055819916.6120931,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 110461694.22316268,
+      "hype_engine": 408477153.1781668,
+      "equipe": 153811850.60165098,
+      "fonds_assistance": 101378375.56723003
+     },
+     "NEST_libres_du_projet": 144575444.72086248,
+     "part_du_projet": 0.733201809693295,
+     "aux_detenteurs": 462346251.73601794
+    },
+    {
+     "date": "2026-05-01",
+     "bloc": 33894360,
+     "offre_totale": 1488669306.8050396,
+     "veNEST": 1207256634.3289514,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 110461694.22316268,
+      "hype_engine": 408477153.1781668,
+      "equipe": 153811850.60165098,
+      "fonds_assistance": 101378375.56723003
+     },
+     "NEST_libres_du_projet": 152430676.67007408,
+     "part_du_projet": 0.6412299187740699,
+     "aux_detenteurs": 562109556.5647552
+    },
+    {
+     "date": "2026-06-01",
+     "bloc": 36617055,
+     "offre_totale": 1570953988.9316137,
+     "veNEST": 1352952525.4212596,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 137194940.59380493,
+      "hype_engine": 423339233.3299154,
+      "equipe": 158555571.14238706,
+      "fonds_assistance": 112239570.787643
+     },
+     "NEST_libres_du_projet": 107935872.25658914,
+     "part_du_projet": 0.61445564440253,
+     "aux_detenteurs": 631688800.8212742
+    },
+    {
+     "date": "2026-07-01",
+     "bloc": 39251900,
+     "offre_totale": 1649996326.266519,
+     "veNEST": 1444820460.0535097,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 142180144.7775055,
+      "hype_engine": 424135050.1623148,
+      "equipe": 168550786.0038739,
+      "fonds_assistance": 120686290.35418217
+     },
+     "NEST_libres_du_projet": 99289029.9189872,
+     "part_du_projet": 0.5921512706611246,
+     "aux_detenteurs": 695155025.0496554
+    },
+    {
+     "date": "2026-08-01",
+     "bloc": 41974595,
+     "offre_totale": 1736098044.9709368,
+     "veNEST": 1491087428.225898,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 145608006.36690712,
+      "hype_engine": 426239587.27278006,
+      "equipe": 168550786.0038739,
+      "fonds_assistance": 131425738.32561603
+     },
+     "NEST_libres_du_projet": 98171534.66296199,
+     "part_du_projet": 0.5846901405415758,
+     "aux_detenteurs": 766102392.3387977
+    },
+    {
+     "date": "2026-09-01",
+     "bloc": 44697310,
+     "offre_totale": 1801963970.3386016,
+     "veNEST": 1553634283.402871,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 149166060.92168155,
+      "hype_engine": 426239587.27278006,
+      "equipe": 171975625.80280235,
+      "fonds_assistance": 131425738.32561603
+     },
+     "NEST_libres_du_projet": 92562511.34372917,
+     "part_du_projet": 0.5656459964297774,
+     "aux_detenteurs": 830594446.6719923
+    },
+    {
+     "date": "2026-10-01",
+     "bloc": 47332215,
+     "offre_totale": 1871325283.0569572,
+     "veNEST": 1619352273.9476426,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 149166060.92168155,
+      "hype_engine": 428301553.2281328,
+      "equipe": 175632704.75609666,
+      "fonds_assistance": 0.0
+     },
+     "NEST_libres_du_projet": 89763181.92101838,
+     "part_du_projet": 0.46506268649625554,
+     "aux_detenteurs": 1028461782.2300279
+    },
+    {
+     "date": "2026-11-01",
+     "bloc": 50054990,
+     "offre_totale": 1954196199.6643968,
+     "veNEST": 1664347320.905441,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 149166060.92168155,
+      "hype_engine": 428301553.2281328,
+      "equipe": 175632704.75609666,
+      "fonds_assistance": 0.0
+     },
+     "NEST_libres_du_projet": 93078704.93772084,
+     "part_du_projet": 0.4524898796341427,
+     "aux_detenteurs": 1108017175.820765
+    },
+    {
+     "date": "2026-12-01",
+     "bloc": 52689898,
+     "offre_totale": 2017558955.140721,
+     "veNEST": 1711070475.8676963,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 149166060.92168155,
+      "hype_engine": 428301553.2281328,
+      "equipe": 175632704.75609666,
+      "fonds_assistance": 0.0
+     },
+     "NEST_libres_du_projet": 97813660.84544541,
+     "part_du_projet": 0.4401340152421298,
+     "aux_detenteurs": 1166644975.3893647
+    },
+    {
+     "date": "2026-12-16",
+     "bloc": 54007390,
+     "offre_totale": 2048297811.8111734,
+     "veNEST": 1721363959.0507855,
+     "veNEST_du_projet": {
+      "fonds_ecosysteme": 149166060.92168155,
+      "hype_engine": 428301553.2281328,
+      "equipe": 175632704.75609666,
+      "fonds_assistance": 0.0
+     },
+     "NEST_libres_du_projet": 103067422.47972566,
+     "part_du_projet": 0.4375020837087784,
+     "aux_detenteurs": 1192130070.4255369
+    }
+   ],
+   "part_du_projet_ponderee": 0.5551982294018477,
+   "rpc": "https://hyperliquid-rpc.publicnode.com"
+  },
+  "blackhole": {
+   "calcule_le": "2026-12-31T14:40:08+00:00",
+   "lu_le": "2026-12-31T14:40:08+00:00",
+   "contrat": "0xacc34ad51457930989fb5050c2dce6339f06479b",
+   "epoque": 77,
+   "semaine_en_cours": 8111538.072146753,
+   "semaines_apres_la_fin": 3,
+   "crees_sur_365_jours": 568110628.2897531,
+   "methode": "calcul, pas une lecture des créations"
+  },
+  "rocket-pool": {
+   "calcule_le": "2026-12-31T14:40:08+00:00",
+   "releves": [
+    {
+     "date": "2025-12-16",
+     "bloc": 24021446,
+     "operateurs": 4177,
+     "taux_reth": 1.1527607564885785,
+     "reth": 364608.9676676042,
+     "anciens_eth": 424584.0,
+     "nouveaux_eth": 0.0,
+     "commission_anciens": 0.12026679819575897
+    },
+    {
+     "date": "2026-01-01",
+     "bloc": 24136053,
+     "operateurs": 4177,
+     "taux_reth": 1.1539242537874914,
+     "reth": 358908.37764787284,
+     "anciens_eth": 417200.0,
+     "nouveaux_eth": 0.0,
+     "commission_anciens": 0.12058995584695197
+    },
+    {
+     "date": "2026-02-01",
+     "bloc": 24358293,
+     "operateurs": 4177,
+     "taux_reth": 1.1564959214905117,
+     "reth": 359528.5798790223,
+     "anciens_eth": 402984.0,
+     "nouveaux_eth": 0.0,
+     "commission_anciens": 0.12030756921545689
+    },
+    {
+     "date": "2026-03-01",
+     "bloc": 24558868,
+     "operateurs": 4177,
+     "taux_reth": 1.1584591818264272,
+     "reth": 342793.85133552743,
+     "anciens_eth": 353032.0,
+     "nouveaux_eth": 101024.0,
+     "commission_anciens": 0.11952339251655365
+    },
+    {
+     "date": "2026-04-01",
+     "bloc": 24781027,
+     "operateurs": 4177,
+     "taux_reth": 1.1604812340197797,
+     "reth": 339682.16650980216,
+     "anciens_eth": 347288.0,
+     "nouveaux_eth": 115500.0,
+     "commission_anciens": 0.11961191916761574
+    },
+    {
+     "date": "2026-05-01",
+     "bloc": 24996368,
+     "operateurs": 4177,
+     "taux_reth": 1.1624821101992062,
+     "reth": 333009.19299541856,
+     "anciens_eth": 336376.0,
+     "nouveaux_eth": 110712.0,
+     "commission_anciens": 0.12074926548323882
+    },
+    {
+     "date": "2026-06-01",
+     "bloc": 25218798,
+     "operateurs": 4177,
+     "taux_reth": 1.1644844751676628,
+     "reth": 333237.577343322,
+     "anciens_eth": 332192.0,
+     "nouveaux_eth": 112084.0,
+     "commission_anciens": 0.12066140944450782
+    },
+    {
+     "date": "2026-07-01",
+     "bloc": 25433939,
+     "operateurs": 4177,
+     "taux_reth": 1.1663912751013934,
+     "reth": 325796.72582287324,
+     "anciens_eth": 324976.0,
+     "nouveaux_eth": 117488.0,
+     "commission_anciens": 0.12095783952961045
+    },
+    {
+     "date": "2026-08-01",
+     "bloc": 25656293,
+     "operateurs": 4177,
+     "taux_reth": 1.1685756470251354,
+     "reth": 321552.13328127546,
+     "anciens_eth": 322912.0,
+     "nouveaux_eth": 116228.0,
+     "commission_anciens": 0.12091267855940531
+    },
+    {
+     "date": "2026-09-01",
+     "bloc": 25878705,
+     "operateurs": 4177,
+     "taux_reth": 1.1707419886041008,
+     "reth": 319143.94196655066,
+     "anciens_eth": 321240.0,
+     "nouveaux_eth": 114856.0,
+     "commission_anciens": 0.12090367243003294
+    },
+    {
+     "date": "2026-10-01",
+     "bloc": 26093738,
+     "operateurs": 4177,
+     "taux_reth": 1.1728216637229496,
+     "reth": 316032.5044965226,
+     "anciens_eth": 317928.0,
+     "nouveaux_eth": 114744.0,
+     "commission_anciens": 0.12094128874746547
+    },
+    {
+     "date": "2026-11-01",
+     "bloc": 26316189,
+     "operateurs": 4177,
+     "taux_reth": 1.174892909453962,
+     "reth": 307900.1169662086,
+     "anciens_eth": 250456.0,
+     "nouveaux_eth": 130368.0,
+     "commission_anciens": 0.11903349776825631
+    },
+    {
+     "date": "2026-12-01",
+     "bloc": 26531542,
+     "operateurs": 4177,
+     "taux_reth": 1.1766850494156638,
+     "reth": 301305.51851269975,
+     "anciens_eth": 246752.0,
+     "nouveaux_eth": 130060.0,
+     "commission_anciens": 0.11943884433376996
+    },
+    {
+     "date": "2026-12-16",
+     "bloc": 26639153,
+     "operateurs": 4177,
+     "taux_reth": 1.177816838213733,
+     "reth": 300217.4612463748,
+     "anciens_eth": 245808.0,
+     "nouveaux_eth": 130564.0,
+     "commission_anciens": 0.11940674720532451
+    }
+   ],
+   "mois": [
+    {
+     "du": "2025-12-16",
+     "au": "2026-01-01",
+     "gain_reth_eth": 420.90523849561765,
+     "anciens_eth": 420892.0,
+     "nouveaux_eth": 0.0,
+     "commission_anciens": 0.12042837702135548,
+     "prix_eth": 2970.028682356399,
+     "commission_operateurs_eth": 57.629115614436415,
+     "part_rpl_calculee_eth": 0.0,
+     "commission_operateurs_usd": 171160.12631370916
+    },
+    {
+     "du": "2026-01-01",
+     "au": "2026-02-01",
+     "gain_reth_eth": 923.7905601640447,
+     "anciens_eth": 410092.0,
+     "nouveaux_eth": 0.0,
+     "commission_anciens": 0.12044876253120443,
+     "prix_eth": 3086.4374697910935,
+     "commission_operateurs_eth": 126.50704708230815,
+     "part_rpl_calculee_eth": 0.0,
+     "commission_operateurs_usd": 390456.0903074619
+    },
+    {
+     "du": "2026-02-01",
+     "au": "2026-03-01",
+     "gain_reth_eth": 689.4208861136088,
+     "anciens_eth": 378008.0,
+     "nouveaux_eth": 50512.0,
+     "commission_anciens": 0.11991548086600527,
+     "prix_eth": 2037.333782570521,
+     "commission_operateurs_eth": 87.71676327607688,
+     "part_rpl_calculee_eth": 8.332894450530027,
+     "commission_operateurs_usd": 178708.32512009266
+    },
+    {
+     "du": "2026-03-01",
+     "au": "2026-04-01",
+     "gain_reth_eth": 690.0010643973134,
+     "anciens_eth": 350160.0,
+     "nouveaux_eth": 108262.0,
+     "commission_anciens": 0.1195676558420847,
+     "prix_eth": 2075.273188020934,
+     "commission_operateurs_eth": 81.27573713844697,
+     "part_rpl_calculee_eth": 16.749183564272613,
+     "commission_operateurs_usd": 168669.35812005628
+    },
+    {
+     "du": "2026-04-01",
+     "au": "2026-05-01",
+     "gain_reth_eth": 672.9860586700355,
+     "anciens_eth": 341832.0,
+     "nouveaux_eth": 113106.0,
+     "commission_anciens": 0.12018059232542727,
+     "prix_eth": 2252.134370780047,
+     "commission_operateurs_eth": 79.0240137908273,
+     "part_rpl_calculee_eth": 17.211851603718234,
+     "commission_operateurs_usd": 177972.6975753186
+    },
+    {
+     "du": "2026-05-01",
+     "au": "2026-06-01",
+     "gain_reth_eth": 667.0345966368309,
+     "anciens_eth": 334284.0,
+     "nouveaux_eth": 111398.0,
+     "commission_anciens": 0.12070533746387332,
+     "prix_eth": 2201.9339508304265,
+     "commission_operateurs_eth": 78.59175913709419,
+     "part_rpl_calculee_eth": 17.1592094257571,
+     "commission_operateurs_usd": 173053.8626994551
+    },
+    {
+     "du": "2026-06-01",
+     "au": "2026-07-01",
+     "gain_reth_eth": 628.3232828017308,
+     "anciens_eth": 328584.0,
+     "nouveaux_eth": 114786.0,
+     "commission_anciens": 0.12080962448705913,
+     "prix_eth": 1702.8197787756067,
+     "commission_operateurs_eth": 73.65284354805785,
+     "part_rpl_calculee_eth": 16.746594402380083,
+     "commission_operateurs_usd": 125417.51875669823
+    },
+    {
+     "du": "2026-07-01",
+     "au": "2026-08-01",
+     "gain_reth_eth": 707.0253363467559,
+     "anciens_eth": 323944.0,
+     "nouveaux_eth": 116858.0,
+     "commission_anciens": 0.12093525904450789,
+     "prix_eth": 1826.6975730024033,
+     "commission_operateurs_eth": 82.61749406354114,
+     "part_rpl_calculee_eth": 19.30081600573412,
+     "commission_operateurs_usd": 150917.17589341107
+    },
+    {
+     "du": "2026-08-01",
+     "au": "2026-09-01",
+     "gain_reth_eth": 693.9832736446702,
+     "anciens_eth": 322076.0,
+     "nouveaux_eth": 115542.0,
+     "commission_anciens": 0.12090817549471913,
+     "prix_eth": 2099.224605738602,
+     "commission_operateurs_eth": 81.13465181149748,
+     "part_rpl_calculee_eth": 18.86684962552735,
+     "commission_operateurs_usd": 170319.85746072954
+    },
+    {
+     "du": "2026-09-01",
+     "au": "2026-10-01",
+     "gain_reth_eth": 660.4803258940148,
+     "anciens_eth": 319584.0,
+     "nouveaux_eth": 114800.0,
+     "commission_anciens": 0.12092248058874921,
+     "prix_eth": 2554.3446295474246,
+     "commission_operateurs_eth": 77.2132899235787,
+     "part_rpl_calculee_eth": 17.973858014176034,
+     "commission_operateurs_usd": 197229.35244598152
+    },
+    {
+     "du": "2026-10-01",
+     "au": "2026-11-01",
+     "gain_reth_eth": 646.1588893220166,
+     "anciens_eth": 284192.0,
+     "nouveaux_eth": 122556.0,
+     "commission_anciens": 0.1199873932578609,
+     "prix_eth": 2476.6759565224947,
+     "commission_operateurs_eth": 73.11921148613433,
+     "part_rpl_calculee_eth": 20.048789857902676,
+     "commission_operateurs_usd": 181092.59304759232
+    },
+    {
+     "du": "2026-11-01",
+     "au": "2026-12-01",
+     "gain_reth_eth": 545.8908821178458,
+     "anciens_eth": 248604.0,
+     "nouveaux_eth": 130214.0,
+     "commission_anciens": 0.11923617105101314,
+     "prix_eth": 1934.1266534993758,
+     "commission_operateurs_eth": 59.63445276311288,
+     "part_rpl_calculee_eth": 19.330790500825536,
+     "commission_operateurs_usd": 115340.58455598612
+    },
+    {
+     "du": "2026-12-01",
+     "au": "2026-12-16",
+     "gain_reth_eth": 340.39848513629335,
+     "anciens_eth": 246280.0,
+     "nouveaux_eth": 130312.0,
+     "commission_anciens": 0.11942279576954723,
+     "prix_eth": 1489.863197546338,
+     "commission_operateurs_eth": 37.178902865979,
+     "part_rpl_calculee_eth": 12.136738027376591,
+     "commission_operateurs_usd": 55391.47910517218
+    }
+   ],
+   "commission_operateurs_eth": 995.2952825010913,
+   "commission_operateurs_usd": 2255729.02,
+   "part_rpl_calculee_eth": 183.85757547820037
+  }
+ }
+}

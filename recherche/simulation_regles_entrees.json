@@ -161,7 +161,8 @@
    "intermediaires": [
     "Referral Rewards"
    ],
-   "remarque": "Aucun déblocage connu depuis le 02/04/2026 : à vérifier (CoinGecko figé)"
+   "hors_notation": "Revenus pas publiés sur une blockchain (règle D1)",
+   "remarque": "DefiLlama lit les revenus sur le site d'edgeX, pas sur une blockchain. Jusqu'à la mi-2026, les données d'échange n'étaient gardées que par un comité (L2BEAT)"
   },
   "lighter": {
    "offre": {
@@ -171,7 +172,7 @@
    "intermediaires": [
     "Trading Fees To Robinhood"
    ],
-   "remarque": "Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche)"
+   "remarque": "Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche). Revenus lus par DefiLlama sur le site de Lighter ; les comptes sont publiés sur Ethereum (L2BEAT) mais pas encore lus par nous"
   },
   "thorswap": {
    "offre": {
@@ -316,8 +317,8 @@
    "remarque": "Paie des nœuds et part TCY ajoutées aux revenus ; 74 % de cette paie va, au prorata, à ceux qui ont bloqué des RUNE chez un nœud tenu par un autre : versement aux détenteurs (règle A2 bis). Le reste est la commission des nœuds ou leur propre mise"
   },
   "rocket-pool": {
-   "travail_usd": 75885.52,
-   "fiabilite_revenus": "a_mesurer",
+   "travail_usd": 2255729.02,
+   "fiabilite_revenus": "estime",
    "corrections_reverse": [
     {
      "montant": 17414.3,
@@ -328,7 +329,7 @@
    "offre": {
     "fiabilite": "lu"
    },
-   "remarque": "Versement du 17/12 compté (règle B6) ; commission des opérateurs sur les nouveaux validateurs (5 % contre 9 % aux RPL) ajoutée, celle des anciens validateurs pas encore mesurée : note bien plus basse"
+   "remarque": "Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; versement du 17/12 compté (règle B6)"
   },
   "dydx": {
    "corrections_reverse": [
@@ -382,22 +383,23 @@
   },
   "nest": {
    "part_projet": {
-    "valeur": 0.555,
-    "fiabilite": "estime",
-    "source": "veNEST des poches publiées, un relevé par mois, 31/12/2026"
+    "valeur": 0.5552,
+    "fiabilite": "lu",
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/mesures_regles.json"
    },
    "corrections_reverse": [
     {
      "montant": -583000,
-     "raison": "Reversé lu on-chain : 4,71 M$ contre 5,29 M$ chez DefiLlama",
+     "raison": "Reversé lu on-chain le 28/12 : 4,71 M$ contre 5,29 M$ chez DefiLlama ; lecture à refaire dans un script",
      "source": "claude/versements_reels.md"
     }
    ],
    "offre": {
     "debut": 162500000.0,
     "fin": 1192100000.0,
-    "fiabilite": "estime"
+    "fiabilite": "lu"
    },
+   "fiabilite_revenus": "estime",
    "remarque": "Le projet a 56 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$)"
   },
   "kittenswap": {
@@ -471,8 +473,8 @@
     "source": "lecture du 30/12/2026, à refaire dans un script"
    },
    "offre": {
-    "debut": 586000000.0,
-    "entres": 551000000.0,
+    "debut": 568000000.0,
+    "entres": 568000000.0,
     "fiabilite": "estime"
    },
    "remarque": "31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; émissions d'après le contrat"
