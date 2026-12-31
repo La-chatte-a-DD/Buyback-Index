@@ -17,6 +17,13 @@
     "fr": "Environ 99 % des frais de trading rachètent du HYPE en continu et automatiquement ; les HYPE rachetés sont reconnus comme brûlés.",
     "en": "About 99% of trading fees buy back HYPE continuously and automatically; the repurchased HYPE is recognized as burned."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "score": 95,
    "score_detail": [
     {
@@ -108,8 +115,8 @@
    },
    "alertes": [
     {
-     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les intérêts des réserves d'USDC quand ils sont produits ; le score les compte quand ils sont versés à l'Assistance Fund, une fois par mois",
-     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts the interest on USDC reserves when it accrues; the score counts it when it is paid to the Assistance Fund, once a month"
+     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les intérêts des réserves d'USDC quand ils sont produits ; ils sont versés à l'Assistance Fund une fois par mois",
+     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts the interest on USDC reserves when it accrues; it is paid to the Assistance Fund once a month"
     }
    ],
    "programme": [
@@ -177,6 +184,13 @@
    "resume": {
     "fr": "Depuis avril 2026, 50 % des revenus nets rachètent et brûlent du PUMP par un contrat verrouillé pour un an.",
     "en": "Since April 2026, 50% of net revenue buys back and burns PUMP through a contract locked for one year."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
    },
    "score": 71,
    "score_detail": [
@@ -330,6 +344,13 @@
    "resume": {
     "fr": "Les frais de trading rachètent du LIT chaque heure ; depuis juillet 2026, les LIT rachetés sont brûlés.",
     "en": "Trading fees buy back LIT every hour; since July 2026, the repurchased LIT is burned."
+   },
+   "devenir": {
+    "garde": "attente",
+    "texte": {
+     "fr": "Rachetés, gardés jusqu'au burn trimestriel",
+     "en": "Bought back, held until the quarterly burn"
+    }
    },
    "score": 69,
    "score_detail": [
@@ -495,6 +516,13 @@
     "fr": "50 % des revenus achètent du JUP stocké dans la « Litterbox » ; la DAO a mis en pause les nouvelles émissions en 2026.",
     "en": "50% of revenue buys JUP held in the “Litterbox”; the DAO paused new emissions in 2026."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en réserve",
+     "en": "Bought back, held in a reserve"
+    }
+   },
    "score": 68,
    "score_detail": [
     {
@@ -622,6 +650,13 @@
    "resume": {
     "fr": "Depuis fin juin 2026, Aave annonce que 100 % des revenus servent à des rachats automatiques d'AAVE ; les tokens vont en réserve, pas au burn.",
     "en": "Since late June 2026, Aave states that 100% of revenue funds automatic AAVE buybacks; the tokens go to a reserve, not to a burn."
+   },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en réserve",
+     "en": "Bought back, held in a reserve"
+    }
    },
    "score": 66,
    "score_detail": [
@@ -764,6 +799,13 @@
     "fr": "27 % des frais rachètent du GMX, gardé en trésorerie jusqu'à un prix de 90 USD.",
     "en": "27% of fees buy back GMX, held in the treasury until a price of $90."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en trésorerie",
+     "en": "Bought back, held in the treasury"
+    }
+   },
    "score": 64,
    "score_detail": [
     {
@@ -889,8 +931,15 @@
     "en": "Interest on reserves and loans in the USDS ecosystem"
    },
    "resume": {
-    "fr": "Le Smart Burn Engine rachète et brûle du SKY chaque jour, mais Sky émet aussi beaucoup de SKY en récompenses.",
-    "en": "The Smart Burn Engine buys back and burns SKY every day, but Sky also issues a large amount of SKY as rewards."
+    "fr": "L'excédent du protocole rachète du SKY chaque jour, et une autre part est versée en USDS à ceux qui stakent. Les SKY rachetés vont d'abord à la trésorerie : 152,9 M ont été brûlés en un an, dont 134,9 M le 25/12/2026 (lu on-chain). La trésorerie verse aussi des SKY à ceux qui stakent.",
+    "en": "The protocol surplus buys back SKY every day, and another share is paid in USDS to stakers. The SKY bought back first goes to the treasury: 152.9M was burned in one year, including 134.9M on 25 Dec 2026 (read on-chain). The treasury also pays SKY to stakers."
+   },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés, gardés puis brûlés en partie, ou versés à ceux qui stakent",
+     "en": "Bought back, held then partly burned, or paid to stakers"
+    }
    },
    "score": 58,
    "score_detail": [
@@ -963,8 +1012,8 @@
     "en": "~1"
    },
    "stock_bloque": {
-    "fr": "Émissions continues de récompenses",
-    "en": "Ongoing reward emissions"
+    "fr": "Aucune création nette de SKY en un an (lu on-chain). Les SKY versés à ceux qui stakent viennent de la trésorerie, qui en détenait 97,5 M le 31/12/2026, contre 507,0 M un an plus tôt",
+    "en": "No net creation of SKY in one year (read on-chain). The SKY paid to stakers comes from the treasury, which held 97.5M on 31 Dec 2026, down from 507.0M a year earlier"
    },
    "equity": {
     "niveau": 2,
@@ -983,8 +1032,8 @@
    },
    "alertes": [
     {
-     "fr": "P/E gonflé : DefiLlama additionne rachats et récompenses de staking",
-     "en": "Inflated P/E: DefiLlama adds buybacks and staking rewards together"
+     "fr": "DefiLlama additionne les rachats et les récompenses de staking : le P/E affiché serait plus haut avec les rachats seuls",
+     "en": "DefiLlama adds buybacks and staking rewards together: the P/E shown would be higher with buybacks alone"
     }
    ],
    "programme": [
@@ -995,6 +1044,10 @@
     {
      "fr": "Rachat ponctuel de 5,25 M USD lancé le 19 nov. 2026",
      "en": "One-off $5.25M buyback launched on Nov. 19, 2026"
+    },
+    {
+     "fr": "Quatre burns en un an, lus on-chain : 2,9 M SKY le 13/09/2026, 7,4 M le 12/10, 7,8 M le 23/11 et 134,9 M le 25/12",
+     "en": "Four burns in one year, read on-chain: 2.9M SKY on 13 Sep 2026, 7.4M on 12 Oct, 7.8M on 23 Nov and 134.9M on 25 Dec"
     }
    ],
    "preuves": [
@@ -1004,6 +1057,13 @@
       "en": "SKY contract (Ethereum)"
      },
      "valeur": "0x56072C95FAA701256059aa122697B133aDEd9279"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie de Sky (reçoit les SKY rachetés)",
+      "en": "Sky treasury (receives the SKY bought back)"
+     },
+     "valeur": "https://etherscan.io/address/0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB"
     }
    ],
    "sources": [
@@ -1016,7 +1076,7 @@
      "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-10",
+   "verifie_le": "2026-12-31",
    "statut": "beta"
   },
   {
@@ -1032,6 +1092,13 @@
    "resume": {
     "fr": "ORE rachète de l'ORE avec une part du SOL misé par les mineurs ; ces revenus sont circulaires, car les mineurs paient surtout pour obtenir de l'ORE.",
     "en": "ORE buys back ORE with a share of the SOL wagered by miners; this revenue is circular, since miners mostly pay to obtain ORE."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés : 90 % enterrés, 10 % versés à ceux qui stakent",
+     "en": "Bought back: 90% buried, 10% paid to stakers"
+    }
    },
    "score": 50,
    "score_detail": [
@@ -1177,6 +1244,13 @@
    "resume": {
     "fr": "WLFI rachète et brûle ses tokens avec les frais de ses propres pools, plus des rachats ponctuels de source non précisée.",
     "en": "WLFI buys back and burns its tokens with fees from its own pools, plus one-off buybacks from an unspecified source."
+   },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés : une partie brûlée, le reste gardé",
+     "en": "Bought back: part burned, the rest held"
+    }
    },
    "score": 51,
    "score_detail": [
@@ -1332,8 +1406,15 @@
     "en": "Trading fees"
    },
    "resume": {
-    "fr": "Extended rachète et brûle du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration ; Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
-    "en": "Extended buys back and burns XTEN within a $7.5M budget set by its board of directors; Circle additionally buys $7.5M of XTEN, locked for two years."
+    "fr": "Extended rachète du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration, et annonce brûler ces tokens. Une première série de 10 M XTEN est gardée. Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
+    "en": "Extended buys back XTEN within a $7.5M budget set by its board of directors, and says it burns these tokens. A first batch of 10M XTEN is held. Circle additionally buys $7.5M of XTEN, locked for two years."
+   },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés : une partie gardée, burn annoncé pour le reste",
+     "en": "Bought back: part held, burn announced for the rest"
+    }
    },
    "score": 21,
    "score_detail": [
@@ -1444,8 +1525,8 @@
      "en": "Since Dec. 10, 2026: buyback and burn, $7.5M budget"
     },
     {
-     "fr": "Achat stratégique de Circle : 7,5 M USD sur 2 ans, tokens bloqués 2 ans (hors score)",
-     "en": "Strategic purchase by Circle: $7.5M over 2 years, tokens locked for 2 years (not scored)"
+     "fr": "Achat stratégique de Circle : 7,5 M USD sur 2 ans, tokens bloqués 2 ans",
+     "en": "Strategic purchase by Circle: $7.5M over 2 years, tokens locked for 2 years"
     }
    ],
    "preuves": [
@@ -1491,6 +1572,13 @@
    "resume": {
     "fr": "Depuis fin décembre 2025, les frais du protocole Uniswap servent à brûler de l'UNI ; 100 M UNI de la trésorerie ont aussi été brûlés en une fois.",
     "en": "Since late December 2025, Uniswap protocol fees are used to burn UNI; 100M UNI from the treasury were also burned in a single transaction."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Brûlés",
+     "en": "Burned"
+    }
    },
    "score": 76,
    "score_detail": [
@@ -1653,6 +1741,13 @@
     "fr": "Une partie des frais d'échange rachète et brûle du CAKE chaque semaine ; depuis 2025, les burns dépassent les nouvelles émissions.",
     "en": "Part of the swap fees buys back and burns CAKE every week; since 2025, burns have exceeded new emissions."
    },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés puis brûlés, une petite part versée à la trésorerie",
+     "en": "Bought back, then burned, a small part paid to the treasury"
+    }
+   },
    "score": 74,
    "score_detail": [
     {
@@ -1742,7 +1837,12 @@
     "fr": "Équipe anonyme (les « Chefs »)",
     "en": "Anonymous team (the “Chefs”)"
    },
-   "alertes": [],
+   "alertes": [
+    {
+     "fr": "DefiLlama compte aussi comme rachats des frais du marché de prédiction, versés à la trésorerie depuis juin 2026 : 0,26 M$ sur 2,25 M$ du 16/11 au 15/12/2026. Le montant et le P/E affichés les comptent encore",
+     "en": "DefiLlama also counts as buybacks some prediction market fees that have gone to the treasury since June 2026: $0.26M out of $2.25M from 16 Nov to 15 Dec 2026. The amount and the P/E shown still include them"
+    }
+   ],
    "programme": [
     {
      "fr": "Vote de juin 2026 : les frais des produits annexes (hors AMM v2, v3 et Infinity) peuvent aller à la trésorerie au lieu du burn ; constaté pour les prédictions depuis le 15/06/2026",
@@ -1808,6 +1908,13 @@
    "resume": {
     "fr": "Depuis le 17 juin 2026, 99 % des frais quotidiens rachètent de l'ASTER, redistribué aux stakers veASTER ; une quantité égale est brûlée dans la réserve.",
     "en": "Since June 17, 2026, 99% of daily fees buy back ASTER, which is distributed to veASTER stakers; an equal amount is burned from the reserve."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés, puis versés à ceux qui stakent",
+     "en": "Bought back, then paid to stakers"
+    }
    },
    "score": 71,
    "score_detail": [
@@ -1961,6 +2068,13 @@
    "resume": {
     "fr": "Depuis février 2026, les revenus de NEAR Intents rachètent du NEAR, gardé dans une réserve ; le réseau émet beaucoup plus de NEAR qu'il n'en rachète.",
     "en": "Since February 2026, NEAR Intents revenue buys back NEAR, which is kept in a reserve; the network issues far more NEAR than it buys back."
+   },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en réserve",
+     "en": "Bought back, held in a reserve"
+    }
    },
    "score": 53,
    "score_detail": [
@@ -2127,6 +2241,13 @@
     "fr": "Depuis août 2025, une partie des revenus de Chainlink achète du LINK placé dans la Chainlink Reserve, sans retrait prévu avant plusieurs années.",
     "en": "Since August 2025, part of Chainlink's revenue buys LINK placed in the Chainlink Reserve, with no withdrawals expected for several years."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en réserve",
+     "en": "Bought back, held in a reserve"
+    }
+   },
    "score": 45,
    "score_detail": [
     {
@@ -2286,6 +2407,13 @@
    "resume": {
     "fr": "100 % des revenus de l'échange Aero sont versés en continu aux détenteurs d'AERO stakés (sAERO) qui dirigent les récompenses ; il n'y a ni rachat ni burn.",
     "en": "100% of Aero's exchange revenue is paid continuously to staked AERO holders (sAERO) who direct rewards; there is no buyback or burn."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens et votent",
+     "en": "Paid to holders who stake their tokens and vote"
+    }
    },
    "score": 73,
    "score_detail": [
@@ -2484,6 +2612,13 @@
     "fr": "Chaque semaine, la part protocole des frais d'échange et une partie des intérêts du crvUSD sont versées en crvUSD aux détenteurs de CRV bloqués (veCRV) ; il n'y a ni rachat ni burn.",
     "en": "Every week, the protocol share of swap fees and part of the crvUSD interest are paid in crvUSD to locked CRV holders (veCRV); there is no buyback or burn."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens",
+     "en": "Paid to holders who lock their tokens"
+    }
+   },
    "score": 59,
    "score_detail": [
     {
@@ -2575,8 +2710,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama compte aussi les primes Votium, versées aux détenteurs de CVX et non de CRV ; le score, le P/E et les montants sur 30 jours ne les comptent pas",
-     "en": "DefiLlama also counts Votium incentives, paid to CVX holders and not to CRV holders; the score, the P/E and the 30-day amounts do not count them"
+     "fr": "DefiLlama compte aussi les primes Votium, versées aux détenteurs de CVX et non de CRV ; le P/E et les montants sur 30 jours ne les comptent pas",
+     "en": "DefiLlama also counts Votium incentives, paid to CVX holders and not to CRV holders; the P/E and the 30-day amounts do not count them"
     },
     {
      "fr": "Du 16/12/2025 au 15/12/2026, 60 % de la valeur reversée aux veCRV vient des primes de vote (bribes), payées par des tiers pour orienter les émissions",
@@ -2663,6 +2798,13 @@
    "resume": {
     "fr": "La DAO rachète du LDO par lots avec des stETH de sa trésorerie et garde les tokens ; le rachat automatique lié aux revenus (NEST) est voté mais n'a encore rien acheté.",
     "en": "The DAO buys LDO in batches with stETH from its treasury and keeps the tokens; the revenue-linked automatic buyback (NEST) has been voted but has not bought anything yet."
+   },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en trésorerie",
+     "en": "Bought back, held in the treasury"
+    }
    },
    "score": 23,
    "score_detail": [
@@ -2876,6 +3018,13 @@
     "fr": "Chaque nouvel abonnement et chaque achat de crédits d'API déclenchent un rachat et un burn de VVV, complétés par un rachat mensuel décidé par la société.",
     "en": "Every new subscription and every API credit purchase triggers a VVV buyback and burn, topped up by a monthly buyback decided by the company."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "score": 52,
    "score_detail": [
     {
@@ -3077,6 +3226,13 @@
     "fr": "12 % des frais d'échange servent à racheter du RAY automatiquement ; les RAY rachetés restent dans un portefeuille du protocole, sans burn.",
     "en": "12% of swap fees automatically buy back RAY; the RAY bought back stays in a protocol wallet and is not burned."
    },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés, gardés pour la plupart, une petite part brûlée",
+     "en": "Bought back, mostly held, a small part burned"
+    }
+   },
    "score": 59,
    "score_detail": [
     {
@@ -3256,6 +3412,13 @@
    "resume": {
     "fr": "Depuis octobre 2026, 100 % de la part de la DAO dans les revenus des produits Pyth rachètent du PYTH, qui rejoint la réserve de la DAO.",
     "en": "Since October 2026, 100% of the DAO's share of Pyth product revenue buys back PYTH, which joins the DAO reserve."
+   },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en réserve",
+     "en": "Bought back, held in a reserve"
+    }
    },
    "score": 55,
    "score_detail": [
@@ -3449,6 +3612,13 @@
     "fr": "80 % des revenus de données de la fondation servent à racheter du GEOD sur le marché puis à le brûler, chaque semaine.",
     "en": "80% of the foundation's data revenue buys GEOD on the market, which is then burned, every week."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "score": 57,
    "score_detail": [
     {
@@ -3621,6 +3791,13 @@
    "resume": {
     "fr": "Pour chaque travail payé, du RENDER équivalent à 95 % du montant est brûlé ; les opérateurs de GPU sont payés par de nouveaux tokens émis selon un calendrier fixe.",
     "en": "For each paid job, RENDER worth 95% of the amount is burned; GPU operators are paid with new tokens issued on a fixed schedule."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Brûlés",
+     "en": "Burned"
+    }
    },
    "score": 72,
    "score_detail": [
@@ -3803,6 +3980,13 @@
     "fr": "Chaque semaine, une part des frais du protocole (50 % depuis octobre 2026) sert à racheter du DRV, gardé dans la trésorerie de la DAO.",
     "en": "Each week, a share of protocol fees (50% since October 2026) buys back DRV, which is kept in the DAO treasury."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en trésorerie",
+     "en": "Bought back, held in the treasury"
+    }
+   },
    "score": 51,
    "score_detail": [
     {
@@ -3976,6 +4160,13 @@
     "fr": "Depuis juin 2025, 100 % des revenus du protocole achètent du DBR chaque jour pour le Reserve Fund de la fondation.",
     "en": "Since June 2025, 100% of protocol revenue buys DBR every day for the foundation's Reserve Fund."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en réserve",
+     "en": "Bought back, held in a reserve"
+    }
+   },
    "score": 57,
    "score_detail": [
     {
@@ -4144,6 +4335,13 @@
    "resume": {
     "fr": "Depuis juillet 2026, 10 % des frais du protocole DLMM sont versés en USDC aux stakers de MET, par cycles mensuels.",
     "en": "Since July 2026, 10% of DLMM protocol fees are paid in USDC to MET stakers, in monthly cycles."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
    },
    "score": 47,
    "score_detail": [
@@ -4319,8 +4517,15 @@
     "en": "SparkLend lending margin, Savings rate spread, Liquidity Layer capital allocation (Sky ecosystem)"
    },
    "resume": {
-    "fr": "Depuis mars 2026, une part du surplus du protocole (25 % du revenu net) rachète du SPK chaque mois ; les SPK restent dans la trésorerie.",
-    "en": "Since March 2026, a share of protocol surplus (25% of net revenue) buys back SPK each month; the SPK stay in the treasury."
+    "fr": "Depuis mars 2026, une part du surplus du protocole (25 % du revenu net) rachète du SPK chaque mois. Les SPK rachetés étaient gardés dans la trésorerie : 203,8 M ont été brûlés le 25/12/2026 (lu on-chain).",
+    "en": "Since March 2026, a share of protocol surplus (25% of net revenue) buys back SPK each month. The SPK bought back was held in the treasury: 203.8M was burned on 25 Dec 2026 (read on-chain)."
+   },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés, gardés en trésorerie, puis brûlés en partie",
+     "en": "Bought back, held in the treasury, then partly burned"
+    }
    },
    "score": 49,
    "score_detail": [
@@ -4393,8 +4598,8 @@
     "en": "not quantified"
    },
    "stock_bloque": {
-    "fr": "Offre 10 Md SPK, ~3,5 Md en circulation ; déblocage de l'équipe ~5,75 M SPK par semaine ; récompenses de farming versées aux stakers de SKY et aux déposants USDS",
-    "en": "Supply 10B SPK, ~3.5B circulating; team unlock ~5.75M SPK per week; farming rewards paid to SKY stakers and USDS depositors"
+    "fr": "Offre 9,79 Md SPK (lu on-chain le 31/12/2026), ~3,5 Md en circulation ; déblocage de l'équipe ~5,75 M SPK par semaine ; récompenses de farming versées aux stakers de SKY et aux déposants USDS",
+    "en": "Supply 9.79B SPK (read on-chain on 31 Dec 2026), ~3.5B circulating; team unlock ~5.75M SPK per week; farming rewards paid to SKY stakers and USDS depositors"
    },
    "equity": {
     "niveau": 2,
@@ -4417,8 +4622,8 @@
      "en": "Reusable tokens"
     },
     {
-     "fr": "Vote en cours : SAEP-27 (burn de 203,8 M SPK, 70 % des rachats aux stakers, 30 % brûlés), vote exécutif prévu le 17 déc. 2026",
-     "en": "Vote pending: SAEP-27 (burn of 203.8M SPK, 70% of buybacks to stakers, 30% burned), executive vote set for Dec. 17, 2026"
+     "fr": "Le vote SAEP-27, à l'origine de ce burn, prévoit de verser ensuite 70 % des rachats à ceux qui stakent et de brûler 30 % ; nous n'avons pas encore vérifié que cette règle est appliquée",
+     "en": "The SAEP-27 vote behind this burn plans to pay 70% of later buybacks to stakers and to burn 30%; we have not yet checked that this rule is applied"
     }
    ],
    "programme": [
@@ -4431,15 +4636,19 @@
      "en": "Rate later raised to 25% of net revenue; first purchases visible on-chain in March 2026"
     },
     {
-     "fr": "203,8 M SPK rachetés pour plus de 4 M USDS au total, gardés dans la trésorerie",
-     "en": "203.8M SPK bought back for over 4M USDS in total, kept in the treasury"
-    },
-    {
-     "fr": "Si SAEP-27 est adopté : exécution au plus tôt le 21 déc. 2026",
-     "en": "If SAEP-27 passes: execution no earlier than Dec. 21, 2026"
+     "fr": "203,8 M SPK rachetés pour plus de 4 M USDS au total, brûlés en une fois le 25/12/2026",
+     "en": "203.8M SPK bought back for over 4M USDS in total, burned at once on 25 Dec 2026"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Trésorerie de Spark (d'où les SPK ont été brûlés, bloc 26708801)",
+      "en": "Spark treasury (where the SPK was burned from, block 26708801)"
+     },
+     "valeur": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -4482,7 +4691,7 @@
      "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2026-12-31",
    "statut": "beta"
   },
   {
@@ -4498,6 +4707,13 @@
    "resume": {
     "fr": "Depuis janvier 2026, 80 % des revenus rachètent du PENDLE toutes les deux semaines, redistribué aux détenteurs actifs de sPENDLE.",
     "en": "Since January 2026, 80% of revenue buys back PENDLE every two weeks, redistributed to active sPENDLE holders."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés, puis versés à ceux qui stakent",
+     "en": "Bought back, then paid to stakers"
+    }
    },
    "score": 72,
    "score_detail": [
@@ -4668,6 +4884,13 @@
     "fr": "Depuis avril 2026, une petite part des revenus du gacha (~2 %) rachète du CARDS, que l'équipe brûle.",
     "en": "Since April 2026, a small share of gacha revenue (~2%) buys back CARDS, which the team burns."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "score": 41,
    "score_detail": [
     {
@@ -4824,6 +5047,13 @@
    "resume": {
     "fr": "Chaque mois, les revenus de Stargate (nets des coûts) rachètent du ZRO ; 75 % des frais nets d'ATLAS rachètent du ZRO qui est brûlé.",
     "en": "Each month, Stargate revenue (net of costs) buys back ZRO; 75% of ATLAS net fees buy back ZRO that is burned."
+   },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés, gardés ou brûlés selon leur origine",
+     "en": "Bought back, held or burned depending on the source"
+    }
    },
    "score": 51,
    "score_detail": [
@@ -4994,6 +5224,13 @@
     "fr": "70 % de la commission de staking et 100 % des revenus des marchés rachètent du KNTQ, envoyé depuis septembre 2026 à l'Assistance Fund d'Hyperliquid, où il est bloqué.",
     "en": "70% of the staking fee and 100% of market revenue buy back KNTQ, sent since September 2026 to the Hyperliquid Assistance Fund, where it is locked."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "score": 56,
    "score_detail": [
     {
@@ -5089,8 +5326,8 @@
      "en": "Unlocks exceed buybacks"
     },
     {
-     "fr": "Gros déblocage proche : 12,9 M KNTQ le 27 déc. 2026",
-     "en": "Large unlock coming soon: 12.9M KNTQ on Dec. 27, 2026"
+     "fr": "Un déblocage de 12,9 M KNTQ était prévu le 27/12/2026",
+     "en": "An unlock of 12.9M KNTQ was scheduled for 27 Dec 2026"
     },
     {
      "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
@@ -5162,6 +5399,13 @@
    "resume": {
     "fr": "À chaque échange, une part des frais sert à racheter du PLSX, brûlé par un contrat que n'importe qui peut déclencher.",
     "en": "On every swap, a share of fees buys back PLSX, burned by a contract that anyone can trigger."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
    },
    "score": 73,
    "score_detail": [
@@ -5254,8 +5498,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama compte une part des frais sans vérifier les burns ; le score, le P/E et les montants sur 30 jours utilisent les burns lus on-chain. Sans burn sur 30 jours, il n'y a pas de P/E",
-     "en": "DefiLlama counts a share of fees without checking the burns; the score, the P/E and the 30-day amounts use the burns read on-chain. With no burn over 30 days, there is no P/E"
+     "fr": "DefiLlama compte une part des frais sans vérifier les burns ; le P/E et les montants sur 30 jours utilisent les burns lus on-chain. Sans burn sur 30 jours, il n'y a pas de P/E",
+     "en": "DefiLlama counts a share of fees without checking the burns; the P/E and the 30-day amounts use the burns read on-chain. With no burn over 30 days, there is no P/E"
     },
     {
      "fr": "Aucun PLSX racheté puis brûlé par les contrats de PulseX du 29/08 au 15/12/2026, d'après la blockchain",
@@ -5341,6 +5585,13 @@
    "resume": {
     "fr": "Sur les tokens lancés en paire avec wstO, les frais d'échange sont brûlés en wstO, ce qui augmente la quantité de O que chaque wstO permet de récupérer.",
     "en": "On tokens launched paired with wstO, swap fees are burned as wstO, which raises the amount of O each remaining wstO can redeem."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Brûlés sous forme de wstO",
+     "en": "Burned in the form of wstO"
+    }
    },
    "score": 59,
    "score_detail": [
@@ -5502,6 +5753,13 @@
    "resume": {
     "fr": "Une part des revenus du système (1 % depuis septembre 2026, 5 % avant) est brûlée en RUNE à chaque bloc.",
     "en": "A share of system income (1% since September 2026, 5% before) is burned as RUNE at every block."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Brûlés",
+     "en": "Burned"
+    }
    },
    "score": 59,
    "score_detail": [
@@ -5667,6 +5925,13 @@
    "resume": {
     "fr": "Depuis le 11 novembre 2026, 25 % des frais du protocole servent chaque jour à brûler de l'ATH.",
     "en": "Since November 11, 2026, 25% of protocol fees are used every day to burn ATH."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Brûlés",
+     "en": "Burned"
+    }
    },
    "score": 56,
    "score_detail": [
@@ -5856,6 +6121,13 @@
     "fr": "Une part des revenus de SunSwap (1/6 des frais), SunPump et SunX rachète du SUN, brûlé à chaque période.",
     "en": "A share of SunSwap (1/6 of fees), SunPump and SunX revenue buys back SUN, burned each period."
    },
+   "devenir": {
+    "garde": "attente",
+    "texte": {
+     "fr": "Rachetés, gardés jusqu'au prochain burn",
+     "en": "Bought back, held until the next burn"
+    }
+   },
    "score": 64,
    "score_detail": [
     {
@@ -6012,6 +6284,13 @@
     "fr": "La part « plateforme » des frais des indices rachète du RSR, qui est brûlé ; une partie des rendements des Yield DTF va aux stakers de RSR.",
     "en": "The platform share of index fees buys back RSR, which is burned; part of Yield DTF yields goes to RSR stakers."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés, ou versés à ceux qui stakent",
+     "en": "Bought back, then burned, or paid to stakers"
+    }
+   },
    "score": 62,
    "score_detail": [
     {
@@ -6159,6 +6438,13 @@
    "resume": {
     "fr": "Depuis avril 2026, une part des revenus de trading rachète de l'EDGE, brûlé ; les montants ont fortement baissé depuis l'été.",
     "en": "Since April 2026, a share of trading revenue buys back EDGE, which is burned; amounts have fallen sharply since the summer."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
    },
    "score": 53,
    "score_detail": [
@@ -6318,6 +6604,13 @@
     "fr": "Environ 60 % des revenus de la plateforme rachètent des STONK sur le marché, qui sont ensuite brûlés.",
     "en": "About 60% of platform revenue buys STONK on the market, which is then burned."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "detention": {
     "fr": "250,4 M de STONK brûlés sur 1 000 M au 27/12/2026 : ceux rachetés sur le marché et ceux payés en frais sur la plateforme. Le portefeuille opérateur, qui encaisse les frais et fait les rachats, n'en détenait que 27 458 ce jour-là. Rien n'oblige ce portefeuille à racheter : la part de 60 % est une annonce du projet.",
     "en": "250.4M STONK burned out of 1,000M as of 27 Dec 2026: those bought back on the market and those paid as fees on the platform. The operator wallet, which collects the fees and makes the buybacks, held only 27,458 that day. Nothing forces this wallet to buy back: the 60% share is a statement by the project."
@@ -6416,6 +6709,13 @@
    "resume": {
     "fr": "Les frais d'échange des pools sur HyperEVM sont versés aux détenteurs de NEST bloqués (veNEST) qui votent ; il n'y a pas de burn.",
     "en": "Swap fees of the HyperEVM pools are paid to locked NEST holders (veNEST) who vote; there is no burn."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
    },
    "detention": {
     "fr": "Au lancement (1 000 M NEST) : 40 % au HYPE Engine, 15 % à l'équipe, 10 % au fonds écosystème et 10 % au fonds d'assistance, bloqués définitivement en veNEST ; ces poches reçoivent des frais comme les autres veNEST. La trésorerie de croissance (10 % au lancement, multisig) détient des NEST non bloqués. Le 15/12/2026, le projet détenait 103 M de NEST non bloqués aux adresses qu'il a publiées, dont 86 M dans cette trésorerie, sans compter la liquidité qu'il détient dans des pools.",
@@ -6532,6 +6832,13 @@
     "fr": "Des TORN prélevés sur le dépôt des relayers à chaque retrait sont distribués aux détenteurs qui bloquent leurs TORN dans la gouvernance ; il n'y a ni rachat ni burn.",
     "en": "TORN deducted from relayers' deposits on each withdrawal is distributed to holders who lock their TORN in governance; there is no buyback or burn."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens",
+     "en": "Paid to holders who lock their tokens"
+    }
+   },
    "detention": {
     "fr": "Au 27/12/2026, sur 10 M TORN : 2,60 M bloqués par les détenteurs dans le coffre de la gouvernance (ils reçoivent les distributions) et 4,73 M détenus par le contrat de gouvernance, dont l'usage se décide par vote.",
     "en": "On 27 Dec 2026, out of 10M TORN: 2.60M locked by holders in the governance vault (they receive the distributions) and 4.73M held by the governance contract, whose use is decided by vote."
@@ -6606,6 +6913,13 @@
     "fr": "Par défaut, tous les frais des pools ouvertes au vote sont versés chaque semaine aux détenteurs de xPHAR qui votent.",
     "en": "By default, all fees of pools open to voting are paid every week to xPHAR holders who vote."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
    "detention": {
     "fr": "Les distributions vont aux xPHAR qui votent. Convertir des PHAR en xPHAR en brûle 50 %, et la sortie directe en brûle encore 50 % (documentation officielle). La répartition entre équipe, trésorerie et autres détenteurs n'a pas été vérifiée.",
     "en": "Distributions go to xPHAR that votes. Converting PHAR into xPHAR burns 50% of it, and a direct exit burns another 50% (official docs). The split between team, treasury and other holders has not been checked."
@@ -6678,6 +6992,13 @@
    "resume": {
     "fr": "Une part des revenus (30 % d'après la documentation) est versée chaque semaine en USD0 aux détenteurs qui bloquent leurs USUALx ; le reste va à la trésorerie de la DAO.",
     "en": "A share of revenue (30% according to the docs) is paid every week in USD0 to holders who lock their USUALx; the rest goes to the DAO treasury."
+   },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Pénalités partagées : un tiers brûlé, un tiers à ceux qui stakent, un tiers à l'équipe et aux investisseurs",
+     "en": "Penalties split: one third burned, one third to stakers, one third to the team and investors"
+    }
    },
    "detention": {
     "fr": "Équipe, investisseurs et conseillers : environ 30 % de l'offre maximale (910,8 M USUAL), débloqués chaque mois jusqu'en juin 2028, d'après la documentation. La part des revenus qui n'est pas versée est gérée par la trésorerie de la DAO, sur vote.",
@@ -6779,6 +7100,13 @@
     "fr": "Une part des frais rachète des RUSH sur le marché puis les brûle ; une part plus petite est versée en Bitcoin aux détenteurs qui stakent leurs RUSH.",
     "en": "Part of the fees buys RUSH on the market and burns it; a smaller part is paid in Bitcoin to holders who stake their RUSH."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés, ou versés à ceux qui stakent",
+     "en": "Bought back, then burned, or paid to stakers"
+    }
+   },
    "detention": {
     "fr": "D'après la documentation : aucune part pour l'équipe ; 2,5 % créés au départ, soit 52 500 RUSH sur un maximum de 2 100 000, le reste créé au fil des parties. Lu on-chain le 27/12/2026 : 39 474 RUSH existants, moins qu'au départ, car des RUSH sont brûlés. De nouveaux RUSH peuvent être créés (droit de création actif). La liquidité de lancement appartient au protocole.",
     "en": "According to the docs: no team allocation; 2.5% created at the start, i.e. 52,500 RUSH out of a maximum of 2,100,000, the rest created as rounds are played. Read on-chain on 27 Dec 2026: 39,474 RUSH in existence, fewer than at the start, because RUSH is burned. New RUSH can be created (mint authority active). The launch liquidity belongs to the protocol."
@@ -6874,6 +7202,13 @@
     "fr": "Les détenteurs qui bloquent ou stakent leurs CVX reçoivent une part des frais et les incitations de vote ; il n'y a ni rachat ni burn.",
     "en": "Holders who lock or stake their CVX receive part of the fees and the vote incentives; there is no buyback or burn."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent ou stakent leurs tokens",
+     "en": "Paid to holders who lock or stake their tokens"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 27/12/2026 : l'offre maximale de 100 M CVX est atteinte ; 45,6 M sont bloqués (vlCVX) et 8,7 M sont dans la trésorerie. D'après la documentation, l'équipe a reçu 10 % de l'offre, la trésorerie 9,7 % et les investisseurs 3,3 %, débloqués sur un an à partir de 2021.",
     "en": "Read on-chain on 27 Dec 2026: the maximum supply of 100M CVX has been reached; 45.6M are locked (vlCVX) and 8.7M are in the treasury. According to the docs, the team received 10% of supply, the treasury 9.7% and investors 3.3%, vested over one year from 2021."
@@ -6885,8 +7220,8 @@
      "en": "17% fee on CRV: 10% to cvxCRV stakers, 4.5% to CVX stakers, 2% to the treasury, 0.5% to whoever triggers the harvest (read from the contract)"
     },
     {
-     "fr": "Du 16/12/2025 au 15/12/2026 : 9,90 M$ comptés par DefiLlama, dont 7,26 M$ d'incitations de vote ; 1,82 M$ reviennent aux stakers de cvxCRV et sont retirés du calcul du score. Le P/E, calculé sur 30 jours, retire cette part de la même façon",
-     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.90M counted by DefiLlama, including $7.26M of vote incentives; $1.82M goes to cvxCRV stakers and is removed from the score calculation. The P/E, based on 30 days, removes this share in the same way"
+     "fr": "Du 16/12/2025 au 15/12/2026 : 9,90 M$ comptés par DefiLlama, dont 7,26 M$ d'incitations de vote ; 1,82 M$ reviennent aux stakers de cvxCRV. Le P/E et les montants sur 30 jours affichés ici retirent cette part",
+     "en": "From 16 Dec 2025 to 15 Dec 2026: $9.90M counted by DefiLlama, including $7.26M of vote incentives; $1.82M goes to cvxCRV stakers. The P/E and the 30-day amounts shown here leave this share out"
     }
    ],
    "preuves": [
@@ -6978,6 +7313,13 @@
    "resume": {
     "fr": "Les frais prélevés par le protocole sont versés chaque semaine aux détenteurs de YB bloqués (veYB) ; il n'y a ni rachat ni burn.",
     "en": "The fees taken by the protocol are paid every week to locked YB holders (veYB); there is no buyback or burn."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens",
+     "en": "Paid to holders who lock their tokens"
+    }
    },
    "detention": {
     "fr": "Offre maximale : 1 000 M YB. D'après la documentation : équipe 25 %, investisseurs 12,1 % (débloqués jour par jour jusqu'en septembre 2027), réserve de l'écosystème 12,5 %, réserve de développement 7,4 %, incitations 30 %. L'équipe et les investisseurs peuvent bloquer leurs YB en veYB et recevoir des frais avant leur déblocage. Lu on-chain le 27/12/2026 : 765,4 M YB existants, dont 161,0 M bloqués en veYB.",
@@ -7090,6 +7432,13 @@
     "fr": "Les frais d'échange sont versés aux détenteurs de HYDX bloqués qui votent ; de septembre à décembre 2026, ils ont aussi reçu des USDC pris dans la réserve du protocole.",
     "en": "Swap fees are paid to locked HYDX holders who vote; from September to December 2026 they also received USDC taken from the protocol's reserve."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
    "detention": {
     "fr": "D'après la documentation, au lancement (500 M HYDX) : campagnes et partenaires 50 %, trésorerie 25 %, contributeurs 20 %, conseillers 3 %, liquidité 2 % ; les parts de la trésorerie et des contributeurs sont bloquées. Lu on-chain le 27/12/2026 : 101,7 M HYDX existants, dont 17,6 M dans le contrat de blocage.",
     "en": "According to the docs, at launch (500M HYDX): campaigns and partners 50%, treasury 25%, contributors 20%, advisors 3%, liquidity 2%; the treasury and contributor shares are locked. Read on-chain on 27 Dec 2026: 101.7M HYDX in existence, of which 17.6M in the lock contract."
@@ -7201,6 +7550,13 @@
     "fr": "Une part des revenus rachète des APEX, gardés à une adresse publique ; le projet annonce un blocage de 3 ans. Ils ne sont ni brûlés ni distribués.",
     "en": "Part of revenue buys back APEX, held at a public address; the project announces a 3-year lock. They are neither burned nor distributed."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés par le projet",
+     "en": "Bought back, held by the project"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 27/12/2026 : 17,4 M APEX sur l'adresse des rachats, un multisig dont 2 signatures sur 6 suffisent pour déplacer les tokens. Le projet indique une offre totale de 500 M APEX et des parts de l'équipe et des investisseurs entièrement débloquées.",
     "en": "Read on-chain on 27 Dec 2026: 17.4M APEX at the buyback address, a multisig where 2 signatures out of 6 are enough to move the tokens. The project states a total supply of 500M APEX and fully unlocked team and investor shares."
@@ -7307,6 +7663,13 @@
    "resume": {
     "fr": "80 % des frais du protocole rachètent des PONS, envoyés à une adresse de burn ; 20 % vont à la trésorerie.",
     "en": "80% of protocol fees buy back PONS, sent to a burn address; 20% go to the treasury."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
    },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 : 334,7 M PONS sur 1 milliard sont à l'adresse de burn. La trésorerie du protocole n'en détient aucun à la même date. D'après la documentation, tous les PONS ont été placés dans le pool de liquidité au lancement.",
@@ -7422,14 +7785,21 @@
     "fr": "Règle annoncée : 55 % des revenus aux stakers et fournisseurs de liquidité de THOR, 20 % en rachat et burn, 25 % à la trésorerie. Les versements lus on-chain sont plus faibles.",
     "en": "Announced rule: 55% of revenue to THOR stakers and liquidity providers, 20% to buyback and burn, 25% to the treasury. The payments read on-chain are lower."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés, ou versés à ceux qui stakent",
+     "en": "Bought back, then burned, or paid to stakers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 15/12/2026 : 248,1 M THOR sur 500 M sont à l'adresse de burn ; 70,1 M sont stakés en uTHOR, 58,6 M en vTHOR et 48,3 M en yTHOR.",
     "en": "Read on-chain on 15 Dec 2026: 248.1M of the 500M THOR are at the burn address; 70.1M are staked as uTHOR, 58.6M as vTHOR and 48.3M as yTHOR."
    },
    "alertes": [
     {
-     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui suppose 75 % des revenus versés sans mesurer les versements ; le score utilise les versements lus on-chain",
-     "en": "The P/E and the 30-day amounts come from DefiLlama, which assumes 75% of revenue is paid without measuring payments; the score uses the payments read on-chain"
+     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui suppose 75 % des revenus versés sans mesurer les versements ; lus on-chain, ils sont plus faibles",
+     "en": "The P/E and the 30-day amounts come from DefiLlama, which assumes 75% of revenue is paid without measuring payments; read on-chain, they are lower"
     },
     {
      "fr": "Le token THOR est en cours de remplacement par un nouveau token, METRO (vote TIP-19, août 2026) : 98,6 M THOR étaient déjà dans le contrat de migration le 27/12/2026",
@@ -7540,6 +7910,13 @@
     "fr": "Les frais vont aux détenteurs qui convertissent leurs RAM en xRAM et votent. Sur Robinhood Chain, la part du protocole rachète des RAM envoyés à une adresse de burn.",
     "en": "Fees go to holders who convert their RAM to xRAM and vote. On Robinhood Chain, the protocol's share buys back RAM sent to a burn address."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent et votent, ou rachetés puis brûlés",
+     "en": "Paid to holders who lock and vote, or bought back and burned"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 15/12/2026 : 259,8 M RAM existent, dont 164,7 M dans le contrat xRAM. Au lancement, 350 M RAM ont été répartis : communauté de Ramses 45 %, communauté d'Hyperliquid 30 %, trésorerie 23 %, liquidité du protocole 2 %, presque tout en xRAM. La trésorerie peut donc recevoir une partie des frais comptés.",
     "en": "Read on-chain on 15 Dec 2026: 259.8M RAM exist, of which 164.7M in the xRAM contract. At launch, 350M RAM were allocated: Ramses community 45%, Hyperliquid community 30%, treasury 23%, protocol liquidity 2%, almost all as xRAM. The treasury may therefore receive part of the fees counted."
@@ -7550,8 +7927,8 @@
      "en": "New RAM are issued every week: total supply went from 214.9M to 259.8M between 15 Dec 2025 and 15 Dec 2026"
     },
     {
-     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les frais quand ils sont attribués et y ajoute Elysium, où les frais rachètent un autre token (« Elysium RAM ») ; le score utilise les paiements lus on-chain",
-     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts fees when they are allocated and adds Elysium, where fees buy back another token (\"Elysium RAM\"); the score uses the payments read on-chain"
+     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les frais quand ils sont attribués et y ajoute Elysium, où les frais rachètent un autre token (« Elysium RAM »)",
+     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts fees when they are allocated and adds Elysium, where fees buy back another token (\"Elysium RAM\")"
     }
    ],
    "programme": [
@@ -7651,6 +8028,13 @@
     "fr": "Une part des revenus de BNB Chain récompense les utilisateurs qui stakent des XVS (programme Prime, et coffre XVS jusqu'en juin 2026) ; il n'y a pas de burn de XVS.",
     "en": "Part of BNB Chain revenue rewards users who stake XVS (Prime program, and the XVS vault until June 2026); there is no XVS burn."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 (BNB Chain) : sur 30 M XVS, 12,8 M sont dans le contrat principal de Venus (Comptroller), non comptés en circulation par CoinGecko, et 8,3 M sont stakés dans le coffre XVS.",
     "en": "Read on-chain on 28 Dec 2026 (BNB Chain): of 30M XVS, 12.8M are in Venus's main contract (Comptroller), not counted as circulating by CoinGecko, and 8.3M are staked in the XVS vault."
@@ -7748,6 +8132,13 @@
    "resume": {
     "fr": "Depuis avril 2026, les frais de réseau sont versés en ETH aux stakers de SSV (cSSV). Avant, la moitié environ servait à brûler des SSV et le reste restait à la DAO.",
     "en": "Since April 2026, network fees are paid in ETH to SSV stakers (cSSV). Before, about half was used to burn SSV and the rest stayed with the DAO."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
    },
    "detention": {
     "fr": "Lu on-chain : l'offre est passée de 14,8 M SSV le 15/12/2025 à 17,4 M le 15/12/2026. De nouveaux SSV peuvent être créés après un vote de la DAO, notamment pour récompenser les validateurs.",
@@ -7849,6 +8240,13 @@
    "resume": {
     "fr": "Les frais d'Ethereum et d'Arbitrum vont à la DAO, dont la trésorerie verse toutes les deux semaines une fraction de ses tokens aux détenteurs qui bloquent leurs RAIL ; il n'y a ni rachat ni burn.",
     "en": "Fees from Ethereum and Arbitrum go to the DAO, whose treasury pays a fraction of its tokens every two weeks to holders who lock their RAIL; there is no buyback or burn."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens",
+     "en": "Paid to holders who lock their tokens"
+    }
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 60 M RAIL existent (maximum 100 M), dont 42,5 M bloqués par les détenteurs dans le contrat de staking et 1,8 M dans la trésorerie de la DAO.",
@@ -7988,6 +8386,13 @@
     "fr": "75 % des frais nets rachètent des DYDX, qui sont stakés et gardés ; 15 % sont versés aux stakers, 5 % vont à la trésorerie et 5 % au coffre de liquidité.",
     "en": "75% of net fees buy back DYDX, which is staked and held; 15% is paid to stakers, 5% goes to the treasury and 5% to the liquidity vault."
    },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés et gardés, ou versés à ceux qui stakent",
+     "en": "Bought back and held, or paid to stakers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 : le compte de rachat stake 30,7 M DYDX sur 1 milliard créés. Fin juin 2026, la trésorerie de la DAO en stakait 88,1 M, dont 22,2 M venus des rachats, d'après son bilan.",
     "en": "Read on-chain on 28 Dec 2026: the buyback account stakes 30.7M DYDX out of 1 billion created. At the end of June 2026, the DAO treasury staked 88.1M, of which 22.2M came from buybacks, according to its update."
@@ -8097,6 +8502,13 @@
     "fr": "Les frais de la liquidité stakée vont aux détenteurs qui bloquent leurs FABLES (veFABLES) et votent, avec 10 % des frais de la liquidité non stakée ; il n'y a ni rachat ni burn.",
     "en": "Fees from staked liquidity go to holders who lock their FABLES (veFABLES) and vote, along with 10% of the fees from unstaked liquidity; there is no buyback or burn."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 : 183,6 M FABLES existent, sur 1 milliard au maximum. Répartition publiée avant le lancement : émissions 50 %, communauté 12 %, équipe 8 % (la moitié bloquée en veFABLES, l'autre débloquée peu à peu à partir du sixième mois), le reste entre écosystème, réserve, subventions, fonctionnement, liquidité et détenteurs de PROLOGUE.",
     "en": "Read on-chain on 28 Dec 2026: 183.6M FABLES exist, out of a maximum of 1 billion. Allocation published before launch: emissions 50%, community 12%, team 8% (half locked as veFABLES, the other half unlocking gradually from month six), the rest split between ecosystem, reserve, grants, operations, liquidity and PROLOGUE holders."
@@ -8198,6 +8610,13 @@
     "fr": "L'émetteur du token rachète des GRVT sur le marché puis les brûle, chaque mois en principe ; montant et date sont à la discrétion de la Fondation et de l'émetteur.",
     "en": "The token's issuer buys back GRVT on the market and burns it, monthly in principle; amount and date are at the discretion of the Foundation and the issuer."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain : 1 milliard de GRVT au départ, 998,0 M le 15/12/2026 et 997,2 M le 28/12/2026 après les burns. CoinGecko en compte 114,3 M en circulation, un chiffre inchangé depuis juillet 2026.",
     "en": "Read on-chain: 1 billion GRVT at the start, 998.0M on 15 Dec 2026 and 997.2M on 28 Dec 2026 after the burns. CoinGecko counts 114.3M in circulation, a figure unchanged since July 2026."
@@ -8285,6 +8704,13 @@
    "resume": {
     "fr": "10 % des SOL des cases perdantes rachètent des GODL : 10 % des GODL achetés vont aux stakers ; le reste est brûlé d'après DefiLlama, mais des GODL brûlés peuvent être recréés sous le plafond de 2,1 M.",
     "en": "10% of the SOL on losing tiles buys back GODL: 10% of the GODL bought goes to stakers; the rest is burned according to DefiLlama, but burned GODL can be created again under the 2.1M cap."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés, ou versés à ceux qui stakent ; les tokens brûlés peuvent être recréés",
+     "en": "Bought back, then burned, or paid to stakers; burned tokens can be reissued"
+    }
    },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 : 1,81 M GODL existent, sur 2,1 M au maximum, et de nouveaux GODL peuvent être créés (droit de création actif). D'après la documentation, aucune part pour l'équipe.",
@@ -8377,6 +8803,13 @@
    "resume": {
     "fr": "Depuis le 10/03/2026, 30 % des frais d'ouverture, de fermeture et de gains rachètent chaque jour des AVNT, qui sont brûlés ; les frais de liquidation et d'exécution restent au protocole. Ancien nom : Avantis.",
     "en": "Since 10 Mar 2026, 30% of opening, closing and win fees buy back AVNT every day, which is burned; liquidation and execution fees stay with the protocol. Formerly Avantis."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
    },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : sur 1 milliard d'AVNT, 592,0 M sont encore dans le contrat de déblocage et 11,2 M ont été envoyés à l'adresse de burn.",
@@ -8496,6 +8929,13 @@
    "resume": {
     "fr": "Les frais des pools stakés vont en entier aux détenteurs qui bloquent leurs UP (veUP) et votent, dans les tokens de chaque pool ; il n'y a pas de rachat.",
     "en": "Fees from staked pools go in full to holders who lock their UP (veUP) and vote, in the tokens of each pool; there is no buyback."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 527,5 M UP existent. 452,1 M sont bloqués en veUP, dont 200 M à une adresse sans clé, 224,7 M par le projet et 27,4 M par les autres détenteurs ; 34,6 M sont sur le multisig du projet et 27,1 M en circulation.",
@@ -8624,6 +9064,13 @@
     "fr": "Une partie des revenus rachète des OVER sur le marché, à rythme fixe ; les OVER rachetés sont ensuite brûlés par lots sur Ethereum. Le reste des revenus va à la trésorerie.",
     "en": "Part of the revenue buys back OVER on the market at a fixed pace; the OVER bought back is then burned in batches on Ethereum. The rest of the revenue goes to the treasury."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 69,42 M OVER ont été créés, une offre annoncée comme définitive, et 16,7 M sont à l'adresse de burn, soit 52,7 M restants.",
     "en": "Read on-chain at 15 Dec 2026: 69.42M OVER were created, a supply announced as final, and 16.7M are at the burn address, leaving 52.7M."
@@ -8746,6 +9193,13 @@
    "resume": {
     "fr": "Une part des revenus de chaque mois rachète des SYRUP pour le Syrup Strategic Fund, un fonds du projet : ils ne sont ni brûlés ni distribués.",
     "en": "A share of each month's revenue buys back SYRUP for the Syrup Strategic Fund, a project fund: it is neither burned nor distributed."
+   },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés dans un fonds du projet",
+     "en": "Bought back, held in a project fund"
+    }
    },
    "detention": {
     "fr": "D'après la page de transparence, Maple détient 122,05 M SYRUP. Lu on-chain le 15/12/2026 à 0 h UTC : 1 267,9 M SYRUP existent ; trois comptes de Maple en portent 97,3 M.",
@@ -8876,6 +9330,13 @@
    "resume": {
     "fr": "Les abonnements se paient en brûlant des TREE ; quand le paiement est fait dans un autre token, il achète des TREE qui sont brûlés dans la même opération.",
     "en": "Subscriptions are paid by burning TREE; when the payment is made in another token, it buys TREE that is burned in the same operation."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Brûlés",
+     "en": "Burned"
+    }
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 200 M TREE ont été créés ; 87,9 M sont à l'adresse de burn sur Ethereum (dont 3,5 M arrivés sur la période), 20,0 M dans la trésorerie (multisig 4 sur 6) et 5,4 M dans un compte nommé « assistance fund » par l'équipe.",
@@ -9015,6 +9476,13 @@
    "resume": {
     "fr": "Chaque heure, une part des frais du protocole rachète des ORCA, déposés dans le coffre des stakers (xORCA) : chaque xORCA donne alors droit à plus d'ORCA. Cette part est passée de 40 % à 10 % le 30/10/2026.",
     "en": "Every hour, a share of protocol fees buys back ORCA, deposited into the stakers' vault (xORCA): each xORCA then entitles its holder to more ORCA. This share went from 40% to 10% on 30 Oct 2026."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés, puis versés à ceux qui stakent",
+     "en": "Bought back, then paid to stakers"
+    }
    },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : 75,0 M ORCA existent ; 14,2 M sont sur le compte de la trésorerie communautaire et 10,4 M dans le coffre des stakers.",
@@ -9166,6 +9634,13 @@
     "fr": "D'après la documentation, 80 % de la part du protocole rachètent des HKT, qui sont brûlés. À part, 10 % de la commission achètent les tokens échangés et les distribuent aux détenteurs de HKT.",
     "en": "According to the docs, 80% of the protocol's share buys back HKT, which is burned. Separately, 10% of the fee buys the traded tokens and distributes them to HKT holders."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés, ou versés aux détenteurs",
+     "en": "Bought back, then burned, or paid to holders"
+    }
+   },
    "detention": {
     "fr": "Lu sur l'explorateur d'Ink le 29/12/2026 : il reste 902,9 M HKT sur 1 milliard créé, soit 97,1 M brûlés ; le plus gros compte, non identifié, en détient 57,0 M, soit 6,3 %.",
     "en": "Read on the Ink explorer on 29 Dec 2026: 902.9M HKT remain out of 1 billion created, i.e. 97.1M burned; the largest account, not identified, holds 57.0M, i.e. 6.3%."
@@ -9269,6 +9744,13 @@
    "resume": {
     "fr": "Depuis le 29/09/2026, une partie des revenus des lancements de tokens achète chaque semaine des BNKR, versés à ceux qui stakent leurs BNKR : 30 % d'après l'annonce du fondateur. DefiLlama ne compte aucun versement avant cette date.",
     "en": "Since 29 Sep 2026, part of token launch revenue buys BNKR every week, paid to those who stake their BNKR: 30% according to the founder's announcement. DefiLlama counts no payment before that date."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés, puis versés à ceux qui stakent",
+     "en": "Bought back, then paid to stakers"
+    }
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : sur 100 milliards de BNKR, 24,8 milliards sont stakés et 3,46 milliards sont à l'adresse de burn.",
@@ -9396,6 +9878,13 @@
    "resume": {
     "fr": "La part du protocole sur les frais est convertie en AQUA et versée aux détenteurs qui bloquent leurs AQUA (ICE) et votent ; des projets tiers paient aussi ces votes.",
     "en": "The protocol's share of fees is converted into AQUA and paid to holders who lock their AQUA (ICE) and vote; third-party projects also pay for these votes."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
    },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : 99,9 milliards d'AQUA existent, dont 37,2 dans le compte des récompenses, 5,8 dans celui de l'équipe, 4,8 dans celui des votes et 3,8 dans celui de la DAO. D'après WhaleHub, au 01/11/2026, 13,3 milliards étaient bloqués en ICE.",
@@ -9528,6 +10017,13 @@
    "resume": {
     "fr": "Chaque semaine, 70 % des frais sont versés en reUSD à ceux qui stakent leurs RSUP. Le reste va aux épargnants en reUSD (15 %), au fonds d'assurance (10 %) et à la trésorerie (5 %).",
     "en": "Every week, 70% of fees is paid in reUSD to those who stake their RSUP. The rest goes to reUSD savers (15%), the insurance pool (10%) and the treasury (5%)."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
    },
    "detention": {
     "fr": "Lu on-chain au 14/12/2026 : 79,4 M RSUP existent, dont 39,9 M pas encore débloqués et 35,2 M stakés ; Convex et Yearn, à l'origine du projet, en stakent 10,4 M sans pouvoir les retirer.",
@@ -9664,6 +10160,13 @@
     "fr": "Une part des frais d'échange va aux détenteurs qui bloquent leurs THE (veTHE) et votent. Depuis la réforme ARK, votée en août 2026, la documentation indique 40 % pour eux et 60 % pour la trésorerie.",
     "en": "Part of swap fees goes to holders who lock their THE (veTHE) and vote. Since the ARK reform, voted in August 2026, the docs state 40% for them and 60% for the treasury."
    },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Une part versée à ceux qui bloquent leurs tokens et votent, le reste à la trésorerie et aux fournisseurs de liquidité",
+     "en": "Part paid to holders who lock their tokens and vote, the rest to the treasury and liquidity providers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : 335,4 M THE existent, dont 148,7 M bloqués en veTHE.",
     "en": "Read on-chain on 29 Dec 2026: 335.4M THE exist, of which 148.7M are locked as veTHE."
@@ -9776,6 +10279,13 @@
     "fr": "Une part des commissions d'échange est versée en USDC à ceux qui stakent leurs TITN : 50 % des commissions THORChain, Maya et Near Intents d'après DefiLlama, qui reprend les chiffres fournis par le projet.",
     "en": "Part of swap commissions is paid in USDC to those who stake their TITN: 50% of THORChain, Maya and Near Intents commissions according to DefiLlama, which uses figures supplied by the project."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : 942,3 M TITN existent. CoinGecko n'en compte que 42,5 M en circulation.",
     "en": "Read on-chain on 29 Dec 2026: 942.3M TITN exist. CoinGecko counts only 42.5M as circulating."
@@ -9880,6 +10390,13 @@
    "resume": {
     "fr": "Les revenus rachètent des EKUBO pour la DAO, qui les garde : ils ne sont ni brûlés ni distribués. Leur usage dépend d'un vote.",
     "en": "Revenue buys back EKUBO for the DAO, which holds it: it is neither burned nor distributed. Its use depends on a vote."
+   },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés par le projet",
+     "en": "Bought back, held by the project"
+    }
    },
    "detention": {
     "fr": "Offre fixe de 10 M EKUBO. Ekubo, Inc., la société qui développe le protocole, en a reçu un tiers et s'est engagée à ne jamais les vendre.",
@@ -10011,6 +10528,13 @@
     "fr": "Une part des frais est versée en stLINK et stPOL aux détenteurs qui stakent leurs SDL (reSDL). Un blocage, jusqu'à 4 ans, augmente leur part.",
     "en": "Part of the fees is paid in stLINK and stPOL to holders who stake their SDL (reSDL). A lock, up to 4 years, increases their share."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : sur 100 M SDL, 30,3 M sont stakés, 21,5 M sont dans la trésorerie de la DAO, 10 M dans un contrat de déblocage sur 4 ans et 7,7 M à l'adresse que la documentation attribue à Chainlink Labs.",
     "en": "Read on-chain on 29 Dec 2026: out of 100M SDL, 30.3M are staked, 21.5M are in the DAO treasury, 10M in a 4-year vesting contract and 7.7M at the address the docs attribute to Chainlink Labs."
@@ -10133,6 +10657,13 @@
     "fr": "Le projet indique verser tous ses revenus nets, tous les 15 jours et en dollars, aux détenteurs qui stakent leurs STRIKE. Il publie le montant de chaque versement depuis juin 2026.",
     "en": "The project says it pays all its net revenue, every 15 days and in dollars, to holders who stake their STRIKE. It has published the amount of each payment since June 2026."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
+   },
    "detention": {
     "fr": "Offre fixe de 25 M STRIKE : 60 % vente publique, 12 % liquidité, 15 % équipe et conseillers, 13 % DAO (documentation). Le 29/12/2026, l'application affiche 22,2 M STRIKE stakés.",
     "en": "Fixed supply of 25M STRIKE: 60% public sale, 12% liquidity, 15% team and advisors, 13% DAO (docs). On 29 Dec 2026, the app shows 22.2M STRIKE staked."
@@ -10229,6 +10760,13 @@
    "resume": {
     "fr": "Depuis février 2026, 80 % des revenus sont versés en yvUSDC aux détenteurs qui stakent leurs YFI (stYFI) ou qui ont migré un ancien blocage. 10 % vont à la trésorerie et 10 % aux victimes du piratage de yETH.",
     "en": "Since February 2026, 80% of revenue is paid in yvUSDC to holders who stake their YFI (stYFI) or migrated an older lock. 10% goes to the treasury and 10% to victims of the yETH hack."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
    },
    "detention": {
     "fr": "Offre fixe de 36 666 YFI. Lu on-chain au 15/12/2026 : 1 636 sont stakés (stYFI), 1 528 encore bloqués dans l'ancien système (veYFI) et 776 dans la trésorerie.",
@@ -10368,6 +10906,13 @@
     "fr": "Chaque mois, la moitié des frais du mois précédent rachète des MPLX pour la trésorerie de la DAO, qui les garde : ils ne sont ni brûlés ni distribués. L'autre moitié va à la fondation Metaplex.",
     "en": "Every month, half of the previous month's fees buys back MPLX for the DAO treasury, which holds it: it is neither burned nor distributed. The other half goes to the Metaplex Foundation."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Rachetés, gardés en trésorerie",
+     "en": "Bought back, held in the treasury"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : sur 1 Md MPLX, la DAO en détient 306,8 M en direct, dont 146,8 M à l'adresse des rachats. Fin septembre, la DAO et la fondation en détenaient ensemble 55,8 % (Blockworks).",
     "en": "Read on-chain on 29 Dec 2026: out of 1B MPLX, the DAO directly holds 306.8M, of which 146.8M at the buyback address. At the end of September, the DAO and the foundation together held 55.8% (Blockworks)."
@@ -10494,6 +11039,13 @@
    "resume": {
     "fr": "Les frais rachètent des OGN sur le marché, versés à ceux qui les stakent (xOGN). La DAO y ajoute une partie de ses propres actifs. La plupart de ces versements vont à des coffres liés au projet, qui stakent aussi.",
     "en": "Fees buy back OGN on the market, paid to those who stake it (xOGN). The DAO adds part of its own assets. Most of these payments go to vaults linked to the project, which also stake."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés, puis versés à ceux qui stakent",
+     "en": "Bought back, then paid to stakers"
+    }
    },
    "detention": {
     "fr": "Au 15/12/2026 : 1,41 Md OGN existent, dont 546,7 M stakés (lu on-chain) et 749,7 M en circulation d'après CoinGecko, qui reprend le décompte d'Origin.",
@@ -10641,6 +11193,13 @@
     "fr": "Tous les frais de réseau rachètent des FLIP, brûlés automatiquement. Une mise à jour annoncée, FLIP 2.1, doit les verser aux stakers au lieu de les brûler, et arrêter les émissions.",
     "en": "All network fees buy back FLIP, burned automatically. An announced upgrade, FLIP 2.1, is due to pay it to stakers instead of burning it, and to end emissions."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
+    }
+   },
    "detention": {
     "fr": "Offre existante : 93,7 M FLIP le 15/12/2025, 86,1 M le 15/12/2026 (lu on-chain). À cette date, 28,1 M sont déposés dans le contrat du réseau.",
     "en": "Existing supply: 93.7M FLIP on 15 Dec 2025, 86.1M on 15 Dec 2026 (read on-chain). On that date, 28.1M are deposited in the network's contract."
@@ -10765,6 +11324,13 @@
     "fr": "La moitié de chaque prime reste dans le fonds commun, qui paie les sinistres. L'autre moitié est versée en NXM nouvellement créés aux détenteurs qui stakent pour garantir les contrats.",
     "en": "Half of each premium stays in the shared capital pool, which pays claims. The other half is paid in newly minted NXM to holders who stake to back the cover."
    },
+   "devenir": {
+    "garde": "oui",
+    "texte": {
+     "fr": "Gardés dans le fonds commun, qui paie les sinistres",
+     "en": "Kept in the shared pool, which pays claims"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 1 497 367 NXM existent. Seuls les membres, à l'identité vérifiée, peuvent en détenir ; 331 554 sont déposés contre des wNXM, qui s'échangent librement.",
     "en": "Read on-chain at 15 Dec 2026: 1,497,367 NXM exist. Only members, with a verified identity, can hold them; 331,554 are deposited against wNXM, which trade freely."
@@ -10875,6 +11441,13 @@
    "resume": {
     "fr": "Tous les revenus vont à la trésorerie. Chaque mois, la DAO verse des MET aux détenteurs qui bloquent les leurs (esMET). Il n'y a pas de pourcentage publié : le montant est fixé par la DAO.",
     "en": "All revenue goes to the treasury. Every month, the DAO pays MET to holders who lock theirs (esMET). No percentage is published: the amount is set by the DAO."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens",
+     "en": "Paid to holders who lock their tokens"
+    }
    },
    "detention": {
     "fr": "Offre fixe de 14,38 M MET. Lu on-chain au 15/12/2026 : 5,05 M dans la trésorerie, 0,39 M dans un autre coffre du projet et 2,48 M bloqués (esMET).",
@@ -11006,18 +11579,25 @@
     "fr": "Chaque semaine, les frais des pools ouvertes au vote sont versés aux détenteurs qui bloquent leurs KITTEN (veKITTEN) et votent. Les fournisseurs de liquidité y sont payés en KITTEN créés pour eux.",
     "en": "Every week, the fees of pools open to voting are paid to holders who lock their KITTEN (veKITTEN) and vote. Liquidity providers there are paid in newly created KITTEN."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 2 221 M KITTEN existent, dont 1 938 M bloqués (87 %). La trésorerie du projet détenait 26 % des votes, contre 11 % un an plus tôt.",
     "en": "Read on-chain at 15 Dec 2026: 2,221M KITTEN exist, of which 1,938M are locked (87%). The project treasury held 26% of the votes, versus 11% one year earlier."
    },
    "alertes": [
     {
-     "fr": "L'offre totale a augmenté de 61 % en un an (1 379 M → 2 221 M, lu on-chain). La note utilise l'offre en circulation, qui a baissé : les tokens bloqués n'y comptent pas",
-     "en": "Total supply rose 61% in one year (1,379M → 2,221M, read on-chain). The score uses circulating supply, which fell: locked tokens are not counted in it"
+     "fr": "L'offre totale a augmenté de 61 % en un an (1 379 M → 2 221 M, lu on-chain). L'offre en circulation affichée par CoinGecko a baissé, car elle ne compte pas les tokens bloqués",
+     "en": "Total supply rose 61% in one year (1,379M → 2,221M, read on-chain). The circulating supply shown by CoinGecko fell, because it leaves out locked tokens"
     },
     {
-     "fr": "La trésorerie du projet détenait de 10 à 29 % des votes selon les mois : une partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite ; sans elle, la note serait d'environ 76 (estimation d'après ses votes)",
-     "en": "The project treasury held 10 to 29% of the votes depending on the month: part of the fees counted here can therefore go to it. As for other projects, this share is not deducted; without it, the score would be about 76 (estimate based on its votes)"
+     "fr": "La trésorerie du projet détenait de 10 à 29 % des votes selon les mois : une partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite des montants affichés",
+     "en": "The project treasury held 10 to 29% of the votes depending on the month: part of the fees counted here can therefore go to it. As for other projects, this share is not deducted from the amounts shown"
     },
     {
      "fr": "Un blocage dure de 1 semaine à 2 ans : les tokens bloqués pourront revenir en circulation",
@@ -11143,6 +11723,13 @@
    "resume": {
     "fr": "Chaque semaine, les frais des pools sont versés aux détenteurs qui bloquent leurs BLACK (veBLACK) et votent, ou qui les ont détruits contre un droit de vote permanent. Les fournisseurs de liquidité sont payés en BLACK créés pour eux.",
     "en": "Every week, pool fees are paid to holders who lock their BLACK (veBLACK) and vote, or who destroyed it in exchange for a permanent voting right. Liquidity providers are paid in newly created BLACK."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 343,7 M BLACK existent, dont 4,7 M bloqués. Environ 1 014 M ont été détruits depuis le lancement contre des droits de vote permanents (lu le 30/12/2026).",
@@ -11283,14 +11870,21 @@
     "fr": "Les frais des pools ouvertes au vote sont versés aux détenteurs qui convertissent leurs SHADOW en xSHADOW et votent. Sortir tout de suite de xSHADOW coûte la moitié des tokens, redistribuée aux autres ; en 180 jours, la sortie est sans pénalité.",
     "en": "The fees of pools open to voting are paid to holders who convert their SHADOW into xSHADOW and vote. Leaving xSHADOW immediately costs half of the tokens, redistributed to the others; over 180 days, there is no penalty."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 4,17 M SHADOW existent, dont 3,16 M convertis en xSHADOW. La trésorerie du projet détenait 40 % des votes, contre 44 % un an plus tôt.",
     "en": "Read on-chain at 15 Dec 2026: 4.17M SHADOW exist, of which 3.16M are converted into xSHADOW. The project treasury held 40% of the votes, versus 44% one year earlier."
    },
    "alertes": [
     {
-     "fr": "La trésorerie du projet détenait de 40 à 44 % des votes : une grande partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite ; sans elle, la note serait d'environ 39 (estimation d'après ses votes)",
-     "en": "The project treasury held 40 to 44% of the votes: a large part of the fees counted here can therefore go to it. As for other projects, this share is not deducted; without it, the score would be about 39 (estimate based on its votes)"
+     "fr": "La trésorerie du projet détenait de 40 à 44 % des votes : une grande partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite des montants affichés",
+     "en": "The project treasury held 40 to 44% of the votes: a large part of the fees counted here can therefore go to it. As for other projects, this share is not deducted from the amounts shown"
     },
     {
      "fr": "DefiLlama compte deux fois les mêmes frais jusqu'au 11/08/2026 (0,44 M$ de trop sur un an). Nous retirons ce double ; le montant sur 30 jours n'est plus touché",
@@ -11417,6 +12011,13 @@
     "fr": "D'après le projet, 0,08 % du montant échangé dans les pools classiques rachète des VVS, versés aux détenteurs qui les stakent (xVVS). Lu on-chain, un contrat rachète bien des VVS et en verse 80 % aux xVVS, 20 % à la trésorerie.",
     "en": "According to the project, 0.08% of the amount traded in classic pools buys back VVS, paid to holders who stake it (xVVS). Read on-chain, a contract does buy back VVS and pays 80% to xVVS, 20% to the treasury."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Rachetés, puis versés à ceux qui stakent",
+     "en": "Bought back, then paid to stakers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 30/12/2026, sur 95 109 Md VVS existants : 20 398 Md dans le contrat de l'équipe, 15 261 Md dans le contrat des récompenses et 4 229 Md stakés (xVVS). Aucun VVS n'est plus créé.",
     "en": "Read on-chain on 30 Dec 2026, out of 95,109B existing VVS: 20,398B in the team contract, 15,261B in the rewards contract and 4,229B staked (xVVS). No more VVS is being created."
@@ -11531,6 +12132,13 @@
    "resume": {
     "fr": "Une partie des commissions est versée chaque semaine en USDC aux détenteurs qui stakent leurs SDT (vlSDT, qui remplace veSDT depuis avril 2026). Le reste va à la trésorerie de la DAO, qui a aussi racheté des SDT jusqu'en août 2026.",
     "en": "Part of the fees is paid every week in USDC to holders who stake their SDT (vlSDT, which replaced veSDT in April 2026). The rest goes to the DAO treasury, which also bought back SDT until August 2026."
+   },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 70,6 M SDT existent sur Ethereum, dont 42,5 M stakés (vlSDT) et 5,1 M encore bloqués dans l'ancien système (veSDT).",
@@ -11683,6 +12291,13 @@
     "fr": "Les revenus sont partagés entre la fondation et la DAO. Avec sa part, la DAO rachète des QUICK : la plupart sont brûlés, le reste va à la trésorerie et à un autre portefeuille. Un vote d'août 2026 a ramené la part de la DAO de 70 à 20 %.",
     "en": "Revenue is split between the foundation and the DAO. With its share, the DAO buys back QUICK: most of it is burned, the rest goes to the treasury and to another wallet. A vote in August 2026 cut the DAO's share from 70 to 20%."
    },
+   "devenir": {
+    "garde": "en_partie",
+    "texte": {
+     "fr": "Rachetés : la plupart brûlés, le reste gardé",
+     "en": "Bought back: most burned, the rest held"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 30/12/2026, sur 1 Md de QUICK : 155 M à l'adresse de burn et 245 M dans la trésorerie de la DAO (coffre à 3 signatures sur 5).",
     "en": "Read on-chain on 30 Dec 2026, out of 1B QUICK: 155M at the burn address and 245M in the DAO treasury (vault requiring 3 of 5 signatures)."
@@ -11805,14 +12420,21 @@
     "fr": "Depuis la mise à jour Saturn 1, cette part est versée en ETH, toutes les quatre semaines, aux opérateurs de validateurs qui stakent des RPL dans leur megapool. Les autres RPL ne reçoivent pas cette part.",
     "en": "Since the Saturn 1 upgrade, this share has been paid in ETH, every four weeks, to validator operators who stake RPL in their megapool. Other RPL does not receive this share."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés aux opérateurs qui stakent leurs tokens",
+     "en": "Paid to node operators who stake their tokens"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 23,05 M RPL existent, dont 3,67 M stakés dans des megapools et 4,60 M stakés selon l'ancien modèle, sans part des récompenses en ETH.",
     "en": "Read on-chain at 15 Dec 2026: 23.05M RPL exist, of which 3.67M are staked in megapools and 4.60M under the old model, with no share of the ETH rewards."
    },
    "alertes": [
     {
-     "fr": "Les revenus comptés ici sont seulement la part réservée aux détenteurs, sans les commissions des opérateurs : le taux est donc élevé par construction. L'écart avec 100 % vient d'un montant pas encore versé à la fin de la période",
-     "en": "The revenue counted here is only the share reserved for holders, without the operators' commissions: the rate is therefore high by construction. The gap with 100% comes from an amount not yet paid at the end of the period"
+     "fr": "Le montant compté ici est seulement la part réservée aux détenteurs ; les commissions des opérateurs n'y sont pas",
+     "en": "The amount counted here is only the share set aside for holders; the operators' commissions are not included"
     },
     {
      "fr": "L'offre de RPL augmente de 5 % par an (lu on-chain) : les tokens créés vont surtout aux opérateurs qui stakent des RPL et à la DAO",
@@ -11921,6 +12543,13 @@
     "fr": "Chaque semaine, les frais des pools ouvertes au vote sont versés aux détenteurs qui bloquent leurs TOPAZ (veTOPAZ) et votent. Les fournisseurs de liquidité y sont payés en TOPAZ créés pour eux.",
     "en": "Every week, the fees of pools open to voting are paid to holders who lock their TOPAZ (veTOPAZ) and vote. Liquidity providers there are paid in newly created TOPAZ."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
+     "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 1 067 M TOPAZ existent, dont au moins 943 M bloqués (88 %). Le projet détenait au moins 13 % des votes, contre au moins 22 % au lancement.",
     "en": "Read on-chain at 15 Dec 2026: 1,067M TOPAZ exist, of which at least 943M are locked (88%). The project held at least 13% of the votes, versus at least 22% at launch."
@@ -11931,12 +12560,12 @@
      "en": "Total supply more than doubled in seven months: 500M TOPAZ at launch, 1,067M on 15 Dec 2026 (read on-chain)"
     },
     {
-     "fr": "L'offre en circulation est passée de 50 M au lancement (18/05/2026, lu on-chain) à 134 M le 15/12/2026 : la dilution est mesurée depuis ce premier jour. CoinGecko ne publie un chiffre utilisable que depuis le 19/06 ; en partant de là, la note serait de 52,8",
-     "en": "Circulating supply went from 50M at launch (18 May 2026, read on-chain) to 134M on 15 Dec 2026: dilution is measured from that first day. CoinGecko only publishes a usable figure since 19 Jun; starting from there, the score would be 52.8"
+     "fr": "L'offre en circulation est passée de 50 M au lancement (18/05/2026, lu on-chain) à 134 M le 15/12/2026. CoinGecko ne publie un chiffre utilisable que depuis le 19/06",
+     "en": "Circulating supply went from 50M at launch (18 May 2026, read on-chain) to 134M on 15 Dec 2026. CoinGecko only publishes a usable figure since 19 Jun"
     },
     {
-     "fr": "Le projet vote avec ses propres veTOPAZ : une partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite ; sans elle, la note serait au plus d'environ 31 (estimation d'après ses votes)",
-     "en": "The project votes with its own veTOPAZ: part of the fees counted here can therefore go to it. As for other projects, this share is not deducted; without it, the score would be about 31 at most (estimate based on its votes)"
+     "fr": "Le projet vote avec ses propres veTOPAZ : une partie des frais comptés ici peut donc lui revenir. Comme pour les autres projets, cette part n'est pas déduite des montants affichés",
+     "en": "The project votes with its own veTOPAZ: part of the fees counted here can therefore go to it. As for other projects, this share is not deducted from the amounts shown"
     }
    ],
    "programme": [
@@ -12051,6 +12680,13 @@
     "fr": "Les commissions arrivent sur Ethereum. Chaque semaine, un contrat en verse 36 % en ETH aux détenteurs qui stakent leurs BIFI et 64 % à la trésorerie.",
     "en": "Fees arrive on Ethereum. Every week, a contract pays 36% of them in ETH to holders who stake their BIFI and 64% to the treasury."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
+   },
    "detention": {
     "fr": "Offre fixe de 80 000 BIFI. Lu on-chain au 15/12/2026 : 68 712 sont stakés (86 %) et 1 512 sont dans la trésorerie.",
     "en": "Fixed supply of 80,000 BIFI. Read on-chain at 15 Dec 2026: 68,712 are staked (86%) and 1,512 are in the treasury."
@@ -12157,14 +12793,21 @@
     "fr": "Les clients paient en ETH les opérateurs (« orchestrators ») qui font le calcul. Chaque opérateur choisit la part qu'il partage avec les LPT stakés chez lui, les siens compris ; il garde le reste.",
     "en": "Clients pay in ETH the operators (“orchestrators”) who do the computing. Each operator chooses the share it passes on to the LPT staked with it, its own included; it keeps the rest."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés aux opérateurs, qui en partagent une partie avec ceux qui stakent",
+     "en": "Paid to operators, who share part of it with stakers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain : 47,6 M LPT existaient le 15/12/2025 et 60,0 M le 15/12/2026. Au 30/12/2026, 30,1 M étaient stakés (50 %).",
     "en": "Read on-chain: 47.6M LPT existed on 15 Dec 2025 and 60.0M on 15 Dec 2026. On 30 Dec 2026, 30.1M were staked (50%)."
    },
    "alertes": [
     {
-     "fr": "DefiLlama compte 100 % des paiements comme reversés aux détenteurs (0,60 M$ sur un an). Lu on-chain, les opérateurs n'en partagent que 15,6 % avec les LPT stakés (0,09 M$) et gardent le reste pour leur travail. Avec 100 %, la note serait de 79,4. Le P/E affiché, qui utilise le chiffre de DefiLlama sur 30 jours, est donc trop bas : sur les 30 jours finissant le 15/12/2026, 9 % des paiements ont été partagés",
-     "en": "DefiLlama counts 100% of the payments as returned to holders ($0.60M over one year). Read on-chain, operators pass on only 15.6% of them to staked LPT ($0.09M) and keep the rest for their work. With 100%, the score would be 79.4. The P/E shown, which uses DefiLlama's figure over 30 days, is therefore too low: over the 30 days ending on 15 Dec 2026, 9% of the payments were passed on"
+     "fr": "DefiLlama compte 100 % des paiements comme reversés aux détenteurs (0,60 M$ sur un an). Lu on-chain, les opérateurs n'en partagent que 15,6 % avec les LPT stakés (0,09 M$) et gardent le reste pour leur travail. Le P/E affiché, qui utilise le chiffre de DefiLlama sur 30 jours, est donc trop bas : sur les 30 jours finissant le 15/12/2026, 9 % des paiements ont été partagés",
+     "en": "DefiLlama counts 100% of the payments as returned to holders ($0.60M over one year). Read on-chain, operators pass on only 15.6% of them to staked LPT ($0.09M) and keep the rest for their work. The P/E shown, which uses DefiLlama's figure over 30 days, is therefore too low: over the 30 days ending on 15 Dec 2026, 9% of the payments were passed on"
     },
     {
      "fr": "L'offre a augmenté de 26 % en un an (lu on-chain) : le protocole crée des LPT à chaque round, environ toutes les 21 heures, surtout pour les LPT stakés",
@@ -12275,14 +12918,21 @@
     "fr": "D'après la documentation, la part réservée aux détenteurs est versée en ADA à ceux qui stakent leurs MIN, le mois suivant. Les frais d'exécution des ordres vont au projet.",
     "en": "According to the docs, the share reserved for holders is paid in ADA to those who stake their MIN, the following month. Order execution fees go to the project."
    },
+   "devenir": {
+    "garde": "non",
+    "texte": {
+     "fr": "Versés à ceux qui stakent leurs tokens",
+     "en": "Paid to holders who stake their tokens"
+    }
+   },
    "detention": {
     "fr": "D'après CoinGecko, au 30/12/2026 : 1 740 M MIN en circulation, sur 2 446 M existants. La liste des portefeuilles hors circulation n'est pas publiée.",
     "en": "According to CoinGecko, at 30 Dec 2026: 1,740M MIN circulating, out of 2,446M existing. The list of wallets excluded from circulating supply is not published."
    },
    "alertes": [
     {
-     "fr": "DefiLlama n'a pas de données sur les pools de Minswap avant le 01/01/2026 : il manque 16 jours sur 365. Avec les chiffres publiés par Minswap pour ces jours, la note serait d'environ 56",
-     "en": "DefiLlama has no data on Minswap's pools before 1 Jan 2026: 16 days out of 365 are missing. With the figures published by Minswap for those days, the score would be about 56"
+     "fr": "DefiLlama n'a pas de données sur les pools de Minswap avant le 01/01/2026 : il manque 16 jours sur 365",
+     "en": "DefiLlama has no data on Minswap's pools before 1 Jan 2026: 16 days out of 365 are missing"
     },
     {
      "fr": "Les montants viennent de Minswap lui-même (DefiLlama reprend son API). Nous n'avons pas vérifié les versements on-chain",
