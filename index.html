@@ -78,7 +78,7 @@ main{flex:1;padding-block:28px 56px}
 .btn{min-height:44px;padding:0 18px;border:2px solid var(--rule);border-radius:6px;background:transparent;font-weight:600;white-space:nowrap}
 .btn:hover{background:var(--soft)}
 .btn[aria-pressed=true]{background:var(--strong);border-color:var(--strong);color:var(--strong-ink)}
-.search{flex:0 1 210px;min-width:0;min-height:44px;padding:0 14px;border:2px solid var(--field);border-radius:6px;background:var(--bg)}
+.search{flex:0 1 188px;min-width:0;min-height:44px;padding:0 14px;border:2px solid var(--field);border-radius:6px;background:var(--bg)}
 .search::placeholder{color:var(--mut);opacity:1}
 .legend{display:flex;flex-wrap:wrap;gap:6px 24px;margin-inline-start:auto;font-size:15px;color:var(--mut)}
 .legend span{display:flex;align-items:center;gap:10px}
@@ -96,6 +96,7 @@ main{flex:1;padding-block:28px 56px}
 .list tbody .name{font-weight:400}
 .list .bars{width:28%}
 .list .peall{padding-inline-end:0}
+.list .value{white-space:nowrap}
 .list tbody .amount{white-space:nowrap}
 .list[data-sort=amount] tbody .amount,.list[data-sort=pe] tbody .pe{font-weight:700;font-size:20px}
 .list .name a,.list .name b{font-weight:700;font-size:18px;color:var(--ink)}
@@ -105,7 +106,7 @@ main{flex:1;padding-block:28px 56px}
 .list .tag{display:inline-block;margin:4px 8px 0 0;padding:1px 8px;border:1px solid var(--field);border-radius:4px;font-size:13px;color:var(--mut)}
 .track{display:block;height:20px;background:var(--track)}
 .track i{display:block;height:100%;background:var(--bar)}
-.lab,.range{display:none}
+.lab,.range,.per{display:none}
 .list .group th{padding:30px 0 10px;text-align:start;border-bottom:2px solid var(--rule);color:var(--ink)}
 .list .group h2{font-size:23px}
 .list .group p{font-weight:400;font-size:15px;color:var(--mut)}
@@ -147,6 +148,7 @@ body:has(#fiche[open]){overflow:hidden}
 .mini tbody tr:first-child>*{border-top:2px solid var(--rule)}
 .mini th+th,.mini td{padding-inline-start:16px;text-align:end;white-space:nowrap}
 .mini td{font-weight:700}
+.mini .small{display:block}
 .hundred{display:flex;align-items:center;gap:20px}
 .hundred svg{flex:none;width:132px;height:132px}
 .hundred p{font-size:17px}
@@ -186,6 +188,7 @@ code{font-size:14px;overflow-wrap:anywhere}
   .track{height:16px}
   .list[data-sort=amount] .amount,.list[data-sort=pe] .pe{grid-area:1/2;color:var(--ink)!important;text-align:end!important;font-family:"Bricolage Grotesque",system-ui,sans-serif}
   .list[data-sort=amount] .amount .lab{display:none}
+  .list[data-sort=amount] .per{display:block;font:400 14px/1.3 Figtree,system-ui,sans-serif;color:var(--mut)}
   .list[data-sort=amount] .bars{grid-area:2/1/auto/-1}
   .list[data-sort=amount] .value{grid-area:3/1}
   .list[data-sort=amount] .pe{grid-area:3/2;text-align:end}
@@ -196,7 +199,7 @@ code{font-size:14px;overflow-wrap:anywhere}
   .list[data-sort=pe] .peall{grid-area:3/1/auto/-1}
   .list .group th,.list .empty{display:block}
 }
-@media(max-width:374px){.nav{gap:6px;font-size:14px}.brand{font-size:18px;gap:8px}}
+@media(max-width:374px){.sorts .btn{padding:0 11px}.sorts>span{white-space:nowrap}.nav{gap:6px;font-size:14px}.brand{font-size:18px;gap:8px}}
 @media(max-width:859px) and (min-width:600px){.legend{flex-direction:row}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
 </style>
@@ -247,6 +250,7 @@ code{font-size:14px;overflow-wrap:anywhere}
         <span id="legendUnknown" hidden><i class="unknown"></i><span data-text="legendUnknown"></span></span>
       </div>
     </div>
+    <p class="explain" id="amountHelp" data-text="amountHelp"></p>
     <div id="peHelp" hidden>
       <p class="explain" id="peExplain"></p>
       <label class="check explain"><input type="checkbox" id="showUnderCap" autocomplete="off"><span id="showUnderCapLabel"></span></label>
@@ -279,12 +283,13 @@ const translations = {
     methodIntro:"The same rules for every project.",
     aboutIntro:"An independent, free and neutral tool.",
     intro:(total,count,name,share)=>"In 30 days, "+total+" was bought back, burned or paid to holders by "+count+" projects. "+name+" alone accounts for "+share+".",
-    to:"to", sortBy:"Sort by", amount:"Amount", pe:"P/E", search:"Search for a token",
+    to:"to", sortBy:"Sort by", amount:"Buybacks (30d)", perMonth:"in 30 days",
+    amountHelp:"Buybacks (30d): tokens bought back, burned or paid to holders over the last 30 days. Market cap: value of the tokens in circulation. The second P/E counts all tokens (FDV).", pe:"P/E", search:"Search for a token",
     legendOut:"Burned or paid to holders", legendHeld:"Held by the project, at least in part", legendUnknown:"Not checked yet",
-    peExample:(name,value,yearly,pe)=>"P/E compares a token's value with its buybacks. "+name+" is worth "+value+" and buys back about "+yearly+" a year: its P/E is "+pe+". The larger the buybacks are compared with the token's value, the lower the P/E.",
-    capToggle:amount=>"Also show tokens worth less than "+amount,
-    project:"Project", amount30:"Last 30 days", value:"Value of circulating tokens", peAll:"P/E with all tokens",
-    labAmount:"30 days", labValue:"Value", labPe:"P/E", labPeAll:"P/E with all tokens",
+    peExample:(name,value,yearly,pe)=>"P/E compares a token's value with its buybacks. "+name+" has a market cap of "+value+" and buys back about "+yearly+" a year: its P/E is "+pe+". The larger the buybacks are compared with the token's value, the lower the P/E.",
+    capToggle:amount=>"Also show tokens with a market cap below "+amount,
+    project:"Project", amount30:"Buybacks over 30 days", value:"Market cap", peAll:"P/E with all tokens (FDV)",
+    labAmount:"Buybacks (30d)", labValue:"Market cap", labPe:"P/E", labPeAll:"P/E with all tokens (FDV)",
     spot:"One-off", spotHelp:"the last week is well below the monthly pace", underCap:amount=>"Under "+amount, pending:"Profile coming soon",
     showAll:count=>"Show all "+count+" projects",
     shown:(rows,total)=>"Projects shown: "+rows+" of "+total+".", hiddenCap:(count,amount)=>count+" not shown: worth less than "+amount+", or value unknown.",
@@ -298,7 +303,7 @@ const translations = {
     amountTitle:amount=>amount+" in 30 days", amountWhat:"Buybacks, burns or payments to holders, according to DefiLlama.",
     before:(amount,yearly)=>"The 30 days before: "+amount+". At the latest pace, that makes about "+yearly+" a year.",
     spotLong:"The last week is well below the monthly pace: this often follows an isolated buyback, or a payment made once a month.",
-    tokensColumn:"Tokens counted", valueColumn:"Value", circulating:"In circulation", allTokens:"All existing tokens", plannedTokens:"All planned tokens",
+    tokensColumn:"Tokens counted", valueColumn:"Value", marketCap:"Market cap", circulating:"tokens in circulation", fdv:"FDV", allTokens:"all existing tokens", plannedTokens:"all planned tokens",
     peShort:"P/E is the token's value compared with one year of buybacks.",
     fate:"What happens to these tokens?", heldAmount:(amount,from,to)=>"Bought back from "+from+" to "+to+", and still held on that last date: "+amount+".", custodyAlso:"The project also holds tokens it bought back, at these addresses.", custody:"Who can withdraw the tokens held",
     custodyContract:"Contract", custodyWho:"Who can withdraw", custodyDelay:"Delay before withdrawal", custodyBypass:"Bypass role",
@@ -357,12 +362,13 @@ const translations = {
     methodIntro:"Les mêmes règles pour tous les projets.",
     aboutIntro:"Un outil indépendant, gratuit et neutre.",
     intro:(total,count,name,share)=>"En 30 jours, "+total+" ont été rachetés, brûlés ou versés aux détenteurs par "+count+" projets. "+name+" en fait "+share+" à lui seul.",
-    to:"à", sortBy:"Trier par", amount:"Montant", pe:"P/E", search:"Chercher un token",
+    to:"à", sortBy:"Trier par", amount:"Rachats (30 j)", perMonth:"en 30 jours",
+    amountHelp:"Rachats (30 j) : tokens rachetés, brûlés ou versés aux détenteurs ces 30 derniers jours. Market cap : valeur des tokens en circulation. Le second P/E compte tous les tokens (FDV).", pe:"P/E", search:"Chercher un token",
     legendOut:"Brûlés ou versés aux détenteurs", legendHeld:"Gardés par le projet, au moins en partie", legendUnknown:"Pas encore vérifié",
-    peExample:(name,value,yearly,pe)=>"Le P/E compare la valeur d'un token à ses rachats. "+name+" vaut "+value+" et rachète environ "+yearly+" par an : son P/E est de "+pe+". Plus les rachats sont gros par rapport à la valeur du token, plus le P/E est bas.",
-    capToggle:amount=>"Afficher aussi les tokens qui valent moins de "+amount,
-    project:"Projet", amount30:"30 derniers jours", value:"Valeur des tokens en circulation", peAll:"P/E avec tous les tokens",
-    labAmount:"30 jours", labValue:"Valeur", labPe:"P/E", labPeAll:"P/E avec tous les tokens",
+    peExample:(name,value,yearly,pe)=>"Le P/E compare la valeur d'un token à ses rachats. "+name+" a une market cap de "+value+" et rachète environ "+yearly+" par an : son P/E est de "+pe+". Plus les rachats sont gros par rapport à la valeur du token, plus le P/E est bas.",
+    capToggle:amount=>"Afficher aussi les tokens de moins de "+amount+" de market cap",
+    project:"Projet", amount30:"Rachats sur 30 jours", value:"Market cap", peAll:"P/E avec tous les tokens (FDV)",
+    labAmount:"Rachats (30 j)", labValue:"Market cap", labPe:"P/E", labPeAll:"P/E avec tous les tokens (FDV)",
     spot:"Ponctuel", spotHelp:"la dernière semaine est très en dessous du rythme du mois", underCap:amount=>"Moins de "+amount, pending:"Fiche à venir",
     showAll:count=>"Afficher les "+count+" projets",
     shown:(rows,total)=>"Projets affichés : "+rows+" sur "+total+".", hiddenCap:(count,amount)=>count+" non affichés : ils valent moins de "+amount+", ou leur valeur est inconnue.",
@@ -375,7 +381,7 @@ const translations = {
     amountTitle:amount=>amount+" en 30 jours", amountWhat:"Rachats, burns ou versements aux détenteurs, d'après DefiLlama.",
     before:(amount,yearly)=>"Les 30 jours d'avant : "+amount+". Au dernier rythme, cela fait environ "+yearly+" par an.",
     spotLong:"La dernière semaine est très en dessous du rythme du mois : c'est souvent la suite d'un rachat isolé, ou d'un versement fait une fois par mois.",
-    tokensColumn:"Tokens comptés", valueColumn:"Valeur", circulating:"En circulation", allTokens:"Tous les tokens existants", plannedTokens:"Tous les tokens prévus",
+    tokensColumn:"Tokens comptés", valueColumn:"Valeur", marketCap:"Market cap", circulating:"tokens en circulation", fdv:"FDV", allTokens:"tous les tokens existants", plannedTokens:"tous les tokens prévus",
     peShort:"Le P/E est la valeur du token comparée à un an de rachats.",
     fate:"Que deviennent ces tokens ?", heldAmount:(amount,from,to)=>"Rachetés du "+from+" au "+to+", et encore gardés à cette dernière date : "+amount+".", custodyAlso:"Le projet garde aussi des tokens qu'il a rachetés, à ces adresses.", custody:"Qui peut retirer les tokens gardés",
     custodyContract:"Contrat", custodyWho:"Qui peut retirer", custodyDelay:"Délai avant retrait", custodyBypass:"Rôle de contournement",
@@ -650,7 +656,7 @@ function rowHtml(row,max){
   return '<tr role="row" class="row"><th role="rowheader" scope="row" class="name">'+
     (f ? '<a class="fiche-link" href="#fiche-'+f.id+'">'+name+'</a>' : '<b>'+name+'</b>')+
     '<span class="what">'+esc(f ? txt(f.devenir.texte) : T.pending)+'</span>'+tags+'</th>'+
-    cell("amount",T.labAmount,money(row.amount))+
+    cell("amount",T.labAmount,money(row.amount)+(row.amount == null ? "" : '<span class="per">'+T.perMonth+'</span>'))+
     '<td role="cell" class="bars" aria-hidden="true"><span class="track"><i'+(!f ? ' class="unknown"' : f.devenir.garde !== "non" ? ' class="held"' : "")+
       ' style="width:'+(width ? 'max(3px,'+width.toFixed(2)+'%)' : 0)+'"></i></span></td>'+
     cell("value",T.labValue,money(row.mc))+cell("pe",T.labPe,peF(row.pe)+(row.pe != null && peF(row.pe) !== peF(row.peAll) ? '<span class="range"> '+T.to+" "+peF(row.peAll)+'</span>' : ""))+cell("peall",T.labPeAll,peF(row.peAll))+'</tr>';
@@ -690,6 +696,7 @@ function renderList(){
   document.querySelectorAll("[data-sort].btn").forEach(button => button.setAttribute("aria-pressed",button.dataset.sort === sort));
   byId("legendUnknown").hidden = shown.every(row => row.fiche);
   byId("peHelp").hidden = !byPe;
+  byId("amountHelp").hidden = byPe;
   const first = [...rows].filter(row => row.pe != null).sort(biggestFirst)[0];
   byId("peExplain").textContent = first ? T.peExample(first.name,money(first.mc),money(first.yearly),peF(first.pe)) : "";
   byId("showAll").hidden = shown.length === found.length;
@@ -782,8 +789,8 @@ function renderFiche(f){
     : '<h3 class="num">'+T.amountTitle(money(row.amount))+'</h3><p>'+T.amountWhat+'</p>'+
       '<p class="mut">'+T.before(money(row.before),money(row.yearly))+'</p>'+(row.spot ? '<p class="mut">'+T.spotLong+'</p>' : "")+
       '<table class="mini"><thead><tr><th scope="col">'+T.tokensColumn+'</th><th scope="col">'+T.valueColumn+'</th><th scope="col">'+T.pe+'</th></tr></thead><tbody>'+
-      '<tr><th scope="row">'+T.circulating+'</th><td>'+money(row.mc)+'</td><td>'+peF(row.pe)+'</td></tr>'+
-      '<tr><th scope="row">'+(row.planned ? T.plannedTokens : T.allTokens)+'</th><td>'+money(row.fdv)+'</td><td>'+peF(row.peAll)+'</td></tr></tbody></table>'+
+      '<tr><th scope="row"><strong>'+T.marketCap+'</strong> <span class="small">'+T.circulating+'</span></th><td>'+money(row.mc)+'</td><td>'+peF(row.pe)+'</td></tr>'+
+      '<tr><th scope="row"><strong>'+T.fdv+'</strong> <span class="small">'+(row.planned ? T.plannedTokens : T.allTokens)+'</span></th><td>'+money(row.fdv)+'</td><td>'+peF(row.peAll)+'</td></tr></tbody></table>'+
       '<p class="small">'+T.peShort+'</p>';
   const supply = [
     c && [T.supplyYear,T.supplyLine(compact(c.debut)+" "+symbol,dayLabel(c.date_debut),compact(c.fin)+" "+symbol,dayLabel(c.date_fin),T.supplySources[c.source])+(c.source === "coingecko" ? "" : " "+T.supplyDiffers)],
