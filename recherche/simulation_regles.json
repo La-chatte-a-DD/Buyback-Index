@@ -61,7 +61,7 @@
    "simulee": 62.3096513446307,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
-   "remarque": "CAKE brûlés avec les revenus rajoutés aux tokens entrés"
+   "remarque": "CAKE brûlés avec les revenus rajoutés aux tokens entrés ; entre 62 et 63,5 selon le jour du cycle d'émission, à lire on-chain"
   },
   "chainflip": {
    "actuelle": 99.58599336379132,
@@ -92,16 +92,16 @@
    "autre_token_ajoute_usd": 0,
    "part_projet": 0,
    "offre_debut": 61963999691.474655,
-   "tokens_entres": 669503927.7315402,
-   "tokens_sortis": 80329528.20619532,
-   "facteur": 0.9893107699706226,
+   "tokens_entres": 589174399.5253448,
+   "tokens_sortis": 0,
+   "facteur": 0.9905812229661082,
    "facteur_actuel": 0.9905812229661082,
-   "premier_prix": 16,
+   "premier_prix": 0,
    "fiabilite": "a_mesurer",
-   "simulee": 98.93107699706226,
-   "avec_intermediaires": 71.0518989291852,
+   "simulee": 99.05812229661082,
+   "avec_intermediaires": 71.1431423489169,
    "intermediaires_usd": 214630.57,
-   "remarque": "RSR brûlés rajoutés ; part du projet chez les stakers à mesurer"
+   "remarque": "CoinGecko, figé depuis février, ne voit pas les RSR brûlés : rien à rajouter ; part du projet chez les stakers à mesurer"
   },
   "sky": {
    "actuelle": 30.18510141892022,
@@ -112,16 +112,16 @@
    "autre_token_ajoute_usd": 0,
    "part_projet": 0,
    "offre_debut": 22928956503.399014,
-   "tokens_entres": 1122352324.4822745,
-   "tokens_sortis": 799721964.5673844,
-   "facteur": 0.9533350832374995,
+   "tokens_entres": 322630359.9148903,
+   "tokens_sortis": 0,
+   "facteur": 0.9861243724219128,
    "facteur_actuel": 0.9861243724219128,
-   "premier_prix": 16,
+   "premier_prix": 0,
    "fiabilite": "a_mesurer",
-   "simulee": 29.181426783990545,
+   "simulee": 30.18510141892022,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
-   "remarque": "SKY rachetés puis brûlés rajoutés ; part du projet chez les stakers à mesurer"
+   "remarque": "Lu on-chain : les SKY rachetés ne sont presque pas brûlés (18 M détruits en un an pour environ 800 M achetés) ; ils vont à la trésorerie, d'où partent les récompenses en SKY. Reversé à relire, part du projet à mesurer"
   },
   "ore": {
    "actuelle": 68.12590734860926,
@@ -199,8 +199,8 @@
    "premier_prix": 0,
    "fiabilite": "defillama",
    "simulee": 65.18900119528233,
-   "avec_intermediaires": 12.656657808463507,
-   "intermediaires_usd": 155321914.86,
+   "avec_intermediaires": 11.91172022637666,
+   "intermediaires_usd": 167375762.26000002,
    "remarque": "Brûle sans rien émettre : aucun token entré"
   },
   "pulsex": {
@@ -357,11 +357,11 @@
    "facteur": 0.9996515607686514,
    "facteur_actuel": 1,
    "premier_prix": 0,
-   "fiabilite": "defillama",
+   "fiabilite": "a_mesurer",
    "simulee": 67.25641119297453,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
-   "remarque": "Paie des relayers ajoutée aux revenus ; sorties de la gouvernance : 1 700 TORN en un an"
+   "remarque": "Paie des relayers ajoutée aux revenus ; sorties de la gouvernance : 1 700 TORN en un an ; part du projet chez ceux qui bloquent à mesurer"
   },
   "aethir": {
    "actuelle": 0.49882223783177554,
@@ -419,8 +419,8 @@
    "premier_prix": 0,
    "fiabilite": "a_mesurer",
    "simulee": 28.17202592288897,
-   "avec_intermediaires": null,
-   "intermediaires_usd": 0,
+   "avec_intermediaires": 22.39570912748567,
+   "intermediaires_usd": 783099.62,
    "remarque": "Paie des validateurs ajoutée ; part du projet chez les stakers à mesurer"
   },
   "convex": {
@@ -466,7 +466,7 @@
   "thorchain": {
    "actuelle": 9.80442465047455,
    "revenus_usd": 15498667.73,
-   "reverse_usd": 6584808.09,
+   "reverse_usd": 7183128.09,
    "primes_retirees_usd": 0,
    "travail_ajoute_usd": 8135226,
    "autre_token_ajoute_usd": 1985063,
@@ -477,11 +477,11 @@
    "facteur": 0.9999981199395955,
    "facteur_actuel": 1,
    "premier_prix": 0,
-   "fiabilite": "estime",
-   "simulee": 42.48620478144181,
-   "avec_intermediaires": 32.49005757068488,
+   "fiabilite": "a_mesurer",
+   "simulee": 46.34665837361814,
+   "avec_intermediaires": 35.44222428230307,
    "intermediaires_usd": 4768442.28,
-   "remarque": "Paie des nœuds et part TCY ajoutées aux revenus ; 74 % de cette paie va, au prorata, à ceux qui ont bloqué des RUNE chez un nœud tenu par un autre : versement aux détenteurs (règle A2 bis). Le reste est la commission des nœuds ou leur propre mise"
+   "remarque": "Paie des nœuds et part TCY ajoutées aux revenus ; 82 % de cette paie va, au prorata, à ceux qui bloquent des RUNE, le reste est la commission des nœuds : versement aux détenteurs (règle A2 bis, comme dYdX et Livepeer). Commission lue un seul jour ; part du projet à mesurer"
   },
   "rocket-pool": {
    "actuelle": 83.1074864311563,
@@ -497,7 +497,7 @@
    "facteur": 0.952509926622381,
    "facteur_actuel": 0.952509926622381,
    "premier_prix": 0,
-   "fiabilite": "estime",
+   "fiabilite": "a_mesurer",
    "simulee": 5.4385250629564625,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
@@ -619,8 +619,8 @@
    "premier_prix": 0,
    "fiabilite": "estime",
    "simulee": 56.12265328699474,
-   "avec_intermediaires": null,
-   "intermediaires_usd": 0,
+   "avec_intermediaires": 55.77070116548526,
+   "intermediaires_usd": 4440.06,
    "remarque": "Le projet a 23 % des votes ; KITTEN bloqués par les détenteurs comptés"
   },
   "shadow-exchange": {
@@ -691,17 +691,17 @@
    "travail_ajoute_usd": 0,
    "autre_token_ajoute_usd": 0,
    "part_projet": 0.309,
-   "offre_debut": 568000000.0,
-   "tokens_entres": 568000000.0,
+   "offre_debut": 586000000.0,
+   "tokens_entres": 565561666,
    "tokens_sortis": 0,
-   "facteur": 0.5,
+   "facteur": 0.5088741812980774,
    "facteur_actuel": 0.6327859505051192,
    "premier_prix": 0,
    "fiabilite": "estime",
-   "simulee": 34.550000000000004,
+   "simulee": 35.16320592769715,
    "avec_intermediaires": null,
    "intermediaires_usd": 0,
-   "remarque": "31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; émissions d'après le contrat"
+   "remarque": "31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; 565,6 M de BLACK créés, lus on-chain ; offre de départ estimée"
   },
   "hydrex": {
    "actuelle": 58.073677191476534,

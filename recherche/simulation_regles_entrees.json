@@ -32,7 +32,7 @@
     },
     "fiabilite": "estime"
    },
-   "remarque": "CAKE brûlés avec les revenus rajoutés aux tokens entrés"
+   "remarque": "CAKE brûlés avec les revenus rajoutés aux tokens entrés ; entre 62 et 63,5 selon le jour du cycle d'émission, à lire on-chain"
   },
   "chainflip": {
    "offre": {
@@ -48,16 +48,6 @@
    "remarque": "FLIP brûlés rajoutés : les émissions aux validateurs et l'équipe débloquée redeviennent visibles"
   },
   "reserve-protocol": {
-   "offre": {
-    "sortis_usd": {
-     "coingecko": "reserve-rights-token",
-     "part": 1,
-     "libelles": [
-      "Token Buy Back"
-     ]
-    },
-    "fiabilite": "estime"
-   },
    "part_projet": {
     "valeur": 0,
     "fiabilite": "a_mesurer",
@@ -66,25 +56,16 @@
    "intermediaires": [
     "Management Fees"
    ],
-   "remarque": "RSR brûlés rajoutés ; part du projet chez les stakers à mesurer"
+   "remarque": "CoinGecko, figé depuis février, ne voit pas les RSR brûlés : rien à rajouter ; part du projet chez les stakers à mesurer"
   },
   "sky": {
-   "offre": {
-    "sortis_usd": {
-     "coingecko": "sky",
-     "part": 1,
-     "libelles": [
-      "Token Buy Back"
-     ]
-    },
-    "fiabilite": "estime"
-   },
    "part_projet": {
     "valeur": 0,
     "fiabilite": "a_mesurer",
     "source": "part du projet pas encore mesurée, comptée 0 ici"
    },
-   "remarque": "SKY rachetés puis brûlés rajoutés ; part du projet chez les stakers à mesurer"
+   "fiabilite_revenus": "a_mesurer",
+   "remarque": "Lu on-chain : les SKY rachetés ne sont presque pas brûlés (18 M détruits en un an pour environ 800 M achetés) ; ils vont à la trésorerie, d'où partent les récompenses en SKY. Reversé à relire, part du projet à mesurer"
   },
   "ore": {
    "offre": {
@@ -142,7 +123,9 @@
    "intermediaires": [
     "Token Swap Fees to Creators",
     "Creator Tax",
-    "Curve Swap Fees to Creators"
+    "Curve Swap Fees to Creators",
+    "Curve Swap Fees to Meme Token Buybacks",
+    "Token Swap Fees to Meme Token Buybacks"
    ],
    "remarque": "Brûle sans rien émettre : aucun token entré"
   },
@@ -222,7 +205,12 @@
     "entres": 1700,
     "fiabilite": "lu"
    },
-   "remarque": "Paie des relayers ajoutée aux revenus ; sorties de la gouvernance : 1 700 TORN en un an"
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Paie des relayers ajoutée aux revenus ; sorties de la gouvernance : 1 700 TORN en un an ; part du projet chez ceux qui bloquent à mesurer"
   },
   "aethir": {
    "travail": [
@@ -255,6 +243,9 @@
     "fiabilite": "a_mesurer",
     "source": "part du projet pas encore mesurée, comptée 0 ici"
    },
+   "intermediaires": [
+    "HIP-3 Fees To Hyperliquid"
+   ],
    "remarque": "Paie des validateurs ajoutée ; part du projet chez les stakers à mesurer"
   },
   "convex": {
@@ -301,22 +292,32 @@
    ],
    "corrections_reverse": [
     {
-     "montant": 6057489,
-     "raison": "Part de la paie des nœuds versée au prorata des RUNE bloqués par d'autres que leur opérateur, commission moyenne de 19,6 % retirée (93 nœuds actifs lus le 31/12/2026)",
-     "source": "https://gateway.liquify.com/chain/thorchain_api/thorchain/nodes"
+     "montant": 6655809,
+     "fiabilite": "estime",
+     "raison": "Part de la paie des nœuds versée au prorata des RUNE bloqués, commission des nœuds retirée (18,2 % du total)",
+     "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/mesures_regles.json"
     }
    ],
-   "fiabilite_revenus": "estime",
    "offre": {
     "entres": 660,
     "fiabilite": "estime"
    },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
    "intermediaires": [
     "Affiliate Fees To Integrators"
    ],
-   "remarque": "Paie des nœuds et part TCY ajoutées aux revenus ; 74 % de cette paie va, au prorata, à ceux qui ont bloqué des RUNE chez un nœud tenu par un autre : versement aux détenteurs (règle A2 bis). Le reste est la commission des nœuds ou leur propre mise"
+   "remarque": "Paie des nœuds et part TCY ajoutées aux revenus ; 82 % de cette paie va, au prorata, à ceux qui bloquent des RUNE, le reste est la commission des nœuds : versement aux détenteurs (règle A2 bis, comme dYdX et Livepeer). Commission lue un seul jour ; part du projet à mesurer"
   },
   "rocket-pool": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
    "travail_usd": 2255729.02,
    "fiabilite_revenus": "estime",
    "corrections_reverse": [
@@ -390,6 +391,7 @@
    "corrections_reverse": [
     {
      "montant": -583000,
+     "fiabilite": "estime",
      "raison": "Reversé lu on-chain le 28/12 : 4,71 M$ contre 5,29 M$ chez DefiLlama ; lecture à refaire dans un script",
      "source": "claude/versements_reels.md"
     }
@@ -413,6 +415,9 @@
     "fin": 1714000000.0,
     "fiabilite": "estime"
    },
+   "intermediaires": [
+    "Swap Fees To Algebra"
+   ],
    "remarque": "Le projet a 23 % des votes ; KITTEN bloqués par les détenteurs comptés"
   },
   "shadow-exchange": {
@@ -473,11 +478,11 @@
     "source": "lecture du 30/12/2026, à refaire dans un script"
    },
    "offre": {
-    "debut": 568000000.0,
-    "entres": 568000000.0,
+    "debut": 586000000.0,
+    "entres": 565561666,
     "fiabilite": "estime"
    },
-   "remarque": "31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; émissions d'après le contrat"
+   "remarque": "31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; 565,6 M de BLACK créés, lus on-chain ; offre de départ estimée"
   },
   "hydrex": {
    "primes_revenus": [

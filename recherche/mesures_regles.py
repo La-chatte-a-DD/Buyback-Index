@@ -14,8 +14,8 @@
    lui-même (impossible à séparer de son travail) = travail. Lecture des nœuds actifs du jour : pas d'historique.
 3. nest (règles B3 et C1). NEST bloqués par les poches que le projet publie : part des votes chaque mois, pondérée par les frais ;
    NEST aux mains des détenteurs, bloqués compris, au début et à la fin.
-4. blackhole (règle du facteur de dilution). BLACK créés pendant la période, d'après le contrat qui les crée : montant de la semaine en
-   cours et baisse de 1 % par semaine. Le nœud public ne garde pas l'historique : c'est un calcul, pas une lecture des créations.
+4. blackhole (règle du facteur de dilution). BLACK créés chaque jeudi de la période, lus on-chain (transferts venant de l'adresse
+   zéro). Ils sont tous créés vers le contrat qui les répartit ensuite : la part versée à l'équipe n'est pas encore lue.
 
 Usage : python recherche/mesures_regles.py [rocket-pool] [thorchain] [nest] [blackhole]   (sans nom : tout, environ 20 minutes ;
         écrit mesures_regles.json en gardant les mesures non demandées)
@@ -25,12 +25,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
+import circulation_blackhole as noir
 import circulation_lot3 as lot3
 import circulation_nest as nest_
 import pilote_v3 as pilote
 
 FICHIER = pilote.ICI / "mesures_regles.json"
-ETH, AVALANCHE = lot3.ETHEREUM, "https://avalanche-c-chain-rpc.publicnode.com"
+ETH = lot3.ETHEREUM
 MULTICALL = "0xcA11bde05977b3631167028862bE2a173976CA11"
 STOCKAGE, RETH = "0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46", "0xae78736Cd615f374D3085123A210448E74Fc6393"
 # empreintes de « contract.address<nom> » dans le registre de Rocket Pool, et premiers octets des fonctions lues
@@ -43,8 +44,6 @@ NOEUDS_THOR = "https://gateway.liquify.com/chain/thorchain_api/thorchain/nodes"
 VENEST = nest_.VENEST
 POCHES_BLOQUEES = ("fonds_ecosysteme", "hype_engine", "equipe", "fonds_assistance")
 JETON, ETAT_JETON = "0x2f745c59", "0x7c50c498"  # tokenOfOwnerByIndex, getNftState
-MINTER = "0xacc34ad51457930989fb5050c2dce6339f06479b"  # BLACK.minter()
-SEMAINE, EPOQUE = "0x26cfc17b", "0x829965cc"  # weekly(), epochCount()
 
 
 def mot(v):
@@ -201,21 +200,57 @@ def nest(date_fin):
     return {"releves": releves, "part_du_projet_ponderee": part_ponderee(releves, frais), "rpc": nest_.RPC}
 
 
-def creations(semaine, semaines, baisse=0.99):
-    """Tokens créés pendant les dernières semaines, la semaine en cours comprise, chaque semaine valant 99 % de la précédente."""
-    return sum(semaine / baisse ** k for k in range(semaines))
+def jeudis(date_fin):
+    """Jeudis de la fenêtre : les BLACK de la semaine sont créés le jeudi, peu après 0 h UTC."""
+    jours = bornes(date_fin)
+    debut, fin = (datetime.fromisoformat(jours[i]).date() for i in (0, -1))
+    premier = debut + timedelta((3 - debut.weekday()) % 7)
+    return [str(premier + timedelta(7 * k)) for k in range((fin - premier).days // 7 + (1 if (fin - premier).days % 7 else 0))]
+
+
+def bloc_proche(voulu, dernier, heure):
+    """Bloc à moins de 15 minutes de l'heure voulue, en corrigeant l'estimation d'après la durée moyenne des blocs."""
+    repere = dernier - 10_000_000
+    duree, bloc = (heure(dernier) - heure(repere)) / 10_000_000, dernier
+    for _ in range(20):
+        ecart = voulu - heure(bloc)
+        if abs(ecart) < 900:
+            return bloc
+        bloc = min(dernier, bloc + int(ecart / duree))
+    raise ValueError(f"bloc introuvable pour {voulu}")
+
+
+def resumer_creations(evenements):
+    """{destinataire: BLACK créés}, d'après les transferts venant de l'adresse zéro, sans doublon."""
+    vus = {(e["transactionHash"], e["logIndex"]): ("0x" + e["topics"][2][-40:], int(e["data"], 16) / lot3.UNITE) for e in evenements}
+    totaux = {}
+    for adresse, montant in vus.values():
+        totaux[adresse] = totaux.get(adresse, 0) + montant
+    return totaux
 
 
 def blackhole(date_fin):
-    lire = lambda f: int(lot3.appel(AVALANCHE, "eth_call", [{"to": MINTER, "data": f}, "latest"]), 16)
-    maintenant = datetime.now(timezone.utc)
-    en_cours, epoque = lire(SEMAINE) / lot3.UNITE, lire(EPOQUE)
-    # semaines commencées (jeudi 0 h UTC) après la fin de la fenêtre : à retirer
-    jeudi = 1_798_675_200 + (int(maintenant.timestamp()) - 1_798_675_200) // 604_800 * 604_800
-    apres = max(0, -(-(jeudi + 1 - instant(bornes(date_fin)[-1])) // 604_800))
-    fin = en_cours / 0.99 ** apres
-    return {"lu_le": maintenant.isoformat(timespec="seconds"), "contrat": MINTER, "epoque": epoque, "semaine_en_cours": en_cours,
-            "semaines_apres_la_fin": apres, "crees_sur_365_jours": creations(fin, 52), "methode": "calcul, pas une lecture des créations"}
+    dernier = int(noir.demander("eth_blockNumber", []), 16) - 20
+    heure = lambda b: int(noir.demander("eth_getBlockByNumber", [hex(b), False])["timestamp"], 16)
+
+    def lire(jour):
+        depart, evenements = bloc_proche(instant(jour), dernier, heure) - 2_500, []
+        for a in range(depart, depart + 100_000, 45_000):
+            evenements += noir.demander("eth_getLogs", [{"address": noir.BLACK, "topics": [noir.TRANSFERT, noir.sujet(noir.ZERO)],
+                                                         "fromBlock": hex(a), "toBlock": hex(a + 44_999)}])
+        totaux = resumer_creations(evenements)
+        if not totaux:
+            raise ValueError(f"blackhole : aucune création lue le {jour}")
+        return jour, totaux
+
+    with ThreadPoolExecutor(8) as groupe:
+        semaines = list(groupe.map(lire, jeudis(date_fin)))
+    par_adresse = {}
+    for _, totaux in semaines:
+        for adresse, v in totaux.items():
+            par_adresse[adresse] = par_adresse.get(adresse, 0) + v
+    return {"rpc": noir.RPC, "semaines": [{"date": j, "crees": sum(t.values())} for j, t in semaines], "crees": sum(par_adresse.values()),
+            "destinataires": dict(sorted(par_adresse.items(), key=lambda x: -x[1])[:5])}
 
 
 MESURES = {"rocket-pool": rocket_pool, "thorchain": thorchain, "nest": nest, "blackhole": blackhole}

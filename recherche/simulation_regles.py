@@ -12,11 +12,14 @@ Calcul simulé, pour chaque projet, sur les 365 jours de la fenêtre du pilote :
 Exemple : 100 $ de revenus dont 20 $ de primes de tiers, 60 $ reversés dont ces 20 $, la moitié au projet, offre de 90 plus 10
 entrés : (40 × 0,5) ÷ 80 × 0,9 = 22,5.
 
+Un token racheté puis versé aux détenteurs n'est ni sorti ni entré : l'offre ne change pas (Sky, Pendle, Origin). La part du projet
+s'applique au total reversé : pour un projet qui brûle et distribue, la saisir en proportion de ce total.
+
 Tokens entrés = offre à la fin − offre au début + tokens sortis pendant la période et retirés de l'offre de fin (brûlés avec les
 revenus : montants de chaque jour ÷ prix du jour chez CoinGecko). Jamais moins de 0. CoinGecko ne garde que 365 jours : pour les
 premiers jours de la fenêtre, on prend son premier prix (« premier_prix » dans le résultat).
 
-Variante « intermédiaires » : note si les commissions des apporteurs de clients (parrains, interfaces, créateurs de tokens), que
+Variante « intermédiaires » : note si les commissions des intermédiaires (parrains, interfaces, créateurs de tokens, plateformes), que
 DefiLlama laisse hors des revenus, restaient elles aussi dans les revenus. La règle A2 ne tranche pas ce cas.
 
 Fiabilité de chaque entrée : « lu » (blockchain, script ou fichier du dépôt cité), « defillama », « estime », « a_mesurer »
@@ -99,11 +102,14 @@ def simuler(entree, actuelle, lecture, offre_actuelle):
     sortis = offre.get("sortis", 0)
     if "sortis_usd" in offre:
         montants = lecture["sortis_par_jour"]
+        if not any(montants.values()):
+            raise ValueError("aucun montant pour les tokens sortis")
         sortis, sans_prix = tokens_sortis(montants, lecture["prix"], offre["sortis_usd"].get("part", 1))
     entres = offre["entres"] if "entres" in offre else max(0.0, fin - debut + sortis)
     f = facteur(debut, entres)
-    part = entree.get("part_projet", {"valeur": 0, "fiabilite": "lu"})
-    fiabilites = [part["fiabilite"], offre.get("fiabilite", "defillama"), entree.get("fiabilite_revenus", "defillama")]
+    part = entree.get("part_projet", {"valeur": 0, "fiabilite": "lu"})  # absente : projet qui brûle, rien à déduire (règle B5)
+    fiabilites = [part["fiabilite"], offre.get("fiabilite", "defillama"), entree.get("fiabilite_revenus", "defillama"),
+                  *(c.get("fiabilite", "lu") for c in entree.get("corrections_reverse", []))]
     resultat = {
         "actuelle": actuelle["score"], "revenus_usd": r, "reverse_usd": h, "primes_retirees_usd": primes_reverse,
         "travail_ajoute_usd": travail, "autre_token_ajoute_usd": autre, "part_projet": part["valeur"],

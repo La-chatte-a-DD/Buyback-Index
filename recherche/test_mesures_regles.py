@@ -33,8 +33,13 @@ class Calculs(unittest.TestCase):
         releves = [{"date": "2026-01-01", "part_du_projet": 1.0}, {"date": "2026-02-01", "part_du_projet": 0.0}]
         self.assertAlmostEqual(m.part_ponderee(releves, {"2026-01-15": 30, "2026-02-01": 70}), 0.3)
 
-    def test_creations(self):
-        self.assertAlmostEqual(m.creations(99, 2), 99 + 100)
+    def test_jeudis(self):
+        jours = m.jeudis("2026-12-15")
+        self.assertEqual((jours[0], jours[-1], len(jours)), ("2025-12-18", "2026-12-10", 52))
+
+    def test_creations_sans_doublon(self):
+        e = {"transactionHash": "0x1", "logIndex": "0x0", "topics": ["", "", "0x" + "0" * 24 + "ab" * 20], "data": hex(5 * 10 ** 18)}
+        self.assertEqual(m.resumer_creations([e, e]), {"0x" + "ab" * 20: 5})
 
     def test_appel_groupe(self):
         donnees = m.coder([("0x" + "11" * 20, "0x12345678" + "00" * 32), ("0x" + "22" * 20, "0x87654321")])

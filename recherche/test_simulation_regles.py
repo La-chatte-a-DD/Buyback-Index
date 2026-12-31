@@ -54,6 +54,22 @@ class Calcul(unittest.TestCase):
         self.assertEqual(sim.tokens_sortis(montants, prix), (12, 1))  # 10/2 (premier prix), 10/2, 10/5 (dernier prix connu)
         self.assertEqual(sim.tokens_sortis(montants, prix, 0.5)[0], 6)
 
+    def test_tokens_sortis_jamais_vides(self):
+        with self.assertRaises(ValueError):
+            sim.simuler({"offre": {"sortis_usd": {}}}, actuelle(), lecture() | {"sortis_par_jour": {"2026-01-01": 0}, "prix": {"2026-01-01": 1}}, (1, 1))
+
+    def test_corrections_et_montants_saisis(self):
+        entree = {"primes_usd": {"revenus": 20, "reverse": 20}, "travail_usd": 20, "offre": {"debut": 50, "entres": 50},
+                  "corrections_reverse": [{"montant": 10, "fiabilite": "estime"}]}
+        r = sim.simuler(entree, actuelle(100, 60), lecture(), (1, 1))
+        self.assertAlmostEqual(r["simulee"], 25)  # (60 - 20 + 10) / (100 - 20 + 20) x 0,5
+        self.assertEqual(r["fiabilite"], "estime")
+
+    def test_fenetres_differentes_refusees(self):
+        notes = {"date_fin": "2026-12-15", "date_debut": "2025-12-16", "notes": {"x": {"score": 1}}}
+        with self.assertRaises(ValueError):
+            sim.calculer({"projets": {"x": {}}}, notes, {"date_fin": "2026-12-14"}, {"date_fin": "2026-12-15"})
+
     def test_valeurs_impossibles(self):
         for valeurs in ((0, 1, 0, 1), (1, -1, 0, 1), (1, 1, 1.1, 1), (1, 1, 0, 0), (1, 1, 0, 1.1)):
             with self.assertRaises(ValueError):
