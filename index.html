@@ -84,6 +84,7 @@ main{flex:1;padding-block:28px 56px}
 .legend span{display:flex;align-items:center;gap:10px}
 .legend i{flex:none;width:28px;height:13px;background:var(--bar)}
 .held{background:repeating-linear-gradient(135deg,var(--bar) 0 4px,var(--bar-2) 4px 8px)!important}
+.unknown{background:none!important;border:2px solid var(--field)}
 .explain{max-width:76ch;margin-bottom:16px;color:var(--mut)}
 .check{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .check input{width:20px;height:20px;margin:0;accent-color:var(--strong)}
@@ -104,7 +105,7 @@ main{flex:1;padding-block:28px 56px}
 .list .tag{display:inline-block;margin:4px 8px 0 0;padding:1px 8px;border:1px solid var(--field);border-radius:4px;font-size:13px;color:var(--mut)}
 .track{display:block;height:20px;background:var(--track)}
 .track i{display:block;height:100%;background:var(--bar)}
-.lab{display:none}
+.lab,.range{display:none}
 .list .group th{padding:30px 0 10px;text-align:start;border-bottom:2px solid var(--rule);color:var(--ink)}
 .list .group h2{font-size:23px}
 .list .group p{font-weight:400;font-size:15px;color:var(--mut)}
@@ -180,7 +181,8 @@ code{font-size:14px;overflow-wrap:anywhere}
   .list .row a::after{content:"";position:absolute;inset:0}
   .list .name{grid-area:1/1}
   .list .row td{font-size:15px;color:var(--mut)}
-  .lab{display:inline}
+  .lab,.list[data-sort=amount] .range{display:inline}
+  .list-pe .legend{display:none}
   .track{height:16px}
   .list[data-sort=amount] .amount,.list[data-sort=pe] .pe{grid-area:1/2;color:var(--ink)!important;text-align:end!important;font-family:"Bricolage Grotesque",system-ui,sans-serif}
   .list[data-sort=amount] .amount .lab{display:none}
@@ -194,6 +196,7 @@ code{font-size:14px;overflow-wrap:anywhere}
   .list[data-sort=pe] .peall{grid-area:3/1/auto/-1}
   .list .group th,.list .empty{display:block}
 }
+@media(max-width:374px){.nav{gap:6px;font-size:14px}.brand{font-size:18px;gap:8px}}
 @media(max-width:859px) and (min-width:600px){.legend{flex-direction:row}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
 </style>
@@ -241,6 +244,7 @@ code{font-size:14px;overflow-wrap:anywhere}
       <div class="legend" id="legend">
         <span><i></i><span data-text="legendOut"></span></span>
         <span><i class="held"></i><span data-text="legendHeld"></span></span>
+        <span id="legendUnknown" hidden><i class="unknown"></i><span data-text="legendUnknown"></span></span>
       </div>
     </div>
     <div id="peHelp" hidden>
@@ -263,6 +267,8 @@ code{font-size:14px;overflow-wrap:anywhere}
 {
 const PE_MIN_MARKET_CAP = 10_000_000;
 const FIRST_ROWS = 20;
+// Tokens encore en cours d'émission : même liste que EMISSION_EN_COURS dans build.py (leur FDV compte l'offre maximale).
+const STILL_ISSUED = new Set(["ore"]);
 const translations = {
   en: {
     navigation:"Main navigation", language:"Language", ranking:"Ranking", sectors:"Sectors", method:"Method", about:"About",
@@ -270,41 +276,40 @@ const translations = {
     rankingTitle:"Who buys back their tokens, and how much?", sectorsTitle:"Buybacks by sector",
     methodTitle:"How the figures are calculated", aboutTitle:"About Buyback Index",
     sectorsIntro:"Each project is placed in the sector of its main activity, the one that funds the amounts shown.",
-    methodIntro:"The same rules for every project, written here in full.",
+    methodIntro:"The same rules for every project.",
     aboutIntro:"An independent, free and neutral tool.",
-    intro:(total,count,name,share)=>"In 30 days, "+total+" of tokens were bought back, burned or paid to holders by the "+count+" projects tracked. "+name+" alone accounts for "+share+".",
-    sortBy:"Sort by", amount:"Amount", pe:"P/E", search:"Search for a token",
-    legendOut:"Burned or paid to holders", legendHeld:"Held by the project, at least in part",
+    intro:(total,count,name,share)=>"In 30 days, "+total+" was bought back, burned or paid to holders by "+count+" projects. "+name+" alone accounts for "+share+".",
+    to:"to", sortBy:"Sort by", amount:"Amount", pe:"P/E", search:"Search for a token",
+    legendOut:"Burned or paid to holders", legendHeld:"Held by the project, at least in part", legendUnknown:"Not checked yet",
     peExample:(name,value,yearly,pe)=>"P/E compares a token's value with its buybacks. "+name+" is worth "+value+" and buys back about "+yearly+" a year: its P/E is "+pe+". The larger the buybacks are compared with the token's value, the lower the P/E.",
     capToggle:amount=>"Also show tokens worth less than "+amount,
     project:"Project", amount30:"Last 30 days", value:"Value of circulating tokens", peAll:"P/E with all tokens",
     labAmount:"30 days", labValue:"Value", labPe:"P/E", labPeAll:"P/E with all tokens",
     spot:"One-off", spotHelp:"the last week is well below the monthly pace", underCap:amount=>"Under "+amount, pending:"Profile coming soon",
     showAll:count=>"Show all "+count+" projects",
-    shown:(rows,total)=>rows+" of "+total+" projects shown.", hiddenCap:(count,amount)=>count+" not shown: worth less than "+amount+", or value unknown.",
+    shown:(rows,total)=>"Projects shown: "+rows+" of "+total+".", hiddenCap:(count,amount)=>count+" not shown: worth less than "+amount+", or value unknown.",
     noMatch:"No project matches this search.", sectorTotal:amount=>amount+" in 30 days", noSector:"Profile coming soon",
     loading:"Loading…", marketError:"Market data is unavailable.", ficheError:"Project profiles are unavailable.",
     fallback:name=>name+": translation coming soon. Showing English for now.",
-    warning:"Large buybacks do not make a good investment.",
+    warning:"Large buybacks don't mean a good investment.",
     legal:"Buybacks can slow down or stop. Not investment advice. Affiliate links have no effect on rankings.",
     updated:date=>"DefiLlama and CoinGecko data, last updated on "+date+".",
-    missing:"—", none:"None", unavailable:"No recent amount tracked by DefiLlama.",
-    did:{r:"bought back",rb:"bought back",b:"burned",d:"paid to holders"},
-    amountTitle:(amount,did)=>amount+" "+did+" in 30 days",
+    missing:"—", none:"None", unavailable:"No amount shown: DefiLlama does not track this project, or counts less than $20,000 for it over 30 days.",
+    amountTitle:amount=>amount+" in 30 days", amountWhat:"Buybacks, burns or payments to holders, according to DefiLlama.",
     before:(amount,yearly)=>"The 30 days before: "+amount+". At the latest pace, that makes about "+yearly+" a year.",
-    spotLong:"The last week is well below the monthly pace: this often follows an isolated buyback.",
-    tokensColumn:"Tokens counted", valueColumn:"Value", circulating:"In circulation", allTokens:"All tokens",
+    spotLong:"The last week is well below the monthly pace: this often follows an isolated buyback, or a payment made once a month.",
+    tokensColumn:"Tokens counted", valueColumn:"Value", circulating:"In circulation", allTokens:"All existing tokens", plannedTokens:"All planned tokens",
     peShort:"P/E is the token's value compared with one year of buybacks.",
-    fate:"What happens to these tokens?", custody:"Who can withdraw the tokens held",
+    fate:"What happens to these tokens?", heldAmount:(amount,from,to)=>"Bought back from "+from+" to "+to+", and still held on that last date: "+amount+".", custodyAlso:"The project also holds tokens it bought back, at these addresses.", custody:"Who can withdraw the tokens held",
     custodyContract:"Contract", custodyWho:"Who can withdraw", custodyDelay:"Delay before withdrawal", custodyBypass:"Bypass role",
     custodyLock:"Lock", custodyChecked:"Checked on-chain on",
     custodyLocks:{code:"written in the contract code",declaration:"none in the code: commitment only announced",aucun:"none, and no announced commitment"},
     tokens:"The tokens", hundred:count=>count+" tokens out of 100 are in circulation",
-    hundredText:"The others already exist or are planned, but are not on the market (CoinGecko).", hundredAll:"All tokens, or almost all, are in circulation (CoinGecko).",
+    hundredText:"The others exist but are not on the market (CoinGecko).", hundredPlanned:"The others exist but are not on the market, or are still to be issued (CoinGecko).", hundredAll:"All existing tokens, or almost all, are in circulation (CoinGecko).",
     supplyYear:"In circulation over the period", supplyLine:(start,from,end,to,source)=>start+" on "+from+", then "+end+" on "+to+" (source: "+source+").",
     supplyDiffers:"CoinGecko, used for the value and for the 100 squares, may count differently.",
-    supplySources:{outil:"our on-chain reading",api_officielle:"official API",coingecko:"CoinGecko"},
-    locked:"Tokens still to come", holders:"Who holds the tokens", ratio:"Buybacks compared with unlocks",
+    supplySources:{outil:"our on-chain reading",api_officielle:"official API",coingecko:"CoinGecko, or our on-chain reading of its rule"},
+    locked:"Tokens still to come", holders:"Who holds the tokens",
     alerts:"Good to know", revenue:"Where the money comes from", program:"How it works",
     people:"Team and investors", team:"Team", equity:"Company shares (equity)", investors:"Investors holding shares as well as tokens",
     verify:"Check for yourself", proof:"Addresses and transactions", sources:"Sources",
@@ -321,18 +326,19 @@ const translations = {
 <p>A project that already has a profile stays listed even when it falls below this threshold. A project that DefiLlama does not track can be added if an official source confirms how it works and it can be checked on-chain; it is then shown without an amount.</p>
 <h2>The amount</h2>
 <p>It is the value bought back, burned or paid to token holders over the last 30 days, according to DefiLlama. This is the order in which the site opens: the largest amounts first. Large projects therefore come before small ones.</p>
-<p>Three corrections, whatever the project: fees burned by blockchains (ETH, TRX…) are not counted; a share paid to holders of another token is removed when it can be measured (Convex, Curve); when DefiLlama counts burns that did not happen, the burns read on-chain replace them (PulseX).</p>
-<p>DefiLlama sometimes calculates an amount from the rule announced by the project, without measuring the payments. When our on-chain reading finds something different, the profile says so.</p>
+<p>Three corrections are made today: fees burned by blockchains (ETH, TRX…) are not counted; a share paid to holders of another token is removed when it can be measured (Convex, Curve); when DefiLlama counts burns that did not happen, the burns read on-chain replace them (PulseX).</p>
+<p>DefiLlama sometimes calculates an amount from the rule announced by the project, without measuring the payments. When our on-chain reading finds something different, the profile says so. Not every project has been read this way yet.</p>
+<p>A project sometimes receives part of the payments itself, with its own locked tokens. That part is not deducted from the amount; the profile mentions it when we have measured it.</p>
 <h2>What happens to the tokens</h2>
-<p>A solid bar: the tokens are burned, or the value is paid to holders. A hatched bar: the tokens bought back stay with the project (reserve, treasury, wallet), all or part of them, and could be sold. Tokens waiting for a burn that takes place less than about once a month are hatched too.</p>
-<p>Burned means sent to an address with no private key and no withdrawal function in its code, or removed from the supply. For ORE we use the project's own word, “buried”, because these tokens can be issued again.</p>
-<p>When tokens are held, the profile says who can withdraw them, as checked on-chain. These descriptions come from our profiles; they never change the order of the ranking.</p>
+<p>A solid bar: the tokens are burned, or the value is paid to holders. A hatched bar: the tokens or the money stay with the project (reserve, treasury, fund), all or part of them, and could be used or sold. Tokens waiting for a burn that takes place less than about once a month are hatched too.</p>
+<p>Burned means sent to an address with no private key and no withdrawal function in its code, or removed from the supply. For ORE we use the project's own word, “buried”, because these tokens can be issued again. GODL can also be issued again after a burn.</p>
+<p>When tokens are held, the profile says who can withdraw them whenever we have been able to check it on-chain. These descriptions come from our profiles; they never change the order of the ranking.</p>
 <h2>P/E</h2>
 <p>P/E divides the token's value by one year of buybacks. The year is estimated from the last 30 days. Example: a token worth $100M whose project buys back $1M in 30 days, or about $12M a year, has a P/E of about 8.</p>
-<p>We give two. The first counts the tokens in circulation (market cap). The second counts all tokens, including those not yet unlocked or issued (FDV). When many tokens are still to come, the first looks much lower than the second.</p>
+<p>We give two. The first counts the tokens in circulation (market cap). The second counts all existing tokens, including those not yet unlocked (FDV). For ORE, still being issued, it counts all planned tokens. When many tokens are still locked, the first looks much lower than the second.</p>
 <p>Tokens worth less than ${cap} are not shown in the P/E ranking, because the value of very small tokens is often unreliable. The rule is the same for every token, and a checkbox shows them.</p>
 <h2>Limits</h2>
-<ul><li>The amounts cover 30 days. Buybacks can speed up, slow down or stop.</li><li>“One-off” means the last week is well below the monthly pace, often after an isolated buyback.</li><li>The number of tokens in circulation comes from CoinGecko, whose way of counting can change from one project to another.</li></ul>
+<ul><li>The amounts cover 30 days. Buybacks can speed up, slow down or stop.</li><li>“One-off” means the last week is well below the monthly pace, often after an isolated buyback or when the project pays once a month.</li><li>The number of tokens in circulation comes from CoinGecko, whose way of counting can change from one project to another.</li></ul>
 <h2>Why there is no score</h2>
 <p>We tested a score out of 100. We set it aside because the result depended too much on debatable choices, starting with what counts as a project's revenue. The site shows facts and their sources; it is up to you to judge.</p>`,
     aboutHtml:`
@@ -348,40 +354,39 @@ const translations = {
     rankingTitle:"Qui rachète ses tokens, et combien ?", sectorsTitle:"Les rachats par secteur",
     methodTitle:"Comment les chiffres sont calculés", aboutTitle:"À propos de Buyback Index",
     sectorsIntro:"Chaque projet est rangé dans le secteur de son activité principale, celle qui finance les montants affichés.",
-    methodIntro:"Les mêmes règles pour tous les projets, écrites ici en entier.",
+    methodIntro:"Les mêmes règles pour tous les projets.",
     aboutIntro:"Un outil indépendant, gratuit et neutre.",
-    intro:(total,count,name,share)=>"En 30 jours, "+total+" de tokens ont été rachetés, brûlés ou versés aux détenteurs par les "+count+" projets suivis. "+name+" en fait "+share+" à lui seul.",
-    sortBy:"Trier par", amount:"Montant", pe:"P/E", search:"Chercher un token",
-    legendOut:"Brûlés ou versés aux détenteurs", legendHeld:"Gardés par le projet, au moins en partie",
+    intro:(total,count,name,share)=>"En 30 jours, "+total+" ont été rachetés, brûlés ou versés aux détenteurs par "+count+" projets. "+name+" en fait "+share+" à lui seul.",
+    to:"à", sortBy:"Trier par", amount:"Montant", pe:"P/E", search:"Chercher un token",
+    legendOut:"Brûlés ou versés aux détenteurs", legendHeld:"Gardés par le projet, au moins en partie", legendUnknown:"Pas encore vérifié",
     peExample:(name,value,yearly,pe)=>"Le P/E compare la valeur d'un token à ses rachats. "+name+" vaut "+value+" et rachète environ "+yearly+" par an : son P/E est de "+pe+". Plus les rachats sont gros par rapport à la valeur du token, plus le P/E est bas.",
     capToggle:amount=>"Afficher aussi les tokens qui valent moins de "+amount,
     project:"Projet", amount30:"30 derniers jours", value:"Valeur des tokens en circulation", peAll:"P/E avec tous les tokens",
     labAmount:"30 jours", labValue:"Valeur", labPe:"P/E", labPeAll:"P/E avec tous les tokens",
     spot:"Ponctuel", spotHelp:"la dernière semaine est très en dessous du rythme du mois", underCap:amount=>"Moins de "+amount, pending:"Fiche à venir",
     showAll:count=>"Afficher les "+count+" projets",
-    shown:(rows,total)=>rows+" projets affichés sur "+total+".", hiddenCap:(count,amount)=>count+" non affichés : ils valent moins de "+amount+", ou leur valeur est inconnue.",
+    shown:(rows,total)=>"Projets affichés : "+rows+" sur "+total+".", hiddenCap:(count,amount)=>count+" non affichés : ils valent moins de "+amount+", ou leur valeur est inconnue.",
     noMatch:"Aucun projet ne correspond à cette recherche.", sectorTotal:amount=>amount+" en 30 jours", noSector:"Fiche à venir",
     loading:"Chargement…", marketError:"Les données de marché sont indisponibles.", ficheError:"Les fiches des projets sont indisponibles.",
     warning:"Beaucoup de rachats ne veut pas dire bon investissement.",
     legal:"Les rachats peuvent ralentir ou s'arrêter. Pas un conseil en investissement. Les liens affiliés n'ont aucun effet sur le classement.",
     updated:date=>"Données DefiLlama et CoinGecko, dernière mise à jour le "+date+".",
-    missing:"—", none:"Aucun", unavailable:"Aucun montant récent suivi par DefiLlama.",
-    did:{r:"rachetés",rb:"rachetés",b:"brûlés",d:"versés aux détenteurs"},
-    amountTitle:(amount,did)=>amount+" "+did+" en 30 jours",
+    missing:"—", none:"Aucun", unavailable:"Pas de montant affiché : DefiLlama ne suit pas ce projet, ou compte moins de 20 000 $ sur 30 jours.",
+    amountTitle:amount=>amount+" en 30 jours", amountWhat:"Rachats, burns ou versements aux détenteurs, d'après DefiLlama.",
     before:(amount,yearly)=>"Les 30 jours d'avant : "+amount+". Au dernier rythme, cela fait environ "+yearly+" par an.",
-    spotLong:"La dernière semaine est très en dessous du rythme du mois : c'est souvent la suite d'un rachat isolé.",
-    tokensColumn:"Tokens comptés", valueColumn:"Valeur", circulating:"En circulation", allTokens:"Tous les tokens",
+    spotLong:"La dernière semaine est très en dessous du rythme du mois : c'est souvent la suite d'un rachat isolé, ou d'un versement fait une fois par mois.",
+    tokensColumn:"Tokens comptés", valueColumn:"Valeur", circulating:"En circulation", allTokens:"Tous les tokens existants", plannedTokens:"Tous les tokens prévus",
     peShort:"Le P/E est la valeur du token comparée à un an de rachats.",
-    fate:"Que deviennent ces tokens ?", custody:"Qui peut retirer les tokens gardés",
+    fate:"Que deviennent ces tokens ?", heldAmount:(amount,from,to)=>"Rachetés du "+from+" au "+to+", et encore gardés à cette dernière date : "+amount+".", custodyAlso:"Le projet garde aussi des tokens qu'il a rachetés, à ces adresses.", custody:"Qui peut retirer les tokens gardés",
     custodyContract:"Contrat", custodyWho:"Qui peut retirer", custodyDelay:"Délai avant retrait", custodyBypass:"Rôle de contournement",
     custodyLock:"Verrou", custodyChecked:"Vérifié on-chain le",
     custodyLocks:{code:"inscrit dans le code du contrat",declaration:"aucun dans le code : engagement seulement annoncé",aucun:"aucun, ni engagement annoncé"},
     tokens:"Les tokens", hundred:count=>count+" tokens sur 100 sont en circulation",
-    hundredText:"Les autres existent déjà ou sont prévus, mais ne sont pas sur le marché (CoinGecko).", hundredAll:"Tous les tokens, ou presque, sont en circulation (CoinGecko).",
+    hundredText:"Les autres existent, mais ne sont pas sur le marché (CoinGecko).", hundredPlanned:"Les autres existent mais ne sont pas sur le marché, ou restent à émettre (CoinGecko).", hundredAll:"Tous les tokens existants, ou presque, sont en circulation (CoinGecko).",
     supplyYear:"En circulation sur la période", supplyLine:(start,from,end,to,source)=>start+" le "+from+", puis "+end+" le "+to+" (source : "+source+").",
     supplyDiffers:"CoinGecko, utilisé pour la valeur et pour les 100 carrés, peut compter autrement.",
-    supplySources:{outil:"notre lecture on-chain",api_officielle:"API officielle",coingecko:"CoinGecko"},
-    locked:"Tokens encore à venir", holders:"Qui détient les tokens", ratio:"Rachats comparés aux déblocages",
+    supplySources:{outil:"notre lecture on-chain",api_officielle:"API officielle",coingecko:"CoinGecko, ou notre lecture on-chain de sa règle"},
+    locked:"Tokens encore à venir", holders:"Qui détient les tokens",
     alerts:"À savoir", revenue:"D'où vient l'argent", program:"Comment ça marche",
     people:"Équipe et investisseurs", team:"Équipe", equity:"Parts de la société (equity)", investors:"Investisseurs avec des parts en plus des tokens",
     verify:"Vérifier soi-même", proof:"Adresses et transactions", sources:"Sources",
@@ -397,18 +402,19 @@ const translations = {
 <p>Un projet qui a déjà une fiche reste affiché même s'il passe sous ce seuil. Un projet que DefiLlama ne suit pas peut être ajouté si une source officielle confirme son fonctionnement et s'il est vérifiable on-chain ; il est alors affiché sans montant.</p>
 <h2>Le montant</h2>
 <p>C'est la valeur rachetée, brûlée ou versée aux détenteurs du token sur les 30 derniers jours, d'après DefiLlama. Le site s'ouvre dans cet ordre : les plus gros montants d'abord. Les gros projets passent donc devant les petits.</p>
-<p>Trois corrections, quel que soit le projet : les frais brûlés par les blockchains (ETH, TRX…) ne sont pas comptés ; une part versée aux détenteurs d'un autre token est retirée quand elle peut être mesurée (Convex, Curve) ; quand DefiLlama compte des burns qui n'ont pas eu lieu, les burns lus on-chain les remplacent (PulseX).</p>
-<p>DefiLlama calcule parfois un montant d'après la règle annoncée par le projet, sans mesurer les versements. Quand notre lecture on-chain trouve autre chose, la fiche le dit.</p>
+<p>Trois corrections sont faites aujourd'hui : les frais brûlés par les blockchains (ETH, TRX…) ne sont pas comptés ; une part versée aux détenteurs d'un autre token est retirée quand elle peut être mesurée (Convex, Curve) ; quand DefiLlama compte des burns qui n'ont pas eu lieu, les burns lus on-chain les remplacent (PulseX).</p>
+<p>DefiLlama calcule parfois un montant d'après la règle annoncée par le projet, sans mesurer les versements. Quand notre lecture on-chain trouve autre chose, la fiche le dit. Tous les projets n'ont pas encore été lus ainsi.</p>
+<p>Un projet touche parfois lui-même une part des versements, avec ses propres tokens bloqués. Cette part n'est pas déduite du montant ; la fiche en parle quand nous l'avons mesurée.</p>
 <h2>Ce que deviennent les tokens</h2>
-<p>Barre pleine : les tokens sont brûlés, ou la valeur est versée aux détenteurs. Barre hachurée : les tokens rachetés restent au projet (réserve, trésorerie, portefeuille), en tout ou en partie, et pourraient être vendus. Les tokens qui attendent un burn fait moins d'une fois par mois environ sont aussi hachurés.</p>
-<p>Brûlé veut dire envoyé à une adresse sans clé privée et sans fonction de retrait dans son code, ou retiré de l'offre. Pour ORE, nous gardons le mot du projet, « enterrés », car ces tokens peuvent être émis à nouveau.</p>
-<p>Quand des tokens sont gardés, la fiche dit qui peut les retirer, d'après une vérification on-chain. Ces descriptions viennent de nos fiches ; elles ne changent jamais l'ordre du classement.</p>
+<p>Barre pleine : les tokens sont brûlés, ou la valeur est versée aux détenteurs. Barre hachurée : les tokens ou l'argent restent au projet (réserve, trésorerie, fonds), en tout ou en partie, et pourraient être utilisés ou vendus. Les tokens qui attendent un burn fait moins d'une fois par mois environ sont aussi hachurés.</p>
+<p>Brûlé veut dire envoyé à une adresse sans clé privée et sans fonction de retrait dans son code, ou retiré de l'offre. Pour ORE, nous gardons le mot du projet, « enterrés », car ces tokens peuvent être émis à nouveau. Des GODL brûlés peuvent l'être aussi.</p>
+<p>Quand des tokens sont gardés, la fiche dit qui peut les retirer, chaque fois que nous avons pu le vérifier on-chain. Ces descriptions viennent de nos fiches ; elles ne changent jamais l'ordre du classement.</p>
 <h2>Le P/E</h2>
 <p>Le P/E divise la valeur du token par un an de rachats. L'année est estimée d'après les 30 derniers jours. Exemple : un token qui vaut 100 M$ et dont le projet rachète 1 M$ en 30 jours, soit environ 12 M$ par an, a un P/E d'environ 8.</p>
-<p>Nous en donnons deux. Le premier compte les tokens en circulation (market cap). Le second compte tous les tokens, même ceux qui ne sont pas encore débloqués ou émis (FDV). Quand beaucoup de tokens sont encore à venir, le premier paraît bien plus bas que le second.</p>
+<p>Nous en donnons deux. Le premier compte les tokens en circulation (market cap). Le second compte tous les tokens existants, même ceux qui ne sont pas encore débloqués (FDV). Pour ORE, encore en cours d'émission, il compte tous les tokens prévus. Quand beaucoup de tokens sont encore bloqués, le premier paraît bien plus bas que le second.</p>
 <p>Les tokens qui valent moins de ${cap} ne sont pas affichés dans le classement par P/E, car la valeur des très petits tokens est souvent peu fiable. La règle est la même pour tous, et une case permet de les afficher.</p>
 <h2>Les limites</h2>
-<ul><li>Les montants portent sur 30 jours. Les rachats peuvent accélérer, ralentir ou s'arrêter.</li><li>« Ponctuel » veut dire que la dernière semaine est très en dessous du rythme du mois, souvent après un rachat isolé.</li><li>Le nombre de tokens en circulation vient de CoinGecko, dont la façon de compter peut changer d'un projet à l'autre.</li></ul>
+<ul><li>Les montants portent sur 30 jours. Les rachats peuvent accélérer, ralentir ou s'arrêter.</li><li>« Ponctuel » veut dire que la dernière semaine est très en dessous du rythme du mois, souvent après un rachat isolé ou quand le projet paie une fois par mois.</li><li>Le nombre de tokens en circulation vient de CoinGecko, dont la façon de compter peut changer d'un projet à l'autre.</li></ul>
 <h2>Pourquoi il n'y a pas de note</h2>
 <p>Nous avons testé une note sur 100. Nous l'avons mise de côté, car le résultat dépendait trop de choix discutables, à commencer par ce qui compte comme revenu d'un projet. Le site montre des faits et leurs sources ; c'est à vous de juger.</p>`,
     aboutHtml:`
@@ -432,7 +438,8 @@ const percent = v => format(v,{style:"percent",maximumFractionDigits:0});
 const peF = v => v == null ? T.missing : format(v,{minimumFractionDigits:v<99.95?1:0,maximumFractionDigits:v<99.95?1:0});
 const dateFormat = (date,options) => new Intl.DateTimeFormat(locale,{...options,timeZone:"UTC"}).format(date);
 const dayLabel = day => dateFormat(new Date(day+"T00:00:00Z"),{dateStyle:"long"});
-const compact = v => format(v,{notation:"compact",maximumFractionDigits:1});
+// Au-delà de mille milliards, « Bn » en français se lit comme l'anglais « billion » : on reste en milliards.
+const compact = v => locale === "fr" && v >= 1e12 ? format(v/1e9,{maximumFractionDigits:0})+" Md" : format(v,{notation:"compact",maximumFractionDigits:1});
 
 // Montants en dollars : 83,5 M$ en français, $83.5M en anglais.
 function money(v,round=false){
@@ -459,9 +466,16 @@ function urlFor(value){
   }catch{return ""}
 }
 
+// Français : jamais de « : » ou de « $ » seul en début de ligne.
+const french = text => text.replace(/ ([;:?!»%€])/g,"\u00a0$1").replace(/« /g,"«\u00a0").replace(/(\d) (?=\d{3}\b|[kM]?\$|Md\b|M\b)/g,"$1\u00a0");
+for(const [key,value] of Object.entries(translations.fr)){
+  if(typeof value === "string")translations.fr[key] = french(value);
+  else if(typeof value === "function")translations.fr[key] = (...parts) => french(value(...parts));
+}
+
 function txt(value){
   if(value == null || typeof value === "string")return value ?? "";
-  return locale === "fr" ? value.fr ?? value.en : value.en ?? value.fr;
+  return locale === "fr" ? french(value.fr ?? value.en) : value.en ?? value.fr;
 }
 
 /* Fichiers de données : une fiche mal formée n'est jamais affichée à moitié. */
@@ -503,6 +517,7 @@ function readNotes(data){
     c.debut > 0 && c.fin > 0;
   return Object.fromEntries(Object.entries(data?.notes ?? {}).map(([id,n]) => [id,{
     garde:listOf(n?.garde,custody) ? n.garde : [],
+    held:n?.garde_usd > 0 && isDay(data.date_debut) && isDay(data.date_fin) ? {amount:n.garde_usd,from:data.date_debut,to:data.date_fin} : null,
     // Sauts de circulation non expliqués : les deux chiffres ne se comparent pas, on ne les montre pas.
     circulation:supply(n?.circulation) && !n.circulation.regle_transition ? n.circulation : null
   }]));
@@ -592,6 +607,9 @@ function bindLanguage(){
   document.addEventListener("click",event => {
     if(!byId("language").contains(event.target))toggle(false);
   });
+  byId("language").addEventListener("focusout",event => {
+    if(event.relatedTarget && !byId("language").contains(event.relatedTarget))toggle(false);
+  });
   byId("language").addEventListener("keydown",event => {
     if(event.key === "Escape" && !menu.hidden){
       toggle(false);
@@ -603,14 +621,17 @@ function bindLanguage(){
 /* Classement */
 // Une ligne par token de data.json, plus les projets qui ont une fiche sans montant récent.
 function buildRows(){
-  const rows = ITEMS.map(([name,symbol,,,gecko,,,,mc,fdv,,,r30,r7,before,mech]) => {
+  const rows = ITEMS.map(([name,symbol,,,gecko,,,,mc,fdv,,,r30,r7,before]) => {
     const yearly = annual(r30), fiche = ficheByGecko.get(gecko) ?? null;
-    return {name:fiche?.nom ?? name,symbol,mc,fdv,amount:r30,before,mech,yearly,fiche,
+    // build.py écrit 0 quand CoinGecko ne donne pas la valeur : inconnue, pas nulle.
+    mc = mc > 0 ? mc : null;
+    fdv = fdv > 0 ? fdv : null;
+    return {name:fiche?.nom ?? name,symbol,mc,fdv,amount:r30,before,yearly,fiche,planned:STILL_ISSUED.has(gecko),
       pe:priceEarnings(mc,yearly),peAll:priceEarnings(fdv,yearly),spot:r30 > 0 && r7*30/7 < 0.35*r30};
   });
   const known = new Set(ITEMS.map(item => item[4]));
   for(const f of ficheById.values())if(!known.has(f.gecko_id))
-    rows.push({name:f.nom,symbol:f.symbole,mc:null,fdv:null,amount:null,before:null,mech:null,yearly:null,fiche:f,pe:null,peAll:null,spot:false});
+    rows.push({name:f.nom,symbol:f.symbole,mc:null,fdv:null,amount:null,before:null,yearly:null,fiche:f,pe:null,peAll:null,spot:false});
   return rows;
 }
 const meetsCap = row => Number.isFinite(row.mc) && row.mc >= PE_MIN_MARKET_CAP;
@@ -630,17 +651,17 @@ function rowHtml(row,max){
     (f ? '<a class="fiche-link" href="#fiche-'+f.id+'">'+name+'</a>' : '<b>'+name+'</b>')+
     '<span class="what">'+esc(f ? txt(f.devenir.texte) : T.pending)+'</span>'+tags+'</th>'+
     cell("amount",T.labAmount,money(row.amount))+
-    '<td role="cell" class="bars" aria-hidden="true"><span class="track"><i'+(f && f.devenir.garde !== "non" ? ' class="held"' : "")+
+    '<td role="cell" class="bars" aria-hidden="true"><span class="track"><i'+(!f ? ' class="unknown"' : f.devenir.garde !== "non" ? ' class="held"' : "")+
       ' style="width:'+(width ? 'max(3px,'+width.toFixed(2)+'%)' : 0)+'"></i></span></td>'+
-    cell("value",T.labValue,money(row.mc))+cell("pe",T.labPe,peF(row.pe))+cell("peall",T.labPeAll,peF(row.peAll))+'</tr>';
+    cell("value",T.labValue,money(row.mc))+cell("pe",T.labPe,peF(row.pe)+(row.pe != null && peF(row.pe) !== peF(row.peAll) ? '<span class="range"> '+T.to+" "+peF(row.peAll)+'</span>' : ""))+cell("peall",T.labPeAll,peF(row.peAll))+'</tr>';
 }
 
 function renderList(){
   const rows = buildRows(), max = Math.max(1,...rows.map(row => row.amount ?? 0));
   const query = plain(byId("search").value.trim());
   const byPe = sort === "pe", cap = byPe && !byId("showUnderCap").checked;
-  const kept = rows.filter(row => !cap || meetsCap(row)).sort(byPe ? lowestPeFirst : biggestFirst);
-  const found = query ? kept.filter(row => plain(row.name+" "+row.symbol).includes(query)) : kept;
+  const kept = rows.filter(row => query ? plain(row.name+" "+row.symbol).includes(query) : !cap || meetsCap(row));
+  const found = kept.sort(byPe ? lowestPeFirst : biggestFirst);
   const grouped = page === "sectors";
   const shown = grouped || expanded || query ? found : found.slice(0,FIRST_ROWS);
   const head = [["name",T.project],["amount",T.amount30],["bars",""],["value",T.value],["pe",T.pe],["peall",T.peAll]];
@@ -661,18 +682,19 @@ function renderList(){
       members.map(row => rowHtml(row,max)).join("")+'</tbody>').join("");
   }else body = '<tbody role="rowgroup">'+shown.map(row => rowHtml(row,max)).join("")+'</tbody>';
   list.dataset.sort = sort;
+  byId("listPage").classList.toggle("list-pe",byPe);
   list.setAttribute("aria-label",T[page+"Title"]);
   list.innerHTML = '<thead role="rowgroup"><tr role="row">'+head.map(([key,label]) => key === "bars"
     ? '<td role="cell" class="bars" aria-hidden="true"></td>'
     : '<th role="columnheader" scope="col" class="'+key+'"'+(key === sort ? sorted : "")+'>'+label+'</th>').join("")+'</tr></thead>'+body;
   document.querySelectorAll("[data-sort].btn").forEach(button => button.setAttribute("aria-pressed",button.dataset.sort === sort));
-  byId("legend").hidden = byPe;
+  byId("legendUnknown").hidden = shown.every(row => row.fiche);
   byId("peHelp").hidden = !byPe;
   const first = [...rows].filter(row => row.pe != null).sort(biggestFirst)[0];
   byId("peExplain").textContent = first ? T.peExample(first.name,money(first.mc),money(first.yearly),peF(first.pe)) : "";
   byId("showAll").hidden = shown.length === found.length;
   byId("showAll").textContent = T.showAll(format(found.length));
-  const hidden = rows.length-rows.filter(row => !cap || meetsCap(row)).length;
+  const hidden = query ? 0 : rows.length-kept.length;
   const status = marketStatus ? "" : T.shown(format(shown.length),format(rows.length))+(hidden ? " "+T.hiddenCap(format(hidden),capText()) : "");
   if(byId("listStatus").textContent !== status)byId("listStatus").textContent = status;
 }
@@ -724,7 +746,7 @@ function hundredHtml(row){
   const squares = Array.from({length:100},(_,i) => '<rect x="'+(i%10*10)+'" y="'+(Math.floor(i/10)*10)+'" width="8" height="8" fill="var('+
     (i < count ? "--bar" : "--rest")+')"/>').join("");
   return '<div class="hundred"><svg viewBox="0 0 98 98" role="img" aria-label="'+esc(T.hundred(count))+'">'+squares+'</svg><p>'+
-    (count > 98 ? T.hundredAll : '<strong>'+T.hundred(count)+'.</strong> '+T.hundredText)+'</p></div>';
+    (count > 98 ? T.hundredAll : '<strong>'+T.hundred(count)+'.</strong> '+(row.planned ? T.hundredPlanned : T.hundredText))+'</p></div>';
 }
 
 function custodyHtml(g,index,all){
@@ -753,20 +775,19 @@ function onchainHtml(id){
 
 function renderFiche(f){
   const row = buildRows().find(r => r.fiche === f) ?? {};
-  const note = Object.hasOwn(notes,f.id) ? notes[f.id] : {garde:[],circulation:null};
+  const note = Object.hasOwn(notes,f.id) ? notes[f.id] : {garde:[],held:null,circulation:null};
   const symbol = esc(f.symbole), short = f.format === "courte", c = note.circulation;
   const amount = row.amount == null
     ? '<h3>'+T.missing+'</h3><p class="mut">'+(marketStatus ? T[marketStatus] : T.unavailable)+'</p>'
-    : '<h3 class="num">'+T.amountTitle(money(row.amount),T.did[row.mech] ?? T.did.r)+'</h3>'+
+    : '<h3 class="num">'+T.amountTitle(money(row.amount))+'</h3><p>'+T.amountWhat+'</p>'+
       '<p class="mut">'+T.before(money(row.before),money(row.yearly))+'</p>'+(row.spot ? '<p class="mut">'+T.spotLong+'</p>' : "")+
       '<table class="mini"><thead><tr><th scope="col">'+T.tokensColumn+'</th><th scope="col">'+T.valueColumn+'</th><th scope="col">'+T.pe+'</th></tr></thead><tbody>'+
       '<tr><th scope="row">'+T.circulating+'</th><td>'+money(row.mc)+'</td><td>'+peF(row.pe)+'</td></tr>'+
-      '<tr><th scope="row">'+T.allTokens+'</th><td>'+money(row.fdv)+'</td><td>'+peF(row.peAll)+'</td></tr></tbody></table>'+
+      '<tr><th scope="row">'+(row.planned ? T.plannedTokens : T.allTokens)+'</th><td>'+money(row.fdv)+'</td><td>'+peF(row.peAll)+'</td></tr></tbody></table>'+
       '<p class="small">'+T.peShort+'</p>';
   const supply = [
     c && [T.supplyYear,T.supplyLine(compact(c.debut)+" "+symbol,dayLabel(c.date_debut),compact(c.fin)+" "+symbol,dayLabel(c.date_fin),T.supplySources[c.source])+(c.source === "coingecko" ? "" : " "+T.supplyDiffers)],
-    short ? [T.holders,esc(txt(f.detention))] : [T.locked,esc(txt(f.stock_bloque))],
-    !short && [T.ratio,esc(txt(f.ratio_rachats_deblocages))]].filter(Boolean);
+    short ? [T.holders,esc(txt(f.detention))] : [T.locked,esc(txt(f.stock_bloque))]].filter(Boolean);
   const proofs = f.preuves.map(proof => {
     const url = urlFor(proof.valeur);
     return url ? '<a href="'+esc(url)+'">'+esc(txt(proof.label))+'</a>'
@@ -778,6 +799,8 @@ function renderFiche(f){
     '<header><h2 id="ficheTitle">'+esc(f.nom)+'</h2><p>'+symbol+', '+esc(sectorName(f.secteur))+'</p><p>'+esc(txt(f.resume))+'</p></header>'+
     '<section>'+amount+'</section>'+
     '<section class="tint"><h3>'+T.fate+'</h3><p>'+esc(txt(f.devenir.texte))+'.</p>'+
+      (note.held ? '<p>'+T.heldAmount(money(note.held.amount),dayLabel(note.held.from),dayLabel(note.held.to))+'</p>' : "")+
+      (note.garde.length && f.devenir.garde === "non" ? '<p>'+T.custodyAlso+'</p>' : "")+
       (note.garde.length ? '<h4>'+T.custody+'</h4>'+note.garde.map(custodyHtml).join("") : "")+'</section>'+
     '<section><h3>'+T.tokens+'</h3>'+hundredHtml(row)+facts(supply)+'</section>'+
     (f.alertes.length ? '<section class="tint"><h3>'+T.alerts+'</h3>'+items(f.alertes.map(value => esc(txt(value))))+'</section>' : "")+
@@ -894,9 +917,10 @@ if(!location.hash)history.replaceState(history.state,"","#/ranking");
 setLanguage(getLanguage());
 syncRoute();
 readJson("data.json").then(data => {
-  if(!Array.isArray(data?.items))throw new Error("data.json");
+  if(!Array.isArray(data?.items) || !data.items.length || !data.items.every(Array.isArray))throw new Error("data.json");
   ITEMS = data.items;
-  marketUpdated = new Date(data.updated);
+  const updated = new Date(data.updated ?? NaN);
+  marketUpdated = Number.isNaN(updated.getTime()) ? null : updated;
   marketStatus = null;
 }).catch(() => {marketStatus = "marketError"}).finally(render);
 readJson("fiches.json").then(data => {

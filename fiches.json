@@ -931,8 +931,8 @@
     "en": "Interest on reserves and loans in the USDS ecosystem"
    },
    "resume": {
-    "fr": "Le Smart Burn Engine rachète du SKY chaque jour avec l'excédent du protocole. Les SKY rachetés vont d'abord à la trésorerie : lu on-chain, 152,9 M SKY ont été brûlés en un an, dont 134,9 M en une fois le 25/12/2026. La trésorerie verse aussi des SKY à ceux qui stakent.",
-    "en": "The Smart Burn Engine buys back SKY every day with the protocol surplus. The SKY bought back first goes to the treasury: read on-chain, 152.9M SKY was burned in one year, including 134.9M at once on 25 Dec 2026. The treasury also pays SKY to stakers."
+    "fr": "L'excédent du protocole rachète du SKY chaque jour, et une autre part est versée en USDS à ceux qui stakent. Les SKY rachetés vont d'abord à la trésorerie : 152,9 M ont été brûlés en un an, dont 134,9 M le 25/12/2026 (lu on-chain). La trésorerie verse aussi des SKY à ceux qui stakent.",
+    "en": "The protocol surplus buys back SKY every day, and another share is paid in USDS to stakers. The SKY bought back first goes to the treasury: 152.9M was burned in one year, including 134.9M on 25 Dec 2026 (read on-chain). The treasury also pays SKY to stakers."
    },
    "devenir": {
     "garde": "en_partie",
@@ -1012,8 +1012,8 @@
     "en": "~1"
    },
    "stock_bloque": {
-    "fr": "La trésorerie détenait 97,5 M SKY le 31/12/2026, contre 507,0 M un an plus tôt (lu on-chain)",
-    "en": "The treasury held 97.5M SKY on 31 Dec 2026, down from 507.0M a year earlier (read on-chain)"
+    "fr": "Aucune création nette de SKY en un an (lu on-chain). Les SKY versés à ceux qui stakent viennent de la trésorerie, qui en détenait 97,5 M le 31/12/2026, contre 507,0 M un an plus tôt",
+    "en": "No net creation of SKY in one year (read on-chain). The SKY paid to stakers comes from the treasury, which held 97.5M on 31 Dec 2026, down from 507.0M a year earlier"
    },
    "equity": {
     "niveau": 2,
@@ -1406,14 +1406,14 @@
     "en": "Trading fees"
    },
    "resume": {
-    "fr": "Extended rachète et brûle du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration ; Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
-    "en": "Extended buys back and burns XTEN within a $7.5M budget set by its board of directors; Circle additionally buys $7.5M of XTEN, locked for two years."
+    "fr": "Extended rachète du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration, et annonce brûler ces tokens. Une première série de 10 M XTEN est gardée. Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
+    "en": "Extended buys back XTEN within a $7.5M budget set by its board of directors, and says it burns these tokens. A first batch of 10M XTEN is held. Circle additionally buys $7.5M of XTEN, locked for two years."
    },
    "devenir": {
-    "garde": "attente",
+    "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés, burn annoncé par le projet",
-     "en": "Bought back, burn announced by the project"
+     "fr": "Rachetés : une partie gardée, burn annoncé pour le reste",
+     "en": "Bought back: part held, burn announced for the rest"
     }
    },
    "score": 21,
@@ -1742,10 +1742,10 @@
     "en": "Part of the swap fees buys back and burns CAKE every week; since 2025, burns have exceeded new emissions."
    },
    "devenir": {
-    "garde": "non",
+    "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés puis brûlés",
-     "en": "Bought back, then burned"
+     "fr": "Rachetés puis brûlés, une petite part versée à la trésorerie",
+     "en": "Bought back, then burned, a small part paid to the treasury"
     }
    },
    "score": 74,
@@ -1837,7 +1837,12 @@
     "fr": "Équipe anonyme (les « Chefs »)",
     "en": "Anonymous team (the “Chefs”)"
    },
-   "alertes": [],
+   "alertes": [
+    {
+     "fr": "DefiLlama compte aussi comme rachats des frais du marché de prédiction, versés à la trésorerie depuis juin 2026 : 0,26 M$ sur 2,25 M$ du 16/11 au 15/12/2026. Le montant et le P/E affichés les comptent encore",
+     "en": "DefiLlama also counts as buybacks some prediction market fees that have gone to the treasury since June 2026: $0.26M out of $2.25M from 16 Nov to 15 Dec 2026. The amount and the P/E shown still include them"
+    }
+   ],
    "programme": [
     {
      "fr": "Vote de juin 2026 : les frais des produits annexes (hors AMM v2, v3 et Infinity) peuvent aller à la trésorerie au lieu du burn ; constaté pour les prédictions depuis le 15/06/2026",
@@ -3222,10 +3227,10 @@
     "en": "12% of swap fees automatically buy back RAY; the RAY bought back stays in a protocol wallet and is not burned."
    },
    "devenir": {
-    "garde": "oui",
+    "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés, gardés par le projet",
-     "en": "Bought back, held by the project"
+     "fr": "Rachetés, gardés pour la plupart, une petite part brûlée",
+     "en": "Bought back, mostly held, a small part burned"
     }
    },
    "score": 59,
@@ -4512,14 +4517,14 @@
     "en": "SparkLend lending margin, Savings rate spread, Liquidity Layer capital allocation (Sky ecosystem)"
    },
    "resume": {
-    "fr": "Depuis mars 2026, une part du surplus du protocole (25 % du revenu net) rachète du SPK chaque mois ; les SPK restent dans la trésorerie.",
-    "en": "Since March 2026, a share of protocol surplus (25% of net revenue) buys back SPK each month; the SPK stay in the treasury."
+    "fr": "Depuis mars 2026, une part du surplus du protocole (25 % du revenu net) rachète du SPK chaque mois. Les SPK rachetés étaient gardés dans la trésorerie : 203,8 M ont été brûlés le 25/12/2026 (lu on-chain).",
+    "en": "Since March 2026, a share of protocol surplus (25% of net revenue) buys back SPK each month. The SPK bought back was held in the treasury: 203.8M was burned on 25 Dec 2026 (read on-chain)."
    },
    "devenir": {
-    "garde": "oui",
+    "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés, gardés en trésorerie",
-     "en": "Bought back, held in the treasury"
+     "fr": "Rachetés, gardés en trésorerie, puis brûlés en partie",
+     "en": "Bought back, held in the treasury, then partly burned"
     }
    },
    "score": 49,
@@ -4593,8 +4598,8 @@
     "en": "not quantified"
    },
    "stock_bloque": {
-    "fr": "Offre 10 Md SPK, ~3,5 Md en circulation ; déblocage de l'équipe ~5,75 M SPK par semaine ; récompenses de farming versées aux stakers de SKY et aux déposants USDS",
-    "en": "Supply 10B SPK, ~3.5B circulating; team unlock ~5.75M SPK per week; farming rewards paid to SKY stakers and USDS depositors"
+    "fr": "Offre 9,79 Md SPK (lu on-chain le 31/12/2026), ~3,5 Md en circulation ; déblocage de l'équipe ~5,75 M SPK par semaine ; récompenses de farming versées aux stakers de SKY et aux déposants USDS",
+    "en": "Supply 9.79B SPK (read on-chain on 31 Dec 2026), ~3.5B circulating; team unlock ~5.75M SPK per week; farming rewards paid to SKY stakers and USDS depositors"
    },
    "equity": {
     "niveau": 2,
@@ -4617,8 +4622,8 @@
      "en": "Reusable tokens"
     },
     {
-     "fr": "Vote en cours : SAEP-27 (burn de 203,8 M SPK, 70 % des rachats aux stakers, 30 % brûlés), vote exécutif prévu le 17 déc. 2026",
-     "en": "Vote pending: SAEP-27 (burn of 203.8M SPK, 70% of buybacks to stakers, 30% burned), executive vote set for Dec. 17, 2026"
+     "fr": "Le vote SAEP-27, à l'origine de ce burn, prévoit de verser ensuite 70 % des rachats à ceux qui stakent et de brûler 30 % ; nous n'avons pas encore vérifié que cette règle est appliquée",
+     "en": "The SAEP-27 vote behind this burn plans to pay 70% of later buybacks to stakers and to burn 30%; we have not yet checked that this rule is applied"
     }
    ],
    "programme": [
@@ -4631,15 +4636,19 @@
      "en": "Rate later raised to 25% of net revenue; first purchases visible on-chain in March 2026"
     },
     {
-     "fr": "203,8 M SPK rachetés pour plus de 4 M USDS au total, gardés dans la trésorerie",
-     "en": "203.8M SPK bought back for over 4M USDS in total, kept in the treasury"
-    },
-    {
-     "fr": "Si SAEP-27 est adopté : exécution au plus tôt le 21 déc. 2026",
-     "en": "If SAEP-27 passes: execution no earlier than Dec. 21, 2026"
+     "fr": "203,8 M SPK rachetés pour plus de 4 M USDS au total, brûlés en une fois le 25/12/2026",
+     "en": "203.8M SPK bought back for over 4M USDS in total, burned at once on 25 Dec 2026"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Trésorerie de Spark (d'où les SPK ont été brûlés, bloc 26708801)",
+      "en": "Spark treasury (where the SPK was burned from, block 26708801)"
+     },
+     "valeur": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -4682,7 +4691,7 @@
      "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2026-12-31",
    "statut": "beta"
   },
   {
@@ -5317,8 +5326,8 @@
      "en": "Unlocks exceed buybacks"
     },
     {
-     "fr": "Gros déblocage proche : 12,9 M KNTQ le 27 déc. 2026",
-     "en": "Large unlock coming soon: 12.9M KNTQ on Dec. 27, 2026"
+     "fr": "Un déblocage de 12,9 M KNTQ était prévu le 27/12/2026",
+     "en": "An unlock of 12.9M KNTQ was scheduled for 27 Dec 2026"
     },
     {
      "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
@@ -6985,10 +6994,10 @@
     "en": "A share of revenue (30% according to the docs) is paid every week in USD0 to holders who lock their USUALx; the rest goes to the DAO treasury."
    },
    "devenir": {
-    "garde": "non",
+    "garde": "en_partie",
     "texte": {
-     "fr": "Versés à ceux qui bloquent leurs tokens",
-     "en": "Paid to holders who lock their tokens"
+     "fr": "Pénalités partagées : un tiers brûlé, un tiers à ceux qui stakent, un tiers à l'équipe et aux investisseurs",
+     "en": "Penalties split: one third burned, one third to stakers, one third to the team and investors"
     }
    },
    "detention": {
@@ -9056,10 +9065,10 @@
     "en": "Part of the revenue buys back OVER on the market at a fixed pace; the OVER bought back is then burned in batches on Ethereum. The rest of the revenue goes to the treasury."
    },
    "devenir": {
-    "garde": "attente",
+    "garde": "non",
     "texte": {
-     "fr": "Rachetés, gardés jusqu'au prochain burn",
-     "en": "Bought back, held until the next burn"
+     "fr": "Rachetés puis brûlés",
+     "en": "Bought back, then burned"
     }
    },
    "detention": {
@@ -9628,8 +9637,8 @@
    "devenir": {
     "garde": "non",
     "texte": {
-     "fr": "Rachetés puis brûlés",
-     "en": "Bought back, then burned"
+     "fr": "Rachetés puis brûlés, ou versés aux détenteurs",
+     "en": "Bought back, then burned, or paid to holders"
     }
    },
    "detention": {
@@ -10152,10 +10161,10 @@
     "en": "Part of swap fees goes to holders who lock their THE (veTHE) and vote. Since the ARK reform, voted in August 2026, the docs state 40% for them and 60% for the treasury."
    },
    "devenir": {
-    "garde": "non",
+    "garde": "en_partie",
     "texte": {
-     "fr": "Versés à ceux qui bloquent leurs tokens et votent",
-     "en": "Paid to holders who lock their tokens and vote"
+     "fr": "Une part versée à ceux qui bloquent leurs tokens et votent, le reste à la trésorerie et aux fournisseurs de liquidité",
+     "en": "Part paid to holders who lock their tokens and vote, the rest to the treasury and liquidity providers"
     }
    },
    "detention": {
@@ -11316,10 +11325,10 @@
     "en": "Half of each premium stays in the shared capital pool, which pays claims. The other half is paid in newly minted NXM to holders who stake to back the cover."
    },
    "devenir": {
-    "garde": "non",
+    "garde": "oui",
     "texte": {
-     "fr": "Versés à ceux qui stakent pour garantir les contrats",
-     "en": "Paid to holders who stake to cover contracts"
+     "fr": "Gardés dans le fonds commun, qui paie les sinistres",
+     "en": "Kept in the shared pool, which pays claims"
     }
    },
    "detention": {
@@ -12424,8 +12433,8 @@
    },
    "alertes": [
     {
-     "fr": "Les revenus comptés ici sont seulement la part réservée aux détenteurs, sans les commissions des opérateurs : le taux est donc élevé par construction. L'écart avec 100 % vient d'un montant pas encore versé à la fin de la période",
-     "en": "The revenue counted here is only the share reserved for holders, without the operators' commissions: the rate is therefore high by construction. The gap with 100% comes from an amount not yet paid at the end of the period"
+     "fr": "Le montant compté ici est seulement la part réservée aux détenteurs ; les commissions des opérateurs n'y sont pas",
+     "en": "The amount counted here is only the share set aside for holders; the operators' commissions are not included"
     },
     {
      "fr": "L'offre de RPL augmente de 5 % par an (lu on-chain) : les tokens créés vont surtout aux opérateurs qui stakent des RPL et à la DAO",
