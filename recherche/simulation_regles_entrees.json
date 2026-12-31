@@ -1,0 +1,647 @@
+{
+ "a_propos": "Réglages de la simulation des règles de notation, version 3 (recherche/simulation_regles.py). Une entrée par projet noté. primes_revenus, primes_reverse, travail, autre_token, intermediaires : libellés de DefiLlama. part_projet : part du reversé reçue par le projet. offre : debut, fin ou entres (tokens), sortis ou sortis_usd (brûlés avec les revenus), sinon la circulation actuelle du pilote. Chaque valeur porte sa fiabilité.",
+ "projets": {
+  "hyperliquid": {
+   "offre": {
+    "entres": 12737271,
+    "fiabilite": "lu"
+   },
+   "intermediaires": [
+    "Builder Code Distribution",
+    "HIP-3 Deployer Distribution",
+    "Unit Revenue",
+    "HIP-1 Deployer Fees"
+   ],
+   "remarque": "Entrés : 2,8 M de HYPE sortis de l'équipe et 9,9 M émis (circulation_hyperliquid.json, borne prudente)"
+  },
+  "uniswap": {
+   "offre": {
+    "sortis_usd": {
+     "coingecko": "uniswap",
+     "part": 1
+    },
+    "fiabilite": "estime"
+   },
+   "remarque": "UNI brûlés rajoutés aux tokens entrés"
+  },
+  "pancakeswap": {
+   "offre": {
+    "sortis_usd": {
+     "coingecko": "pancakeswap-token",
+     "part": 1
+    },
+    "fiabilite": "estime"
+   },
+   "remarque": "CAKE brûlés avec les revenus rajoutés aux tokens entrés ; entre 62 et 63,5 selon le jour du cycle d'émission, à lire on-chain"
+  },
+  "chainflip": {
+   "offre": {
+    "sortis_usd": {
+     "coingecko": "chainflip",
+     "part": 1
+    },
+    "fiabilite": "estime"
+   },
+   "intermediaires": [
+    "Ingress, Egress, Broker Fees"
+   ],
+   "remarque": "FLIP brûlés rajoutés : les émissions aux validateurs et l'équipe débloquée redeviennent visibles"
+  },
+  "reserve-protocol": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "intermediaires": [
+    "Management Fees"
+   ],
+   "remarque": "CoinGecko, figé depuis février, ne voit pas les RSR brûlés : rien à rajouter ; part du projet chez les stakers à mesurer"
+  },
+  "sky": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "fiabilite_revenus": "a_mesurer",
+   "remarque": "Lu on-chain : les SKY rachetés ne sont presque pas brûlés (18 M détruits en un an pour environ 800 M achetés) ; ils vont à la trésorerie, d'où partent les récompenses en SKY. Reversé à relire, part du projet à mesurer"
+  },
+  "ore": {
+   "offre": {
+    "sortis_usd": {
+     "coingecko": "ore",
+     "part": 0.9
+    },
+    "fiabilite": "estime"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "90 % des ORE achetés sont enterrés puis peuvent être réémis : rajoutés ; part du projet chez les stakers (10 %) à mesurer"
+  },
+  "ssv-network": {
+   "travail": [
+    "Operators Fees"
+   ],
+   "offre": {
+    "sortis_usd": {
+     "coingecko": "ssv-network",
+     "part": 1,
+     "libelles": [
+      "Token Burns"
+     ]
+    },
+    "fiabilite": "estime"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Frais des opérateurs ajoutés aux revenus ; SSV brûlés rajoutés ; part du projet chez les stakers à mesurer"
+  },
+  "stonkfun": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "defillama"
+   },
+   "intermediaires": [
+    "Creator Fee Share",
+    "Flywheel Share",
+    "Holder Fee Share"
+   ],
+   "remarque": "Brûle sans rien émettre : aucun token entré"
+  },
+  "pons": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "defillama"
+   },
+   "intermediaires": [
+    "Token Swap Fees to Creators",
+    "Creator Tax",
+    "Curve Swap Fees to Creators",
+    "Curve Swap Fees to Meme Token Buybacks",
+    "Token Swap Fees to Meme Token Buybacks"
+   ],
+   "remarque": "Brûle sans rien émettre : aucun token entré"
+  },
+  "pulsex": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "lu"
+   },
+   "remarque": "Aucun PLSX ne peut être créé"
+  },
+  "edgex": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "estime"
+   },
+   "intermediaires": [
+    "Referral Rewards"
+   ],
+   "hors_notation": "Revenus pas publiés sur une blockchain (règle D1)",
+   "remarque": "DefiLlama lit les revenus sur le site d'edgeX, pas sur une blockchain. Jusqu'à la mi-2026, les données d'échange n'étaient gardées que par un comité (L2BEAT)"
+  },
+  "lighter": {
+   "offre": {
+    "entres": 3000000.0,
+    "fiabilite": "estime"
+   },
+   "intermediaires": [
+    "Trading Fees To Robinhood"
+   ],
+   "remarque": "Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche). Revenus lus par DefiLlama sur le site de Lighter ; les comptes sont publiés sur Ethereum (L2BEAT) mais pas encore lus par nous"
+  },
+  "thorswap": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "lu"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "THOR : 500 M créés, aucun nouveau ; part du projet chez les stakers à mesurer"
+  },
+  "overtime": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "a_mesurer"
+   },
+   "intermediaires": [
+    "Sportsbook Referral Fees To Referrers",
+    "Casino Referral Fees To Referrers"
+   ],
+   "remarque": "Aucun OVER créé ; sorties de la trésorerie à mesurer"
+  },
+  "tree-news": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "lu"
+   },
+   "hors_notation": "Revenus pas mesurables autrement que par le montant reversé",
+   "remarque": "Revenus connus seulement par les tokens brûlés (règle A3)"
+  },
+  "usual": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "hors_notation": "Montants reversés à relire on-chain (décision du 30/12/2026)",
+   "remarque": "Décidé le 30/12/2026 : Hors notation jusqu'à une lecture complète"
+  },
+  "tornado-cash": {
+   "travail": [
+    "Relayer Fees To Relayers"
+   ],
+   "offre": {
+    "entres": 1700,
+    "fiabilite": "lu"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Paie des relayers ajoutée aux revenus ; sorties de la gouvernance : 1 700 TORN en un an ; part du projet chez ceux qui bloquent à mesurer"
+  },
+  "aethir": {
+   "travail": [
+    "Operators Fees"
+   ],
+   "remarque": "Paie des opérateurs de calcul ajoutée aux revenus"
+  },
+  "stake-link": {
+   "travail": [
+    "LINK Staking Rewards Fees To Node Operators"
+   ],
+   "offre": {
+    "debut": 63815896,
+    "fin": 68498859,
+    "fiabilite": "lu"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Paie des opérateurs ajoutée ; SDL stakés comptés en circulation ; part du projet à mesurer"
+  },
+  "kinetiq": {
+   "travail": [
+    "Validator Commission To Operators"
+   ],
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "intermediaires": [
+    "HIP-3 Fees To Hyperliquid"
+   ],
+   "remarque": "Paie des validateurs ajoutée ; part du projet chez les stakers à mesurer"
+  },
+  "convex": {
+   "primes_revenus": [
+    "Bribes Revenue"
+   ],
+   "primes_reverse": [
+    "Bribes Revenue"
+   ],
+   "travail": [
+    "Harvest Incentives"
+   ],
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Primes Votium retirées ; celui qui lance la récolte est payé pour un travail"
+  },
+  "curve": {
+   "primes_usd": {
+    "revenus": 9645105.0,
+    "reverse": 9645105.0,
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/distribution_curve.json"
+   },
+   "offre": {
+    "debut": 2296193234.0,
+    "fin": 2436674813.0,
+    "fiabilite": "lu"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Primes de vote retirées ; veCRV comptés en circulation ; part du projet à mesurer"
+  },
+  "thorchain": {
+   "travail": [
+    "Swap Fees To RUNE Bonders"
+   ],
+   "autre_token": [
+    "TCY Staker Rewards"
+   ],
+   "corrections_reverse": [
+    {
+     "montant": 6655825,
+     "fiabilite": "estime",
+     "raison": "Part de la paie des nœuds versée au prorata des RUNE bloqués, commission des nœuds retirée (18,2 % du total)",
+     "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/mesures_regles.json"
+    }
+   ],
+   "offre": {
+    "entres": 660,
+    "fiabilite": "estime"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "intermediaires": [
+    "Affiliate Fees To Integrators"
+   ],
+   "remarque": "Paie des nœuds et part TCY ajoutées aux revenus ; 82 % de cette paie va, au prorata, à ceux qui bloquent des RUNE, le reste est la commission des nœuds : versement aux détenteurs (règle A2 bis, comme dYdX et Livepeer). Commission lue un seul jour ; part du projet à mesurer"
+  },
+  "rocket-pool": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "travail_usd": 2255729.02,
+   "fiabilite_revenus": "estime",
+   "corrections_reverse": [
+    {
+     "montant": 17414.3,
+     "raison": "Part arrivée le 17/12/2026, à la date prévue",
+     "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json"
+    }
+   ],
+   "offre": {
+    "fiabilite": "lu"
+   },
+   "remarque": "Commission des opérateurs ajoutée aux revenus : environ 995 ETH (2,26 M$), contre 64 ETH pour les RPL stakés ; note entre 4 et 6 selon la mesure ; versement du 17/12 compté (règle B6)"
+  },
+  "dydx": {
+   "corrections_reverse": [
+    {
+     "montant": -30951.58,
+     "raison": "Commission des validateurs : paie d'un travail",
+     "source": "https://dydx-rest.publicnode.com"
+    }
+   ],
+   "part_projet": {
+    "valeur": 0.2,
+    "fiabilite": "estime",
+    "source": "bilan de la DAO, 1er semestre 2026"
+   },
+   "intermediaires": [
+    "Trading Fees To Affiliates And Order Routers"
+   ],
+   "remarque": "Commission des validateurs (7,19 %, lue le 30/12) retirée du reversé ; part de la DAO d'après son bilan du 1er semestre"
+  },
+  "livepeer": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "offre": {
+    "fiabilite": "lu"
+   },
+   "remarque": "Règle A2 déjà appliquée ; part du projet chez les opérateurs à mesurer"
+  },
+  "origin-protocol": {
+   "part_projet": {
+    "valeur": 0.8806,
+    "fiabilite": "lu",
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot8.json"
+   },
+   "remarque": "88 % des versements vont aux coffres du projet"
+  },
+  "up": {
+   "part_projet": {
+    "valeur": 0.4933,
+    "fiabilite": "lu",
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/votes_up.json"
+   },
+   "offre": {
+    "debut": 20100000.0,
+    "fin": 54500000.0,
+    "fiabilite": "lu"
+   },
+   "remarque": "Le projet a 49 % des votes ; UP bloqués par les détenteurs comptés"
+  },
+  "nest": {
+   "part_projet": {
+    "valeur": 0.5866,
+    "fiabilite": "lu",
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/mesures_regles.json"
+   },
+   "corrections_reverse": [
+    {
+     "montant": -583000,
+     "fiabilite": "estime",
+     "raison": "Lecture du 28/12/2026 : 4,71 M$ arrivés contre 5,29 M$ chez DefiLlama ; pas encore dans un script du dépôt",
+     "source": "https://docs.usenest.xyz/protocol-and-security/7.4-contracts"
+    }
+   ],
+   "offre": {
+    "debut": 162500000.0,
+    "fin": 1055800000.0,
+    "fiabilite": "lu"
+   },
+   "remarque": "Le projet a 59 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$), à refaire dans un script"
+  },
+  "kittenswap": {
+   "part_projet": {
+    "valeur": 0.2276,
+    "fiabilite": "lu",
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+   },
+   "offre": {
+    "debut": 1269000000.0,
+    "fin": 1714000000.0,
+    "fiabilite": "estime"
+   },
+   "intermediaires": [
+    "Swap Fees To Algebra"
+   ],
+   "remarque": "Le projet a 23 % des votes ; KITTEN bloqués par les détenteurs comptés"
+  },
+  "shadow-exchange": {
+   "part_projet": {
+    "valeur": 0.4277,
+    "fiabilite": "lu",
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot9.json"
+   },
+   "offre": {
+    "debut": 3068418,
+    "fin": 3051019,
+    "fiabilite": "estime"
+   },
+   "remarque": "Le projet a 43 % des votes ; xSHADOW des détenteurs comptés : offre stable"
+  },
+  "ramses": {
+   "primes_revenus": [
+    "Bribes to holders"
+   ],
+   "primes_reverse": [
+    "Bribes to holders"
+   ],
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "offre": {
+    "debut": 214919000.0,
+    "fin": 259760000.0,
+    "fiabilite": "lu"
+   },
+   "remarque": "xRAM comptés en circulation ; trésorerie (23 % des RAM au lancement) à mesurer"
+  },
+  "topaz": {
+   "primes_revenus": [
+    "Bribes To veTOPAZ voters"
+   ],
+   "primes_reverse": [
+    "Bribes To veTOPAZ voters"
+   ],
+   "part_projet": {
+    "valeur": 0.1699,
+    "fiabilite": "estime",
+    "source": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/lectures_lot10.json"
+   },
+   "offre": {
+    "debut": 400000000.0,
+    "fin": 943500000.0,
+    "fiabilite": "estime"
+   },
+   "remarque": "Primes retirées ; le projet a au moins 17 % des votes ; TOPAZ bloqués comptés"
+  },
+  "blackhole": {
+   "part_projet": {
+    "valeur": 0.309,
+    "fiabilite": "estime",
+    "source": "lecture du 30/12/2026, à refaire dans un script"
+   },
+   "offre": {
+    "debut": 586000000.0,
+    "entres": 565561666,
+    "fiabilite": "estime"
+   },
+   "remarque": "31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; 565,6 M de BLACK créés, lus on-chain ; offre de départ estimée"
+  },
+  "hydrex": {
+   "primes_revenus": [
+    "Bribes Revenue"
+   ],
+   "primes_reverse": [
+    "Bribes Revenue"
+   ],
+   "offre": {
+    "sortis": 4946920,
+    "fiabilite": "a_mesurer"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Primes retirées ; 4,9 M HYDX brûlés le 21/01 rajoutés ; HYDX bloqués et part du projet à mesurer"
+  },
+  "aquarius": {
+   "primes_revenus": [
+    "External Bribes Revenue"
+   ],
+   "primes_reverse": [
+    "External Bribes Revenue"
+   ],
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "offre": {
+    "fiabilite": "lu"
+   },
+   "remarque": "Primes de vote payées par des tiers retirées ; part du projet à mesurer"
+  },
+  "yield-basis": {
+   "offre": {
+    "debut": 140775968,
+    "fin": 477703018,
+    "fiabilite": "lu"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "veYB comptés en circulation ; part du projet à mesurer"
+  },
+  "resupply": {
+   "offre": {
+    "debut": 18834818,
+    "fin": 39490999,
+    "fiabilite": "lu"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "RSUP stakés sans retrait par Convex et Yearn comptés en circulation ; part du projet à mesurer"
+  },
+  "bankr": {
+   "part_projet": {
+    "valeur": 0.12,
+    "fiabilite": "estime",
+    "source": "estimation du 29/12/2026"
+   },
+   "offre": {
+    "entres": 0,
+    "fiabilite": "defillama"
+   },
+   "intermediaires": [
+    "Creator Fees"
+   ],
+   "remarque": "Part du projet : 12 % environ"
+  },
+  "beefy": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "offre": {
+    "entres": 0,
+    "fiabilite": "lu"
+   },
+   "remarque": "Offre fixe ; part du projet chez les stakers à vérifier"
+  },
+  "pendle": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Part du projet chez les stakers à mesurer"
+  },
+  "railgun": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Part du projet chez les stakers à mesurer"
+  },
+  "orca": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Part du projet chez les stakers à mesurer"
+  },
+  "venus": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "Part du projet chez les stakers à mesurer"
+  },
+  "metronome": {
+   "offre": {
+    "entres": 0,
+    "fiabilite": "a_mesurer"
+   },
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "remarque": "MET versés par la trésorerie : achetés sur le marché ou sortis de son stock, à mesurer"
+  },
+  "meteora": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "intermediaires": [
+    "Referral Fees"
+   ],
+   "remarque": "Part du projet chez les stakers à mesurer"
+  },
+  "gmx": {
+   "part_projet": {
+    "valeur": 0,
+    "fiabilite": "a_mesurer",
+    "source": "part du projet pas encore mesurée, comptée 0 ici"
+   },
+   "intermediaires": [
+    "Referral Rebates"
+   ],
+   "remarque": "Part du projet chez les stakers à mesurer"
+  },
+  "veranta": {
+   "intermediaires": [
+    "Referral Rebates"
+   ],
+   "remarque": "Aucun changement : CoinGecko compte encore les AVNT brûlés"
+  }
+ }
+}
