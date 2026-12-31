@@ -1,0 +1,56 @@
+# Simulation des règles de notation, version 3
+
+Période : 2025-12-16 → 2026-12-15. Aucune note du site n'est changée.
+Fiabilité : « lu » sur la blockchain, « defillama », « estime », « a_mesurer » (un effet n'est pas encore compté, le plus souvent la part du projet, qui ne peut que baisser la note).
+
+| Projet | Note actuelle | Note simulée | Avec les intermédiaires | Facteur actuel → simulé | Part du projet | Fiabilité | Remarque |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Reserve Protocol | 99,1 | 98,9 | 71,1 | 0.991 → 0.989 | 0 % | a_mesurer | RSR brûlés rajoutés ; part du projet chez les stakers à mesurer |
+| Uniswap | 99,0 | 96,5 |  | 0.990 → 0.965 | 0 % | estime | UNI brûlés rajoutés aux tokens entrés |
+| Hyperliquid | 98,6 | 94,7 | 79,3 | 0.999 → 0.959 | 0 % | defillama | Entrés : 2,8 M de HYPE sortis de l'équipe et 9,9 M émis (circulation_hyperliquid.json, borne prudente) |
+| Chainflip | 99,6 | 94,2 | 24,1 | 1.000 → 0.946 | 0 % | estime | FLIP brûlés rajoutés : les émissions aux validateurs et l'équipe débloquée redeviennent visibles |
+| Aquarius | 83,8 | 83,4 |  | 0.841 → 0.841 | 0 % | a_mesurer | Primes de vote payées par des tiers retirées ; part du projet à mesurer |
+| RamsesX | 67,0 | 76,6 |  | 0.722 → 0.827 | 0 % | a_mesurer | xRAM comptés en circulation ; trésorerie (23 % des RAM au lancement) à mesurer |
+| Curve Finance | 79,9 | 71,6 |  | 0.900 → 0.942 | 0 % | a_mesurer | Primes de vote retirées ; veCRV comptés en circulation ; part du projet à mesurer |
+| Pendle | 69,3 | 69,3 |  | 0.943 → 0.943 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
+| SSV Network | 69,6 | 67,4 |  | 0.854 → 0.847 | 0 % | a_mesurer | Frais des opérateurs ajoutés aux revenus ; SSV brûlés rajoutés ; part du projet chez les stakers à mesurer |
+| Tornado Cash | 100,0 | 67,3 |  | 1.000 → 1.000 | 0 % | defillama | Paie des relayers ajoutée aux revenus ; sorties de la gouvernance : 1 700 TORN en un an |
+| PulseX | 65,2 | 65,2 |  | 1.000 → 1.000 | 0 % | defillama | Aucun PLSX ne peut être créé |
+| Pons | 65,2 | 65,2 | 12,7 | 1.000 → 1.000 | 0 % | defillama | Brûle sans rien émettre : aucun token entré |
+| Lighter | 64,2 | 63,4 | 58,8 | 1.000 → 0.988 | 0 % | estime | Environ 3 M LIT de récompenses sortis de la réserve (estimation de la fiche) |
+| stake.link | 70,6 | 62,3 |  | 0.934 → 0.932 | 0 % | a_mesurer | Paie des opérateurs ajoutée ; SDL stakés comptés en circulation ; part du projet à mesurer |
+| PancakeSwap | 65,1 | 62,3 |  | 1.000 → 0.957 | 0 % | estime | CAKE brûlés avec les revenus rajoutés aux tokens entrés |
+| Rocket Pool | 83,1 | 61,2 |  | 0.953 → 0.953 | 0 % | a_mesurer | Versement du 17/12 compté (règle B6) ; commission des opérateurs sur les nouveaux validateurs (5 % contre 9 % aux RPL) ajoutée, celle des anciens validateurs pas encore mesurée : note bien plus basse |
+| StonkFun | 59,4 | 59,4 | 55,3 | 1.000 → 1.000 | 0 % | defillama | Brûle sans rien émettre : aucun token entré |
+| Shadow Exchange | 67,9 | 56,7 |  | 0.685 → 1.000 | 43 % | estime | Le projet a 43 % des votes ; xSHADOW des détenteurs comptés : offre stable |
+| Kittenswap | 98,1 | 56,1 |  | 1.000 → 0.740 | 23 % | estime | Le projet a 23 % des votes ; KITTEN bloqués par les détenteurs comptés |
+| Hydrex | 58,1 | 52,5 |  | 0.581 → 0.525 | 0 % | a_mesurer | Primes retirées ; 4,9 M HYDX brûlés le 21/01 rajoutés ; HYDX bloqués et part du projet à mesurer |
+| edgeX | 49,1 | 49,1 | 33,5 | 1.000 → 1.000 | 0 % | estime | Aucun déblocage connu depuis le 02/04/2026 : à vérifier (CoinGecko figé) |
+| THORChain | 9,8 | 42,5 | 32,5 | 1.000 → 1.000 | 0 % | estime | Paie des nœuds et part TCY ajoutées aux revenus ; 74 % de cette paie va, au prorata, à ceux qui ont bloqué des RUNE chez un nœud tenu par un autre : versement aux détenteurs (règle A2 bis). Le reste est la commission des nœuds ou leur propre mise |
+| Resupply | 39,7 | 40,5 |  | 0.468 → 0.477 | 0 % | a_mesurer | RSUP stakés sans retrait par Convex et Yearn comptés en circulation ; part du projet à mesurer |
+| THORSwap | 40,2 | 40,2 |  | 1.000 → 1.000 | 0 % | a_mesurer | THOR : 500 M créés, aucun nouveau ; part du projet chez les stakers à mesurer |
+| Railgun | 39,5 | 39,5 |  | 0.958 → 0.958 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
+| ORE | 68,1 | 39,3 |  | 0.784 → 0.452 | 0 % | a_mesurer | 90 % des ORE achetés sont enterrés puis peuvent être réémis : rajoutés ; part du projet chez les stakers (10 %) à mesurer |
+| Blackhole | 63,3 | 35,6 |  | 0.633 → 0.515 | 31 % | estime | 31 % des votes au projet ; BLACK détruits contre un droit de vote permanent comptés comme bloqués, car ils touchent toujours les frais ; émissions d'après le contrat |
+| Beefy | 35,6 | 35,6 |  | 1.000 → 1.000 | 0 % | a_mesurer | Offre fixe ; part du projet chez les stakers à vérifier |
+| Topaz | 37,2 | 35,2 |  | 0.372 → 0.424 | 17 % | estime | Primes retirées ; le projet a au moins 17 % des votes ; TOPAZ bloqués comptés |
+| Orca | 33,8 | 33,8 |  | 0.990 → 0.990 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
+| Overtime | 30,4 | 30,4 | 29,5 | 1.000 → 1.000 | 0 % | a_mesurer | Aucun OVER créé ; sorties de la trésorerie à mesurer |
+| Sky | 30,2 | 29,2 |  | 0.986 → 0.953 | 0 % | a_mesurer | SKY rachetés puis brûlés rajoutés ; part du projet chez les stakers à mesurer |
+| Yield Basis | 26,3 | 28,6 |  | 0.271 → 0.295 | 0 % | a_mesurer | veYB comptés en circulation ; part du projet à mesurer |
+| Kinetiq | 29,6 | 28,2 |  | 0.679 → 0.679 | 0 % | a_mesurer | Paie des validateurs ajoutée ; part du projet chez les stakers à mesurer |
+| Venus | 26,4 | 26,4 |  | 0.991 → 0.991 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
+| Convex | 75,4 | 24,6 |  | 0.971 → 0.971 | 0 % | a_mesurer | Primes Votium retirées ; celui qui lance la récolte est payé pour un travail |
+| up | 73,5 | 18,7 |  | 0.735 → 0.369 | 49 % | defillama | Le projet a 49 % des votes ; UP bloqués par les détenteurs comptés |
+| Veranta | 14,2 | 14,2 | 14,0 | 0.646 → 0.646 | 0 % | defillama | Aucun changement : CoinGecko compte encore les AVNT brûlés |
+| Livepeer | 12,4 | 12,4 |  | 0.794 → 0.794 | 0 % | a_mesurer | Règle A2 déjà appliquée ; part du projet chez les opérateurs à mesurer |
+| dYdX | 15,2 | 11,3 | 9,9 | 0.960 → 0.960 | 20 % | estime | Commission des validateurs (7,19 %, lue le 30/12) retirée du reversé ; part de la DAO d'après son bilan du 1er semestre |
+| Metronome | 11,1 | 11,1 |  | 1.000 → 1.000 | 0 % | a_mesurer | MET versés par la trésorerie : achetés sur le marché ou sortis de son stock, à mesurer |
+| Origin Protocol | 86,8 | 10,4 |  | 0.868 → 0.868 | 88 % | defillama | 88 % des versements vont aux coffres du projet |
+| GMX | 9,3 | 9,3 | 8,6 | 0.963 → 0.963 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
+| nest | 65,3 | 5,4 |  | 0.655 → 0.136 | 56 % | estime | Le projet a 56 % des votes ; NEST bloqués par les détenteurs comptés ; reversé lu on-chain (4,71 M$) |
+| Meteora | 2,9 | 2,9 | 2,9 | 0.847 → 0.847 | 0 % | a_mesurer | Part du projet chez les stakers à mesurer |
+| Bankr | 2,5 | 2,2 | 0,9 | 1.000 → 1.000 | 12 % | estime | Part du projet : 12 % environ |
+| Aethir | 0,5 | 0,1 |  | 0.778 → 0.778 | 0 % | defillama | Paie des opérateurs de calcul ajoutée aux revenus |
+| Tree News | 100,0 | Hors notation |  | 1.000 → 1.000 | 0 % | defillama | Revenus connus seulement par les tokens brûlés (règle A3) |
+| Usual | 13,3 | Hors notation |  | 0.783 → 0.783 | 0 % | a_mesurer | Décidé le 30/12/2026 : Hors notation jusqu'à une lecture complète |
