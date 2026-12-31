@@ -1,6 +1,6 @@
 {
  "a_propos": "Preuves on-chain de la relecture des fiches, lot 1 (31/12/2026) : 14 projets.",
- "lu_le": "2026-12-31T22:56:27+00:00",
+ "lu_le": "2026-12-31T23:09:57+00:00",
  "projets": {
   "pendle": {
    "creation": {
@@ -51,6 +51,10 @@
     "liquidite": 8976666.43
    },
    "total_portefeuilles": 528477046.23013824,
+   "investisseurs_avant": {
+    "date": "2026-11-24 14:02",
+    "kntq": 75000000.0
+   },
    "sorties": [
     {
      "date": "2026-12-18 19:02",
@@ -91,8 +95,8 @@
    "offre_sur_arc": 984855788.604606
   },
   "hyperliquid": {
-   "assistance_fund": 50676386.83473923,
-   "offre_totale": 998489136.795344
+   "assistance_fund": 50676672.38473923,
+   "offre_totale": 998489117.1959715
   },
   "pancakeswap": {
    "offre_totale": 6215555219.751051,
@@ -107,21 +111,21 @@
    "est_un_transfert_oft": true
   },
   "pump-fun": {
-   "offre_totale": 814387368214.0619,
-   "brules": 185612631785.9381
+   "offre_totale": 814384778736.1097,
+   "brules": 185615221263.89026
   },
   "aero": {
-   "offre_totale": 2186830699.401878
+   "offre_totale": 2186839504.181358
   },
   "render": {
    "30_jours": {
-    "usd": 869297,
-    "render": 839248.3993554509,
+    "usd": 868560,
+    "render": 838622.0849260915,
     "jours": 30
    },
    "365_jours": {
-    "usd": 3165070,
-    "render": 2215341.2154298965,
+    "usd": 3164333,
+    "render": 2214714.9010005374,
     "jours": 365
    }
   },

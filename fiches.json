@@ -447,12 +447,12 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,25",
-    "en": "~0.25"
+    "fr": "~0,2 (rachats des 30 derniers jours, contre ~13,5 M LIT débloqués par mois)",
+    "en": "~0.2 (last 30 days of buybacks, against ~13.5M LIT unlocked per month)"
    },
    "stock_bloque": {
-    "fr": "500 M LIT (équipe et investisseurs) débloqués sur 3 ans depuis le 30/12/2026, soit ~13,5 à 13,9 M LIT par mois d'après les calendriers tiers",
-    "en": "500M LIT (team and investors) unlocking over 3 years since Dec 30, 2026, or ~13.5 to 13.9M LIT per month according to third-party calendars"
+    "fr": "500 M LIT (équipe et investisseurs) débloqués sur 3 ans depuis le 30/12/2026, soit ~13,5 M LIT par mois d'après CryptoRank",
+    "en": "500M LIT (team and investors) unlocking over 3 years since Dec 30, 2026, or ~13.5M LIT per month according to CryptoRank"
    },
    "equity": {
     "niveau": 2,
@@ -1443,12 +1443,12 @@
    },
    "resume": {
     "fr": "Extended rachète du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration, et brûle ces tokens : 9,8 M XTEN en décembre 2026. Une première série de 10 M XTEN est gardée. Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
-    "en": "Extended buys back XTEN within a 7.5M USD budget set by its board, and burns these tokens: 9.8M XTEN in December 2026. A first batch of 10M XTEN is kept. Circle also buys 7.5M USD of XTEN, locked for two years."
+    "en": "Extended buys back XTEN within a $7.5M budget set by its board, and burns these tokens: 9.8M XTEN in December 2026. A first batch of 10M XTEN is kept. Circle also buys $7.5M of XTEN, locked for two years."
    },
    "devenir": {
     "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés : une première série gardée, les suivants brûlés",
+     "fr": "Rachetés : une première série gardée, les suivantes brûlées",
      "en": "Bought back: a first batch kept, the following ones burned"
     }
    },
@@ -1716,8 +1716,8 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,8 sur un an (16,5 M UNI brûlés hors trésorerie, contre 20 M UNI par an pour Uniswap Labs)",
-    "en": "~0.8 over one year (16.5M UNI burned excluding the treasury, against 20M UNI per year for Uniswap Labs)"
+    "fr": "~0,8 sur un an (16,5 M UNI brûlés hors trésorerie, contre 20 M UNI prévus par an pour Uniswap Labs)",
+    "en": "~0.8 over one year (16.5M UNI burned excluding the treasury, against 20M UNI planned per year for Uniswap Labs)"
    },
    "stock_bloque": {
     "fr": "Trésorerie de la DAO : 262,3 M UNI (31/12/2026) ; 20 M UNI par an prévus pour Uniswap Labs à partir de 2026",
@@ -1758,8 +1758,8 @@
      "en": "Net Unichain sequencer fees sent to the same burn mechanism"
     },
     {
-     "fr": "Propositions 104 et 105, votées le 15 déc. 2026 et exécutées : nouveau système de frais du protocole pour v4, frais étendus à cinq autres blockchains",
-     "en": "Proposals 104 and 105, passed on December 15, 2026 and executed: new protocol fee system for v4, fees extended to five more blockchains"
+     "fr": "Propositions 104 et 105, votées le 15 déc. 2026 et exécutées : frais du protocole revus sur v4 (hausse sur certains pools, baisse sur d'autres) et étendus à cinq autres blockchains",
+     "en": "Proposals 104 and 105, passed on December 15, 2026 and executed: v4 protocol fees revised (up on some pools, down on others) and extended to five more blockchains"
     },
     {
      "fr": "116,5 M UNI à l'adresse de burn (31/12/2026), dont les 100 M de la trésorerie",
@@ -1963,8 +1963,8 @@
      "en": "Supply cap lowered from 450M to 400M CAKE by vote (Jan. 2026)"
     },
     {
-     "fr": "L'offre monte chaque semaine puis baisse le jour du burn : les CAKE créés en trop sont détruits en une fois, le lundi (60,2 M le 14/12/2026). Une baisse de 10 à 15 % en un jour vient de ce cycle, pas d'un burn exceptionnel",
-     "en": "Supply rises every week, then drops on burn day: excess minted CAKE is destroyed all at once, on Mondays (60.2M on Dec 14, 2026). A 10 to 15% drop in one day comes from this cycle, not from an exceptional burn"
+     "fr": "L'offre monte chaque semaine puis baisse le jour du burn, où les CAKE créés en trop sont détruits (60,2 M le 14/12/2026, soit 0,24 M de plus que les CAKE créés dans la semaine). Une baisse de 10 à 15 % en un jour vient de ce cycle, pas d'un burn exceptionnel",
+     "en": "Supply rises every week, then drops on burn day, when excess minted CAKE is destroyed (60.2M on Dec 14, 2026, 0.24M more than the CAKE minted that week). A 10 to 15% drop in one day comes from this cycle, not from an exceptional burn"
     }
    ],
    "preuves": [
@@ -2138,8 +2138,8 @@
    ],
    "programme": [
     {
-     "fr": "Rachats ponctuels de 2025 à début 2026, brûlés avant le 2 fév. 2026",
-     "en": "One-off buybacks from 2025 to early 2026, burned before Feb. 2, 2026"
+     "fr": "Programmes de rachat précédents : tokens brûlés en plusieurs fois, dont 98,4 M ASTER le 5 fév. 2026 et 43,9 M le 8 déc. 2026",
+     "en": "Earlier buyback programs: tokens burned in several rounds, including 98.4M ASTER on February 5, 2026 and 43.9M on December 8, 2026"
     },
     {
      "fr": "Depuis le 17 juin 2026 : 99 % des frais quotidiens en achats automatiques (TWAP), tokens versés aux stakers veASTER",
@@ -2150,12 +2150,12 @@
      "en": "Each buyback triggers an equal burn from the reserve, starting with the team allocation"
     },
     {
-     "fr": "277,7 M ASTER à l'adresse de burn (31/12/2026), dont 43,9 M du programme « Stage 6 », brûlés le 8/12/2026",
-     "en": "277.7M ASTER in the burn address (Dec 31, 2026), including 43.9M from the \"Stage 6\" program, burned on Dec 8, 2026"
+     "fr": "277,7 M ASTER à l'adresse de burn (31/12/2026)",
+     "en": "277.7M ASTER in the burn address (Dec 31, 2026)"
     },
     {
-     "fr": "Vote en cours jusqu'au 6 janv. 2027 (Proposal-01) : 100 % des frais rachèteraient de l'ASTER, qui serait brûlé au lieu d'être versé aux stakers. Rien n'a encore changé",
-     "en": "Vote open until January 6, 2027 (Proposal-01): 100% of fees would buy back ASTER, which would be burned instead of paid to stakers. Nothing has changed yet"
+     "fr": "Vote en cours jusqu'au 6 janv. 2027 (Proposal-01) : 100 % des frais rachèteraient de l'ASTER, qui serait brûlé. Les stakers seraient payés avec la réserve « écosystème », à hauteur de la moitié des rachats de la semaine précédente. Rien n'avait changé au 31/12/2026",
+     "en": "Vote open until January 6, 2027 (Proposal-01): 100% of fees would buy back ASTER, which would be burned. Stakers would be paid from the \"ecosystem\" reserve, at half of the previous week's buybacks. Nothing had changed as of Dec 31, 2026"
     }
    ],
    "preuves": [
@@ -2197,6 +2197,14 @@
       "en": "Tokenomist: burns, unlocks and ongoing vote"
      },
      "url": "https://tokenomist.ai/research/aster-tokenomics-278m-burned-so-far-in-a-plan-to-cut-8b-to-3b",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "BSC News : contenu du vote Proposal-01",
+      "en": "BSC News: Proposal-01 vote details"
+     },
+     "url": "https://bsc.news/news/aster-buyback-burn-vote",
      "type": "tiers"
     }
    ],
@@ -2622,8 +2630,8 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,8 (émissions, à confirmer)",
-    "en": "~0.8 (emissions, to be confirmed)"
+    "fr": "~0,7 (versements des 30 derniers jours, contre ~27 M AERO créés par mois au rythme de décembre 2026)",
+    "en": "~0.7 (last 30 days of payments, against ~27M AERO minted per month at the December 2026 pace)"
    },
    "stock_bloque": {
     "fr": "Pas de tokens d'équipe ni d'investisseurs à débloquer ; émissions continues pour les fournisseurs de liquidité (plafond de 20 % par an), plus 5 % pour la Fondation",
@@ -4056,8 +4064,8 @@
      "en": "Decreasing yearly emissions: 9.13M (year 1), 5.9M (years 2 and 3), 4.56M (year 4). The year 4 split was approved by vote (RNP-025, closed on December 8, 2026)"
     },
     {
-     "fr": "RNP-025 permet aussi d'utiliser jusqu'à 0,9 M RENDER de la réserve pour des subventions",
-     "en": "RNP-025 also allows up to 0.9M RENDER from the reserve to be used for grants"
+     "fr": "RNP-025 permet aussi à la fondation d'utiliser jusqu'à 0,9 M RENDER de la réserve pour des subventions, et jusqu'à 20 % de la réserve à sa discrétion",
+     "en": "RNP-025 also lets the foundation use up to 0.9M RENDER from the reserve for grants, and up to 20% of the reserve at its discretion"
     },
     {
      "fr": "Burns en hausse en décembre 2026 : ~0,84 M RENDER en 30 jours, sur ~2,2 M RENDER en un an (d'après DefiLlama et CoinGecko)",
@@ -4113,6 +4121,14 @@
      },
      "url": "https://github.com/rendernetwork/RNPs/blob/main/RNP-025.md",
      "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "BSC News : résultat du vote RNP-025",
+      "en": "BSC News: RNP-025 vote result"
+     },
+     "url": "https://bsc.news/news/render-emissions-23-percent-cut-rnp-025",
+     "type": "tiers"
     }
    ],
    "verifie_le": "2026-12-31",
@@ -4934,8 +4950,8 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~4 (émissions d'incitations seulement)",
-    "en": "~4 (incentive emissions only)"
+    "fr": "~4 (incitations distribuées seulement, sans les 11,06 M PENDLE créés le 30/12/2026)",
+    "en": "~4 (distributed incentives only, excluding the 11.06M PENDLE minted on Dec 30, 2026)"
    },
    "stock_bloque": {
     "fr": "Vesting de l'équipe et des investisseurs terminé en septembre 2024 ; restent les émissions d'incitations, réduites de 92 % entre janvier et septembre 2026 d'après Pendle. 30,8 M PENDLE sont gardés par le multisig de gouvernance (31/12/2026)",
@@ -4962,8 +4978,8 @@
      "en": "Ongoing emissions"
     },
     {
-     "fr": "11,06 M PENDLE créés le 30/12/2026 (+3,9 % de l'offre totale) : 93 créations d'incitations en attente, faites en une seule fois. Ils ont été envoyés au multisig de gouvernance, où 3 signatures suffisent pour les déplacer",
-     "en": "11.06M PENDLE minted on Dec 30, 2026 (+3.9% of total supply): 93 pending incentive mints made all at once. They were sent to the governance multisig, where 3 signatures are enough to move them"
+     "fr": "11,06 M PENDLE créés le 30/12/2026 (+3,9 % de l'offre totale), en 93 montants qui suivent le calendrier hebdomadaire des incitations. Ils ont été envoyés au multisig de gouvernance, qui demande 3 signatures sur 5",
+     "en": "11.06M PENDLE minted on Dec 30, 2026 (+3.9% of total supply), in 93 amounts that follow the weekly incentive schedule. They were sent to the governance multisig, which requires 3 of 5 signatures"
     }
    ],
    "programme": [
@@ -5365,8 +5381,8 @@
      "en": "Purchase of 50M ZRO (5% of supply) from investors in September 2025: one-off, excluded from the P/E"
     },
     {
-     "fr": "Burns d'ATLAS : LayerZero ne publiait ni total ni adresse de burn dans sa présentation du 4 décembre 2026",
-     "en": "ATLAS burns: LayerZero published neither a total nor a burn address in its December 4, 2026 presentation"
+     "fr": "Burns d'ATLAS : le billet de LayerZero du 4 décembre 2026 ne donne ni total ni adresse de burn",
+     "en": "ATLAS burns: LayerZero's December 4, 2026 blog post gives neither a total nor a burn address"
     },
     {
      "fr": "Le ZRO circule sur plusieurs blockchains : la baisse de 0,98 M ZRO sur Ethereum le 19/12/2026 est un transfert vers une autre blockchain, pas un burn",
@@ -5430,8 +5446,8 @@
     "en": "Fee on HYPE staking rewards (kHYPE), HIP-3 market fees, builder codes"
    },
    "resume": {
-    "fr": "70 % de la commission de staking et 100 % des revenus des marchés rachètent du KNTQ, envoyé depuis septembre 2026 à l'Assistance Fund d'Hyperliquid, où il est bloqué.",
-    "en": "70% of the staking fee and 100% of market revenue buy back KNTQ, sent since September 2026 to the Hyperliquid Assistance Fund, where it is locked."
+    "fr": "70 % de la commission de staking et 100 % des revenus des marchés rachètent du KNTQ, envoyé depuis septembre 2026 à l'Assistance Fund d'Hyperliquid, où il est retiré de l'offre d'après Kinetiq.",
+    "en": "70% of the staking fee and 100% of market revenue buy back KNTQ, sent since September 2026 to the Hyperliquid Assistance Fund, where it is removed from supply according to Kinetiq."
    },
    "devenir": {
     "garde": "non",
@@ -5539,8 +5555,12 @@
      "en": "~12.9M team and investor KNTQ unlock every month since Nov 27, 2026; the team wallet had not moved as of Dec 31, 2026"
     },
     {
-     "fr": "71,5 M KNTQ sont sortis du portefeuille « croissance du protocole » les 18 et 19/12/2026, vers deux adresses que nous n'avons pas pu identifier (40 M et 31,5 M). CoinGecko ne les compte pas encore en circulation",
-     "en": "71.5M KNTQ left the \"protocol growth\" wallet on Dec 18 and 19, 2026, to two addresses we could not identify (40M and 31.5M). CoinGecko does not count them as circulating yet"
+     "fr": "71,5 M KNTQ sont sortis du portefeuille « croissance du protocole » les 18 et 19/12/2026, vers deux adresses que nous n'avons pas pu identifier (40 M et 31,5 M). Au 31/12, 3,3 M étaient ressortis de la première. CoinGecko ne compte pas encore ces 71,5 M en circulation",
+     "en": "71.5M KNTQ left the \"protocol growth\" wallet on Dec 18 and 19, 2026, to two addresses we could not identify (40M and 31.5M). By Dec 31, 3.3M had moved out of the first one. CoinGecko does not count these 71.5M as circulating yet"
+    },
+    {
+     "fr": "Le portefeuille des investisseurs est passé de 75 M à 0,4 M KNTQ entre fin novembre et fin décembre 2026. Nous ne savons pas quelle part de ces tokens reste bloquée",
+     "en": "The investor wallet went from 75M to 0.4M KNTQ between late November and late December 2026. We do not know how much of it is still locked"
     },
     {
      "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",

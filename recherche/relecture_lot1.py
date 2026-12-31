@@ -45,6 +45,7 @@ KNTQ = "0x000000000000780555bd0bca3791f89f9542c2d6"
 KINETIQ = {"croissance_du_protocole": "0x5bd9e766c0151dcfbc4246e5f8b3193c4beeaae4", "equipe": "0x373e0b6b57818ac2bb3a3e55e31128d5f880d90e",
            "fondation": "0xf50ad63714f10f4e96eeabd43d549c8232992b36", "investisseurs": "0x9ef3b3a49ee9a2fd28a10f6e9407219e7ceca1a2",
            "liquidite": "0x4664b0453c7c483e2e262ca54351ade71b6be734"}  # mêmes portefeuilles que circulation_kinetiq.py
+BLOC_KNTQ = 52126463  # HyperEVM, fin novembre 2026, avant les sorties du portefeuille des investisseurs
 SORTIES_KNTQ = ("0xcdccf801f95358bf669b1ee7aa0acb8a29a778edafcaaf2c078cfd70f7b2eee7",
                 "0x641909c1bb7bdcb084b429aa9524bfb08f874f45a7f72ad13b5d952fe15ff5b6")
 XTEN = "0x10dedcbc9601aec2a941edbb4d13fca7fc820f38"
@@ -152,7 +153,9 @@ def kinetiq():
             if a == KINETIQ["croissance_du_protocole"]:
                 sorties.append({"date": date, "tx": tx, "vers": b, "kntq": m, "solde_du_destinataire": solde(HYPEREVM, KNTQ, b)})
     fonds = poster(HYPERLIQUID, {"type": "spotClearinghouseState", "user": FONDS})["balances"]
-    return {"portefeuilles_du_projet": portefeuilles, "total_portefeuilles": sum(portefeuilles.values()), "sorties": sorties,
+    return {"portefeuilles_du_projet": portefeuilles, "total_portefeuilles": sum(portefeuilles.values()),
+            "investisseurs_avant": {"date": heure(HYPEREVM, hex(BLOC_KNTQ)), "kntq": solde(HYPEREVM, KNTQ, KINETIQ["investisseurs"], bloc=hex(BLOC_KNTQ))},
+            "sorties": sorties,
             "assistance_fund": next(float(b["total"]) for b in fonds if b["coin"] == "KNTQ")}
 
 

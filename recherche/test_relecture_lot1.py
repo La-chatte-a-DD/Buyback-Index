@@ -30,7 +30,7 @@ class Relecture(unittest.TestCase):
         self.assertEqual(f"{p['creation']['pendle'] / avant:.1%}", "3.9%")
         self.assertEqual((round(p["creation"]["pendle"] / 1e6, 2), round(p["solde_multisig_de_gouvernance"] / 1e6, 1)), (11.06, 30.8))
         self.assertEqual(p["signatures_requises"], 3)
-        self.cite("pendle", "11,06 M PENDLE", "11.06M PENDLE", "30,8 M PENDLE", "30.8M PENDLE", "3 signatures", p["creation"]["tx"])
+        self.cite("pendle", "11,06 M PENDLE", "11.06M PENDLE", "30,8 M PENDLE", "30.8M PENDLE", "3 signatures sur 5", p["creation"]["tx"])
 
     def test_usual(self):
         """Pénalités : tout est brûlé. Frais de sortie : un tiers brûlé, un tiers aux USUALx, un tiers aux USUAL Star."""
@@ -52,7 +52,9 @@ class Relecture(unittest.TestCase):
         self.assertEqual([s["kntq"] for s in p["sorties"]], [40e6, 31.5e6])
         self.assertEqual(p["portefeuilles_du_projet"]["equipe"], 235e6)
         self.assertEqual((round(p["total_portefeuilles"] / 1e6), round(p["assistance_fund"] / 1e6, 2)), (528, 7.73))
-        self.cite("kinetiq", "528 M KNTQ", "528M KNTQ", "71,5 M", "71.5M", "7,73 M", "7.73M")
+        self.assertEqual((p["investisseurs_avant"]["kntq"], round(p["portefeuilles_du_projet"]["investisseurs"] / 1e6, 1)), (75e6, 0.4))
+        self.assertEqual(round((40e6 - p["sorties"][0]["solde_du_destinataire"]) / 1e6, 1), 3.3)
+        self.cite("kinetiq", "75 M à 0,4 M KNTQ", "75M to 0.4M KNTQ", "528 M KNTQ", "528M KNTQ", "71,5 M", "71.5M", "7,73 M", "7.73M")
 
     def test_extended(self):
         p = self.p["extended"]
