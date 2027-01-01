@@ -39,6 +39,8 @@ et `garde` vaut `"non"` (brûlés ou versés aux détenteurs), `"attente"` (gard
 `"en_partie"` ou `"oui"` (gardés par le projet). Même règle pour tous les projets ; contrôle : `recherche/test_devenir.py`.
 Clé `frais` de `data.json`, à côté de `items` : `{geckoId: [frais, revenus, montant reversé d'après DefiLlama]}` en dollars sur 30 jours, pour le bloc « Où vont 100 $ de frais ? ».
 Champ `frais` de chaque fiche : `service` (qui fournit le service), ou `sans` (pourquoi le partage n'est pas affiché) ; en option `autre_token`, `reste`, `ecart`, `note`. Contrôle : `recherche/test_frais.py`.
+Champ facultatif `frais.detail` des fiches : `sources` (noms des produits chez DefiLlama) et `parts` (`libelles` de DefiLlama, `nom` FR/EN du groupe qui touche l'argent) ; même règle pour tous : au moins deux groupes de 0,50 $ ou plus sur 100 $.
+Clé `detail` de `data.json` : `{geckoId: {libellé DefiLlama: dollars sur 30 jours}}`, écrite par le robot (`detail_du_service` dans `build.py`) ; la page ne montre le détail que s'il colle à 10 % près avec frais − revenus.
 
 ## Règles critiques (toujours)
 
