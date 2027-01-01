@@ -26,8 +26,8 @@
    },
    "frais": {
     "service": {
-     "fr": "Interfaces partenaires, teneurs de marché et créateurs de marchés",
-     "en": "Partner interfaces, market makers and market creators"
+     "fr": "Interfaces partenaires, teneurs de marché, créateurs de marchés et prêteurs",
+     "en": "Partner interfaces, market makers, market creators and lenders"
     }
    },
    "score": 95,
@@ -591,8 +591,8 @@
    },
    "frais": {
     "service": {
-     "fr": "Fournisseurs de liquidité du JLP et prêteurs",
-     "en": "JLP liquidity providers and lenders"
+     "fr": "Fournisseurs de liquidité du JLP, prêteurs et détenteurs de jupSOL",
+     "en": "JLP liquidity providers, lenders and jupSOL holders"
     }
    },
    "score": 68,
@@ -999,6 +999,10 @@
     "service": {
      "fr": "Fournisseurs de liquidité et parrains",
      "en": "Liquidity providers and referrers"
+    },
+    "autre_token": {
+     "fr": "Rachats de GT, le token de GMTrade (version Solana)",
+     "en": "Buybacks of GT, the token of GMTrade (Solana version)"
     }
    },
    "score": 64,
@@ -4348,10 +4352,9 @@
     }
    },
    "frais": {
-    "service": null,
-    "note": {
-     "fr": "Les propriétaires de stations sont payés en GEOD, pas avec ces frais",
-     "en": "Station owners are paid in GEOD, not with these fees"
+    "sans": {
+     "fr": "D'après le projet, la moitié des abonnements va aux revendeurs. DefiLlama ne montre pas cette part : nous ne savons pas combien les clients paient au total.",
+     "en": "According to the project, half of the subscriptions goes to resellers. DefiLlama does not show that share: we do not know how much customers pay in total."
     }
    },
    "score": 57,
@@ -6083,9 +6086,9 @@
     }
    },
    "frais": {
-    "service": {
-     "fr": "Vérificateurs et exécuteurs des messages",
-     "en": "Message verifiers and executors"
+    "sans": {
+     "fr": "Les frais des messages vont aux vérificateurs et aux exécuteurs, et les rachats de ZRO sont payés par Stargate. DefiLlama mélange les deux dans les revenus : le partage calculé serait faux.",
+     "en": "Message fees go to verifiers and executors, and ZRO buybacks are paid for by Stargate. DefiLlama mixes the two in revenue: the calculated split would be wrong."
     }
    },
    "score": 51,
@@ -6935,8 +6938,8 @@
    },
    "frais": {
     "service": {
-     "fr": "Opérateurs de nœuds, fournisseurs de liquidité et applications partenaires",
-     "en": "Node operators, liquidity providers and partner apps"
+     "fr": "Opérateurs de nœuds, fournisseurs de liquidité, applications partenaires et stakers de TCY, un autre token",
+     "en": "Node operators, liquidity providers, partner apps and stakers of TCY, another token"
     }
    },
    "score": 59,
@@ -7760,8 +7763,8 @@
    },
    "frais": {
     "service": {
-     "fr": "Fournisseurs du service",
-     "en": "Service providers"
+     "fr": "Parrains",
+     "en": "Referrers"
     }
    },
    "score": 53,
@@ -9132,8 +9135,8 @@
    },
    "frais": {
     "service": {
-     "fr": "Créateurs de tokens",
-     "en": "Token creators"
+     "fr": "Créateurs de tokens et Uniswap",
+     "en": "Token creators and Uniswap"
     }
    },
    "detention": {
@@ -12081,6 +12084,10 @@
     "service": {
      "fr": "Fournisseurs de liquidité",
      "en": "Liquidity providers"
+    },
+    "autre_token": {
+     "fr": "Votants de STONX, un autre token",
+     "en": "STONX voters, another token"
     }
    },
    "detention": {
@@ -13078,17 +13085,15 @@
     }
    },
    "frais": {
-    "service": {
-     "fr": "Détenteurs qui stakent, payés en NXM nouvellement créés",
-     "en": "Holders who stake, paid in newly created NXM"
-    },
+    "service": null,
+    "ecart": "reste",
     "reste": {
      "fr": "Fonds commun, qui paie les sinistres",
      "en": "Capital pool, which pays claims"
     },
     "note": {
-     "fr": "« Frais » veut dire ici les primes d'assurance, sinistres déduits",
-     "en": "“Fees” here means insurance premiums, net of claims"
+     "fr": "« Frais » veut dire ici les primes d'assurance, sinistres déduits. Les détenteurs qui stakent sont payés en NXM nouvellement créés, pas avec ces primes",
+     "en": "“Fees” here means insurance premiums, net of claims. Holders who stake are paid in newly created NXM, not with these premiums"
     }
    },
    "detention": {
@@ -14583,6 +14588,10 @@
     "service": {
      "fr": "Ceux qui déclenchent les récoltes et gèrent les stratégies",
      "en": "Those who trigger harvests and manage strategies"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici la seule commission de Beefy, pas le rendement des dépôts",
+     "en": "“Fees” here means only Beefy's commission, not the yield of the deposits"
     }
    },
    "detention": {

@@ -12,8 +12,8 @@ sys.path.insert(0, str(RACINE))
 import build  # noqa: E402
 
 # Projets sans partage, décidés d'après leur fiche : DefiLlama ne connaît qu'une partie de ce que paient les clients, ou sa répartition est fausse.
-SANS_PARTAGE = {"venice", "chainlink", "tree-news", "thena", "aster"}
-AUTRE_TOKEN = {"curve", "convex", "ramses"}  # part que build.py retire parce qu'elle va aux détenteurs d'un autre token
+SANS_PARTAGE = {"venice", "chainlink", "tree-news", "thena", "aster", "layerzero", "geodnet"}
+AUTRE_TOKEN = {"curve", "convex", "ramses", "gmx", "ekubo"}  # part que build.py retire parce qu'elle va aux détenteurs d'un autre token
 
 
 class Frais(unittest.TestCase):
@@ -27,7 +27,7 @@ class Frais(unittest.TestCase):
                 self.assertLessEqual(set(frais), {"sans", "service", "autre_token", "ecart", "reste", "note"})
                 self.assertEqual("sans" in frais, ident in SANS_PARTAGE)
                 self.assertEqual("autre_token" in frais, ident in AUTRE_TOKEN)
-                self.assertEqual(frais.get("ecart"), "service" if ident in ("livepeer", "thorwallet") else None)
+                self.assertEqual(frais.get("ecart"), {"livepeer": "service", "thorwallet": "service", "nexus-mutual": "reste"}.get(ident))
                 for cle, texte in frais.items():
                     if cle != "ecart" and texte is not None:
                         self.assertEqual(set(texte), {"fr", "en"})
@@ -40,7 +40,7 @@ class Frais(unittest.TestCase):
         publies = json.loads((RACINE / "data.json").read_text(encoding="utf-8")).get("frais") or {}
         for ident, fiche in self.fiches.items():
             frais, revenus, _ = publies.get(fiche["gecko_id"], (0, 0, 0))
-            if frais - revenus > 0.005 * frais and "sans" not in fiche["frais"]:
+            if frais - revenus > 0.005 * frais and "sans" not in fiche["frais"] and fiche["frais"].get("ecart") != "reste":
                 self.assertIsNotNone(fiche["frais"]["service"], ident)
 
     def test_sommes_par_projet(self):
@@ -52,6 +52,11 @@ class Frais(unittest.TestCase):
             self.assertEqual(build.frais_sur_30_jours({"x": (["parent#x"], 20), "y": (["p#3"], 0), "z": (["p#4"], 5)}),
                              {"x": [100, 30, 20], "y": [7, 0, 0]})
         self.assertIn("dailyFees", build.FRAIS.format("dailyFees"))
+
+    def test_produit_compte_deux_fois(self):
+        produits = {"protocols": [{"defillamaId": i, "parentProtocol": "parent#lighter", "name": n, "total30d": v} for i, n, v in ((1, "Lighter Perps", 50), (2, "Lighter LLP", 9))]}
+        with patch("build.get", return_value=produits):
+            self.assertEqual(build.frais_sur_30_jours({"lighter": (["parent#lighter"], 5)}), {"lighter": [50, 50, 5]})
 
     def test_panne(self):
         for publie, attendu in (({"frais": {"x": [3, 2, 1], "sorti": [1, 1, 1]}}, {"x": [3, 2, 1]}), ({}, {})):
