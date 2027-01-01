@@ -1707,8 +1707,8 @@
     "en": "Trading fees"
    },
    "resume": {
-    "fr": "Extended rachète du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration, et brûle ces tokens : 9,8 M XTEN en décembre 2026. Une première série de 10 M XTEN est gardée. Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
-    "en": "Extended buys back XTEN within a $7.5M budget set by its board, and burns these tokens: 9.8M XTEN in December 2026. A first batch of 10M XTEN is kept. Circle also buys $7.5M of XTEN, locked for two years."
+    "fr": "Extended rachète du XTEN dans la limite d'un budget de 7,5 M USD fixé par son conseil d'administration. Une première série de 10 M XTEN est gardée pour ses validateurs ; tous les achats faits depuis le 9 décembre sont brûlés, 9,8 M XTEN au 31/12/2026. Circle achète en plus 7,5 M USD de XTEN, bloqués deux ans.",
+    "en": "Extended buys back XTEN within a $7.5M budget set by its board. A first batch of 10M XTEN is kept for its validators; all purchases made since December 9 are burned, 9.8M XTEN as of Dec 31, 2026. Circle also buys $7.5M of XTEN, locked for two years."
    },
    "devenir": {
     "garde": "en_partie",
@@ -1820,22 +1820,26 @@
      "en": "Multichain token (CCTP)"
     },
     {
-     "fr": "Les 10 M XTEN de la première série sont stakés par Extended : l'adresse n'est pas publiée, et aucune durée de blocage n'a été trouvée",
-     "en": "The 10M XTEN of the first batch is staked by Extended: the address is not published, and no lock-up period was found"
+     "fr": "L'étiquette « Tokens réutilisables » ne vise que les 10 M XTEN de la première série, gardés pour la mise de ses validateurs : un XTEN staké se retire en 7 jours, et l'adresse n'est pas publiée. Les achats suivants sont brûlés",
+     "en": "The “Reusable tokens” label only concerns the 10M XTEN of the first batch, kept as self-stake for its validators: staked XTEN can be withdrawn in 7 days, and the address is not published. Later purchases are burned"
     }
    ],
    "programme": [
     {
-     "fr": "Premier rachat : 10 M XTEN gardés et stakés par Extended",
-     "en": "First buyback: 10M XTEN held and staked by Extended"
+     "fr": "Première série, du 30/11 au 09/12/2026 : 10 M XTEN achetés pour 1,25 M$, gardés pour les validateurs",
+     "en": "First batch, from Nov 30 to Dec 9, 2026: 10M XTEN bought for $1.25M, kept for validators"
     },
     {
-     "fr": "Depuis le 10 déc. 2026 : rachat et burn, budget de 7,5 M USD",
-     "en": "Since Dec. 10, 2026: buyback and burn, $7.5M budget"
+     "fr": "Depuis le 09/12/2026 : rachat et burn, avec le reste du budget de 7,5 M USD, jusqu'au 30/04/2027 au plus tard ; Extended peut l'arrêter à tout moment",
+     "en": "Since Dec 9, 2026: buyback and burn, with the rest of the $7.5M budget, until April 30, 2027 at the latest; Extended can stop it at any time"
     },
     {
      "fr": "Trois burns vérifiés on-chain : 4,2 M XTEN le 18/12, 3,4 M le 24/12 et 2,2 M le 31/12/2026",
      "en": "Three burns verified on-chain: 4.2M XTEN on Dec 18, 3.4M on Dec 24 and 2.2M on Dec 31, 2026"
+    },
+    {
+     "fr": "Rapports publiés par Extended : 8,48 M XTEN achetés pour 1,32 M$ du 09/12 au 27/12/2026. Les burns lus on-chain (9,8 M) couvrent tous ces achats",
+     "en": "Reports published by Extended: 8.48M XTEN bought for $1.32M from Dec 9 to Dec 27, 2026. The burns read on-chain (9.8M) cover all of these purchases"
     },
     {
      "fr": "Achat stratégique de Circle : 7,5 M USD sur 2 ans, tokens bloqués 2 ans",
@@ -1875,10 +1879,26 @@
    "sources": [
     {
      "label": {
-      "fr": "Annonces Discord d'Extended du 10 déc. 2026",
-      "en": "Extended Discord announcements of Dec. 10, 2026"
+      "fr": "Extended : rapports d'achat et de burn de l'émetteur",
+      "en": "Extended: issuer's purchase and burn reports"
      },
-     "url": "",
+     "url": "https://docs.extended.exchange/xten/issuer-and-white-paper",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Extended : règles du staking, retrait en 7 jours",
+      "en": "Extended: staking rules, 7-day withdrawal"
+     },
+     "url": "https://docs.extended.exchange/xten/staking",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Extended sur X : burn du 31/12/2026",
+      "en": "Extended on X: burn of Dec 31, 2026"
+     },
+     "url": "https://x.com/extendedapp/status/2138596391320715640",
      "type": "officiel"
     },
     {
@@ -1891,14 +1911,6 @@
     },
     {
      "label": {
-      "fr": "Crypto Briefing : budget de rachat et de burn",
-      "en": "Crypto Briefing: buyback and burn budget"
-     },
-     "url": "https://cryptobriefing.com/extended-xten-buyback-burn-budget/",
-     "type": "tiers"
-    },
-    {
-     "label": {
       "fr": "Cryptonews : rapport de l'émetteur, 10 M XTEN gardés et stakés au lieu d'être brûlés (09/12/2026)",
       "en": "Cryptonews: issuer's report, 10M XTEN kept and staked rather than burned (9 Dec 2026)"
      },
@@ -1906,7 +1918,7 @@
      "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-31",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {

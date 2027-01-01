@@ -65,6 +65,20 @@ class Lot5(lot2.Relecture):
         self.cite("vvs-finance", "aucune sortie", "no outflow", "80 % versés à ceux qui stakent, 20 % gardés", "80% paid to stakers, 20% held")
         self.cite("vvs-finance", "595 Md VVS", "595B VVS", "12,3 Md", "12.3B", "26/11/2026", "26 Nov 2026", r.TRESORERIE_VVS)
 
+    def test_extended(self):
+        """Achats publiés par l'émetteur contre burns lus on-chain : tout ce qui est acheté depuis le 09/12/2026 est brûlé."""
+        dossier = r.FICHIER.parent
+        rapports = json.loads((dossier / "rapports_extended.json").read_text(encoding="utf-8"))
+        burns = json.loads((dossier / "relecture_lot1.json").read_text(encoding="utf-8"))["projets"]["extended"]["burns"]
+        achetes, dollars = (sum(p[cle] for p in rapports["programme_de_burn"]) for cle in ("xten", "usd"))
+        self.assertEqual((achetes, round(dollars, 2)), (rapports["cumul_publie"]["xten"], 1323248.58))  # 1 centime d'arrondi avec le cumul publié
+        brules = [round(b["xten"]) for b in burns]
+        self.assertEqual(brules, [4200000, 3400000, 2200000])
+        self.assertAlmostEqual(sum(brules[:2]), rapports["cumul_publie"]["brules_avant_le_31_12"], delta=1)
+        self.assertEqual(brules[2], rapports["burn_annonce_du_31_12"]["xten"])
+        self.assertGreater(sum(brules), achetes)
+        self.cite("extended", "8,48 M XTEN", "8.48M XTEN", "1,32 M$", "$1.32M", "9,8 M XTEN", "9.8M XTEN", "1,25 M$", "$1.25M", "en 7 jours", "in 7 days")
+
     def test_qui_peut_retirer(self):
         """Les adresses qui gardent des rachats sont affichées avec les mêmes chiffres."""
         notes = json.loads((lot2.RACINE / "notes_e21.json").read_text(encoding="utf-8"))["notes"]
