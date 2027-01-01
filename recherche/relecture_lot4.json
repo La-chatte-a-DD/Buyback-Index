@@ -1,0 +1,316 @@
+{
+ "a_propos": "Preuves on-chain de la relecture des fiches, lot 4 (01/01/2027) : 10 projets.",
+ "lu_le": "2027-01-01T12:46:32+00:00",
+ "projets": {
+  "spark": {
+   "rachats_deposes_en_tresorerie": [
+    {
+     "date": "2026-04-06 18:08",
+     "tx": "0x896fae84536b62a4da3782220b9bb37953c81f6876a35d5e459aa98b6222a48e",
+     "spk": 26663692.77717504
+    },
+    {
+     "date": "2026-05-12 18:53",
+     "tx": "0xee911d0502d86d90ef57290a358381e75f5d22c09721a6d9489636acbb244d52",
+     "spk": 14708562.678390712
+    },
+    {
+     "date": "2026-07-23 13:52",
+     "tx": "0xd44ed834371edfd85a00d0984ac16569973fb820a29fee9aee61776f2d3079e4",
+     "spk": 49311780.94199345
+    },
+    {
+     "date": "2026-08-17 14:51",
+     "tx": "0xd81b34ed55643d71b5599af65783415c31ba96e776776eeca0fee9cc1b33459b",
+     "spk": 3573822.385560572
+    },
+    {
+     "date": "2026-10-08 13:43",
+     "tx": "0x2daf9ba87fb90b32c4cd1a985d0cb14e1a4b1dc6c457f61b99c21c39d001baab",
+     "spk": 93532648.81208888
+    },
+    {
+     "date": "2026-12-01 13:29",
+     "tx": "0x576420ad73e6f8a9e84ce702c763ca220797d36e53e9ce74ad8592533a071d98",
+     "spk": 16023956.832218193
+    }
+   ],
+   "allocation_recue_par_la_tresorerie": [
+    {
+     "date": "2025-06-04 13:05",
+     "tx": "0x88a06d14503443756f5d1e6cd6ff08002c7a8e9780eeb759d3b8b859b14cb4ed",
+     "spk": 918760451.0
+    },
+    {
+     "date": "2026-01-21 19:49",
+     "tx": "0x11d82272ffc43c0cf2e5668fd805b50649bac7e9a87fc52bfaffe386f2cb84b6",
+     "spk": 281239549.0
+    }
+   ],
+   "burn_du_stock": {
+    "date": "2026-12-25 17:16",
+    "tx": "0xe174e68143958af858c587ab69a22132a7066def95ccbec0685e95d41e7d745b",
+    "spk": 203814464.42742684
+   },
+   "partages_du_mois": [
+    {
+     "date": "2026-12-10 17:04",
+     "tx": "0xe37c795724337fbce24bf69de7fd5846835cfa32048bcebe09fd94f3f593504f",
+     "brules": 8386092.185512227,
+     "vers_merkl": 18980521.979876008,
+     "frais_de_3_pour_cent": 587026.4529858559
+    },
+    {
+     "date": "2026-12-31 18:11",
+     "tx": "0xc7be58b29acff26f0914478cb545b5d0a10653877f4fc011599bb6086ccd2c6b",
+     "brules": 21911538.817260183,
+     "vers_merkl": 49593116.18973222,
+     "frais_de_3_pour_cent": 1533807.717208213
+    }
+   ],
+   "offre_totale": 9765887903.569801,
+   "tresorerie": 760082429.6042618,
+   "multisig_des_rachats": [
+    {
+     "date": "2026-12-02 04:20",
+     "bloc": 26540000,
+     "solde": 0.0
+    },
+    {
+     "date": "2026-12-04 23:11",
+     "bloc": 26560000,
+     "solde": 31180367.54282763
+    },
+    {
+     "date": "2026-12-10 22:09",
+     "bloc": 26602700,
+     "solde": 10566649.13759477
+    },
+    {
+     "date": "2026-12-15 22:49",
+     "bloc": 26638800,
+     "solde": 25712045.776268445
+    },
+    {
+     "date": "2026-12-31 17:58",
+     "bloc": 26751900,
+     "solde": 73174000.79070048
+    },
+    {
+     "date": "2027-01-01 12:46",
+     "bloc": "dernier",
+     "solde": 2395254.9693809804
+    }
+   ],
+   "signatures_du_multisig": [
+    3,
+    5
+   ],
+   "pas_encore_reclames": 62274048.98023565,
+   "adresse_suivie_par_defillama": 0.0
+  },
+  "usual": {
+   "offre_totale": 2024139413.2809978,
+   "collectes": [
+    {
+     "date": "2026-12-31 08:00",
+     "tx": "0x2b5be922812d4e2fbe2b877fd12b1dfbb2f89671fc08d7ef96714d86147d918a",
+     "penalites_de_deblocage": 4657452.138651241,
+     "frais_de_sortie_usualx": 0,
+     "brules": 4657452.138651241
+    },
+    {
+     "date": "2027-01-01 08:01",
+     "tx": "0x8fe5207871bb358d22d20212f54f7b1ea988ca5b5b6a9d69852fdec8cd3e9d6a",
+     "penalites_de_deblocage": 4306887.466710774,
+     "frais_de_sortie_usualx": 0,
+     "brules": 4306887.466710774
+    }
+   ]
+  },
+  "hydrex": {
+   "achats_puis_burns": [
+    {
+     "date": "2026-12-15 15:06",
+     "tx": "0x6b04939dc424af3553533c6f568b1d055f01ccaa7288ca64aed03f88899d012a",
+     "achetes": 665863.372595055,
+     "brules": 665863.372595055,
+     "usdc": 5508.20599
+    },
+    {
+     "date": "2026-12-22 15:05",
+     "tx": "0x6a409e3d9d50382c127039ac05180d68057187c8de4cfe7ac3f154e4d36078e9",
+     "achetes": 497206.19446817733,
+     "brules": 497206.19446817733,
+     "usdc": 4029.544533
+    }
+   ],
+   "etats": [
+    {
+     "date": "2026-12-15 00:00",
+     "offre_totale": 103434345.90217462,
+     "bloques": 18676937.605201237,
+     "usdc_de_la_reserve": 104.161978
+    },
+    {
+     "date": "2026-12-27 00:00",
+     "offre_totale": 101732775.78236268,
+     "bloques": 17623178.095700476,
+     "usdc_de_la_reserve": 1871.905812
+    },
+    {
+     "date": "2027-01-01 12:49",
+     "offre_totale": 101372167.15958364,
+     "bloques": 16410671.691222288,
+     "usdc_de_la_reserve": 28.219567
+    }
+   ],
+   "sortie_anticipee": {
+    "date": "2026-12-31 23:57",
+    "tx": "0xf571eb0d014be54f30a96204af433e3cc73a5dd97ade225c13c10f4b964c05a5",
+    "brules": 156877.1766955866,
+    "rendus": 158171.23183977156
+   }
+  },
+  "maple": {
+   "sorties": [
+    {
+     "date": "2026-12-17 18:53",
+     "tx": "0x187decd63cdcc53e98df0849d3f6e8dba6e014145d955b7e3f0d7972b2cd619c",
+     "de": "0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca",
+     "vers": "0x8ed78f0769dc180a3f09c324ae2613d8dc78be83",
+     "syrup": 4399996.0,
+     "solde_du_destinataire": 5000000.0
+    },
+    {
+     "date": "2026-12-21 15:53",
+     "tx": "0x2aea91ff554a2d8685b223834e871a700ffe87a64217c6a1eec5a1d4b70b015d",
+     "de": "0x99f03ca02b232dc124b62b8cf40b2bfd21eae9ca",
+     "vers": "0x8ed78f0769dc180a3f09c324ae2613d8dc78be83",
+     "syrup": 599994.0,
+     "solde_du_destinataire": 5000000.0
+    },
+    {
+     "date": "2026-12-21 20:50",
+     "tx": "0xbe3b148d6005125450886f8561caca9f53daeca8fb2c86bff7a10a876827965b",
+     "de": "0xd6d4bcde6c816f17889f1dd3000af0261b03a196",
+     "vers": "0x9e786e5e2ffe875cdeb3bdd34f932b9baed69423",
+     "syrup": 5000000.0,
+     "solde_du_destinataire": 2483833.3822933836
+    }
+   ],
+   "entree": {
+    "date": "2026-12-19 23:33",
+    "tx": "0xdcc5cccc6d9a786d1da1c0641f892e111de237b37aef0be058d8e89db2d25ddd",
+    "syrup": 5999990.0
+   },
+   "compte_des_rachats": 5471794.63102,
+   "fonds": [
+    {
+     "date": "2026-12-14 17:25",
+     "bloc": 26630000,
+     "solde": 48624987.58573937
+    },
+    {
+     "date": "2027-01-01 12:49",
+     "bloc": "dernier",
+     "solde": 42624987.58573937
+    }
+   ],
+   "dao": 37290111.32572862,
+   "offre_totale": 1267875000.0
+  },
+  "nexus-mutual": {
+   "retours": [
+    {
+     "date": "2026-12-30 18:36",
+     "tx": "0x0949d4f7c21dbb73335501e80f1f8764321d073e99cedd51ddc292a4fd28a02e",
+     "nxm_brules": 1990.0,
+     "eth_recus": 58.942884107612855
+    },
+    {
+     "date": "2026-12-31 10:53",
+     "tx": "0x8a84d57bea2579a605f79c86d35b003ed9f4a935b5d1e3096ae7430876dcf18e",
+     "nxm_brules": 1900.0,
+     "eth_recus": 55.40450098671713
+    }
+   ],
+   "offre_totale": 1488902.0269882798,
+   "nxm_du_fonds": 0.0,
+   "deposes_contre_wnxm": 336056.14822798735
+  },
+  "blackhole": {
+   "du": "2026-12-28 16:35",
+   "au": "2027-01-01 10:25",
+   "crees": {
+    "black": 8045410.584699177,
+    "nombre": 1
+   },
+   "detruits": {
+    "black": 1891403.1009446275,
+    "nombre": 370
+   },
+   "offre_totale": 361535981.57826173,
+   "bloques": 4659743.2201052075,
+   "votes_du_projet": {
+    "22": {
+     "part_publiee": "fonds d'accélération",
+     "proprietaire": "0x80d2bdafa99cf1e43786499e35fa2446e1b500ce",
+     "black_detruits_au_depart": 50000000.0,
+     "votes": 57020402.163595386
+    },
+    "23": {
+     "part_publiee": "fondation",
+     "proprietaire": "0xbfa3e95521970f1922857d1e184f9b93b50d4513",
+     "black_detruits_au_depart": 65000000.0,
+     "votes": 73693345.63639085
+    },
+    "7227": {
+     "part_publiee": "écosystème",
+     "proprietaire": "0x0359014a67bac793e51d9b2560d4e7ef3a699cd6",
+     "black_detruits_au_depart": 50033841.88676254,
+     "votes": 57039579.689637356
+    },
+    "7228": {
+     "part_publiee": "écosystème",
+     "proprietaire": "0xc6e7332c3b6a7382e89e21c276298574849e65d0",
+     "black_detruits_au_depart": 50000000.0,
+     "votes": 57001224.63755341
+    }
+   },
+   "votes_total": 1119753790.0474756
+  },
+  "vvs-finance": {
+   "passage": {
+    "date": "2026-12-31 02:05",
+    "tx": "0x4c15197e8403feeee65f2accae6e02624c472e635004e4e00016a8cb564d8f76",
+    "vers_xvvs": 2655967922.6913652,
+    "vers_tresorerie": 663991980.6728413
+   },
+   "offre_hors_adresse_de_burn": 95109368254448.2,
+   "equipe": 20397544490075.29,
+   "recompenses": 15261191797094.127,
+   "xvvs": 4223404878677.9355,
+   "vvs_par_xvvs": 1.5312324056838431
+  },
+  "apex": {
+   "adresse_des_rachats": 17469697.53656,
+   "signatures": [
+    1,
+    1
+   ],
+   "signatures_du_signataire": [
+    2,
+    6
+   ]
+  },
+  "ekubo": {
+   "dao_starknet": 844732.8531120447,
+   "proxy_ethereum": 29741.640595969937
+  },
+  "metaplex": {
+   "adresse_des_rachats": 146790702.024681,
+   "allocation_de_depart": 160000023.102579
+  }
+ }
+}

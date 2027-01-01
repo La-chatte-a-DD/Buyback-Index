@@ -5189,14 +5189,14 @@
     "en": "SparkLend lending margin, Savings rate spread, Liquidity Layer capital allocation (Sky ecosystem)"
    },
    "resume": {
-    "fr": "Depuis mars 2026, une part du surplus du protocole (25 % du revenu net) rachète du SPK chaque mois. Les SPK rachetés étaient gardés dans la trésorerie : 203,8 M ont été brûlés le 25/12/2026 (lu on-chain).",
-    "en": "Since March 2026, a share of protocol surplus (25% of net revenue) buys back SPK each month. The SPK bought back was held in the treasury: 203.8M was burned on 25 Dec 2026 (read on-chain)."
+    "fr": "Chaque mois, une part du surplus du protocole rachète des SPK. Depuis décembre 2026, 70 % des SPK rachetés sont versés à ceux qui stakent et 30 % sont brûlés ; le stock gardé auparavant, 203,8 M SPK, a été brûlé le 25/12/2026 (lu on-chain).",
+    "en": "Each month, a share of protocol surplus buys back SPK. Since December 2026, 70% of the SPK bought back is paid to stakers and 30% is burned; the stock held before that, 203.8M SPK, was burned on 25 Dec 2026 (read on-chain)."
    },
    "devenir": {
-    "garde": "en_partie",
+    "garde": "non",
     "texte": {
-     "fr": "Rachetés, gardés en trésorerie, puis brûlés en partie",
-     "en": "Bought back, held in the treasury, then partly burned"
+     "fr": "Rachetés : 70 % versés à ceux qui stakent, 30 % brûlés, chaque mois",
+     "en": "Bought back: 70% paid to stakers, 30% burned, every month"
     }
    },
    "score": 49,
@@ -5242,8 +5242,8 @@
      "points": 3,
      "max": 10,
      "raison": {
-      "fr": "203,8 M SPK gardés dans la trésorerie, revente possible",
-      "en": "203.8M SPK kept in the treasury, can be resold"
+      "fr": "Au 11/12/2026 : 203,8 M SPK gardés dans la trésorerie ; brûlés depuis, le 25/12/2026",
+      "en": "As of 11 Dec 2026: 203.8M SPK held in the treasury; burned since, on 25 Dec 2026"
      }
     },
     {
@@ -5270,8 +5270,8 @@
     "en": "not quantified"
    },
    "stock_bloque": {
-    "fr": "Offre 9,79 Md SPK (lu on-chain le 31/12/2026), ~3,5 Md en circulation ; déblocage de l'équipe ~5,75 M SPK par semaine ; récompenses de farming versées aux stakers de SKY et aux déposants USDS",
-    "en": "Supply 9.79B SPK (read on-chain on 31 Dec 2026), ~3.5B circulating; team unlock ~5.75M SPK per week; farming rewards paid to SKY stakers and USDS depositors"
+    "fr": "Offre 9,77 Md SPK (lu on-chain le 01/01/2027), ~3,6 Md en circulation (CoinGecko) ; la trésorerie en détient 760,1 M, reste des 1 200 M reçus en juin 2025 et janvier 2026 ; déblocage de l'équipe ~5,75 M SPK par semaine ; récompenses de farming versées aux stakers de SKY et aux déposants USDS",
+    "en": "Supply 9.77B SPK (read on-chain on 1 Jan 2027), ~3.6B circulating (CoinGecko); the treasury holds 760.1M of it, what remains of the 1,200M received in June 2025 and January 2026; team unlock ~5.75M SPK per week; farming rewards paid to SKY stakers and USDS depositors"
    },
    "equity": {
     "niveau": 2,
@@ -5290,12 +5290,12 @@
    },
    "alertes": [
     {
-     "fr": "Tokens réutilisables",
-     "en": "Reusable tokens"
+     "fr": "DefiLlama ne compte plus aucun rachat depuis le 04/12/2026 : il suit l'ancienne adresse, alors que les SPK rachetés arrivent maintenant sur un autre multisig, environ 72 M SPK du 05/12/2026 au 01/01/2027 (lu on-chain). Le montant sur 30 jours affiché est donc trop bas et le P/E trop haut",
+     "en": "DefiLlama has counted no buyback since 4 Dec 2026: it tracks the old address, while the SPK bought back now arrives at another multisig, about 72M SPK from 5 Dec 2026 to 1 Jan 2027 (read on-chain). The 30-day amount shown is therefore too low and the P/E too high"
     },
     {
-     "fr": "Le vote SAEP-27, à l'origine de ce burn, prévoit de verser ensuite 70 % des rachats à ceux qui stakent et de brûler 30 % ; nous n'avons pas encore vérifié que cette règle est appliquée",
-     "en": "The SAEP-27 vote behind this burn plans to pay 70% of later buybacks to stakers and to burn 30%; we have not yet checked that this rule is applied"
+     "fr": "Entre l'achat et le partage du mois, les SPK restent sur un multisig (3 signatures sur 5). La part de ceux qui stakent va à un distributeur, Merkl, où chacun doit la réclamer ; ce qui n'est pas réclamé 300 jours après la fin du mois est repris pour les versements suivants",
+     "en": "Between purchase and the monthly split, the SPK stays in a multisig (3 of 5 signatures). The stakers' share goes to a distributor, Merkl, where each staker must claim it; what is not claimed 300 days after the end of the month is taken back for later payments"
     }
    ],
    "programme": [
@@ -5308,8 +5308,12 @@
      "en": "Rate later raised to 25% of net revenue; first purchases visible on-chain in March 2026"
     },
     {
-     "fr": "203,8 M SPK rachetés pour plus de 4 M USDS au total, brûlés en une fois le 25/12/2026",
-     "en": "203.8M SPK bought back for over 4M USDS in total, burned at once on 25 Dec 2026"
+     "fr": "203,8 M SPK rachetés pour plus de 4 M USDS au total, brûlés en une fois le 25/12/2026 (vote SAEP-27)",
+     "en": "203.8M SPK bought back for over 4M USDS in total, burned at once on 25 Dec 2026 (SAEP-27 vote)"
+    },
+    {
+     "fr": "Règle 70 / 30 de SAEP-27 (vote clos le 10/12/2026), vérifiée on-chain deux fois : 8,4 M SPK brûlés et 19,6 M pour ceux qui stakent le 10/12/2026 ; 21,9 M brûlés et 51,1 M pour ceux qui stakent le 31/12/2026 (3 % de frais de distribution compris)",
+     "en": "SAEP-27's 70 / 30 rule (vote closed on 10 Dec 2026), checked on-chain twice: 8.4M SPK burned and 19.6M for stakers on 10 Dec 2026; 21.9M burned and 51.1M for stakers on 31 Dec 2026 (including a 3% distribution fee)"
     }
    ],
    "preuves": [
@@ -5319,6 +5323,27 @@
       "en": "Spark treasury (where the SPK was burned from, block 26708801)"
      },
      "valeur": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4"
+    },
+    {
+     "label": {
+      "fr": "Burn et versement du 31/12/2026",
+      "en": "Burn and payment of 31 Dec 2026"
+     },
+     "valeur": "https://etherscan.io/tx/0xc7be58b29acff26f0914478cb545b5d0a10653877f4fc011599bb6086ccd2c6b"
+    },
+    {
+     "label": {
+      "fr": "Burn et versement du 10/12/2026",
+      "en": "Burn and payment of 10 Dec 2026"
+     },
+     "valeur": "https://etherscan.io/tx/0xe37c795724337fbce24bf69de7fd5846835cfa32048bcebe09fd94f3f593504f"
+    },
+    {
+     "label": {
+      "fr": "Multisig qui reçoit les SPK rachetés (Ethereum)",
+      "en": "Multisig receiving the SPK bought back (Ethereum)"
+     },
+     "valeur": "0x2e1b01adabb8d4981863394bea23a1263cbaedfc"
     }
    ],
    "sources": [
@@ -5361,9 +5386,25 @@
      },
      "url": "https://phemex.com/news/article/spark-proposes-burning-2038m-spk-tokens-worth-23m-cuts-supply-by-2-105767",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "PANews : SAEP-27 adopté, premier versement aux stakers",
+      "en": "PANews: SAEP-27 passed, first payment to stakers"
+     },
+     "url": "https://panews.io/articles/01a2627b-0044-72d3-bd76-e2d663cf26e0",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : Spark",
+      "en": "DefiLlama code: Spark"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/spark/index.ts",
+     "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-31",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -8030,8 +8071,8 @@
      "en": "From 16 Dec 2025 to 15 Dec 2026: $1.36M counted for holders out of $8.02M of revenue, i.e. 16.9% (DefiLlama)"
     },
     {
-     "fr": "Pénalités de déblocage anticipé : 100 % brûlées depuis le vote UIP-19 (adopté le 6 septembre 2026, 90,9 % pour), au lieu d'un tiers avant. Vérifié on-chain sur les collectes des 4 et 29/12/2026 (12 M USUAL)",
-     "en": "Early unlock penalties: 100% burned since the UIP-19 vote (passed on September 6, 2026, 90.9% in favor), up from one third before. Verified on-chain on the December 4 and 29, 2026 collections (12M USUAL)"
+     "fr": "Pénalités de déblocage anticipé : 100 % brûlées depuis le vote UIP-19 (adopté le 6 septembre 2026, 90,9 % pour), au lieu d'un tiers avant. Vérifié on-chain sur les collectes des 4, 29 et 31/12/2026 et du 01/01/2027 ; les deux dernières ont brûlé 4,7 M et 4,3 M USUAL",
+     "en": "Early unlock penalties: 100% burned since the UIP-19 vote (passed on September 6, 2026, 90.9% in favor), up from one third before. Verified on-chain on the collections of December 4, 29 and 31, 2026 and January 1, 2027; the last two burned 4.7M and 4.3M USUAL"
     },
     {
      "fr": "Frais de sortie des USUALx, non concernés par ce vote : un tiers brûlé, un tiers aux USUALx, un tiers aux USUAL Star (équipe et investisseurs)",
@@ -8055,10 +8096,10 @@
     },
     {
      "label": {
-      "fr": "Burn de 5,9 M USUAL (29/12/2026)",
-      "en": "Burn of 5.9M USUAL (Dec 29, 2026)"
+      "fr": "Burn de 4,7 M USUAL (31/12/2026)",
+      "en": "Burn of 4.7M USUAL (Dec 31, 2026)"
      },
-     "valeur": "https://etherscan.io/tx/0xe1825d140e271a3b8d4c00a4e9b1f3f32bdb604696c5ffd3ed186d5dd5471499"
+     "valeur": "https://etherscan.io/tx/0x2b5be922812d4e2fbe2b877fd12b1dfbb2f89671fc08d7ef96714d86147d918a"
     }
    ],
    "sources": [
@@ -8111,7 +8152,7 @@
      "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-31",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -8458,8 +8499,8 @@
     "en": "Swap fees of the DEX on Base, vote incentives paid by third parties and USDC paid to convert oHYDX into HYDX"
    },
    "resume": {
-    "fr": "Les frais d'échange sont versés aux détenteurs de HYDX bloqués qui votent ; de septembre à décembre 2026, ils ont aussi reçu des USDC pris dans la réserve du protocole.",
-    "en": "Swap fees are paid to locked HYDX holders who vote; from September to December 2026 they also received USDC taken from the protocol's reserve."
+    "fr": "Les frais d'échange sont versés aux détenteurs de HYDX bloqués qui votent ; de fin septembre à mi-décembre 2026, ils ont aussi reçu chaque semaine des USDC pris dans la réserve du protocole.",
+    "en": "Swap fees are paid to locked HYDX holders who vote; from late September to mid-December 2026 they also received USDC every week, taken from the protocol's reserve."
    },
    "devenir": {
     "garde": "non",
@@ -8469,8 +8510,8 @@
     }
    },
    "detention": {
-    "fr": "D'après la documentation, au lancement (500 M HYDX) : campagnes et partenaires 50 %, trésorerie 25 %, contributeurs 20 %, conseillers 3 %, liquidité 2 % ; les parts de la trésorerie et des contributeurs sont bloquées. Lu on-chain le 27/12/2026 : 101,7 M HYDX existants, dont 17,6 M dans le contrat de blocage.",
-    "en": "According to the docs, at launch (500M HYDX): campaigns and partners 50%, treasury 25%, contributors 20%, advisors 3%, liquidity 2%; the treasury and contributor shares are locked. Read on-chain on 27 Dec 2026: 101.7M HYDX in existence, of which 17.6M in the lock contract."
+    "fr": "D'après la documentation, au lancement (500 M HYDX) : campagnes et partenaires 50 %, trésorerie 25 %, contributeurs 20 %, conseillers 3 %, liquidité 2 % ; les parts de la trésorerie et des contributeurs sont bloquées. Lu on-chain le 01/01/2027 : 101,4 M HYDX existants, dont 16,4 M dans le contrat de blocage.",
+    "en": "According to the docs, at launch (500M HYDX): campaigns and partners 50%, treasury 25%, contributors 20%, advisors 3%, liquidity 2%; the treasury and contributor shares are locked. Read on-chain on 1 Jan 2027: 101.4M HYDX in existence, of which 16.4M in the lock contract."
    },
    "alertes": [
     {
@@ -8478,14 +8519,14 @@
      "en": "Ongoing emissions"
     },
     {
-     "fr": "Versements récents payés surtout par la réserve du protocole, pas par ses frais",
-     "en": "Recent payments mostly funded by the protocol's reserve, not by its fees"
+     "fr": "Les gros versements de la réserve ont cessé après le 15/12/2026. Du 16 au 31/12/2026, DefiLlama compte environ 3 900 $ de frais versés et 1 872 $ pris dans la réserve : le montant sur 30 jours contient encore les versements d'avant",
+     "en": "The large payments from the reserve stopped after 15 Dec 2026. From 16 to 31 Dec 2026, DefiLlama counts about $3,900 of fees paid and $1,872 taken from the reserve: the 30-day amount still includes the earlier payments"
     }
    ],
    "programme": [
     {
-     "fr": "Token lancé en septembre 2025 ; du 22/09 au 15/12/2026, environ 100 000 USDC par semaine pris dans la réserve et versés aux votants (67 624 le 15/12) ; aucun autre versement de ce type compté depuis, au 27/12/2026",
-     "en": "Token launched in September 2025; from 22 Sep to 15 Dec 2026, about 100,000 USDC a week taken from the reserve and paid to voters (67,624 on 15 Dec); no other payment of this kind counted since, as of 27 Dec 2026"
+     "fr": "Token lancé en septembre 2025 ; du 22/09 au 15/12/2026, environ 100 000 USDC par semaine pris dans la réserve et versés aux votants (67 624 le 15/12) ; ensuite, un seul versement, de 1 872 USDC, le 29/12. L'adresse de la réserve ne détient plus que 28 USDC (lu on-chain le 01/01/2027)",
+     "en": "Token launched in September 2025; from 22 Sep to 15 Dec 2026, about 100,000 USDC a week taken from the reserve and paid to voters (67,624 on 15 Dec); then a single payment, of 1,872 USDC, on 29 Dec. The reserve address now holds only 28 USDC (read on-chain on 1 Jan 2027)"
     },
     {
      "fr": "Du 16/12/2025 au 15/12/2026 : 3,15 M$ versés, dont 1,27 M$ pris dans la réserve, pour 2,70 M$ de revenus (DefiLlama)",
@@ -8494,6 +8535,10 @@
     {
      "fr": "Sur les 30 derniers jours de la période : 0,49 M$ versés, dont 0,47 M$ pris dans la réserve",
      "en": "Over the last 30 days of the period: $0.49M paid, including $0.47M taken from the reserve"
+    },
+    {
+     "fr": "L'offre est passée de 103,4 M le 15/12/2026 à 101,4 M le 01/01/2027 (lu on-chain). Burns repérés : sorties anticipées, où la moitié des HYDX est brûlée (documentation), conversions d'oHYDX, et 1,16 M HYDX achetés sur le marché puis brûlés les 15 et 22/12, pour environ 9 500 USDC ; nous n'avons pas établi l'origine de cet argent",
+     "en": "Supply went from 103.4M on 15 Dec 2026 to 101.4M on 1 Jan 2027 (read on-chain). Burns found: early exits, where half of the HYDX is burned (docs), oHYDX conversions, and 1.16M HYDX bought on the market then burned on 15 and 22 Dec, for about 9,500 USDC; we have not established where this money comes from"
     }
    ],
    "preuves": [
@@ -8559,9 +8604,17 @@
      },
      "url": "https://github.com/DefiLlama/dimension-adapters/pull/11134",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Hydrex : types de blocage et sortie anticipée",
+      "en": "Hydrex: lock types and early exit"
+     },
+     "url": "https://hydrex.gitbook.io/home/pro-concepts/token-and-lock-types",
+     "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-27",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -8587,10 +8640,14 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain le 27/12/2026 : 17,4 M APEX sur l'adresse des rachats, un multisig dont 2 signatures sur 6 suffisent pour déplacer les tokens. Le projet indique une offre totale de 500 M APEX et des parts de l'équipe et des investisseurs entièrement débloquées.",
-    "en": "Read on-chain on 27 Dec 2026: 17.4M APEX at the buyback address, a multisig where 2 signatures out of 6 are enough to move the tokens. The project states a total supply of 500M APEX and fully unlocked team and investor shares."
+    "fr": "Lu on-chain le 01/01/2027 : 17,5 M APEX sur l'adresse des rachats, un multisig dont 2 signatures sur 6 suffisent pour déplacer les tokens. Le projet indique une offre totale de 500 M APEX et des parts de l'équipe et des investisseurs entièrement débloquées.",
+    "en": "Read on-chain on 1 Jan 2027: 17.5M APEX at the buyback address, a multisig where 2 signatures out of 6 are enough to move the tokens. The project states a total supply of 500M APEX and fully unlocked team and investor shares."
    },
    "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
     {
      "fr": "Montant des rachats de DefiLlama, utilisé pour le P/E, à prendre avec prudence : il suppose 50 % des frais, sans mesurer les achats",
      "en": "DefiLlama's buyback amount, used for the P/E, should be treated with caution: it assumes 50% of fees and does not measure purchases"
@@ -8675,7 +8732,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-29",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -10231,21 +10288,25 @@
     }
    },
    "detention": {
-    "fr": "D'après la page de transparence, Maple détient 122,05 M SYRUP. Lu on-chain le 15/12/2026 à 0 h UTC : 1 267,9 M SYRUP existent ; trois comptes de Maple en portent 97,3 M.",
-    "en": "According to the transparency page, Maple holds 122.05M SYRUP. Read on-chain on 15 Dec 2026 at 00:00 UTC: 1,267.9M SYRUP exist; three Maple accounts hold 97.3M of them."
+    "fr": "D'après la page de transparence, lue le 29/12/2026, Maple détient 122,05 M SYRUP. Lu on-chain le 01/01/2027 : 1 267,9 M SYRUP existent ; trois comptes de Maple en portent 85,4 M, contre 97,3 M le 15/12/2026 à 0 h UTC ; 5,0 M sont sortis de la trésorerie de la DAO le 21/12.",
+    "en": "According to the transparency page, read on 29 Dec 2026, Maple holds 122.05M SYRUP. Read on-chain on 1 Jan 2027: 1,267.9M SYRUP exist; three Maple accounts hold 85.4M of them, versus 97.3M on 15 Dec 2026 at 00:00 UTC; 5.0M left the DAO treasury on 21 Dec."
    },
    "alertes": [
     {
-     "fr": "Les SYRUP rachetés arrivent sur un compte ordinaire, qui en envoie aussi : du 30/06 au 15/12/2026, il a reçu 8,3 M rachetés et 3,4 M venus d'ailleurs, et envoyé 8,2 M (lu on-chain)",
-     "en": "The SYRUP bought back arrives in an ordinary account, which also sends some out: from 30 Jun to 15 Dec 2026, it received 8.3M bought back and 3.4M from elsewhere, and sent out 8.2M (read on-chain)"
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
+     "fr": "Les SYRUP rachetés arrivent sur un compte ordinaire, qui en envoie aussi : du 30/06 au 15/12/2026, il a reçu 8,3 M rachetés et 3,4 M venus d'ailleurs, et envoyé 8,2 M ; depuis, il a reçu 6,0 M du Syrup Strategic Fund et envoyé 5,0 M à une adresse que nous n'avons pas identifiée (lu on-chain)",
+     "en": "The SYRUP bought back arrives in an ordinary account, which also sends some out: from 30 Jun to 15 Dec 2026, it received 8.3M bought back and 3.4M from elsewhere, and sent out 8.2M; since then, it received 6.0M from the Syrup Strategic Fund and sent 5.0M to an address we have not identified (read on-chain)"
     },
     {
      "fr": "DefiLlama suppose une part fixe des revenus (25 % jusqu'en juin 2026) : son montant, 2,73 M$, dépasse les rachats publiés par Maple, 1,25 M$",
      "en": "DefiLlama assumes a fixed share of revenue (25% until June 2026): its amount, $2.73M, exceeds the buybacks published by Maple, $1.25M"
     },
     {
-     "fr": "La règle actuelle a été votée pour six mois, de juillet à décembre 2026",
-     "en": "The current rule was voted for six months, from July to December 2026"
+     "fr": "La règle actuelle, votée pour six mois, couvre les revenus de juillet à décembre 2026, avec un dernier achat attendu au plus tard le 15/01/2027. Le 01/01/2027, nous n'avons trouvé aucun vote pour la suite",
+     "en": "The current rule, voted for six months, covers revenue from July to December 2026, with a last purchase expected by 15 Jan 2027. On 1 Jan 2027, we found no vote on what comes next"
     }
    ],
    "programme": [
@@ -10340,9 +10401,17 @@
      },
      "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/maple-finance.ts",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Forum de Maple : questions sur la suite des rachats en 2027",
+      "en": "Maple forum: questions on buybacks in 2027"
+     },
+     "url": "https://community.maple.finance/t/questions-regarding-syrup-tokenomics-treasury-transparency-and-the-2026-buyback-framework/1183",
+     "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-29",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -11428,10 +11497,14 @@
     }
    },
    "detention": {
-    "fr": "Offre fixe de 10 M EKUBO. Ekubo, Inc., la société qui développe le protocole, en a reçu un tiers et s'est engagée à ne jamais les vendre.",
-    "en": "Fixed supply of 10M EKUBO. Ekubo, Inc., the company that develops the protocol, received one third and has committed to never selling it."
+    "fr": "Offre fixe de 10 M EKUBO. Ekubo, Inc., la société qui développe le protocole, en a reçu un tiers et s'est engagée à ne jamais les vendre. Lu on-chain le 01/01/2027 : la DAO en détient 844 733 sur Starknet et 29 742 sur Ethereum.",
+    "en": "Fixed supply of 10M EKUBO. Ekubo, Inc., the company that develops the protocol, received one third and has committed to never selling it. Read on-chain on 1 Jan 2027: the DAO holds 844,733 on Starknet and 29,742 on Ethereum."
    },
    "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
     {
      "fr": "DefiLlama ne compte aucun rachat du 30/11/2025 au 21/05/2026, alors que les rachats sur Starknet existaient déjà : le montant gardé sur un an est sous-estimé",
      "en": "DefiLlama counts no buyback from 30 Nov 2025 to 21 May 2026, although buybacks on Starknet already existed: the amount held over one year is underestimated"
@@ -11539,7 +11612,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-29",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -11943,10 +12016,14 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain le 29/12/2026 : sur 1 Md MPLX, la DAO en détient 306,8 M en direct, dont 146,8 M à l'adresse des rachats. Fin septembre, la DAO et la fondation en détenaient ensemble 55,8 % (Blockworks).",
-    "en": "Read on-chain on 29 Dec 2026: out of 1B MPLX, the DAO directly holds 306.8M, of which 146.8M at the buyback address. At the end of September, the DAO and the foundation together held 55.8% (Blockworks)."
+    "fr": "Lu on-chain le 01/01/2027 : sur 1 Md MPLX, la DAO en détient 306,8 M en direct, dont 146,8 M à l'adresse des rachats. Fin septembre 2026, la DAO et la fondation en détenaient ensemble 55,8 % (Blockworks).",
+    "en": "Read on-chain on 1 Jan 2027: out of 1B MPLX, the DAO directly holds 306.8M, of which 146.8M at the buyback address. At the end of September 2026, the DAO and the foundation together held 55.8% (Blockworks)."
    },
    "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
     {
      "fr": "Des MPLX sont déjà ressortis de l'adresse des rachats : 9,1 M entre le 20/12/2025 et le 27/08/2026, dont 7,8 M le 13/03/2026 ; 0,6 M y sont revenus (lu on-chain)",
      "en": "MPLX has already left the buyback address: 9.1M between 20 Dec 2025 and 27 Aug 2026, of which 7.8M on 13 Mar 2026; 0.6M came back (read on-chain)"
@@ -12051,7 +12128,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-30",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -12361,8 +12438,8 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain au 15/12/2026 : 1 497 367 NXM existent. Seuls les membres, à l'identité vérifiée, peuvent en détenir ; 331 554 sont déposés contre des wNXM, qui s'échangent librement.",
-    "en": "Read on-chain at 15 Dec 2026: 1,497,367 NXM exist. Only members, with a verified identity, can hold them; 331,554 are deposited against wNXM, which trade freely."
+    "fr": "Lu on-chain le 01/01/2027 : 1 488 902 NXM existent. Seuls les membres, à l'identité vérifiée, peuvent en détenir ; 336 056 sont déposés contre des wNXM, qui s'échangent librement. Le fonds commun ne détient aucun NXM.",
+    "en": "Read on-chain on 1 Jan 2027: 1,488,902 NXM exist. Only members, with a verified identity, can hold them; 336,056 are deposited against wNXM, which trade freely. The capital pool holds no NXM."
    },
    "alertes": [
     {
@@ -12376,8 +12453,8 @@
    ],
    "programme": [
     {
-     "fr": "Les membres peuvent rendre leurs NXM au fonds contre de l'ETH, sous leur valeur comptable ; ces NXM sont brûlés",
-     "en": "Members can return their NXM to the pool for ETH, below book value; this NXM is burned"
+     "fr": "Les membres peuvent rendre leurs NXM au fonds contre de l'ETH, sous leur valeur comptable ; ces NXM sont brûlés. Exemple : 3 890 NXM rendus contre 114 ETH les 30 et 31/12/2026 (lu on-chain)",
+     "en": "Members can return their NXM to the pool for ETH, below book value; this NXM is burned. Example: 3,890 NXM returned for 114 ETH on 30 and 31 Dec 2026 (read on-chain)"
     },
     {
      "fr": "Du 15/12/2025 au 15/12/2026, l'offre est passée de 1 904 813 à 1 497 367 NXM (lu on-chain)",
@@ -12453,7 +12530,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-30",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -12761,17 +12838,17 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain au 15/12/2026 : 343,7 M BLACK existent, dont 4,7 M bloqués. Environ 1 014 M ont été détruits depuis le lancement contre des droits de vote permanents (lu le 30/12/2026).",
-    "en": "Read on-chain at 15 Dec 2026: 343.7M BLACK exist, of which 4.7M are locked. About 1,014M have been destroyed since launch in exchange for permanent voting rights (read on 30 Dec 2026)."
+    "fr": "Lu on-chain le 01/01/2027 : 361,5 M BLACK existent, dont 4,7 M bloqués. Environ 1 014 M ont été détruits du lancement au 30/12/2026 contre des droits de vote permanents.",
+    "en": "Read on-chain on 1 Jan 2027: 361.5M BLACK exist, of which 4.7M are locked. About 1,014M were destroyed from launch to 30 Dec 2026 in exchange for permanent voting rights."
    },
    "alertes": [
     {
-     "fr": "L'équipe et la fondation ont reçu des droits de vote permanents au lancement : une partie des frais comptés ici peut donc leur revenir. Le projet ne donne pas leur part par écrit ; elle n'est pas déduite",
-     "en": "The team and the foundation received permanent voting rights at launch: part of the fees counted here can therefore go to them. The project does not give their share in writing; it is not deducted"
+     "fr": "Une partie des frais comptés ici peut revenir au projet : au lancement, l'écosystème (100 M BLACK), la fondation (65 M) et un fonds d'accélération (50 M) ont reçu des droits de vote permanents, d'après la documentation. Ces trois parts, retrouvées on-chain d'après leurs montants, pèsent 21,9 % des votes possibles (lu le 01/01/2027) ; leur part n'est pas déduite. L'équipe (85 M) et les conseillers (51 M) en ont aussi reçu",
+     "en": "Part of the fees counted here may go to the project: at launch, the ecosystem (100M BLACK), the foundation (65M) and an acceleration fund (50M) received permanent voting rights, according to the docs. These three shares, found on-chain by matching their amounts, make up 21.9% of possible votes (read on 1 Jan 2027); their share is not deducted. The team (85M) and advisors (51M) also received some"
     },
     {
-     "fr": "L'offre en circulation a augmenté de 58 % en un an (214,5 M → 339,1 M) : chaque semaine, des BLACK sont créés pour les fournisseurs de liquidité, et 5 % des émissions vont à la fondation",
-     "en": "Circulating supply rose 58% in one year (214.5M → 339.1M): every week, BLACK is created for liquidity providers, and 5% of emissions go to the foundation"
+     "fr": "L'offre en circulation a augmenté de 58 % en un an, au 15/12/2026 (214,5 M → 339,1 M) : chaque semaine, des BLACK sont créés pour les fournisseurs de liquidité, et 5 % des émissions vont à la fondation",
+     "en": "Circulating supply rose 58% in one year, to 15 Dec 2026 (214.5M → 339.1M): every week, BLACK is created for liquidity providers, and 5% of emissions go to the foundation"
     },
     {
      "fr": "Frais versés par mois d'après DefiLlama : 1,16 M$ en janvier 2026, 0,06 M$ en novembre",
@@ -12790,6 +12867,10 @@
     {
      "fr": "Contrôle on-chain sur quatre semaines (versements du 19/11 au 10/12/2026) : 40 271 $ dans les six principaux tokens, pour 43 410 $ chez DefiLlama",
      "en": "On-chain check over four weeks (payments from 19 Nov to 10 Dec 2026): $40,271 in the six main tokens, versus $43,410 at DefiLlama"
+    },
+    {
+     "fr": "Du 28/12/2026 au 01/01/2027 : 8,0 M BLACK créés et 1,9 M détruits contre des droits de vote permanents (lu on-chain) ; ces destructions ne sont pas payées par les frais",
+     "en": "From 28 Dec 2026 to 1 Jan 2027: 8.0M BLACK created and 1.9M destroyed in exchange for permanent voting rights (read on-chain); these destructions are not paid for by fees"
     }
    ],
    "preuves": [
@@ -12879,9 +12960,17 @@
      },
      "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/blackhole-CL.ts",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Blackhole : répartition au lancement (en image)",
+      "en": "Blackhole: launch allocation (as an image)"
+     },
+     "url": "https://docs.blackhole.xyz/tokenomics",
+     "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-30",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -13048,8 +13137,8 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain le 30/12/2026, sur 95 109 Md VVS existants : 20 398 Md dans le contrat de l'équipe, 15 261 Md dans le contrat des récompenses et 4 229 Md stakés (xVVS). Aucun VVS n'est plus créé.",
-    "en": "Read on-chain on 30 Dec 2026, out of 95,109B existing VVS: 20,398B in the team contract, 15,261B in the rewards contract and 4,229B staked (xVVS). No more VVS is being created."
+    "fr": "Lu on-chain le 01/01/2027, sur 95 109 Md VVS existants : 20 398 Md dans le contrat de l'équipe, 15 261 Md dans le contrat des récompenses et 4 223 Md stakés (xVVS). Aucun VVS n'est plus créé.",
+    "en": "Read on-chain on 1 Jan 2027, out of 95,109B existing VVS: 20,398B in the team contract, 15,261B in the rewards contract and 4,223B staked (xVVS). No more VVS is being created."
    },
    "alertes": [
     {
@@ -13057,8 +13146,8 @@
      "en": "DefiLlama does not measure the buybacks: it applies 0.08% to the amount traded. From 7 Sep to 28 Dec 2026, we read on-chain $85,114 paid to xVVS, versus $117,227 at DefiLlama: the P/E shown is therefore probably too low"
     },
     {
-     "fr": "D'après CoinGecko, 54 % des VVS sont hors circulation. Le contrat de l'équipe, le plus gros détenteur, n'a fait aucun mouvement de début septembre à fin décembre 2026 (lu on-chain)",
-     "en": "According to CoinGecko, 54% of VVS is outside circulating supply. The team contract, the largest holder, made no movement from early September to late December 2026 (read on-chain)"
+     "fr": "D'après CoinGecko, 54 % des VVS sont hors circulation. Le contrat de l'équipe, le plus gros détenteur, n'a fait aucun mouvement du 06/09/2026 au 01/01/2027 (lu on-chain)",
+     "en": "According to CoinGecko, 54% of VVS is outside circulating supply. The team contract, the largest holder, made no movement from 6 Sep 2026 to 1 Jan 2027 (read on-chain)"
     }
    ],
    "programme": [
@@ -13067,8 +13156,8 @@
      "en": "Buybacks paid to xVVS, announced in March 2022"
     },
     {
-     "fr": "Du 07/09 au 28/12/2026 : 115,8 Md VVS versés aux xVVS (lu on-chain). 1 xVVS vaut 1,53 VVS fin décembre, contre 1,49 début septembre",
-     "en": "From 7 Sep to 28 Dec 2026: 115.8B VVS paid to xVVS (read on-chain). 1 xVVS is worth 1.53 VVS at the end of December, versus 1.49 in early September"
+     "fr": "Du 07/09/2026 au 01/01/2027 : 118,5 Md VVS versés aux xVVS (lu on-chain), dont 2,7 Md le 31/12. 1 xVVS vaut 1,53 VVS le 01/01/2027, contre 1,49 début septembre 2026",
+     "en": "From 7 Sep 2026 to 1 Jan 2027: 118.5B VVS paid to xVVS (read on-chain), of which 2.7B on 31 Dec. 1 xVVS is worth 1.53 VVS on 1 Jan 2027, versus 1.49 in early September 2026"
     }
    ],
    "preuves": [
@@ -13144,7 +13233,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-30",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {

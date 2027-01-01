@@ -3784,43 +3784,43 @@
       "jours_sans_donnee": null,
       "jeunesse": null,
       "mecanisme": {
-        "fr": "Depuis mars 2026 (plan SAEP-06 voté en novembre 2025, ajusté par SAEP-09), une part de l'excédent de la trésorerie de Spark (le SubProxy) rachète des SPK sur le marché, par un ordre étalé sur 90 jours. Les SPK achetés sont renvoyés au SubProxy et gardés en réserve, ni brûlés ni distribués : 203 814 464 SPK au total d'après la proposition SAEP-27. Cette proposition prévoit de les brûler, puis de distribuer 70 % des rachats suivants aux stakers et d'en brûler 30 % ; exécution au plus tôt le 21/12/2026, après la période. Le 20/12/2026, l'offre totale de SPK (9 991 613 907) montre que ce burn n'a pas eu lieu.",
-        "en": "Since March 2026 (SAEP-06 plan voted in November 2025, adjusted by SAEP-09), part of the surplus of Spark's treasury (the SubProxy) buys back SPK on the market, through an order spread over 90 days. The SPK bought are sent back to the SubProxy and kept in reserve, neither burned nor distributed: 203,814,464 SPK in total according to proposal SAEP-27. That proposal plans to burn them, then to distribute 70% of later buybacks to stakers and burn 30%; execution no earlier than 21 Dec 2026, after the period. On 20 Dec 2026, the total SPK supply (9,991,613,907) shows that this burn has not happened."
+        "fr": "Depuis mars 2026 (plan SAEP-06 voté en novembre 2025, ajusté par SAEP-09), une part de l'excédent de la trésorerie de Spark (le SubProxy) rachète des SPK sur le marché, par un ordre étalé sur 90 jours. Les SPK achetés sont renvoyés au SubProxy et gardés en réserve, ni brûlés ni distribués : 203 814 464 SPK au total d'après la proposition SAEP-27. Cette proposition prévoit de les brûler, puis de distribuer 70 % des rachats suivants aux stakers et d'en brûler 30 % ; exécution au plus tôt le 21/12/2026, après la période. Le 20/12/2026, l'offre totale de SPK (9 991 613 907) montre que ce burn n'a pas eu lieu. Après la période : ce stock a été brûlé le 25/12/2026 (lu on-chain). La règle 70 / 30 est appliquée depuis le 10/12/2026 ; les 28,0 M SPK partagés ce jour-là sont encore comptés ici comme gardés, à corriger au prochain calcul.",
+        "en": "Since March 2026 (SAEP-06 plan voted in November 2025, adjusted by SAEP-09), part of the surplus of Spark's treasury (the SubProxy) buys back SPK on the market, through an order spread over 90 days. The SPK bought are sent back to the SubProxy and kept in reserve, neither burned nor distributed: 203,814,464 SPK in total according to proposal SAEP-27. That proposal plans to burn them, then to distribute 70% of later buybacks to stakers and burn 30%; execution no earlier than 21 Dec 2026, after the period. On 20 Dec 2026, the total SPK supply (9,991,613,907) shows that this burn has not happened. After the period: this stock was burned on 25 Dec 2026 (read on-chain). The 70 / 30 rule has applied since 10 Dec 2026; the 28.0M SPK split that day is still counted here as held, to be corrected at the next calculation."
       },
       "garde": [
         {
-          "adresse": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+          "adresse": "0x2e1b01adabb8d4981863394bea23a1263cbaedfc",
           "chaine": "Ethereum",
-          "lien": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+          "lien": "https://etherscan.io/address/0x2e1b01adabb8d4981863394bea23a1263cbaedfc",
           "contrat": {
-            "fr": "SubProxy de Spark : contrat de trésorerie contrôlé par la gouvernance de Sky. Il détenait 963 896 894 SPK le 20/12/2026, dont les SPK rachetés et l'allocation reçue au lancement.",
-            "en": "Spark SubProxy: treasury contract controlled by Sky governance. It held 963,896,894 SPK on 20 Dec 2026, including the SPK bought back and the allocation received at launch."
+            "fr": "Multisig (Safe) qui reçoit les SPK rachetés et les garde jusqu'au partage du mois : 30 % brûlés, 70 % versés à ceux qui stakent. Il en détenait 2 395 255 le 01/01/2027. Les 203,8 M SPK gardés auparavant dans la trésorerie (SubProxy) ont été brûlés le 25/12/2026.",
+            "en": "Multisig (Safe) that receives the SPK bought back and holds it until the monthly split: 30% burned, 70% paid to stakers. It held 2,395,255 on 1 Jan 2027. The 203.8M SPK previously held in the treasury (SubProxy) was burned on 25 Dec 2026."
           },
           "qui_peut_retirer": {
-            "fr": "La gouvernance de Sky : le PauseProxy de Sky (0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB), autorisé sur ce contrat (lu dans le contrat), exécute les « spells » votés par les détenteurs de SKY ; les changements propres à Spark sont d'abord votés par les détenteurs de SPK.",
-            "en": "Sky governance: Sky's PauseProxy (0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB), authorized on this contract (read from the contract), executes the \"spells\" voted by SKY holders; Spark-specific changes are first voted by SPK holders."
+            "fr": "3 signataires sur 5 (lu dans le contrat).",
+            "en": "3 of 5 signers (read from the contract)."
           },
           "delai": {
-            "fr": "Vote, puis 48 heures avant l'exécution (172 800 secondes, lu dans le contrat de pause de Sky 0xbE286431454714F511008713973d3B053A2d38f3).",
-            "en": "Vote, then 48 hours before execution (172,800 seconds, read from Sky's pause contract 0xbE286431454714F511008713973d3B053A2d38f3)."
+            "fr": "Aucun lu dans le contrat.",
+            "en": "None read from the contract."
           },
           "contournement": null,
           "verrou": "aucun",
-          "verifie_le": "2026-12-20",
+          "verifie_le": "2027-01-01",
           "sources": [
             {
               "label": {
-                "fr": "Etherscan : SubProxy de Spark",
-                "en": "Etherscan: Spark SubProxy"
+                "fr": "Etherscan : multisig qui reçoit les rachats",
+                "en": "Etherscan: multisig receiving the buybacks"
               },
-              "url": "https://etherscan.io/address/0x3300f198988e4C9C63F75dF86De36421f06af8c4"
+              "url": "https://etherscan.io/address/0x2e1b01adabb8d4981863394bea23a1263cbaedfc"
             },
             {
               "label": {
-                "fr": "Vote Spark SAEP-06 : SPK rachetés renvoyés au SubProxy et gardés en réserve",
-                "en": "Spark vote SAEP-06: SPK bought back returned to the SubProxy and held in reserve"
+                "fr": "Notre lecture on-chain : burns et versements de décembre 2026",
+                "en": "Our on-chain reading: December 2026 burns and payments"
               },
-              "url": "https://gl.app/dao/sparkfi.eth/proposals/0x7a372d3f034aa966c72621d9e6b3762fa04c084e02243fcdaf9dac286a8641d9"
+              "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/relecture_lot4.json"
             }
           ]
         }
