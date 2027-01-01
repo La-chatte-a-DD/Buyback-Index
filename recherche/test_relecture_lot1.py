@@ -87,12 +87,13 @@ class Relecture(unittest.TestCase):
         self.assertEqual((millions("uniswap", "adresse_de_burn"), millions("uniswap", "tresorerie")), (116.5, 262.3))
         self.assertEqual({v["etat"] for v in self.p["uniswap"]["votes"].values()}, {"exécutée"})
         self.cite("uniswap", "116,5 M UNI", "116.5M UNI", "262,3 M UNI", "262.3M UNI")
-        self.assertEqual(self.p["lighter"]["adresse_de_burn"], 18090720)
-        self.cite("lighter", "18 090 720 LIT", "18,090,720 LIT")
         self.assertEqual(millions("chainlink", "reserve", 2), 7.65)
         self.cite("chainlink", "7,65 M LINK", "7.65M LINK")
         self.assertEqual(millions("aster", "adresse_de_burn"), 277.7)
         self.cite("aster", "277,7 M ASTER", "277.7M ASTER")
+        # Lighter en dernier : sa fiche a été relue depuis, le test s'arrête là.
+        self.assertEqual(self.p["lighter"]["adresse_de_burn"], 18090720)
+        self.cite("lighter", "18 090 720 LIT", "18,090,720 LIT")
 
     def test_portefeuilles_kinetiq_identiques_a_la_mesure_de_circulation(self):
         import circulation_kinetiq
