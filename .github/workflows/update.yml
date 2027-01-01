@@ -33,7 +33,10 @@ jobs:
           copie="$(mktemp -d)"
           cp data.json onchain.json "$copie/"
           for essai in 1 2 3; do
-            git fetch origin main
+            if ! git fetch origin main; then
+              sleep 5
+              continue
+            fi
             git reset --hard FETCH_HEAD
             cp "$copie/data.json" "$copie/onchain.json" .
             git add data.json onchain.json
