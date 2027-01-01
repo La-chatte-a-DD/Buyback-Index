@@ -37,6 +37,8 @@ Une fiche courte (`"format": "courte"`) remplace `ratio_rachats_deblocages`, `st
 `devenir` est obligatoire dans chaque fiche (la page refuse le fichier sinon) : `texte` {"fr", "en"} dit ce que deviennent les tokens, sans point final,
 et `garde` vaut `"non"` (brûlés ou versés aux détenteurs), `"attente"` (gardés en attendant un burn fait moins d'une fois par mois environ),
 `"en_partie"` ou `"oui"` (gardés par le projet). Même règle pour tous les projets ; contrôle : `recherche/test_devenir.py`.
+Clé `frais` de `data.json`, à côté de `items` : `{geckoId: [frais, revenus, montant reversé d'après DefiLlama]}` en dollars sur 30 jours, pour le bloc « Où vont 100 $ de frais ? ».
+Champ `frais` de chaque fiche : `service` (qui fournit le service), ou `sans` (pourquoi le partage n'est pas affiché) ; en option `autre_token`, `reste`, `ecart`, `note`. Contrôle : `recherche/test_frais.py`.
 
 ## Règles critiques (toujours)
 
