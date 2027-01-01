@@ -55,17 +55,20 @@ class Lot5(lot2.Relecture):
         self.cite("quickswap", "245 M", "245M", "155 M", "155M", "3 signatures sur 5", "3 of 5 signatures")
         self.assertEqual((p["signatures_de_la_tresorerie"], p["sorties_de_la_tresorerie"]), ([3, 5], 0))
         self.assertFalse(p["autre_portefeuille_est_un_contrat"])
+        self.nombre("quickswap", p["autres_entrees_de_l_autre_portefeuille"], "1.00", "M QUICK", 2)
+        self.cite("quickswap", "Du 03/12/2026 au 01/01/2027", "From 3 Dec 2026 to 1 Jan 2027")
 
     def test_vvs_finance(self):
         p = self.p["vvs-finance"]
         self.assertEqual((round(p["solde"] / 1e9), f"{p['rachetes_recus'] / 1e9:.1f}"), (595, "12.3"))
         self.assertEqual((p["sorties"], p["est_un_contrat"], p["du"][:10]), (0, False, "2026-11-26"))
+        self.cite("vvs-finance", "aucune sortie", "no outflow", "80 % versés à ceux qui stakent, 20 % gardés", "80% paid to stakers, 20% held")
         self.cite("vvs-finance", "595 Md VVS", "595B VVS", "12,3 Md", "12.3B", "26/11/2026", "26 Nov 2026", r.TRESORERIE_VVS)
 
     def test_qui_peut_retirer(self):
         """Les adresses qui gardent des rachats sont affichées avec les mêmes chiffres."""
         notes = json.loads((lot2.RACINE / "notes_e21.json").read_text(encoding="utf-8"))["notes"]
-        attendus = {"sky": (r.TRESORERIE_SKY, "100,7 M SKY", "100.7M SKY"), "quickswap": (r.TRESORERIE_QUICK, "245 M QUICK", "245M QUICK"),
+        attendus = {"sky": (r.TRESORERIE_SKY, "89,5 M SKY", "89.5M SKY"), "quickswap": (r.TRESORERIE_QUICK, "245 M QUICK", "245M QUICK"),
                     "vvs-finance": (r.TRESORERIE_VVS, "595 Md VVS", "595B VVS")}
         for projet, (adresse, fr, en) in attendus.items():
             with self.subTest(projet):
@@ -74,7 +77,12 @@ class Lot5(lot2.Relecture):
                 self.assertIn(fr, garde["contrat"]["fr"])
                 self.assertIn(en, garde["contrat"]["en"])
         p = self.p["sky"]
-        self.assertEqual((f"{p['tresorerie'] / 1e6:.1f}", p["delai_en_secondes"]), ("100.7", 48 * 3600))
+        self.assertEqual((f"{p['tresorerie'] / 1e6:.1f}", p["delai_en_secondes"]), ("89.5", 48 * 3600))
+        self.assertEqual(f"{p['autorisation_du_contrat_de_versement'] / 1e6:.1f}", "135.0")
+        self.assertGreater(p["autorisation_du_contrat_de_versement"], p["tresorerie"])
+        contournement = notes["sky"]["garde"][0]["contournement"]
+        self.assertIn("135,0 M", contournement["fr"])
+        self.assertIn(r.VERSEMENT_SKY, contournement["en"].lower())
         self.assertIn(p["contrat_qui_la_commande"], notes["sky"]["garde"][0]["qui_peut_retirer"]["fr"].lower())
 
 

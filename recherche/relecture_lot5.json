@@ -1,12 +1,12 @@
 {
  "a_propos": "Preuves on-chain de la relecture des fiches, lot 5 (01/01/2027) : où sont les tokens rachetés et gardés en partie.",
- "lu_le": "2027-01-01T16:07:30+00:00",
+ "lu_le": "2027-01-01T16:38:13+00:00",
  "projets": {
   "dydx": {
    "stakes": 30689156.082207557,
    "validateurs": 21,
    "pas_stakes": 404275.23983789945,
-   "usdc": 41799.355805,
+   "usdc": 41807.016413,
    "jours_pour_destaker": 21.0,
    "votes": [
     {
@@ -48,6 +48,7 @@
    "au": "2027-01-01 15:54",
    "vers_la_tresorerie": 400000.0,
    "vers_l_autre_portefeuille": 280000.0,
+   "autres_entrees_de_l_autre_portefeuille": 1000000.0,
    "sorties_de_la_tresorerie": 0,
    "tresorerie": 245000000.0,
    "signatures_de_la_tresorerie": [
@@ -59,9 +60,10 @@
    "adresse_de_burn": 154841911.0520517
   },
   "sky": {
-   "tresorerie": 100737429.7302298,
+   "tresorerie": 89497216.12168121,
    "contrat_qui_la_commande": "0xbe286431454714f511008713973d3b053a2d38f3",
-   "delai_en_secondes": 172800
+   "delai_en_secondes": 172800,
+   "autorisation_du_contrat_de_versement": 134994850.9195787
   },
   "vvs-finance": {
    "du": "2026-11-26 11:52",

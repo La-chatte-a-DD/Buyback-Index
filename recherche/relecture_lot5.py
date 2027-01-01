@@ -7,7 +7,7 @@ ni les stocks en attente d'un burn régulier (code « attente » : Lighter, SUN)
 Chaque chiffre lu on-chain et cité dans fiches.json ou notes_e21_saisie.json vient de ce fichier :
 - dYdX : compte de rachat (DYDX stakés et pas encore stakés, USDC), délai pour déstaker, votes de décembre 2026, marchés fermés ;
 - Quickswap : QUICK envoyés en décembre par les portefeuilles des frais à la trésorerie et à un autre portefeuille, soldes, signatures ;
-- Sky : solde de la trésorerie, contrat qui la commande et son délai ;
+- Sky : solde de la trésorerie, contrat qui la commande et son délai, autorisation du contrat qui alimente les récompenses ;
 - VVS Finance : VVS rachetés reçus par la trésorerie depuis le 26/11/2026, sorties, type de compte.
 Extended : l'adresse des 10 M XTEN gardés n'est pas publiée, la fiche cite donc le rapport de l'émetteur, sans lecture on-chain.
 
@@ -36,6 +36,7 @@ QUICK, TRESORERIE_QUICK = "0xb5c064f955d8e7f38fe0460c556a72987494ee17", "0x861d4
 AUTRE_QUICK = "0x96e363c9411a8e2aee6711ab74e468f39bbd386f"  # propriétaire pas identifié
 FRAIS_QUICK = ("0x98081c719f3f77e997833b709448180d1c393348", "0x8927e103978f5f812b8cff3ca3479c640b167130", "0xe3af0aadfb19e3bdb889465d492451a17167d081")
 BLOCS_QUICK, BLOCS_VVS = (98377000, 100075552), (108181263, 115181263)
+VERSEMENT_SKY = "0x67eadb3288ccede034ce95b0511dcc65cf630bb6"  # alimente les récompenses de ceux qui stakent
 SKY, TRESORERIE_SKY = "0x56072c95faa701256059aa122697b133aded9279", "0xbe8e3e3618f7474f8cb1d074a26affef007e98fb"
 
 
@@ -78,6 +79,7 @@ def quickswap():
     recu = lambda vers: sum(m for _, _, de, a, m in lignes if de in FRAIS_QUICK and a == vers)
     return {"du": patient(heure, POLYGON, hex(BLOCS_QUICK[0])), "au": patient(heure, POLYGON, hex(BLOCS_QUICK[1])),
             "vers_la_tresorerie": recu(TRESORERIE_QUICK), "vers_l_autre_portefeuille": recu(AUTRE_QUICK),
+            "autres_entrees_de_l_autre_portefeuille": sum(m for _, _, de, a, m in lignes if a == AUTRE_QUICK and de not in FRAIS_QUICK),
             "sorties_de_la_tresorerie": sum(m for _, _, de, _, m in lignes if de == TRESORERIE_QUICK),
             "tresorerie": patient(solde, POLYGON, QUICK, TRESORERIE_QUICK), "signatures_de_la_tresorerie": patient(seuil, POLYGON, TRESORERIE_QUICK),
             "autre_portefeuille": patient(solde, POLYGON, QUICK, AUTRE_QUICK), "autre_portefeuille_est_un_contrat": est_un_contrat(POLYGON, AUTRE_QUICK),
@@ -87,7 +89,8 @@ def quickswap():
 def sky():
     chef = "0x" + patient(lire, ETHEREUM, TRESORERIE_SKY, "0x8da5cb5b")[26:]  # owner()
     return {"tresorerie": patient(solde, ETHEREUM, SKY, TRESORERIE_SKY), "contrat_qui_la_commande": chef,
-            "delai_en_secondes": int(patient(lire, ETHEREUM, chef, "0x6a42b8f8"), 16)}  # delay()
+            "delai_en_secondes": int(patient(lire, ETHEREUM, chef, "0x6a42b8f8"), 16),  # delay()
+            "autorisation_du_contrat_de_versement": int(patient(lire, ETHEREUM, SKY, "0xdd62ed3e" + sujet(TRESORERIE_SKY)[2:] + sujet(VERSEMENT_SKY)[2:]), 16) / 1e18}
 
 
 def vvs():

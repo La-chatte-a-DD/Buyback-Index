@@ -1820,8 +1820,8 @@
      "en": "Multichain token (CCTP)"
     },
     {
-     "fr": "Les 10 M XTEN de la première série sont stakés par Extended : l'adresse n'est pas publiée, et aucune durée de blocage n'a été trouvée (lu le 01/01/2027)",
-     "en": "The 10M XTEN of the first batch is staked by Extended: the address is not published, and no lock-up period was found (read on 1 Jan 2027)"
+     "fr": "Les 10 M XTEN de la première série sont stakés par Extended : l'adresse n'est pas publiée, et aucune durée de blocage n'a été trouvée",
+     "en": "The 10M XTEN of the first batch is staked by Extended: the address is not published, and no lock-up period was found"
     }
    ],
    "programme": [
@@ -2131,8 +2131,8 @@
    "devenir": {
     "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés puis brûlés, une petite part versée à la trésorerie",
-     "en": "Bought back, then burned, a small part paid to the treasury"
+     "fr": "Rachetés puis brûlés ; une petite part des frais va à la trésorerie, sans rachat",
+     "en": "Bought back, then burned; a small part of fees goes to the treasury, with no buyback"
     }
    },
    "score": 74,
@@ -2421,6 +2421,10 @@
     {
      "fr": "Programmes de rachat précédents : tokens brûlés en plusieurs fois, dont 98,4 M ASTER le 5 fév. 2026 et 43,9 M le 8 déc. 2026",
      "en": "Earlier buyback programs: tokens burned in several rounds, including 98.4M ASTER on February 5, 2026 and 43.9M on December 8, 2026"
+    },
+    {
+     "fr": "77,9 M ASTER rachetés avant décembre 2025 n'ont pas été brûlés : ils ont été mis dans le portefeuille bloqué réservé aux airdrops (source tierce)",
+     "en": "77.9M ASTER bought back before December 2025 was not burned: it was moved to the locked wallet reserved for airdrops (third-party source)"
     },
     {
      "fr": "Depuis le 17 juin 2026 : 99 % des frais quotidiens en achats automatiques (TWAP), tokens versés aux stakers veASTER",
@@ -13218,8 +13222,8 @@
      "en": "According to CoinGecko, 54% of VVS is outside circulating supply. The team contract, the largest holder, made no movement from 6 Sep 2026 to 1 Jan 2027 (read on-chain)"
     },
     {
-     "fr": "La trésorerie qui garde 20 % des VVS rachetés est un compte ordinaire, sans contrat ni signatures multiples : 595 Md VVS le 01/01/2027, dont 12,3 Md reçus des rachats depuis le 26/11/2026, et aucune sortie pendant cette période (lu on-chain)",
-     "en": "The treasury that holds 20% of the VVS bought back is an ordinary account, with no contract and no multiple signatures: 595B VVS on 1 Jan 2027, of which 12.3B received from buybacks since 26 Nov 2026, and no outflow over that period (read on-chain)"
+     "fr": "La trésorerie qui garde 20 % des VVS rachetés est un compte ordinaire, pas un contrat ni un multisig ; nous n'avons pas trouvé qui détient sa clé. Il gardait 595 Md VVS le 01/01/2027, dont 12,3 Md reçus des rachats depuis le 26/11/2026, et aucune sortie pendant cette période (lu on-chain)",
+     "en": "The treasury that holds 20% of the VVS bought back is an ordinary account, not a contract or a multisig; we did not find who holds its key. It held 595B VVS on 1 Jan 2027, of which 12.3B received from buybacks since 26 Nov 2026, and no outflow over that period (read on-chain)"
     }
    ],
    "programme": [
@@ -13539,8 +13543,8 @@
      "en": "From 21 Nov to 29 Dec 2026: 4.2M QUICK burned by the wallets that receive the fees (read on-chain). Its value equals 21% of revenue on those days"
     },
     {
-     "fr": "Du 03/12/2026 au 01/01/2027, les portefeuilles qui reçoivent les frais ont envoyé 0,40 M QUICK à la trésorerie et 0,28 M à un portefeuille ordinaire dont le propriétaire n'est pas identifié (lu on-chain)",
-     "en": "From 3 Dec 2026 to 1 Jan 2027, the wallets that receive the fees sent 0.40M QUICK to the treasury and 0.28M to an ordinary wallet whose owner is not identified (read on-chain)"
+     "fr": "Du 03/12/2026 au 01/01/2027, les portefeuilles qui reçoivent les frais ont envoyé 0,40 M QUICK à la trésorerie et 0,28 M à un portefeuille ordinaire dont le propriétaire n'est pas identifié. Ce dernier a aussi reçu 1,00 M QUICK d'un contrat (lu on-chain)",
+     "en": "From 3 Dec 2026 to 1 Jan 2027, the wallets that receive the fees sent 0.40M QUICK to the treasury and 0.28M to an ordinary wallet whose owner is not identified. The latter also received 1.00M QUICK from a contract (read on-chain)"
     }
    ],
    "preuves": [
