@@ -483,6 +483,10 @@
     {
      "fr": "Burn sur l'adresse 0x…dead depuis juillet 2026 (18 090 720 LIT, inchangé entre le 10 et le 31 déc. 2026)",
      "en": "Burn to the 0x…dead address since July 2026 (18,090,720 LIT, unchanged between December 10 and 31, 2026)"
+    },
+    {
+     "fr": "Burns trimestriels : 15,6 M LIT le 10 juil. 2026, puis 2,45 M le 9 oct. 2026 (lu on-chain) ; à ce rythme, prochain attendu en janvier 2027, pour les achats d'octobre à décembre",
+     "en": "Quarterly burns: 15.6M LIT on July 10, 2026, then 2.45M on Oct 9, 2026 (read on-chain); at that pace, next one expected in January 2027, for the October to December purchases"
     }
    ],
    "preuves": [
@@ -533,9 +537,17 @@
      },
      "url": "https://cryptorank.io/price/lighter/vesting",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "PlayToEarn : burn trimestriel de 2 452 017 LIT, octobre 2026",
+      "en": "PlayToEarn: quarterly burn of 2,452,017 LIT, October 2026"
+     },
+     "url": "https://playtoearn.com/news/lighter-burns-2-452-017-lit-tokens-after-completing-q3-2026-buybacks",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-31",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -3623,8 +3635,8 @@
     "en": "Below 0.5 (emissions and team allocation)"
    },
    "stock_bloque": {
-    "fr": "Part de l'équipe (10 M VVV) en déblocage continu jusqu'en janvier 2027 ; émissions versées aux stakers : 2 M VVV par an depuis le 1er oct. 2026, puis 1,8 M le 5 janv., 1,5 M le 5 févr. et 1 M le 5 mars 2027 (annoncé)",
-    "en": "Team share (10M VVV) unlocking continuously until January 2027; emissions paid to stakers: 2M VVV a year since Oct 1, 2026, then 1.8M on Jan 5, 1.5M on Feb 5 and 1M on March 5, 2027 (announced)"
+    "fr": "Part de l'équipe (10 M VVV) en déblocage continu jusqu'en janvier 2027 ; émissions versées aux stakers : 2 M VVV par an depuis le 1er oct. 2026, puis 1,8 M le 5 janv. 2027, 1,5 M le 5 févr. 2027 et 1 M le 5 mars 2027 (annoncé)",
+    "en": "Team share (10M VVV) unlocking continuously until January 2027; emissions paid to stakers: 2M VVV a year since Oct 1, 2026, then 1.8M on Jan 5, 2027, 1.5M on Feb 5, 2027 and 1M on March 5, 2027 (announced)"
    },
    "equity": {
     "niveau": 3,
@@ -7221,8 +7233,8 @@
    ],
    "programme": [
     {
-     "fr": "Rachats et burns depuis le 15 déc. 2021 ; 52e et dernier burn à ce jour : 7,23 M SUN le 27 oct. 2026 (période du 25 juil. au 25 oct.) ; burns tous les trois mois environ en 2026",
-     "en": "Buybacks and burns since Dec 15, 2021; 52nd and latest burn to date: 7.23M SUN on Oct 27, 2026 (July 25 to Oct 25 period); burns about every three months in 2026"
+     "fr": "Rachats et burns depuis le 15 déc. 2021 ; 52e et dernier burn à ce jour : 7,23 M SUN le 27 oct. 2026 (période du 25 juil. au 25 oct.) ; burns tous les trois mois environ en 2026, prochain attendu à ce rythme fin janvier 2027",
+     "en": "Buybacks and burns since Dec 15, 2021; 52nd and latest burn to date: 7.23M SUN on Oct 27, 2026 (July 25 to Oct 25 period); burns about every three months in 2026, next one expected at that pace in late January 2027"
     },
     {
      "fr": "685,8 M SUN brûlés au total (lu on-chain le 01/01/2027), dont 388 M grâce à SunSwap V2, 286 M grâce à SunPump et 12 M grâce à SunX",
@@ -10238,8 +10250,8 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain au 15/12/2026 : 69,42 M OVER ont été créés, une offre annoncée comme définitive, et 16,7 M sont à l'adresse de burn, soit 52,7 M restants.",
-    "en": "Read on-chain at 15 Dec 2026: 69.42M OVER were created, a supply announced as final, and 16.7M are at the burn address, leaving 52.7M."
+    "fr": "Lu on-chain le 01/01/2027 : 69,42 M OVER ont été créés, une offre annoncée comme définitive, et 17,1 M sont à l'adresse de burn, soit 52,3 M restants.",
+    "en": "Read on-chain on 1 Jan 2027: 69.42M OVER were created, a supply announced as final, and 17.1M are at the burn address, leaving 52.3M."
    },
    "alertes": [
     {
@@ -10267,6 +10279,10 @@
     {
      "fr": "Du 16/12/2025 au 15/12/2026 : 0,77 M$ de rachats, pour 2,53 M$ de revenus (DefiLlama)",
      "en": "From 16 Dec 2025 to 15 Dec 2026: $0.77M of buybacks, for $2.53M of revenue (DefiLlama)"
+    },
+    {
+     "fr": "27 burns en 2026, au moins un chaque mois et 31 jours d'écart au plus : 8,9 M OVER brûlés au total (lu on-chain le 01/01/2027). C'est plus que les rachats, environ 4,6 M OVER du 16/12/2025 au 15/12/2026 : les burns comprennent aussi des OVER de la trésorerie",
+     "en": "27 burns in 2026, at least one every month and no more than 31 days apart: 8.9M OVER burned in total (read on-chain on 1 Jan 2027). That is more than the buybacks, about 4.6M OVER from 16 Dec 2025 to 15 Dec 2026: the burns also include OVER from the treasury"
     }
    ],
    "preuves": [
@@ -10342,7 +10358,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-29",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {

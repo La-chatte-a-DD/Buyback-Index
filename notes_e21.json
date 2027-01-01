@@ -319,8 +319,8 @@
         "jours": 351
       },
       "mecanisme": {
-        "fr": "Lighter rachète des LIT chaque jour avec ses frais de trading (achat étalé sur 24 h) depuis le compte trésorerie n° 0. Les LIT rachetés sont brûlés par trimestre : 15 638 702 LIT le 10/07/2026 (achats du 05/01 au 30/06) et 2 452 017 LIT les 11 et 12/10/2026 (troisième trimestre) ; ils comptent à leur date d'achat. Les achats depuis le 01/10/2026 ne sont pas encore brûlés : exclus du score et affichés à part.",
-        "en": "Lighter buys back LIT every day with its trading fees (purchase spread over 24 hours) from treasury account no. 0. Bought LIT are burned quarterly: 15,638,702 LIT on 10 Jul 2026 (purchases from 5 Jan to 30 Jun) and 2,452,017 LIT on 11 and 12 Oct 2026 (third quarter); they count at their purchase date. Purchases since 1 Oct 2026 are not burned yet: excluded from the score and shown separately."
+        "fr": "Lighter rachète des LIT chaque jour avec ses frais de trading (achat étalé sur 24 h) depuis le compte trésorerie n° 0. Les LIT rachetés sont brûlés par trimestre : 15 638 702 LIT le 10/07/2026 (achats du 05/01 au 30/06) et 2 452 017 LIT le 09/10/2026 (troisième trimestre) ; ils comptent à leur date d'achat. Les achats depuis le 01/10/2026 ne sont pas encore brûlés : exclus du score et affichés à part.",
+        "en": "Lighter buys back LIT every day with its trading fees (purchase spread over 24 hours) from treasury account no. 0. Bought LIT are burned quarterly: 15,638,702 LIT on 10 Jul 2026 (purchases from 5 Jan to 30 Jun) and 2,452,017 LIT on 9 Oct 2026 (third quarter); they count at their purchase date. Purchases since 1 Oct 2026 are not burned yet: excluded from the score and shown separately."
       },
       "garde": [
         {
