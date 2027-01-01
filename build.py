@@ -30,6 +30,7 @@ FRAIS_EN_DOUBLE = {("parent#lighter", "Lighter LLP"), ("parent#hyperliquid", "Hy
 FRAIS = OVERVIEW.replace("dailyHoldersRevenue", "{}")  # dailyFees : tout ce que paient les utilisateurs ; dailyRevenue : ce que garde le protocole
 PROTOCOLS = "https://api.llama.fi/lite/protocols2"
 LIBELLES = "https://api.llama.fi/v2/chart/fees/protocol/{}/label-breakdown?dataType=dailyHoldersRevenue"
+DUREE_MAX_DETAIL = 60  # secondes pour lire le détail du service : plus aucun essai ensuite (un essai déjà parti peut durer 90 s)
 LIBELLES_SERVICE = LIBELLES.replace("dailyHoldersRevenue", "dailySupplySideRevenue")  # part des frais qui va à d'autres que le projet et son token
 ECART_LIBELLES = 1e-3    # écart permis entre la somme du détail par libellé et le total de DefiLlama
 MARKETS = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids="
@@ -692,6 +693,8 @@ def detail_du_service():
         sommes = {}
         for source in detail["sources"]:
             jours = get(LIBELLES_SERVICE.format(source), tries=2)
+            if not jours:
+                raise ValueError(f"{source} : réponse vide")
             for jour, montants in jours:
                 if jour > jours[-1][0] - 30 * 86_400:
                     for libelle, montant in montants.items():
@@ -704,8 +707,12 @@ def detail_du_service():
         except Exception as erreur:  # réseau ou réponse imprévue : ne bloque ni les montants ni les autres projets
             return erreur
     choisies = [f for f in fiches if "detail" in f.get("frais", {})]
-    with ThreadPoolExecutor(4) as groupe:
-        lus = {f["gecko_id"]: r for f, r in zip(choisies, groupe.map(essai, choisies))}
+    FIN_LECTURE[0] = time.monotonic() + DUREE_MAX_DETAIL
+    try:
+        with ThreadPoolExecutor(8) as groupe:
+            lus = {f["gecko_id"]: r for f, r in zip(choisies, groupe.map(essai, choisies))}
+    finally:
+        FIN_LECTURE[0] = float("inf")
     pannes = {ident: r for ident, r in lus.items() if isinstance(r, Exception)}
     if pannes:
         print(f"::warning::détail du service illisible pour {', '.join(sorted(pannes))} ({next(iter(pannes.values()))!r}), dernier détail publié gardé")

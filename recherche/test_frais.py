@@ -59,9 +59,9 @@ class Frais(unittest.TestCase):
 
     def test_lecture_du_detail(self):
         fiches = {"fiches": [{"gecko_id": "x", "frais": {"detail": {"sources": ["a", "b"]}}}, {"gecko_id": "y", "frais": {"detail": {"sources": ["c"]}}},
-                             {"gecko_id": "z", "frais": {"service": None}}]}
+                             {"gecko_id": "v", "frais": {"detail": {"sources": ["d"]}}}, {"gecko_id": "z", "frais": {"service": None}}]}
         jour = 86_400
-        reponses = {"a": [[0, {"LP": 1000}], [30 * jour, {"LP": 5, "Zéro": 0}]], "b": [[31 * jour, {"LP": 2.6, "Parrains": 4}]]}
+        reponses = {"a": [[0, {"LP": 1000}], [30 * jour, {"LP": 5, "Zéro": 0}]], "b": [[31 * jour, {"LP": 2.6, "Parrains": 4}]], "d": []}
 
         def get(url, tries):
             source = url.split("/protocol/")[1].split("/")[0]
@@ -71,7 +71,8 @@ class Frais(unittest.TestCase):
         for publie, y in (({"detail": {"x": {"LP": 1}, "y": {"Ancien": 9}}}, {"y": {"Ancien": 9}}), ({}, {})):
             with patch("build.get", side_effect=get), patch("build.lire", side_effect=[fiches, publie]), redirect_stdout(io.StringIO()) as texte:
                 self.assertEqual(build.detail_du_service(), {"x": {"LP": 8, "Parrains": 4}, **y})
-            self.assertIn("::warning::détail du service illisible pour y", texte.getvalue())
+            self.assertIn("::warning::détail du service illisible pour v, y", texte.getvalue())
+            self.assertEqual(build.FIN_LECTURE[0], float("inf"))
         self.assertIn("dailySupplySideRevenue", build.LIBELLES_SERVICE)
 
     def test_sommes_par_projet(self):

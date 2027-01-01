@@ -63,6 +63,24 @@
         "fr": "Créateurs de marchés (HIP-3)",
         "en": "Market creators (HIP-3)"
        }
+      },
+      {
+       "libelles": [
+        "Unit Revenue"
+       ],
+       "nom": {
+        "fr": "Unit, qui apporte le BTC et d'autres cryptos sur le spot",
+        "en": "Unit, which brings BTC and other crypto to the spot market"
+       }
+      },
+      {
+       "libelles": [
+        "HLP"
+       ],
+       "nom": {
+        "fr": "Déposants du coffre HLP",
+        "en": "HLP vault depositors"
+       }
       }
      ]
     }
@@ -734,6 +752,35 @@
        "nom": {
         "fr": "Détenteurs de jupSOL",
         "en": "jupSOL holders"
+       }
+      },
+      {
+       "libelles": [
+        "Gacha Fees To Partners"
+       ],
+       "nom": {
+        "fr": "Partenaires des cartes à collectionner (Collector Crypt, Phygitals)",
+        "en": "Trading card partners (Collector Crypt, Phygitals)"
+       }
+      },
+      {
+       "libelles": [
+        "JupLend Borrow Interests To Fluid",
+        "JupLend Ethena Isolated Market Borrow Interests To Fluid"
+       ],
+       "nom": {
+        "fr": "Fluid, partenaire de Jupiter Lend",
+        "en": "Fluid, Jupiter Lend's partner"
+       }
+      },
+      {
+       "libelles": [
+        "JupSOL Deposit/Withdraw Fees To Sanctum",
+        "JupSOL Staking Rewards To Sanctum"
+       ],
+       "nom": {
+        "fr": "Sanctum, partenaire de jupSOL",
+        "en": "Sanctum, jupSOL's partner"
        }
       }
      ]
@@ -5747,8 +5794,8 @@
         "Maple Yields To Suppliers"
        ],
        "nom": {
-        "fr": "Sky, qui prête les USDS, et épargnants de Spark",
-        "en": "Sky, which lends the USDS, and Spark savers"
+        "fr": "Sky, qui prête les USDS, épargnants de Spark et plateformes partenaires",
+        "en": "Sky, which lends the USDS, Spark savers and partner platforms"
        }
       },
       {
@@ -8488,8 +8535,8 @@
         "Flywheel Share"
        ],
        "nom": {
-        "fr": "Fonds des lancements avec récompenses (« flywheel »)",
-        "en": "Fund of launches with rewards (“flywheel”)"
+        "fr": "Portefeuille « flywheel » des lancements avec récompenses",
+        "en": "“Flywheel” wallet of launches with rewards"
        }
       }
      ]
@@ -11890,8 +11937,8 @@
         "Swap Fees To Coin Creators"
        ],
        "nom": {
-        "fr": "Créateurs de tokens et plateformes de lancement",
-        "en": "Token creators and launch platforms"
+        "fr": "Créateurs de tokens, plateformes de lancement et rachats des tokens lancés",
+        "en": "Token creators, launch platforms and buybacks of the launched tokens"
        }
       },
       {
