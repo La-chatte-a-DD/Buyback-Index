@@ -1013,7 +1013,40 @@
         "fr": "Le Smart Burn Engine rachète des SKY avec l'excédent du protocole et les brûle ; une autre part des revenus est versée en USDS aux stakers de SKY. Le rachat ponctuel de 5,25 M USDS du 19/11/2026 (tout brûlé) est compté. Les SKY distribués aux détenteurs d'USDS augmentent l'offre : ils pèsent dans la dilution. Compté : le Holders Revenue de DefiLlama (rachats + récompenses des stakers).",
         "en": "The Smart Burn Engine buys back SKY with the protocol surplus and burns it; another part of revenue is paid in USDS to SKY stakers. The one-off 5.25M USDS buyback of 19 Nov 2026 (all burned) is counted. SKY distributed to USDS holders increases supply: it weighs in the dilution. Counted: DefiLlama's Holders Revenue (buybacks + staker rewards)."
       },
-      "garde": null,
+      "garde": [
+        {
+          "adresse": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+          "chaine": "Ethereum",
+          "lien": "https://etherscan.io/address/0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+          "contrat": {
+            "fr": "Trésorerie de Sky, un contrat qui reçoit les SKY rachetés ; elle détenait 89,5 M SKY le 01/01/2027 (lu on-chain). Elle verse aussi des SKY à ceux qui stakent.",
+            "en": "Sky treasury, a contract that receives the SKY bought back; it held 89.5M SKY on 1 Jan 2027 (read on-chain). It also pays SKY to stakers."
+          },
+          "qui_peut_retirer": {
+            "fr": "La gouvernance de Sky, par un vote des détenteurs de SKY, exécuté par le contrat de délai 0xbE286431454714F511008713973d3B053A2d38f3.",
+            "en": "Sky governance, through a vote of SKY holders, executed by the delay contract 0xbE286431454714F511008713973d3B053A2d38f3."
+          },
+          "delai": {
+            "fr": "48 heures après le vote (lu on-chain).",
+            "en": "48 hours after the vote (read on-chain)."
+          },
+          "contournement": {
+            "fr": "Le contrat 0x67eaDb3288cceDe034cE95b0511DCc65cf630bB6, qui alimente les récompenses de ceux qui stakent, a déjà l'autorisation de sortir des SKY sans nouveau vote ni délai : jusqu'à 135,0 M le 01/01/2027, plus que le solde de ce jour (lu on-chain).",
+            "en": "The contract 0x67eaDb3288cceDe034cE95b0511DCc65cf630bB6, which funds staking rewards, is already authorized to take SKY out with no new vote or delay: up to 135.0M on 1 Jan 2027, more than that day's balance (read on-chain)."
+          },
+          "verrou": "aucun",
+          "verifie_le": "2027-01-01",
+          "sources": [
+            {
+              "label": {
+                "fr": "Notre lecture on-chain du 01/01/2027",
+                "en": "Our on-chain reading of 1 Jan 2027"
+              },
+              "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/relecture_lot5.json"
+            }
+          ]
+        }
+      ],
       "circulation": {
         "source": "coingecko",
         "date_debut": "2025-12-18",
@@ -10767,7 +10800,37 @@
         "fr": "VVS Finance (DEX sur Cronos) annonce que 0,08 % du montant échangé dans ses pools classiques rachète des VVS, versés aux détenteurs qui les stakent (xVVS). Lu on-chain, un contrat transforme bien sa part des frais en VVS ; il en verse 80 % aux xVVS et 20 % à la trésorerie. La part du protocole sur les pools concentrées va en entier au projet. DefiLlama ne lit pas ces rachats : il applique 0,08 % au montant échangé.",
         "en": "VVS Finance (a DEX on Cronos) says that 0.08% of the amount traded in its classic pools buys back VVS, paid to holders who stake it (xVVS). Read on-chain, a contract does turn its share of fees into VVS; it pays 80% to xVVS and 20% to the treasury. The protocol's share of concentrated pool fees goes entirely to the project. DefiLlama does not read these buybacks: it applies 0.08% to the amount traded."
       },
-      "garde": null,
+      "garde": [
+        {
+          "adresse": "0xe09f3b486c6d45cf7017d5d45dfb3ab35f8a51b8",
+          "chaine": "Cronos",
+          "lien": "https://cronoscan.com/address/0xe09f3b486c6d45cf7017d5d45dfb3ab35f8a51b8",
+          "contrat": {
+            "fr": "Compte ordinaire, pas un contrat ni un multisig, qui reçoit 20 % des VVS rachetés ; il détenait 595 Md VVS le 01/01/2027, rachetés ou non (lu on-chain).",
+            "en": "Ordinary account, not a contract or a multisig, which receives 20% of the VVS bought back; it held 595B VVS on 1 Jan 2027, bought back or not (read on-chain)."
+          },
+          "qui_peut_retirer": {
+            "fr": "Le détenteur de la clé de ce compte ; nous n'avons pas trouvé qui il est.",
+            "en": "The holder of this account's key; we did not find who it is."
+          },
+          "delai": {
+            "fr": "Aucun.",
+            "en": "None."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2027-01-01",
+          "sources": [
+            {
+              "label": {
+                "fr": "Notre lecture on-chain du 01/01/2027",
+                "en": "Our on-chain reading of 1 Jan 2027"
+              },
+              "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/relecture_lot5.json"
+            }
+          ]
+        }
+      ],
       "circulation": null,
       "sources": [
         {
@@ -10904,7 +10967,37 @@
         "fr": "QuickSwap (DEX, surtout sur Polygon) partage ses revenus entre la fondation et la DAO, qui rachète des QUICK avec sa part. DefiLlama compte comme reversée une part fixe des revenus : environ 80 % jusqu'au 06/07/2026, 70 % ensuite. 70 %, c'était la part de la DAO de novembre 2025 à août 2026. Depuis, deux votes l'ont fixée à 20 %, pour trois mois à chaque fois. Tout n'est pas brûlé : d'après un vote de 2025, 40 % de la part de la DAO devait l'être, 50 % allant aux fournisseurs de liquidité et 10 % à la liquidité de la trésorerie. Sur les 39 jours que nous avons pu lire on-chain, 80 % des QUICK sortis des portefeuilles qui reçoivent les frais ont été brûlés (sans compter un aller-retour de 11 M QUICK avec un autre contrat) ; le reste est allé à la trésorerie (13 %) et à un autre portefeuille (8 %).",
         "en": "QuickSwap (a DEX, mainly on Polygon) splits its revenue between the foundation and the DAO, which buys back QUICK with its share. DefiLlama counts a fixed share of revenue as returned: about 80% until 6 Jul 2026, then 70%. 70% was the DAO's share from November 2025 to August 2026. Since then, two votes have set it at 20%, for three months each time. Not everything is burned: according to a 2025 vote, 40% of the DAO's share was to be burned, with 50% going to liquidity providers and 10% to treasury liquidity. Over the 39 days we could read on-chain, 80% of the QUICK that left the wallets receiving the fees was burned (not counting an 11M QUICK round trip with another contract); the rest went to the treasury (13%) and to another wallet (8%)."
       },
-      "garde": null,
+      "garde": [
+        {
+          "adresse": "0x861d45bf90fcd16646459487af406ffd9f2af15c",
+          "chaine": "Polygon",
+          "lien": "https://polygonscan.com/address/0x861d45bf90fcd16646459487af406ffd9f2af15c",
+          "contrat": {
+            "fr": "Trésorerie de la DAO, un coffre à signatures multiples ; elle détenait 245 M QUICK le 01/01/2027, rachetés ou non (lu on-chain).",
+            "en": "DAO treasury, a multisig vault; it held 245M QUICK on 1 Jan 2027, bought back or not (read on-chain)."
+          },
+          "qui_peut_retirer": {
+            "fr": "3 signataires sur 5 (lu on-chain).",
+            "en": "3 out of 5 signers (read on-chain)."
+          },
+          "delai": {
+            "fr": "Aucun trouvé.",
+            "en": "None found."
+          },
+          "contournement": null,
+          "verrou": "aucun",
+          "verifie_le": "2027-01-01",
+          "sources": [
+            {
+              "label": {
+                "fr": "Notre lecture on-chain du 01/01/2027",
+                "en": "Our on-chain reading of 1 Jan 2027"
+              },
+              "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/relecture_lot5.json"
+            }
+          ]
+        }
+      ],
       "circulation": null,
       "sources": [
         {

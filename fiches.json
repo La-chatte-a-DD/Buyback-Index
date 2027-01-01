@@ -1250,6 +1250,10 @@
    },
    "alertes": [
     {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
      "fr": "DefiLlama additionne les rachats et les récompenses de staking : le P/E affiché serait plus haut avec les rachats seuls",
      "en": "DefiLlama adds buybacks and staking rewards together: the P/E shown would be higher with buybacks alone"
     }
@@ -1804,12 +1808,20 @@
    },
    "alertes": [
     {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
      "fr": "Discrétionnaire",
      "en": "Discretionary"
     },
     {
      "fr": "Token multichaîne (CCTP)",
      "en": "Multichain token (CCTP)"
+    },
+    {
+     "fr": "Les 10 M XTEN de la première série sont stakés par Extended : l'adresse n'est pas publiée, et aucune durée de blocage n'a été trouvée",
+     "en": "The 10M XTEN of the first batch is staked by Extended: the address is not published, and no lock-up period was found"
     }
    ],
    "programme": [
@@ -1883,6 +1895,14 @@
       "en": "Crypto Briefing: buyback and burn budget"
      },
      "url": "https://cryptobriefing.com/extended-xten-buyback-burn-budget/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Cryptonews : rapport de l'émetteur, 10 M XTEN gardés et stakés au lieu d'être brûlés (09/12/2026)",
+      "en": "Cryptonews: issuer's report, 10M XTEN kept and staked rather than burned (9 Dec 2026)"
+     },
+     "url": "https://cryptonews.net/news/altcoins/33877476/",
      "type": "tiers"
     }
    ],
@@ -2111,8 +2131,8 @@
    "devenir": {
     "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés puis brûlés, une petite part versée à la trésorerie",
-     "en": "Bought back, then burned, a small part paid to the treasury"
+     "fr": "Rachetés puis brûlés ; une petite part des frais va à la trésorerie, sans rachat",
+     "en": "Bought back, then burned; a small part of fees goes to the treasury, with no buyback"
     }
    },
    "score": 74,
@@ -2401,6 +2421,10 @@
     {
      "fr": "Programmes de rachat précédents : tokens brûlés en plusieurs fois, dont 98,4 M ASTER le 5 fév. 2026 et 43,9 M le 8 déc. 2026",
      "en": "Earlier buyback programs: tokens burned in several rounds, including 98.4M ASTER on February 5, 2026 and 43.9M on December 8, 2026"
+    },
+    {
+     "fr": "77,9 M ASTER rachetés avant décembre 2025 n'ont pas été brûlés : ils ont été mis dans le portefeuille bloqué réservé aux airdrops (source tierce)",
+     "en": "77.9M ASTER bought back before December 2025 was not burned: it was moved to the locked wallet reserved for airdrops (third-party source)"
     },
     {
      "fr": "Depuis le 17 juin 2026 : 99 % des frais quotidiens en achats automatiques (TWAP), tokens versés aux stakers veASTER",
@@ -9480,10 +9504,14 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain le 28/12/2026 : le compte de rachat stake 30,7 M DYDX sur 1 milliard créés. Fin juin 2026, la trésorerie de la DAO en stakait 88,1 M, dont 22,2 M venus des rachats, d'après son bilan.",
-    "en": "Read on-chain on 28 Dec 2026: the buyback account stakes 30.7M DYDX out of 1 billion created. At the end of June 2026, the DAO treasury staked 88.1M, of which 22.2M came from buybacks, according to its update."
+    "fr": "Lu on-chain le 01/01/2027 : le compte de rachat détient 31,1 M DYDX, dont 30,7 M stakés, sur 1 milliard créés. Fin juin 2026, la trésorerie de la DAO stakait 88,1 M DYDX, dont 22,2 M venus des rachats, d'après son bilan.",
+    "en": "Read on-chain on 1 Jan 2027: the buyback account holds 31.1M DYDX, of which 30.7M is staked, out of 1 billion created. At the end of June 2026, the DAO treasury staked 88.1M DYDX, of which 22.2M came from buybacks, according to its update."
    },
    "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
     {
      "fr": "Les DYDX rachetés ne sont ni brûlés ni distribués : ils peuvent être déstakés en 21 jours",
      "en": "The DYDX bought back is neither burned nor distributed: it can be unstaked in 21 days"
@@ -9491,6 +9519,10 @@
     {
      "fr": "La DAO stake elle-même des DYDX : une partie du montant compté pour les stakers lui revient",
      "en": "The DAO itself stakes DYDX: part of the amount counted for stakers goes back to it"
+    },
+    {
+     "fr": "276 des 296 marchés de dYdX Chain sont fermés (lu on-chain le 01/01/2027), dont 27 fermés le 18/12/2026 par les votes n° 409 et 410. Les rachats sont payés par les frais des marchés encore ouverts",
+     "en": "276 of the 296 markets on dYdX Chain are closed (read on-chain on 1 Jan 2027), including 27 closed on 18 Dec 2026 by votes #409 and #410. Buybacks are paid for by the fees of the markets still open"
     }
    ],
    "programme": [
@@ -9501,6 +9533,10 @@
     {
      "fr": "Du 16/12/2025 au 15/12/2026, d'après DefiLlama : 2,15 M$ aux rachats et 0,43 M$ aux stakers, pour 2,73 M$ de revenus",
      "en": "From 16 Dec 2025 to 15 Dec 2026, according to DefiLlama: $2.15M to buybacks and $0.43M to stakers, for $2.73M of revenue"
+    },
+    {
+     "fr": "Vote n° 406, adopté le 18/12/2026 : 3 M USDC de la trésorerie pour la fondation Arcus ; 4,5 % de l'offre d'un éventuel token Arcus seraient réservés à la communauté dYdX",
+     "en": "Vote #406, passed on 18 Dec 2026: 3M USDC from the treasury for the Arcus Foundation; 4.5% of the supply of any future Arcus token would be reserved for the dYdX community"
     }
    ],
    "preuves": [
@@ -9568,9 +9604,41 @@
      },
      "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/dydx-v4/index.ts",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "dYdX Chain : proposition n° 406, fondation Arcus",
+      "en": "dYdX Chain: proposal #406, Arcus Foundation"
+     },
+     "url": "https://dydx-rest.publicnode.com/cosmos/gov/v1/proposals/406",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "dYdX Chain : proposition n° 409, fermeture de 15 marchés",
+      "en": "dYdX Chain: proposal #409, closure of 15 markets"
+     },
+     "url": "https://dydx-rest.publicnode.com/cosmos/gov/v1/proposals/409",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "dYdX Chain : proposition n° 410, fermeture de 12 marchés",
+      "en": "dYdX Chain: proposal #410, closure of 12 markets"
+     },
+     "url": "https://dydx-rest.publicnode.com/cosmos/gov/v1/proposals/410",
+     "type": "on-chain"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain du 01/01/2027",
+      "en": "Our on-chain reading of 1 Jan 2027"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/relecture_lot5.json",
+     "type": "on-chain"
     }
    ],
-   "verifie_le": "2026-12-28",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -13130,10 +13198,10 @@
     "en": "According to the project, 0.08% of the amount traded in classic pools buys back VVS, paid to holders who stake it (xVVS). Read on-chain, a contract does buy back VVS and pays 80% to xVVS, 20% to the treasury."
    },
    "devenir": {
-    "garde": "non",
+    "garde": "en_partie",
     "texte": {
-     "fr": "Rachetés, puis versés à ceux qui stakent",
-     "en": "Bought back, then paid to stakers"
+     "fr": "Rachetés : 80 % versés à ceux qui stakent, 20 % gardés par la trésorerie",
+     "en": "Bought back: 80% paid to stakers, 20% held by the treasury"
     }
    },
    "detention": {
@@ -13142,12 +13210,20 @@
    },
    "alertes": [
     {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
      "fr": "DefiLlama ne mesure pas les rachats : il applique 0,08 % au montant échangé. Du 07/09 au 28/12/2026, nous lisons on-chain 85 114 $ versés aux xVVS, contre 117 227 $ chez DefiLlama : le P/E affiché est donc sans doute trop bas",
      "en": "DefiLlama does not measure the buybacks: it applies 0.08% to the amount traded. From 7 Sep to 28 Dec 2026, we read on-chain $85,114 paid to xVVS, versus $117,227 at DefiLlama: the P/E shown is therefore probably too low"
     },
     {
      "fr": "D'après CoinGecko, 54 % des VVS sont hors circulation. Le contrat de l'équipe, le plus gros détenteur, n'a fait aucun mouvement du 06/09/2026 au 01/01/2027 (lu on-chain)",
      "en": "According to CoinGecko, 54% of VVS is outside circulating supply. The team contract, the largest holder, made no movement from 6 Sep 2026 to 1 Jan 2027 (read on-chain)"
+    },
+    {
+     "fr": "La trésorerie qui garde 20 % des VVS rachetés est un compte ordinaire, pas un contrat ni un multisig ; nous n'avons pas trouvé qui détient sa clé. Il gardait 595 Md VVS le 01/01/2027, dont 12,3 Md reçus des rachats depuis le 26/11/2026, et aucune sortie pendant cette période (lu on-chain)",
+     "en": "The treasury that holds 20% of the VVS bought back is an ordinary account, not a contract or a multisig; we did not find who holds its key. It held 595B VVS on 1 Jan 2027, of which 12.3B received from buybacks since 26 Nov 2026, and no outflow over that period (read on-chain)"
     }
    ],
    "programme": [
@@ -13181,6 +13257,13 @@
       "en": "Contract that buys back VVS (Cronos)"
      },
      "valeur": "0x3bc41521a7bf38b279fc5c3bd6c0dc290767b115"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie qui reçoit 20 % des rachats (Cronos)",
+      "en": "Treasury that receives 20% of buybacks (Cronos)"
+     },
+     "valeur": "0xe09f3b486c6d45cf7017d5d45dfb3ab35f8a51b8"
     }
    ],
    "sources": [
@@ -13231,6 +13314,14 @@
      },
      "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/factory/uniSubgraph.ts",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain du 01/01/2027",
+      "en": "Our on-chain reading of 1 Jan 2027"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/relecture_lot5.json",
+     "type": "on-chain"
     }
    ],
    "verifie_le": "2027-01-01",
@@ -13417,10 +13508,14 @@
     }
    },
    "detention": {
-    "fr": "Lu on-chain le 30/12/2026, sur 1 Md de QUICK : 155 M à l'adresse de burn et 245 M dans la trésorerie de la DAO (coffre à 3 signatures sur 5).",
-    "en": "Read on-chain on 30 Dec 2026, out of 1B QUICK: 155M at the burn address and 245M in the DAO treasury (vault requiring 3 of 5 signatures)."
+    "fr": "Lu on-chain le 01/01/2027, sur 1 Md de QUICK : 155 M à l'adresse de burn et 245 M dans la trésorerie de la DAO (coffre à 3 signatures sur 5).",
+    "en": "Read on-chain on 1 Jan 2027, out of 1B QUICK: 155M at the burn address and 245M in the DAO treasury (vault requiring 3 of 5 signatures)."
    },
    "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
     {
      "fr": "DefiLlama ne mesure pas les rachats : il compte une part fixe des revenus (70 % depuis juillet 2026). Du 21/11 au 29/12/2026, les QUICK brûlés valent 10 974 $ d'après la blockchain, contre 36 802 $ chez DefiLlama : le P/E affiché est donc trop bas",
      "en": "DefiLlama does not measure the buybacks: it counts a fixed share of revenue (70% since July 2026). From 21 Nov to 29 Dec 2026, the QUICK burned is worth $10,974 according to the blockchain, versus $36,802 at DefiLlama: the P/E shown is therefore too low"
@@ -13446,6 +13541,10 @@
     {
      "fr": "Du 21/11 au 29/12/2026 : 4,2 M QUICK brûlés par les portefeuilles qui reçoivent les frais (lu on-chain). Leur valeur égale 21 % des revenus de ces jours",
      "en": "From 21 Nov to 29 Dec 2026: 4.2M QUICK burned by the wallets that receive the fees (read on-chain). Its value equals 21% of revenue on those days"
+    },
+    {
+     "fr": "Du 03/12/2026 au 01/01/2027, les portefeuilles qui reçoivent les frais ont envoyé 0,40 M QUICK à la trésorerie et 0,28 M à un portefeuille ordinaire dont le propriétaire n'est pas identifié. Ce dernier a aussi reçu 1,00 M QUICK d'un contrat (lu on-chain)",
+     "en": "From 3 Dec 2026 to 1 Jan 2027, the wallets that receive the fees sent 0.40M QUICK to the treasury and 0.28M to an ordinary wallet whose owner is not identified. The latter also received 1.00M QUICK from a contract (read on-chain)"
     }
    ],
    "preuves": [
@@ -13476,6 +13575,13 @@
       "en": "DAO treasury (Polygon)"
      },
      "valeur": "0x861d45bf90fcd16646459487af406ffd9f2af15c"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille qui reçoit une part des QUICK, propriétaire pas identifié (Polygon)",
+      "en": "Wallet that receives part of the QUICK, owner not identified (Polygon)"
+     },
+     "valeur": "0x96e363c9411a8e2aee6711ab74e468f39bbd386f"
     }
    ],
    "sources": [
@@ -13518,9 +13624,17 @@
      },
      "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/quickswap-v2.ts",
      "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Notre lecture on-chain du 01/01/2027",
+      "en": "Our on-chain reading of 1 Jan 2027"
+     },
+     "url": "https://github.com/La-chatte-a-DD/Buyback-Index/blob/main/recherche/relecture_lot5.json",
+     "type": "on-chain"
     }
    ],
-   "verifie_le": "2026-12-30",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
