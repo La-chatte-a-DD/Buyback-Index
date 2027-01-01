@@ -213,8 +213,8 @@ code{font-size:14px;overflow-wrap:anywhere}
   .list[data-sort=pe] .peall{grid-area:3/1/auto/-1}
   .list .group th,.list .empty{display:block}
 }
-/* Très petits écrans : « Rachats » et « Market cap » ne tiennent pas côte à côte. */
-@media(max-width:349px){.list[data-sort=pe] .value{grid-area:3/1/auto/-1;text-align:start}.list[data-sort=pe] .peall{grid-area:4/1/auto/-1}}
+/* Petits écrans : « Rachats » et « Market cap » ne tiennent pas côte à côte. */
+@media(max-width:374px){.list[data-sort=pe] .value{grid-area:3/1/auto/-1;text-align:start}.list[data-sort=pe] .peall{grid-area:4/1/auto/-1}}
 @media(max-width:374px){.sorts .btn{padding:0 11px}.sorts>span{white-space:nowrap}.nav{gap:6px;font-size:14px}.brand{font-size:18px;gap:8px}}
 @media(max-width:859px) and (min-width:600px){.legend{flex-direction:row}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
