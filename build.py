@@ -66,6 +66,8 @@ RACHATS_LUS = {"spark-2": {"groupe": "parent#spark", "slug": "spark", "depuis": 
 # montant de DefiLlama : un projet corrigé reste affiché. Preuves : recherche/montants_30_jours.py et les fiches.
 PRODUITS_RETIRES = {"parent#pancakeswap": {"Pancake Prediction"},  # frais versés à la trésorerie depuis le 15/06/2026
                     "parent#raydium": {"LaunchLab"},               # burn annoncé, introuvable on-chain
+                    "parent#gmx": {"GMX Solana"},                  # rachats de GT, le token de GMTrade, pas de GMX
+                    "parent#ekubo": {"STONX"},                     # frais versés aux votants veSTONX, un autre token
                     "parent#nexus-mutual": {"Nexus Mutual Insurance"}}  # primes gardées dans le fonds commun : ni rachat, ni versement
 # Part d'un produit qui va aux détenteurs d'un autre token, sur une blockchain donnée (« Elysium RAM » n'est pas le RAM).
 # secours : fraction gardée mesurée le 01/01/2027, utilisée si le détail manque.
@@ -567,7 +569,8 @@ def lots_mensuels(recus, retard=40):
 def rounds_utiles(lire_round, rounds, partage=True):
     """{round: lecture}, sans lire l'intérieur d'une période où le compteur de frais (5e valeur) n'a pas bougé : la plupart des opérateurs
     ne partagent rien pendant des semaines. Un compteur à 0 veut dire « pas mis à jour ce round-là » : on lit alors plus finement, sauf si l'opérateur
-    ne partage rien aujourd'hui (partage=False) et que le compteur est le même aux deux bouts."""
+    ne partage rien aujourd'hui (partage=False) et que le compteur est le même aux deux bouts. Limite : un opérateur qui vient de passer
+    sa part à 0 et dont le compteur vaut 0 aux deux bouts peut cacher un versement (aucun cas le 01/01/2027, lecture complète comparée)."""
     lus = {r: lire_round(r) for r in (rounds[0], rounds[-1])}
 
     def entre(a, b):

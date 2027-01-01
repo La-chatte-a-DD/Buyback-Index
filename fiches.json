@@ -1062,6 +1062,10 @@
     {
      "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
      "en": "Buyback rules changed several times since 2025"
+    },
+    {
+     "fr": "DefiLlama ajoute aux rachats de GMX ceux de GT, le token de GMTrade, qui gère la version Solana : 1,33 M$ sur 1,65 M$ en 30 jours au 01/01/2027. Le montant et le P/E affichés ne comptent que les rachats de GMX",
+     "en": "DefiLlama adds to the GMX buybacks those of GT, the token of GMTrade, which runs the Solana version: $1.33M out of $1.65M over 30 days as of 1 Jan 2027. The amount and the P/E shown only count GMX buybacks"
     }
    ],
    "programme": [
@@ -11612,6 +11616,10 @@
     {
      "fr": "Pour être adoptée, une proposition doit réunir 3,25 M EKUBO pour ; Ekubo, Inc. en a reçu 3,33 M",
      "en": "To pass, a proposal needs 3.25M EKUBO in favour; Ekubo, Inc. received 3.33M"
+    },
+    {
+     "fr": "DefiLlama compte aussi les frais versés aux votants de STONX, un autre token : le montant et le P/E affichés les retirent",
+     "en": "DefiLlama also counts the fees paid to STONX voters, another token: the amount and the P/E shown leave them out"
     }
    ],
    "programme": [

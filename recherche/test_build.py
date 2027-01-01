@@ -313,7 +313,7 @@ class TestRachatsLus(unittest.TestCase):
             autres = set(build.parts_autres_tokens())
         finally:
             os.chdir(ancien)
-        attendus = {"pancakeswap-token", "raydium", "nxm", "ramses"} | set(build.LIBELLES_RETIRES) | autres
+        attendus = {"pancakeswap-token", "raydium", "gmx", "ekubo-protocol", "nxm", "ramses"} | set(build.LIBELLES_RETIRES) | autres
         self.assertEqual(ensemble("CORRECTED"), attendus)
         connus = {f["gecko_id"] for f in json.loads((RACINE / "fiches.json").read_text(encoding="utf-8"))["fiches"]}
         self.assertLessEqual(ensemble("READ_ONCHAIN") | ensemble("MEASURED") | ensemble("CORRECTED"), connus)
