@@ -386,16 +386,20 @@ class TestLecturesDuJour(unittest.TestCase):
 
     def test_sun_un_lot_par_mois(self):
         """Le montant reste stable la veille et le lendemain d'un lot ; un vrai arrêt le fait baisser."""
-        lots = lambda attente: [(attente + 31 * n, 1e6, 310) for n in range(4)]
+        def montants(recus):
+            with redirect_stdout(io.StringIO()) as texte:
+                resultat = {c: round(v) for c, v in build.lots_mensuels(recus).items()}
+            return resultat, "::warning::" in texte.getvalue()
+        lots = lambda attente: [(attente + 31 * n + k / 10000, 5e5, 155, True) for n in range(4) for k in (0, 3)]  # deux envois par lot
         for attente in (0.1, 15, 30.9):
-            montants = build.lots_mensuels(lots(attente))
-            self.assertEqual({c: round(v) for c, v in montants.items()}, {"r30": 300, "r7": 70, "rp": 300}, attente)
-        self.assertEqual(round(build.lots_mensuels(lots(75))["r30"]), 0)
-        self.assertEqual(build.lots_mensuels([]), {"r30": 0, "r7": 0, "rp": 0})
-        morceaux = [(age + k / 10000, t / 2, d / 2) for age, t, d in lots(1) for k in (0, 3)]  # un lot arrive en plusieurs envois
-        self.assertEqual(round(build.lots_mensuels(morceaux)["r30"]), 300)
-        petit = build.lots_mensuels([*lots(1), (10, 5, 31)])  # un petit envoi est rattaché au lot suivant
-        self.assertEqual(round(petit["r30"]), 330)
+            self.assertEqual(montants(lots(attente)), ({"r30": 300, "r7": 70, "rp": 300}, False), attente)
+        self.assertEqual(montants(lots(75)), ({"r30": 0, "r7": 0, "rp": 250}, True))
+        self.assertEqual(montants([]), ({"r30": 0, "r7": 0, "rp": 0}, True))
+        autre = (10, 2e6, 31, False)  # gros envoi d'une autre adresse : ne compte pas comme un lot, attend le lot suivant
+        self.assertEqual(montants([*lots(20), autre])[0]["r30"], 300)
+        self.assertEqual(montants([*lots(1), autre])[0]["r30"], 330)
+        parasites = [(n * 4, 1, 0.01, qui) for n in range(30) for qui in (True, False)]
+        self.assertEqual(montants([*lots(1), *parasites])[0]["r30"], 300)
 
     def test_plus_de_temps(self):
         lecture = Mock()

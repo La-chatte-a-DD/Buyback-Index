@@ -525,7 +525,7 @@ def lire_beefy():
 
 def lire_sun():
     """SUN rachetés par SunSwap, SunPump et SunX : tokens reçus par le contrat SunBar (TRON), qui les garde jusqu'au burn."""
-    sun, contrat = "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S", "TP1VirfLotFs6QCTKUgSfP4eNVdU3UcAvJ"
+    sun, contrat, sunmaker = "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S", "TP1VirfLotFs6QCTKUgSfP4eNVdU3UcAvJ", "THu6ConqvZ3phYHeNTDyW9aE3pGypwBsP6"
     maintenant, prix, recus = time.time(), prix_par_jour("sun-token", 120), []
     url = (f"{TRONGRID}{contrat}/transactions/trc20?only_to=true&limit=200&contract_address={sun}"
            f"&min_timestamp={int((maintenant - 118 * 86_400) * 1000)}")
@@ -535,28 +535,33 @@ def lire_sun():
             raise ValueError("réponse de TronGrid invalide")
         for e in page["data"]:
             instant, montant = e["block_timestamp"] / 1000, int(e["value"]) / 1e18
-            recus.append(((maintenant - instant) / 86_400, montant, montant * prix_a(prix, datetime.fromtimestamp(instant, timezone.utc).date())))
+            recus.append(((maintenant - instant) / 86_400, montant, montant * prix_a(prix, datetime.fromtimestamp(instant, timezone.utc).date()),
+                          e["from"] == sunmaker))
         url = ((page.get("meta") or {}).get("links") or {}).get("next")
     return lots_mensuels(recus)
 
 
-def lots_mensuels(recus, gros=500_000, retard=40):
-    """Les SUN arrivent en un lot par mois. Chaque lot est réparti sur les jours écoulés depuis le lot d'avant, et les 30 jours finissent
-    au dernier lot : sinon le montant tomberait à 0 la veille d'un lot et doublerait certains jours. recus : [(âge en jours, tokens,
-    dollars)]. Un petit envoi est rattaché au lot suivant. Sans lot depuis « retard » jours, le montant baisse pour de bon."""
-    lots, en_attente = [], 0  # [âge du dernier envoi du lot, tokens, dollars], du plus ancien au plus récent
-    for age, tokens, dollars in sorted(recus, reverse=True):
-        if lots and lots[-1][0] - age < 5:
-            lots[-1] = [age, lots[-1][1] + tokens, lots[-1][2] + dollars]
+def lots_mensuels(recus, retard=40):
+    """SunMaker envoie ses achats en un lot par mois. Chaque lot est réparti sur les jours écoulés depuis le lot d'avant, et les 30 jours
+    finissent au dernier lot : sinon le montant tomberait à 0 la veille d'un lot et doublerait certains jours. recus : [(âge en jours,
+    tokens, dollars, envoyé par SunMaker ?)]. Un envoi d'une autre adresse est rattaché au lot suivant ; un envoi de moins de 1 000 SUN est
+    ignoré (n'importe qui peut en envoyer). Sans lot depuis « retard » jours, le montant baisse pour de bon."""
+    lots, en_attente = [], 0  # [âge du dernier envoi du lot, dollars], du plus ancien au plus récent
+    for age, tokens, dollars, mensuel in sorted(recus, reverse=True):
+        if tokens < 1000:
+            continue
+        if not mensuel:
+            en_attente += dollars
+        elif lots and lots[-1][0] - age < 5:
+            lots[-1] = [age, lots[-1][1] + dollars + en_attente]
+            en_attente = 0
         else:
-            lots.append([age, tokens, dollars])
-    grands = []
-    for age, tokens, dollars in lots:
-        if tokens >= gros:
-            grands.append((age, dollars + en_attente))
-        en_attente = 0 if tokens >= gros else en_attente + dollars
-    decalage = min(grands[-1][0], retard) if grands else 0
-    return repartir([(avant - decalage, age - decalage, dollars) for (avant, _), (age, dollars) in zip(grands, grands[1:])])
+            lots.append([age, dollars + en_attente])
+            en_attente = 0
+    if not lots or lots[-1][0] > retard:
+        print("::warning::SUN : aucun lot de rachats depuis plus de 40 jours (arrêt, ou nouvelle adresse à vérifier)")
+    decalage = min(lots[-1][0], retard) if lots else 0
+    return repartir([(avant - decalage, age - decalage, dollars) for (avant, _), (age, dollars) in zip(lots, lots[1:])])
 
 
 def lire_livepeer():

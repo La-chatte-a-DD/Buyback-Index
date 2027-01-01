@@ -7227,8 +7227,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama ne compte que la part de SunSwap V2. Le montant et le P/E affichés utilisent tous les SUN reçus par le contrat qui les garde jusqu'au burn (lu on-chain chaque jour). Ils arrivent en un lot à la fin de chaque mois : le montant est celui du dernier lot, ramené à 30 jours",
-     "en": "DefiLlama only counts the SunSwap V2 share. The amount and the P/E shown use all the SUN received by the contract that holds them until the burn (read on-chain every day). They arrive in one batch at the end of each month: the amount is that of the latest batch, scaled to 30 days"
+     "fr": "DefiLlama ne compte que la part de SunSwap V2. Le montant et le P/E affichés utilisent tous les SUN reçus par le contrat qui les garde jusqu'au burn (lu on-chain chaque jour). Ils arrivent surtout en un lot à la fin de chaque mois : le montant est celui du dernier lot, ramené à 30 jours",
+     "en": "DefiLlama only counts the SunSwap V2 share. The amount and the P/E shown use all the SUN received by the contract that holds them until the burn (read on-chain every day). They mostly arrive in one batch at the end of each month: the amount is that of the latest batch, scaled to 30 days"
     }
    ],
    "programme": [
@@ -13395,8 +13395,8 @@
      "en": "DefiLlama counts only part of revenue: $0.47M from June to November 2026, versus $0.71M in Stake DAO's monthly reports. The gap is close to Votemarket fees ($0.26M), which are missing from its calculation"
     },
     {
-     "fr": "Le montant affiché comprend des incitations de vote payées par des tiers (0,12 M$ de janvier à mi-décembre 2026), comptées ici comme pour tous les projets. Les rapports de Stake DAO ne les comptent pas comme versées aux détenteurs",
-     "en": "The amount shown includes vote incentives paid by third parties ($0.12M from January to mid-December 2026), counted here as for every project. Stake DAO's reports do not count them as paid to holders"
+     "fr": "Le montant affiché comprend des incitations de vote payées par des tiers (environ un tiers du montant au 01/01/2027), comptées ici comme pour tous les projets. Les rapports de Stake DAO ne les comptent pas comme versées aux détenteurs",
+     "en": "The amount shown includes vote incentives paid by third parties (about a third of the amount as of 1 Jan 2027), counted here as for every project. Stake DAO's reports do not count them as paid to holders"
     },
     {
      "fr": "Les rapports ne disent pas ce que deviennent les SDT rachetés jusqu'en août 2026. Depuis septembre, cet argent va à la liquidité du SDT",
