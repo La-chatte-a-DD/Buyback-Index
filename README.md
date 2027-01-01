@@ -30,7 +30,7 @@ The full rules, the exceptions and the limits are on the site's [Method](https:/
 | `data.json` | The figures shown, recalculated every hour |
 | `build.py` | The script that calculates `data.json` |
 | `fiches.json` | The project profiles and their sources |
-| `notes_e21.json` | Who can withdraw the tokens held, and the supply in circulation over a year |
+| `notes_e21.json` | Who can withdraw the tokens held, and the supply in circulation over up to a year |
 | `onchain.json`, `verifs.json` | Figures read on-chain by the robot, and the contracts checked |
 | `recherche/` | On-chain measurement scripts, their results and tests |
 | `archivage/` | One archive per day, and the list of profiles to check again |
@@ -80,7 +80,7 @@ Les règles complètes, les exceptions et les limites sont sur la page [Méthode
 | `data.json` | Les chiffres affichés, recalculés toutes les heures |
 | `build.py` | Le script qui calcule `data.json` |
 | `fiches.json` | Les fiches des projets et leurs sources |
-| `notes_e21.json` | Qui peut retirer les tokens gardés, et le nombre de tokens en circulation sur un an |
+| `notes_e21.json` | Qui peut retirer les tokens gardés, et le nombre de tokens en circulation sur un an au plus |
 | `onchain.json`, `verifs.json` | Les chiffres lus on-chain par le robot, et les contrats contrôlés |
 | `recherche/` | Les scripts de mesure on-chain, leurs résultats et les tests |
 | `archivage/` | Une archive par jour, et la liste des fiches à relire |
