@@ -53,7 +53,9 @@ BURNS_LUS = {"pulsex": {"rpc": "https://pulsechain-rpc.publicnode.com", "contrat
 # Rachats lus on-chain : tokens arrivés sur l'adresse de rachat, quand DefiLlama suit encore l'ancienne. Spark : depuis le
 # bloc où le multisig a reçu le stock de l'ancienne adresse (04/12/2026), tous les SPK reçus sont achetés sur le marché
 # (CoW Protocol ; vérifié transfert par transfert jusqu'au 01/01/2027, recherche/rachats_spark.py). DefiLlama reste utilisé
-# pour les jours d'avant « depuis », jamais après : s'il se corrige, rien n'est compté deux fois.
+# pour les jours d'avant « depuis », jamais après : s'il se corrige, rien n'est compté deux fois. Limite : tout SPK reçu compte,
+# quel que soit l'expéditeur ; relancer recherche/rachats_spark.py de temps en temps, et avant octobre 2027, quand des SPK non
+# réclamés par les stakers pourront être repris.
 RACHATS_LUS = {"spark-2": {"groupe": "parent#spark", "slug": "spark", "depuis": "2026-12-04", "premier_bloc": 26_559_388,
                            "rpc": "https://eth.drpc.org", "contrat": "0xc20059e0317DE91738d13af027DfC4a50781b066",
                            "adresse": "0x2e1b01adabb8d4981863394bea23a1263cbaedfc", "decimales": 18, "secondes_par_bloc": 12}}
@@ -90,7 +92,7 @@ def rpc(url, methode, params, essais=4):
         try:
             with urllib.request.urlopen(requete, timeout=30) as reponse:
                 contenu = json.load(reponse)
-            if not isinstance(contenu, dict) or contenu.get("result") is None:
+            if not isinstance(contenu, dict) or contenu.get("result") in (None, "0x"):  # « 0x » : nœud en retard, pas un 0
                 raise ValueError(f"réponse JSON-RPC invalide : {str(contenu)[:200]}")
             return contenu["result"]
         except (OSError, ValueError, HTTPException) as erreur:
