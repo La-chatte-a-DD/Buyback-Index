@@ -401,6 +401,25 @@ class TestLecturesDuJour(unittest.TestCase):
         parasites = [(n * 4, 1, 0.01, qui) for n in range(30) for qui in (True, False)]
         self.assertEqual(montants([*lots(1), *parasites])[0]["r30"], 300)
 
+    def test_livepeer_rounds_utiles(self):
+        """Mêmes versements qu'en lisant chaque round, avec beaucoup moins de lectures."""
+        rounds, compteurs, lectures = range(100, 196), {}, []
+        for r in rounds:  # le compteur monte aux rounds 130 et 171 ; certains rounds ne sont pas mis à jour (0)
+            compteurs[r] = [1, 0, 0, 10, 0 if r in (110, 111, 150) else 5 + 3 * (r >= 130) + 2 * (r >= 171)]
+        lus = build.rounds_utiles(lambda r: lectures.append(r) or compteurs[r], rounds)
+        hausses, avant = [], 0
+        for r in sorted(lus):
+            if lus[r][4] > avant > 0:
+                hausses.append((r, lus[r][4] - avant))
+            avant = lus[r][4] or avant
+        self.assertEqual(hausses, [(130, 3), (171, 2)])
+        self.assertLess(len(lectures), 40)
+        lectures.clear()
+        build.rounds_utiles(lambda r: lectures.append(r) or [1, 0, 0, 10, 0], rounds, partage=False)
+        self.assertEqual(lectures, [100, 195])  # ne partage rien : deux lectures suffisent
+        for r, _ in hausses:
+            self.assertIn(r - 1, lus)  # compteur de récompenses du round d'avant, utilisé dans le calcul
+
     def test_plus_de_temps(self):
         lecture = Mock()
         self.assertEqual(self.lancer(None, lecture, limite=-1)[0], [100, 20, 90])
