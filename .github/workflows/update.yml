@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # la dernière version, même si ce passage a attendu la fin du précédent
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,18 +28,25 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data.json onchain.json
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "Mise à jour des données"
+          # Ces deux fichiers sont recalculés en entier à chaque passage : on repart de la dernière version de main et on y
+          # pose les nouveaux. Une fusion ligne par ligne échouerait dès qu'un autre passage a publié entre-temps.
+          copie="$(mktemp -d)"
+          cp data.json onchain.json "$copie/"
           for essai in 1 2 3; do
-            if git pull --rebase origin main && git push origin HEAD:main; then
+            if ! git fetch origin main; then
+              sleep 5
+              continue
+            fi
+            git reset --hard FETCH_HEAD
+            cp "$copie/data.json" "$copie/onchain.json" .
+            git add data.json onchain.json
+            if git diff --cached --quiet; then
               exit 0
             fi
-            git rebase --abort || true
-            if [ "$essai" -lt 3 ]; then
-              sleep 5
+            git commit -m "Mise à jour des données"
+            if git push origin HEAD:main; then
+              exit 0
             fi
+            sleep 5
           done
           exit 1
