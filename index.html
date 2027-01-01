@@ -152,6 +152,16 @@ body:has(#fiche[open]){overflow:hidden}
 .hundred{display:flex;align-items:center;gap:20px}
 .hundred svg{flex:none;width:132px;height:132px}
 .hundred p{font-size:17px}
+.shares{display:flex;height:30px;margin-block:4px 14px;border:2px solid var(--rule)}
+.shares i,.share-key{background:var(--bar)}
+.shares i+i{border-inline-start:2px solid var(--rule)}
+.fiche-body .share-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.share-list li{display:grid;grid-template-columns:20px 1fr auto;gap:0 12px;align-items:start}
+.share-key{width:20px;height:20px;margin-top:2px;border:2px solid var(--rule)}
+.share-list strong{font-size:18px;white-space:nowrap}
+.part-autre{background:var(--bar-2)!important}
+.part-reste{background:var(--rest)!important}
+.part-service{background:var(--bg)!important}
 .facts{display:grid;gap:10px}
 .facts dt{font-weight:700}
 .facts dd{color:var(--mut)}
@@ -308,6 +318,11 @@ const translations = {
     spotLong:"The last week is well below the monthly pace: this often follows an isolated buyback, or a payment made once a month.",
     tokensColumn:"Tokens counted", valueColumn:"Value", marketCap:"Market cap", circulating:"tokens in circulation", fdv:"FDV", allTokens:"all existing tokens", plannedTokens:"all planned tokens",
     peShort:"P/E is the token's value compared with one year of buybacks.",
+    feesTitle:"Where does $100 of fees go?", feesIntro:total=>"Users paid "+total+" in fees over 30 days. For every $100:",
+    feesHolders:{non:"Buybacks, burns and payments to the token's holders",attente:"Buybacks, waiting for a burn",en_partie:"Buybacks and payments, part of them kept by the project",oui:"Buybacks, kept by the project"}, feesRest:"Project, or not paid out yet", feesService:"Those who provide the service",
+    feesDollars:n=>"$"+n, feesLess:"under $1", feesSource:"Fees and revenue: DefiLlama. Buybacks and payments: the amount shown above.",
+    feesNone:"We do not show the split for this project.", feesNoData:"We have no recent fee figures for this project, so we cannot show the split.",
+    feesTooMuch:(amount,fees,revenue)=>"Over 30 days, "+amount+" was bought back or paid out, for "+fees+" of fees, of which "+revenue+" was kept by the protocol. That is more than this revenue: the money also comes from another period, a reserve or other income, so a split of $100 would be wrong.",
     fate:"What happens to these tokens?", heldAmount:(amount,from,to)=>"Bought back from "+from+" to "+to+", and still held on that last date: "+amount+".", custodyAlso:"The project also holds tokens it bought back, at these addresses.", custody:"Who can withdraw the tokens held",
     custodyContract:"Contract", custodyWho:"Who can withdraw", custodyDelay:"Delay before withdrawal", custodyBypass:"Bypass role",
     custodyLock:"Lock", custodyChecked:"Checked on-chain on",
@@ -342,6 +357,9 @@ const translations = {
 </ul>
 <p>Fees burned by blockchains (ETH, TRX…) are not counted. Payments made by third parties to attract votes (“bribes”) are counted when they go to the token's holders, for every project. Not every project has been read this way yet. For THENA, GODL, Hookit, Metaplex and Orca, for example, DefiLlama calculates the amount without measuring the purchases or payments, and we have not been able to replace it.</p>
 <p>A project sometimes receives part of the payments itself, with its own locked tokens. That part is not deducted from the amount; the profile mentions it when we have measured it.</p>
+<h2>Where $100 of fees goes</h2>
+<p>Each profile splits the fees users paid over 30 days: those who provide the service (liquidity providers, lenders, operators, creators…), the project, and the token's holders. Fees and revenue come from DefiLlama; the holders' share is the amount shown on the site. What a project has not paid out yet is counted with the project.</p>
+<p>The split is not shown when it would be wrong: when more was paid out than the revenue of those 30 days, when DefiLlama only knows part of what customers pay, or when its split is wrong (THENA, Aster). The profile then says why. A large or small share says nothing about the quality of a project: a lender or a liquidity provider also has to be paid.</p>
 <h2>What happens to the tokens</h2>
 <p>A solid bar: the tokens are burned, or the value is paid to holders. A hatched bar: the tokens or the money stay with the project (reserve, treasury, fund), all or part of them, and could be used or sold. Tokens waiting for a burn that takes place less than about once a month are hatched too.</p>
 <p>Burned means sent to an address with no private key and no withdrawal function in its code, or removed from the supply. For ORE we use the project's own word, “buried”, because these tokens can be issued again. GODL can also be issued again after a burn.</p>
@@ -394,6 +412,11 @@ const translations = {
     spotLong:"La dernière semaine est très en dessous du rythme du mois : c'est souvent la suite d'un rachat isolé, ou d'un versement fait une fois par mois.",
     tokensColumn:"Tokens comptés", valueColumn:"Valeur", marketCap:"Market cap", circulating:"tokens en circulation", fdv:"FDV", allTokens:"tous les tokens existants", plannedTokens:"tous les tokens prévus",
     peShort:"Le P/E est la valeur du token comparée à un an de rachats.",
+    feesTitle:"Où vont 100 $ de frais ?", feesIntro:total=>"Les utilisateurs ont payé "+total+" de frais en 30 jours. Sur 100 $ :",
+    feesHolders:{non:"Rachats, burns et versements aux détenteurs du token",attente:"Rachats, en attente d'un burn",en_partie:"Rachats et versements, dont une partie gardée par le projet",oui:"Rachats, gardés par le projet"}, feesRest:"Projet, ou pas encore versé", feesService:"Ceux qui fournissent le service",
+    feesDollars:n=>n+" $", feesLess:"moins de 1 $", feesSource:"Frais et revenus : DefiLlama. Rachats et versements : le montant affiché plus haut.",
+    feesNone:"Nous n'affichons pas le partage pour ce projet.", feesNoData:"Nous n'avons pas de chiffres de frais récents pour ce projet : le partage ne peut pas être affiché.",
+    feesTooMuch:(amount,fees,revenue)=>"En 30 jours, "+amount+" ont été rachetés ou versés, pour "+fees+" de frais, dont "+revenue+" gardés par le protocole. C'est plus que ces revenus : l'argent vient aussi d'une autre période, d'une réserve ou d'autres recettes. Un partage de 100 $ serait donc faux.",
     fate:"Que deviennent ces tokens ?", heldAmount:(amount,from,to)=>"Rachetés du "+from+" au "+to+", et encore gardés à cette dernière date : "+amount+".", custodyAlso:"Le projet garde aussi des tokens qu'il a rachetés, à ces adresses.", custody:"Qui peut retirer les tokens gardés",
     custodyContract:"Contrat", custodyWho:"Qui peut retirer", custodyDelay:"Délai avant retrait", custodyBypass:"Rôle de contournement",
     custodyLock:"Verrou", custodyChecked:"Vérifié on-chain le",
@@ -427,6 +450,9 @@ const translations = {
 </ul>
 <p>Les frais brûlés par les blockchains (ETH, TRX…) ne sont pas comptés. Les primes payées par des tiers pour attirer des votes (« bribes ») sont comptées quand elles vont aux détenteurs du token, pour tous les projets. Tous les projets n'ont pas encore été lus ainsi. Pour THENA, GODL, Hookit, Metaplex et Orca, par exemple, DefiLlama calcule le montant sans mesurer les achats ou les versements, et nous n'avons pas pu le remplacer.</p>
 <p>Un projet touche parfois lui-même une part des versements, avec ses propres tokens bloqués. Cette part n'est pas déduite du montant ; la fiche en parle quand nous l'avons mesurée.</p>
+<h2>Où vont 100 $ de frais</h2>
+<p>Chaque fiche partage les frais payés par les utilisateurs en 30 jours : ceux qui fournissent le service (fournisseurs de liquidité, prêteurs, opérateurs, créateurs…), le projet, et les détenteurs du token. Les frais et les revenus viennent de DefiLlama ; la part des détenteurs est le montant affiché sur le site. Ce qu'un projet n'a pas encore versé est compté avec le projet.</p>
+<p>Le partage n'est pas affiché quand il serait faux : quand le projet a versé plus que ses revenus de ces 30 jours, quand DefiLlama ne connaît qu'une partie de ce que paient les clients, ou quand sa répartition est fausse (THENA, Aster). La fiche dit alors pourquoi. Une part grande ou petite ne dit rien de la qualité d'un projet : un prêteur ou un fournisseur de liquidité doit aussi être payé.</p>
 <h2>Ce que deviennent les tokens</h2>
 <p>Barre pleine : les tokens sont brûlés, ou la valeur est versée aux détenteurs. Barre hachurée : les tokens ou l'argent restent au projet (réserve, trésorerie, fonds), en tout ou en partie, et pourraient être utilisés ou vendus. Les tokens qui attendent un burn fait moins d'une fois par mois environ sont aussi hachurés.</p>
 <p>Brûlé veut dire envoyé à une adresse sans clé privée et sans fonction de retrait dans son code, ou retiré de l'offre. Pour ORE, nous gardons le mot du projet, « enterrés », car ces tokens peuvent être émis à nouveau. Des GODL brûlés peuvent l'être aussi.</p>
@@ -475,7 +501,7 @@ function money(v,round=false){
 const capText = () => money(PE_MIN_MARKET_CAP,true);
 
 let T = translations.en, locale = "en", language = "en";
-let ITEMS = [], marketUpdated = null, marketStatus = "loading", ficheStatus = "loading";
+let FEES = {}, ITEMS = [], marketUpdated = null, marketStatus = "loading", ficheStatus = "loading";
 let page = "ranking", sort = "amount", expanded = false;
 let activeFiche = null, opener = null, onchainTokens = {}, notes = {};
 const ficheById = new Map(), ficheByGecko = new Map();
@@ -522,6 +548,7 @@ function validFiches(data){
     return (f.gecko_id === null || typeof f.gecko_id === "string") &&
       ["sources_revenus","resume"].every(key => bilingual(f[key])) &&
       !!f.devenir && HELD.has(f.devenir.garde) && bilingual(f.devenir.texte) &&
+      (f.frais === undefined || (!!f.frais && ["sans","service","autre_token","reste","note"].every(key => f.frais[key] == null || bilingual(f.frais[key])))) &&
       // Fiche courte (nouveaux tokens) : qui détient les tokens, sans equity, équipe ni stock bloqué.
       (f.format === "courte"
         ? bilingual(f.detention) && FULL_ONLY.every(key => !Object.hasOwn(f,key))
@@ -767,6 +794,44 @@ const links = sources => sources.flatMap(source => {
 });
 const copyButton = value => '<button type="button" class="copy" data-copy="'+esc(value)+'">'+T.copy+'</button>';
 
+/* « Où vont 100 $ de frais ? » : même calcul pour tous les projets, sur 30 jours.
+   frais = ce que paient les utilisateurs ; revenus = ce que garde le protocole ; llama = montant reversé d'après DefiLlama ;
+   reverse = montant affiché sur le site, corrigé. L'écart entre les deux derniers va à un autre token, aux opérateurs ou au projet. */
+function feeShares(config,[fees,revenue,llama],returned){
+  if(!(fees > 0))return {why:"noData"};
+  const gap = Math.max(0,llama-returned);
+  const other = config.autre_token ? gap : 0;
+  const service = Math.max(0,fees-revenue)+(config.ecart === "service" ? gap : 0);
+  const rest = fees-service-other-returned;
+  if(rest < -0.02*fees)return {why:"tooMuch"};
+  const parts = [["detenteurs",returned],["autre",other],["reste",Math.max(0,rest)],["service",service]];
+  const total = parts.reduce((sum,[,v]) => sum+v,0);
+  // Arrondi au dollar : les dollars qui manquent vont aux plus grands restes, le total fait toujours 100.
+  const exact = parts.map(([key,v]) => ({key,exact:100*v/total,dollars:Math.floor(100*v/total)}));
+  let missing = 100-exact.reduce((sum,x) => sum+x.dollars,0);
+  for(const x of [...exact].sort((a,b) => (b.exact-b.dollars)-(a.exact-a.dollars)))if(missing > 0){x.dollars++;missing--}
+  return {parts:exact.filter(x => x.exact > 0 || x.key === "detenteurs")};
+}
+
+function feesHtml(f,row){
+  const config = f.frais;
+  if(!config)return "";
+  const title = '<section><h3>'+T.feesTitle+'</h3>', fees = Object.hasOwn(FEES,f.gecko_id) ? FEES[f.gecko_id] : null;
+  const usable = Array.isArray(fees) && fees.length === 3 && fees.every(Number.isFinite) && row.amount != null;
+  if(config.sans)return title+'<p>'+T.feesNone+' '+esc(txt(config.sans))+'</p></section>';
+  const result = usable ? feeShares(config,fees,row.amount) : {why:"noData"};
+  if(result.why === "noData")return title+'<p>'+T.feesNoData+'</p></section>';
+  if(result.why === "tooMuch")return title+'<p>'+T.feesTooMuch(money(row.amount),money(fees[0]),money(Math.max(0,fees[1])))+'</p></section>';
+  const held = f.devenir.garde !== "non", style = {detenteurs:held ? "held" : "",autre:"part-autre",reste:"part-reste",service:"part-service"};
+  const names = {detenteurs:T.feesHolders[f.devenir.garde],autre:config.autre_token && esc(txt(config.autre_token)),
+    reste:config.reste ? esc(txt(config.reste)) : T.feesRest,service:config.service ? esc(txt(config.service)) : T.feesService};
+  const dollars = x => x.dollars === 0 && x.exact > 0 ? T.feesLess : T.feesDollars(x.dollars);
+  return title+'<p class="mut">'+T.feesIntro(money(fees[0]))+'</p><div class="shares" aria-hidden="true">'+
+    result.parts.filter(x => x.exact > 0).map(x => '<i class="'+style[x.key]+'" style="flex:'+x.exact+'"></i>').join("")+'</div><ul class="share-list">'+
+    result.parts.map(x => '<li><i class="share-key '+style[x.key]+'" aria-hidden="true"></i><span>'+names[x.key]+'</span><strong class="num">'+dollars(x)+'</strong></li>').join("")+'</ul>'+
+    (config.note ? '<p class="small">'+esc(txt(config.note))+'.</p>' : "")+'<p class="small">'+T.feesSource+'</p></section>';
+}
+
 function hundredHtml(row){
   if(!(row.mc > 0 && row.fdv > 0))return "";
   const count = Math.max(1,Math.min(100,Math.round(row.mc/row.fdv*100)));
@@ -825,6 +890,7 @@ function renderFiche(f){
   byId("ficheBody").innerHTML =
     '<header><h2 id="ficheTitle">'+esc(f.nom)+'</h2><p>'+symbol+', '+esc(sectorName(f.secteur))+'</p><p>'+esc(txt(f.resume))+'</p></header>'+
     '<section>'+amount+'</section>'+
+    feesHtml(f,row)+
     '<section class="tint"><h3>'+T.fate+'</h3><p>'+esc(txt(f.devenir.texte))+'.</p>'+
       (note.held ? '<p>'+T.heldAmount(money(note.held.amount),dayLabel(note.held.from),dayLabel(note.held.to))+'</p>' : "")+
       (note.garde.length && f.devenir.garde === "non" ? '<p>'+T.custodyAlso+'</p>' : "")+
@@ -946,6 +1012,7 @@ syncRoute();
 readJson("data.json").then(data => {
   if(!Array.isArray(data?.items) || !data.items.length || !data.items.every(Array.isArray))throw new Error("data.json");
   ITEMS = data.items;
+  FEES = data.frais && typeof data.frais === "object" ? data.frais : {};
   const updated = new Date(data.updated ?? NaN);
   marketUpdated = Number.isNaN(updated.getTime()) ? null : updated;
   marketStatus = null;
