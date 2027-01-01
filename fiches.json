@@ -485,8 +485,8 @@
      "en": "Burn to the 0x…dead address since July 2026 (18,090,720 LIT, unchanged between December 10 and 31, 2026)"
     },
     {
-     "fr": "Burns trimestriels : 15,6 M LIT le 10 juil. 2026, puis 2,45 M le 9 oct. 2026 (lu on-chain) ; prochain attendu en janvier 2027, pour les achats d'octobre à décembre",
-     "en": "Quarterly burns: 15.6M LIT on July 10, 2026, then 2.45M on Oct 9, 2026 (read on-chain); next one expected in January 2027, for the October to December purchases"
+     "fr": "Burns trimestriels : 15,6 M LIT le 10 juil. 2026, puis 2,45 M le 9 oct. 2026 (lu on-chain) ; à ce rythme, prochain attendu en janvier 2027, pour les achats d'octobre à décembre",
+     "en": "Quarterly burns: 15.6M LIT on July 10, 2026, then 2.45M on Oct 9, 2026 (read on-chain); at that pace, next one expected in January 2027, for the October to December purchases"
     }
    ],
    "preuves": [
@@ -10281,8 +10281,8 @@
      "en": "From 16 Dec 2025 to 15 Dec 2026: $0.77M of buybacks, for $2.53M of revenue (DefiLlama)"
     },
     {
-     "fr": "27 burns en 2026, au moins un chaque mois et 31 jours d'écart au plus : 8,9 M OVER brûlés au total (lu on-chain le 01/01/2027)",
-     "en": "27 burns in 2026, at least one every month and no more than 31 days apart: 8.9M OVER burned in total (read on-chain on 1 Jan 2027)"
+     "fr": "27 burns en 2026, au moins un chaque mois et 31 jours d'écart au plus : 8,9 M OVER brûlés au total (lu on-chain le 01/01/2027). C'est plus que les rachats, environ 4,6 M OVER du 16/12/2025 au 15/12/2026 : les burns comprennent aussi des OVER de la trésorerie",
+     "en": "27 burns in 2026, at least one every month and no more than 31 days apart: 8.9M OVER burned in total (read on-chain on 1 Jan 2027). That is more than the buybacks, about 4.6M OVER from 16 Dec 2025 to 15 Dec 2026: the burns also include OVER from the treasury"
     }
    ],
    "preuves": [
