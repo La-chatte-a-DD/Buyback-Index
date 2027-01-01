@@ -351,8 +351,8 @@ const translations = {
 <p>It is the value bought back, burned or paid to token holders over the last 30 days. The figure comes from DefiLlama, except in the cases below. This is the order in which the site opens: the largest amounts first. Large projects therefore come before small ones.</p>
 <p>DefiLlama sometimes calculates an amount from the rule announced by the project, without measuring the payments. When our own reading is precise enough and differs by more than 10%, it replaces DefiLlama's figure. The rule is the same whether the amount goes up or down.</p>
 <ul>
-<li>Read by the site on the blockchain: PulseX, Spark, THORSwap, Origin Protocol, Yearn, Beefy, SUN and Livepeer.</li>
-<li>Measured separately, about once a month: ApeX and Quickswap (on-chain), Maple (purchases published by the project).</li>
+<li>Read by the site on the blockchain: PulseX, Spark, THORSwap, Origin Protocol, Yearn, Beefy and SUN.</li>
+<li>Measured separately, about once a month: ApeX, Quickswap and Livepeer (on-chain), Maple (purchases published by the project).</li>
 <li>Part removed, whatever its size, because it does not go to the token's holders: PancakeSwap (prediction market fees, paid to the treasury), Raydium (LaunchLab burns, not found on-chain), Nexus Mutual (premiums kept in the common fund), THORWallet (lottery), Convex, Curve, RamsesX, GMX and Ekubo (share of another token's holders, or buybacks of another token).</li>
 </ul>
 <p>Fees burned by blockchains (ETH, TRX…) are not counted. Payments made by third parties to attract votes (“bribes”) are counted when they go to the token's holders, for every project. Not every project has been read this way yet. For THENA, GODL, Hookit, Metaplex and Orca, for example, DefiLlama calculates the amount without measuring the purchases or payments, and we have not been able to replace it.</p>
@@ -444,8 +444,8 @@ const translations = {
 <p>C'est la valeur rachetée, brûlée ou versée aux détenteurs du token sur les 30 derniers jours. Le chiffre vient de DefiLlama, sauf dans les cas ci-dessous. Le site s'ouvre dans cet ordre : les plus gros montants d'abord. Les gros projets passent donc devant les petits.</p>
 <p>DefiLlama calcule parfois un montant d'après la règle annoncée par le projet, sans mesurer les versements. Quand notre propre lecture est assez précise et s'en écarte de plus de 10 %, elle remplace le chiffre de DefiLlama. La règle est la même que le montant monte ou qu'il baisse.</p>
 <ul>
-<li>Lus par le site sur la blockchain : PulseX, Spark, THORSwap, Origin Protocol, Yearn, Beefy, SUN et Livepeer.</li>
-<li>Mesurés à part, environ une fois par mois : ApeX et Quickswap (on-chain), Maple (rachats publiés par le projet).</li>
+<li>Lus par le site sur la blockchain : PulseX, Spark, THORSwap, Origin Protocol, Yearn, Beefy et SUN.</li>
+<li>Mesurés à part, environ une fois par mois : ApeX, Quickswap et Livepeer (on-chain), Maple (rachats publiés par le projet).</li>
 <li>Part retirée, quelle que soit sa taille, parce qu'elle ne va pas aux détenteurs du token : PancakeSwap (frais du marché de prédiction, versés à la trésorerie), Raydium (burns de LaunchLab, introuvables on-chain), Nexus Mutual (primes gardées dans le fonds commun), THORWallet (loterie), Convex, Curve, RamsesX, GMX et Ekubo (part des détenteurs d'un autre token, ou rachats d'un autre token).</li>
 </ul>
 <p>Les frais brûlés par les blockchains (ETH, TRX…) ne sont pas comptés. Les primes payées par des tiers pour attirer des votes (« bribes ») sont comptées quand elles vont aux détenteurs du token, pour tous les projets. Tous les projets n'ont pas encore été lus ainsi. Pour THENA, GODL, Hookit, Metaplex et Orca, par exemple, DefiLlama calcule le montant sans mesurer les achats ou les versements, et nous n'avons pas pu le remplacer.</p>
@@ -506,8 +506,8 @@ let page = "ranking", sort = "amount", expanded = false;
 let activeFiche = null, opener = null, onchainTokens = {}, notes = {};
 const ficheById = new Map(), ficheByGecko = new Map();
 // D'où vient le montant sur 30 jours, quand ce n'est pas DefiLlama tel quel (mêmes identifiants que build.py, contrôlé par recherche/test_build.py)
-const READ_ONCHAIN = new Set(["pulsex","spark-2","thorswap","origin-protocol","yearn-finance","beefy-finance","sun-token","livepeer"]);  // BURNS_LUS, RACHATS_LUS, LECTURES_DU_JOUR
-const MEASURED = new Set(["apex-token-2","quickswap","syrup"]);  // recherche/montants_mesures.json
+const READ_ONCHAIN = new Set(["pulsex","spark-2","thorswap","origin-protocol","yearn-finance","beefy-finance","sun-token"]);  // BURNS_LUS, RACHATS_LUS, LECTURES_DU_JOUR
+const MEASURED = new Set(["apex-token-2","quickswap","syrup","livepeer"]);  // recherche/montants_mesures.json
 const CORRECTED = new Set(["pancakeswap-token","raydium","gmx","ekubo-protocol","nxm","ramses","thor-wallet","convex-finance","curve-dao-token"]);  // part retirée
 const list = byId("list"), dialog = byId("fiche"), root = document.documentElement;
 
