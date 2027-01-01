@@ -425,7 +425,7 @@ def remplacer_par_montants_lus(by_id, marche):
 
 # --- Versements lus on-chain une fois par jour, quand DefiLlama les calcule sans les mesurer et que l'écart dépasse 10 %.
 # Chaque fonction rend {r30, r7, rp} en dollars. Mêmes lectures que les scripts de recherche/ cités.
-ETHEREUM, ARBITRUM, TRONGRID = "https://eth.drpc.org", "https://arbitrum.drpc.org", "https://api.trongrid.io/v1/accounts/"
+ETHEREUM, TRONGRID = "https://eth.drpc.org", "https://api.trongrid.io/v1/accounts/"
 FENETRES = (("r30", 0, 30), ("r7", 0, 7), ("rp", 30, 60))  # âges en jours
 AGES = (60, 50, 40, 30, 27, 24, 21, 18, 14, 10, 7, 3, 0)  # jours lus pour les compteurs cumulés ; contient les bornes de FENETRES
 # secondes : âge à partir duquel on relit, temps pour toutes les lectures d'un passage, temps pour un token, âge qui déclenche un avertissement
@@ -569,54 +569,9 @@ def lots_mensuels(recus, retard=40):
     return repartir([(avant - decalage, age - decalage, dollars) for (avant, _), (age, dollars) in zip(lots, lots[1:])])
 
 
-def rounds_utiles(lire_round, rounds, partage=True):
-    """{round: lecture}, sans lire l'intérieur d'une période où le compteur de frais (5e valeur) n'a pas bougé : la plupart des opérateurs
-    ne partagent rien pendant des semaines. Un compteur à 0 veut dire « pas mis à jour ce round-là » : on lit alors plus finement, sauf si l'opérateur
-    ne partage rien aujourd'hui (partage=False) et que le compteur est le même aux deux bouts. Limite : un opérateur qui vient de passer
-    sa part à 0 et dont le compteur vaut 0 aux deux bouts peut cacher un versement (aucun cas le 01/01/2027, lecture complète comparée)."""
-    lus = {r: lire_round(r) for r in (rounds[0], rounds[-1])}
-
-    def entre(a, b):
-        if b - a > 1 and not (lus[a][4] == lus[b][4] and (lus[a][4] > 0 or not partage)):
-            milieu = (a + b) // 2
-            lus[milieu] = lire_round(milieu)
-            entre(a, milieu)
-            entre(milieu, b)
-    entre(rounds[0], rounds[-1])
-    return lus
-
-
-def lire_livepeer():
-    """recherche/distribution_livepeer.py : ETH partagés avec les LPT stakés, round par round, par les opérateurs actifs
-    (96 % des paiements en 2026). Un round dure 6 377 blocs d'Ethereum, environ 21 heures."""
-    bonding, longueur = "0x35Bcf3c30594191d53231E4FF333E8A770453e40", 6377
-    operateurs, suivant = [], uints(ARBITRUM, bonding, "0x88a6c749")[0]
-    while suivant and len(operateurs) < 200:
-        operateurs.append(format(suivant, "064x"))
-        suivant = uints(ARBITRUM, bonding, "0x235c9603" + operateurs[-1])[0]
-    bloc = int(rpc(ETHEREUM, "eth_blockNumber", [], essais=12), 16)
-    dernier = 2725 + (bloc - 15_696_000) // longueur
-    rounds, prix, versements = range(dernier - 95, dernier + 1), prix_par_jour("ethereum"), []
-    with ThreadPoolExecutor(16) as groupe:
-        # getTranscoder : 3e valeur = part des frais partagée, dernière = dernier round payé ; sans paiement depuis 70 rounds, rien à lire
-        fiches = dict(zip(operateurs, groupe.map(lambda a: uints(ARBITRUM, bonding, "0x5dce9948" + a), operateurs)))
-        payes = [a for a in operateurs if fiches[a][-1] >= dernier - 70]
-        for lus in groupe.map(lambda a: rounds_utiles(lambda r: uints(ARBITRUM, bonding, "0x24454fc4" + a + format(r, "064x")), rounds,
-                                                      fiches[a][2] > 0), payes):
-            recompenses, frais = 0, 0
-            for r, (total, _, _, nouvelles, nouveaux) in sorted(lus.items()):
-                age = (bloc - 15_696_000 - (r - 2725) * longueur) * 12 / 86_400
-                if nouveaux > frais and frais and age <= 61:  # sans compteur d'avant, le montant du round n'est pas connu
-                    eth = (nouveaux - frais) * total / (recompenses or 10 ** 27) / 1e18
-                    jour = (datetime.now(timezone.utc) - timedelta(days=age)).date()
-                    versements.append((age, age - 0.001, eth * prix_a(prix, jour)))
-                recompenses, frais = nouvelles or recompenses, nouveaux or frais
-    return repartir(versements)
-
-
 COMPTEUR_OGN, PERIODE_YEARN, PRIX_PART_YEARN = "0x939d6237", "0x875397dd", "0x99530b06"
 LECTURES_DU_JOUR = {"thorswap": lire_thorswap, "origin-protocol": lire_origin, "yearn-finance": lire_yearn, "beefy-finance": lire_beefy,
-                    "sun-token": lire_sun, "livepeer": lire_livepeer}
+                    "sun-token": lire_sun}
 
 
 def lire_une_fois_par_jour(by_id):

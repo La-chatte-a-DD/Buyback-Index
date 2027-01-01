@@ -14728,8 +14728,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama compte 100 % des paiements comme reversés aux détenteurs (0,60 M$ sur un an). Lu on-chain, les opérateurs n'en partagent que 15,6 % avec les LPT stakés (0,09 M$) et gardent le reste pour leur travail. Le montant et le P/E affichés utilisent la part vraiment partagée, lue on-chain chaque jour chez les opérateurs actifs",
-     "en": "DefiLlama counts 100% of the payments as returned to holders ($0.60M over one year). Read on-chain, operators pass on only 15.6% of them to staked LPT ($0.09M) and keep the rest for their work. The amount and the P/E shown use the share actually passed on, read on-chain every day for the active operators"
+     "fr": "DefiLlama compte 100 % des paiements comme reversés aux détenteurs (0,60 M$ sur un an). Lu on-chain, les opérateurs n'en partagent que 15,6 % avec les LPT stakés (0,09 M$) et gardent le reste pour leur travail. Le montant et le P/E affichés utilisent la part vraiment partagée par les opérateurs actifs : environ 1 900 $ sur 30 jours au 01/01/2027 (lu on-chain). Prochaine mesure prévue avant le 10/02/2027",
+     "en": "DefiLlama counts 100% of the payments as returned to holders ($0.60M over one year). Read on-chain, operators pass on only 15.6% of them to staked LPT ($0.09M) and keep the rest for their work. The amount and the P/E shown use the share actually passed on by the active operators: about $1,900 over 30 days as of 1 Jan 2027 (read on-chain). Next measurement planned before 10 Feb 2027"
     },
     {
      "fr": "L'offre a augmenté de 26 % en un an (lu on-chain) : le protocole crée des LPT à chaque round, environ toutes les 21 heures, surtout pour les LPT stakés",
