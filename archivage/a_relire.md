@@ -6,17 +6,17 @@ Pour effacer une ligne : vérifier, corriger la fiche si besoin, puis mettre sa 
 
 « Vu le 26/12 » : l'archive est écrite juste après minuit, donc le changement date surtout de la veille.
 
-Dernière archive comparée : 31/12/2026.
+Dernière archive comparée : 01/01/2027.
 
 ## Il s'est passé quelque chose depuis la relecture (7)
 
-- **PancakeSwap** (relue le 11/12/2026) : tokens en circulation −13,3 % depuis le 13/12/2026 (CoinGecko)
-- **Render Network** (relue le 11/12/2026) : date passée, 20/12/2026 : « Émissions annuelles en baisse : 9,13 M (année 1), 5,9 M (années 2 et 3), 4,56 M proposés pour l'année 4 à partir du 20 déc. 2026 »
-- **Usual** (relue le 27/12/2026) : offre totale −0,26 % en un jour, vu le 30/12/2026 (lu on-chain)
-- **Pendle** (relue le 11/12/2026) : offre totale +3,93 % en un jour, vu le 31/12/2026 (lu on-chain)
-- **LayerZero** (relue le 11/12/2026) : offre totale −0,14 % en un jour, vu le 20/12/2026 (lu on-chain)
-- **Kinetiq** (relue le 11/12/2026) : date passée, 27/12/2026 : « Un déblocage de 12,9 M KNTQ était prévu le 27/12/2026 »
-- **Extended** (relue le 10/12/2026) : offre totale −0,13 % en un jour, vu le 15/12/2026 (lu on-chain) ; offre totale −0,42 % en un jour, vu le 19/12/2026 (lu on-chain)
+- **Usual** (relue le 31/12/2026) : offre totale −0,20 % en un jour, vu le 01/01/2027 (lu on-chain)
+- **Hydrex** (relue le 27/12/2026) : date passée, 31/12/2026 : « …nge sont versés aux détenteurs de HYDX bloqués qui votent ; de septembre à décembre 2026, ils ont aussi reçu des USDC pris dans la réserve du protocol… » ; offre totale −0,27 % en un jour, vu le 01/01/2027 (lu on-chain)
+- **Maple Finance** (relue le 29/12/2026) : date passée, 31/12/2026 : « La règle actuelle a été votée pour six mois, de juillet à décembre 2026 »
+- **Spark** (relue le 31/12/2026) : offre totale −0,22 % en un jour, vu le 01/01/2027 (lu on-chain)
+- **Nexus Mutual** (relue le 30/12/2026) : offre totale −0,13 % en un jour, vu le 01/01/2027 (lu on-chain)
+- **Blackhole** (relue le 30/12/2026) : offre totale −0,36 % en un jour, vu le 01/01/2027 (lu on-chain)
+- **VVS Finance** (relue le 30/12/2026) : date passée, 31/12/2026 : « …S sont hors circulation. Le contrat de l'équipe, le plus gros détenteur, n'a fait aucun mouvement de début septembre à fin décembre 2026 (lu on-chain) »
 
 ## Tokens sans fiche (0)
 
