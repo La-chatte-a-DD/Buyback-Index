@@ -8,5 +8,7 @@
   {"du": "2026-12-21", "au": "2026-12-27", "xten": 2821372, "usd": 473388.88, "publie_le": "2026-12-31", "annonce": "https://x.com/extendedapp/status/2138583987266482633"}
  ],
  "cumul_publie": {"xten": 8481903, "usd": 1323248.57, "brules_avant_le_31_12": 7600001},
+ "regles": {"budget_usd": 7500000, "fin_au_plus_tard": "2027-04-30", "arret_possible_a_tout_moment": true, "jours_pour_destaker": 7,
+  "source_du_destaking": "https://docs.extended.exchange/xten/staking"},
  "burn_annonce_du_31_12": {"xten": 2200000, "annonce": "https://x.com/extendedapp/status/2138596391320715640"}
 }
