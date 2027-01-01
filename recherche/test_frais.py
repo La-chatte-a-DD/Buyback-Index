@@ -1,0 +1,69 @@
+"""Bloc « Où vont 100 $ de frais » : champ « frais » des fiches et chiffres de build.py."""
+import io
+import json
+import sys
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+import build  # noqa: E402
+
+# Projets sans partage, décidés d'après leur fiche : DefiLlama ne connaît qu'une partie de ce que paient les clients, ou sa répartition est fausse.
+SANS_PARTAGE = {"venice", "chainlink", "tree-news", "thena", "aster", "layerzero", "geodnet"}
+AUTRE_TOKEN = {"curve", "convex", "ramses", "gmx", "ekubo"}  # part que build.py retire parce qu'elle va aux détenteurs d'un autre token
+
+
+class Frais(unittest.TestCase):
+    def setUp(self):
+        self.fiches = {f["id"]: f for f in json.loads((RACINE / "fiches.json").read_text(encoding="utf-8"))["fiches"]}
+
+    def test_toutes_les_fiches(self):
+        for ident, fiche in self.fiches.items():
+            with self.subTest(ident):
+                frais = fiche["frais"]
+                self.assertLessEqual(set(frais), {"sans", "service", "autre_token", "ecart", "reste", "note"})
+                self.assertEqual("sans" in frais, ident in SANS_PARTAGE)
+                self.assertEqual("autre_token" in frais, ident in AUTRE_TOKEN)
+                self.assertEqual(frais.get("ecart"), {"livepeer": "service", "thorwallet": "service", "nexus-mutual": "reste"}.get(ident))
+                for cle, texte in frais.items():
+                    if cle != "ecart" and texte is not None:
+                        self.assertEqual(set(texte), {"fr", "en"})
+                        for t in texte.values():
+                            self.assertTrue(t)
+                            self.assertEqual(t.endswith("."), cle == "sans", "la page ajoute le point des notes, pas celui de « sans »")
+
+    def test_ceux_qui_fournissent_le_service_ont_un_nom(self):
+        """Dès que les frais dépassent les revenus, la fiche dit qui touche la différence."""
+        publies = json.loads((RACINE / "data.json").read_text(encoding="utf-8")).get("frais") or {}
+        for ident, fiche in self.fiches.items():
+            frais, revenus, _ = publies.get(fiche["gecko_id"], (0, 0, 0))
+            if frais - revenus > 0.005 * frais and "sans" not in fiche["frais"] and fiche["frais"].get("ecart") != "reste":
+                self.assertIsNotNone(fiche["frais"]["service"], ident)
+
+    def test_sommes_par_projet(self):
+        def p(numero, montant, parent=None):
+            return {"defillamaId": numero, "parentProtocol": parent, "total30d": montant}
+        reponses = {build.FRAIS.format("dailyFees"): {"protocols": [p(1, 60, "parent#x"), p(2, 40, "parent#x"), p(3, 7)]},
+                    build.FRAIS.format("dailyRevenue"): {"protocols": [p(1, 30, "parent#x"), p(3, None)]}}
+        with patch("build.get", side_effect=reponses.__getitem__):
+            self.assertEqual(build.frais_sur_30_jours({"x": (["parent#x"], 20), "y": (["p#3"], 0), "z": (["p#4"], 5)}),
+                             {"x": [100, 30, 20], "y": [7, 0, 0]})
+        self.assertIn("dailyFees", build.FRAIS.format("dailyFees"))
+
+    def test_produit_compte_deux_fois(self):
+        produits = {"protocols": [{"defillamaId": i, "parentProtocol": "parent#lighter", "name": n, "total30d": v} for i, n, v in ((1, "Lighter Perps", 50), (2, "Lighter LLP", 9))]}
+        with patch("build.get", return_value=produits):
+            self.assertEqual(build.frais_sur_30_jours({"lighter": (["parent#lighter"], 5)}), {"lighter": [50, 50, 5]})
+
+    def test_panne(self):
+        for publie, attendu in (({"frais": {"x": [3, 2, 1], "sorti": [1, 1, 1]}}, {"x": [3, 2, 1]}), ({}, {})):
+            with patch("build.get", side_effect=OSError("panne")), patch("build.lire", return_value=publie), redirect_stdout(io.StringIO()) as texte:
+                self.assertEqual(build.frais_sur_30_jours({"x": (["parent#x"], 0)}), attendu)
+            self.assertIn("::warning::", texte.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

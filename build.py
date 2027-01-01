@@ -25,6 +25,9 @@ from http.client import HTTPException
 
 OVERVIEW = ("https://api.llama.fi/overview/fees?excludeTotalDataChart=true"
             "&excludeTotalDataChartBreakdown=true&dataType=dailyHoldersRevenue")
+# Produits que DefiLlama compte une deuxième fois dans les frais d'un même projet (« doublecounted »)
+FRAIS_EN_DOUBLE = {("parent#lighter", "Lighter LLP"), ("parent#hyperliquid", "Hyperliquid HLP")}
+FRAIS = OVERVIEW.replace("dailyHoldersRevenue", "{}")  # dailyFees : tout ce que paient les utilisateurs ; dailyRevenue : ce que garde le protocole
 PROTOCOLS = "https://api.llama.fi/lite/protocols2"
 LIBELLES = "https://api.llama.fi/v2/chart/fees/protocol/{}/label-breakdown?dataType=dailyHoldersRevenue"
 ECART_LIBELLES = 1e-3    # écart permis entre la somme du détail par libellé et le total de DefiLlama
@@ -619,7 +622,8 @@ LECTURES_DU_JOUR = {"thorswap": lire_thorswap, "origin-protocol": lire_origin, "
 def lire_une_fois_par_jour(by_id):
     """Remplace r30, r7 et rp par les lectures de LECTURES_DU_JOUR, gardées dans onchain.json (« montants ») et refaites quand elles ont
     plus de 20 heures. Ordre : le token dont le dernier essai est le plus ancien, pour qu'une panne ne bloque pas les autres.
-    Panne : dernière lecture gardée, avec un avertissement au bout de 3 jours ; à défaut, montant de DefiLlama."""
+    Panne : dernière lecture gardée, avec un avertissement au bout de 3 jours ; à défaut, montant de DefiLlama.
+    Rend les tokens jamais lus : leur montant est une estimation, le partage de 100 $ de frais n'est alors pas affiché."""
     try:
         contenu = lire("onchain.json")
     except (OSError, ValueError):
@@ -660,6 +664,7 @@ def lire_une_fois_par_jour(by_id):
         with open("onchain.json", "w", encoding="utf-8") as fichier:
             json.dump({**contenu, "montants": gardes}, fichier, ensure_ascii=False, indent=2)
             fichier.write("\n")
+    return {ident for ident in LECTURES_DU_JOUR if "lu_le" not in gardes.get(ident, {})}
 
 
 def poser_montants_mesures(by_id):
@@ -696,6 +701,27 @@ def retirer_chaines(protocoles):
             p[total] = (p.get(total) or 0) * fractions[cle]
 
 
+def frais_sur_30_jours(tokens):
+    """{identifiant CoinGecko: [frais, revenus, montant reversé d'après DefiLlama]} en dollars sur 30 jours, pour le bloc « Où vont 100 $ de
+    frais » des fiches. tokens : {identifiant: [clé du groupe, montant reversé d'après DefiLlama, avant nos corrections]}. Tous les
+    produits d'un projet comptent, même ceux qui ne reversent rien. En panne : derniers chiffres publiés."""
+    try:
+        sommes = {}
+        for rang, nom in enumerate(("dailyFees", "dailyRevenue")):
+            for p in get(FRAIS.format(nom))["protocols"]:
+                cle = p.get("parentProtocol") or "p#" + str(p["defillamaId"])
+                if (cle, p.get("name")) not in FRAIS_EN_DOUBLE:
+                    sommes.setdefault(cle, [0, 0])[rang] += p.get("total30d") or 0
+        return {ident: [round(sum(sommes.get(c, (0, 0))[k] for c in cles)) for k in (0, 1)] + [round(reverse)]
+                for ident, (cles, reverse) in tokens.items() if any(sommes.get(c, (0, 0))[0] for c in cles)}
+    except Exception as erreur:  # réseau ou réponse imprévue : ne bloque pas les montants
+        print(f"::warning::frais et revenus illisibles ({erreur!r}), derniers chiffres publiés gardés")
+        try:
+            return {ident: v for ident, v in (lire("data.json").get("frais") or {}).items() if ident in tokens}
+        except (OSError, ValueError, AttributeError):
+            return {}
+
+
 def main():
     ov = get(OVERVIEW)
     p2 = get(PROTOCOLS)
@@ -703,7 +729,10 @@ def main():
     child = {str(p.get("defillamaId")): p for p in p2["protocols"]}
 
     # 1) regrouper les sous-protocoles sous leur parent (ex. Hyperliquid Perps + Spot)
-    groups = {}
+    groups, llama = {}, {}  # llama : montants reversés d'après DefiLlama, avant nos corrections
+    for p in ov["protocols"]:
+        cle = p.get("parentProtocol") or "p#" + str(p["defillamaId"])
+        llama[cle] = llama.get(cle, 0) + (p.get("total30d") or 0)
     retirer_chaines(ov["protocols"])
     lus = {reglage["groupe"] for reglage in RACHATS_LUS.values()}  # gardés même à 0 $ chez DefiLlama : seuil vérifié après la lecture
     for p in ov["protocols"]:
@@ -743,7 +772,7 @@ def main():
         rows.append({
             "n": (par or {}).get("name") or top.get("displayName") or top["name"],
             "sl": key.replace("parent#", "") if par else top.get("slug"),
-            "c": top.get("category"), "id": gecko,
+            "c": top.get("category"), "id": gecko, "cles": [key],
             "r30": g["r30"], "r7": g["r7"], "rp": g["rp"],
             "me": " | ".join(meth)[:400],
         })
@@ -763,6 +792,7 @@ def main():
             for k in ("r30", "r7", "rp"):
                 b[k] += r[k]
             b["me"] = (b["me"] + " | " + r["me"])[:400]
+            b["cles"] += r["cles"]
         else:
             by_id[r["id"]] = r
 
@@ -774,7 +804,7 @@ def main():
             mk[c["id"]] = c
         time.sleep(3)
     remplacer_par_montants_lus(by_id, mk)
-    lire_une_fois_par_jour(by_id)
+    jamais_lus = lire_une_fois_par_jour(by_id)
     poser_montants_mesures(by_id)
     for ident in RACHATS_LUS:
         if ident in by_id and by_id[ident]["r30"] < MIN_30D:
@@ -807,7 +837,8 @@ def main():
             round(r["r30"]), round(r["r7"]), round(r["rp"]), mech, r["me"][:160],
         ])
 
-    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "items": items}
+    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "items": items,
+           "frais": frais_sur_30_jours({i[4]: (by_id[i[4]]["cles"], sum(llama[c] for c in by_id[i[4]]["cles"])) for i in items if i[4] not in jamais_lus})}
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"data.json écrit : {len(items)} projets")

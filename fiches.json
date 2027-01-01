@@ -24,6 +24,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Interfaces partenaires, teneurs de marché, créateurs de marchés et prêteurs",
+     "en": "Partner interfaces, market makers, market creators and lenders"
+    }
+   },
    "score": 95,
    "score_detail": [
     {
@@ -216,6 +222,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Créateurs de tokens, fournisseurs de liquidité et traders (remises)",
+     "en": "Token creators, liquidity providers and traders (cashback)"
+    }
+   },
    "score": 71,
    "score_detail": [
     {
@@ -378,6 +390,12 @@
     "texte": {
      "fr": "Rachetés, gardés jusqu'au burn trimestriel",
      "en": "Bought back, held until the quarterly burn"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité du LLP et Robinhood",
+     "en": "LLP liquidity providers and Robinhood"
     }
    },
    "score": 69,
@@ -571,6 +589,12 @@
      "en": "Bought back, held in a reserve"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité du JLP, prêteurs et détenteurs de jupSOL",
+     "en": "JLP liquidity providers, lenders and jupSOL holders"
+    }
+   },
    "score": 68,
    "score_detail": [
     {
@@ -760,6 +784,12 @@
     "texte": {
      "fr": "Rachetés, gardés en réserve",
      "en": "Bought back, held in a reserve"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Prêteurs",
+     "en": "Lenders"
     }
    },
    "score": 66,
@@ -963,6 +993,16 @@
     "texte": {
      "fr": "Rachetés, gardés en trésorerie",
      "en": "Bought back, held in the treasury"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité et parrains",
+     "en": "Liquidity providers and referrers"
+    },
+    "autre_token": {
+     "fr": "Rachats de GT, le token de GMTrade (version Solana)",
+     "en": "Buybacks of GT, the token of GMTrade (Solana version)"
     }
    },
    "score": 64,
@@ -1175,6 +1215,16 @@
      "en": "Bought back, held then partly burned, or paid to stakers"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Déposants en DAI et USDS",
+     "en": "DAI and USDS depositors"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
+    }
+   },
    "score": 58,
    "score_detail": [
     {
@@ -1337,6 +1387,9 @@
      "fr": "Rachetés : 90 % enterrés, 10 % versés à ceux qui stakent",
      "en": "Bought back: 90% buried, 10% paid to stakers"
     }
+   },
+   "frais": {
+    "service": null
    },
    "score": 50,
    "score_detail": [
@@ -1520,6 +1573,12 @@
     "texte": {
      "fr": "Rachetés : une partie brûlée, le reste gardé",
      "en": "Bought back: part burned, the rest held"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs du service",
+     "en": "Service providers"
     }
    },
    "score": 51,
@@ -1731,6 +1790,12 @@
     "texte": {
      "fr": "Rachetés : une première série gardée, les suivantes brûlées",
      "en": "Bought back: a first batch kept, the following ones burned"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs du service",
+     "en": "Service providers"
     }
    },
    "score": 21,
@@ -1958,6 +2023,12 @@
      "en": "Burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    }
+   },
    "score": 76,
    "score_detail": [
     {
@@ -2163,6 +2234,12 @@
      "en": "Bought back, then burned; a small part of fees goes to the treasury, with no buyback"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    }
+   },
    "score": 74,
    "score_detail": [
     {
@@ -2348,6 +2425,12 @@
     "texte": {
      "fr": "Rachetés, puis versés à ceux qui stakent",
      "en": "Bought back, then paid to stakers"
+    }
+   },
+   "frais": {
+    "sans": {
+     "fr": "DefiLlama range tous les frais d'Aster dans la part des fournisseurs de liquidité, alors que le projet en utilise l'essentiel pour racheter des ASTER : la vraie répartition n'est pas connue.",
+     "en": "DefiLlama puts all of Aster's fees in the liquidity providers' share, although the project uses most of them to buy back ASTER: the real split is not known."
     }
    },
    "score": 71,
@@ -2543,6 +2626,12 @@
     "texte": {
      "fr": "Rachetés, gardés en réserve",
      "en": "Bought back, held in a reserve"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Applications partenaires et échangeurs",
+     "en": "Partner apps and solvers"
     }
    },
    "score": 53,
@@ -2749,6 +2838,12 @@
      "en": "Bought back, held in a reserve"
     }
    },
+   "frais": {
+    "sans": {
+     "fr": "DefiLlama ne compte que les LINK reçus par la réserve, pas tout ce que paient les clients.",
+     "en": "DefiLlama only counts the LINK received by the reserve, not everything customers pay."
+    }
+   },
    "score": 45,
    "score_detail": [
     {
@@ -2906,6 +3001,16 @@
     "texte": {
      "fr": "Versés à ceux qui stakent leurs tokens et votent",
      "en": "Paid to holders who stake their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
     }
    },
    "score": 73,
@@ -3116,6 +3221,16 @@
      "en": "Paid to holders who lock their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "autre_token": {
+     "fr": "Détenteurs de CVX, un autre token",
+     "en": "Holders of CVX, another token"
+    }
+   },
    "score": 59,
    "score_detail": [
     {
@@ -3316,6 +3431,12 @@
     "texte": {
      "fr": "Rachetés, gardés en trésorerie",
      "en": "Bought back, held in the treasury"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Détenteurs de stETH et opérateurs",
+     "en": "stETH holders and node operators"
     }
    },
    "score": 23,
@@ -3568,6 +3689,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "sans": {
+     "fr": "DefiLlama ne connaît que les VVV rachetés et brûlés, pas ce que paient les clients : les abonnements, l'API et les crédits sont réglés hors blockchain.",
+     "en": "DefiLlama only knows about the VVV bought back and burned, not what customers pay: subscriptions, API and credits are settled off-chain."
+    }
+   },
    "score": 52,
    "score_detail": [
     {
@@ -3807,6 +3934,12 @@
      "en": "Bought back, held in a protocol wallet"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité, créateurs de tokens et plateformes de lancement",
+     "en": "Liquidity providers, token creators and launch platforms"
+    }
+   },
    "score": 59,
    "score_detail": [
     {
@@ -4000,6 +4133,12 @@
     "texte": {
      "fr": "Rachetés, gardés en réserve",
      "en": "Bought back, held in a reserve"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Douro Labs, qui distribue les données",
+     "en": "Douro Labs, which distributes the data"
     }
    },
    "score": 55,
@@ -4216,6 +4355,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "sans": {
+     "fr": "D'après le projet, la moitié des abonnements va aux revendeurs. DefiLlama ne montre pas cette part : nous ne savons pas combien les clients paient au total.",
+     "en": "According to the project, half of the subscriptions goes to resellers. DefiLlama does not show that share: we do not know how much customers pay in total."
+    }
+   },
    "score": 57,
    "score_detail": [
     {
@@ -4425,6 +4570,13 @@
      "en": "Burned"
     }
    },
+   "frais": {
+    "service": null,
+    "note": {
+     "fr": "Les opérateurs qui fournissent les cartes graphiques sont payés en RENDER nouvellement créés, pas avec ces frais",
+     "en": "The operators who provide the GPUs are paid in newly created RENDER, not with these fees"
+    }
+   },
    "score": 72,
    "score_detail": [
     {
@@ -4627,6 +4779,12 @@
     "texte": {
      "fr": "Rachetés, gardés en trésorerie",
      "en": "Bought back, held in the treasury"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Remises aux teneurs de marché et interfaces partenaires",
+     "en": "Market maker rebates and partner interfaces"
     }
    },
    "score": 51,
@@ -4848,6 +5006,9 @@
      "en": "Bought back, held in a reserve"
     }
    },
+   "frais": {
+    "service": null
+   },
    "score": 57,
    "score_detail": [
     {
@@ -5045,6 +5206,12 @@
     "texte": {
      "fr": "Versés à ceux qui stakent leurs tokens",
      "en": "Paid to holders who stake their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité et applications partenaires",
+     "en": "Liquidity providers and partner apps"
     }
    },
    "score": 47,
@@ -5249,6 +5416,16 @@
     "texte": {
      "fr": "Rachetés : 70 % versés à ceux qui stakent, 30 % brûlés, chaque mois",
      "en": "Bought back: 70% paid to stakers, 30% burned, every month"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Sky, qui prête les USDS, déposants et prêteurs",
+     "en": "Sky, which lends the USDS, depositors and lenders"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
     }
    },
    "score": 49,
@@ -5480,6 +5657,12 @@
      "en": "Bought back, then paid to stakers"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    }
+   },
    "score": 72,
    "score_detail": [
     {
@@ -5689,6 +5872,17 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": null,
+    "reste": {
+     "fr": "Projet, coût des cartes compris",
+     "en": "Project, including the cost of the cards"
+    },
+    "note": {
+     "fr": "Les frais comptés sont les ventes de paquets de cartes, moins les cartes reprises aux acheteurs : ce n'est pas une commission",
+     "en": "The fees counted are card pack sales, minus cards bought back from buyers: this is not a commission"
+    }
+   },
    "score": 41,
    "score_detail": [
     {
@@ -5895,6 +6089,12 @@
      "en": "Bought back, held or burned depending on the source"
     }
    },
+   "frais": {
+    "sans": {
+     "fr": "Les frais des messages vont aux vérificateurs et aux exécuteurs, et les rachats de ZRO sont payés par Stargate. DefiLlama mélange les deux dans les revenus : le partage calculé serait faux.",
+     "en": "Message fees go to verifiers and executors, and ZRO buybacks are paid for by Stargate. DefiLlama mixes the two in revenue: the calculated split would be wrong."
+    }
+   },
    "score": 51,
    "score_detail": [
     {
@@ -6093,6 +6293,16 @@
     "texte": {
      "fr": "Rachetés puis brûlés",
      "en": "Bought back, then burned"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Détenteurs de kHYPE",
+     "en": "kHYPE holders"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
     }
    },
    "score": 56,
@@ -6305,6 +6515,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    }
+   },
    "score": 73,
    "score_detail": [
     {
@@ -6489,6 +6705,12 @@
     "texte": {
      "fr": "Brûlés sous forme de wstO",
      "en": "Burned in the form of wstO"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Créateurs de tokens, parrains et applications partenaires",
+     "en": "Token creators, referrers and partner apps"
     }
    },
    "score": 59,
@@ -6718,6 +6940,12 @@
      "en": "Burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Opérateurs de nœuds, fournisseurs de liquidité, applications partenaires et stakers de TCY, un autre token",
+     "en": "Node operators, liquidity providers, partner apps and stakers of TCY, another token"
+    }
+   },
    "score": 59,
    "score_detail": [
     {
@@ -6912,6 +7140,12 @@
     "texte": {
      "fr": "Brûlés",
      "en": "Burned"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de cartes graphiques",
+     "en": "GPU providers"
     }
    },
    "score": 56,
@@ -7140,6 +7374,12 @@
      "en": "Bought back, held until the next burn"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    }
+   },
    "score": 64,
    "score_detail": [
     {
@@ -7313,6 +7553,12 @@
     "texte": {
      "fr": "Rachetés puis brûlés, ou versés à ceux qui stakent",
      "en": "Bought back, then burned, or paid to stakers"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Détenteurs et gestionnaires des indices",
+     "en": "Index holders and managers"
     }
    },
    "score": 62,
@@ -7519,6 +7765,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Parrains",
+     "en": "Referrers"
+    }
+   },
    "score": 53,
    "score_detail": [
     {
@@ -7714,6 +7966,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Créateurs de tokens et détenteurs de ces tokens",
+     "en": "Creators of the tokens and holders of those tokens"
+    }
+   },
    "detention": {
     "fr": "250,4 M de STONK brûlés sur 1 000 M au 27/12/2026 : ceux rachetés sur le marché et ceux payés en frais sur la plateforme. Le portefeuille opérateur, qui encaisse les frais et fait les rachats, n'en détenait que 27 458 ce jour-là. Rien n'oblige ce portefeuille à racheter : la part de 60 % est une annonce du projet.",
     "en": "250.4M STONK burned out of 1,000M as of 27 Dec 2026: those bought back on the market and those paid as fees on the platform. The operator wallet, which collects the fees and makes the buybacks, held only 27,458 that day. Nothing forces this wallet to buy back: the 60% share is a statement by the project."
@@ -7818,6 +8076,16 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens et votent",
      "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
     }
    },
    "detention": {
@@ -7942,6 +8210,12 @@
      "en": "Paid to holders who lock their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Relayers, qui transmettent les retraits",
+     "en": "Relayers, who forward withdrawals"
+    }
+   },
    "detention": {
     "fr": "Au 27/12/2026, sur 10 M TORN : 2,60 M bloqués par les détenteurs dans le coffre de la gouvernance (ils reçoivent les distributions) et 4,73 M détenus par le contrat de gouvernance, dont l'usage se décide par vote.",
     "en": "On 27 Dec 2026, out of 10M TORN: 2.60M locked by holders in the governance vault (they receive the distributions) and 4.73M held by the governance contract, whose use is decided by vote."
@@ -8023,6 +8297,16 @@
      "en": "Paid to holders who lock their tokens and vote"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
+    }
+   },
    "detention": {
     "fr": "Les distributions vont aux xPHAR qui votent. Convertir des PHAR en xPHAR en brûle 50 %, et la sortie directe en brûle encore 50 % (documentation officielle). La répartition entre équipe, trésorerie et autres détenteurs n'a pas été vérifiée.",
     "en": "Distributions go to xPHAR that votes. Converting PHAR into xPHAR burns 50% of it, and a direct exit burns another 50% (official docs). The split between team, treasury and other holders has not been checked."
@@ -8101,6 +8385,16 @@
     "texte": {
      "fr": "Pénalités de déblocage brûlées ; frais de sortie : un tiers brûlé, un tiers à ceux qui stakent, un tiers à l'équipe et aux investisseurs",
      "en": "Unlock penalties burned; exit fees: one third burned, one third to stakers, one third to the team and investors"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Déposants en USD0",
+     "en": "USD0 depositors"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
     }
    },
    "detention": {
@@ -8229,6 +8523,12 @@
      "en": "Bought back, then burned, or paid to stakers"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Joueurs (prix en BTC) et parrains",
+     "en": "Players (BTC prizes) and referrers"
+    }
+   },
    "detention": {
     "fr": "D'après la documentation : aucune part pour l'équipe ; 2,5 % créés au départ, soit 52 500 RUSH sur un maximum de 2 100 000, le reste créé au fil des parties. Lu on-chain le 27/12/2026 : 39 474 RUSH existants, moins qu'au départ, car des RUSH sont brûlés. De nouveaux RUSH peuvent être créés (droit de création actif). La liquidité de lancement appartient au protocole.",
     "en": "According to the docs: no team allocation; 2.5% created at the start, i.e. 52,500 RUSH out of a maximum of 2,100,000, the rest created as rounds are played. Read on-chain on 27 Dec 2026: 39,474 RUSH in existence, fewer than at the start, because RUSH is burned. New RUSH can be created (mint authority active). The launch liquidity belongs to the protocol."
@@ -8329,6 +8629,16 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent ou stakent leurs tokens",
      "en": "Paid to holders who lock or stake their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Déposants dans les pools",
+     "en": "Pool depositors"
+    },
+    "autre_token": {
+     "fr": "Stakers de cvxCRV, un autre token",
+     "en": "cvxCRV stakers, another token"
     }
    },
    "detention": {
@@ -8441,6 +8751,12 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens",
      "en": "Paid to holders who lock their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
     }
    },
    "detention": {
@@ -8559,6 +8875,12 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens et votent",
      "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
     }
    },
    "detention": {
@@ -8691,6 +9013,12 @@
      "en": "Bought back, held by the project"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Déposants dans les coffres",
+     "en": "Vault depositors"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 01/01/2027 : 17,5 M APEX sur l'adresse des rachats, un multisig dont 2 signatures sur 6 suffisent pour déplacer les tokens. Le projet indique une offre totale de 500 M APEX et des parts de l'équipe et des investisseurs entièrement débloquées.",
     "en": "Read on-chain on 1 Jan 2027: 17.5M APEX at the buyback address, a multisig where 2 signatures out of 6 are enough to move the tokens. The project states a total supply of 500M APEX and fully unlocked team and investor shares."
@@ -8807,6 +9135,12 @@
     "texte": {
      "fr": "Rachetés puis brûlés",
      "en": "Bought back, then burned"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Créateurs de tokens et Uniswap",
+     "en": "Token creators and Uniswap"
     }
    },
    "detention": {
@@ -8929,6 +9263,9 @@
      "fr": "Rachetés puis brûlés, ou versés à ceux qui stakent",
      "en": "Bought back, then burned, or paid to stakers"
     }
+   },
+   "frais": {
+    "service": null
    },
    "detention": {
     "fr": "Lu on-chain le 15/12/2026 : 248,1 M THOR sur 500 M sont à l'adresse de burn ; 70,1 M sont stakés en uTHOR, 58,6 M en vTHOR et 48,3 M en yTHOR.",
@@ -9055,6 +9392,16 @@
      "en": "Paid to holders who lock and vote, or bought back and burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "autre_token": {
+     "fr": "Détenteurs d'Elysium RAM, un autre token",
+     "en": "Holders of Elysium RAM, another token"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 15/12/2026 : 259,8 M RAM existent, dont 164,7 M dans le contrat xRAM. Au lancement, 350 M RAM ont été répartis : communauté de Ramses 45 %, communauté d'Hyperliquid 30 %, trésorerie 23 %, liquidité du protocole 2 %, presque tout en xRAM. La trésorerie peut donc recevoir une partie des frais comptés.",
     "en": "Read on-chain on 15 Dec 2026: 259.8M RAM exist, of which 164.7M in the xRAM contract. At launch, 350M RAM were allocated: Ramses community 45%, Hyperliquid community 30%, treasury 23%, protocol liquidity 2%, almost all as xRAM. The treasury may therefore receive part of the fees counted."
@@ -9173,6 +9520,16 @@
      "en": "Paid to holders who stake their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Prêteurs",
+     "en": "Lenders"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 (BNB Chain) : sur 30 M XVS, 12,8 M sont dans le contrat principal de Venus (Comptroller), non comptés en circulation par CoinGecko, et 8,3 M sont stakés dans le coffre XVS.",
     "en": "Read on-chain on 28 Dec 2026 (BNB Chain): of 30M XVS, 12.8M are in Venus's main contract (Comptroller), not counted as circulating by CoinGecko, and 8.3M are staked in the XVS vault."
@@ -9276,6 +9633,12 @@
     "texte": {
      "fr": "Versés à ceux qui stakent leurs tokens",
      "en": "Paid to holders who stake their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Opérateurs de nœuds",
+     "en": "Node operators"
     }
    },
    "detention": {
@@ -9385,6 +9748,9 @@
      "fr": "Versés à ceux qui bloquent leurs tokens",
      "en": "Paid to holders who lock their tokens"
     }
+   },
+   "frais": {
+    "service": null
    },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 60 M RAIL existent (maximum 100 M), dont 42,5 M bloqués par les détenteurs dans le contrat de staking et 1,8 M dans la trésorerie de la DAO.",
@@ -9529,6 +9895,12 @@
     "texte": {
      "fr": "Rachetés et gardés, ou versés à ceux qui stakent",
      "en": "Bought back and held, or paid to stakers"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Déposants dans MegaVault et applications partenaires",
+     "en": "MegaVault depositors and partner apps"
     }
    },
    "detention": {
@@ -9691,6 +10063,12 @@
      "en": "Paid to holders who lock their tokens and vote"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 28/12/2026 : 183,6 M FABLES existent, sur 1 milliard au maximum. Répartition publiée avant le lancement : émissions 50 %, communauté 12 %, équipe 8 % (la moitié bloquée en veFABLES, l'autre débloquée peu à peu à partir du sixième mois), le reste entre écosystème, réserve, subventions, fonctionnement, liquidité et détenteurs de PROLOGUE.",
     "en": "Read on-chain on 28 Dec 2026: 183.6M FABLES exist, out of a maximum of 1 billion. Allocation published before launch: emissions 50%, community 12%, team 8% (half locked as veFABLES, the other half unlocking gradually from month six), the rest split between ecosystem, reserve, grants, operations, liquidity and PROLOGUE holders."
@@ -9799,6 +10177,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs du service",
+     "en": "Service providers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain : 1 milliard de GRVT au départ, 998,0 M le 15/12/2026 et 997,2 M le 28/12/2026 après les burns. CoinGecko en compte 114,3 M en circulation, un chiffre inchangé depuis juillet 2026.",
     "en": "Read on-chain: 1 billion GRVT at the start, 998.0M on 15 Dec 2026 and 997.2M on 28 Dec 2026 after the burns. CoinGecko counts 114.3M in circulation, a figure unchanged since July 2026."
@@ -9892,6 +10276,13 @@
     "texte": {
      "fr": "Rachetés puis brûlés, ou versés à ceux qui stakent ; les tokens brûlés peuvent être recréés",
      "en": "Bought back, then burned, or paid to stakers; burned tokens can be reissued"
+    }
+   },
+   "frais": {
+    "service": null,
+    "note": {
+     "fr": "DefiLlama calcule la part des détenteurs d'après une règle, sans mesurer les achats",
+     "en": "DefiLlama calculates the holders' share from a rule, without measuring the purchases"
     }
    },
    "detention": {
@@ -9991,6 +10382,12 @@
     "texte": {
      "fr": "Rachetés puis brûlés",
      "en": "Bought back, then burned"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité et parrains",
+     "en": "Liquidity providers and referrers"
     }
    },
    "detention": {
@@ -10117,6 +10514,16 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens et votent",
      "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
     }
    },
    "detention": {
@@ -10253,6 +10660,16 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Parrains",
+     "en": "Referrers"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici ce que les parieurs ont perdu, gains déduits",
+     "en": "“Fees” here means what bettors lost, net of winnings"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 01/01/2027 : 69,42 M OVER ont été créés, une offre annoncée comme définitive, et 17,1 M sont à l'adresse de burn, soit 52,3 M restants.",
     "en": "Read on-chain on 1 Jan 2027: 69.42M OVER were created, a supply announced as final, and 17.1M are at the burn address, leaving 52.3M."
@@ -10385,6 +10802,16 @@
     "texte": {
      "fr": "Rachetés, gardés dans un fonds du projet",
      "en": "Bought back, held in a project fund"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Prêteurs",
+     "en": "Lenders"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
     }
    },
    "detention": {
@@ -10536,6 +10963,12 @@
      "en": "Burned"
     }
    },
+   "frais": {
+    "sans": {
+     "fr": "DefiLlama ne connaît que les TREE brûlés par les abonnés, pas d'éventuelles autres recettes.",
+     "en": "DefiLlama only knows about the TREE burned by subscribers, not any other income."
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 200 M TREE ont été créés ; 87,9 M sont à l'adresse de burn sur Ethereum (dont 3,5 M arrivés sur la période), 20,0 M dans la trésorerie (multisig 4 sur 6) et 5,4 M dans un compte nommé « assistance fund » par l'équipe.",
     "en": "Read on-chain at 15 Dec 2026: 200M TREE were created; 87.9M are at the burn address on Ethereum (3.5M of which arrived over the period), 20.0M in the treasury (4-of-6 multisig) and 5.4M in an account named “assistance fund” by the team."
@@ -10680,6 +11113,16 @@
     "texte": {
      "fr": "Rachetés, puis versés à ceux qui stakent",
      "en": "Bought back, then paid to stakers"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "note": {
+     "fr": "DefiLlama calcule la part des détenteurs d'après une règle, sans mesurer les achats",
+     "en": "DefiLlama calculates the holders' share from a rule, without measuring the purchases"
     }
    },
    "detention": {
@@ -10843,6 +11286,16 @@
      "en": "Bought back, then burned, or paid to holders"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Créateurs de tokens et plateformes de lancement",
+     "en": "Token creators and launch platforms"
+    },
+    "note": {
+     "fr": "DefiLlama calcule la part des détenteurs d'après une règle, sans mesurer les achats",
+     "en": "DefiLlama calculates the holders' share from a rule, without measuring the purchases"
+    }
+   },
    "detention": {
     "fr": "Lu sur l'explorateur d'Ink le 29/12/2026 : il reste 902,9 M HKT sur 1 milliard créé, soit 97,1 M brûlés ; le plus gros compte, non identifié, en détient 57,0 M, soit 6,3 %.",
     "en": "Read on the Ink explorer on 29 Dec 2026: 902.9M HKT remain out of 1 billion created, i.e. 97.1M burned; the largest account, not identified, holds 57.0M, i.e. 6.3%."
@@ -10952,6 +11405,12 @@
     "texte": {
      "fr": "Rachetés, puis versés à ceux qui stakent",
      "en": "Bought back, then paid to stakers"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Créateurs de tokens",
+     "en": "Token creators"
     }
    },
    "detention": {
@@ -11086,6 +11545,12 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens et votent",
      "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
     }
    },
    "detention": {
@@ -11225,6 +11690,12 @@
     "texte": {
      "fr": "Versés à ceux qui stakent leurs tokens",
      "en": "Paid to holders who stake their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Épargnants et fonds d'assurance",
+     "en": "Savers and the insurance pool"
     }
    },
    "detention": {
@@ -11369,6 +11840,12 @@
      "en": "Part paid to holders who lock their tokens and vote, the rest to the treasury and liquidity providers"
     }
    },
+   "frais": {
+    "sans": {
+     "fr": "DefiLlama compte tous les frais comme versés aux détenteurs, y compris les parts de la trésorerie et des fournisseurs de liquidité.",
+     "en": "DefiLlama counts all fees as paid to holders, including the shares of the treasury and the liquidity providers."
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : 335,4 M THE existent, dont 148,7 M bloqués en veTHE.",
     "en": "Read on-chain on 29 Dec 2026: 335.4M THE exist, of which 148.7M are locked as veTHE."
@@ -11488,6 +11965,13 @@
      "en": "Paid to holders who stake their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Joueurs d'une loterie de l'application",
+     "en": "Players of an in-app raffle"
+    },
+    "ecart": "service"
+   },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : 942,3 M TITN existent. CoinGecko n'en compte que 42,5 M en circulation.",
     "en": "Read on-chain on 29 Dec 2026: 942.3M TITN exist. CoinGecko counts only 42.5M as circulating."
@@ -11598,6 +12082,16 @@
     "texte": {
      "fr": "Rachetés, gardés par le projet",
      "en": "Bought back, held by the project"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "autre_token": {
+     "fr": "Votants de STONX, un autre token",
+     "en": "STONX voters, another token"
     }
    },
    "detention": {
@@ -11745,6 +12239,16 @@
      "en": "Paid to holders who stake their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Détenteurs de stLINK et stPOL, et opérateurs",
+     "en": "stLINK and stPOL holders, and node operators"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 29/12/2026 : sur 100 M SDL, 30,3 M sont stakés, 21,5 M sont dans la trésorerie de la DAO, 10 M dans un contrat de déblocage sur 4 ans et 7,7 M à l'adresse que la documentation attribue à Chainlink Labs.",
     "en": "Read on-chain on 29 Dec 2026: out of 100M SDL, 30.3M are staked, 21.5M are in the DAO treasury, 10M in a 4-year vesting contract and 7.7M at the address the docs attribute to Chainlink Labs."
@@ -11874,6 +12378,12 @@
      "en": "Paid to holders who stake their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Traders (remises) et parrains",
+     "en": "Traders (rebates) and referrers"
+    }
+   },
    "detention": {
     "fr": "Offre fixe de 25 M STRIKE : 60 % vente publique, 12 % liquidité, 15 % équipe et conseillers, 13 % DAO (documentation). Le 29/12/2026, l'application affiche 22,2 M STRIKE stakés.",
     "en": "Fixed supply of 25M STRIKE: 60% public sale, 12% liquidity, 15% team and advisors, 13% DAO (docs). On 29 Dec 2026, the app shows 22.2M STRIKE staked."
@@ -11976,6 +12486,16 @@
     "texte": {
      "fr": "Versés à ceux qui stakent leurs tokens",
      "en": "Paid to holders who stake their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Déposants dans les coffres",
+     "en": "Vault depositors"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
     }
    },
    "detention": {
@@ -12123,6 +12643,13 @@
      "en": "Bought back, held in the treasury"
     }
    },
+   "frais": {
+    "service": null,
+    "note": {
+     "fr": "DefiLlama calcule la part des détenteurs d'après une règle, sans mesurer les achats",
+     "en": "DefiLlama calculates the holders' share from a rule, without measuring the purchases"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 01/01/2027 : sur 1 Md MPLX, la DAO en détient 306,8 M en direct, dont 146,8 M à l'adresse des rachats. Fin septembre 2026, la DAO et la fondation en détenaient ensemble 55,8 % (Blockworks).",
     "en": "Read on-chain on 1 Jan 2027: out of 1B MPLX, the DAO directly holds 306.8M, of which 146.8M at the buyback address. At the end of September 2026, the DAO and the foundation together held 55.8% (Blockworks)."
@@ -12259,6 +12786,16 @@
     "texte": {
      "fr": "Rachetés, puis versés à ceux qui stakent",
      "en": "Bought back, then paid to stakers"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Détenteurs d'OETH et d'OUSD, déposants",
+     "en": "OETH and OUSD holders, depositors"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
     }
    },
    "detention": {
@@ -12418,6 +12955,12 @@
      "en": "Bought back, then burned"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité et courtiers, frais de réseau",
+     "en": "Liquidity providers and brokers, network costs"
+    }
+   },
    "detention": {
     "fr": "Offre existante : 93,7 M FLIP le 15/12/2025, 86,1 M le 15/12/2026 (lu on-chain). À cette date, 28,1 M sont déposés dans le contrat du réseau.",
     "en": "Existing supply: 93.7M FLIP on 15 Dec 2025, 86.1M on 15 Dec 2026 (read on-chain). On that date, 28.1M are deposited in the network's contract."
@@ -12549,6 +13092,18 @@
      "en": "Kept in the shared pool, which pays claims"
     }
    },
+   "frais": {
+    "service": null,
+    "ecart": "reste",
+    "reste": {
+     "fr": "Fonds commun, qui paie les sinistres",
+     "en": "Capital pool, which pays claims"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici les primes d'assurance, sinistres déduits. Les détenteurs qui stakent sont payés en NXM nouvellement créés, pas avec ces primes",
+     "en": "“Fees” here means insurance premiums, net of claims. Holders who stake are paid in newly created NXM, not with these premiums"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 01/01/2027 : 1 488 902 NXM existent. Seuls les membres, à l'identité vérifiée, peuvent en détenir ; 336 056 sont déposés contre des wNXM, qui s'échangent librement. Le fonds commun ne détient aucun NXM.",
     "en": "Read on-chain on 1 Jan 2027: 1,488,902 NXM exist. Only members, with a verified identity, can hold them; 336,056 are deposited against wNXM, which trade freely. The capital pool holds no NXM."
@@ -12665,6 +13220,12 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens",
      "en": "Paid to holders who lock their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
     }
    },
    "detention": {
@@ -12802,6 +13363,16 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens et votent",
      "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité et Algebra, qui fournit le logiciel",
+     "en": "Liquidity providers and Algebra, the software provider"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
     }
    },
    "detention": {
@@ -12947,6 +13518,16 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens et votent",
      "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité et Algebra, qui fournit le logiciel",
+     "en": "Liquidity providers and Algebra, the software provider"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
     }
    },
    "detention": {
@@ -13107,6 +13688,16 @@
      "en": "Paid to holders who lock their tokens and vote"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 4,17 M SHADOW existent, dont 3,16 M convertis en xSHADOW. La trésorerie du projet détenait 40 % des votes, contre 44 % un an plus tôt.",
     "en": "Read on-chain at 15 Dec 2026: 4.17M SHADOW exist, of which 3.16M are converted into xSHADOW. The project treasury held 40% of the votes, versus 44% one year earlier."
@@ -13246,6 +13837,12 @@
     "texte": {
      "fr": "Rachetés : 80 % versés à ceux qui stakent, 20 % gardés par la trésorerie",
      "en": "Bought back: 80% paid to stakers, 20% held by the treasury"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
     }
    },
    "detention": {
@@ -13391,6 +13988,12 @@
     "texte": {
      "fr": "Versés à ceux qui stakent leurs tokens",
      "en": "Paid to holders who stake their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Déposants dans les stratégies",
+     "en": "Strategy depositors"
     }
    },
    "detention": {
@@ -13551,6 +14154,12 @@
      "en": "Bought back: most burned, the rest held"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain le 01/01/2027, sur 1 Md de QUICK : 155 M à l'adresse de burn et 245 M dans la trésorerie de la DAO (coffre à 3 signatures sur 5).",
     "en": "Read on-chain on 1 Jan 2027, out of 1B QUICK: 155M at the burn address and 245M in the DAO treasury (vault requiring 3 of 5 signatures)."
@@ -13703,6 +14312,16 @@
      "en": "Paid to node operators who stake their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Détenteurs de rETH et opérateurs",
+     "en": "rETH holders and node operators"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
+     "en": "“Fees” here means all the yield or interest produced by the deposits"
+    }
+   },
    "detention": {
     "fr": "Lu on-chain au 15/12/2026 : 23,05 M RPL existent, dont 3,67 M stakés dans des megapools et 4,60 M stakés selon l'ancien modèle, sans part des récompenses en ETH.",
     "en": "Read on-chain at 15 Dec 2026: 23.05M RPL exist, of which 3.67M are staked in megapools and 4.60M under the old model, with no share of the ETH rewards."
@@ -13824,6 +14443,16 @@
     "texte": {
      "fr": "Versés à ceux qui bloquent leurs tokens et votent",
      "en": "Paid to holders who lock their tokens and vote"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
+    },
+    "note": {
+     "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
+     "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
     }
    },
    "detention": {
@@ -13963,6 +14592,16 @@
      "en": "Paid to holders who stake their tokens"
     }
    },
+   "frais": {
+    "service": {
+     "fr": "Ceux qui déclenchent les récoltes et gèrent les stratégies",
+     "en": "Those who trigger harvests and manage strategies"
+    },
+    "note": {
+     "fr": "« Frais » veut dire ici la seule commission de Beefy, pas le rendement des dépôts",
+     "en": "“Fees” here means only Beefy's commission, not the yield of the deposits"
+    }
+   },
    "detention": {
     "fr": "Offre fixe de 80 000 BIFI. Lu on-chain au 15/12/2026 : 68 712 sont stakés (86 %) et 1 512 sont dans la trésorerie.",
     "en": "Fixed supply of 80,000 BIFI. Read on-chain at 15 Dec 2026: 68,712 are staked (86%) and 1,512 are in the treasury."
@@ -14075,6 +14714,13 @@
      "fr": "Versés aux opérateurs, qui en partagent une partie avec ceux qui stakent",
      "en": "Paid to operators, who share part of it with stakers"
     }
+   },
+   "frais": {
+    "service": {
+     "fr": "Opérateurs, qui font le calcul",
+     "en": "Operators, who do the computing"
+    },
+    "ecart": "service"
    },
    "detention": {
     "fr": "Lu on-chain : 47,6 M LPT existaient le 15/12/2025 et 60,0 M le 15/12/2026. Au 30/12/2026, 30,1 M étaient stakés (50 %).",
@@ -14199,6 +14845,12 @@
     "texte": {
      "fr": "Versés à ceux qui stakent leurs tokens",
      "en": "Paid to holders who stake their tokens"
+    }
+   },
+   "frais": {
+    "service": {
+     "fr": "Fournisseurs de liquidité",
+     "en": "Liquidity providers"
     }
    },
    "detention": {
