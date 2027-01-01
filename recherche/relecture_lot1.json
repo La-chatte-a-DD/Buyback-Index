@@ -1,0 +1,164 @@
+{
+ "a_propos": "Preuves on-chain de la relecture des fiches, lot 1 (31/12/2026) : 14 projets.",
+ "lu_le": "2026-12-31T23:09:57+00:00",
+ "projets": {
+  "pendle": {
+   "creation": {
+    "date": "2026-12-30 07:07",
+    "tx": "0xba8ca084fd6dfda83cf3b240005c8b4da57fc2a9bcf58b7ae2744110f7950700",
+    "nombre": 93,
+    "pendle": 11057333.833276823
+   },
+   "envoyes_au_multisig_de_gouvernance": 11057333.0,
+   "txs_envois": [
+    "0x9060d013bebf8b2d01b9d9aecc47dff5845bd85c9662c3d93b8ac83a3f9f5a77",
+    "0x94e6cf81c9aeef893c04c6f348bbf1955c0bd2aa8a1dd82330929a22c5632dd4"
+   ],
+   "offre_totale": 292584782.29180825,
+   "solde_multisig_de_gouvernance": 30808955.06691061,
+   "signatures_requises": 3,
+   "solde_contrat_de_rachat": 115155.1176360237
+  },
+  "usual": {
+   "offre_totale": 2027833215.9493046,
+   "collectes": [
+    {
+     "date": "2026-12-04 00:05",
+     "tx": "0x794ff12a4b256078203327e0e115af7f452de72b803460a2b29d9c26d015a18b",
+     "penalites_de_deblocage": 6113260.903616891,
+     "frais_de_sortie_usualx": 244521.98292880307,
+     "brules": 6194784.532725355,
+     "vers_usualx": 81499.17691017006,
+     "vers_usual_star": 81499.17691017006
+    },
+    {
+     "date": "2026-12-29 07:58",
+     "tx": "0xe1825d140e271a3b8d4c00a4e9b1f3f32bdb604696c5ffd3ed186d5dd5471499",
+     "penalites_de_deblocage": 5905174.080754101,
+     "frais_de_sortie_usualx": 0,
+     "brules": 5905174.080754101,
+     "vers_usualx": 0,
+     "vers_usual_star": 0
+    }
+   ]
+  },
+  "kinetiq": {
+   "portefeuilles_du_projet": {
+    "croissance_du_protocole": 184145306.80013824,
+    "equipe": 235000000.0,
+    "fondation": 100000000.0,
+    "investisseurs": 355073.0,
+    "liquidite": 8976666.43
+   },
+   "total_portefeuilles": 528477046.23013824,
+   "investisseurs_avant": {
+    "date": "2026-11-24 14:02",
+    "kntq": 75000000.0
+   },
+   "sorties": [
+    {
+     "date": "2026-12-18 19:02",
+     "tx": "0xcdccf801f95358bf669b1ee7aa0acb8a29a778edafcaaf2c078cfd70f7b2eee7",
+     "vers": "0xd1b698c7cf5292e443fed95cb9fe40bb4f36446b",
+     "kntq": 40000000.0,
+     "solde_du_destinataire": 36666666.54
+    },
+    {
+     "date": "2026-12-19 00:02",
+     "tx": "0x641909c1bb7bdcb084b429aa9524bfb08f874f45a7f72ad13b5d952fe15ff5b6",
+     "vers": "0x79ee85f80727abf1549f42bcfe7c65073c08d2d3",
+     "kntq": 31500000.0,
+     "solde_du_destinataire": 31500000.0
+    }
+   ],
+   "assistance_fund": 7730150.56666923
+  },
+  "extended": {
+   "burns": [
+    {
+     "date": "2026-12-18 15:06",
+     "tx": "0x7db4693d3ed96e9bc4cb90e4c9a7c13eeb1d737433fa8383187ca2b2f9de8bd5",
+     "xten": 4200000.0
+    },
+    {
+     "date": "2026-12-24 15:57",
+     "tx": "0x683923712887e3edbd87c153088583708bdc42b7e91b40639f6b35573e9e59ff",
+     "xten": 3400000.0
+    },
+    {
+     "date": "2026-12-31 09:50",
+     "tx": "0xcbbf939daa5c404157484e903be72813c5c8a855b194d9d559fd9bd0c26986e5",
+     "xten": 2200000.0
+    }
+   ],
+   "total_brule": 9800000.0,
+   "offre_sur_arc": 984855788.604606
+  },
+  "hyperliquid": {
+   "assistance_fund": 50676672.38473923,
+   "offre_totale": 998489117.1959715
+  },
+  "pancakeswap": {
+   "offre_totale": 6215555219.751051,
+   "adresse_de_burn": 5882026393.010724,
+   "offre_nette": 333528826.7403269
+  },
+  "layerzero": {
+   "date": "2026-12-19 02:42",
+   "tx": "0xe6b0c02c1a66499fd8dd51326e82c58cff4385430a216dee77c5022a864f7fee",
+   "zro": 980089.55,
+   "fonction": "0xc7c7f5b3",
+   "est_un_transfert_oft": true
+  },
+  "pump-fun": {
+   "offre_totale": 814384778736.1097,
+   "brules": 185615221263.89026
+  },
+  "aero": {
+   "offre_totale": 2186839504.181358
+  },
+  "render": {
+   "30_jours": {
+    "usd": 868560,
+    "render": 838622.0849260915,
+    "jours": 30
+   },
+   "365_jours": {
+    "usd": 3164333,
+    "render": 2214714.9010005374,
+    "jours": 365
+   }
+  },
+  "uniswap": {
+   "depart_un_an": {
+    "date": "2025-12-29 21:31",
+    "adresse_de_burn": 100061576.62099375
+   },
+   "adresse_de_burn": 116513734.57028443,
+   "tresorerie": 262272106.79781905,
+   "votes": {
+    "104": {
+     "etat": "exécutée",
+     "fin": "2026-12-15 03:28",
+     "pour": 53284131.531468,
+     "contre": 0.0
+    },
+    "105": {
+     "etat": "exécutée",
+     "fin": "2026-12-15 08:46",
+     "pour": 53284131.69782116,
+     "contre": 0.010862956274627003
+    }
+   }
+  },
+  "lighter": {
+   "adresse_de_burn": 18090720.0
+  },
+  "chainlink": {
+   "reserve": 7654677.118593503
+  },
+  "aster": {
+   "adresse_de_burn": 277679589.2719696
+  }
+ }
+}
