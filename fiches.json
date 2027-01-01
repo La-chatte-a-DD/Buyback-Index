@@ -7227,8 +7227,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama ne compte que la part de SunSwap V2. Le montant sur 30 jours et le P/E affichés utilisent donc tous les SUN reçus par le contrat qui les garde jusqu'au burn, SunPump et SunX compris (lu on-chain chaque jour)",
-     "en": "DefiLlama only counts the SunSwap V2 share. The 30-day amount and the P/E shown therefore use all the SUN received by the contract that holds them until the burn, SunPump and SunX included (read on-chain every day)"
+     "fr": "DefiLlama ne compte que la part de SunSwap V2. Le montant et le P/E affichés utilisent tous les SUN reçus par le contrat qui les garde jusqu'au burn (lu on-chain chaque jour). Ils arrivent en un lot à la fin de chaque mois : le montant est celui du dernier lot, ramené à 30 jours",
+     "en": "DefiLlama only counts the SunSwap V2 share. The amount and the P/E shown use all the SUN received by the contract that holds them until the burn (read on-chain every day). They arrive in one batch at the end of each month: the amount is that of the latest batch, scaled to 30 days"
     }
    ],
    "programme": [
@@ -8697,8 +8697,8 @@
      "en": "Reusable tokens"
     },
     {
-     "fr": "DefiLlama suppose que 50 % des frais rachètent des APEX, sans mesurer les achats : 298 693 $ sur 30 jours au 01/01/2027. Le montant affiché vient de la blockchain : 171 000 APEX envoyés à l'adresse des rachats pendant ces 30 jours, soit environ 22 700 $. Prochaine mesure prévue avant le 10/02/2027",
-     "en": "DefiLlama assumes that 50% of fees buy back APEX, without measuring purchases: $298,693 over 30 days as of 1 Jan 2027. The amount shown comes from the blockchain: 171,000 APEX sent to the buyback address during those 30 days, i.e. about $22,700. Next measurement planned before 10 Feb 2027"
+     "fr": "DefiLlama suppose que 50 % des frais rachètent des APEX, sans mesurer les achats : 298 693 $ sur 30 jours au 01/01/2027. Le montant affiché vient de la blockchain : 171 000 APEX envoyés à l'adresse des rachats pendant ces 30 jours, soit environ 22 700 $. Les envois d'août 2026 font 200 000 APEX, comme le rachat annoncé par le projet ; des achats gardés ailleurs ne seraient pas visibles. Prochaine mesure prévue avant le 10/02/2027",
+     "en": "DefiLlama assumes that 50% of fees buy back APEX, without measuring purchases: $298,693 over 30 days as of 1 Jan 2027. The amount shown comes from the blockchain: 171,000 APEX sent to the buyback address during those 30 days, i.e. about $22,700. The August 2026 transfers add up to 200,000 APEX, the same as the buyback announced by the project; purchases held elsewhere would not be visible. Next measurement planned before 10 Feb 2027"
     }
    ],
    "programme": [
@@ -10694,6 +10694,10 @@
     {
      "fr": "La documentation d'Orca indique encore 40 % (lu le 29/12/2026)",
      "en": "Orca's documentation still says 40% (read on 29 Dec 2026)"
+    },
+    {
+     "fr": "DefiLlama calcule les rachats d'après une part des frais, sans mesurer les achats. Notre lecture on-chain, approchée, donne environ 2,9 M$ sur un an contre 2,57 M$ : pas assez précise pour remplacer son chiffre",
+     "en": "DefiLlama calculates the buybacks from a share of fees, without measuring purchases. Our approximate on-chain reading gives about $2.9M over one year versus $2.57M: not precise enough to replace its figure"
     }
    ],
    "programme": [
@@ -12543,8 +12547,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama compte comme reversées des primes gardées dans le fonds commun : ce n'est ni un rachat ni un versement. Le montant affiché est donc 0, sans P/E",
-     "en": "DefiLlama counts as returned some premiums kept in the capital pool: this is neither a buyback nor a payment. The amount shown is therefore 0, with no P/E"
+     "fr": "DefiLlama compte comme reversées des primes gardées dans le fonds commun : ce n'est ni un rachat ni un versement. Le montant affiché est donc 0, sans P/E. Les NXM rendus au fonds puis brûlés ne sont pas comptés : l'ETH vient du fonds, pas des revenus",
+     "en": "DefiLlama counts as returned some premiums kept in the capital pool: this is neither a buyback nor a payment. The amount shown is therefore 0, with no P/E. NXM returned to the pool and then burned is not counted: the ETH comes from the pool, not from revenue"
     },
     {
      "fr": "Les NXM stakés peuvent être brûlés pour payer un sinistre (documentation)",
@@ -13246,8 +13250,8 @@
      "en": "Reusable tokens"
     },
     {
-     "fr": "DefiLlama ne mesure pas les rachats : il applique 0,08 % au montant échangé. Du 07/09 au 28/12/2026, nous lisons on-chain 85 114 $ versés aux xVVS, contre 117 227 $ chez DefiLlama : le P/E affiché est donc sans doute trop bas",
-     "en": "DefiLlama does not measure the buybacks: it applies 0.08% to the amount traded. From 7 Sep to 28 Dec 2026, we read on-chain $85,114 paid to xVVS, versus $117,227 at DefiLlama: the P/E shown is therefore probably too low"
+     "fr": "DefiLlama ne mesure pas les rachats : il applique 0,08 % au montant échangé. Du 07/09 au 28/12/2026, nous lisons on-chain 85 114 $ versés aux xVVS, soit environ 106 400 $ de rachats avec les 20 % gardés par la trésorerie, contre 117 227 $ chez DefiLlama : 9 % d'écart. Sous 10 %, son chiffre est gardé",
+     "en": "DefiLlama does not measure the buybacks: it applies 0.08% to the amount traded. From 7 Sep to 28 Dec 2026, we read $85,114 paid to xVVS on-chain, i.e. about $106,400 of buybacks with the 20% kept by the treasury, versus $117,227 at DefiLlama: a 9% gap. Below 10%, its figure is kept"
     },
     {
      "fr": "D'après CoinGecko, 54 % des VVS sont hors circulation. Le contrat de l'équipe, le plus gros détenteur, n'a fait aucun mouvement du 06/09/2026 au 01/01/2027 (lu on-chain)",
@@ -13391,8 +13395,8 @@
      "en": "DefiLlama counts only part of revenue: $0.47M from June to November 2026, versus $0.71M in Stake DAO's monthly reports. The gap is close to Votemarket fees ($0.26M), which are missing from its calculation"
     },
     {
-     "fr": "DefiLlama ajoute aux versements des incitations de vote (0,12 M$ de janvier à mi-décembre 2026) que les rapports de Stake DAO ne comptent pas comme versées aux détenteurs : le P/E affiché est donc sans doute trop bas",
-     "en": "DefiLlama adds to payments vote incentives ($0.12M from January to mid-December 2026) that Stake DAO's reports do not count as paid to holders: the P/E shown is therefore probably too low"
+     "fr": "Le montant affiché comprend des incitations de vote payées par des tiers (0,12 M$ de janvier à mi-décembre 2026), comptées ici comme pour tous les projets. Les rapports de Stake DAO ne les comptent pas comme versées aux détenteurs",
+     "en": "The amount shown includes vote incentives paid by third parties ($0.12M from January to mid-December 2026), counted here as for every project. Stake DAO's reports do not count them as paid to holders"
     },
     {
      "fr": "Les rapports ne disent pas ce que deviennent les SDT rachetés jusqu'en août 2026. Depuis septembre, cet argent va à la liquidité du SDT",

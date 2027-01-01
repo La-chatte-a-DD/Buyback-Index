@@ -352,11 +352,50 @@ class TestLecturesDuJour(unittest.TestCase):
     def test_panne(self):
         panne, garde = Mock(side_effect=ValueError("panne")), {"r30": 3, "r7": 2, "rp": 1, "lu_le": self.il_y_a(90)}
         montants, ecrit, texte = self.lancer(garde, panne)
-        self.assertEqual((montants, ecrit["montants"]["x"]), ([3, 2, 1], garde))
+        self.assertEqual((montants, {c: ecrit["montants"]["x"][c] for c in garde}), ([3, 2, 1], garde))
+        self.assertIn("dernière lecture on-chain", texte)  # plus de 3 jours
         self.assertIn("::warning::", texte)
         self.assertEqual(self.lancer(None, panne)[0], [100, 20, 90])  # jamais lu : DefiLlama
         incoherent = Mock(return_value={"r30": 1, "r7": 50, "rp": 1})
         self.assertEqual(self.lancer(garde, incoherent)[0], [3, 2, 1])
+
+    def test_une_panne_ne_bloque_pas_les_autres(self):
+        """Le token en panne repasse en dernier au passage suivant, même si sa dernière lecture est la plus vieille."""
+        vieux, recent = self.il_y_a(90), self.il_y_a(1)
+        montants = {"a": {"r30": 1, "r7": 1, "rp": 1, "lu_le": vieux, "essai_le": recent}, "b": {"r30": 1, "r7": 1, "rp": 1, "lu_le": self.il_y_a(30), "essai_le": self.il_y_a(30)}}
+        ordre = []
+        lectures = {i: (lambda i=i: ordre.append(i) or {"r30": 9, "r7": 1, "rp": 1}) for i in "ab"}
+        with patch.object(build, "LECTURES_DU_JOUR", lectures), patch("build.lire", return_value={"montants": montants}), patch("builtins.open"), \
+                redirect_stdout(io.StringIO()):
+            build.lire_une_fois_par_jour({i: {"n": i} for i in "ab"})
+        self.assertEqual(ordre, ["b", "a"])
+
+    def test_temps_limite_par_token(self):
+        def muet():
+            build.FIN_LECTURE[0] = -1  # comme si le temps du token était passé
+            return build.rpc("http://x", "eth_call", [])
+        with patch("build.urllib.request.urlopen") as ouvrir:
+            self.assertEqual(self.lancer(None, muet)[0], [100, 20, 90])
+        ouvrir.assert_not_called()
+        self.assertEqual(build.FIN_LECTURE, [float("inf")])
+
+    def test_entree_abimee(self):
+        lecture = Mock(return_value={"r30": 30, "r7": 7, "rp": 60})
+        for abimee in ({"r30": 1}, {"r30": 1, "lu_le": "hier"}, "x", {"lu_le": self.il_y_a(1)}):
+            self.assertEqual(self.lancer(abimee, lecture)[0], [30, 7, 60])
+
+    def test_sun_un_lot_par_mois(self):
+        """Le montant reste stable la veille et le lendemain d'un lot ; un vrai arrêt le fait baisser."""
+        lots = lambda attente: [(attente + 31 * n, 1e6, 310) for n in range(4)]
+        for attente in (0.1, 15, 30.9):
+            montants = build.lots_mensuels(lots(attente))
+            self.assertEqual({c: round(v) for c, v in montants.items()}, {"r30": 300, "r7": 70, "rp": 300}, attente)
+        self.assertEqual(round(build.lots_mensuels(lots(75))["r30"]), 0)
+        self.assertEqual(build.lots_mensuels([]), {"r30": 0, "r7": 0, "rp": 0})
+        morceaux = [(age + k / 10000, t / 2, d / 2) for age, t, d in lots(1) for k in (0, 3)]  # un lot arrive en plusieurs envois
+        self.assertEqual(round(build.lots_mensuels(morceaux)["r30"]), 300)
+        petit = build.lots_mensuels([*lots(1), (10, 5, 31)])  # un petit envoi est rattaché au lot suivant
+        self.assertEqual(round(petit["r30"]), 330)
 
     def test_plus_de_temps(self):
         lecture = Mock()
