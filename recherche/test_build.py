@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -180,19 +181,111 @@ class TestBurnsLus(unittest.TestCase):
         montants = lambda d: tuple(d["plsx"][k] for k in ("r30", "r7", "rp"))
         with patch.object(build, "BURNS_LUS", {"plsx": self.REGLAGE}), redirect_stdout(io.StringIO()) as sortie:
             with patch("build.lire_burns", return_value={"r30": 10, "r7": 0, "rp": 4}):
-                build.remplacer_par_burns_lus(d := ligne_plsx(), marche)
+                build.remplacer_par_montants_lus(d := ligne_plsx(), marche)
                 self.assertEqual(montants(d), (5, 0, 2))
-                build.remplacer_par_burns_lus(d := ligne_plsx(), {})  # sans prix : le token ne sera pas publié
+                build.remplacer_par_montants_lus(d := ligne_plsx(), {})  # sans prix : le token ne sera pas publié
                 self.assertEqual(montants(d), (78, 18, 62))
             self.assertEqual(sortie.getvalue(), "")
             with patch("build.lire_burns", side_effect=ValueError("panne")):
                 with patch("build.lire", return_value=publie):
-                    build.remplacer_par_burns_lus(d := ligne_plsx(), marche)
+                    build.remplacer_par_montants_lus(d := ligne_plsx(), marche)
                     self.assertEqual(montants(d), (3, 2, 1))
                 with patch("build.lire", side_effect=OSError("absent")):
-                    build.remplacer_par_burns_lus(d := ligne_plsx(), marche)
+                    build.remplacer_par_montants_lus(d := ligne_plsx(), marche)
                     self.assertEqual(montants(d), (78, 18, 62))
             self.assertIn("::warning::", sortie.getvalue())
+
+
+class TestRachatsLus(unittest.TestCase):
+    """100 tokens achetés par jour ; tout le stock part une fois, 10 jours avant la lecture (burn et versement du mois)."""
+    DERNIER, JOUR = 1_000_005, 7200
+    REGLAGE = {"groupe": "parent#x", "slug": "x", "rpc": "u", "contrat": "0xc", "adresse": "0xAB", "decimales": 2, "secondes_par_bloc": 12,
+               "premier_bloc": 1_000_000 - 20 * 7200}
+
+    def lecture(self, jours_llama=(), prix=2, secours=3, depuis=20):
+        maintenant = datetime.now(timezone.utc)
+        sortie = self.DERNIER - 5 - 10 * self.JOUR + 1234
+
+        def rpc(url, methode, params, essais=4):
+            if methode == "eth_blockNumber":
+                return hex(self.DERNIER)
+            self.assertEqual(params[0], {"to": "0xc", "data": "0x70a08231" + "ab".zfill(64)})
+            bloc = int(params[1], 16)
+            depart = self.REGLAGE["premier_bloc"] if bloc < sortie else sortie
+            return hex((bloc - depart) * 10_000 // self.JOUR)
+
+        def get(url, tries=4):
+            instant = lambda age: maintenant - timedelta(days=age)
+            if "llama" in url:
+                return {"totalDataChart": [[int(instant(age).timestamp()), d] for age, d in jours_llama]}
+            return {"prices": [[instant(age).timestamp() * 1000, prix] for age in range(61)] if prix else []}
+        reglage = {**self.REGLAGE, "depuis": (maintenant - timedelta(days=depuis)).strftime("%Y-%m-%d")}
+        with patch("build.rpc", side_effect=rpc), patch("build.get", side_effect=get):
+            return build.lire_rachats("x", reglage, secours)
+
+    def test_sortie_du_mois_pas_comptee(self):
+        lu = self.lecture()
+        self.assertAlmostEqual(lu["r30"], 20 * 100 * 2, delta=1)
+        self.assertAlmostEqual(lu["r7"], 7 * 100 * 2, delta=1)
+        self.assertEqual(lu["rp"], 0)
+
+    def test_defillama_seulement_avant_le_changement(self):
+        # 40 et 25 jours : avant le changement ; 15 jours : DefiLlama s'est corrigé, déjà lu on-chain
+        lu = self.lecture(jours_llama=[(40, 1000), (25, 500), (15, 9999)])
+        self.assertAlmostEqual(lu["r30"], 4500, delta=1)
+        self.assertEqual(lu["rp"], 1000)
+
+    def test_prix_actuel_si_le_jour_manque(self):
+        self.assertAlmostEqual(self.lecture(prix=None)["r30"], 20 * 100 * 3, delta=1)
+
+    def test_duree_limitee(self):
+        with patch("build.DUREE_MAX_BURNS", -1), self.assertRaises(ValueError):
+            self.lecture()
+
+    def test_panne_garde_le_montant_publie(self):
+        marche, publie = {"x": {"current_price": 1}}, {"items": [["X", *[0] * 3, "x", *[0] * 7, 30, 20, 10]]}
+        lignes = {"x": {"n": "X", "r30": 0, "r7": 0, "rp": 5}}
+        with patch.object(build, "BURNS_LUS", {}), patch.object(build, "RACHATS_LUS", {"x": self.REGLAGE}), redirect_stdout(io.StringIO()) as sortie, \
+                patch("build.lire_rachats", side_effect=ValueError("panne")), patch("build.lire", return_value=publie):
+            build.remplacer_par_montants_lus(lignes, marche)
+        self.assertEqual((lignes["x"]["r30"], lignes["x"]["r7"], lignes["x"]["rp"]), (30, 20, 10))
+        self.assertIn("::warning::", sortie.getvalue())
+
+    def test_reste_sur_le_site_a_zero_chez_defillama(self):
+        """Spark : 0 $ chez DefiLlama, mais des rachats lus on-chain. Sous le seuil, il sort comme les autres."""
+        spark = {"defillamaId": "1", "parentProtocol": "parent#spark", "name": "SparkLend", "slug": "sparklend", "category": "Lending",
+                 "total30d": 0, "methodology": {"HoldersRevenue": "SPK bought back"}}
+        autre = {**spark, "defillamaId": "2", "category": "Autre", "methodology": {}}
+        prix = {"id": "spark-2", "symbol": "spk", "current_price": 0.01, "market_cap": 1, "total_supply": 1}
+
+        def get(url, tries=4):
+            if url == build.OVERVIEW:
+                return {"protocols": [autre, spark]}
+            return {"parentProtocols": [{"id": "parent#spark", "name": "Spark", "gecko_id": "spark-2"}], "protocols": []} if url == build.PROTOCOLS else [prix]
+        for montant, attendu in ((1_000_000, [("Spark", "Lending", 1_000_000)]), (10_000, [])):
+            with tempfile.TemporaryDirectory() as dossier, patch("build.get", side_effect=get), patch("build.parts_autres_tokens", return_value={}), \
+                    patch("build.lire_rachats", return_value={"r30": montant, "r7": 1, "rp": 1}), patch("build.time.sleep"), redirect_stdout(io.StringIO()):
+                ancien = os.getcwd()
+                os.chdir(dossier)
+                try:
+                    build.main()
+                    items = json.loads(Path("data.json").read_text(encoding="utf-8"))["items"]
+                finally:
+                    os.chdir(ancien)
+            self.assertEqual([(i[0], i[3], i[12]) for i in items], attendu)
+
+    def test_tous_les_tokens_recus_sont_achetes(self):
+        """recherche/rachats_spark.json : hors un envoi de 1 000 SPK, tout vient du contrat de CoW Protocol."""
+        preuve = json.loads((RACINE / "recherche" / "rachats_spark.json").read_text(encoding="utf-8"))
+        reglage = build.RACHATS_LUS["spark-2"]
+        self.assertEqual((preuve["blocs"][0], preuve["multisig"]), (reglage["premier_bloc"], reglage["adresse"]))
+        achats = [e for e in preuve["expediteurs"].values() if e["nom"]]
+        self.assertEqual(round(sum(e["spk"] for e in achats) / 1e6, 1), 72.9)
+        self.assertLess(sum(e["spk"] for e in preuve["expediteurs"].values() if not e["nom"]), 1001)
+
+    def test_la_page_annonce_la_lecture_on_chain(self):
+        page = (RACINE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("new Set(" + json.dumps([*build.BURNS_LUS, *build.RACHATS_LUS], separators=(",", ":")) + ")", page)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,8 @@ Sources (gratuites, sans clé) :
   - DefiLlama : détail par libellé, seulement pour retirer la part versée aux détenteurs d'un autre
     token (parts_exclues de recherche/pilote_v3_retenu.json, ex. stakers de cvxCRV pour Convex ;
     PRIMES_COMMUNES, ex. primes Votium comptées pour Curve et versées aux détenteurs de CVX)
-  - Blockchain : tokens vraiment brûlés, quand DefiLlama compte des burns sans les vérifier (BURNS_LUS)
+  - Blockchain : tokens vraiment brûlés, quand DefiLlama compte des burns sans les vérifier (BURNS_LUS), et tokens
+    vraiment rachetés, quand DefiLlama suit une adresse de rachat abandonnée (RACHATS_LUS)
   - CoinGecko : prix, market cap, FDV, offres
 
 Lancement : python build.py   (aucune bibliothèque à installer)
@@ -49,6 +50,15 @@ PRIMES_RETIREES = "primes versées à un autre token"
 BURNS_LUS = {"pulsex": {"rpc": "https://pulsechain-rpc.publicnode.com", "contrat": "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab",
                         "decimales": 18, "secondes_par_bloc": 10, "tranche": 10_000,
                         "emetteurs": ["0xd46bd969d995a122ad5b803a45d309021a647b87", "0xd6ca7ee047a6f45d20d2962e4394e070cf27724f"]}}
+# Rachats lus on-chain : tokens arrivés sur l'adresse de rachat, quand DefiLlama suit encore l'ancienne. Spark : depuis le
+# bloc où le multisig a reçu le stock de l'ancienne adresse (04/12/2026), tous les SPK reçus sont achetés sur le marché
+# (CoW Protocol ; vérifié transfert par transfert jusqu'au 01/01/2027, recherche/rachats_spark.py). DefiLlama reste utilisé
+# pour les jours d'avant « depuis », jamais après : s'il se corrige, rien n'est compté deux fois.
+RACHATS_LUS = {"spark-2": {"groupe": "parent#spark", "slug": "spark", "depuis": "2026-12-04", "premier_bloc": 26_559_388,
+                           "rpc": "https://eth.drpc.org", "contrat": "0xc20059e0317DE91738d13af027DfC4a50781b066",
+                           "adresse": "0x2e1b01adabb8d4981863394bea23a1263cbaedfc", "decimales": 18, "secondes_par_bloc": 12}}
+RESUME = "https://api.llama.fi/summary/fees/{}?dataType=dailyHoldersRevenue"
+PRIX_PAR_JOUR = "https://api.coingecko.com/api/v3/coins/{}/market_chart?vs_currency=usd&days=61&interval=daily"
 DUREE_MAX_BURNS = 300  # secondes ; au-delà, la lecture est abandonnée pour ne pas retarder les autres tokens
 TRANSFERT = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 
@@ -73,10 +83,10 @@ def utc_now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def rpc(url, methode, params):
+def rpc(url, methode, params, essais=4):
     corps = json.dumps({"jsonrpc": "2.0", "id": 1, "method": methode, "params": params}).encode("utf-8")
     requete = urllib.request.Request(url, data=corps, headers={"Content-Type": "application/json", "User-Agent": "buyback-pe/1.0"})
-    for essai in range(4):
+    for essai in range(essais):
         try:
             with urllib.request.urlopen(requete, timeout=30) as reponse:
                 contenu = json.load(reponse)
@@ -84,9 +94,9 @@ def rpc(url, methode, params):
                 raise ValueError(f"réponse JSON-RPC invalide : {str(contenu)[:200]}")
             return contenu["result"]
         except (OSError, ValueError, HTTPException) as erreur:
-            if essai == 3:
+            if essai == essais - 1:
                 raise ValueError(f"{methode} : {erreur}") from erreur
-            time.sleep(2 * (essai + 1))
+            time.sleep(min(2 * (essai + 1), 8))
 
 
 def eth_call(url, contract, data):
@@ -308,17 +318,71 @@ def lire_burns(reglage):
     return total
 
 
-def remplacer_par_burns_lus(by_id, marche):
-    """Remplace r30, r7 et rp par les burns lus on-chain, au prix actuel. En cas de panne, garde les derniers montants
-    publiés dans data.json ; à défaut, ceux de DefiLlama."""
-    for ident, reglage in BURNS_LUS.items():
+def tokens_recus(solde, debut, fin):
+    """Tokens arrivés entre deux blocs, d'après le solde seul. Un solde qui baisse cache une sortie (burn ou versement du mois) :
+    on coupe la période en deux jusqu'au bloc de la sortie, qui n'est pas compté."""
+    recu = solde(fin) - solde(debut)
+    if recu >= 0:
+        return recu
+    if fin - debut <= 1:
+        return 0
+    milieu = (debut + fin) // 2
+    return tokens_recus(solde, debut, milieu) + tokens_recus(solde, milieu, fin)
+
+
+def lire_rachats(ident, reglage, prix_actuel):
+    """Dollars rachetés sur les 30 derniers jours (r30), les 7 derniers (r7) et les 30 d'avant (rp) : tokens reçus chaque jour
+    × prix CoinGecko du jour, plus les montants de DefiLlama pour les jours d'avant « depuis »."""
+    url, limite, lus = reglage["rpc"], time.monotonic() + DUREE_MAX_BURNS, {}
+    donnees = "0x70a08231" + reglage["adresse"][2:].lower().zfill(64)
+
+    def solde(bloc):
+        if time.monotonic() > limite:
+            raise ValueError(f"lecture trop longue (plus de {DUREE_MAX_BURNS} s)")
+        if bloc not in lus:
+            lus[bloc] = int(rpc(url, "eth_call", [{"to": reglage["contrat"], "data": donnees}, hex(bloc)], essais=12), 16)  # ce nœud gratuit refuse souvent
+        return lus[bloc]
+
+    total = {"r30": 0, "r7": 0, "rp": 0}
+
+    def ajouter(age, dollars):
+        for cle, choisi in (("r30", age < 30), ("r7", age < 7), ("rp", 30 <= age < 60)):
+            total[cle] += dollars * choisi
+
+    maintenant = datetime.now(timezone.utc)
+    depuis = datetime.strptime(reglage["depuis"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    if (maintenant - depuis).days < 61:
+        for instant, dollars in get(RESUME.format(reglage["slug"]), tries=2)["totalDataChart"]:
+            jour = datetime.fromtimestamp(instant, timezone.utc)
+            if jour < depuis:
+                ajouter((maintenant - jour).total_seconds() / 86_400 - 0.5, dollars)
+    prix = {datetime.fromtimestamp(ms / 1000, timezone.utc).date(): p
+            for ms, p in get(PRIX_PAR_JOUR.format(ident), tries=2)["prices"]}
+    dernier = int(rpc(url, "eth_blockNumber", [], essais=12), 16) - 5  # quelques blocs de marge : tous les nœuds ne sont pas au même bloc
+    par_jour = 86_400 // reglage["secondes_par_bloc"]
+    for age in range(60):
+        fin, debut = dernier - age * par_jour, max(dernier - (age + 1) * par_jour, reglage["premier_bloc"])
+        if fin <= debut:
+            break
+        recu = tokens_recus(solde, debut, fin) / 10 ** reglage["decimales"]
+        ajouter(age, recu * prix.get((maintenant - timedelta(days=age + 0.5)).date(), prix_actuel))
+    return total
+
+
+def remplacer_par_montants_lus(by_id, marche):
+    """Remplace r30, r7 et rp par les montants lus on-chain : burns au prix actuel (BURNS_LUS), rachats au prix de chaque jour
+    (RACHATS_LUS). En cas de panne, garde les derniers montants publiés dans data.json ; à défaut, ceux de DefiLlama."""
+    for ident, reglage in {**BURNS_LUS, **RACHATS_LUS}.items():
         prix = (marche.get(ident) or {}).get("current_price")
         if ident not in by_id or not prix:
             continue
         try:
-            by_id[ident].update({cle: montant * prix for cle, montant in lire_burns(reglage).items()})
+            if ident in RACHATS_LUS:
+                by_id[ident].update(lire_rachats(ident, reglage, prix))
+            else:
+                by_id[ident].update({cle: montant * prix for cle, montant in lire_burns(reglage).items()})
         except Exception as erreur:  # nœud en panne ou réponse imprévue
-            print(f"::warning::{by_id[ident]['n']} : burns illisibles on-chain ({erreur}), derniers montants publiés gardés")
+            print(f"::warning::{by_id[ident]['n']} : montants illisibles on-chain ({erreur}), derniers montants publiés gardés")
             try:
                 ancien = next(x for x in lire("data.json")["items"] if x[4] == ident)
                 by_id[ident].update(r30=ancien[12], r7=ancien[13], rp=ancien[14])
@@ -334,9 +398,10 @@ def main():
 
     # 1) regrouper les sous-protocoles sous leur parent (ex. Hyperliquid Perps + Spot)
     groups = {}
+    lus = {reglage["groupe"] for reglage in RACHATS_LUS.values()}  # gardés même à 0 $ chez DefiLlama : seuil vérifié après la lecture
     for p in ov["protocols"]:
         v30 = p.get("total30d") or 0
-        if v30 <= 0:
+        if v30 <= 0 and p.get("parentProtocol") not in lus:
             continue
         key = p.get("parentProtocol") or "p#" + str(p["defillamaId"])
         g = groups.setdefault(key, {"items": [], "r30": 0, "r7": 0, "rp": 0})
@@ -348,7 +413,8 @@ def main():
     rows = []
     for key, g in groups.items():
         par = parents.get(key) if key.startswith("parent#") else None
-        g["items"].sort(key=lambda i: i.get("total30d") or 0, reverse=True)
+        # à égalité (0 $), d'abord le produit dont DefiLlama décrit les rachats
+        g["items"].sort(key=lambda i: (i.get("total30d") or 0, "HoldersRevenue" in (i.get("methodology") or {})), reverse=True)
         top = g["items"][0]
         gecko = (par or {}).get("gecko_id")
         if not gecko:
@@ -357,12 +423,12 @@ def main():
                 if c and c.get("geckoId"):
                     gecko = c["geckoId"]
                     break
-        if not gecko or g["r30"] < MIN_30D or top.get("category") == "Chain":
+        if not gecko or (g["r30"] < MIN_30D and key not in lus) or top.get("category") == "Chain":
             continue  # pas de token, trop petit, ou simple burn de frais de blockchain
         meth = []
         for it in g["items"]:
             t = (it.get("methodology") or {}).get("HoldersRevenue")
-            if t and t not in meth and (it.get("total30d") or 0) > 0:
+            if t and t not in meth and ((it.get("total30d") or 0) > 0 or key in lus):
                 meth.append(t)
         rows.append({
             "n": (par or {}).get("name") or top.get("displayName") or top["name"],
@@ -397,7 +463,10 @@ def main():
         for c in get(MARKETS + ",".join(ids[i:i + 200])):
             mk[c["id"]] = c
         time.sleep(3)
-    remplacer_par_burns_lus(by_id, mk)
+    remplacer_par_montants_lus(by_id, mk)
+    for ident in RACHATS_LUS:
+        if ident in by_id and by_id[ident]["r30"] < MIN_30D:
+            del by_id[ident]
 
     items = []
     for r in sorted(by_id.values(), key=lambda x: -x["r30"]):

@@ -5314,8 +5314,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama ne compte plus aucun rachat depuis le 04/12/2026 : il suit l'ancienne adresse, alors que les SPK rachetés arrivent maintenant sur un autre multisig, environ 72 M SPK du 05/12/2026 au 01/01/2027 (lu on-chain). Le montant sur 30 jours affiché est donc trop bas et le P/E trop haut",
-     "en": "DefiLlama has counted no buyback since 4 Dec 2026: it tracks the old address, while the SPK bought back now arrives at another multisig, about 72M SPK from 5 Dec 2026 to 1 Jan 2027 (read on-chain). The 30-day amount shown is therefore too low and the P/E too high"
+     "fr": "DefiLlama ne compte plus aucun rachat depuis le 04/12/2026 : il suit l'ancienne adresse, alors que les SPK rachetés arrivent maintenant sur un autre multisig, environ 72 M SPK du 05/12/2026 au 01/01/2027 (lu on-chain). Le montant et le P/E affichés utilisent donc notre lecture on-chain, au prix de chaque jour",
+     "en": "DefiLlama has counted no buyback since 4 Dec 2026: it tracks the old address, while the SPK bought back now arrives at another multisig, about 72M SPK from 5 Dec 2026 to 1 Jan 2027 (read on-chain). The amount and the P/E shown therefore use our on-chain reading, at each day's price"
     },
     {
      "fr": "Entre l'achat et le partage du mois, les SPK restent sur un multisig (3 signatures sur 5). La part de ceux qui stakent va à un distributeur, Merkl, où chacun doit la réclamer ; ce qui n'est pas réclamé 300 jours après la fin du mois est repris pour les versements suivants",

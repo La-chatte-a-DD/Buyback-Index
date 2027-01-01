@@ -1,0 +1,22 @@
+{
+ "a_propos": "Preuve on-chain : tous les SPK que compte build.py (RACHATS_LUS) viennent d'achats sur le marché.",
+ "du": "2026-12-04 21:09",
+ "au": "2027-01-01 16:56",
+ "blocs": [
+  26559388,
+  26758736
+ ],
+ "multisig": "0x2e1b01adabb8d4981863394bea23a1263cbaedfc",
+ "expediteurs": {
+  "0x9008d19f58aabd9ed0d60971565aa8510560ab41": {
+   "nom": "contrat de règlement de CoW Protocol (achats sur le marché)",
+   "transferts": 1028,
+   "spk": 72892089.79900213
+  },
+  "0x95293975f62eba19ce873bcde0f21de2cc32f16a": {
+   "nom": null,
+   "transferts": 1,
+   "spk": 1000.0
+  }
+ }
+}
