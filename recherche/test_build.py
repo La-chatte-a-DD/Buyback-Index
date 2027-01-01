@@ -1,13 +1,14 @@
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
@@ -302,7 +303,110 @@ class TestRachatsLus(unittest.TestCase):
 
     def test_la_page_annonce_la_lecture_on_chain(self):
         page = (RACINE / "index.html").read_text(encoding="utf-8")
-        self.assertIn("new Set(" + json.dumps([*build.BURNS_LUS, *build.RACHATS_LUS], separators=(",", ":")) + ")", page)
+        ensemble = lambda nom: set(json.loads(re.search(rf"const {nom} = new Set\((\[.*?\])\)", page)[1]))
+        self.assertEqual(ensemble("READ_ONCHAIN"), {*build.BURNS_LUS, *build.RACHATS_LUS, *build.LECTURES_DU_JOUR})
+        mesures = json.loads((RACINE / "recherche" / "montants_mesures.json").read_text(encoding="utf-8"))["projets"]
+        self.assertEqual(ensemble("MEASURED"), set(mesures))
+        ancien = os.getcwd()
+        os.chdir(RACINE)
+        try:
+            autres = set(build.parts_autres_tokens())
+        finally:
+            os.chdir(ancien)
+        attendus = {"pancakeswap-token", "raydium", "nxm", "ramses"} | set(build.LIBELLES_RETIRES) | autres
+        self.assertEqual(ensemble("CORRECTED"), attendus)
+        connus = {f["gecko_id"] for f in json.loads((RACINE / "fiches.json").read_text(encoding="utf-8"))["fiches"]}
+        self.assertLessEqual(ensemble("READ_ONCHAIN") | ensemble("MEASURED") | ensemble("CORRECTED"), connus)
+
+
+class TestLecturesDuJour(unittest.TestCase):
+    """Versements lus une fois par jour, produits et blockchains retirés, montants mesurés à part."""
+
+    def lancer(self, garde, lecture, limite=420):
+        lignes = {"x": {"n": "X", "r30": 100, "r7": 20, "rp": 90}}
+        with tempfile.TemporaryDirectory() as dossier, patch.object(build, "LECTURES_DU_JOUR", {"x": lecture}), \
+                patch.object(build, "DUREE_MAX_LECTURES", limite), redirect_stdout(io.StringIO()) as texte:
+            ancien = os.getcwd()
+            os.chdir(dossier)
+            try:
+                if garde:
+                    Path("onchain.json").write_text(json.dumps({"tokens": {"t": 1}, "montants": {"x": garde}}), encoding="utf-8")
+                build.lire_une_fois_par_jour(lignes)
+                ecrit = json.loads(Path("onchain.json").read_text(encoding="utf-8")) if Path("onchain.json").exists() else None
+            finally:
+                os.chdir(ancien)
+        return [lignes["x"][c] for c in ("r30", "r7", "rp")], ecrit, texte.getvalue()
+
+    def il_y_a(self, heures):
+        return (datetime.now(timezone.utc) - timedelta(hours=heures)).isoformat(timespec="seconds")
+
+    def test_une_lecture_par_jour(self):
+        lecture = Mock(return_value={"r30": 30, "r7": 7, "rp": 60})
+        montants, ecrit, _ = self.lancer(None, lecture)
+        self.assertEqual((montants, ecrit["montants"]["x"]["r30"]), ([30, 7, 60], 30))
+        montants, ecrit, _ = self.lancer({"r30": 1, "r7": 1, "rp": 1, "lu_le": self.il_y_a(5)}, lecture)
+        self.assertEqual((montants, lecture.call_count), ([1, 1, 1], 1))  # lecture récente : pas de requête
+        montants, ecrit, _ = self.lancer({"r30": 1, "r7": 1, "rp": 1, "lu_le": self.il_y_a(21)}, lecture)
+        self.assertEqual((montants, ecrit["tokens"]), ([30, 7, 60], {"t": 1}))
+
+    def test_panne(self):
+        panne, garde = Mock(side_effect=ValueError("panne")), {"r30": 3, "r7": 2, "rp": 1, "lu_le": self.il_y_a(90)}
+        montants, ecrit, texte = self.lancer(garde, panne)
+        self.assertEqual((montants, ecrit["montants"]["x"]), ([3, 2, 1], garde))
+        self.assertIn("::warning::", texte)
+        self.assertEqual(self.lancer(None, panne)[0], [100, 20, 90])  # jamais lu : DefiLlama
+        incoherent = Mock(return_value={"r30": 1, "r7": 50, "rp": 1})
+        self.assertEqual(self.lancer(garde, incoherent)[0], [3, 2, 1])
+
+    def test_plus_de_temps(self):
+        lecture = Mock()
+        self.assertEqual(self.lancer(None, lecture, limite=-1)[0], [100, 20, 90])
+        lecture.assert_not_called()
+
+    def test_repartir(self):
+        """Un versement à cheval sur deux périodes est partagé au prorata des jours."""
+        montants = build.repartir([(37, 30, 70), (30, 20, 100), (8, 6, 10)])
+        self.assertEqual({c: round(v, 6) for c, v in montants.items()}, {"r30": 110, "r7": 5, "rp": 70})
+        for _, bas, haut in build.FENETRES:
+            self.assertIn(bas, build.AGES)
+            self.assertIn(haut, build.AGES)
+
+    def test_produits_et_blockchains_retires(self):
+        """PancakeSwap : prédictions retirées ; Nexus : 0 $ mais toujours affiché ; Ramses : Elysium retiré."""
+        jour = int(datetime(2026, 12, 31, tzinfo=timezone.utc).timestamp())
+        def p(n, parent, nom, slug, montant):
+            return {"defillamaId": n, "parentProtocol": parent, "name": nom, "slug": slug, "category": "Dexs", "total30d": montant, "total7d": 0, "total60dto30d": 0}
+        produits = [p("1", "parent#pancakeswap", "Pancake AMM", "a", 1000000), p("2", "parent#pancakeswap", "Pancake Prediction", "b", 200000),
+                    p("3", "parent#nexus-mutual", "Nexus Mutual Insurance", "c", 30000), p("4", "parent#ramses-exchange-hl", "Ramses CL V2", "ramses-cl-v2", 100000)]
+        parents = [{"id": i, "name": i, "gecko_id": g} for i, g in (("parent#pancakeswap", "cake"), ("parent#nexus-mutual", "nxm"), ("parent#ramses-exchange-hl", "ram"))]
+        detail = {"totalDataChartBreakdown": [[jour - 86400 * n, {"Elysium": {"x": 40000 * (n == 9)}, "Hyperliquid L1": {"x": 60000 * (n == 9)}}] for n in range(65, -1, -1)]}
+
+        def get(url, tries=4):
+            if url == build.RESUME.format("ramses-cl-v2"):
+                return detail
+            return {build.OVERVIEW: {"protocols": produits}, build.PROTOCOLS: {"parentProtocols": parents, "protocols": []}}.get(
+                url, [{"id": g, "symbol": g, "current_price": 1, "market_cap": 1, "total_supply": 1} for g in ("cake", "nxm", "ram")])
+        with tempfile.TemporaryDirectory() as dossier, patch("build.get", side_effect=get), patch("build.parts_autres_tokens", return_value={}), \
+                patch("build.time.sleep"), redirect_stdout(io.StringIO()):
+            ancien = os.getcwd()
+            os.chdir(dossier)
+            try:
+                build.main()
+                items = json.loads(Path("data.json").read_text(encoding="utf-8"))["items"]
+            finally:
+                os.chdir(ancien)
+        self.assertEqual({i[4]: i[12] for i in items}, {"cake": 1000000, "ram": 60000, "nxm": 0})
+
+    def test_montants_mesures(self):
+        lignes = {"syrup": {"n": "Maple", "r30": 1, "r7": 1, "rp": 1}}
+        ancien = os.getcwd()
+        os.chdir(RACINE)
+        try:
+            with redirect_stdout(io.StringIO()):
+                build.poser_montants_mesures(lignes)
+        finally:
+            os.chdir(ancien)
+        self.assertEqual((lignes["syrup"]["r30"], lignes["syrup"]["rp"]), (132832, 146535))
 
 
 if __name__ == "__main__":

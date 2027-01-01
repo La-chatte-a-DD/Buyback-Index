@@ -2250,8 +2250,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama compte aussi comme rachats des frais du marché de prédiction, versés à la trésorerie depuis juin 2026 : 0,26 M$ sur 2,25 M$ du 16/11 au 15/12/2026. Le montant et le P/E affichés les comptent encore",
-     "en": "DefiLlama also counts as buybacks some prediction market fees that have gone to the treasury since June 2026: $0.26M out of $2.25M from 16 Nov to 15 Dec 2026. The amount and the P/E shown still include them"
+     "fr": "DefiLlama compte aussi comme rachats des frais du marché de prédiction, versés à la trésorerie depuis juin 2026 (0,25 M$ sur les 30 jours lus le 01/01/2027). Le montant et le P/E affichés ne les comptent plus",
+     "en": "DefiLlama also counts as buybacks some prediction market fees that have gone to the treasury since June 2026 ($0.25M over the 30 days read on 1 Jan 2027). The amount and the P/E shown no longer include them"
     }
    ],
    "programme": [
@@ -3908,8 +3908,8 @@
      "en": "Buyback triggered automatically once $10 of fees is collected"
     },
     {
-     "fr": "LaunchLab : DefiLlama compte 25 % de la commission du protocole comme rachetée et brûlée ; on-chain, moins de 2 800 RAY ont été détruits depuis le lancement du token (lu le 01/01/2027)",
-     "en": "LaunchLab: DefiLlama counts 25% of the protocol fee as bought back and burned; on-chain, fewer than 2,800 RAY have been destroyed since the token launched (read on Jan 1, 2027)"
+     "fr": "LaunchLab : DefiLlama compte 25 % de la commission du protocole comme rachetée et brûlée ; on-chain, moins de 2 800 RAY ont été détruits depuis le lancement du token (lu le 01/01/2027). Le montant et le P/E affichés ne comptent donc pas cette part",
+     "en": "LaunchLab: DefiLlama counts 25% of the protocol fee as bought back and burned; on-chain, fewer than 2,800 RAY have been destroyed since the token launched (read on Jan 1, 2027). The amount and the P/E shown therefore leave this part out"
     },
     {
      "fr": "90,0 M RAY dans le portefeuille de rachat au 01/01/2027, contre 89,8 M le 18/12/2026 (lu on-chain)",
@@ -6600,8 +6600,8 @@
      "en": "Trading terminal fees (1% per order) are not paid to holders"
     },
     {
-     "fr": "Décembre 2026 : ~227 000 $ comptés par DefiLlama, contre ~15 000 $ en novembre, dont ~98 % sur Robinhood Chain ; montant non retrouvé dans les coffres, sans lecture de leur historique",
-     "en": "December 2026: ~$227,000 counted by DefiLlama, up from ~$15,000 in November, ~98% of it on Robinhood Chain; amount not matched in the vaults, whose history we have not read"
+     "fr": "Décembre 2026 : ~227 000 $ comptés par DefiLlama, contre ~15 000 $ en novembre, dont ~98 % sur Robinhood Chain. Notre lecture du coffre confirme cet ordre de grandeur : 0,57 M O gagnés par les détenteurs de wstO en 30 jours, soit ~237 000 $, presque tout du 20 au 22 décembre",
+     "en": "December 2026: ~$227,000 counted by DefiLlama, up from ~$15,000 in November, ~98% of it on Robinhood Chain. Our reading of the vault confirms this order of magnitude: 0.57M O earned by wstO holders in 30 days, i.e. ~$237,000, almost all of it from December 20 to 22"
     },
     {
      "fr": "Au 01/01/2027, les coffres contiennent 0,87 M O, 0,09 % de l'offre ; un wstO donne droit à 1,18 O sur Base et 1,04 O sur Robinhood Chain (lu on-chain)",
@@ -7227,8 +7227,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama ne compte que la part de SunSwap V2 : le montant sur 30 jours et le P/E affichés n'incluent pas SunPump ni SunX",
-     "en": "DefiLlama only counts the SunSwap V2 share: the 30-day amount and the P/E shown do not include SunPump or SunX"
+     "fr": "DefiLlama ne compte que la part de SunSwap V2. Le montant sur 30 jours et le P/E affichés utilisent donc tous les SUN reçus par le contrat qui les garde jusqu'au burn, SunPump et SunX compris (lu on-chain chaque jour)",
+     "en": "DefiLlama only counts the SunSwap V2 share. The 30-day amount and the P/E shown therefore use all the SUN received by the contract that holds them until the burn, SunPump and SunX included (read on-chain every day)"
     }
    ],
    "programme": [
@@ -8697,8 +8697,8 @@
      "en": "Reusable tokens"
     },
     {
-     "fr": "Montant des rachats de DefiLlama, utilisé pour le P/E, à prendre avec prudence : il suppose 50 % des frais, sans mesurer les achats",
-     "en": "DefiLlama's buyback amount, used for the P/E, should be treated with caution: it assumes 50% of fees and does not measure purchases"
+     "fr": "DefiLlama suppose que 50 % des frais rachètent des APEX, sans mesurer les achats : 298 693 $ sur 30 jours au 01/01/2027. Le montant affiché vient de la blockchain : 171 000 APEX envoyés à l'adresse des rachats pendant ces 30 jours, soit environ 22 700 $. Prochaine mesure prévue avant le 10/02/2027",
+     "en": "DefiLlama assumes that 50% of fees buy back APEX, without measuring purchases: $298,693 over 30 days as of 1 Jan 2027. The amount shown comes from the blockchain: 171,000 APEX sent to the buyback address during those 30 days, i.e. about $22,700. Next measurement planned before 10 Feb 2027"
     }
    ],
    "programme": [
@@ -8932,8 +8932,8 @@
    },
    "alertes": [
     {
-     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui suppose 75 % des revenus versés sans mesurer les versements ; lus on-chain, ils sont plus faibles",
-     "en": "The P/E and the 30-day amounts come from DefiLlama, which assumes 75% of revenue is paid without measuring payments; read on-chain, they are lower"
+     "fr": "DefiLlama suppose 75 % des revenus versés, sans mesurer les versements. Le montant et le P/E affichés utilisent les versements et les burns lus on-chain chaque jour : aucun du 07/12/2026 au 01/01/2027",
+     "en": "DefiLlama assumes 75% of revenue is paid, without measuring payments. The amount and the P/E shown use the payments and burns read on-chain every day: none from 7 Dec 2026 to 1 Jan 2027"
     },
     {
      "fr": "Le token THOR est en cours de remplacement par un nouveau token, METRO (vote TIP-19, août 2026) : 98,6 M THOR étaient déjà dans le contrat de migration le 27/12/2026",
@@ -9061,8 +9061,8 @@
      "en": "New RAM are issued every week: total supply went from 214.9M to 259.8M between 15 Dec 2025 and 15 Dec 2026"
     },
     {
-     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les frais quand ils sont attribués et y ajoute Elysium, où les frais rachètent un autre token (« Elysium RAM »)",
-     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts fees when they are allocated and adds Elysium, where fees buy back another token (\"Elysium RAM\")"
+     "fr": "Le P/E et les montants sur 30 jours viennent de DefiLlama, qui compte les frais quand ils sont attribués. Nous retirons la part d'Elysium, où les frais rachètent un autre token (« Elysium RAM »)",
+     "en": "The P/E and the 30-day amounts come from DefiLlama, which counts fees when they are allocated. We remove the Elysium share, where fees buy back another token (“Elysium RAM”)"
     }
    ],
    "programme": [
@@ -10397,8 +10397,8 @@
      "en": "The SYRUP bought back arrives in an ordinary account, which also sends some out: from 30 Jun to 15 Dec 2026, it received 8.3M bought back and 3.4M from elsewhere, and sent out 8.2M; since then, it received 6.0M from the Syrup Strategic Fund and sent 5.0M to an address we have not identified (read on-chain)"
     },
     {
-     "fr": "DefiLlama suppose une part fixe des revenus (25 % jusqu'en juin 2026) : son montant, 2,73 M$, dépasse les rachats publiés par Maple, 1,25 M$",
-     "en": "DefiLlama assumes a fixed share of revenue (25% until June 2026): its amount, $2.73M, exceeds the buybacks published by Maple, $1.25M"
+     "fr": "DefiLlama suppose une part fixe des revenus (25 % jusqu'en juin 2026) : son montant sur un an, 2,73 M$, dépasse les rachats publiés par Maple, 1,25 M$. Le montant affiché est celui du dernier mois publié par le projet : 1,84 M SYRUP pour 132 832 $, pour les revenus de novembre 2026. Prochaine mesure prévue avant le 10/02/2027",
+     "en": "DefiLlama assumes a fixed share of revenue (25% until June 2026): its one-year amount, $2.73M, exceeds the buybacks published by Maple, $1.25M. The amount shown is that of the latest month published by the project: 1.84M SYRUP for $132,832, for November 2026 revenue. Next measurement planned before 10 Feb 2027"
     },
     {
      "fr": "La règle actuelle, votée pour six mois, couvre les revenus de juillet à décembre 2026, avec un dernier achat attendu au plus tard le 15/01/2027. Le 01/01/2027, nous n'avons trouvé aucun vote pour la suite",
@@ -11494,8 +11494,8 @@
      "en": "CoinGecko's circulating supply has not changed since December 2025, although the TITN from the TGT merge were unlocked on 3 Mar 2026: market cap and P/E market cap are probably too low"
     },
     {
-     "fr": "Le montant de DefiLlama comprend aussi 5 % des commissions versés aux joueurs d'une loterie de l'application, donc pas aux détenteurs en tant que tels",
-     "en": "DefiLlama's amount also includes 5% of commissions paid to players of an in-app raffle, so not to holders as such"
+     "fr": "DefiLlama compte aussi 5 % des commissions, versés aux joueurs d'une loterie de l'application, donc pas aux détenteurs en tant que tels : le montant et le P/E affichés les retirent",
+     "en": "DefiLlama also counts 5% of commissions, paid to players of an in-app raffle, so not to holders as such: the amount and the P/E shown leave them out"
     }
    ],
    "programme": [
@@ -11972,8 +11972,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama ne compte qu'une partie des revenus et des versements : le montant sur 30 jours est trop bas, et le P/E trop élevé",
-     "en": "DefiLlama counts only part of revenue and payments: the 30-day amount is too low, and the P/E too high"
+     "fr": "DefiLlama ne compte qu'une partie des revenus et des versements. Le montant et le P/E affichés utilisent les versements prévus pour les stakers dans le contrat, lus on-chain chaque jour : 62 762 yvUSDC par période de 14 jours depuis le 12/11/2026",
+     "en": "DefiLlama counts only part of revenue and payments. The amount and the P/E shown use the payments planned for stakers in the contract, read on-chain every day: 62,762 yvUSDC per 14-day period since 12 Nov 2026"
     },
     {
      "fr": "D'après le contrat comptable de Yearn, les coûts des équipes dépassent les revenus : 3,78 M$ contre 2,43 M$ du 13/11/2025 au 14/10/2026",
@@ -12269,6 +12269,10 @@
     {
      "fr": "Une partie des rachats vient des actifs de la DAO : elle s'arrêtera quand ils seront épuisés",
      "en": "Part of the buybacks comes from DAO assets: it will stop when they run out"
+    },
+    {
+     "fr": "Le montant et le P/E affichés utilisent les OGN versés aux stakers, lus on-chain chaque jour : DefiLlama compte les frais, sans mesurer les versements, plus élevés",
+     "en": "The amount and the P/E shown use the OGN paid to stakers, read on-chain every day: DefiLlama counts the fees, without measuring the payments, which are higher"
     }
    ],
    "programme": [
@@ -12539,8 +12543,8 @@
    },
    "alertes": [
     {
-     "fr": "Le P/E affiché part des primes gardées dans le fonds commun, que DefiLlama compte comme reversées : ce n'est ni un rachat ni un versement",
-     "en": "The P/E shown is based on premiums kept in the capital pool, which DefiLlama counts as returned: this is neither a buyback nor a payment"
+     "fr": "DefiLlama compte comme reversées des primes gardées dans le fonds commun : ce n'est ni un rachat ni un versement. Le montant affiché est donc 0, sans P/E",
+     "en": "DefiLlama counts as returned some premiums kept in the capital pool: this is neither a buyback nor a payment. The amount shown is therefore 0, with no P/E"
     },
     {
      "fr": "Les NXM stakés peuvent être brûlés pour payer un sinistre (documentation)",
@@ -13545,8 +13549,8 @@
      "en": "Reusable tokens"
     },
     {
-     "fr": "DefiLlama ne mesure pas les rachats : il compte une part fixe des revenus (70 % depuis juillet 2026). Du 21/11 au 29/12/2026, les QUICK brûlés valent 10 974 $ d'après la blockchain, contre 36 802 $ chez DefiLlama : le P/E affiché est donc trop bas",
-     "en": "DefiLlama does not measure the buybacks: it counts a fixed share of revenue (70% since July 2026). From 21 Nov to 29 Dec 2026, the QUICK burned is worth $10,974 according to the blockchain, versus $36,802 at DefiLlama: the P/E shown is therefore too low"
+     "fr": "DefiLlama ne mesure pas les rachats : il compte une part fixe des revenus (70 % depuis juillet 2026), soit 23 889 $ sur 30 jours au 01/01/2027. Le montant affiché vient de la blockchain : les QUICK envoyés au burn, à la trésorerie et à l'autre portefeuille pendant ces 30 jours valent environ 8 700 $. Prochaine mesure prévue avant le 10/02/2027",
+     "en": "DefiLlama does not measure the buybacks: it counts a fixed share of revenue (70% since July 2026), i.e. $23,889 over 30 days as of 1 Jan 2027. The amount shown comes from the blockchain: the QUICK sent to the burn, to the treasury and to the other wallet during those 30 days is worth about $8,700. Next measurement planned before 10 Feb 2027"
     },
     {
      "fr": "Depuis août 2026, 80 % des revenus vont à la fondation. La mesure, prévue pour trois mois, a été prolongée de trois mois en novembre, avec 60 % des voix",
@@ -13957,8 +13961,8 @@
      "en": "The 36 / 64 split is a setting of the contract, which its owner can change. It was the same at the start and at the end of the period (read on-chain)"
     },
     {
-     "fr": "DefiLlama estime les versements (0,38 M$ sur un an) ; nous lisons on-chain 199 ETH, soit 0,43 M$. Le taux de 36 % ne change pas, mais le P/E affiché est sans doute un peu trop élevé",
-     "en": "DefiLlama estimates the payments ($0.38M over one year); we read 199 ETH on-chain, i.e. $0.43M. The 36% rate does not change, but the P/E shown is probably slightly too high"
+     "fr": "DefiLlama estime les versements (0,38 M$ sur un an) ; nous lisons on-chain 199 ETH, soit 0,43 M$. Le montant et le P/E affichés utilisent les versements lus on-chain chaque jour",
+     "en": "DefiLlama estimates the payments ($0.38M over one year); we read 199 ETH on-chain, i.e. $0.43M. The amount and the P/E shown use the payments read on-chain every day"
     }
    ],
    "programme": [
@@ -14066,8 +14070,8 @@
    },
    "alertes": [
     {
-     "fr": "DefiLlama compte 100 % des paiements comme reversés aux détenteurs (0,60 M$ sur un an). Lu on-chain, les opérateurs n'en partagent que 15,6 % avec les LPT stakés (0,09 M$) et gardent le reste pour leur travail. Le P/E affiché, qui utilise le chiffre de DefiLlama sur 30 jours, est donc trop bas : sur les 30 jours finissant le 15/12/2026, 9 % des paiements ont été partagés",
-     "en": "DefiLlama counts 100% of the payments as returned to holders ($0.60M over one year). Read on-chain, operators pass on only 15.6% of them to staked LPT ($0.09M) and keep the rest for their work. The P/E shown, which uses DefiLlama's figure over 30 days, is therefore too low: over the 30 days ending on 15 Dec 2026, 9% of the payments were passed on"
+     "fr": "DefiLlama compte 100 % des paiements comme reversés aux détenteurs (0,60 M$ sur un an). Lu on-chain, les opérateurs n'en partagent que 15,6 % avec les LPT stakés (0,09 M$) et gardent le reste pour leur travail. Le montant et le P/E affichés utilisent la part vraiment partagée, lue on-chain chaque jour chez les opérateurs actifs",
+     "en": "DefiLlama counts 100% of the payments as returned to holders ($0.60M over one year). Read on-chain, operators pass on only 15.6% of them to staked LPT ($0.09M) and keep the rest for their work. The amount and the P/E shown use the share actually passed on, read on-chain every day for the active operators"
     },
     {
      "fr": "L'offre a augmenté de 26 % en un an (lu on-chain) : le protocole crée des LPT à chaque round, environ toutes les 21 heures, surtout pour les LPT stakés",
