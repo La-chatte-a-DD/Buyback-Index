@@ -5,6 +5,9 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 CODES = {"non", "attente", "en_partie", "oui"}  # gardés par le projet ?
+# Projets dont tous les rachats gardés pendant la mesure (fin : 15/12/2026) ont été brûlés ou versés depuis, avec le test qui le prouve.
+# À vider au prochain calcul des notes, qui comptera ces burns.
+SORTIS_DEPUIS = {"spark": "test_relecture_lot4.py, test_spark_plus_de_stock_garde"}
 
 
 def lire(nom):
@@ -36,7 +39,7 @@ class Devenir(unittest.TestCase):
     def test_accord_avec_les_rachats_gardes_mesures(self):
         """Un projet dont tous les rachats mesurés sur 365 jours sont gardés n'a jamais une barre pleine."""
         for ident, note in lire("notes_e21.json")["notes"].items():
-            if note["statut"] == "rachats_gardes":
+            if note["statut"] == "rachats_gardes" and ident not in SORTIS_DEPUIS:
                 with self.subTest(ident):
                     self.assertNotEqual(self.fiches[ident]["devenir"]["garde"], "non")
 
