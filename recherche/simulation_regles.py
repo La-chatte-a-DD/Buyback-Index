@@ -32,6 +32,7 @@ Usage : python recherche/simulation_regles.py --lire   (télécharge DefiLlama e
         python recherche/simulation_regles.py --verifier
 """
 import json
+import math
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -50,7 +51,9 @@ def somme(libelles, valeurs):
     absents = [x for x in libelles if x not in valeurs]
     if absents:
         raise ValueError(f"libellés absents de DefiLlama : {absents}")
-    return sum(valeurs[x] for x in libelles)
+    montants = [valeurs[x] for x in libelles]
+    # fsum : même résultat avec toutes les versions de Python ; un total d'entiers reste un entier
+    return math.fsum(montants) if any(isinstance(m, float) for m in montants) else sum(montants)
 
 
 def tokens_sortis(montants, prix, part=1.0):
