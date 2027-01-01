@@ -24,12 +24,12 @@ class Frais(unittest.TestCase):
         for ident, fiche in self.fiches.items():
             with self.subTest(ident):
                 frais = fiche["frais"]
-                self.assertLessEqual(set(frais), {"sans", "service", "autre_token", "ecart", "reste", "note"})
+                self.assertLessEqual(set(frais), {"sans", "service", "autre_token", "ecart", "reste", "note", "detail"})
                 self.assertEqual("sans" in frais, ident in SANS_PARTAGE)
                 self.assertEqual("autre_token" in frais, ident in AUTRE_TOKEN)
                 self.assertEqual(frais.get("ecart"), {"livepeer": "service", "thorwallet": "service", "nexus-mutual": "reste"}.get(ident))
                 for cle, texte in frais.items():
-                    if cle != "ecart" and texte is not None:
+                    if cle not in ("ecart", "detail") and texte is not None:
                         self.assertEqual(set(texte), {"fr", "en"})
                         for t in texte.values():
                             self.assertTrue(t)
@@ -42,6 +42,38 @@ class Frais(unittest.TestCase):
             frais, revenus, _ = publies.get(fiche["gecko_id"], (0, 0, 0))
             if frais - revenus > 0.005 * frais and "sans" not in fiche["frais"] and fiche["frais"].get("ecart") != "reste":
                 self.assertIsNotNone(fiche["frais"]["service"], ident)
+
+    def test_detail_du_service(self):
+        """Au moins deux groupes nommés en FR et EN, et un libellé de DefiLlama n'est compté que dans un seul groupe."""
+        detailles = {i: f["frais"]["detail"] for i, f in self.fiches.items() if "detail" in f["frais"]}
+        self.assertEqual(len(detailles), 20)
+        for ident, detail in detailles.items():
+            with self.subTest(ident):
+                self.assertEqual(set(detail), {"sources", "parts"})
+                self.assertTrue(detail["sources"] and self.fiches[ident]["frais"]["service"])
+                self.assertGreaterEqual(len(detail["parts"]), 2)
+                libelles = [x for part in detail["parts"] for x in part["libelles"]]
+                self.assertEqual(len(libelles), len(set(libelles)))
+                for part in detail["parts"]:
+                    self.assertTrue(part["libelles"] and part["nom"]["fr"] and part["nom"]["en"])
+
+    def test_lecture_du_detail(self):
+        fiches = {"fiches": [{"gecko_id": "x", "frais": {"detail": {"sources": ["a", "b"]}}}, {"gecko_id": "y", "frais": {"detail": {"sources": ["c"]}}},
+                             {"gecko_id": "v", "frais": {"detail": {"sources": ["d"]}}}, {"gecko_id": "z", "frais": {"service": None}}]}
+        jour = 86_400
+        reponses = {"a": [[0, {"LP": 1000}], [30 * jour, {"LP": 5, "Zéro": 0}]], "b": [[31 * jour, {"LP": 2.6, "Parrains": 4}]], "d": []}
+
+        def get(url, tries):
+            source = url.split("/protocol/")[1].split("/")[0]
+            if source == "c":
+                raise OSError("panne")
+            return reponses[source]
+        for publie, y in (({"detail": {"x": {"LP": 1}, "y": {"Ancien": 9}}}, {"y": {"Ancien": 9}}), ({}, {})):
+            with patch("build.get", side_effect=get), patch("build.lire", side_effect=[fiches, publie]), redirect_stdout(io.StringIO()) as texte:
+                self.assertEqual(build.detail_du_service(), {"x": {"LP": 8, "Parrains": 4}, **y})
+            self.assertIn("::warning::détail du service illisible pour v, y", texte.getvalue())
+            self.assertEqual(build.FIN_LECTURE[0], float("inf"))
+        self.assertIn("dailySupplySideRevenue", build.LIBELLES_SERVICE)
 
     def test_sommes_par_projet(self):
         def p(numero, montant, parent=None):

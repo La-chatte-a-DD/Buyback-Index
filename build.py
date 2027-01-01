@@ -30,6 +30,8 @@ FRAIS_EN_DOUBLE = {("parent#lighter", "Lighter LLP"), ("parent#hyperliquid", "Hy
 FRAIS = OVERVIEW.replace("dailyHoldersRevenue", "{}")  # dailyFees : tout ce que paient les utilisateurs ; dailyRevenue : ce que garde le protocole
 PROTOCOLS = "https://api.llama.fi/lite/protocols2"
 LIBELLES = "https://api.llama.fi/v2/chart/fees/protocol/{}/label-breakdown?dataType=dailyHoldersRevenue"
+DUREE_MAX_DETAIL = 60  # secondes pour lire le détail du service : plus aucun essai ensuite (un essai déjà parti peut durer 90 s)
+LIBELLES_SERVICE = LIBELLES.replace("dailyHoldersRevenue", "dailySupplySideRevenue")  # part des frais qui va à d'autres que le projet et son token
 ECART_LIBELLES = 1e-3    # écart permis entre la somme du détail par libellé et le total de DefiLlama
 MARKETS = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids="
 
@@ -677,6 +679,51 @@ def frais_sur_30_jours(tokens):
             return {}
 
 
+def detail_du_service():
+    """{identifiant CoinGecko: {libellé DefiLlama: dollars sur 30 jours}} : qui touche la part des frais qui ne va ni au projet ni à son token.
+    Les projets, leurs sources et le nom de chaque groupe sont dans fiches.json (« frais », « detail »). La page vérifie que le total colle
+    avec frais - revenus. En panne : dernier détail publié, pour ce projet seulement."""
+    try:
+        fiches = lire("fiches.json")["fiches"]
+    except (OSError, ValueError, KeyError) as erreur:
+        print(f"::warning::fiches.json illisible ({erreur!r}), pas de détail du service")
+        return {}
+
+    def un_projet(detail):
+        sommes = {}
+        for source in detail["sources"]:
+            jours = get(LIBELLES_SERVICE.format(source), tries=2)
+            if not jours:
+                raise ValueError(f"{source} : réponse vide")
+            for jour, montants in jours:
+                if jour > jours[-1][0] - 30 * 86_400:
+                    for libelle, montant in montants.items():
+                        sommes[libelle] = sommes.get(libelle, 0) + montant
+        return {libelle: round(v) for libelle, v in sommes.items() if round(v)}
+
+    def essai(fiche):
+        try:
+            return un_projet(fiche["frais"]["detail"])
+        except Exception as erreur:  # réseau ou réponse imprévue : ne bloque ni les montants ni les autres projets
+            return erreur
+    choisies = [f for f in fiches if "detail" in f.get("frais", {})]
+    FIN_LECTURE[0] = time.monotonic() + DUREE_MAX_DETAIL
+    try:
+        with ThreadPoolExecutor(8) as groupe:
+            lus = {f["gecko_id"]: r for f, r in zip(choisies, groupe.map(essai, choisies))}
+    finally:
+        FIN_LECTURE[0] = float("inf")
+    pannes = {ident: r for ident, r in lus.items() if isinstance(r, Exception)}
+    if pannes:
+        print(f"::warning::détail du service illisible pour {', '.join(sorted(pannes))} ({next(iter(pannes.values()))!r}), dernier détail publié gardé")
+        try:
+            anciens = lire("data.json").get("detail") or {}
+        except (OSError, ValueError, AttributeError):
+            anciens = {}
+        lus = {ident: anciens.get(ident) if ident in pannes else r for ident, r in lus.items()}
+    return {ident: r for ident, r in lus.items() if r}
+
+
 def main():
     ov = get(OVERVIEW)
     p2 = get(PROTOCOLS)
@@ -793,7 +840,8 @@ def main():
         ])
 
     out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "items": items,
-           "frais": frais_sur_30_jours({i[4]: (by_id[i[4]]["cles"], sum(llama[c] for c in by_id[i[4]]["cles"])) for i in items if i[4] not in jamais_lus})}
+           "frais": frais_sur_30_jours({i[4]: (by_id[i[4]]["cles"], sum(llama[c] for c in by_id[i[4]]["cles"])) for i in items if i[4] not in jamais_lus}),
+           "detail": detail_du_service()}
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"data.json écrit : {len(items)} projets")
