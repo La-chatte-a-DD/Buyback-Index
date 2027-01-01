@@ -1,0 +1,75 @@
+{
+ "a_propos": "Preuves on-chain de la relecture des fiches, lot 5 (01/01/2027) : où sont les tokens rachetés et gardés en partie.",
+ "lu_le": "2027-01-01T16:07:30+00:00",
+ "projets": {
+  "dydx": {
+   "stakes": 30689156.082207557,
+   "validateurs": 21,
+   "pas_stakes": 404275.23983789945,
+   "usdc": 41799.355805,
+   "jours_pour_destaker": 21.0,
+   "votes": [
+    {
+     "numero": 402,
+     "titre": "Wind down 1INCH-USD, COMP-USD, EIGEN-USD, JTO-USD, MON-USD, OP-USD, PENDLE-USD, PENGU-USD, RUNE-USD and STRK-USD markets",
+     "statut": "PROPOSAL_STATUS_PASSED",
+     "fin": "2026-12-04",
+     "resume": "Wind down 1INCH-USD, COMP-USD, EIGEN-USD, JTO-USD, MON-USD, OP-USD, PENDLE-USD, PENGU-USD, RUNE-USD and STRK-USD markets"
+    },
+    {
+     "numero": 406,
+     "titre": "Arcus Foundation Funding & dYdX Community Arcus Token Allocation",
+     "statut": "PROPOSAL_STATUS_PASSED",
+     "fin": "2026-12-18",
+     "resume": "This proposal seeks dYdX community approval for 3M USDC in funding from the dYdX Treasury subDAO to the Arcus Foundation and the reservation of 4.5% of any future Arcus token's fully diluted supply for the dYdX community. [Forum post](https://dydx.forum/t/arcus-foundation-funding-dydx-community-arcus-token-allocation/5417)"
+    },
+    {
+     "numero": 409,
+     "titre": "Wind down APT-USD, ARB-USD, ATOM-USD, BCH-USD, BONK-USD, CRV-USD, DOT-USD, DYDX-USD, ETC-USD, FIL-USD, HBAR-USD, ICP-USD, IMX-USD, INJ-USD and JUP-USD markets",
+     "statut": "PROPOSAL_STATUS_PASSED",
+     "fin": "2026-12-18",
+     "resume": "Wind down APT-USD, ARB-USD, ATOM-USD, BCH-USD, BONK-USD, CRV-USD, DOT-USD, DYDX-USD, ETC-USD, FIL-USD, HBAR-USD, ICP-USD, IMX-USD, INJ-USD and JUP-USD markets"
+    },
+    {
+     "numero": 410,
+     "titre": "Wind down LDO-USD, PEPE-USD, POL-USD, PUMP-USD, PYTH-USD, RENDER-USD, SEI-USD, SUI-USD, TAO-USD, TIA-USD, WLD-USD and XLM-USD markets",
+     "statut": "PROPOSAL_STATUS_PASSED",
+     "fin": "2026-12-18",
+     "resume": "Wind down LDO-USD, PEPE-USD, POL-USD, PUMP-USD, PYTH-USD, RENDER-USD, SEI-USD, SUI-USD, TAO-USD, TIA-USD, WLD-USD and XLM-USD markets"
+    }
+   ],
+   "marches": {
+    "STATUS_ACTIVE": 20,
+    "STATUS_FINAL_SETTLEMENT": 276
+   }
+  },
+  "quickswap": {
+   "du": "2026-12-03 04:09",
+   "au": "2027-01-01 15:54",
+   "vers_la_tresorerie": 400000.0,
+   "vers_l_autre_portefeuille": 280000.0,
+   "sorties_de_la_tresorerie": 0,
+   "tresorerie": 245000000.0,
+   "signatures_de_la_tresorerie": [
+    3,
+    5
+   ],
+   "autre_portefeuille": 2950000.0,
+   "autre_portefeuille_est_un_contrat": false,
+   "adresse_de_burn": 154841911.0520517
+  },
+  "sky": {
+   "tresorerie": 100737429.7302298,
+   "contrat_qui_la_commande": "0xbe286431454714f511008713973d3b053a2d38f3",
+   "delai_en_secondes": 172800
+  },
+  "vvs-finance": {
+   "du": "2026-11-26 11:52",
+   "au": "2027-01-01 15:54",
+   "rachetes_recus": 12284683001.944693,
+   "sorties": 0,
+   "solde": 595491026311.2799,
+   "est_un_contrat": false
+  }
+ }
+}

@@ -753,8 +753,9 @@ class TestGarde(unittest.TestCase):
     def test_absent_par_defaut(self):
         # Garde seulement pour les projets à rachats gardés (montant gardé sur 365 j) ; absente ailleurs.
         # Tree News : TREE achetés par un compte de l'équipe, hors du Holders Revenue de DefiLlama.
+        # Sky, VVS Finance, Quickswap : une partie des rachats est gardée, sans montant mesuré sur 365 jours.
         notes = n.generer()["notes"]
-        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["tree-news"])
+        self.assertEqual([i for i, note in notes.items() if note["garde"] and not note["garde_usd"]], ["sky", "tree-news", "vvs-finance", "quickswap"])
         self.assertIsNotNone(notes["chainlink"]["garde"])
 
     def test_recopie_tel_quel(self):
