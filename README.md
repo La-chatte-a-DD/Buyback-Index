@@ -30,11 +30,14 @@ The full rules, the exceptions and the limits are on the site's [Method](https:/
 | `data.json` | The figures shown, recalculated every hour |
 | `build.py` | The script that calculates `data.json` |
 | `fiches.json` | The project profiles and their sources |
+| `notes_e21.json` | Who can withdraw the tokens held, and the supply in circulation over a year |
 | `onchain.json`, `verifs.json` | Figures read on-chain by the robot, and the contracts checked |
-| `recherche/` | On-chain measurement scripts, their results and tests. It also holds the calculations of a score out of 100, tested then set aside (the site shows none) |
+| `recherche/` | On-chain measurement scripts, their results and tests |
 | `archivage/` | One archive per day, and the list of profiles to check again |
 
-The code and the working notes are in French. Found a mistake? [Open an issue](https://github.com/La-chatte-a-DD/Buyback-Index/issues) with the project's name and a source.
+We tested a score out of 100, then set it aside: the site no longer shows it. Old scores remain in `fiches.json`, `notes_e21.json` and `recherche/`, and should not be used.
+
+Found a mistake? [Open an issue](https://github.com/La-chatte-a-DD/Buyback-Index/issues) with the project's name and a source.
 
 ### Run it on your computer
 
@@ -48,6 +51,8 @@ python -m http.server 8000
 Then open http://localhost:8000. The first command recalculates the figures. It needs the Internet and can take several minutes; skip it to use the figures already in the repository.
 
 The site loads its fonts from Google Fonts and counts visits with Cloudflare Web Analytics.
+
+The code and the rules for changing it ([AGENTS.md](AGENTS.md)) are in French.
 
 ## Français
 
@@ -75,9 +80,12 @@ Les règles complètes, les exceptions et les limites sont sur la page [Méthode
 | `data.json` | Les chiffres affichés, recalculés toutes les heures |
 | `build.py` | Le script qui calcule `data.json` |
 | `fiches.json` | Les fiches des projets et leurs sources |
+| `notes_e21.json` | Qui peut retirer les tokens gardés, et le nombre de tokens en circulation sur un an |
 | `onchain.json`, `verifs.json` | Les chiffres lus on-chain par le robot, et les contrats contrôlés |
-| `recherche/` | Les scripts de mesure on-chain, leurs résultats et les tests. S'y trouvent aussi les calculs d'une note sur 100, testée puis mise de côté (le site n'en affiche aucune) |
+| `recherche/` | Les scripts de mesure on-chain, leurs résultats et les tests |
 | `archivage/` | Une archive par jour, et la liste des fiches à relire |
+
+Nous avons testé une note sur 100, puis nous l'avons mise de côté : le site ne l'affiche plus. D'anciennes notes restent dans `fiches.json`, `notes_e21.json` et `recherche/` ; elles ne doivent pas être utilisées.
 
 Une erreur ? [Ouvrez un ticket](https://github.com/La-chatte-a-DD/Buyback-Index/issues) avec le nom du projet et une source.
 
