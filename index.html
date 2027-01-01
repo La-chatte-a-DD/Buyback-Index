@@ -301,6 +301,7 @@ const translations = {
     updated:date=>"DefiLlama and CoinGecko data, last updated on "+date+".",
     missing:"—", none:"None", unavailable:"No amount shown: DefiLlama does not track this project, or counts less than $20,000 for it over 30 days.",
     amountTitle:amount=>amount+" in 30 days", amountWhat:"Buybacks, burns or payments to holders, according to DefiLlama.",
+    amountRead:"Buybacks or burns read on-chain by this site, in place of DefiLlama's figure. Details under “Good to know”.",
     before:(amount,yearly)=>"The 30 days before: "+amount+". At the latest pace, that makes about "+yearly+" a year.",
     spotLong:"The last week is well below the monthly pace: this often follows an isolated buyback, or a payment made once a month.",
     tokensColumn:"Tokens counted", valueColumn:"Value", marketCap:"Market cap", circulating:"tokens in circulation", fdv:"FDV", allTokens:"all existing tokens", plannedTokens:"all planned tokens",
@@ -331,7 +332,7 @@ const translations = {
 <p>A project that already has a profile stays listed even when it falls below this threshold. A project that DefiLlama does not track can be added if an official source confirms how it works and it can be checked on-chain; it is then shown without an amount.</p>
 <h2>The amount</h2>
 <p>It is the value bought back, burned or paid to token holders over the last 30 days, according to DefiLlama. This is the order in which the site opens: the largest amounts first. Large projects therefore come before small ones.</p>
-<p>Three corrections are made today: fees burned by blockchains (ETH, TRX…) are not counted; a share paid to holders of another token is removed when it can be measured (Convex, Curve); when DefiLlama counts burns that did not happen, the burns read on-chain replace them (PulseX).</p>
+<p>Four corrections are made today: fees burned by blockchains (ETH, TRX…) are not counted; a share paid to holders of another token is removed when it can be measured (Convex, Curve); when DefiLlama counts burns that did not happen, the burns read on-chain replace them (PulseX); when DefiLlama tracks a buyback address that is no longer used, the buybacks read on-chain replace its figure (Spark).</p>
 <p>DefiLlama sometimes calculates an amount from the rule announced by the project, without measuring the payments. When our on-chain reading finds something different, the profile says so. Not every project has been read this way yet.</p>
 <p>A project sometimes receives part of the payments itself, with its own locked tokens. That part is not deducted from the amount; the profile mentions it when we have measured it.</p>
 <h2>What happens to the tokens</h2>
@@ -379,6 +380,7 @@ const translations = {
     updated:date=>"Données DefiLlama et CoinGecko, dernière mise à jour le "+date+".",
     missing:"—", none:"Aucun", unavailable:"Pas de montant affiché : DefiLlama ne suit pas ce projet, ou compte moins de 20 000 $ sur 30 jours.",
     amountTitle:amount=>amount+" en 30 jours", amountWhat:"Rachats, burns ou versements aux détenteurs, d'après DefiLlama.",
+    amountRead:"Rachats ou burns lus on-chain par le site, à la place du chiffre de DefiLlama. Détails dans « À savoir ».",
     before:(amount,yearly)=>"Les 30 jours d'avant : "+amount+". Au dernier rythme, cela fait environ "+yearly+" par an.",
     spotLong:"La dernière semaine est très en dessous du rythme du mois : c'est souvent la suite d'un rachat isolé, ou d'un versement fait une fois par mois.",
     tokensColumn:"Tokens comptés", valueColumn:"Valeur", marketCap:"Market cap", circulating:"tokens en circulation", fdv:"FDV", allTokens:"tous les tokens existants", plannedTokens:"tous les tokens prévus",
@@ -408,7 +410,7 @@ const translations = {
 <p>Un projet qui a déjà une fiche reste affiché même s'il passe sous ce seuil. Un projet que DefiLlama ne suit pas peut être ajouté si une source officielle confirme son fonctionnement et s'il est vérifiable on-chain ; il est alors affiché sans montant.</p>
 <h2>Le montant</h2>
 <p>C'est la valeur rachetée, brûlée ou versée aux détenteurs du token sur les 30 derniers jours, d'après DefiLlama. Le site s'ouvre dans cet ordre : les plus gros montants d'abord. Les gros projets passent donc devant les petits.</p>
-<p>Trois corrections sont faites aujourd'hui : les frais brûlés par les blockchains (ETH, TRX…) ne sont pas comptés ; une part versée aux détenteurs d'un autre token est retirée quand elle peut être mesurée (Convex, Curve) ; quand DefiLlama compte des burns qui n'ont pas eu lieu, les burns lus on-chain les remplacent (PulseX).</p>
+<p>Quatre corrections sont faites aujourd'hui : les frais brûlés par les blockchains (ETH, TRX…) ne sont pas comptés ; une part versée aux détenteurs d'un autre token est retirée quand elle peut être mesurée (Convex, Curve) ; quand DefiLlama compte des burns qui n'ont pas eu lieu, les burns lus on-chain les remplacent (PulseX) ; quand DefiLlama suit une adresse de rachat qui ne sert plus, les rachats lus on-chain remplacent son chiffre (Spark).</p>
 <p>DefiLlama calcule parfois un montant d'après la règle annoncée par le projet, sans mesurer les versements. Quand notre lecture on-chain trouve autre chose, la fiche le dit. Tous les projets n'ont pas encore été lus ainsi.</p>
 <p>Un projet touche parfois lui-même une part des versements, avec ses propres tokens bloqués. Cette part n'est pas déduite du montant ; la fiche en parle quand nous l'avons mesurée.</p>
 <h2>Ce que deviennent les tokens</h2>
@@ -463,6 +465,7 @@ let ITEMS = [], marketUpdated = null, marketStatus = "loading", ficheStatus = "l
 let page = "ranking", sort = "amount", expanded = false;
 let activeFiche = null, opener = null, onchainTokens = {}, notes = {};
 const ficheById = new Map(), ficheByGecko = new Map();
+const READ_ONCHAIN = new Set(["pulsex","spark-2"]);  // BURNS_LUS et RACHATS_LUS de build.py
 const list = byId("list"), dialog = byId("fiche"), root = document.documentElement;
 
 function urlFor(value){
@@ -786,7 +789,7 @@ function renderFiche(f){
   const symbol = esc(f.symbole), short = f.format === "courte", c = note.circulation;
   const amount = row.amount == null
     ? '<h3>'+T.missing+'</h3><p class="mut">'+(marketStatus ? T[marketStatus] : T.unavailable)+'</p>'
-    : '<h3 class="num">'+T.amountTitle(money(row.amount))+'</h3><p>'+T.amountWhat+'</p>'+
+    : '<h3 class="num">'+T.amountTitle(money(row.amount))+'</h3><p>'+(READ_ONCHAIN.has(f.gecko_id) ? T.amountRead : T.amountWhat)+'</p>'+
       '<p class="mut">'+T.before(money(row.before),money(row.yearly))+'</p>'+(row.spot ? '<p class="mut">'+T.spotLong+'</p>' : "")+
       '<table class="mini"><thead><tr><th scope="col">'+T.tokensColumn+'</th><th scope="col">'+T.valueColumn+'</th><th scope="col">'+T.pe+'</th></tr></thead><tbody>'+
       '<tr><th scope="row"><strong>'+T.marketCap+'</strong> <span class="small">'+T.circulating+'</span></th><td>'+money(row.mc)+'</td><td>'+peF(row.pe)+'</td></tr>'+
