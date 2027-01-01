@@ -1,0 +1,165 @@
+{
+ "a_propos": "Preuves on-chain de la relecture des fiches, lot 3 (01/01/2027) : 11 projets.",
+ "lu_le": "2027-01-01T00:52:03+00:00",
+ "projets": {
+  "o1-exchange": {
+   "base": {
+    "o_dans_le_coffre": 91646.57410370886,
+    "o_par_wsto": 1.1790500339890673
+   },
+   "robinhood_chain": {
+    "o_dans_le_coffre": 778539.3034550436,
+    "o_par_wsto": 1.041920201746448
+   }
+  },
+  "collector-crypt": {
+   "offre_totale": 1971164346.547025,
+   "robot_de_rachat": 1218609.151269,
+   "tresorerie": 1074710839.170346
+  },
+  "sun": {
+   "adresse_de_burn": 685780984.8893212,
+   "dernier_burn": {
+    "date": "2026-10-27 10:42",
+    "tx": "7753197894cb5a6296b083abd7c7b694e4c9ba807644c624a6f10b5dc49fa713",
+    "sun": 7232977.16951414
+   }
+  },
+  "thorchain": {
+   "offre_totale": 353703444.5431018,
+   "reserve": 25158109.75340814,
+   "hors_reserve": 328545334.78969365,
+   "part_des_revenus_brulee": 0.01,
+   "part_vers_la_liquidite": 0.2
+  },
+  "aethir": {
+   "adresse_de_burn": 30487689.347986378
+  },
+  "reserve-protocol": {
+   "burns_du_3_decembre": [
+    {
+     "date": "2026-12-03 00:25",
+     "tx": "0xa15e968b4f9767499d1b7667e879ab44b91952f2ff415a87efcec6c9ea21b9b8",
+     "rsr": 41388253.0
+    },
+    {
+     "date": "2026-12-03 00:25",
+     "tx": "0x1d2d2291dd3a33ee20ff4f7a70713f753b080770ff4527eca3a4d0f1f76ba34e",
+     "rsr": 45528831.0244
+    }
+   ],
+   "adresse_de_burn": [
+    {
+     "date": "2026-10-02 16:01",
+     "bloc": 26105700,
+     "solde": 136019709.2628066
+    },
+    {
+     "date": "2026-11-01 18:25",
+     "bloc": 26321700,
+     "solde": 146366825.85870537
+    },
+    {
+     "date": "2026-12-01 20:37",
+     "bloc": 26537700,
+     "solde": 146366825.85870537
+    },
+    {
+     "date": "2027-01-01 00:51",
+     "bloc": "dernier",
+     "solde": 249617286.4131262
+    }
+   ],
+   "offre_totale": 100000000000.0
+  },
+  "aave": {
+   "ecosystem_reserve": [
+    {
+     "date": "2026-06-04 04:40",
+     "bloc": 25241700,
+     "solde": 592122.2807313275
+    },
+    {
+     "date": "2026-09-02 12:46",
+     "bloc": 25889700,
+     "solde": 573190.1547175577
+    },
+    {
+     "date": "2026-11-01 18:25",
+     "bloc": 26321700,
+     "solde": 560033.2650474238
+    },
+    {
+     "date": "2027-01-01 00:51",
+     "bloc": "dernier",
+     "solde": 548089.9030075395
+    }
+   ]
+  },
+  "world-liberty-financial": {
+   "ethereum": 27837111.36054,
+   "bnb_chain": 90420044.0,
+   "total_pas_brule": 118257155.36054,
+   "offre_ethereum": 96622743250.49992
+  },
+  "lido": {
+   "tresorerie": [
+    {
+     "date": "2026-05-15 02:56",
+     "bloc": 25097700,
+     "solde": 102013353.71721609
+    },
+    {
+     "date": "2026-11-01 18:25",
+     "bloc": 26321700,
+     "solde": 121497545.79459937
+    },
+    {
+     "date": "2027-01-01 00:51",
+     "bloc": "dernier",
+     "solde": 128140792.1534826
+    }
+   ],
+   "livraison": {
+    "date": "2026-11-16 14:50",
+    "tx": "0x1c4e99311083605e8791dfdef40002a97f34c8764c64ff91e199d38f2b9c3f5a",
+    "ldo": 6588619.39
+   }
+  },
+  "pulsex": {
+   "du": "2026-12-15 00:00",
+   "au": "2027-01-01 00:52",
+   "par_les_contrats_de_pulsex": 0.0,
+   "par_d_autres_adresses": {
+    "0x0a9d174d9ac6fe00421ee85c08308d7dd414699e": 270267364.8574252,
+    "0xb8394685e168b16707140c1f97475167ab5d2aec": 19566242.651106495,
+    "0x8ac4ae65b3656e26dc4e0e69108b392283350f55": 83430044.63724269
+   },
+   "offre_totale": 141322552226946.4
+  },
+  "edgex": {
+   "dernier_burn": {
+    "date": "2026-11-12 12:00",
+    "tx": "0xfe95e57f1cb6fa988aca1eccc5cc1a56c1b55d1d6afcf5d345aa1bd45de33f9d",
+    "edge": 41986.68
+   },
+   "adresse_de_burn": [
+    {
+     "date": "2026-11-01 18:25",
+     "bloc": 26321700,
+     "solde": 50739954.67
+    },
+    {
+     "date": "2026-11-16 19:31",
+     "bloc": 26429700,
+     "solde": 51395345.38
+    },
+    {
+     "date": "2027-01-01 00:52",
+     "bloc": "dernier",
+     "solde": 51395345.38
+    }
+   ]
+  }
+ }
+}
