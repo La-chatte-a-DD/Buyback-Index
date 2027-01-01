@@ -9,6 +9,8 @@ Sources (gratuites, sans clé) :
     PRIMES_COMMUNES, ex. primes Votium comptées pour Curve et versées aux détenteurs de CVX)
   - Blockchain : tokens vraiment brûlés, quand DefiLlama compte des burns sans les vérifier (BURNS_LUS), et tokens
     vraiment rachetés, quand DefiLlama suit une adresse de rachat abandonnée (RACHATS_LUS)
+  - Blockchain, une fois par jour : versements que DefiLlama calcule sans les mesurer (LECTURES_DU_JOUR) ; quand la lecture est
+    trop lourde pour le robot, montant mesuré à part et daté (recherche/montants_mesures.json)
   - CoinGecko : prix, market cap, FDV, offres
 
 Lancement : python build.py   (aucune bibliothèque à installer)
@@ -17,6 +19,7 @@ import json
 import re
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 
@@ -59,6 +62,17 @@ BURNS_LUS = {"pulsex": {"rpc": "https://pulsechain-rpc.publicnode.com", "contrat
 RACHATS_LUS = {"spark-2": {"groupe": "parent#spark", "slug": "spark", "depuis": "2026-12-04", "premier_bloc": 26_559_388,
                            "rpc": "https://eth.drpc.org", "contrat": "0xc20059e0317DE91738d13af027DfC4a50781b066",
                            "adresse": "0x2e1b01adabb8d4981863394bea23a1263cbaedfc", "decimales": 18, "secondes_par_bloc": 12}}
+# Argent que DefiLlama compte comme reversé aux détenteurs et qui ne l'est pas : retiré sans seuil. Le seuil d'entrée (MIN_30D) reste calculé sur le
+# montant de DefiLlama : un projet corrigé reste affiché. Preuves : recherche/montants_30_jours.py et les fiches.
+PRODUITS_RETIRES = {"parent#pancakeswap": {"Pancake Prediction"},  # frais versés à la trésorerie depuis le 15/06/2026
+                    "parent#raydium": {"LaunchLab"},               # burn annoncé, introuvable on-chain
+                    "parent#nexus-mutual": {"Nexus Mutual Insurance"}}  # primes gardées dans le fonds commun : ni rachat, ni versement
+# Part d'un produit qui va aux détenteurs d'un autre token, sur une blockchain donnée (« Elysium RAM » n'est pas le RAM).
+# secours : fraction gardée mesurée le 01/01/2027, utilisée si le détail manque.
+CHAINES_RETIREES = {"ramses-cl-v2": {"chaine": "Elysium", "secours": 0.855}}
+# Libellé versé à d'autres que les détenteurs (loterie de l'application THORWallet). secours : idem.
+LIBELLES_RETIRES = {"thor-wallet": {"slug": "thorwallet", "secours": 0.909,
+                                   "parts": [{"libelle": "Raffle Pot Rewards To Players", "part": 1, "sur": 1}]}}
 RESUME = "https://api.llama.fi/summary/fees/{}?dataType=dailyHoldersRevenue"
 PRIX_PAR_JOUR = "https://api.coingecko.com/api/v3/coins/{}/market_chart?vs_currency=usd&days=61&interval=daily"
 DUREE_MAX_BURNS = 300  # secondes ; au-delà, la lecture est abandonnée pour ne pas retarder les autres tokens
@@ -68,8 +82,17 @@ BUY = re.compile(r"buy ?-?backs?|repurchas|bought|purchas|\bbuy(s|ing)?\b")
 NEG_BURN = re.compile(r"not burned|no \w+ is burned|not burnt")
 
 
+FIN_LECTURE = [float("inf")]  # heure limite de la lecture du jour en cours (lire_une_fois_par_jour) : un nœud muet n'use pas tout le temps
+
+
+def encore_du_temps():
+    if time.monotonic() > FIN_LECTURE[0]:
+        raise TimeoutError("lecture trop longue")
+
+
 def get(url, tries=4):
     for i in range(tries):
+        encore_du_temps()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "buyback-pe/1.0"})
             with urllib.request.urlopen(req, timeout=90) as r:
@@ -89,6 +112,7 @@ def rpc(url, methode, params, essais=4):
     corps = json.dumps({"jsonrpc": "2.0", "id": 1, "method": methode, "params": params}).encode("utf-8")
     requete = urllib.request.Request(url, data=corps, headers={"Content-Type": "application/json", "User-Agent": "buyback-pe/1.0"})
     for essai in range(essais):
+        encore_du_temps()
         try:
             with urllib.request.urlopen(requete, timeout=30) as reponse:
                 contenu = json.load(reponse)
@@ -131,12 +155,14 @@ def build_onchain():
     with open("verifs.json", encoding="utf-8") as file:
         config = json.load(file)
 
-    previous_tokens = {}
+    previous_tokens, montants = {}, {}
     try:
         with open("onchain.json", encoding="utf-8") as file:
             previous = json.load(file)
         if isinstance(previous, dict) and isinstance(previous.get("tokens"), dict):
             previous_tokens = previous["tokens"]
+        if isinstance(previous, dict) and isinstance(previous.get("montants"), dict):
+            montants = previous["montants"]  # lectures du jour (lire_une_fois_par_jour)
     except FileNotFoundError:
         pass
     except (OSError, ValueError) as error:
@@ -184,7 +210,7 @@ def build_onchain():
         tokens[token["id"]] = record
 
     with open("onchain.json", "w", encoding="utf-8") as file:
-        json.dump({"updated": utc_now(), "chaines_lues": list(chains), "tokens": tokens},
+        json.dump({"updated": utc_now(), "chaines_lues": list(chains), "tokens": tokens, "montants": montants},
                   file, ensure_ascii=False, indent=2)
         file.write("\n")
 
@@ -392,6 +418,261 @@ def remplacer_par_montants_lus(by_id, marche):
                 print(f"::warning::{by_id[ident]['n']} : montants de DefiLlama utilisés ({absent!r})")
 
 
+# --- Versements lus on-chain une fois par jour, quand DefiLlama les calcule sans les mesurer et que l'écart dépasse 10 %.
+# Chaque fonction rend {r30, r7, rp} en dollars. Mêmes lectures que les scripts de recherche/ cités.
+ETHEREUM, ARBITRUM, TRONGRID = "https://eth.drpc.org", "https://arbitrum.drpc.org", "https://api.trongrid.io/v1/accounts/"
+FENETRES = (("r30", 0, 30), ("r7", 0, 7), ("rp", 30, 60))  # âges en jours
+AGES = (60, 50, 40, 30, 27, 24, 21, 18, 14, 10, 7, 3, 0)  # jours lus pour les compteurs cumulés ; contient les bornes de FENETRES
+# secondes : âge à partir duquel on relit, temps pour toutes les lectures d'un passage, temps pour un token, âge qui déclenche un avertissement
+VALIDITE_LECTURE, DUREE_MAX_LECTURES, DUREE_MAX_TOKEN, LECTURE_VIEILLE = 20 * 3600, 420, 240, 3 * 86_400
+
+
+def uints(url, contrat, donnees, bloc="latest"):
+    """Entiers rendus par un appel de contrat ; les nœuds gratuits refusent souvent, d'où les nombreux essais."""
+    reponse = rpc(url, "eth_call", [{"to": contrat, "data": donnees}, hex(bloc) if isinstance(bloc, int) else bloc], essais=12)
+    return [int(reponse[i:i + 64], 16) for i in range(2, len(reponse), 64)]
+
+
+def prix_par_jour(ident, jours=61):
+    url = PRIX_PAR_JOUR.format(ident).replace("days=61", f"days={jours}")
+    return {datetime.fromtimestamp(ms / 1000, timezone.utc).date(): p for ms, p in get(url, tries=3)["prices"] if p}
+
+
+def prix_a(prix, jour):
+    """Prix du jour, ou du dernier jour connu avant lui (4 jours au plus)."""
+    for recul in range(5):
+        if jour - timedelta(days=recul) in prix:
+            return prix[jour - timedelta(days=recul)]
+    raise ValueError(f"aucun prix pour le {jour}")
+
+
+def blocs_ethereum(ages):
+    """{âge en jours: bloc}, d'après la durée moyenne d'un bloc sur 61 jours."""
+    dernier = int(rpc(ETHEREUM, "eth_blockNumber", [], essais=12), 16) - 5
+    heure = lambda bloc: int(rpc(ETHEREUM, "eth_getBlockByNumber", [hex(bloc), False], essais=12)["timestamp"], 16)
+    duree = (heure(dernier) - heure(dernier - 440_000)) / 440_000
+    return {age: dernier - round(age * 86_400 / duree) for age in ages}
+
+
+def repartir(versements):
+    """Sommes par fenêtre de [(âge du début, âge de la fin, dollars)] ; un versement à cheval est compté au prorata des jours."""
+    return {cle: sum(v * max(0, min(debut, haut) - max(fin, bas)) / (debut - fin) for debut, fin, v in versements)
+            for cle, bas, haut in FENETRES}
+
+
+def compteurs(lire_a, ages=AGES):
+    """[(âge du début, âge de la fin, lecture du début, lecture de la fin)] entre deux jours lus."""
+    blocs = blocs_ethereum(ages)
+    with ThreadPoolExecutor(3) as groupe:
+        lus = list(groupe.map(lambda age: lire_a(blocs[age]), ages))
+    return list(zip(ages, ages[1:], lus, lus[1:]))
+
+
+def prix_moyen(prix, debut, fin):
+    aujourdhui = datetime.now(timezone.utc).date()
+    return sum(prix_a(prix, aujourdhui - timedelta(days=age)) for age in range(fin, debut)) / (debut - fin)
+
+
+def lire_thorswap():
+    """recherche/distribution_thorswap.py : USDC versés aux uTHOR et yTHOR, THOR ajoutés aux vTHOR, THOR brûlés."""
+    thor, vthor = "0xa5f2211B9b8170F694421f2046281775E8468044", "0x815C23eCA83261b6Ec689b60Cc4a58b54BC24D8D"
+    usdc = ("0x34DeFF97889f3A6A483E3b9255cAFCB9a6e03588", "0x8793CD69895C45b2d2474236b3Cb28FC5C764775")
+    n = lambda contrat, donnees, bloc: uints(ETHEREUM, contrat, donnees, bloc)[0]
+
+    def lire_a(bloc):
+        return ([(n(a, "0x939d6237", bloc), n(a, "0x18160ddd", bloc)) for a in usdc],  # accRewardPerShare, totalSupply
+                n(vthor, "0x01e1d114", bloc), n(vthor, "0x18160ddd", bloc), n(thor, "0x70a08231" + "dead".zfill(64), bloc))
+    prix, versements = prix_par_jour("thorswap"), []
+    for debut, fin, a, b in compteurs(lire_a):
+        dollars = sum((y[0] - x[0]) * (x[1] + y[1]) / 2 / 1e30 for x, y in zip(a[0], b[0]))
+        tokens = (b[1] / b[2] - a[1] / a[2]) * (a[2] + b[2]) / 2 + b[3] - a[3]
+        versements.append((debut, fin, dollars + tokens / 1e18 * prix_moyen(prix, debut, fin)))
+    return repartir(versements)
+
+
+def lire_origin():
+    """recherche/lectures_lot8.py : OGN versés aux xOGN (compteur de récompenses par part × parts)."""
+    xogn, prix = "0x63898b3b6Ef3d39332082178656E9862bee45C57", prix_par_jour("origin-protocol")
+    lire_a = lambda bloc: (uints(ETHEREUM, xogn, COMPTEUR_OGN, bloc)[0], uints(ETHEREUM, xogn, "0x18160ddd", bloc)[0])
+    return repartir([(debut, fin, (b[0] - a[0]) * (a[1] + b[1]) / 2 / 1e30 * prix_moyen(prix, debut, fin))
+                     for debut, fin, a, b in compteurs(lire_a)])
+
+
+def lire_yearn():
+    """recherche/lectures_lot8.py : yvUSDC prévus pour les stakers par période de 14 jours, répartis sur ses jours."""
+    contrat, yvusdc = "0xd31911a33a5577Be233Dc096F6F5a7e496fF5934", "0xBe53A109B494E5c9f97b9Cd39Fe969BE68BF6204"
+    jours = (datetime.now(timezone.utc) - datetime(2026, 2, 5, tzinfo=timezone.utc)).total_seconds() / 86_400
+    part = uints(ETHEREUM, yvusdc, PRIX_PART_YEARN)[0] / 1e6
+    versements = []
+    for n in range(int(jours // 14), max(-1, int(jours // 14) - 6), -1):
+        debut, fin = jours - 14 * n, max(0, jours - 14 * (n + 1))
+        prevu = uints(ETHEREUM, contrat, PERIODE_YEARN + format(n, "064x"))[0] / 1e6 * part
+        versements.append((debut, fin, prevu * (debut - fin) / 14))
+    return repartir(versements)
+
+
+def lire_beefy():
+    """recherche/lectures_lot10.py : ETH versés chaque semaine aux stakers de BIFI, d'après rewardInfo(0) lu chaque jour."""
+    ages = tuple(range(61, -1, -1))
+    prix, versements = prix_par_jour("ethereum"), []
+    lire_a = lambda bloc: uints(ETHEREUM, "0xb1f131437e314614313aab3a3016fa05c1b0e087", "0x81a00f83" + "0" * 64, bloc)[:5]
+    for debut, fin, a, b in compteurs(lire_a, ages):
+        if b[1] != a[1]:  # nouvelle date de fin = nouveau versement : débit × durée − ce qui restait à distribuer
+            eth = (b[4] * b[2] - max(0, a[1] - (b[1] - b[2])) * a[4]) / 1e18
+            versements.append((debut, fin, eth * prix_moyen(prix, debut, fin)))
+    return repartir(versements)
+
+
+def lire_sun():
+    """SUN rachetés par SunSwap, SunPump et SunX : tokens reçus par le contrat SunBar (TRON), qui les garde jusqu'au burn."""
+    sun, contrat, sunmaker = "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S", "TP1VirfLotFs6QCTKUgSfP4eNVdU3UcAvJ", "THu6ConqvZ3phYHeNTDyW9aE3pGypwBsP6"
+    maintenant, prix, recus = time.time(), prix_par_jour("sun-token", 120), []
+    url = (f"{TRONGRID}{contrat}/transactions/trc20?only_to=true&limit=200&contract_address={sun}"
+           f"&min_timestamp={int((maintenant - 118 * 86_400) * 1000)}")
+    while url:
+        page = get(url, tries=3)
+        if not page.get("success"):
+            raise ValueError("réponse de TronGrid invalide")
+        for e in page["data"]:
+            instant, montant = e["block_timestamp"] / 1000, int(e["value"]) / 1e18
+            recus.append(((maintenant - instant) / 86_400, montant, montant * prix_a(prix, datetime.fromtimestamp(instant, timezone.utc).date()),
+                          e["from"] == sunmaker))
+        url = ((page.get("meta") or {}).get("links") or {}).get("next")
+    return lots_mensuels(recus)
+
+
+def lots_mensuels(recus, retard=40):
+    """SunMaker envoie ses achats en un lot par mois. Chaque lot est réparti sur les jours écoulés depuis le lot d'avant, et les 30 jours
+    finissent au dernier lot : sinon le montant tomberait à 0 la veille d'un lot et doublerait certains jours. recus : [(âge en jours,
+    tokens, dollars, envoyé par SunMaker ?)]. Un envoi d'une autre adresse est rattaché au lot suivant ; un envoi de moins de 1 000 SUN est
+    ignoré (n'importe qui peut en envoyer). Sans lot depuis « retard » jours, le montant baisse pour de bon."""
+    lots, en_attente = [], 0  # [âge du dernier envoi du lot, dollars], du plus ancien au plus récent
+    for age, tokens, dollars, mensuel in sorted(recus, reverse=True):
+        if tokens < 1000:
+            continue
+        if not mensuel:
+            en_attente += dollars
+        elif lots and lots[-1][0] - age < 5:
+            lots[-1] = [age, lots[-1][1] + dollars + en_attente]
+            en_attente = 0
+        else:
+            lots.append([age, dollars + en_attente])
+            en_attente = 0
+    if not lots or lots[-1][0] > retard:
+        print("::warning::SUN : aucun lot de rachats depuis plus de 40 jours (arrêt, ou nouvelle adresse à vérifier)")
+    decalage = min(lots[-1][0], retard) if lots else 0
+    return repartir([(avant - decalage, age - decalage, dollars) for (avant, _), (age, dollars) in zip(lots, lots[1:])])
+
+
+def lire_livepeer():
+    """recherche/distribution_livepeer.py : ETH partagés avec les LPT stakés, round par round, par les opérateurs actifs
+    (96 % des paiements en 2026). Un round dure 6 377 blocs d'Ethereum, environ 21 heures."""
+    bonding, longueur = "0x35Bcf3c30594191d53231E4FF333E8A770453e40", 6377
+    operateurs, suivant = [], uints(ARBITRUM, bonding, "0x88a6c749")[0]
+    while suivant and len(operateurs) < 200:
+        operateurs.append(format(suivant, "064x"))
+        suivant = uints(ARBITRUM, bonding, "0x235c9603" + operateurs[-1])[0]
+    bloc = int(rpc(ETHEREUM, "eth_blockNumber", [], essais=12), 16)
+    dernier = 2725 + (bloc - 15_696_000) // longueur
+    rounds, prix, versements = range(dernier - 95, dernier + 1), prix_par_jour("ethereum"), []
+    with ThreadPoolExecutor(16) as groupe:
+        for lus in groupe.map(lambda a: [uints(ARBITRUM, bonding, "0x24454fc4" + a + format(r, "064x")) for r in rounds], operateurs):
+            recompenses, frais = 0, 0
+            for r, (total, _, _, nouvelles, nouveaux) in zip(rounds, lus):
+                age = (bloc - 15_696_000 - (r - 2725) * longueur) * 12 / 86_400
+                if nouveaux > frais and frais and age <= 61:  # sans compteur d'avant, le montant du round n'est pas connu
+                    eth = (nouveaux - frais) * total / (recompenses or 10 ** 27) / 1e18
+                    jour = (datetime.now(timezone.utc) - timedelta(days=age)).date()
+                    versements.append((age, age - 0.001, eth * prix_a(prix, jour)))
+                recompenses, frais = nouvelles or recompenses, nouveaux or frais
+    return repartir(versements)
+
+
+COMPTEUR_OGN, PERIODE_YEARN, PRIX_PART_YEARN = "0x939d6237", "0x875397dd", "0x99530b06"
+LECTURES_DU_JOUR = {"thorswap": lire_thorswap, "origin-protocol": lire_origin, "yearn-finance": lire_yearn, "beefy-finance": lire_beefy,
+                    "sun-token": lire_sun, "livepeer": lire_livepeer}
+
+
+def lire_une_fois_par_jour(by_id):
+    """Remplace r30, r7 et rp par les lectures de LECTURES_DU_JOUR, gardées dans onchain.json (« montants ») et refaites quand elles ont
+    plus de 20 heures. Ordre : le token dont le dernier essai est le plus ancien, pour qu'une panne ne bloque pas les autres.
+    Panne : dernière lecture gardée, avec un avertissement au bout de 3 jours ; à défaut, montant de DefiLlama."""
+    try:
+        contenu = lire("onchain.json")
+    except (OSError, ValueError):
+        contenu = {}
+    gardes, limite, maintenant = {}, time.monotonic() + DUREE_MAX_LECTURES, datetime.now(timezone.utc)
+    instant = lambda texte: datetime.fromisoformat(texte).timestamp()
+    for ident, garde in (contenu.get("montants") or {}).items():
+        try:  # une entrée abîmée est oubliée, donc relue
+            propre = {"essai_le": garde["essai_le"]} if "essai_le" in garde else {}
+            instant(garde.get("essai_le", "2000-01-01T00:00:00+00:00"))
+            if "lu_le" in garde:
+                instant(garde["lu_le"])
+                propre.update({cle: float(garde[cle]) for cle in ("r30", "r7", "rp")}, lu_le=garde["lu_le"])
+            gardes[ident] = propre
+        except (AttributeError, KeyError, TypeError, ValueError):
+            continue
+    age = lambda ident, cle: maintenant.timestamp() - instant(gardes[ident][cle]) if cle in gardes.get(ident, {}) else float("inf")
+    nouveau = False
+    for ident in sorted((i for i in LECTURES_DU_JOUR if i in by_id), key=lambda i: age(i, "essai_le"), reverse=True):
+        if age(ident, "lu_le") > VALIDITE_LECTURE and time.monotonic() < limite:
+            nouveau, essai = True, {"essai_le": maintenant.isoformat(timespec="seconds")}
+            FIN_LECTURE[0] = time.monotonic() + DUREE_MAX_TOKEN
+            try:
+                montants = LECTURES_DU_JOUR[ident]()
+                if min(montants.values()) < -1 or montants["r7"] > montants["r30"] + 1:
+                    raise ValueError(f"montants incohérents : {montants}")
+                gardes[ident] = {**{cle: round(max(0, v), 2) for cle, v in montants.items()}, "lu_le": essai["essai_le"], **essai}
+            except Exception as erreur:  # nœud en panne ou réponse imprévue
+                print(f"::warning::{by_id[ident]['n']} : versements illisibles on-chain ({erreur})")
+                gardes[ident] = {**gardes.get(ident, {}), **essai}
+            finally:
+                FIN_LECTURE[0] = float("inf")
+        if "lu_le" in gardes.get(ident, {}):
+            by_id[ident].update({cle: gardes[ident][cle] for cle in ("r30", "r7", "rp")})
+            if age(ident, "lu_le") > LECTURE_VIEILLE:
+                print(f"::warning::{by_id[ident]['n']} : dernière lecture on-chain le {gardes[ident]['lu_le'][:10]}")
+    if nouveau:
+        with open("onchain.json", "w", encoding="utf-8") as fichier:
+            json.dump({**contenu, "montants": gardes}, fichier, ensure_ascii=False, indent=2)
+            fichier.write("\n")
+
+
+def poser_montants_mesures(by_id):
+    """Montants mesurés à part (recherche/montants_mesures.json) : lecture trop lourde pour le robot, ou publiée par le projet."""
+    try:
+        mesures = {ident: {**mesure, "montants": {cle: mesure[cle] for cle in ("r30", "r7", "rp")}, "fin": mesure["a_refaire_avant"]}
+                   for ident, mesure in lire("recherche/montants_mesures.json")["projets"].items()}
+    except (OSError, ValueError, KeyError) as erreur:  # fichier abîmé (vérifié par recherche/test_build.py) : ne bloque pas les autres tokens
+        print(f"::warning::montants mesurés à part illisibles ({erreur!r}), montants de DefiLlama utilisés")
+        return
+    for ident, mesure in mesures.items():
+        if ident in by_id:
+            by_id[ident].update(mesure["montants"])
+            if datetime.now(timezone.utc).date().isoformat() > mesure["fin"]:
+                print(f"::warning::{by_id[ident]['n']} : montant mesuré le {mesure['au']}, à refaire")
+
+
+def retirer_chaines(protocoles):
+    """Retire des totaux d'un produit la blockchain où les frais vont aux détenteurs d'un autre token (CHAINES_RETIREES)."""
+    for p in protocoles:
+        reglage = CHAINES_RETIREES.get(p.get("slug"))
+        if reglage is None:
+            continue
+        cles = {"r30": "total30d", "r7": "total7d", "rp": "total60dto30d"}
+        try:
+            jours = [(datetime.fromtimestamp(ts, timezone.utc).date(), {chaine: sum(v.values()) for chaine, v in chaines.items()})
+                     for ts, chaines in get(RESUME.format(p["slug"]), tries=2)["totalDataChartBreakdown"]]
+            fractions = fractions_gardees(jours, [{"libelle": reglage["chaine"], "part": 1, "sur": 1}], {c: p.get(t) or 0 for c, t in cles.items()})
+        except Exception as erreur:  # réseau ou réponse imprévue
+            print(f"::warning::{p['name']} : détail par blockchain inutilisable ({erreur}), part mesurée le 01/01/2027 utilisée")
+            fractions = dict.fromkeys(cles, reglage["secours"])
+        for cle, total in cles.items():
+            p.setdefault("entree", p.get("total30d") or 0)  # le seuil d'entrée reste calculé sur le montant de DefiLlama
+            p[total] = (p.get(total) or 0) * fractions[cle]
+
+
 def main():
     ov = get(OVERVIEW)
     p2 = get(PROTOCOLS)
@@ -400,14 +681,18 @@ def main():
 
     # 1) regrouper les sous-protocoles sous leur parent (ex. Hyperliquid Perps + Spot)
     groups = {}
+    retirer_chaines(ov["protocols"])
     lus = {reglage["groupe"] for reglage in RACHATS_LUS.values()}  # gardés même à 0 $ chez DefiLlama : seuil vérifié après la lecture
     for p in ov["protocols"]:
         v30 = p.get("total30d") or 0
         if v30 <= 0 and p.get("parentProtocol") not in lus:
             continue
         key = p.get("parentProtocol") or "p#" + str(p["defillamaId"])
-        g = groups.setdefault(key, {"items": [], "r30": 0, "r7": 0, "rp": 0})
+        g = groups.setdefault(key, {"items": [], "entree": 0, "r30": 0, "r7": 0, "rp": 0})
         g["items"].append(p)
+        g["entree"] += p.get("entree", v30)
+        if p.get("name") in PRODUITS_RETIRES.get(key, ()):
+            continue
         g["r30"] += v30
         g["r7"] += p.get("total7d") or 0
         g["rp"] += p.get("total60dto30d") or 0
@@ -425,7 +710,7 @@ def main():
                 if c and c.get("geckoId"):
                     gecko = c["geckoId"]
                     break
-        if not gecko or (g["r30"] < MIN_30D and key not in lus) or top.get("category") == "Chain":
+        if not gecko or (g["entree"] < MIN_30D and key not in lus) or top.get("category") == "Chain":
             continue  # pas de token, trop petit, ou simple burn de frais de blockchain
         meth = []
         for it in g["items"]:
@@ -445,7 +730,7 @@ def main():
     except Exception as erreur:  # réglage abîmé (vérifié par recherche/test_build.py) : ne bloque pas les autres tokens
         print(f"::warning::parts versées à d'autres tokens non retirées : réglages illisibles ({erreur!r})")
         reglages = {}
-    retirer_autres_tokens(rows, reglages)
+    retirer_autres_tokens(rows, {**reglages, **LIBELLES_RETIRES})
 
     # 2) un même token peut apparaître deux fois : on additionne
     by_id = {}
@@ -466,6 +751,8 @@ def main():
             mk[c["id"]] = c
         time.sleep(3)
     remplacer_par_montants_lus(by_id, mk)
+    lire_une_fois_par_jour(by_id)
+    poser_montants_mesures(by_id)
     for ident in RACHATS_LUS:
         if ident in by_id and by_id[ident]["r30"] < MIN_30D:
             del by_id[ident]

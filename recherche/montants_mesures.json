@@ -1,0 +1,813 @@
+{
+ "a_propos": "Montants sur 30 jours lus par build.py. Méthode : en-tête de recherche/montants_30_jours.py.",
+ "calcule_le": "2027-01-01T19:39:02+00:00",
+ "projets": {
+  "apex-token-2": {
+   "r30": 22734.55,
+   "r7": 3903.0,
+   "rp": 23039.8,
+   "depots_apex": {
+    "2026-08-05": 35000,
+    "2026-08-12": 30000,
+    "2026-08-19": 45000,
+    "2026-08-26": 90000,
+    "2026-11-04": 18000,
+    "2026-11-11": 21000,
+    "2026-11-18": 45000,
+    "2026-11-25": 30000,
+    "2026-12-02": 45000,
+    "2026-12-09": 80000,
+    "2026-12-16": 30000,
+    "2026-12-23": 30000,
+    "2026-12-30": 31000
+   },
+   "au": "2027-01-01",
+   "a_refaire_avant": "2027-02-10"
+  },
+  "quickswap": {
+   "r30": 8677.88,
+   "r7": 1379.26,
+   "rp": 13851.89,
+   "quick_par_jour": {
+    "2026-11-03": {
+     "recus": {
+      "burn": 380000,
+      "tresorerie": 100000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 380000,
+      "tresorerie": 100000,
+      "autre": 0
+     }
+    },
+    "2026-11-04": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-05": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 80000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 80000,
+      "autre": 0
+     }
+    },
+    "2026-11-06": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 40000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 40000,
+      "autre": 0
+     }
+    },
+    "2026-11-07": {
+     "recus": {
+      "burn": 17019946,
+      "tresorerie": 40000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 0,
+      "tresorerie": 40000,
+      "autre": 0
+     }
+    },
+    "2026-11-08": {
+     "recus": {
+      "burn": 0,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 0,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-09": {
+     "recus": {
+      "burn": 90054,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 90054,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-10": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 40000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 40000,
+      "autre": 0
+     }
+    },
+    "2026-11-11": {
+     "recus": {
+      "burn": 140000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 140000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-12": {
+     "recus": {
+      "burn": 1300000,
+      "tresorerie": 5020000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 0,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-11-13": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-14": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-15": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-16": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-17": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-18": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-19": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-20": {
+     "recus": {
+      "burn": 0,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 0,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-11-21": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-22": {
+     "recus": {
+      "burn": 200000,
+      "tresorerie": 40000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 200000,
+      "tresorerie": 40000,
+      "autre": 0
+     }
+    },
+    "2026-11-23": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-24": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-25": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-11-26": {
+     "recus": {
+      "burn": 360000,
+      "tresorerie": 40000,
+      "autre": 40000
+     },
+     "retenus": {
+      "burn": 360000,
+      "tresorerie": 40000,
+      "autre": 40000
+     }
+    },
+    "2026-11-27": {
+     "recus": {
+      "burn": 160000,
+      "tresorerie": 40000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 160000,
+      "tresorerie": 40000,
+      "autre": 20000
+     }
+    },
+    "2026-11-28": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-11-29": {
+     "recus": {
+      "burn": 40000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 40000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-11-30": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-01": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-02": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-12-03": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-04": {
+     "recus": {
+      "burn": 260000,
+      "tresorerie": 40000,
+      "autre": 40000
+     },
+     "retenus": {
+      "burn": 260000,
+      "tresorerie": 40000,
+      "autre": 40000
+     }
+    },
+    "2026-12-05": {
+     "recus": {
+      "burn": 260000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 260000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-06": {
+     "recus": {
+      "burn": 180000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 180000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-07": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-12-08": {
+     "recus": {
+      "burn": 15900000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-09": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-10": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 0,
+      "autre": 1000000
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-12-11": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-12": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-13": {
+     "recus": {
+      "burn": 0,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 0,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-12-14": {
+     "recus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 120000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-15": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-16": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-17": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-18": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-19": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-20": {
+     "recus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 100000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-21": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     }
+    },
+    "2026-12-22": {
+     "recus": {
+      "burn": 200000,
+      "tresorerie": 0,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 200000,
+      "tresorerie": 0,
+      "autre": 20000
+     }
+    },
+    "2026-12-23": {
+     "recus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 80000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-24": {
+     "recus": {
+      "burn": 40000,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 40000,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-25": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     }
+    },
+    "2026-12-26": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 20000,
+      "autre": 20000
+     }
+    },
+    "2026-12-27": {
+     "recus": {
+      "burn": 80001,
+      "tresorerie": 20000,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 80001,
+      "tresorerie": 20000,
+      "autre": 0
+     }
+    },
+    "2026-12-28": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     }
+    },
+    "2026-12-29": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 20000
+     }
+    },
+    "2026-12-30": {
+     "recus": {
+      "burn": 81910,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 81910,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2026-12-31": {
+     "recus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 60000,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    },
+    "2027-01-01": {
+     "recus": {
+      "burn": 40000,
+      "tresorerie": 0,
+      "autre": 0
+     },
+     "retenus": {
+      "burn": 40000,
+      "tresorerie": 0,
+      "autre": 0
+     }
+    }
+   },
+   "au": "2027-01-01",
+   "a_refaire_avant": "2027-02-10"
+  },
+  "syrup": {
+   "r30": 132832.0,
+   "r7": 30994.13,
+   "rp": 146535.0,
+   "mois_publies": {
+    "2026-10": {
+     "usd": 146535.0,
+     "syrup": 1083393.62
+    },
+    "2026-11": {
+     "usd": 132832.0,
+     "syrup": 1839413.0
+    }
+   },
+   "dernier_mois": "2026-11",
+   "au": "2027-01-01",
+   "a_refaire_avant": "2027-02-10"
+  }
+ },
+ "controles": {
+  "o1-exchange": {
+   "usd_30j": 235084,
+   "o_gagnes": 572133,
+   "usd_par_jour": {
+    "2026-12-03": 693,
+    "2026-12-04": 444,
+    "2026-12-05": 2997,
+    "2026-12-06": 734,
+    "2026-12-07": 2483,
+    "2026-12-08": 11047,
+    "2026-12-09": 2294,
+    "2026-12-10": 2579,
+    "2026-12-11": 1410,
+    "2026-12-12": 562,
+    "2026-12-13": 605,
+    "2026-12-14": 140,
+    "2026-12-15": 1034,
+    "2026-12-16": 2650,
+    "2026-12-17": 2456,
+    "2026-12-18": 8502,
+    "2026-12-19": 1297,
+    "2026-12-20": 36835,
+    "2026-12-21": 114078,
+    "2026-12-22": 38542,
+    "2026-12-23": 3694,
+    "2026-12-24": 0,
+    "2026-12-25": 1,
+    "2026-12-26": 3,
+    "2026-12-27": 0,
+    "2026-12-28": 1,
+    "2026-12-29": 0,
+    "2026-12-30": 0,
+    "2026-12-31": 0,
+    "2027-01-01": 0
+   }
+  }
+ }
+}
