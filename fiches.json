@@ -28,6 +28,43 @@
     "service": {
      "fr": "Interfaces partenaires, teneurs de marché, créateurs de marchés et prêteurs",
      "en": "Partner interfaces, market makers, market creators and lenders"
+    },
+    "detail": {
+     "sources": [
+      "hyperliquid-perps",
+      "hyperliquid-spot-orderbook",
+      "hyperliquid-earn",
+      "hyperliquid-outcomes"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Builder Code Distribution"
+       ],
+       "nom": {
+        "fr": "Applications partenaires qui amènent des clients",
+        "en": "Partner apps that bring in customers"
+       }
+      },
+      {
+       "libelles": [
+        "Maker Rebates"
+       ],
+       "nom": {
+        "fr": "Teneurs de marché (remises)",
+        "en": "Market makers (rebates)"
+       }
+      },
+      {
+       "libelles": [
+        "HIP-3 Deployer Distribution"
+       ],
+       "nom": {
+        "fr": "Créateurs de marchés (HIP-3)",
+        "en": "Market creators (HIP-3)"
+       }
+      }
+     ]
     }
    },
    "score": 95,
@@ -226,6 +263,42 @@
     "service": {
      "fr": "Créateurs de tokens, fournisseurs de liquidité et traders (remises)",
      "en": "Token creators, liquidity providers and traders (cashback)"
+    },
+    "detail": {
+     "sources": [
+      "pump"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "DexCreatorFees",
+        "Pump Fun Creator Fees"
+       ],
+       "nom": {
+        "fr": "Créateurs de tokens",
+        "en": "Token creators"
+       }
+      },
+      {
+       "libelles": [
+        "DexLPFees"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité",
+        "en": "Liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "Cashback/Referral Payouts",
+        "Pump Fun Cashback"
+       ],
+       "nom": {
+        "fr": "Traders et parrains (remises)",
+        "en": "Traders and referrers (cashback)"
+       }
+      }
+     ]
     }
    },
    "score": 71,
@@ -396,6 +469,33 @@
     "service": {
      "fr": "Fournisseurs de liquidité du LLP et Robinhood",
      "en": "LLP liquidity providers and Robinhood"
+    },
+    "detail": {
+     "sources": [
+      "lighter-perps",
+      "lighter-robinhood-perps"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Liquidation Fees To LLP",
+        "Liquidation Fees"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité du LLP",
+        "en": "LLP liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "Trading Fees To Robinhood"
+       ],
+       "nom": {
+        "fr": "Robinhood",
+        "en": "Robinhood"
+       }
+      }
+     ]
     }
    },
    "score": 69,
@@ -593,6 +693,50 @@
     "service": {
      "fr": "Fournisseurs de liquidité du JLP, prêteurs et détenteurs de jupSOL",
      "en": "JLP liquidity providers, lenders and jupSOL holders"
+    },
+    "detail": {
+     "sources": [
+      "jupiter"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "JupPerps Add Liquidity Fees",
+        "JupPerps Remove Liquidity Fees",
+        "JupPerps Swap Fees",
+        "JupPerps Open Position Fees",
+        "JupPerps Close Position Fees",
+        "JupPerps Liquidation Fees",
+        "JupPerps Funding Fees",
+        "JupPerps Price Impact Fees",
+        "JupPerps SOL Staking Rewards",
+        "JupPerps JLP Loans Interest"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité du JLP",
+        "en": "JLP liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "JupLend Borrow Interests To Lenders",
+        "JupLend Ethena Isolated Market Borrow Interests To Lenders"
+       ],
+       "nom": {
+        "fr": "Prêteurs",
+        "en": "Lenders"
+       }
+      },
+      {
+       "libelles": [
+        "JupSOL Staking Rewards To Stakers"
+       ],
+       "nom": {
+        "fr": "Détenteurs de jupSOL",
+        "en": "jupSOL holders"
+       }
+      }
+     ]
     }
    },
    "score": 68,
@@ -1003,6 +1147,35 @@
     "autre_token": {
      "fr": "Rachats de GT, le token de GMTrade (version Solana)",
      "en": "Buybacks of GT, the token of GMTrade (Solana version)"
+    },
+    "detail": {
+     "sources": [
+      "gmx"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Margin Fees",
+        "Liquidation Fees",
+        "Token Swap Fees",
+        "Trading Fees",
+        "Price Impact"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité",
+        "en": "Liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "Referral Rebates"
+       ],
+       "nom": {
+        "fr": "Parrains et leurs clients (remises)",
+        "en": "Referrers and their customers (rebates)"
+       }
+      }
+     ]
     }
    },
    "score": 64,
@@ -1223,6 +1396,31 @@
     "note": {
      "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
      "en": "“Fees” here means all the yield or interest produced by the deposits"
+    },
+    "detail": {
+     "sources": [
+      "sky"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Saving Module Cost (DSM)"
+       ],
+       "nom": {
+        "fr": "Épargnants en DAI et USDS",
+        "en": "DAI and USDS savers"
+       }
+      },
+      {
+       "libelles": [
+        "stUSDS Savings Rate Cost"
+       ],
+       "nom": {
+        "fr": "Déposants dans stUSDS, qui financent des prêts",
+        "en": "stUSDS depositors, who fund loans"
+       }
+      }
+     ]
     }
    },
    "score": 58,
@@ -3229,6 +3427,52 @@
     "autre_token": {
      "fr": "Détenteurs de CVX, un autre token",
      "en": "Holders of CVX, another token"
+    },
+    "detail": {
+     "sources": [
+      "curve-finance"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "CurveDEX Fees To LPs",
+        "LP Fees"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité",
+        "en": "Liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "LlamaLend Lender & LP Revenue",
+        "LlamaLend Borrow Interest To Lenders",
+        "LlamaLend AMM Swap Fees To LPs"
+       ],
+       "nom": {
+        "fr": "Prêteurs et fournisseurs de liquidité de LlamaLend",
+        "en": "LlamaLend lenders and liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "crvUSD Rewards To scrvUSD Stakers"
+       ],
+       "nom": {
+        "fr": "Épargnants en scrvUSD",
+        "en": "scrvUSD savers"
+       }
+      },
+      {
+       "libelles": [
+        "crvUSD AMM Swap Fees To Borrowers"
+       ],
+       "nom": {
+        "fr": "Emprunteurs de crvUSD",
+        "en": "crvUSD borrowers"
+       }
+      }
+     ]
     }
    },
    "score": 59,
@@ -3938,6 +4182,40 @@
     "service": {
      "fr": "Fournisseurs de liquidité, créateurs de tokens et plateformes de lancement",
      "en": "Liquidity providers, token creators and launch platforms"
+    },
+    "detail": {
+     "sources": [
+      "raydium"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "LP Fees"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité",
+        "en": "Liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "Launch Platform Fee"
+       ],
+       "nom": {
+        "fr": "Plateformes de lancement",
+        "en": "Launch platforms"
+       }
+      },
+      {
+       "libelles": [
+        "Token Creator Fee"
+       ],
+       "nom": {
+        "fr": "Créateurs de tokens",
+        "en": "Token creators"
+       }
+      }
+     ]
     }
    },
    "score": 59,
@@ -4785,6 +5063,31 @@
     "service": {
      "fr": "Remises aux teneurs de marché et interfaces partenaires",
      "en": "Market maker rebates and partner interfaces"
+    },
+    "detail": {
+     "sources": [
+      "derive"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Maker Rebates"
+       ],
+       "nom": {
+        "fr": "Teneurs de marché (remises)",
+        "en": "Market makers (rebates)"
+       }
+      },
+      {
+       "libelles": [
+        "Builder Fees To Builders"
+       ],
+       "nom": {
+        "fr": "Interfaces partenaires",
+        "en": "Partner interfaces"
+       }
+      }
+     ]
     }
    },
    "score": 51,
@@ -5426,6 +5729,40 @@
     "note": {
      "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
      "en": "“Fees” here means all the yield or interest produced by the deposits"
+    },
+    "detail": {
+     "sources": [
+      "spark"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Sparklend Yields To Suppliers",
+        "Others Yields To Suppliers",
+        "Morpho Yields To Suppliers",
+        "Paypal Yields To Suppliers",
+        "Anchorage Yields To Suppliers",
+        "Aave Yields To Suppliers",
+        "Curve Yields To Suppliers",
+        "Maple Yields To Suppliers"
+       ],
+       "nom": {
+        "fr": "Sky, qui prête les USDS, et épargnants de Spark",
+        "en": "Sky, which lends the USDS, and Spark savers"
+       }
+      },
+      {
+       "libelles": [
+        "Borrow Interest",
+        "Liquidation Fees",
+        "Flashloan Fees"
+       ],
+       "nom": {
+        "fr": "Prêteurs et liquidations de SparkLend",
+        "en": "SparkLend lenders and liquidations"
+       }
+      }
+     ]
     }
    },
    "score": 49,
@@ -6303,6 +6640,50 @@
     "note": {
      "fr": "« Frais » veut dire ici tout le rendement ou tous les intérêts produits par les dépôts",
      "en": "“Fees” here means all the yield or interest produced by the deposits"
+    },
+    "detail": {
+     "sources": [
+      "kinetiq"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "kHYPE Staking Rewards To Stakers",
+        "kHYPE Instant Unstake Fees To Stakers"
+       ],
+       "nom": {
+        "fr": "Détenteurs de kHYPE",
+        "en": "kHYPE holders"
+       }
+      },
+      {
+       "libelles": [
+        "Staking Rewards To kmHYPE Holders"
+       ],
+       "nom": {
+        "fr": "Détenteurs de kmHYPE",
+        "en": "kmHYPE holders"
+       }
+      },
+      {
+       "libelles": [
+        "kHYPE Earn Yield To Depositors"
+       ],
+       "nom": {
+        "fr": "Déposants dans Kinetiq Earn",
+        "en": "Kinetiq Earn depositors"
+       }
+      },
+      {
+       "libelles": [
+        "Validator Commission To Operators"
+       ],
+       "nom": {
+        "fr": "Opérateurs des validateurs",
+        "en": "Validator operators"
+       }
+      }
+     ]
     }
    },
    "score": 56,
@@ -6711,6 +7092,45 @@
     "service": {
      "fr": "Créateurs de tokens, parrains et applications partenaires",
      "en": "Token creators, referrers and partner apps"
+    },
+    "detail": {
+     "sources": [
+      "o1.exchange"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Crypto Swap Fees To Token Holders",
+        "Stocks Swap Fees To Token Holders"
+       ],
+       "nom": {
+        "fr": "Détenteurs des tokens lancés",
+        "en": "Holders of the launched tokens"
+       }
+      },
+      {
+       "libelles": [
+        "Crypto Swap Fees To Creators",
+        "Stocks Swap Fees To Creators"
+       ],
+       "nom": {
+        "fr": "Créateurs de tokens",
+        "en": "Token creators"
+       }
+      },
+      {
+       "libelles": [
+        "Crypto Swap Fees To Referrers",
+        "Stocks Swap Fees To Referrers",
+        "Crypto Swap Fees To Integrators",
+        "Stocks Swap Fees To Integrators"
+       ],
+       "nom": {
+        "fr": "Parrains et applications partenaires",
+        "en": "Referrers and partner apps"
+       }
+      }
+     ]
     }
    },
    "score": 59,
@@ -6944,6 +7364,50 @@
     "service": {
      "fr": "Opérateurs de nœuds, fournisseurs de liquidité, applications partenaires et stakers de TCY, un autre token",
      "en": "Node operators, liquidity providers, partner apps and stakers of TCY, another token"
+    },
+    "detail": {
+     "sources": [
+      "thorchain-dex"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Swap Fees To RUNE Bonders",
+        "Gas Reimbursement"
+       ],
+       "nom": {
+        "fr": "Opérateurs de nœuds et ceux qui y bloquent des RUNE",
+        "en": "Node operators and those who bond RUNE with them"
+       }
+      },
+      {
+       "libelles": [
+        "Swap Fees To LPs"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité",
+        "en": "Liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "TCY Staker Rewards"
+       ],
+       "nom": {
+        "fr": "Stakers de TCY, un autre token",
+        "en": "Stakers of TCY, another token"
+       }
+      },
+      {
+       "libelles": [
+        "Affiliate Fees To Integrators"
+       ],
+       "nom": {
+        "fr": "Applications partenaires",
+        "en": "Partner apps"
+       }
+      }
+     ]
     }
    },
    "score": 59,
@@ -7559,6 +8023,31 @@
     "service": {
      "fr": "Détenteurs et gestionnaires des indices",
      "en": "Index holders and managers"
+    },
+    "detail": {
+     "sources": [
+      "reserve-protocol"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Assets Yields"
+       ],
+       "nom": {
+        "fr": "Détenteurs des indices à rendement",
+        "en": "Holders of the yield indexes"
+       }
+      },
+      {
+       "libelles": [
+        "Management Fees"
+       ],
+       "nom": {
+        "fr": "Bénéficiaires choisis par chaque indice",
+        "en": "Recipients chosen by each index"
+       }
+      }
+     ]
     }
    },
    "score": 62,
@@ -7970,6 +8459,40 @@
     "service": {
      "fr": "Créateurs de tokens et détenteurs de ces tokens",
      "en": "Creators of the tokens and holders of those tokens"
+    },
+    "detail": {
+     "sources": [
+      "stonkfun"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Holder Fee Share"
+       ],
+       "nom": {
+        "fr": "Détenteurs des tokens lancés",
+        "en": "Holders of the launched tokens"
+       }
+      },
+      {
+       "libelles": [
+        "Creator Fee Share"
+       ],
+       "nom": {
+        "fr": "Créateurs de tokens",
+        "en": "Token creators"
+       }
+      },
+      {
+       "libelles": [
+        "Flywheel Share"
+       ],
+       "nom": {
+        "fr": "Fonds des lancements avec récompenses (« flywheel »)",
+        "en": "Fund of launches with rewards (“flywheel”)"
+       }
+      }
+     ]
     }
    },
    "detention": {
@@ -9141,6 +9664,43 @@
     "service": {
      "fr": "Créateurs de tokens et Uniswap",
      "en": "Token creators and Uniswap"
+    },
+    "detail": {
+     "sources": [
+      "pons"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Token Swap Fees to Creators",
+        "Curve Swap Fees to Creators",
+        "Creator Tax"
+       ],
+       "nom": {
+        "fr": "Créateurs de tokens",
+        "en": "Token creators"
+       }
+      },
+      {
+       "libelles": [
+        "Curve Swap Fees to Meme Token Buybacks",
+        "Token Swap Fees to Meme Token Buybacks"
+       ],
+       "nom": {
+        "fr": "Rachats des tokens lancés",
+        "en": "Buybacks of the launched tokens"
+       }
+      },
+      {
+       "libelles": [
+        "Token Swap Fees to Uniswap"
+       ],
+       "nom": {
+        "fr": "Uniswap",
+        "en": "Uniswap"
+       }
+      }
+     ]
     }
    },
    "detention": {
@@ -9901,6 +10461,31 @@
     "service": {
      "fr": "Déposants dans MegaVault et applications partenaires",
      "en": "MegaVault depositors and partner apps"
+    },
+    "detail": {
+     "sources": [
+      "dydx"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Trading Fees To Affiliates And Order Routers"
+       ],
+       "nom": {
+        "fr": "Parrains et applications partenaires",
+        "en": "Referrers and partner apps"
+       }
+      },
+      {
+       "libelles": [
+        "Trading Fees To MegaVault"
+       ],
+       "nom": {
+        "fr": "Déposants dans MegaVault",
+        "en": "MegaVault depositors"
+       }
+      }
+     ]
     }
    },
    "detention": {
@@ -11294,6 +11879,31 @@
     "note": {
      "fr": "DefiLlama calcule la part des détenteurs d'après une règle, sans mesurer les achats",
      "en": "DefiLlama calculates the holders' share from a rule, without measuring the purchases"
+    },
+    "detail": {
+     "sources": [
+      "hookit"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Swap Fees To Coin Creators"
+       ],
+       "nom": {
+        "fr": "Créateurs de tokens et plateformes de lancement",
+        "en": "Token creators and launch platforms"
+       }
+      },
+      {
+       "libelles": [
+        "Swap Fees To Coin Modules"
+       ],
+       "nom": {
+        "fr": "Fonctions propres à chaque token lancé (burns, liquidité, récompenses…)",
+        "en": "Features of each launched token (burns, liquidity, rewards…)"
+       }
+      }
+     ]
     }
    },
    "detention": {
@@ -12382,6 +12992,40 @@
     "service": {
      "fr": "Traders (remises) et parrains",
      "en": "Traders (rebates) and referrers"
+    },
+    "detail": {
+     "sources": [
+      "strike-finance-perpetuals"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Maker Rebates"
+       ],
+       "nom": {
+        "fr": "Teneurs de marché (remises)",
+        "en": "Market makers (rebates)"
+       }
+      },
+      {
+       "libelles": [
+        "Referral Rewards"
+       ],
+       "nom": {
+        "fr": "Parrains",
+        "en": "Referrers"
+       }
+      },
+      {
+       "libelles": [
+        "Crate Funding"
+       ],
+       "nom": {
+        "fr": "Traders (récompenses quotidiennes)",
+        "en": "Traders (daily rewards)"
+       }
+      }
+     ]
     }
    },
    "detention": {
@@ -13373,6 +14017,31 @@
     "note": {
      "fr": "Dans les pools qui reçoivent des votes, les fournisseurs de liquidité sont payés en tokens nouvellement créés, pas avec ces frais",
      "en": "In the pools that receive votes, liquidity providers are paid in newly created tokens, not with these fees"
+    },
+    "detail": {
+     "sources": [
+      "kittenswap-finance"
+     ],
+     "parts": [
+      {
+       "libelles": [
+        "Swap Fees To LPs"
+       ],
+       "nom": {
+        "fr": "Fournisseurs de liquidité",
+        "en": "Liquidity providers"
+       }
+      },
+      {
+       "libelles": [
+        "Swap Fees To Algebra"
+       ],
+       "nom": {
+        "fr": "Algebra, qui fournit le logiciel",
+        "en": "Algebra, the software provider"
+       }
+      }
+     ]
     }
    },
    "detention": {
