@@ -549,8 +549,8 @@
     "en": "Fees from the aggregator, limit orders, DCA, perps and lending"
    },
    "resume": {
-    "fr": "50 % des revenus achètent du JUP stocké dans la « Litterbox » ; la DAO a mis en pause les nouvelles émissions en 2026.",
-    "en": "50% of revenue buys JUP held in the “Litterbox”; the DAO paused new emissions in 2026."
+    "fr": "50 % des revenus achètent du JUP gardé dans la « Litterbox » ; un vote sur l'avenir de ces tokens est annoncé pour début 2027.",
+    "en": "50% of revenue buys JUP held in the “Litterbox”; a vote on the future of these tokens is announced for early 2027."
    },
    "devenir": {
     "garde": "oui",
@@ -626,12 +626,12 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~1,5 (à confirmer)",
-    "en": "~1.5 (to be confirmed)"
+    "fr": "Pas de nouvelles émissions en 2026 (vote de février) ; règle pour 2027 non trouvée",
+    "en": "No new emissions in 2026 (February vote); rule for 2027 not found"
    },
    "stock_bloque": {
-    "fr": "à calculer",
-    "en": "to be calculated"
+    "fr": "~3,46 Md JUP hors circulation sur 6,86 Md (CoinGecko) ; déblocages de l'équipe suspendus en 2026, calendrier 2027 non trouvé",
+    "en": "~3.46B JUP not circulating out of 6.86B (CoinGecko); team unlocks paused in 2026, 2027 schedule not found"
    },
    "equity": {
     "niveau": 3,
@@ -648,18 +648,50 @@
     "fr": "Mixte : fondateur sous pseudonyme (Meow) et cofondateur public (Siong)",
     "en": "Mixed: pseudonymous founder (Meow) and public co-founder (Siong)"
    },
-   "alertes": [],
+   "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    }
+   ],
    "programme": [
     {
-     "fr": "50 % des revenus aux rachats, tokens gardés dans la Litterbox",
-     "en": "50% of revenue to buybacks, tokens held in the Litterbox"
+     "fr": "50 % des revenus aux rachats, tokens gardés dans la Litterbox : 206,6 M JUP au 01/01/2027, 3 % de l'offre (lu on-chain)",
+     "en": "50% of revenue to buybacks, tokens held in the Litterbox: 206.6M JUP on Jan 1, 2027, 3% of supply (read on-chain)"
+    },
+    {
+     "fr": "Burn d'environ 130 M JUP de la Litterbox voté en novembre 2025 ; aucun autre depuis",
+     "en": "Burn of about 130M JUP from the Litterbox voted in November 2025; none since"
     },
     {
      "fr": "Vote « Net-Zero Emissions » de février 2026 : pause des émissions et du vesting de l'équipe",
      "en": "“Net-Zero Emissions” vote of February 2026: emissions and team vesting paused"
+    },
+    {
+     "fr": "Vote du 22 au 27 déc. 2026, ~83 % pour : récompenses de staking de 25 M JUP par trimestre en 2027 (50 M en 2026), prises dans des tokens de la DAO déjà en circulation",
+     "en": "Vote of Dec 22 to 27, 2026, ~83% in favor: staking rewards of 25M JUP per quarter in 2027 (50M in 2026), taken from DAO tokens already in circulation"
+    },
+    {
+     "fr": "Vote sur la Litterbox, dont un burn possible, annoncé pour le premier trimestre 2027",
+     "en": "Vote on the Litterbox, including a possible burn, announced for the first quarter of 2027"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Portefeuille de la Litterbox (Solana)",
+      "en": "Litterbox wallet (Solana)"
+     },
+     "valeur": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX"
+    },
+    {
+     "label": {
+      "fr": "Contrat JUP (Solana)",
+      "en": "JUP contract (Solana)"
+     },
+     "valeur": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -668,9 +700,33 @@
      },
      "url": "https://discuss.jup.ag/t/proposal-net-zero-emissions/39948",
      "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum Jupiter : vote pour brûler la Litterbox (novembre 2025)",
+      "en": "Jupiter forum: vote to burn the Litterbox (November 2025)"
+     },
+     "url": "https://discuss.jup.ag/t/new-dao-vote-proposal-to-burn-the-litterbox/39627",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "crypto.news : vote de décembre 2026 et vote à venir sur la Litterbox",
+      "en": "crypto.news: December 2026 vote and upcoming Litterbox vote"
+     },
+     "url": "https://crypto.news/jupiter-dao-jup-staking-rewards-cut-revenue-sharing/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Crypto Briefing : résultat du vote du 27 décembre 2026",
+      "en": "Crypto Briefing: result of the December 27, 2026 vote"
+     },
+     "url": "https://cryptobriefing.com/jupiter-dao-extends-active-staking-rewards-2027/",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-10",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -684,8 +740,8 @@
     "en": "Loan interest, GHO stablecoin, other Aave products"
    },
    "resume": {
-    "fr": "Depuis fin juin 2026, Aave annonce que 100 % des revenus servent à des rachats automatiques d'AAVE ; les tokens vont en réserve, pas au burn.",
-    "en": "Since late June 2026, Aave states that 100% of revenue funds automatic AAVE buybacks; the tokens go to a reserve, not to a burn."
+    "fr": "Aave annonce depuis fin juin 2026 des rachats automatiques payés par 100 % des revenus ; nous n'avons trouvé aucun achat on-chain depuis la pause du 19 avril 2026.",
+    "en": "Since late June 2026, Aave has announced automated buybacks funded by 100% of revenue; we found no on-chain purchase since the pause of April 19, 2026."
    },
    "devenir": {
     "garde": "oui",
@@ -761,8 +817,8 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "supérieur à 2",
-    "en": "more than 2"
+    "fr": "aucun rachat trouvé depuis le 19 avril 2026",
+    "en": "no buyback found since April 19, 2026"
    },
    "stock_bloque": {
     "fr": "faible",
@@ -785,21 +841,52 @@
    },
    "alertes": [
     {
-     "fr": "Pas dans les données de rachat de DefiLlama : P/E à calculer",
-     "en": "Not in DefiLlama buyback data: P/E to be calculated"
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
+    {
+     "fr": "Aucun rachat compté par DefiLlama depuis avril 2026 : pas de montant sur 30 jours ni de P/E",
+     "en": "No buyback counted by DefiLlama since April 2026: no 30-day amount and no P/E"
+    },
+    {
+     "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
+     "en": "Buyback rules changed several times since 2025"
     }
    ],
    "programme": [
     {
-     "fr": "Rachats décidés par un comité d'avril 2025 à avril 2026, pause le 19 avril 2026",
-     "en": "Buybacks decided by a committee from April 2025 to April 2026, paused on April 19, 2026"
+     "fr": "Rachats décidés par un comité d'avril 2025 à avril 2026, plus de 205 000 AAVE ; pause depuis le 19 avril 2026, après l'incident Kelp",
+     "en": "Buybacks decided by a committee from April 2025 to April 2026, more than 205,000 AAVE; paused since April 19, 2026, after the Kelp incident"
     },
     {
-     "fr": "Aavenomics 3.0 depuis le 27 juin 2026 : rachats automatiques",
-     "en": "Aavenomics 3.0 since June 27, 2026: automatic buybacks"
+     "fr": "Aavenomics 3.0, annoncé actif le 27 juin 2026 : rachats automatiques, selon l'équipe ; aucun contrat ni transaction publiés dans les sources consultées",
+     "en": "Aavenomics 3.0, announced as live on June 27, 2026: automated buybacks, according to the team; no contract or transaction published in the sources consulted"
+    },
+    {
+     "fr": "La réserve qui recevait les AAVE rachetés passe de 592 100 AAVE le 04/06/2026 à 548 100 le 01/01/2027 (lu on-chain)",
+     "en": "The reserve that received bought-back AAVE went from 592,100 AAVE on June 4, 2026 to 548,100 on Jan 1, 2027 (read on-chain)"
+    },
+    {
+     "fr": "Vote du 26 déc. 2026 : jusqu'à 39 639 ETH de la trésorerie pour couvrir les dettes laissées par l'incident Kelp",
+     "en": "Dec 26, 2026 vote: up to 39,639 ETH from the treasury to cover the debts left by the Kelp incident"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Ecosystem Reserve (Ethereum)",
+      "en": "Ecosystem Reserve (Ethereum)"
+     },
+     "valeur": "0x25F2226B597E8F9514B3F68F00f494cF4f286491"
+    },
+    {
+     "label": {
+      "fr": "Contrat AAVE (Ethereum)",
+      "en": "AAVE contract (Ethereum)"
+     },
+     "valeur": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -816,9 +903,33 @@
      },
      "url": "https://thedefiant.io/news/defi/aave-confirms-aavenomics-3-0-live-buybacks-dao-spending-cut",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Forum Aave : pause des rachats",
+      "en": "Aave forum: buyback pause"
+     },
+     "url": "https://governance.aave.com/t/arfc-pause-aave-buybacks/24686",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : rachats en pause depuis avril 2026",
+      "en": "DefiLlama code: buybacks paused since April 2026"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/aave-v3.ts",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "Cointelegraph : vote du 26 décembre 2026",
+      "en": "Cointelegraph: December 26, 2026 vote"
+     },
+     "url": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-10",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -832,8 +943,8 @@
     "en": "Trading, liquidation, borrowing and swap fees"
    },
    "resume": {
-    "fr": "27 % des frais rachètent du GMX, gardé en trésorerie jusqu'à un prix de 90 USD.",
-    "en": "27% of fees buy back GMX, held in the treasury until a price of $90."
+    "fr": "27 % des frais rachètent du GMX, gardé en trésorerie ; il doit être versé aux stakers quand le prix dépassera 90 USD.",
+    "en": "27% of fees buy back GMX, held in the treasury; it is due to be paid to stakers once the price exceeds $90."
    },
    "devenir": {
     "garde": "oui",
@@ -913,8 +1024,8 @@
     "en": "supply already in circulation"
    },
    "stock_bloque": {
-    "fr": "faible",
-    "en": "low"
+    "fr": "Faible ; 250 000 GMX prévus pour les contributeurs sur 25 mois, environ 10 000 par mois (vote de février 2026)",
+    "en": "Low; 250,000 GMX planned for contributors over 25 months, about 10,000 a month (February 2026 vote)"
    },
    "equity": {
     "niveau": 2,
@@ -931,18 +1042,57 @@
     "fr": "Équipe sous pseudonymes",
     "en": "Pseudonymous team"
    },
-   "alertes": [],
-   "programme": [
+   "alertes": [
     {
-     "fr": "27 % des frais aux rachats",
-     "en": "27% of fees to buybacks"
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
     },
     {
-     "fr": "Récompenses de staking gardées en trésorerie tant que le prix reste sous 90 USD (vote de mars 2026)",
-     "en": "Staking rewards held in the treasury while the price stays below $90 (March 2026 vote)"
+     "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
+     "en": "Buyback rules changed several times since 2025"
     }
    ],
-   "preuves": [],
+   "programme": [
+    {
+     "fr": "27 % des frais aux rachats sur Arbitrum et Avalanche ; achats faits hors chaîne (Binance) depuis mars 2026",
+     "en": "27% of fees to buybacks on Arbitrum and Avalanche; purchases made off-chain (Binance) since March 2026"
+    },
+    {
+     "fr": "Depuis mars 2026, récompenses de staking gardées en trésorerie tant que le prix reste sous 90 USD ; un staker qui retire une trop grande part de ses tokens perd les récompenses accumulées",
+     "en": "Since March 2026, staking rewards held in the treasury while the price stays below $90; a staker who withdraws too large a share of their tokens loses the accumulated rewards"
+    },
+    {
+     "fr": "GMLabs-003, décision de GMX Labs : depuis le 28 oct. 2026, il faut attendre 180 jours pour retirer des GMX stakés ; les revenus de Solana restants après les rachats de GT, un autre token (environ 1 %), doivent racheter du GMX pour le fonds de récompenses",
+     "en": "GMLabs-003, a GMX Labs decision: since Oct 28, 2026, unstaking GMX takes 180 days; Solana revenue left after buybacks of GT, another token (about 1%), is due to buy back GMX for the rewards pool"
+    },
+    {
+     "fr": "Au 01/01/2027, le multisig de la gouvernance détient 523 800 GMX et le contrat GmxTimelock 142 700 GMX ; ces soldes mélangent rachats et autres usages (lu on-chain)",
+     "en": "On Jan 1, 2027, the governance multisig holds 523,800 GMX and the GmxTimelock contract 142,700 GMX; these balances mix buybacks and other uses (read on-chain)"
+    }
+   ],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Multisig de la gouvernance (Arbitrum)",
+      "en": "Governance multisig (Arbitrum)"
+     },
+     "valeur": "0xc6378dDF536410c14666DC59BC92b5EBC0F2F79E"
+    },
+    {
+     "label": {
+      "fr": "Contrat GmxTimelock (Arbitrum)",
+      "en": "GmxTimelock contract (Arbitrum)"
+     },
+     "valeur": "0x68863dDE14303BcED249cA8ec6AF85d4694dea6A"
+    },
+    {
+     "label": {
+      "fr": "Contrat GMX (Arbitrum)",
+      "en": "GMX contract (Arbitrum)"
+     },
+     "valeur": "0xfc5A1A6EB076a2C7aD06eD22C90d7E710E35ad0a"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -951,9 +1101,41 @@
      },
      "url": "https://gov.gmx.io/t/gmx-bbd-b-proposal-2026/5024",
      "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum GMX : plan stratégique adopté (seuil de 90 USD)",
+      "en": "GMX forum: adopted strategic plan ($90 threshold)"
+     },
+     "url": "https://gov.gmx.io/t/a-strategic-plan-to-neutralize-cex-supply-overhang-and-restore-gmx-price-discovery-revised/5042",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Forum GMX : GMLabs-003",
+      "en": "GMX forum: GMLabs-003"
+     },
+     "url": "https://gov.gmx.io/t/gmlabs-003-solana-revenue-buybacks-and-180-day-unstaking-timelock/5179",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Tally : budget de GMX Labs 2026-2027",
+      "en": "Tally: GMX Labs 2026-2027 budget"
+     },
+     "url": "https://www.tally.xyz/gov/gmx/proposal/103982402594182514528946158577945188998892172802982321377220494343769426198161",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : circuit des rachats",
+      "en": "DefiLlama code: buyback flow"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/gmx-v2/index.ts",
+     "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-10",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -1203,27 +1385,27 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,8 (émissions)",
-    "en": "~0.8 (emissions)"
+    "fr": "Inférieur à 1 : l'offre a augmenté de 1,5 % du 15/12/2026 au 01/01/2027, tokens enterrés déduits",
+    "en": "Below 1: supply grew 1.5% from Dec 15, 2026 to Jan 1, 2027, net of buried tokens"
    },
    "stock_bloque": {
-    "fr": "Émissions d'environ 1 ORE par minute jusqu'au plafond de 3 M",
-    "en": "Emissions of about 1 ORE per minute up to the 3M cap"
+    "fr": "538 300 ORE existants au 01/01/2027 (lu on-chain) ; émissions d'environ 1 ORE par minute jusqu'au plafond de 3 M ; aucune part réservée à l'équipe ou à des investisseurs",
+    "en": "538,300 ORE in existence on Jan 1, 2027 (read on-chain); emissions of about 1 ORE per minute up to the 3M cap; no share set aside for the team or investors"
    },
    "equity": {
     "niveau": null,
     "note": {
-     "fr": "Sans objet : pas de société identifiée.",
-     "en": "Not applicable: no identified company."
+     "fr": "Regolith Labs, société américaine, développe ORE ; selon sa déclaration à Blockworks, le token ne donne ni parts de la société, ni droit de vote, ni droit sur les frais d'administration de 1 %.",
+     "en": "Regolith Labs, a US company, develops ORE; according to its Blockworks filing, the token gives no company shares, no voting rights and no right to the 1% admin fee."
     },
     "investisseurs_avec_equity": {
-     "fr": "non",
-     "en": "no"
+     "fr": "à vérifier",
+     "en": "to be verified"
     }
    },
    "equipe": {
-    "fr": "Fondateur sous pseudonyme",
-    "en": "Pseudonymous founder"
+    "fr": "Fondateur sous pseudonyme (Hardhat Chad, Regolith Labs)",
+    "en": "Pseudonymous founder (Hardhat Chad, Regolith Labs)"
    },
    "alertes": [
     {
@@ -1233,16 +1415,24 @@
     {
      "fr": "Émissions permanentes",
      "en": "Ongoing emissions"
+    },
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
     }
    ],
    "programme": [
     {
-     "fr": "10 % du SOL des cases perdantes rachète de l'ORE",
-     "en": "10% of the SOL from losing squares buys back ORE"
+     "fr": "10 % du SOL des cases perdantes va à la trésorerie, qui rachète de l'ORE",
+     "en": "10% of the SOL from losing squares goes to the treasury, which buys back ORE"
     },
     {
-     "fr": "90 % enterrés (réémissibles sous le plafond), 10 % aux stakers",
-     "en": "90% buried (can be reissued below the cap), 10% to stakers"
+     "fr": "Depuis le 9 sept. 2026, une part de ce SOL va à des positions de liquidité (« ORE Reserve ») au lieu des rachats : 1 % au départ, 15 % depuis le 3 oct.",
+     "en": "Since Sept 9, 2026, a share of this SOL goes to liquidity positions (“ORE Reserve”) instead of buybacks: 1% at first, 15% since Oct 3"
+    },
+    {
+     "fr": "90 % des ORE rachetés sont enterrés (réémissibles sous le plafond), 10 % versés aux stakers",
+     "en": "90% of the ORE bought back is buried (can be reissued below the cap), 10% paid to stakers"
     }
    ],
    "preuves": [
@@ -1262,9 +1452,33 @@
      },
      "url": "https://blockworks.com/analytics/ore/ore-mining-activity",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence d'ORE",
+      "en": "Blockworks: ORE transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/ore",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : part du SOL envoyée à la liquidité",
+      "en": "DefiLlama code: share of SOL sent to liquidity"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/ore/index.ts",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "RootData : lancement de l'ORE Reserve",
+      "en": "RootData: launch of the ORE Reserve"
+     },
+     "url": "https://www.rootdata.com/projects/detail/ORE?k=MTIyNDI%3D",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-10",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -1274,12 +1488,12 @@
    "symbole": "WLFI",
    "secteur": "Stablecoins et lending",
    "sources_revenus": {
-    "fr": "Frais de la liquidité détenue par le protocole (surtout des échanges de WLFI)",
-    "en": "Fees from protocol-owned liquidity (mostly WLFI trades)"
+    "fr": "Frais de la liquidité détenue par le protocole (surtout des échanges de WLFI) ; pour les rachats de novembre 2026, revenus des réserves de l'USD1 et autres sources, sans répartition publiée",
+    "en": "Fees from protocol-owned liquidity (mostly WLFI trades); for the November 2026 buybacks, income from USD1 reserves and other sources, with no published split"
    },
    "resume": {
-    "fr": "WLFI rachète et brûle ses tokens avec les frais de ses propres pools, plus des rachats ponctuels de source non précisée.",
-    "en": "WLFI buys back and burns its tokens with fees from its own pools, plus one-off buybacks from an unspecified source."
+    "fr": "WLFI brûle les tokens rachetés avec les frais de ses propres pools ; les rachats lancés en novembre 2026 ont été brûlés en partie, le reste est gardé.",
+    "en": "WLFI burns the tokens bought back with fees from its own pools; the buybacks launched in November 2026 were partly burned, the rest is held."
    },
    "devenir": {
     "garde": "en_partie",
@@ -1359,8 +1573,8 @@
     "en": "no insider unlocks before mid-2028"
    },
    "stock_bloque": {
-    "fr": "~62 Md WLFI à partir de mi-2028",
-    "en": "~62B WLFI starting mid-2028"
+    "fr": "~62 Md WLFI bloqués (45 Md de l'équipe et des partenaires, 17 Md des premiers acheteurs) : calendrier adopté par vote en mai 2026, déblocage progressif à partir de mi-2028 pour ceux qui l'acceptent ; l'équipe et les partenaires doivent brûler 10 % de leur part",
+    "en": "~62B WLFI locked (45B for the team and partners, 17B for early buyers): schedule adopted by vote in May 2026, gradual unlock from mid-2028 for those who accept it; the team and partners must burn 10% of their share"
    },
    "equity": {
     "niveau": 4,
@@ -1389,6 +1603,10 @@
     {
      "fr": "Revenus circulaires",
      "en": "Circular revenue"
+    },
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
     }
    ],
    "programme": [
@@ -1397,8 +1615,12 @@
      "en": "100% of protocol liquidity fees to buybacks and burns (Sept. 2025 vote)"
     },
     {
-     "fr": "Rachats via un portefeuille public depuis nov. 2026",
-     "en": "Buybacks through a public wallet since Nov. 2026"
+     "fr": "Rachats sur Aster via un portefeuille public depuis le 9 nov. 2026 : 5 M$ rachetés, puis 100 M WLFI brûlés le 20 nov.",
+     "en": "Buybacks on Aster through a public wallet since Nov 9, 2026: $5M bought back, then 100M WLFI burned on Nov 20"
+    },
+    {
+     "fr": "Au 01/01/2027, le portefeuille de rachat détient encore 118,3 M WLFI pas brûlés : 90,4 M sur BNB Chain et 27,8 M sur Ethereum (lu on-chain) ; DefiLlama ne compte aucun rachat en décembre",
+     "en": "On Jan 1, 2027, the buyback wallet still holds 118.3M WLFI that have not been burned: 90.4M on BNB Chain and 27.8M on Ethereum (read on-chain); DefiLlama counts no buyback in December"
     }
    ],
    "preuves": [
@@ -1408,6 +1630,13 @@
       "en": "WLFI contract (Ethereum)"
      },
      "valeur": "0xdA5e1988097297dCdc1f90D4dFE7909e847CBeF6"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille de rachat (Ethereum et BNB Chain)",
+      "en": "Buyback wallet (Ethereum and BNB Chain)"
+     },
+     "valeur": "0x0f5d119dC9b3AF846155Ee9b6F4fe184b231BB17"
     }
    ],
    "sources": [
@@ -1426,9 +1655,41 @@
      },
      "url": "https://cryptobriefing.com/world-liberty-financial-usd1-depeg-scrutiny/",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Coinranking : rachat de 5 M$ et burn de 100 M WLFI",
+      "en": "Coinranking: $5M buyback and burn of 100M WLFI"
+     },
+     "url": "https://coinranking.com/news/world-liberty-financial-burns-100-million-wlfi-5-million",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Coinranking : financement des rachats de novembre 2026",
+      "en": "Coinranking: funding of the November 2026 buybacks"
+     },
+     "url": "https://coinranking.com/news/world-liberty-financial-launches-wlfi-buyback-program-funded-usd1",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "The Block : calendrier de déblocage proposé",
+      "en": "The Block: proposed unlock schedule"
+     },
+     "url": "https://www.theblock.co/post/397597/trump-backed-world-liberty-proposes-vesting-overhaul-for-62-3-billion-tokens-would-burn-up-to-10-of-insider-allocation",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "KuCoin : vote de mai 2026 sur les déblocages",
+      "en": "KuCoin: May 2026 vote on unlocks"
+     },
+     "url": "https://www.kucoin.com/news/flash/wlfi-price-reverses-after-major-governance-proposal-passes-with-99-9-approval",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-10",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -2218,8 +2479,8 @@
    "symbole": "NEAR",
    "secteur": "Infrastructure",
    "sources_revenus": {
-    "fr": "Frais de NEAR Intents (échanges entre blockchains), frais de gas du réseau",
-    "en": "NEAR Intents fees (cross-chain swaps), network gas fees"
+    "fr": "Frais de NEAR Intents (échanges entre blockchains) ; les frais de gas du réseau sont brûlés à part",
+    "en": "NEAR Intents fees (cross-chain swaps); network gas fees are burned separately"
    },
    "resume": {
     "fr": "Depuis février 2026, les revenus de NEAR Intents rachètent du NEAR, gardé dans une réserve ; le réseau émet beaucoup plus de NEAR qu'il n'en rachète.",
@@ -2299,12 +2560,12 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,3 (émissions)",
-    "en": "~0.3 (emissions)"
+    "fr": "~0,15 (du 18/12/2026 au 01/01/2027 : 0,19 M NEAR ajoutés à la réserve, 1,24 M NEAR créés)",
+    "en": "~0.15 (Dec 18, 2026 to Jan 1, 2027: 0.19M NEAR added to the reserve, 1.24M NEAR created)"
    },
    "stock_bloque": {
-    "fr": "Inflation du réseau jusqu'à 2,5 % par an, sans plafond d'offre (baisse à 1,6 % proposée)",
-    "en": "Network inflation up to 2.5% per year, no supply cap (cut to 1.6% proposed)"
+    "fr": "Inflation du réseau jusqu'à 2,5 % par an, sans plafond d'offre ; baisse progressive jusqu'à 1,6 % en 24 mois ratifiée le 16 nov. 2026 (HSP-029), pas encore appliquée à la mi-décembre",
+    "en": "Network inflation up to 2.5% a year, no supply cap; gradual cut to 1.6% over 24 months ratified on Nov 16, 2026 (HSP-029), not yet applied as of mid-December"
    },
    "equity": {
     "niveau": null,
@@ -2329,20 +2590,28 @@
     {
      "fr": "Tokens réutilisables",
      "en": "Reusable tokens"
+    },
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
     }
    ],
    "programme": [
     {
      "fr": "Fee switch de NEAR Intents activé fin février 2026",
-     "en": "NEAR Intents fee switch turned on in late February 2026"
+     "en": "NEAR Intents fee switch activated in late February 2026"
     },
     {
-     "fr": "Rachats via l'adresse buybacks.multisignature.near, tokens gardés",
-     "en": "Buybacks through the buybacks.multisignature.near address, tokens held"
+     "fr": "Rachats via l'adresse buybacks.multisignature.near, tokens gardés : 3,13 M NEAR au 01/01/2027, contre 2,94 M le 18/12/2026 (lu on-chain)",
+     "en": "Buybacks through the address buybacks.multisignature.near, tokens held: 3.13M NEAR on Jan 1, 2027, up from 2.94M on Dec 18, 2026 (read on-chain)"
     },
     {
-     "fr": "Fonds souverain proposé en août 2026, pas encore voté",
-     "en": "Sovereign fund proposed in August 2026, not yet voted"
+     "fr": "Depuis le 4 nov. 2026, 100 % des frais de gas sont brûlés (70 % avant) ; ce burn n'est pas compté dans les rachats affichés",
+     "en": "Since Nov 4, 2026, 100% of gas fees are burned (70% before); this burn is not counted in the buybacks shown"
+    },
+    {
+     "fr": "Fonds souverain proposé en août 2026 ; aucun vote trouvé au 01/01/2027",
+     "en": "Sovereign fund proposed in August 2026; no vote found as of Jan 1, 2027"
     }
    ],
    "preuves": [
@@ -2378,9 +2647,33 @@
      },
      "url": "https://www.altcoinbuzz.io/near-intents-has-bought-back-6-68m-of-near-using-fees",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "CryptoSlate : soldes du multisig et vote HSP-029",
+      "en": "CryptoSlate: multisig balances and HSP-029 vote"
+     },
+     "url": "https://cryptoslate.com/?p=592810",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "The Block : fonds souverain proposé",
+      "en": "The Block: proposed sovereign fund"
+     },
+     "url": "https://theblock.co/post/410528/near-protocol-sovereign-fund",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "NEAR : notes de version de nearcore 2.14.0 (frais de gas brûlés à 100 %)",
+      "en": "NEAR: nearcore 2.14.0 release notes (100% of gas fees burned)"
+     },
+     "url": "https://github.com/near/nearcore/blob/master/CHANGELOG.md",
+     "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -2838,12 +3131,12 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,75 bribes comprises, ~0,2 sans (émissions)",
-    "en": "~0.75 including bribes, ~0.2 without (emissions)"
+    "fr": "~0,4 sans les bribes (du 26 nov. au 30 déc. 2026 : 0,57 M$ de frais versés, ~9,5 M CRV émis, à 0,139 $ en moyenne)",
+    "en": "~0.4 excluding bribes (Nov 26 to Dec 30, 2026: $0.57M of fees paid, ~9.5M CRV issued, at $0.139 on average)"
    },
    "stock_bloque": {
-    "fr": "Allocations de l'équipe et des investisseurs entièrement débloquées (à vérifier) ; ~1,86 M CRV émis par semaine pour les fournisseurs de liquidité (inflation ~4 % par an), sous un plafond de 3,03 Md",
-    "en": "Team and investor allocations fully unlocked (to be verified); ~1.86M CRV emitted per week to liquidity providers (~4% inflation a year), below a 3.03B cap"
+    "fr": "Allocations de l'équipe et des investisseurs entièrement débloquées (à vérifier) ; ~1,9 M CRV émis par semaine pour les fournisseurs de liquidité (inflation ~4 % par an), sous un plafond de 3,03 Md ; 841 M CRV bloqués en veCRV, 34 % de l'offre (01/01/2027)",
+    "en": "Team and investor allocations fully unlocked (to be verified); ~1.9M CRV issued per week for liquidity providers (inflation ~4% a year), under a 3.03B cap; 841M CRV locked as veCRV, 34% of supply (Jan 1, 2027)"
    },
    "equity": {
     "niveau": 2,
@@ -2876,6 +3169,10 @@
     {
      "fr": "Incident du 10 nov. 2026 : ~38 200 $ de frais de la DAO dérobés, aucun fonds d'utilisateur touché",
      "en": "Incident on Nov. 10, 2026: ~$38,200 of DAO fees stolen, no user funds affected"
+    },
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
     }
    ],
    "programme": [
@@ -2890,6 +3187,10 @@
     {
      "fr": "Du 16/12/2025 au 15/12/2026 : 16,1 M$ reversés aux veCRV, dont 6,5 M$ de frais (lus on-chain) et 9,6 M$ de primes de vote (DefiLlama)",
      "en": "From 16 Dec 2025 to 15 Dec 2026: $16.1M returned to veCRV holders, including $6.5M of fees (read on-chain) and $9.6M of vote incentives (DefiLlama)"
+    },
+    {
+     "fr": "Du 26 nov. au 30 déc. 2026 : 570 000 crvUSD de frais versés aux veCRV en cinq semaines, hors bribes (lu on-chain)",
+     "en": "Nov 26 to Dec 30, 2026: 570,000 crvUSD of fees paid to veCRV over five weeks, excluding bribes (read on-chain)"
     }
    ],
    "preuves": [
@@ -2906,6 +3207,13 @@
       "en": "veCRV contract (Ethereum)"
      },
      "valeur": "0x5f3b5DfEb7B28CDbD7FAba78963EE202a494e2A2"
+    },
+    {
+     "label": {
+      "fr": "Contrat de distribution des frais (Ethereum)",
+      "en": "Fee distribution contract (Ethereum)"
+     },
+     "valeur": "0xD16d5eC345Dd86Fb63C6a9C43c517210F1027914"
     }
    ],
    "sources": [
@@ -2934,7 +3242,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -3061,8 +3369,8 @@
      "en": "Reusable tokens"
     },
     {
-     "fr": "Vote pas encore appliqué : NEST n'a fait aucun achat, revenus sous le seuil",
-     "en": "Vote not yet applied: NEST has made no purchase, revenue below the threshold"
+     "fr": "NEST n'a fait aucun achat au 17 déc. 2026 : revenus sous le seuil",
+     "en": "NEST had made no purchase as of Dec 17, 2026: revenue below the threshold"
     }
    ],
    "programme": [
@@ -3071,12 +3379,20 @@
      "en": "April 2026: the DAO authorizes LDO purchases with up to 10,000 stETH from its treasury, in batches, via the Lido Ecosystem Foundation; the LDO goes back to the treasury"
     },
     {
-     "fr": "Lots 1 et 2 : environ 10 M LDO achetés pour 1 591 stETH (terminé en juillet 2026)",
-     "en": "Batches 1 and 2: about 10M LDO bought for 1,591 stETH (completed in July 2026)"
+     "fr": "Lots 1 et 2 : environ 10 M LDO achetés pour 1 591 stETH (terminé en juillet 2026) ; dernière livraison à la trésorerie : 6,59 M LDO le 16 nov. 2026 (lu on-chain)",
+     "en": "Batches 1 and 2: about 10M LDO bought for 1,591 stETH (completed in July 2026); latest delivery to the treasury: 6.59M LDO on Nov 16, 2026 (read on-chain)"
     },
     {
      "fr": "NEST (LIP-36) : 50 % des revenus de staking au-delà de 40 M$ par an, plafonné à 50 000 $ par jour et 10 M$ par an ; inactif tant que les revenus restent sous ce seuil",
      "en": "NEST (LIP-36): 50% of staking revenue above $40M a year, capped at $50,000 a day and $10M a year; inactive while revenue stays below that threshold"
+    },
+    {
+     "fr": "La trésorerie détient 128,1 M LDO au 01/01/2027, contre 102,0 M le 15/05/2026 (lu on-chain) ; cette hausse ne vient pas seulement des rachats cités ici",
+     "en": "The treasury holds 128.1M LDO on Jan 1, 2027, up from 102.0M on May 15, 2026 (read on-chain); this increase does not come only from the buybacks listed here"
+    },
+    {
+     "fr": "Vote du 21 déc. 2026 : accord de principe pour abaisser le seuil de NEST, réestimé à 34,1 M$, à environ 29,2 M$ par an ; seuil définitif attendu d'ici au 20 janv. 2027, puis vote on-chain",
+     "en": "Dec 21, 2026 vote: agreement in principle to lower the NEST threshold, re-estimated at $34.1M, to about $29.2M a year; final threshold due by Jan 20, 2027, then an on-chain vote"
     }
    ],
    "preuves": [
@@ -3093,6 +3409,13 @@
       "en": "DAO treasury (Aragon Agent)"
      },
      "valeur": "0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"
+    },
+    {
+     "label": {
+      "fr": "Livraison du 16 novembre 2026 (Ethereum)",
+      "en": "November 16, 2026 delivery (Ethereum)"
+     },
+     "valeur": "https://etherscan.io/tx/0x1c4e99311083605e8791dfdef40002a97f34c8764c64ff91e199d38f2b9c3f5a"
     }
    ],
    "sources": [
@@ -3151,9 +3474,25 @@
      },
      "url": "https://coindoo.com/how-crypto-protocol-can-make-millions-while-its-token-falls/",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "crypto.news : proposition d'abaisser le seuil de NEST",
+      "en": "crypto.news: proposal to lower the NEST threshold"
+     },
+     "url": "https://crypto.news/lido-dao-30m-budget-ldo-buyback-proposal/",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "TokenPost (en coréen) : résultat du vote du 21 décembre 2026",
+      "en": "TokenPost (in Korean): result of the December 21, 2026 vote"
+     },
+     "url": "https://www.tokenpost.kr/news/cryptocurrency/460695",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -3248,8 +3587,8 @@
     "en": "Below 0.5 (emissions and team allocation)"
    },
    "stock_bloque": {
-    "fr": "Part de l'équipe (10 M VVV) en déblocage continu jusqu'en janvier 2027 ; émissions de 2 M VVV par an versées aux stakers depuis le 1er oct. 2026",
-    "en": "Team allocation (10M VVV) unlocking continuously until January 2027; emissions of 2M VVV a year paid to stakers since Oct. 1, 2026"
+    "fr": "Part de l'équipe (10 M VVV) en déblocage continu jusqu'en janvier 2027 ; émissions versées aux stakers : 2 M VVV par an depuis le 1er oct. 2026, puis 1,8 M le 5 janv., 1,5 M le 5 févr. et 1 M le 5 mars 2027 (annoncé)",
+    "en": "Team share (10M VVV) unlocking continuously until January 2027; emissions paid to stakers: 2M VVV a year since Oct 1, 2026, then 1.8M on Jan 5, 1.5M on Feb 5 and 1M on March 5, 2027 (announced)"
    },
    "equity": {
     "niveau": 3,
@@ -3274,6 +3613,10 @@
     {
      "fr": "Discrétionnaire",
      "en": "Discretionary"
+    },
+    {
+     "fr": "Émissions permanentes",
+     "en": "Ongoing emissions"
     }
    ],
    "programme": [
@@ -3286,12 +3629,16 @@
      "en": "Since July 17, 2026, $5 of every $100 of API credits goes to buyback and burn"
     },
     {
-     "fr": "Rachat mensuel financé par les revenus, montant fixé par la société (record : 21 657 VVV le 9 nov. 2026)",
-     "en": "Monthly buyback funded by revenue, amount set by the company (record: 21,657 VVV on Nov. 9, 2026)"
+     "fr": "Rachat mensuel financé par les revenus, montant fixé par la société ; dernier : 22 127 VVV brûlés le 7 déc. 2026, environ 535 000 $ (lu on-chain)",
+     "en": "Monthly buyback funded by revenue, amount set by the company; latest: 22,127 VVV burned on Dec 7, 2026, about $535,000 (read on-chain)"
     },
     {
-     "fr": "Émissions réduites de 14 M à 2 M VVV par an (1er oct. 2026), versées aux stakers",
-     "en": "Emissions cut from 14M to 2M VVV a year (Oct. 1, 2026), paid to stakers"
+     "fr": "Émissions réduites par étapes, de 14 M VVV par an au lancement à 2 M depuis le 1er oct. 2026 ; passage à 1 M prévu en mars 2027",
+     "en": "Emissions cut in steps, from 14M VVV a year at launch to 2M since Oct 1, 2026; 1M planned for March 2027"
+    },
+    {
+     "fr": "Décembre 2026 : environ 1,7 M$ de VVV brûlés, dont un tiers par le rachat mensuel (DefiLlama)",
+     "en": "December 2026: about $1.7M of VVV burned, one third of it through the monthly buyback (DefiLlama)"
     }
    ],
    "preuves": [
@@ -3301,6 +3648,13 @@
       "en": "VVV contract (Base)"
      },
      "valeur": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf"
+    },
+    {
+     "label": {
+      "fr": "Burn du 7 décembre 2026 (Base)",
+      "en": "December 7, 2026 burn (Base)"
+     },
+     "valeur": "https://basescan.org/tx/0xcfbb86bc9aaf7834c550174e4dd9dd44c83dba0df192ae37238e74c3f4d24301"
     }
    ],
    "sources": [
@@ -3359,9 +3713,25 @@
      },
      "url": "https://mudrex.com/learn/vvv-price-prediction/",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Bankless : burn du 7 décembre 2026",
+      "en": "Bankless: December 7, 2026 burn"
+     },
+     "url": "https://www.bankless.com/read/news/venice-notches-seventh-straight-record-vvv-burn-at-535k",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Bankless : calendrier des émissions jusqu'en mars 2027",
+      "en": "Bankless: emissions schedule to March 2027"
+     },
+     "url": "https://www.bankless.com/read/news/venice-to-halve-vvv-emissions-to-1m-a-year-by-march.md",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -3379,10 +3749,10 @@
     "en": "12% of swap fees automatically buy back RAY; the RAY bought back stays in a protocol wallet and is not burned."
    },
    "devenir": {
-    "garde": "en_partie",
+    "garde": "oui",
     "texte": {
-     "fr": "Rachetés, gardés pour la plupart, une petite part brûlée",
-     "en": "Bought back, mostly held, a small part burned"
+     "fr": "Rachetés, gardés dans un portefeuille du protocole",
+     "en": "Bought back, held in a protocol wallet"
     }
    },
    "score": 59,
@@ -3452,8 +3822,8 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~5 face aux émissions de minage (source tierce) ; trésorerie non circulante sans calendrier publié",
-    "en": "~5 against mining emissions (third-party source); non-circulating treasury with no published schedule"
+    "fr": "~3,5 face aux émissions de minage (252 000 RAY rachetés du 18/12/2026 au 01/01/2027, émissions de ~1,9 M RAY par an) ; trésorerie non circulante sans calendrier publié",
+    "en": "~3.5 versus mining emissions (252,000 RAY bought back from Dec 18, 2026 to Jan 1, 2027, emissions of ~1.9M RAY a year); non-circulating treasury without a published schedule"
    },
    "stock_bloque": {
     "fr": "~285 M RAY hors circulation (réserve de minage et trésorerie de partenariats, sans calendrier publié) ; équipe et investisseurs entièrement débloqués depuis février 2024",
@@ -3490,12 +3860,12 @@
      "en": "Buyback triggered automatically once $10 of fees is collected"
     },
     {
-     "fr": "LaunchLab : 25 % de la commission du protocole rachètent et brûlent du RAY (selon DefiLlama)",
-     "en": "LaunchLab: 25% of the protocol fee buys back and burns RAY (according to DefiLlama)"
+     "fr": "LaunchLab : DefiLlama compte 25 % de la commission du protocole comme rachetée et brûlée ; on-chain, moins de 2 800 RAY ont été détruits depuis le lancement du token (lu le 01/01/2027)",
+     "en": "LaunchLab: DefiLlama counts 25% of the protocol fee as bought back and burned; on-chain, fewer than 2,800 RAY have been destroyed since the token launched (read on Jan 1, 2027)"
     },
     {
-     "fr": "~82,9 M RAY détenus dans le portefeuille de rachat à mi-2026 (Blockworks)",
-     "en": "~82.9M RAY held in the buyback wallet by mid-2026 (Blockworks)"
+     "fr": "90,0 M RAY dans le portefeuille de rachat au 01/01/2027, contre 89,8 M le 18/12/2026 (lu on-chain)",
+     "en": "90.0M RAY in the buyback wallet on Jan 1, 2027, up from 89.8M on Dec 18, 2026 (read on-chain)"
     }
    ],
    "preuves": [
@@ -3546,9 +3916,17 @@
      },
      "url": "https://coincub.com/price-prediction/raydium-ray-price-prediction/",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Solana Compass : émissions de RAY et rachats",
+      "en": "Solana Compass: RAY emissions and buybacks"
+     },
+     "url": "https://solanacompass.com/news/raydium-has-bought-back-over-30-of-rays-circulating-supply-using-protocol",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -3669,6 +4047,10 @@
     {
      "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
      "en": "Buyback rules changed several times since 2025"
+    },
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
     }
    ],
    "programme": [
@@ -3681,12 +4063,16 @@
      "en": "Oct. 2026 (OP-PIP-136): 100% of the DAO's share of Pyth Pro, Listing as a Service, Data Marketplace and Pyth Indices revenue, with no monthly vote"
     },
     {
-     "fr": "Achats groupés et publiés une fois par mois ; le Pythian Council ne peut ni vendre ni prêter les PYTH sans vote de la DAO",
-     "en": "Purchases grouped and reported once a month; the Pythian Council cannot sell or lend the PYTH without a DAO vote"
+     "fr": "Achats groupés et publiés une fois par mois ; le Pythian Council ne peut ni vendre ni prêter les PYTH sans vote de la DAO (règle votée, sans verrou dans le contrat)",
+     "en": "Purchases pooled and published once a month; the Pythian Council cannot sell or lend the PYTH without a DAO vote (voted rule, no lock in the contract)"
     },
     {
      "fr": "Douro Labs peut aussi payer la DAO directement en PYTH (CO-PIP-105), sans achat sur le marché",
      "en": "Douro Labs can also pay the DAO directly in PYTH (CO-PIP-105), with no market purchase"
+    },
+    {
+     "fr": "Au 01/01/2027, le Trésor de la DAO détient 81,4 M PYTH et le portefeuille d'exécution est vide ; les deux réunis détenaient 76,6 M le 18/12/2026 (lu on-chain)",
+     "en": "On Jan 1, 2027, the DAO Treasury holds 81.4M PYTH and the execution wallet is empty; together they held 76.6M on Dec 18, 2026 (read on-chain)"
     }
    ],
    "preuves": [
@@ -3703,6 +4089,13 @@
       "en": "PYTH contract (Solana)"
      },
      "valeur": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+    },
+    {
+     "label": {
+      "fr": "Trésor de la DAO (Solana)",
+      "en": "DAO Treasury (Solana)"
+     },
+     "valeur": "Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak"
     }
    ],
    "sources": [
@@ -3747,7 +4140,7 @@
      "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -3876,21 +4269,42 @@
      "en": "50% of subscription revenue goes to the GEODNET Foundation (the rest to resellers); 80% of that share buys back GEOD, 20% funds operations"
     },
     {
-     "fr": "Rachats et burns chaque semaine ; plus de 58 M GEOD brûlés au total à mi-2026 (RootData)",
-     "en": "Buybacks and burns every week; over 58M GEOD burned in total by mid-2026 (RootData)"
+     "fr": "Rachats et burns chaque semaine ; 79,3 M GEOD aux adresses de burn au 01/01/2027 : 41,7 M sur Polygon et 37,5 M sur Solana (lu on-chain)",
+     "en": "Weekly buybacks and burns; 79.3M GEOD at the burn addresses on Jan 1, 2027: 41.7M on Polygon and 37.5M on Solana (read on-chain)"
     },
     {
-     "fr": "Récompenses de minage divisées par deux le 30 juin 2026",
-     "en": "Mining rewards halved on June 30, 2026"
+     "fr": "Récompenses de minage divisées par deux chaque année le 30 juin (dernière fois en 2026)",
+     "en": "Mining rewards halved every year on June 30 (most recently in 2026)"
     }
    ],
    "preuves": [
+    {
+     "label": {
+      "fr": "Contrat GEOD (Polygon)",
+      "en": "GEOD contract (Polygon)"
+     },
+     "valeur": "0xAC0F66379A6d7801D7726d5a943356A172549Adb"
+    },
     {
      "label": {
       "fr": "Contrat GEOD (Solana)",
       "en": "GEOD contract (Solana)"
      },
      "valeur": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu"
+    },
+    {
+     "label": {
+      "fr": "Adresse de burn (Polygon)",
+      "en": "Burn address (Polygon)"
+     },
+     "valeur": "0x000000000000000000000000000000000000dEaD"
+    },
+    {
+     "label": {
+      "fr": "Adresse de burn (Solana)",
+      "en": "Burn address (Solana)"
+     },
+     "valeur": "1nc1nerator11111111111111111111111111111111"
     }
    ],
    "sources": [
@@ -3925,9 +4339,17 @@
      },
      "url": "https://solanacompass.com/projects/geodnet",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "GEODNET : documentation du token",
+      "en": "GEODNET: token documentation"
+     },
+     "url": "https://docs.geodnet.com/geod-token/tokenomics",
+     "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -4232,8 +4654,8 @@
    "equity": {
     "niveau": null,
     "note": {
-     "fr": "Plateforme exploitée par une société ; protocole et trésorerie gouvernés par la DAO, transférés en janvier 2026 à une filiale BVI de la Derive Foundation. Lien avec l'equity à vérifier.",
-     "en": "Platform operated by a company; protocol and treasury governed by the DAO, transferred in January 2026 to a BVI subsidiary of the Derive Foundation. Equity link to be verified."
+     "fr": "Protocole et trésorerie gouvernés par la DAO, transférés en janvier 2026 à une filiale BVI de la Derive Foundation ; selon sa déclaration à Blockworks, un multisig de 3 signatures sur 5 les administre. Lien avec l'equity à vérifier.",
+     "en": "Protocol and treasury governed by the DAO, transferred in January 2026 to a BVI subsidiary of the Derive Foundation; according to its Blockworks filing, a 3-of-5 multisig runs them. Link with equity to be verified."
     },
     "investisseurs_avec_equity": {
      "fr": "à vérifier",
@@ -4252,6 +4674,10 @@
     {
      "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
      "en": "Buyback rules changed several times since 2025"
+    },
+    {
+     "fr": "Déblocages supérieurs aux rachats",
+     "en": "Unlocks exceed buybacks"
     }
    ],
    "programme": [
@@ -4264,11 +4690,30 @@
      "en": "27.8M DRV bought back in total as of Sept. 22, 2026 (weekly buyback #85)"
     },
     {
-     "fr": "Les DRV rachetés restent dans la trésorerie de la DAO ; une proposition de règle de burn (sept. 2025) n'est pas appliquée à ce jour",
-     "en": "Bought-back DRV stay in the DAO treasury; a proposed burn policy (Sept. 2025) is not applied to date"
+     "fr": "Les DRV rachetés restent dans la trésorerie de la DAO ; une proposition de règle de burn (sept. 2025) n'a pas été appliquée",
+     "en": "Bought-back DRV stays in the DAO treasury; a proposed burn rule (Sept 2025) has not been applied"
+    },
+    {
+     "fr": "Depuis l'arrêt de Derive Chain le 6 oct. 2026 (V3), la plateforme s'appuie sur Ethereum ; le portefeuille de rachat y détient 211 800 DRV au 01/01/2027 (lu on-chain), l'adresse de la trésorerie n'est pas publiée",
+     "en": "Since Derive Chain was shut down on Oct 6, 2026 (V3), the platform relies on Ethereum; the buyback wallet holds 211,800 DRV there on Jan 1, 2027 (read on-chain), the treasury address is not published"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Portefeuille de rachat (Ethereum), d'après le code de DefiLlama",
+      "en": "Buyback wallet (Ethereum), according to DefiLlama's code"
+     },
+     "valeur": "0x87327f19d857ae3530169acEa0EDd4ab1064229E"
+    },
+    {
+     "label": {
+      "fr": "Contrat DRV (Ethereum)",
+      "en": "DRV contract (Ethereum)"
+     },
+     "valeur": "0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -4309,9 +4754,25 @@
      },
      "url": "https://www.aicoin.com/en/article/556290",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : déclaration de transparence",
+      "en": "Blockworks: transparency filing"
+     },
+     "url": "https://blockworks.com/token-transparency/filing/derive",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "OAK Research : arrêt de Derive Chain et V3",
+      "en": "OAK Research: Derive Chain shutdown and V3"
+     },
+     "url": "https://oakresearch.io/en/reports/protocols/a-closer-look-derive-v3-promise-distribution",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -4402,8 +4863,8 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,14",
-    "en": "~0.14"
+    "fr": "~0,13 (4e trimestre 2026 : ~84 M DBR achetés, ~640 M débloqués)",
+    "en": "~0.13 (Q4 2026: ~84M DBR bought, ~640M unlocked)"
    },
    "stock_bloque": {
     "fr": "~3,5 Md DBR encore bloqués sur 10 Md ; déblocages trimestriels (~640 M DBR) jusqu'en janvier 2028",
@@ -4448,11 +4909,26 @@
      "en": "DBR bought on DEXs with 100% of protocol revenue"
     },
     {
-     "fr": "686 M DBR détenus fin septembre 2026 (~6,9 % de l'offre), selon RootData",
-     "en": "686M DBR held at the end of September 2026 (~6.9% of supply), according to RootData"
+     "fr": "769,9 M DBR détenus par le Reserve Fund au 01/01/2027, 7,7 % de l'offre (lu on-chain), contre 686 M fin septembre 2026 (RootData)",
+     "en": "769.9M DBR held by the Reserve Fund on Jan 1, 2027, 7.7% of supply (read on-chain), up from 686M at the end of September 2026 (RootData)"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Portefeuille du Reserve Fund (Solana)",
+      "en": "Reserve Fund wallet (Solana)"
+     },
+     "valeur": "2KZbuFnq9hNdyfr1Qbi5fpHpTa1PRy5szo36DiK45EeL"
+    },
+    {
+     "label": {
+      "fr": "Contrat DBR (Solana)",
+      "en": "DBR contract (Solana)"
+     },
+     "valeur": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -4485,9 +4961,17 @@
      },
      "url": "https://www.theblock.co/post/364097/debridge-dbr-token-buyback",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "deBridge : tokenomics du DBR",
+      "en": "deBridge: DBR tokenomics"
+     },
+     "url": "https://debridge.finance/blog/debridge-introduces-dbr",
+     "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -4582,8 +5066,8 @@
     "en": "~0.3"
    },
    "stock_bloque": {
-    "fr": "~430 M MET encore bloqués sur 1 Md ; déblocage quotidien de ~237 000 MET (équipe et réserve) jusqu'en octobre 2031",
-    "en": "~430M MET still locked out of 1B; daily unlock of ~237,000 MET (team and reserve) until October 2031"
+    "fr": "~424 M MET encore bloqués sur 1 Md ; déblocage quotidien de ~237 000 MET (équipe et réserve) jusqu'en octobre 2031",
+    "en": "~424M MET still locked out of 1B; daily unlock of ~237,000 MET (team and reserve) until October 2031"
    },
    "equity": {
     "niveau": 3,
@@ -4608,24 +5092,28 @@
     {
      "fr": "Déblocages supérieurs aux rachats",
      "en": "Unlocks exceed buybacks"
+    },
+    {
+     "fr": "Nouveau modèle depuis juillet 2026 : peu d'historique",
+     "en": "New model since July 2026: little track record"
     }
    ],
    "programme": [
     {
-     "fr": "Referral Staking depuis le 21 juillet 2026 : 10 % des frais du protocole DLMM aux stakers de MET, payés en USDC chaque cycle mensuel",
-     "en": "Referral Staking since July 21, 2026: 10% of DLMM protocol fees to MET stakers, paid in USDC each monthly cycle"
+     "fr": "Referral Staking depuis le 21 juillet 2026 : 10 % des frais du protocole DLMM aux stakers de MET, plus une part aux parrains qui stakent, payés en USDC chaque cycle mensuel",
+     "en": "Referral Staking since July 21, 2026: 10% of DLMM protocol fees to MET stakers, plus a share to referrers who stake, paid in USDC every monthly cycle"
     },
     {
      "fr": "Plafond de 0,1 USDC par MET staké et par cycle ; depuis le cycle 4, il faut aussi avoir généré 10 $ de frais DLMM",
      "en": "Cap of 0.1 USDC per staked MET per cycle; since cycle 4, stakers must also have generated $10 in DLMM fees"
     },
     {
-     "fr": "Cycles 1 et 2 : ~336 000 $ puis plus de 700 000 $ distribués",
-     "en": "Cycles 1 and 2: ~$336,000 then over $700,000 distributed"
+     "fr": "USDC réservés par cycle : 262 000, 703 000, 520 000, 370 000 puis 331 000 pour le cinquième (comptes de distribution lus on-chain le 01/01/2027)",
+     "en": "USDC set aside per cycle: 262,000, 703,000, 520,000, 370,000, then 331,000 for the fifth (distribution accounts read on-chain on Jan 1, 2027)"
     },
     {
-     "fr": "Rachat ponctuel de 10 M$ (2,3 % de l'offre) au 4e trimestre 2025, sans suite depuis : non compté",
-     "en": "One-off $10M buyback (2.3% of supply) in Q4 2025, not repeated since: not counted"
+     "fr": "Rachat ponctuel de 10 M$ (2,3 % de l'offre) au 4e trimestre 2025, non compté ; 30,9 M MET restent sur le portefeuille de rachat, sans burn (lu on-chain)",
+     "en": "One-off $10M buyback (2.3% of supply) in Q4 2025, not counted; 30.9M MET remain in the buyback wallet, with no burn (read on-chain)"
     }
    ],
    "preuves": [
@@ -4669,9 +5157,25 @@
      },
      "url": "https://solanacompass.com/news/meteora-referral-staking-cycle-2-distributes-over-700k-in-usdc-more-than-double-cycle-1",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Meteora : rapport aux détenteurs du 1er semestre 2026",
+      "en": "Meteora: H1 2026 token holder report"
+     },
+     "url": "https://ir.meteora.ag/assets/Meteora_H1_2026_Token_Holder_Report.pdf",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : comptes de distribution des cycles",
+      "en": "DefiLlama code: cycle distribution accounts"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/meteora-dlmm.ts",
+     "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -5163,8 +5667,8 @@
     "en": "not quantified"
    },
    "stock_bloque": {
-    "fr": "~55 % de l'offre pas encore en circulation ; calendrier non vérifié",
-    "en": "~55% of supply not yet circulating; schedule not verified"
+    "fr": "~55 % de l'offre pas encore en circulation ; la trésorerie, un multisig, détient 1 074,7 M CARDS sur 1 971,2 M (01/01/2027) ; calendrier non vérifié",
+    "en": "~55% of supply not yet circulating; the treasury, a multisig, holds 1,074.7M CARDS out of 1,971.2M (Jan 1, 2027); schedule not verified"
    },
    "equity": {
     "niveau": null,
@@ -5178,8 +5682,8 @@
     }
    },
    "equipe": {
-    "fr": "Non vérifié",
-    "en": "Not verified"
+    "fr": "Directeur général public (Tuomas Holmberg)",
+    "en": "Public CEO (Tuomas Holmberg)"
    },
    "alertes": [
     {
@@ -5197,15 +5701,41 @@
      "en": "CARDS buybacks with gacha revenue since April 2026, plus the CARDS side of the treasury's liquidity fees"
     },
     {
-     "fr": "Burn de 22 485 689 CARDS le 29 août 2026, pour le premier anniversaire du token",
-     "en": "Burn of 22,485,689 CARDS on Aug. 29, 2026, for the token's first anniversary"
+     "fr": "Burns : 22,49 M CARDS le 29 août 2026, 3,06 M le 1er oct., 1,98 M le 3 nov. et 1,01 M le 4 déc. (lu on-chain)",
+     "en": "Burns: 22.49M CARDS on Aug 29, 2026, 3.06M on Oct 1, 1.98M on Nov 3 and 1.01M on Dec 4 (read on-chain)"
     },
     {
      "fr": "Les revenus sont comptés après les rachats de cartes aux joueurs (85 à 90 % de la valeur, rachat instantané)",
      "en": "Revenue is counted after card buybacks from players (85 to 90% of value, instant buyback)"
+    },
+    {
+     "fr": "Au 01/01/2027, 1,22 M CARDS achetés par le robot de rachat attendent d'être brûlés (lu on-chain)",
+     "en": "On Jan 1, 2027, 1.22M CARDS bought by the buyback bot are waiting to be burned (read on-chain)"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Robot de rachat (Solana)",
+      "en": "Buyback bot (Solana)"
+     },
+     "valeur": "ECASD6kih8qMvZS9D75SUUEUcj2zsosTYcFrN4WPUc87"
+    },
+    {
+     "label": {
+      "fr": "Trésorerie (Solana)",
+      "en": "Treasury (Solana)"
+     },
+     "valeur": "3PnVBrb4wPLFLW38oaYR7dA6HSfKpawxHGESPj5kF1QB"
+    },
+    {
+     "label": {
+      "fr": "Contrat CARDS (Solana)",
+      "en": "CARDS contract (Solana)"
+     },
+     "valeur": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -5230,9 +5760,25 @@
      },
      "url": "https://blockworks.com/analytics/collector-crypt/collector-crypt-financials",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Blockworks : rapport aux détenteurs du 2e trimestre 2026",
+      "en": "Blockworks: Q2 2026 token holder report"
+     },
+     "url": "https://blockworks.com/api/investor-report/collector-crypto-token-holder-report-q2-2026/pdf",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Code de DefiLlama : robots de rachat et trésorerie",
+      "en": "DefiLlama code: buyback bots and treasury"
+     },
+     "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/collector-crypt/index.ts",
+     "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -5656,8 +6202,8 @@
     "en": "Swap fees on PulseX (PulseChain)"
    },
    "resume": {
-    "fr": "À chaque échange, une part des frais sert à racheter du PLSX, brûlé par un contrat que n'importe qui peut déclencher.",
-    "en": "On every swap, a share of fees buys back PLSX, burned by a contract that anyone can trigger."
+    "fr": "Une part des frais d'échange est prévue pour racheter du PLSX, brûlé par un contrat que n'importe qui peut déclencher ; aucun burn de ce type depuis le 29 août 2026.",
+    "en": "A share of swap fees is meant to buy back PLSX, burned by a contract anyone can trigger; no such burn since August 29, 2026."
    },
    "devenir": {
     "garde": "non",
@@ -5761,8 +6307,8 @@
      "en": "DefiLlama counts a share of fees without checking the burns; the P/E and the 30-day amounts use the burns read on-chain. With no burn over 30 days, there is no P/E"
     },
     {
-     "fr": "Aucun PLSX racheté puis brûlé par les contrats de PulseX du 29/08 au 15/12/2026, d'après la blockchain",
-     "en": "No PLSX bought back and burned by PulseX's contracts from 29 Aug to 15 Dec 2026, according to the blockchain"
+     "fr": "Aucun PLSX racheté puis brûlé par les contrats de PulseX du 29/08/2026 au 01/01/2027, d'après la blockchain",
+     "en": "No PLSX bought back and burned by the PulseX contracts from Aug 29, 2026 to Jan 1, 2027, according to the blockchain"
     }
    ],
    "programme": [
@@ -5775,8 +6321,8 @@
      "en": "The buyback contract can be triggered by any address; bought PLSX are sent to a burn address"
     },
     {
-     "fr": "Mécanisme actif depuis le lancement de PulseX en mai 2023 ; aucun burn de ses contrats du 29/08 au 15/12/2026",
-     "en": "Mechanism active since PulseX launched in May 2023; no burn by its contracts from 29 Aug to 15 Dec 2026"
+     "fr": "Mécanisme en place depuis le lancement de PulseX en mai 2023 ; du 15/12/2026 au 01/01/2027, les seuls burns, 373 M PLSX, viennent d'autres adresses (lu on-chain)",
+     "en": "Mechanism in place since PulseX launched in May 2023; from Dec 15, 2026 to Jan 1, 2027, the only burns, 373M PLSX, come from other addresses (read on-chain)"
     }
    ],
    "preuves": [
@@ -5828,7 +6374,7 @@
      "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -5919,18 +6465,18 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "< 0,1",
-    "en": "< 0.1"
+    "fr": "Inférieur à 0,1",
+    "en": "Below 0.1"
    },
    "stock_bloque": {
-    "fr": "16 % de l'offre en circulation (160 M sur 1 Md) ; calendrier détaillé non vérifié",
-    "en": "16% of supply circulating (160M of 1B); detailed schedule not verified"
+    "fr": "160 M O en circulation sur 1 Md selon CoinGecko ; équipe (10 %) et investisseurs (18 %) : 12 mois d'attente puis déblocage progressif, à partir du 17 juin 2027 ; prochain déblocage : 2,5 M O de la trésorerie le 17 janv. 2027 (DefiLlama)",
+    "en": "160M O circulating out of 1B according to CoinGecko; team (10%) and investors (18%): 12-month wait, then gradual unlock, from June 17, 2027; next unlock: 2.5M O from the treasury on Jan 17, 2027 (DefiLlama)"
    },
    "equity": {
     "niveau": null,
     "note": {
-     "fr": "Lien entre la société et le token non documenté.",
-     "en": "Link between the company and the token not documented."
+     "fr": "Lien entre la société et le token non documenté ; levée de 4,2 M$ en août 2025.",
+     "en": "Link between the company and the token not documented; $4.2M raised in August 2025."
     },
     "investisseurs_avec_equity": {
      "fr": "à vérifier",
@@ -5938,8 +6484,8 @@
     }
    },
    "equipe": {
-    "fr": "Non vérifié",
-    "en": "Not verified"
+    "fr": "Fondateur public (Jerry Pan)",
+    "en": "Public founder (Jerry Pan)"
    },
    "alertes": [
     {
@@ -5965,11 +6511,38 @@
      "en": "Trading terminal fees (1% per order) are not paid to holders"
     },
     {
-     "fr": "~90 % de la valeur reversée sur 30 jours vient de Robinhood Chain",
-     "en": "~90% of the value paid out over 30 days comes from Robinhood Chain"
+     "fr": "Décembre 2026 : ~227 000 $ comptés par DefiLlama, contre ~15 000 $ en novembre, dont ~98 % sur Robinhood Chain ; montant non retrouvé dans les coffres, sans lecture de leur historique",
+     "en": "December 2026: ~$227,000 counted by DefiLlama, up from ~$15,000 in November, ~98% of it on Robinhood Chain; amount not matched in the vaults, whose history we have not read"
+    },
+    {
+     "fr": "Au 01/01/2027, les coffres contiennent 0,87 M O, 0,09 % de l'offre ; un wstO donne droit à 1,18 O sur Base et 1,04 O sur Robinhood Chain (lu on-chain)",
+     "en": "On Jan 1, 2027, the vaults hold 0.87M O, 0.09% of supply; one wstO is worth 1.18 O on Base and 1.04 O on Robinhood Chain (read on-chain)"
+    },
+    {
+     "fr": "La documentation officielle précise qu'aucun rachat n'est garanti",
+     "en": "The official documentation states that no buyback is guaranteed"
+    },
+    {
+     "fr": "12,5 M O débloqués fin novembre 2026, puis vendus en partie selon Lookonchain",
+     "en": "12.5M O unlocked in late November 2026, then partly sold according to Lookonchain"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Coffre wstO (Base)",
+      "en": "wstO vault (Base)"
+     },
+     "valeur": "0x80c6bae89b636c6ee96fe8f198c0d6926c2c91df"
+    },
+    {
+     "label": {
+      "fr": "Coffre wstO (Robinhood Chain)",
+      "en": "wstO vault (Robinhood Chain)"
+     },
+     "valeur": "0xe92bd1c05e4e308792003c8205127a6fa662b4d4"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -5994,9 +6567,41 @@
      },
      "url": "https://blockspot.io/exchange/o1-exchange/",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "o1.exchange : avertissement sur le token",
+      "en": "o1.exchange: token disclosure"
+     },
+     "url": "https://docs.o1.exchange/token/disclosure",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "DefiLlama : déblocages O",
+      "en": "DefiLlama: O unlocks"
+     },
+     "url": "https://defillama.com/unlocks/o1.exchange",
+     "type": "agrégateur"
+    },
+    {
+     "label": {
+      "fr": "TechFlow : déblocage et ventes de fin novembre 2026",
+      "en": "TechFlow: late November 2026 unlock and sales"
+     },
+     "url": "https://techflowpost.com/en-US/newsletter/148095/o1-exchange-unlocks-1250m-o-tokens-sells-673k",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "KuCoin : Jerry Pan, fondateur",
+      "en": "KuCoin: Jerry Pan, founder"
+     },
+     "url": "https://www.kucoin.com/news/flash/o1-launchpad-deploys-new-contract-cancels-internal-allocation-and-optimizes-liquidity-symmetry",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -6091,8 +6696,8 @@
     "en": "not quantified"
    },
    "stock_bloque": {
-    "fr": "Offre maximale ~360 M RUNE après le burn de 64,4 M RUNE de la réserve (ADR-023, 1er mai 2026) ; récompenses des nœuds payées depuis la réserve",
-    "en": "Max supply ~360M RUNE after burning 64.4M RUNE from the reserve (ADR-023, May 1, 2026); node rewards paid from the reserve"
+    "fr": "Offre totale de 353,7 M RUNE, dont 25,2 M dans la Réserve (01/01/2027) ; environ 65 M RUNE de la Réserve ont été brûlés au printemps 2026 (ADR-023), et 5,9 M en juin pour absorber la perte du piratage (ADR-028) ; plus de nouveaux RUNE versés depuis la Réserve, les nœuds sont payés par les frais",
+    "en": "Total supply of 353.7M RUNE, including 25.2M in the Reserve (Jan 1, 2027); about 65M RUNE from the Reserve were burned in spring 2026 (ADR-023), and 5.9M in June to absorb the hack loss (ADR-028); no more block rewards from the Reserve, nodes are paid from fees"
    },
    "equity": {
     "niveau": null,
@@ -6111,8 +6716,8 @@
    },
    "alertes": [
     {
-     "fr": "Règles de rachat modifiées plusieurs fois depuis 2025",
-     "en": "Buyback rules changed several times since 2025"
+     "fr": "Part brûlée modifiée en septembre 2026 : 5 % puis 1 %",
+     "en": "Burned share changed in September 2026: 5%, then 1%"
     },
     {
      "fr": "Incident du 15 mai 2026 : ~10,7 M$ dérobés dans un vault, échanges suspendus jusqu'au 23 juin",
@@ -6125,15 +6730,23 @@
      "en": "Burn of 5% of system income since November 2024 (V3)"
     },
     {
-     "fr": "Depuis le 12 sept. 2026 : burn ramené à 1 %, 20 % des revenus vers la liquidité possédée par le protocole (POL)",
-     "en": "Since Sept. 12, 2026: burn cut to 1%, 20% of income to protocol-owned liquidity (POL)"
+     "fr": "Depuis le 12 sept. 2026 : burn ramené à 1 % ; 20 % des revenus vont à la liquidité possédée par le protocole (POL) depuis août (réglages relus on-chain le 01/01/2027)",
+     "en": "Since Sept 12, 2026: burn cut to 1%; 20% of revenue has gone to protocol-owned liquidity (POL) since August (settings read on-chain again on Jan 1, 2027)"
     },
     {
      "fr": "Le reste des frais rémunère les nœuds, les fournisseurs de liquidité, les affiliés et TCY",
      "en": "The rest of the fees pays nodes, liquidity providers, affiliates and TCY"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Adresse de la Réserve (THORChain)",
+      "en": "Reserve address (THORChain)"
+     },
+     "valeur": "thor1dheycdevq39qlkxs2a6wuuzyn4aqxhve4qxtxt"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -6166,9 +6779,25 @@
      },
      "url": "https://www.theblock.co/news/ecosystems/2026-06-23-thorchain-resumes-trading-after-exploit-405767",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "THORChain : août 2026, lancement de la POL",
+      "en": "THORChain: August 2026, POL launch"
+     },
+     "url": "https://blog.thorchain.org/state-of-the-network-august-2026",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "THORChain : offre de RUNE et Réserve",
+      "en": "THORChain: RUNE supply and Reserve"
+     },
+     "url": "https://blog.thorchain.org/under-the-hood-rune-supply",
+     "type": "officiel"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -6182,8 +6811,8 @@
     "en": "GPU rental for AI and gaming (decentralized cloud)"
    },
    "resume": {
-    "fr": "Depuis le 11 novembre 2026, 25 % des frais du protocole servent chaque jour à brûler de l'ATH.",
-    "en": "Since November 11, 2026, 25% of protocol fees are used every day to burn ATH."
+    "fr": "Depuis novembre 2026, une part des frais du protocole, annoncée à 25 %, sert chaque jour à brûler de l'ATH.",
+    "en": "Since November 2026, a share of protocol fees, announced as 25%, is used every day to burn ATH."
    },
    "devenir": {
     "garde": "non",
@@ -6259,8 +6888,8 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "~0,1",
-    "en": "~0.1"
+    "fr": "~0,02 (~13 M ATH brûlés en 30 jours d'après DefiLlama, contre 536 M à débloquer du 23/12/2026 au 22/01/2027 selon Tokenomist)",
+    "en": "~0.02 (~13M ATH burned in 30 days according to DefiLlama, versus 536M to be unlocked from Dec 23, 2026 to Jan 22, 2027 according to Tokenomist)"
    },
    "stock_bloque": {
     "fr": "~21,9 Md ATH pas encore en circulation sur 42 Md ; vesting linéaire jusqu'en 2028 et récompenses des hébergeurs jusqu'en 2032",
@@ -6291,12 +6920,16 @@
      "en": "Ongoing emissions"
     },
     {
-     "fr": "Nouveau modèle depuis le 11 nov. 2026 : peu d'historique",
-     "en": "New model since Nov. 11, 2026: little history"
+     "fr": "Nouveau modèle depuis novembre 2026 : peu d'historique",
+     "en": "New model since November 2026: little track record"
     },
     {
      "fr": "Incident du 9 avr. 2026 : ~400 000 $ dérobés (contrôle d'accès), selon DefiLlama",
      "en": "Incident of Apr. 9, 2026: ~$400,000 stolen (access control), according to DefiLlama"
+    },
+    {
+     "fr": "Offre en circulation incertaine : 20,1 Md ATH selon CoinGecko, 25,5 Md selon le tableau de bord d'Aethir (relevé du 17/12/2026)",
+     "en": "Circulating supply uncertain: 20.1B ATH according to CoinGecko, 25.5B according to Aethir's dashboard (as of Dec 17, 2026)"
     }
    ],
    "programme": [
@@ -6305,12 +6938,16 @@
      "en": "Announced Oct. 21, 2026: daily burn of a share of fees and variable network fees (computed by TWAP)"
     },
     {
-     "fr": "Lancé le 11 nov. 2026 avec un tableau de bord public ; 4 364 413 ATH brûlés au lancement",
-     "en": "Launched Nov. 11, 2026 with a public dashboard; 4,364,413 ATH burned at launch"
+     "fr": "Premiers burns le 3 nov. 2026 ; tableau de bord public depuis le 11 nov., avec 4 364 413 ATH déjà brûlés à cette date",
+     "en": "First burns on Nov 3, 2026; public dashboard since Nov 11, with 4,364,413 ATH already burned by then"
     },
     {
      "fr": "Quand le marché baisse, le taux de frais baisse et la part brûlée augmente",
      "en": "When the market falls, the fee rate falls and the burned share rises"
+    },
+    {
+     "fr": "30,5 M ATH à l'adresse de burn sur Arbitrum au 01/01/2027, 0,07 % de l'offre (lu on-chain)",
+     "en": "30.5M ATH at the burn address on Arbitrum on Jan 1, 2027, 0.07% of supply (read on-chain)"
     }
    ],
    "preuves": [
@@ -6323,10 +6960,17 @@
     },
     {
      "label": {
-      "fr": "Adresse de burn",
-      "en": "Burn address"
+      "fr": "Adresse de burn (Arbitrum)",
+      "en": "Burn address (Arbitrum)"
      },
      "valeur": "0x000000000000000000000000000000000000dEaD"
+    },
+    {
+     "label": {
+      "fr": "Contrat ATH (Arbitrum)",
+      "en": "ATH contract (Arbitrum)"
+     },
+     "valeur": "0xc87B37a581ec3257B734886d9d3a581F5A9d056c"
     }
    ],
    "sources": [
@@ -6361,9 +7005,25 @@
      },
      "url": "https://techflowpost.com/en-US/newsletter/144141",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Aethir : tableau de bord des burns",
+      "en": "Aethir: burn dashboard"
+     },
+     "url": "https://aethir.com/blog-posts/aethir-tokenomics-update-ath-burns-dashboard-go-live",
+     "type": "officiel"
+    },
+    {
+     "label": {
+      "fr": "Tokenomist : déblocages ATH",
+      "en": "Tokenomist: ATH unlocks"
+     },
+     "url": "https://tokenomist.ai/aethir",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -6476,15 +7136,20 @@
     "fr": "Écosystème TRON (Justin Sun, public)",
     "en": "TRON ecosystem (Justin Sun, public)"
    },
-   "alertes": [],
+   "alertes": [
+    {
+     "fr": "DefiLlama ne compte que la part de SunSwap V2 : le montant sur 30 jours et le P/E affichés n'incluent pas SunPump ni SunX",
+     "en": "DefiLlama only counts the SunSwap V2 share: the 30-day amount and the P/E shown do not include SunPump or SunX"
+    }
+   ],
    "programme": [
     {
-     "fr": "Rachats et burns depuis le 15 déc. 2021 ; 52e burn le 27 oct. 2026 (période du 25 juil. au 25 oct. 2026)",
-     "en": "Buybacks and burns since Dec. 15, 2021; 52nd burn on Oct. 27, 2026 (period July 25 to Oct. 25, 2026)"
+     "fr": "Rachats et burns depuis le 15 déc. 2021 ; 52e et dernier burn à ce jour : 7,23 M SUN le 27 oct. 2026 (période du 25 juil. au 25 oct.) ; burns tous les trois mois environ en 2026",
+     "en": "Buybacks and burns since Dec 15, 2021; 52nd and latest burn to date: 7.23M SUN on Oct 27, 2026 (July 25 to Oct 25 period); burns about every three months in 2026"
     },
     {
-     "fr": "685,8 M SUN brûlés au total, dont 388 M grâce à SunSwap V2, 286 M grâce à SunPump et 12 M grâce à SunX",
-     "en": "685.8M SUN burned in total: 388M from SunSwap V2, 286M from SunPump and 12M from SunX"
+     "fr": "685,8 M SUN brûlés au total (lu on-chain le 01/01/2027), dont 388 M grâce à SunSwap V2, 286 M grâce à SunPump et 12 M grâce à SunX",
+     "en": "685.8M SUN burned in total (read on-chain on Jan 1, 2027), including 388M from SunSwap V2, 286M from SunPump and 12M from SunX"
     },
     {
      "fr": "Tableau de bord public des rachats et des burns",
@@ -6498,6 +7163,13 @@
       "en": "Burn address (TRON)"
      },
      "valeur": "T9yD14Nj9j7xAB4dbGeiX9h8unkKLxmGkn"
+    },
+    {
+     "label": {
+      "fr": "Burn du 27 octobre 2026 (TRON)",
+      "en": "October 27, 2026 burn (TRON)"
+     },
+     "valeur": "https://tronscan.org/#/transaction/7753197894cb5a6296b083abd7c7b694e4c9ba807644c624a6f10b5dc49fa713"
     }
    ],
    "sources": [
@@ -6526,7 +7198,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -6621,8 +7293,8 @@
     "en": "not quantified"
    },
    "stock_bloque": {
-    "fr": "~37 Md RSR hors circulation sur 100 Md ; une proposition (RFC-1269, déc. 2025) prévoit d'en brûler environ 30 Md, résultat à vérifier",
-    "en": "~37B RSR not circulating out of 100B; a proposal (RFC-1269, Dec. 2025) plans to burn about 30B, outcome to be verified"
+    "fr": "~37 Md RSR hors circulation sur 100 Md ; depuis le vote du 25 sept. 2026, aucun nouveau RSR de la trésorerie ne doit être débloqué, jusqu'au vote suivant, prévu après le rapport du 3e trimestre (résultat non trouvé au 01/01/2027) ; c'est un engagement public, sans contrainte on-chain",
+    "en": "~37B RSR not circulating out of 100B; since the Sept 25, 2026 vote, no new treasury RSR is to be unlocked until the following vote, planned after the Q3 report (no result found as of Jan 1, 2027); this is a public commitment, not enforced on-chain"
    },
    "equity": {
     "niveau": null,
@@ -6652,9 +7324,50 @@
     {
      "fr": "Yield DTF : une partie du rendement est convertie en RSR et versée aux stakers, qui assurent la première perte",
      "en": "Yield DTFs: part of the yield is converted to RSR and paid to stakers, who provide first-loss cover"
+    },
+    {
+     "fr": "Vote du 25 sept. 2026 : quatre RSR de la trésorerie à brûler pour chaque RSR brûlé par le protocole",
+     "en": "Sept 25, 2026 vote: four treasury RSR to be burned for every RSR burned by the protocol"
+    },
+    {
+     "fr": "Deux burns de 86,9 M RSR au total le 3 déc. 2026, depuis un même portefeuille ; le premier, 41,4 M, vaut quatre fois les RSR brûlés en octobre. Ils ne viennent pas des frais (lu on-chain)",
+     "en": "Two burns totaling 86.9M RSR on Dec 3, 2026, from the same wallet; the first, 41.4M, equals four times the RSR burned in October. They do not come from fees (read on-chain)"
+    },
+    {
+     "fr": "249,6 M RSR à l'adresse de burn au 01/01/2027, 0,25 % de l'offre ; le burn d'environ 30 Md RSR proposé en décembre 2025 (RFC-1269) n'y apparaît pas",
+     "en": "249.6M RSR at the burn address on Jan 1, 2027, 0.25% of supply; the burn of about 30B RSR proposed in December 2025 (RFC-1269) does not appear there"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat RSR (Ethereum)",
+      "en": "RSR contract (Ethereum)"
+     },
+     "valeur": "0x320623b8E4fF03373931769A31Fc52A4E78B5d70"
+    },
+    {
+     "label": {
+      "fr": "Adresse de burn",
+      "en": "Burn address"
+     },
+     "valeur": "0x000000000000000000000000000000000000dEaD"
+    },
+    {
+     "label": {
+      "fr": "Burn du 3 décembre 2026 (1)",
+      "en": "December 3, 2026 burn (1)"
+     },
+     "valeur": "https://etherscan.io/tx/0xa15e968b4f9767499d1b7667e879ab44b91952f2ff415a87efcec6c9ea21b9b8"
+    },
+    {
+     "label": {
+      "fr": "Burn du 3 décembre 2026 (2)",
+      "en": "December 3, 2026 burn (2)"
+     },
+     "valeur": "https://etherscan.io/tx/0x1d2d2291dd3a33ee20ff4f7a70713f753b080770ff4527eca3a4d0f1f76ba34e"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -6679,9 +7392,17 @@
      },
      "url": "https://blockworks.com/token-transparency/filing/reserve-rights",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "Phemex : votes de septembre 2026 sur la trésorerie RSR",
+      "en": "Phemex: September 2026 votes on the RSR treasury"
+     },
+     "url": "https://phemex.com/academy/what-is-reserve-rights-rsr",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {
@@ -6695,8 +7416,8 @@
     "en": "Perps (crypto, stocks, commodities) and spot trading fees"
    },
    "resume": {
-    "fr": "Depuis avril 2026, une part des revenus de trading rachète de l'EDGE, brûlé ; les montants ont fortement baissé depuis l'été.",
-    "en": "Since April 2026, a share of trading revenue buys back EDGE, which is burned; amounts have fallen sharply since the summer."
+    "fr": "D'avril à novembre 2026, une part des revenus de trading a racheté de l'EDGE, brûlé ; le dernier burn date du 12 novembre 2026.",
+    "en": "From April to November 2026, a share of trading revenue bought back EDGE, which was burned; the latest burn was on November 12, 2026."
    },
    "devenir": {
     "garde": "non",
@@ -6772,18 +7493,18 @@
     }
    ],
    "ratio_rachats_deblocages": {
-    "fr": "aucun déblocage sur 12 mois",
-    "en": "no unlocks over 12 months"
+    "fr": "aucun déblocage avant le 31 mars 2027",
+    "en": "no unlock before March 31, 2027"
    },
    "stock_bloque": {
-    "fr": "65 % de l'offre bloquée ; prochain déblocage ~4,2 M EDGE le 30 mars 2027 ; 140 M EDGE de l'équipe bloqués volontairement un an",
-    "en": "65% of supply locked; next unlock ~4.2M EDGE on March 30, 2027; 140M EDGE of team tokens voluntarily locked for one year"
+    "fr": "65 % de l'offre bloquée ; fondation et écosystème (10 %) : déblocage progressif sur 24 mois à partir du 31 mars 2027 ; réserve (30 %) à partir de fin septembre 2027 ; équipe et investisseurs (25 %) à partir de fin mars 2028",
+    "en": "65% of supply locked; foundation and ecosystem (10%): gradual unlock over 24 months from March 31, 2027; reserve (30%) from late September 2027; team and investors (25%) from late March 2028"
    },
    "equity": {
     "niveau": null,
     "note": {
-     "fr": "Lien entre la société et le token non documenté.",
-     "en": "Link between the company and the token not documented."
+     "fr": "Selon la page officielle, l'EDGE ne donne ni parts de la société, ni dividende, ni droit sur les revenus.",
+     "en": "According to the official page, EDGE gives no company shares, no dividend and no right to revenue."
     },
     "investisseurs_avec_equity": {
      "fr": "à vérifier",
@@ -6800,8 +7521,8 @@
      "en": "Discretionary"
     },
     {
-     "fr": "Rachat ponctuel",
-     "en": "One-off buyback"
+     "fr": "Aucun rachat compté en décembre 2026",
+     "en": "No buyback counted in December 2026"
     }
    ],
    "programme": [
@@ -6814,11 +7535,41 @@
      "en": "April and May 2026: buybacks above revenue (~$41.7M against ~$16.1M), the gap covered by reserves"
     },
     {
-     "fr": "Rachats en baisse : ~623 000 $ en septembre, ~638 000 $ en octobre, ~233 000 $ en novembre 2026",
-     "en": "Buybacks falling: ~$623,000 in September, ~$638,000 in October, ~$233,000 in November 2026"
+     "fr": "Rachats par mois : ~623 000 $ en septembre, ~638 000 $ en octobre, ~233 000 $ en novembre, aucun en décembre 2026 (DefiLlama)",
+     "en": "Monthly buybacks: ~$623,000 in September, ~$638,000 in October, ~$233,000 in November, none in December 2026 (DefiLlama)"
+    },
+    {
+     "fr": "51,4 M EDGE brûlés au total, 5,1 % de l'offre ; dernier burn le 12 nov. 2026 (lu on-chain le 01/01/2027)",
+     "en": "51.4M EDGE burned in total, 5.1% of supply; latest burn on Nov 12, 2026 (read on-chain on Jan 1, 2027)"
+    },
+    {
+     "fr": "La page officielle précise que les rachats ne sont pas garantis et peuvent être modifiés ou arrêtés à tout moment",
+     "en": "The official page states that buybacks are not guaranteed and can be changed or stopped at any time"
     }
    ],
-   "preuves": [],
+   "preuves": [
+    {
+     "label": {
+      "fr": "Contrat EDGE (Ethereum)",
+      "en": "EDGE contract (Ethereum)"
+     },
+     "valeur": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241"
+    },
+    {
+     "label": {
+      "fr": "Adresse de burn",
+      "en": "Burn address"
+     },
+     "valeur": "0x000000000000000000000000000000000000dEaD"
+    },
+    {
+     "label": {
+      "fr": "Dernier burn, 12 novembre 2026",
+      "en": "Latest burn, November 12, 2026"
+     },
+     "valeur": "https://etherscan.io/tx/0xfe95e57f1cb6fa988aca1eccc5cc1a56c1b55d1d6afcf5d345aa1bd45de33f9d"
+    }
+   ],
    "sources": [
     {
      "label": {
@@ -6845,7 +7596,7 @@
      "type": "agrégateur"
     }
    ],
-   "verifie_le": "2026-12-11",
+   "verifie_le": "2027-01-01",
    "statut": "beta"
   },
   {

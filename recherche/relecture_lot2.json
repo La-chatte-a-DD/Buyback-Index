@@ -1,0 +1,77 @@
+{
+ "a_propos": "Preuves on-chain de la relecture des fiches, lot 2 (01/01/2027) : 12 projets.",
+ "lu_le": "2027-01-01T00:51:28+00:00",
+ "projets": {
+  "near": {
+   "multisig_des_rachats": 3127424.5635036468,
+   "offre_totale": 1315896326.8737502,
+   "depuis": "2026-12-18",
+   "multisig_avant": 2936619,
+   "offre_avant_coingecko": 1314653050.0,
+   "ajoutes_au_multisig": 190805.56350364676,
+   "offre_en_plus": 1243276.8737502098
+  },
+  "jupiter": {
+   "litterbox": 206594393.293386,
+   "offre_totale": 6861485010.116568
+  },
+  "ore": {
+   "offre_totale": 538304.2694465254
+  },
+  "gmx": {
+   "timelock": 142672.43929731927,
+   "multisig_gouvernance": 523798.47295827756
+  },
+  "venice": {
+   "burn": {
+    "date": "2026-12-07 16:30",
+    "tx": "0xcfbb86bc9aaf7834c550174e4dd9dd44c83dba0df192ae37238e74c3f4d24301",
+    "vvv": 22127.0
+   },
+   "adresse_zero": 34045658.67659994
+  },
+  "curve": {
+   "frais_par_semaine_crvusd": {
+    "2026-11-26": 94704.67401421104,
+    "2026-12-03": 239944.39766628653,
+    "2026-12-10": 66927.72503183183,
+    "2026-12-17": 71583.18095050278,
+    "2026-12-24": 96859.39140982606
+   },
+   "offre_totale": 2446908802.2812405,
+   "crv_bloques": 841387405.7942113
+  },
+  "pyth": {
+   "tresor": 81419389.488491,
+   "conseil": 0.0
+  },
+  "raydium": {
+   "adresse_de_rachat": 90025399.618177,
+   "offre_totale": 554997224.875988,
+   "adresse_de_burn": 1e-06
+  },
+  "geodnet": {
+   "polygon": 41746932.49301013,
+   "solana": 37537005.0,
+   "total_brule": 79283937.49301013
+  },
+  "debridge": {
+   "reserve_fund": 769873425.423395,
+   "offre_totale": 9999944584.071983
+  },
+  "meteora": {
+   "portefeuille_de_rachat": 30940376.837159,
+   "offre_totale": 997722717.665771,
+   "cycles_usdc": [
+    262401.411442,
+    703082.452018,
+    520097.736591,
+    369690.331163,
+    330859.497362
+   ]
+  },
+  "derive": {
+   "portefeuille_de_rachat": 211826.93529175784
+  }
+ }
+}
