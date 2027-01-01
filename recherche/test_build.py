@@ -313,7 +313,7 @@ class TestRachatsLus(unittest.TestCase):
             autres = set(build.parts_autres_tokens())
         finally:
             os.chdir(ancien)
-        attendus = {"pancakeswap-token", "raydium", "nxm", "ramses"} | set(build.LIBELLES_RETIRES) | autres
+        attendus = {"pancakeswap-token", "raydium", "gmx", "ekubo-protocol", "nxm", "ramses"} | set(build.LIBELLES_RETIRES) | autres
         self.assertEqual(ensemble("CORRECTED"), attendus)
         connus = {f["gecko_id"] for f in json.loads((RACINE / "fiches.json").read_text(encoding="utf-8"))["fiches"]}
         self.assertLessEqual(ensemble("READ_ONCHAIN") | ensemble("MEASURED") | ensemble("CORRECTED"), connus)
@@ -400,6 +400,25 @@ class TestLecturesDuJour(unittest.TestCase):
         self.assertEqual(montants([*lots(1), autre])[0]["r30"], 330)
         parasites = [(n * 4, 1, 0.01, qui) for n in range(30) for qui in (True, False)]
         self.assertEqual(montants([*lots(1), *parasites])[0]["r30"], 300)
+
+    def test_livepeer_rounds_utiles(self):
+        """Mêmes versements qu'en lisant chaque round, avec beaucoup moins de lectures."""
+        rounds, compteurs, lectures = range(100, 196), {}, []
+        for r in rounds:  # le compteur monte aux rounds 130 et 171 ; certains rounds ne sont pas mis à jour (0)
+            compteurs[r] = [1, 0, 0, 10, 0 if r in (110, 111, 150) else 5 + 3 * (r >= 130) + 2 * (r >= 171)]
+        lus = build.rounds_utiles(lambda r: lectures.append(r) or compteurs[r], rounds)
+        hausses, avant = [], 0
+        for r in sorted(lus):
+            if lus[r][4] > avant > 0:
+                hausses.append((r, lus[r][4] - avant))
+            avant = lus[r][4] or avant
+        self.assertEqual(hausses, [(130, 3), (171, 2)])
+        self.assertLess(len(lectures), 40)
+        lectures.clear()
+        build.rounds_utiles(lambda r: lectures.append(r) or [1, 0, 0, 10, 0], rounds, partage=False)
+        self.assertEqual(lectures, [100, 195])  # ne partage rien : deux lectures suffisent
+        for r, _ in hausses:
+            self.assertIn(r - 1, lus)  # compteur de récompenses du round d'avant, utilisé dans le calcul
 
     def test_plus_de_temps(self):
         lecture = Mock()

@@ -338,7 +338,7 @@ const translations = {
 <ul>
 <li>Read by the site on the blockchain: PulseX, Spark, THORSwap, Origin Protocol, Yearn, Beefy, SUN and Livepeer.</li>
 <li>Measured separately, about once a month: ApeX and Quickswap (on-chain), Maple (purchases published by the project).</li>
-<li>Part removed, whatever its size, because it does not go to the token's holders: PancakeSwap (prediction market fees, paid to the treasury), Raydium (LaunchLab burns, not found on-chain), Nexus Mutual (premiums kept in the common fund), THORWallet (lottery), Convex, Curve and RamsesX (share of holders of another token).</li>
+<li>Part removed, whatever its size, because it does not go to the token's holders: PancakeSwap (prediction market fees, paid to the treasury), Raydium (LaunchLab burns, not found on-chain), Nexus Mutual (premiums kept in the common fund), THORWallet (lottery), Convex, Curve, RamsesX, GMX and Ekubo (share of another token's holders, or buybacks of another token).</li>
 </ul>
 <p>Fees burned by blockchains (ETH, TRX…) are not counted. Payments made by third parties to attract votes (“bribes”) are counted when they go to the token's holders, for every project. Not every project has been read this way yet. For THENA, GODL, Hookit, Metaplex and Orca, for example, DefiLlama calculates the amount without measuring the purchases or payments, and we have not been able to replace it.</p>
 <p>A project sometimes receives part of the payments itself, with its own locked tokens. That part is not deducted from the amount; the profile mentions it when we have measured it.</p>
@@ -423,7 +423,7 @@ const translations = {
 <ul>
 <li>Lus par le site sur la blockchain : PulseX, Spark, THORSwap, Origin Protocol, Yearn, Beefy, SUN et Livepeer.</li>
 <li>Mesurés à part, environ une fois par mois : ApeX et Quickswap (on-chain), Maple (rachats publiés par le projet).</li>
-<li>Part retirée, quelle que soit sa taille, parce qu'elle ne va pas aux détenteurs du token : PancakeSwap (frais du marché de prédiction, versés à la trésorerie), Raydium (burns de LaunchLab, introuvables on-chain), Nexus Mutual (primes gardées dans le fonds commun), THORWallet (loterie), Convex, Curve et RamsesX (part des détenteurs d'un autre token).</li>
+<li>Part retirée, quelle que soit sa taille, parce qu'elle ne va pas aux détenteurs du token : PancakeSwap (frais du marché de prédiction, versés à la trésorerie), Raydium (burns de LaunchLab, introuvables on-chain), Nexus Mutual (primes gardées dans le fonds commun), THORWallet (loterie), Convex, Curve, RamsesX, GMX et Ekubo (part des détenteurs d'un autre token, ou rachats d'un autre token).</li>
 </ul>
 <p>Les frais brûlés par les blockchains (ETH, TRX…) ne sont pas comptés. Les primes payées par des tiers pour attirer des votes (« bribes ») sont comptées quand elles vont aux détenteurs du token, pour tous les projets. Tous les projets n'ont pas encore été lus ainsi. Pour THENA, GODL, Hookit, Metaplex et Orca, par exemple, DefiLlama calcule le montant sans mesurer les achats ou les versements, et nous n'avons pas pu le remplacer.</p>
 <p>Un projet touche parfois lui-même une part des versements, avec ses propres tokens bloqués. Cette part n'est pas déduite du montant ; la fiche en parle quand nous l'avons mesurée.</p>
@@ -482,7 +482,7 @@ const ficheById = new Map(), ficheByGecko = new Map();
 // D'où vient le montant sur 30 jours, quand ce n'est pas DefiLlama tel quel (mêmes identifiants que build.py, contrôlé par recherche/test_build.py)
 const READ_ONCHAIN = new Set(["pulsex","spark-2","thorswap","origin-protocol","yearn-finance","beefy-finance","sun-token","livepeer"]);  // BURNS_LUS, RACHATS_LUS, LECTURES_DU_JOUR
 const MEASURED = new Set(["apex-token-2","quickswap","syrup"]);  // recherche/montants_mesures.json
-const CORRECTED = new Set(["pancakeswap-token","raydium","nxm","ramses","thor-wallet","convex-finance","curve-dao-token"]);  // part retirée
+const CORRECTED = new Set(["pancakeswap-token","raydium","gmx","ekubo-protocol","nxm","ramses","thor-wallet","convex-finance","curve-dao-token"]);  // part retirée
 const list = byId("list"), dialog = byId("fiche"), root = document.documentElement;
 
 function urlFor(value){
