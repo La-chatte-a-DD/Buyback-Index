@@ -1,0 +1,14 @@
+{
+ "a_propos": "Rapports officiels de l'émetteur du XTEN (Extended Ecosystem Limited), recopiés le 01/01/2027. Les burns sont relus on-chain par relecture_lot1.py.",
+ "source": "https://docs.extended.exchange/xten/issuer-and-white-paper",
+ "premiere_serie": {"du": "2026-11-30", "au": "2026-12-09", "xten": 10000000, "usd": 1247437.72, "usage": "mise de départ des validateurs, pas brûlés"},
+ "programme_de_burn": [
+  {"du": "2026-12-09", "au": "2026-12-14", "xten": 2476921, "usd": 362095.49, "publie_le": "2026-12-14"},
+  {"du": "2026-12-14", "au": "2026-12-20", "xten": 3183610, "usd": 487764.21, "publie_le": "2026-12-21"},
+  {"du": "2026-12-21", "au": "2026-12-27", "xten": 2821372, "usd": 473388.88, "publie_le": "2026-12-31", "annonce": "https://x.com/extendedapp/status/2138583987266482633"}
+ ],
+ "cumul_publie": {"xten": 8481903, "usd": 1323248.57, "brules_avant_le_31_12": 7600001},
+ "regles": {"budget_usd": 7500000, "fin_au_plus_tard": "2027-04-30", "arret_possible_a_tout_moment": true, "jours_pour_destaker": 7,
+  "source_du_destaking": "https://docs.extended.exchange/xten/staking"},
+ "burn_annonce_du_31_12": {"xten": 2200000, "annonce": "https://x.com/extendedapp/status/2138596391320715640"}
+}
