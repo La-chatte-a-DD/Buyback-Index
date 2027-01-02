@@ -6,11 +6,14 @@ Pour effacer une ligne : vérifier, corriger la fiche si besoin, puis mettre sa 
 
 « Vu le 26/12 » : l'archive est écrite juste après minuit, donc le changement date surtout de la veille.
 
-Dernière archive comparée : 01/01/2027.
+Dernière archive comparée : 02/01/2027.
 
-## Il s'est passé quelque chose depuis la relecture (0)
+## Il s'est passé quelque chose depuis la relecture (4)
 
-Rien.
+- **PancakeSwap** (relue le 31/12/2026) : date passée, 01/01/2027 : « …e prédiction, versés à la trésorerie depuis juin 2026 (0,25 M$ sur les 30 jours lus le 01/01/2027). Le montant et le P/E affichés ne les comptent plus »
+- **Derive** (relue le 01/01/2027) : offre totale −0,56 % en un jour, vu le 02/01/2027 (lu on-chain)
+- **Livepeer** (relue le 30/12/2026) : date passée, 01/01/2027 : « …rt vraiment partagée par les opérateurs actifs : environ 1 900 $ sur 30 jours au 01/01/2027 (lu on-chain). Prochaine mesure prévue avant le 10/02/2027 »
+- **Lido** (relue le 01/01/2027) : tokens en circulation +5,95 % en un jour, vu le 02/01/2027 (CoinGecko)
 
 ## Tokens sans fiche (0)
 
