@@ -290,7 +290,7 @@ code{font-size:14px;overflow-wrap:anywhere}
     <a href="#/glossary" data-page="glossary" data-text="glossary"></a>
     <a href="#/legal" data-page="legal" data-text="notices"></a>
     <a id="report" data-text="report"></a>
-    <a href="https://www.coingecko.com">Powered by CoinGecko</a>
+    <a href="https://www.coingecko.com" lang="en">Powered by CoinGecko</a>
     <span>© 2027 Buyback Index. <span data-text="rights"></span></span>
   </div></div></footer>
 
@@ -328,7 +328,7 @@ const translations = {
     loading:"Loading…", marketError:"Market data is unavailable.", ficheError:"Project profiles are unavailable.",
     fallback:name=>name+": translation coming soon. Showing English for now.",
     warning:"Large buybacks don't mean a good investment.",
-    legal:"Buybacks can slow down or stop. Not investment advice. No affiliate links, and no money from the projects listed.",
+    legal:"Buybacks can slow down or stop. Not investment advice. No affiliate links, and the site accepts no money from the projects listed.",
     glossary:"Glossary", glossaryTitle:"Glossary", glossaryIntro:"Simple definitions, for people who are new to crypto.", glossaryLink:"New to these words? See the glossary",
     notices:"Legal notice", legalTitle:"Legal notice", legalIntro:"Who publishes the site, who hosts it, and what happens to your data.", rights:"All rights reserved.",
     report:"Report an error", reportTitle:name=>name ? "Error on the "+name+" profile" : "Error on the site", reportBody:"What is wrong?\n\n\nA source that shows it (link):\n",
@@ -399,11 +399,11 @@ const translations = {
     aboutHtml:`
 <p>Buyback Index shows how much crypto projects spend on buying back their tokens, burning them or paying their holders, and what happens to those tokens.</p>
 <h2>Our principles</h2>
-<ul><li><strong>Don't trust, verify.</strong> Every profile gives its sources, and burns are checked on-chain wherever possible.</li><li><strong>Neutrality.</strong> The same rules for every project, and no money from any of them.</li><li><strong>No advice.</strong> The site does not tell you what to buy or sell. It is a tool to understand and compare.</li></ul>
+<ul><li><strong>Don't trust, verify.</strong> Every profile gives its sources, and burns are checked on-chain wherever possible.</li><li><strong>Neutrality.</strong> The same rules for every project, and no payment from any project to be listed.</li><li><strong>No advice.</strong> The site does not tell you what to buy or sell. It is a tool to understand and compare.</li></ul>
 <h2>Money</h2>
 <p>The site is free and earns nothing today: no advertising, no affiliate links, no subscription.</p>
 <p><strong>No money from a listed project.</strong> The site accepts no payment, token, donation or sponsorship from a project shown here, its team or its investors. Nobody can pay to enter the ranking, leave it, change position or have a profile rewritten.</p>
-<p>The person who publishes the site uses crypto applications. They may hold tokens shown here, and receive some like any other user (rewards, airdrops). The order of the ranking depends only on the figures, and anyone can check the calculation.</p>
+<p>The person who publishes the site uses crypto applications. They may hold tokens shown here, and receive some like any other user (rewards, airdrops). The order of the ranking depends only on the figures and on the rules written on the Method page, and anyone can check the calculation.</p>
 <h2>Beta</h2>
 <p>The site is in beta: figures are updated every hour, and profiles are still being checked and completed.</p>`,
     legalHtml:report=>`
@@ -412,44 +412,47 @@ const translations = {
 <h2>Host</h2>
 <p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. <a href="https://support.github.com">support.github.com</a></p>
 <h2>Contact us</h2>
-<p>To report an error or ask for a correction, <a href="${report}">open a ticket on GitHub</a> with the project's name and a source. A free GitHub account is needed, and the message is public. Every request is handled in the same way, whoever sends it. A request for a right of reply can also be sent to the host, who passes it on.</p>
+<p>To report an error or ask for a correction, <a href="${report}">open a ticket on GitHub</a> with the project's name and a source. A free GitHub account is needed, and the message is public. Every request is handled in the same way, whoever sends it. A request for a right of reply can also be sent to the host, which the law requires to pass it on.</p>
 <h2>Your data</h2>
 <ul>
 <li>The site has no account, no form and no advertising, and sets no cookies.</li>
 <li>Your choice of language and of light or dark mode stays in your browser. We do not receive it.</li>
-<li>Visits are counted with Cloudflare Web Analytics, without cookies: pages viewed, country, type of device and browser. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a></li>
-<li>To display the page, your browser contacts GitHub (the host) and Google Fonts (the fonts). Both receive your IP address. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy policy</a>, <a href="https://policies.google.com/privacy">Google's privacy policy</a></li>
+<li>Visits are counted with Cloudflare Web Analytics, without cookies: pages viewed, country, the site you came from, type of device, browser, operating system and loading speed. We only see totals, and use them only to know whether the site is read.</li>
+<li>To display the page, your browser contacts GitHub (the host), Google Fonts (the fonts) and Cloudflare (the visit counter). All three receive your IP address. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy policy</a>, <a href="https://policies.google.com/privacy">Google's privacy policy</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a></li>
+<li>You can file a complaint with the French data protection authority, the <a href="https://www.cnil.fr/en">CNIL</a>.</li>
 </ul>
 <h2>Rights</h2>
-<p>© 2027 Buyback Index. All rights reserved. The texts, profiles, design and code may not be reused without written permission, except where the law allows it, such as a short quotation that names its source. The code can be read on GitHub so that everyone can check the figures: this is not a licence to reuse it.</p>
+<p>© 2027 Buyback Index. All rights reserved. The texts, profiles, design and code may not be reused without written permission, except where the law allows it, such as a short quotation that names its source, or where GitHub's terms allow it on GitHub. The code can be read on GitHub so that everyone can check the figures: this is not a licence to reuse it.</p>
 <p>Market data comes from DefiLlama and CoinGecko, and remains subject to their terms. The names of the projects belong to their owners. None of them, nor DefiLlama or CoinGecko, sponsors or approves this site.</p>
 <h2>No advice</h2>
 <p>The site gives information, not investment advice. The figures may contain errors or be late: check them with the sources given in each profile before making a decision. Crypto tokens can lose all their value.</p>`,
     glossaryGroups:[
       ["Buybacks",[
-        ["Token","A digital unit issued by a crypto project, which can be bought and sold. HYPE, for example, is Hyperliquid's token."],
-        ["Buyback","The project buys its own token on the market, usually with part of its revenue."],
-        ["Burn","Tokens destroyed for good: removed from the supply, or sent to an address that nobody can open."],
+        ["Token","A digital unit issued by a crypto project, which can be bought and sold. For example, HYPE is Hyperliquid's token and UNI is Uniswap's."],
+        ["Buyback","The project buys its own token on the market, usually with part of its revenue. On this site, the “Buybacks (30d)” column also counts burns and payments to holders."],
+        ["Burn","Tokens destroyed: removed from the supply, or sent to an address that nobody can open. In a few projects, burned tokens can be issued again; the Method page says which."],
         ["Payment to holders","Part of the revenue is paid to the people who hold the token, often only to those who lock it."],
-        ["Staking","Locking your tokens for a time, to receive rewards, vote or help run a network."],
+        ["Staking","Depositing or locking your tokens, to receive rewards, vote or help run a network."],
         ["Treasury, reserve","The tokens and money kept by the project. It can often use or sell them: the profile says who can withdraw them when we know."]]],
       ["The value of a token",[
         ["Market cap","The price of one token multiplied by the number of tokens in circulation. Example: 10 million tokens at $5 make $50M."],
         ["FDV","The same calculation with all existing tokens, even those not on the market yet. Example: if 40 million tokens exist at $5, the FDV is $200M."],
-        ["P/E","The token's value divided by one year of buybacks. A low P/E means that buybacks are large compared with the token's value. It does not say whether the token is a good purchase."]]],
+        ["P/E","The token's value divided by one year of buybacks, burns and payments, estimated from the last 30 days. On the stock market, P/E uses profits; here it does not. A low P/E means that buybacks are large compared with the token's value. It does not say whether the token is a good purchase."]]],
       ["Tokens still to come",[
         ["Tokens in circulation","The tokens that can already be bought and sold."],
         ["Unlock (vesting)","Locked tokens, often those of the team and investors, become sellable little by little, on dates set in advance."],
-        ["Emissions","New tokens created over time, often to pay those who stake."],
+        ["Emissions","New tokens created over time, often to reward those who lock their tokens or provide liquidity."],
         ["Airdrop","Tokens given for free, often to a project's early users."],
         ["Equity","Shares in the company behind the project. They are not the token: one can gain value without the other."]]],
       ["Checking",[
+        ["Blockchain","A public ledger shared by many computers: anyone can read what is written on it."],
         ["On-chain","Written on the blockchain, so anyone can see it and check it."],
-        ["Address, contract","An address is an account on the blockchain. A contract is a program installed there, which applies its rules by itself."],
+        ["Address, contract","An address is an account on the blockchain. A contract is a program installed there, which applies its rules by itself. Some contracts can be changed by the team."],
         ["Multisig","An account that needs several signatures, for example 3 out of 5, before anything can leave it."],
         ["DAO","A project whose token holders vote on some decisions."],
         ["DefiLlama, CoinGecko","Two sites that collect crypto data. Most of our figures come from them."]]],
       ["Projects",[
+        ["Protocol","The project's application, made of programs on a blockchain."],
         ["Fees, revenue","Fees are everything customers pay. Revenue is what is left for the protocol once those who provide the service have been paid."],
         ["DEX","An exchange that runs on a blockchain, without a company holding its customers' money."],
         ["Perp DEX","A DEX for perpetual contracts: they follow the price of an asset, have no end date, and are often used with borrowed money."],
@@ -481,7 +484,7 @@ const translations = {
     noMatch:"Aucun projet ne correspond à cette recherche.", sectorTotal:amount=>amount+" en 30 jours", noSector:"Fiche à venir",
     loading:"Chargement…", marketError:"Les données de marché sont indisponibles.", ficheError:"Les fiches des projets sont indisponibles.",
     warning:"Beaucoup de rachats ne veut pas dire bon investissement.",
-    legal:"Les rachats peuvent ralentir ou s'arrêter. Pas un conseil en investissement. Aucun lien de parrainage, et aucun argent des projets affichés.",
+    legal:"Les rachats peuvent ralentir ou s'arrêter. Pas un conseil en investissement. Aucun lien de parrainage, et le site n'accepte aucun argent des projets affichés.",
     glossary:"Lexique", glossaryTitle:"Lexique", glossaryIntro:"Des définitions simples, pour ceux qui débutent dans la crypto.", glossaryLink:"Un mot inconnu ? Voir le lexique",
     notices:"Mentions légales", legalTitle:"Mentions légales", legalIntro:"Qui publie le site, qui l'héberge, et ce que deviennent vos données.", rights:"Tous droits réservés.",
     report:"Signaler une erreur", reportTitle:name=>name ? "Erreur sur la fiche "+name : "Erreur sur le site", reportBody:"Qu'est-ce qui est faux ?\n\n\nUne source qui le montre (lien) :\n",
@@ -551,11 +554,11 @@ const translations = {
     aboutHtml:`
 <p>Buyback Index montre combien les projets crypto consacrent au rachat de leurs tokens, à leur destruction ou aux versements à leurs détenteurs, et ce que deviennent ces tokens.</p>
 <h2>Nos principes</h2>
-<ul><li><strong>Don't trust, verify.</strong> Chaque fiche donne ses sources, et les burns sont vérifiés on-chain dès que c'est possible.</li><li><strong>Neutralité.</strong> Les mêmes règles pour tous les projets, et aucun argent de leur part.</li><li><strong>Pas de conseil.</strong> Le site ne dit pas quoi acheter ou vendre. C'est un outil pour comprendre et comparer.</li></ul>
+<ul><li><strong>Don't trust, verify.</strong> Chaque fiche donne ses sources, et les burns sont vérifiés on-chain dès que c'est possible.</li><li><strong>Neutralité.</strong> Les mêmes règles pour tous les projets, et aucun paiement d'un projet pour y figurer.</li><li><strong>Pas de conseil.</strong> Le site ne dit pas quoi acheter ou vendre. C'est un outil pour comprendre et comparer.</li></ul>
 <h2>L'argent</h2>
 <p>Le site est gratuit et ne rapporte rien aujourd'hui : pas de publicité, pas de lien de parrainage, pas d'abonnement.</p>
 <p><strong>Aucun argent d'un projet affiché.</strong> Le site n'accepte ni paiement, ni token, ni don, ni sponsoring d'un projet affiché ici, de son équipe ou de ses investisseurs. Personne ne peut payer pour entrer dans le classement, en sortir, changer de place ou faire réécrire une fiche.</p>
-<p>La personne qui publie le site utilise des applications crypto. Elle peut détenir des tokens affichés ici, et en recevoir comme n'importe quel utilisateur (récompenses, airdrops). L'ordre du classement ne dépend que des chiffres, et chacun peut vérifier le calcul.</p>
+<p>La personne qui publie le site utilise des applications crypto. Elle peut détenir des tokens affichés ici, et en recevoir comme n'importe quel utilisateur (récompenses, airdrops). L'ordre du classement ne dépend que des chiffres et des règles écrites sur la page Méthode, et chacun peut vérifier le calcul.</p>
 <h2>Bêta</h2>
 <p>Le site est en bêta : les chiffres sont mis à jour toutes les heures, et les fiches sont encore en cours de vérification et de complément.</p>`,
     legalHtml:report=>`
@@ -564,44 +567,47 @@ const translations = {
 <h2>Hébergeur</h2>
 <p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://support.github.com">support.github.com</a></p>
 <h2>Nous écrire</h2>
-<p>Pour signaler une erreur ou demander une correction, <a href="${report}">ouvrez un ticket sur GitHub</a> avec le nom du projet et une source. Il faut un compte GitHub, gratuit, et le message est public. Toutes les demandes sont traitées de la même façon, d'où qu'elles viennent. Une demande de droit de réponse peut aussi être envoyée à l'hébergeur, qui la transmet.</p>
+<p>Pour signaler une erreur ou demander une correction, <a href="${report}">ouvrez un ticket sur GitHub</a> avec le nom du projet et une source. Il faut un compte GitHub, gratuit, et le message est public. Toutes les demandes sont traitées de la même façon, d'où qu'elles viennent. Une demande de droit de réponse peut aussi être envoyée à l'hébergeur, que la loi charge de la transmettre.</p>
 <h2>Vos données</h2>
 <ul>
 <li>Le site n'a ni compte, ni formulaire, ni publicité, et ne dépose aucun cookie.</li>
 <li>Votre choix de langue et de mode clair ou sombre reste dans votre navigateur. Nous ne le recevons pas.</li>
-<li>Les visites sont comptées avec Cloudflare Web Analytics, sans cookie : pages vues, pays, type d'appareil et de navigateur. <a href="https://www.cloudflare.com/fr-fr/privacypolicy/">Politique de confidentialité de Cloudflare</a></li>
-<li>Pour afficher la page, votre navigateur contacte GitHub (l'hébergeur) et Google Fonts (les polices de caractères). Tous deux reçoivent votre adresse IP. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Politique de confidentialité de GitHub</a>, <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a></li>
+<li>Les visites sont comptées avec Cloudflare Web Analytics, sans cookie : pages vues, pays, site d'où vous venez, type d'appareil, navigateur, système et vitesse d'affichage. Nous ne voyons que des totaux, et ils servent seulement à savoir si le site est lu.</li>
+<li>Pour afficher la page, votre navigateur contacte GitHub (l'hébergeur), Google Fonts (les polices de caractères) et Cloudflare (le compteur de visites). Tous trois reçoivent votre adresse IP. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Politique de confidentialité de GitHub</a>, <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a>, <a href="https://www.cloudflare.com/fr-fr/privacypolicy/">politique de confidentialité de Cloudflare</a></li>
+<li>Vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr">CNIL</a>, l'autorité française de protection des données.</li>
 </ul>
 <h2>Droits</h2>
-<p>© 2027 Buyback Index. Tous droits réservés. Les textes, les fiches, le design et le code ne peuvent pas être repris sans accord écrit, sauf quand la loi le permet, par exemple pour une courte citation qui nomme sa source. Le code est lisible sur GitHub pour que chacun puisse vérifier les chiffres : ce n'est pas une licence pour le réutiliser.</p>
+<p>© 2027 Buyback Index. Tous droits réservés. Les textes, les fiches, le design et le code ne peuvent pas être repris sans accord écrit, sauf quand la loi le permet, par exemple pour une courte citation qui nomme sa source, ou quand les conditions de GitHub le permettent sur GitHub. Le code est lisible sur GitHub pour que chacun puisse vérifier les chiffres : ce n'est pas une licence pour le réutiliser.</p>
 <p>Les données de marché viennent de DefiLlama et de CoinGecko, et restent soumises à leurs conditions. Les noms des projets appartiennent à leurs propriétaires. Aucun d'eux, ni DefiLlama ni CoinGecko, ne parraine ou n'approuve ce site.</p>
 <h2>Pas de conseil</h2>
 <p>Le site donne des informations, pas des conseils en investissement. Les chiffres peuvent contenir des erreurs ou être en retard : vérifiez-les avec les sources données dans chaque fiche avant de prendre une décision. Un token crypto peut perdre toute sa valeur.</p>`,
     glossaryGroups:[
       ["Les rachats",[
-        ["Token","Unité numérique émise par un projet crypto, qui s'achète et se vend. HYPE, par exemple, est le token d'Hyperliquid."],
-        ["Rachat (buyback)","Le projet achète son propre token sur le marché, en général avec une partie de ses revenus."],
-        ["Burn","Tokens détruits pour toujours : retirés de l'offre, ou envoyés à une adresse que personne ne peut ouvrir."],
+        ["Token","Unité numérique émise par un projet crypto, qui s'achète et se vend. Par exemple, HYPE est le token d'Hyperliquid et UNI celui d'Uniswap."],
+        ["Rachat (buyback)","Le projet achète son propre token sur le marché, en général avec une partie de ses revenus. Sur ce site, la colonne « Rachats (30 j) » compte aussi les burns et les versements aux détenteurs."],
+        ["Burn","Tokens détruits : retirés de l'offre, ou envoyés à une adresse que personne ne peut ouvrir. Chez quelques projets, les tokens brûlés peuvent être émis à nouveau ; la page Méthode dit lesquels."],
         ["Versement aux détenteurs","Une partie des revenus est payée à ceux qui détiennent le token, souvent seulement à ceux qui le bloquent."],
-        ["Staking","Bloquer ses tokens pendant un temps, pour toucher des récompenses, voter ou aider à faire tourner un réseau."],
+        ["Staking","Déposer ou bloquer ses tokens, pour toucher des récompenses, voter ou aider à faire tourner un réseau."],
         ["Trésorerie, réserve","Les tokens et l'argent gardés par le projet. Il peut souvent les utiliser ou les vendre : la fiche dit qui peut les retirer quand nous le savons."]]],
       ["La valeur d'un token",[
         ["Market cap","Le prix d'un token multiplié par le nombre de tokens en circulation. Exemple : 10 millions de tokens à 5 $ font 50 M$."],
         ["FDV","Le même calcul avec tous les tokens existants, même ceux qui ne sont pas encore sur le marché. Exemple : s'il existe 40 millions de tokens à 5 $, la FDV est de 200 M$."],
-        ["P/E","La valeur du token divisée par un an de rachats. Un P/E bas veut dire que les rachats sont gros par rapport à la valeur du token. Il ne dit pas si c'est un bon achat."]]],
+        ["P/E","La valeur du token divisée par un an de rachats, burns et versements, estimé d'après les 30 derniers jours. En bourse, le P/E utilise les bénéfices ; ici, non. Un P/E bas veut dire que les rachats sont gros par rapport à la valeur du token. Il ne dit pas si c'est un bon achat."]]],
       ["Les tokens encore à venir",[
         ["Tokens en circulation","Les tokens qui peuvent déjà s'acheter et se vendre."],
         ["Déblocage (unlock, vesting)","Des tokens bloqués, souvent ceux de l'équipe et des investisseurs, deviennent vendables petit à petit, à des dates fixées d'avance."],
-        ["Émissions","Nouveaux tokens créés au fil du temps, souvent pour payer ceux qui stakent."],
+        ["Émissions","Nouveaux tokens créés au fil du temps, souvent pour récompenser ceux qui bloquent leurs tokens ou fournissent de la liquidité."],
         ["Airdrop","Tokens donnés gratuitement, souvent aux premiers utilisateurs d'un projet."],
         ["Equity","Les parts de la société qui est derrière le projet. Ce n'est pas le token : l'un peut prendre de la valeur sans l'autre."]]],
       ["Vérifier",[
+        ["Blockchain","Registre public partagé entre de nombreux ordinateurs : chacun peut lire ce qui y est écrit."],
         ["On-chain","Inscrit sur la blockchain : tout le monde peut le voir et le vérifier."],
-        ["Adresse, contrat","Une adresse est un compte sur la blockchain. Un contrat est un programme qui y est installé et qui applique ses règles tout seul."],
+        ["Adresse, contrat","Une adresse est un compte sur la blockchain. Un contrat est un programme qui y est installé et qui applique ses règles tout seul. L'équipe peut en modifier certains."],
         ["Multisig","Compte qui demande plusieurs signatures, par exemple 3 sur 5, avant que quelque chose puisse en sortir."],
         ["DAO","Projet dont les détenteurs de tokens votent certaines décisions."],
         ["DefiLlama, CoinGecko","Deux sites qui rassemblent des données sur la crypto. La plupart de nos chiffres en viennent."]]],
       ["Les projets",[
+        ["Protocole","L'application du projet, faite de programmes sur une blockchain."],
         ["Frais, revenus","Les frais sont tout ce que paient les clients. Les revenus sont ce qui reste au protocole une fois payés ceux qui fournissent le service."],
         ["DEX","Plateforme d'échange qui fonctionne sur une blockchain, sans société qui garde l'argent des clients."],
         ["Perp DEX","DEX de contrats perpétuels : ils suivent le prix d'un actif, n'ont pas de date de fin et s'utilisent souvent avec de l'argent emprunté."],
