@@ -6,7 +6,9 @@
 <title>Buyback Index</title>
 <meta name="description" content="Which crypto projects buy back their tokens, and how much? Amounts, sources and what happens to the tokens.">
 <meta name="theme-color" content="#2437D6">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="icon" href="icone-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 <script>
 // Avant l'affichage : thème choisi par le visiteur, sinon celui de son appareil.
@@ -119,11 +121,14 @@ main{flex:1;padding-block:28px 56px}
 .text p+p,.text p+ul,.text ul+p{margin-top:12px}
 .text ul{padding-inline-start:22px}
 .text li+li{margin-top:6px}
+.text .facts{gap:16px}
 
 footer{background:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:6px 40px;padding-block:24px}
 footer strong{flex:0 1 auto}
 footer p{flex:1 1 440px;color:var(--mut)}
+.foot{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;color:var(--mut)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
 
 #fiche{position:fixed;inset-block:0;inset-inline:auto 0;width:min(560px,100%);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
 #fiche::backdrop{background:var(--veil)}
@@ -271,13 +276,23 @@ code{font-size:14px;overflow-wrap:anywhere}
       <p class="explain" id="peExplain"></p>
       <label class="check explain"><input type="checkbox" id="showUnderCap" autocomplete="off"><span id="showUnderCapLabel"></span></label>
     </div>
+    <p class="explain"><a href="#/glossary" data-text="glossaryLink"></a></p>
     <table class="list" id="list" role="table"></table>
     <div class="more"><button type="button" class="btn" id="showAll" hidden></button><p id="listStatus" role="status"></p></div>
   </section>
   <section class="text" id="method" aria-labelledby="pageTitle" hidden></section>
   <section class="text" id="about" aria-labelledby="pageTitle" hidden></section>
+  <section class="text" id="glossary" aria-labelledby="pageTitle" hidden></section>
+  <section class="text" id="notices" aria-labelledby="pageTitle" hidden></section>
 </main>
-<footer><div class="wrap"><strong data-text="warning"></strong><p id="legal"></p></div></footer>
+<footer><div class="wrap"><strong data-text="warning"></strong><p id="legal"></p>
+  <div class="foot">
+    <a href="#/glossary" data-page="glossary" data-text="glossary"></a>
+    <a href="#/legal" data-page="legal" data-text="notices"></a>
+    <a id="report" data-text="report"></a>
+    <a href="https://www.coingecko.com">Powered by CoinGecko</a>
+    <span>© 2027 Buyback Index. <span data-text="rights"></span></span>
+  </div></div></footer>
 
 <dialog id="fiche" aria-labelledby="ficheTitle">
   <div class="fiche-bar"><button type="button" id="ficheClose" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><span data-text="close"></span></button></div>
@@ -313,7 +328,10 @@ const translations = {
     loading:"Loading…", marketError:"Market data is unavailable.", ficheError:"Project profiles are unavailable.",
     fallback:name=>name+": translation coming soon. Showing English for now.",
     warning:"Large buybacks don't mean a good investment.",
-    legal:"Buybacks can slow down or stop. Not investment advice. Affiliate links have no effect on rankings.",
+    legal:"Buybacks can slow down or stop. Not investment advice. No affiliate links, and no money from the projects listed.",
+    glossary:"Glossary", glossaryTitle:"Glossary", glossaryIntro:"Simple definitions, for people who are new to crypto.", glossaryLink:"New to these words? See the glossary",
+    notices:"Legal notice", legalTitle:"Legal notice", legalIntro:"Who publishes the site, who hosts it, and what happens to your data.", rights:"All rights reserved.",
+    report:"Report an error", reportTitle:name=>name ? "Error on the "+name+" profile" : "Error on the site", reportBody:"What is wrong?\n\n\nA source that shows it (link):\n",
     updated:date=>"DefiLlama and CoinGecko data, last updated on "+date+".",
     missing:"—", none:"None", unavailable:"No amount shown: DefiLlama does not track this project, or counts less than $20,000 for it over 30 days.",
     amountTitle:amount=>amount+" in 30 days", amountWhat:"Buybacks, burns or payments to holders, according to DefiLlama.",
@@ -381,9 +399,65 @@ const translations = {
     aboutHtml:`
 <p>Buyback Index shows how much crypto projects spend on buying back their tokens, burning them or paying their holders, and what happens to those tokens.</p>
 <h2>Our principles</h2>
-<ul><li><strong>Don't trust, verify.</strong> Every profile gives its sources, and burns are checked on-chain wherever possible.</li><li><strong>Neutrality.</strong> The same rules for every project. Affiliate links never affect the ranking.</li><li><strong>No advice.</strong> The site does not tell you what to buy or sell. It is a tool to understand and compare.</li></ul>
+<ul><li><strong>Don't trust, verify.</strong> Every profile gives its sources, and burns are checked on-chain wherever possible.</li><li><strong>Neutrality.</strong> The same rules for every project, and no money from any of them.</li><li><strong>No advice.</strong> The site does not tell you what to buy or sell. It is a tool to understand and compare.</li></ul>
+<h2>Money</h2>
+<p>The site is free and earns nothing today: no advertising, no affiliate links, no subscription.</p>
+<p><strong>No money from a listed project.</strong> The site accepts no payment, token, donation or sponsorship from a project shown here, its team or its investors. Nobody can pay to enter the ranking, leave it, change position or have a profile rewritten.</p>
+<p>The person who publishes the site uses crypto applications. They may hold tokens shown here, and receive some like any other user (rewards, airdrops). The order of the ranking depends only on the figures, and anyone can check the calculation.</p>
 <h2>Beta</h2>
-<p>The site is in beta: figures are updated every hour, and profiles are still being checked and completed.</p>`
+<p>The site is in beta: figures are updated every hour, and profiles are still being checked and completed.</p>`,
+    legalHtml:report=>`
+<h2>Publisher</h2>
+<p>Buyback Index is published on a non-professional basis by a private individual who has chosen to remain anonymous, as allowed by article 1-1, II of French law no. 2004-575 of June 21, 2004. Their identity has been given to the host.</p>
+<h2>Host</h2>
+<p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. <a href="https://support.github.com">support.github.com</a></p>
+<h2>Contact us</h2>
+<p>To report an error or ask for a correction, <a href="${report}">open a ticket on GitHub</a> with the project's name and a source. A free GitHub account is needed, and the message is public. Every request is handled in the same way, whoever sends it. A request for a right of reply can also be sent to the host, who passes it on.</p>
+<h2>Your data</h2>
+<ul>
+<li>The site has no account, no form and no advertising, and sets no cookies.</li>
+<li>Your choice of language and of light or dark mode stays in your browser. We do not receive it.</li>
+<li>Visits are counted with Cloudflare Web Analytics, without cookies: pages viewed, country, type of device and browser. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a></li>
+<li>To display the page, your browser contacts GitHub (the host) and Google Fonts (the fonts). Both receive your IP address. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy policy</a>, <a href="https://policies.google.com/privacy">Google's privacy policy</a></li>
+</ul>
+<h2>Rights</h2>
+<p>© 2027 Buyback Index. All rights reserved. The texts, profiles, design and code may not be reused without written permission, except where the law allows it, such as a short quotation that names its source. The code can be read on GitHub so that everyone can check the figures: this is not a licence to reuse it.</p>
+<p>Market data comes from DefiLlama and CoinGecko, and remains subject to their terms. The names of the projects belong to their owners. None of them, nor DefiLlama or CoinGecko, sponsors or approves this site.</p>
+<h2>No advice</h2>
+<p>The site gives information, not investment advice. The figures may contain errors or be late: check them with the sources given in each profile before making a decision. Crypto tokens can lose all their value.</p>`,
+    glossaryGroups:[
+      ["Buybacks",[
+        ["Token","A digital unit issued by a crypto project, which can be bought and sold. HYPE, for example, is Hyperliquid's token."],
+        ["Buyback","The project buys its own token on the market, usually with part of its revenue."],
+        ["Burn","Tokens destroyed for good: removed from the supply, or sent to an address that nobody can open."],
+        ["Payment to holders","Part of the revenue is paid to the people who hold the token, often only to those who lock it."],
+        ["Staking","Locking your tokens for a time, to receive rewards, vote or help run a network."],
+        ["Treasury, reserve","The tokens and money kept by the project. It can often use or sell them: the profile says who can withdraw them when we know."]]],
+      ["The value of a token",[
+        ["Market cap","The price of one token multiplied by the number of tokens in circulation. Example: 10 million tokens at $5 make $50M."],
+        ["FDV","The same calculation with all existing tokens, even those not on the market yet. Example: if 40 million tokens exist at $5, the FDV is $200M."],
+        ["P/E","The token's value divided by one year of buybacks. A low P/E means that buybacks are large compared with the token's value. It does not say whether the token is a good purchase."]]],
+      ["Tokens still to come",[
+        ["Tokens in circulation","The tokens that can already be bought and sold."],
+        ["Unlock (vesting)","Locked tokens, often those of the team and investors, become sellable little by little, on dates set in advance."],
+        ["Emissions","New tokens created over time, often to pay those who stake."],
+        ["Airdrop","Tokens given for free, often to a project's early users."],
+        ["Equity","Shares in the company behind the project. They are not the token: one can gain value without the other."]]],
+      ["Checking",[
+        ["On-chain","Written on the blockchain, so anyone can see it and check it."],
+        ["Address, contract","An address is an account on the blockchain. A contract is a program installed there, which applies its rules by itself."],
+        ["Multisig","An account that needs several signatures, for example 3 out of 5, before anything can leave it."],
+        ["DAO","A project whose token holders vote on some decisions."],
+        ["DefiLlama, CoinGecko","Two sites that collect crypto data. Most of our figures come from them."]]],
+      ["Projects",[
+        ["Fees, revenue","Fees are everything customers pay. Revenue is what is left for the protocol once those who provide the service have been paid."],
+        ["DEX","An exchange that runs on a blockchain, without a company holding its customers' money."],
+        ["Perp DEX","A DEX for perpetual contracts: they follow the price of an asset, have no end date, and are often used with borrowed money."],
+        ["Liquidity provider","Someone who lends their tokens to an exchange so that others can trade, in return for part of the fees."],
+        ["Lending","Lending or borrowing crypto through a contract, without a bank."],
+        ["Stablecoin","A token designed to stay at the same price, usually one dollar."],
+        ["Launchpad","A site for creating and selling new tokens."],
+        ["Vote payments (bribes)","Money paid by other projects to holders so that they vote in their favor."]]]]
   },
   fr: {
     navigation:"Navigation principale", language:"Langue", ranking:"Classement", sectors:"Secteurs", method:"Méthode", about:"À propos",
@@ -407,7 +481,10 @@ const translations = {
     noMatch:"Aucun projet ne correspond à cette recherche.", sectorTotal:amount=>amount+" en 30 jours", noSector:"Fiche à venir",
     loading:"Chargement…", marketError:"Les données de marché sont indisponibles.", ficheError:"Les fiches des projets sont indisponibles.",
     warning:"Beaucoup de rachats ne veut pas dire bon investissement.",
-    legal:"Les rachats peuvent ralentir ou s'arrêter. Pas un conseil en investissement. Les liens affiliés n'ont aucun effet sur le classement.",
+    legal:"Les rachats peuvent ralentir ou s'arrêter. Pas un conseil en investissement. Aucun lien de parrainage, et aucun argent des projets affichés.",
+    glossary:"Lexique", glossaryTitle:"Lexique", glossaryIntro:"Des définitions simples, pour ceux qui débutent dans la crypto.", glossaryLink:"Un mot inconnu ? Voir le lexique",
+    notices:"Mentions légales", legalTitle:"Mentions légales", legalIntro:"Qui publie le site, qui l'héberge, et ce que deviennent vos données.", rights:"Tous droits réservés.",
+    report:"Signaler une erreur", reportTitle:name=>name ? "Erreur sur la fiche "+name : "Erreur sur le site", reportBody:"Qu'est-ce qui est faux ?\n\n\nUne source qui le montre (lien) :\n",
     updated:date=>"Données DefiLlama et CoinGecko, dernière mise à jour le "+date+".",
     missing:"—", none:"Aucun", unavailable:"Pas de montant affiché : DefiLlama ne suit pas ce projet, ou compte moins de 20 000 $ sur 30 jours.",
     amountTitle:amount=>amount+" en 30 jours", amountWhat:"Rachats, burns ou versements aux détenteurs, d'après DefiLlama.",
@@ -474,15 +551,72 @@ const translations = {
     aboutHtml:`
 <p>Buyback Index montre combien les projets crypto consacrent au rachat de leurs tokens, à leur destruction ou aux versements à leurs détenteurs, et ce que deviennent ces tokens.</p>
 <h2>Nos principes</h2>
-<ul><li><strong>Don't trust, verify.</strong> Chaque fiche donne ses sources, et les burns sont vérifiés on-chain dès que c'est possible.</li><li><strong>Neutralité.</strong> Les mêmes règles pour tous les projets. Les liens affiliés n'influencent jamais le classement.</li><li><strong>Pas de conseil.</strong> Le site ne dit pas quoi acheter ou vendre. C'est un outil pour comprendre et comparer.</li></ul>
+<ul><li><strong>Don't trust, verify.</strong> Chaque fiche donne ses sources, et les burns sont vérifiés on-chain dès que c'est possible.</li><li><strong>Neutralité.</strong> Les mêmes règles pour tous les projets, et aucun argent de leur part.</li><li><strong>Pas de conseil.</strong> Le site ne dit pas quoi acheter ou vendre. C'est un outil pour comprendre et comparer.</li></ul>
+<h2>L'argent</h2>
+<p>Le site est gratuit et ne rapporte rien aujourd'hui : pas de publicité, pas de lien de parrainage, pas d'abonnement.</p>
+<p><strong>Aucun argent d'un projet affiché.</strong> Le site n'accepte ni paiement, ni token, ni don, ni sponsoring d'un projet affiché ici, de son équipe ou de ses investisseurs. Personne ne peut payer pour entrer dans le classement, en sortir, changer de place ou faire réécrire une fiche.</p>
+<p>La personne qui publie le site utilise des applications crypto. Elle peut détenir des tokens affichés ici, et en recevoir comme n'importe quel utilisateur (récompenses, airdrops). L'ordre du classement ne dépend que des chiffres, et chacun peut vérifier le calcul.</p>
 <h2>Bêta</h2>
-<p>Le site est en bêta : les chiffres sont mis à jour toutes les heures, et les fiches sont encore en cours de vérification et de complément.</p>`
+<p>Le site est en bêta : les chiffres sont mis à jour toutes les heures, et les fiches sont encore en cours de vérification et de complément.</p>`,
+    legalHtml:report=>`
+<h2>Éditeur</h2>
+<p>Buyback Index est édité à titre non professionnel par un particulier qui a choisi de rester anonyme, comme le permet l'article 1-1, II de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique. Son identité a été communiquée à l'hébergeur.</p>
+<h2>Hébergeur</h2>
+<p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://support.github.com">support.github.com</a></p>
+<h2>Nous écrire</h2>
+<p>Pour signaler une erreur ou demander une correction, <a href="${report}">ouvrez un ticket sur GitHub</a> avec le nom du projet et une source. Il faut un compte GitHub, gratuit, et le message est public. Toutes les demandes sont traitées de la même façon, d'où qu'elles viennent. Une demande de droit de réponse peut aussi être envoyée à l'hébergeur, qui la transmet.</p>
+<h2>Vos données</h2>
+<ul>
+<li>Le site n'a ni compte, ni formulaire, ni publicité, et ne dépose aucun cookie.</li>
+<li>Votre choix de langue et de mode clair ou sombre reste dans votre navigateur. Nous ne le recevons pas.</li>
+<li>Les visites sont comptées avec Cloudflare Web Analytics, sans cookie : pages vues, pays, type d'appareil et de navigateur. <a href="https://www.cloudflare.com/fr-fr/privacypolicy/">Politique de confidentialité de Cloudflare</a></li>
+<li>Pour afficher la page, votre navigateur contacte GitHub (l'hébergeur) et Google Fonts (les polices de caractères). Tous deux reçoivent votre adresse IP. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Politique de confidentialité de GitHub</a>, <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a></li>
+</ul>
+<h2>Droits</h2>
+<p>© 2027 Buyback Index. Tous droits réservés. Les textes, les fiches, le design et le code ne peuvent pas être repris sans accord écrit, sauf quand la loi le permet, par exemple pour une courte citation qui nomme sa source. Le code est lisible sur GitHub pour que chacun puisse vérifier les chiffres : ce n'est pas une licence pour le réutiliser.</p>
+<p>Les données de marché viennent de DefiLlama et de CoinGecko, et restent soumises à leurs conditions. Les noms des projets appartiennent à leurs propriétaires. Aucun d'eux, ni DefiLlama ni CoinGecko, ne parraine ou n'approuve ce site.</p>
+<h2>Pas de conseil</h2>
+<p>Le site donne des informations, pas des conseils en investissement. Les chiffres peuvent contenir des erreurs ou être en retard : vérifiez-les avec les sources données dans chaque fiche avant de prendre une décision. Un token crypto peut perdre toute sa valeur.</p>`,
+    glossaryGroups:[
+      ["Les rachats",[
+        ["Token","Unité numérique émise par un projet crypto, qui s'achète et se vend. HYPE, par exemple, est le token d'Hyperliquid."],
+        ["Rachat (buyback)","Le projet achète son propre token sur le marché, en général avec une partie de ses revenus."],
+        ["Burn","Tokens détruits pour toujours : retirés de l'offre, ou envoyés à une adresse que personne ne peut ouvrir."],
+        ["Versement aux détenteurs","Une partie des revenus est payée à ceux qui détiennent le token, souvent seulement à ceux qui le bloquent."],
+        ["Staking","Bloquer ses tokens pendant un temps, pour toucher des récompenses, voter ou aider à faire tourner un réseau."],
+        ["Trésorerie, réserve","Les tokens et l'argent gardés par le projet. Il peut souvent les utiliser ou les vendre : la fiche dit qui peut les retirer quand nous le savons."]]],
+      ["La valeur d'un token",[
+        ["Market cap","Le prix d'un token multiplié par le nombre de tokens en circulation. Exemple : 10 millions de tokens à 5 $ font 50 M$."],
+        ["FDV","Le même calcul avec tous les tokens existants, même ceux qui ne sont pas encore sur le marché. Exemple : s'il existe 40 millions de tokens à 5 $, la FDV est de 200 M$."],
+        ["P/E","La valeur du token divisée par un an de rachats. Un P/E bas veut dire que les rachats sont gros par rapport à la valeur du token. Il ne dit pas si c'est un bon achat."]]],
+      ["Les tokens encore à venir",[
+        ["Tokens en circulation","Les tokens qui peuvent déjà s'acheter et se vendre."],
+        ["Déblocage (unlock, vesting)","Des tokens bloqués, souvent ceux de l'équipe et des investisseurs, deviennent vendables petit à petit, à des dates fixées d'avance."],
+        ["Émissions","Nouveaux tokens créés au fil du temps, souvent pour payer ceux qui stakent."],
+        ["Airdrop","Tokens donnés gratuitement, souvent aux premiers utilisateurs d'un projet."],
+        ["Equity","Les parts de la société qui est derrière le projet. Ce n'est pas le token : l'un peut prendre de la valeur sans l'autre."]]],
+      ["Vérifier",[
+        ["On-chain","Inscrit sur la blockchain : tout le monde peut le voir et le vérifier."],
+        ["Adresse, contrat","Une adresse est un compte sur la blockchain. Un contrat est un programme qui y est installé et qui applique ses règles tout seul."],
+        ["Multisig","Compte qui demande plusieurs signatures, par exemple 3 sur 5, avant que quelque chose puisse en sortir."],
+        ["DAO","Projet dont les détenteurs de tokens votent certaines décisions."],
+        ["DefiLlama, CoinGecko","Deux sites qui rassemblent des données sur la crypto. La plupart de nos chiffres en viennent."]]],
+      ["Les projets",[
+        ["Frais, revenus","Les frais sont tout ce que paient les clients. Les revenus sont ce qui reste au protocole une fois payés ceux qui fournissent le service."],
+        ["DEX","Plateforme d'échange qui fonctionne sur une blockchain, sans société qui garde l'argent des clients."],
+        ["Perp DEX","DEX de contrats perpétuels : ils suivent le prix d'un actif, n'ont pas de date de fin et s'utilisent souvent avec de l'argent emprunté."],
+        ["Fournisseur de liquidité","Personne qui prête ses tokens à une plateforme pour que les autres puissent échanger, contre une part des frais."],
+        ["Lending","Prêter ou emprunter des cryptos grâce à un contrat, sans banque."],
+        ["Stablecoin","Token conçu pour garder le même prix, en général un dollar."],
+        ["Launchpad","Site qui sert à créer et à vendre de nouveaux tokens."],
+        ["Primes de vote (bribes)","Argent payé par d'autres projets aux détenteurs pour qu'ils votent en leur faveur."]]]]
   }
 };
 const languages = {en:"English",zh:"中文",hi:"हिन्दी",es:"Español",ar:"العربية",fr:"Français",pt:"Português",
   ru:"Русский",id:"Bahasa Indonesia",de:"Deutsch",ja:"日本語",tr:"Türkçe",ko:"한국어",it:"Italiano"};
 // « ranking » et « pe » sont la même page, triée par montant ou par P/E.
-const pages = {ranking:"ranking",pe:"ranking",sectors:"sectors",method:"method",about:"about"};
+const pages = {ranking:"ranking",pe:"ranking",sectors:"sectors",method:"method",about:"about",glossary:"glossary",legal:"legal"};
+const ISSUES = "https://github.com/La-chatte-a-DD/Buyback-Index/issues/new";
 const byId = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const annual = v => v * 365 / 30;
@@ -763,6 +897,9 @@ function renderList(){
 }
 
 /* Pages */
+// Ticket GitHub déjà titré : le nom du projet quand le lien vient d'une fiche.
+const reportUrl = name => ISSUES+"?"+new URLSearchParams({title:T.reportTitle(name),body:T.reportBody});
+
 function introText(){
   if(page !== "ranking")return T[page+"Intro"];
   const total = ITEMS.reduce((sum,item) => sum+(item[12] ?? 0),0);
@@ -787,9 +924,14 @@ function render(){
   byId("listPage").hidden = page !== "ranking" && page !== "sectors";
   byId("method").hidden = page !== "method";
   byId("about").hidden = page !== "about";
+  byId("glossary").hidden = page !== "glossary";
+  byId("notices").hidden = page !== "legal";
+  byId("report").href = reportUrl();
   if(page === "method")byId("method").innerHTML = T.methodHtml(capText(),
     '<a href="https://defillama.com/holders-revenue">DefiLlama</a>','<a href="https://www.coingecko.com">CoinGecko</a>');
   else if(page === "about")byId("about").innerHTML = T.aboutHtml;
+  else if(page === "glossary")byId("glossary").innerHTML = T.glossaryGroups.map(([title,words]) => '<h2>'+title+'</h2>'+facts(words)).join("");
+  else if(page === "legal")byId("notices").innerHTML = T.legalHtml(esc(reportUrl()));
   else renderList();
   if(activeFiche)renderFiche(activeFiche);
 }
@@ -932,7 +1074,8 @@ function renderFiche(f){
       (short ? "" : '<h4>'+T.people+'</h4>'+facts([[T.team,esc(txt(f.equipe))],[T.equity,esc(txt(f.equity.note))],[T.investors,esc(txt(f.equity.investisseurs_avec_equity))]]))+'</section>'+
     '<section class="tint"><h3>'+T.verify+'</h3>'+onchainHtml(f.id)+(proofs.length ? '<h4>'+T.proof+'</h4>'+items(proofs) : "")+
       '<p id="copyStatus" role="status" hidden></p>'+(sources.length ? '<h4>'+T.sources+'</h4>'+items(sources) : "")+
-      '<p class="small">'+T.checked+' <time datetime="'+esc(f.verifie_le)+'">'+esc(/^\d{4}-\d{2}-\d{2}$/.test(f.verifie_le) ? dayLabel(f.verifie_le) : f.verifie_le)+'</time>.</p></section>';
+      '<p class="small">'+T.checked+' <time datetime="'+esc(f.verifie_le)+'">'+esc(/^\d{4}-\d{2}-\d{2}$/.test(f.verifie_le) ? dayLabel(f.verifie_le) : f.verifie_le)+'</time>.</p>'+
+      '<p><a href="'+esc(reportUrl(f.nom))+'">'+T.report+'</a></p><p><a href="#/glossary">'+T.glossaryLink+'</a></p></section>';
 }
 
 /* Navigation */
