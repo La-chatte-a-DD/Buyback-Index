@@ -52,7 +52,7 @@ Clé `detail` de `data.json` : `{geckoId: {libellé DefiLlama: dollars sur 30 jo
    Le format de `data.json` ne change pas sans demande explicite.
 3. **Neutralité** : aucun texte d'opinion, de recommandation d'achat ou de vente, aucun adjectif « bon / mauvais »
    ni couleur verte / rouge pour juger un projet. Les mentions « Pas un conseil en investissement » et
-   « Liens affiliés sans effet sur le classement » restent visibles. Le classement suit uniquement les chiffres.
+   « Aucun lien de parrainage, et le site n'accepte aucun argent des projets affichés » restent visibles. Le classement suit uniquement les chiffres.
 
 ## Autres règles
 

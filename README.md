@@ -12,7 +12,7 @@ Buyback Index is a free, independent and neutral website. It shows how much cryp
 - **Sectors**: the same projects, grouped by main activity.
 - **Profiles**: one page per project, with facts and sources. Where the money comes from, where $100 of fees goes, what happens to the tokens, who can withdraw them.
 
-The site gives no score, no opinion and no investment advice. Affiliate links have no effect on rankings. The same rules apply to every project.
+The site gives no score, no opinion and no investment advice. It has no affiliate links and accepts no money from the projects listed. The same rules apply to every project.
 
 ### Where the figures come from
 
@@ -54,6 +54,10 @@ The site loads its fonts from Google Fonts and counts visits with Cloudflare Web
 
 The code and the rules for changing it ([AGENTS.md](AGENTS.md)) are in French.
 
+### Rights
+
+© 2027 Buyback Index. All rights reserved. The code is public so that everyone can check the figures; no licence to reuse it is granted, beyond what GitHub's terms allow on GitHub itself. Market data comes from DefiLlama and CoinGecko and remains subject to their terms.
+
 ## Français
 
 Buyback Index est un site gratuit, indépendant et neutre. Il montre combien les projets crypto consacrent au rachat de leurs tokens, à leur destruction (burn) ou aux versements à leurs détenteurs, et ce que deviennent ces tokens.
@@ -62,7 +66,7 @@ Buyback Index est un site gratuit, indépendant et neutre. Il montre combien les
 - **Secteurs** : les mêmes projets, rangés par activité principale.
 - **Fiches** : une page par projet, avec des faits et leurs sources. D'où vient l'argent, où vont 100 $ de frais, ce que deviennent les tokens, qui peut les retirer.
 
-Le site ne donne ni note, ni avis, ni conseil en investissement. Les liens affiliés n'ont aucun effet sur le classement. Les mêmes règles s'appliquent à tous les projets.
+Le site ne donne ni note, ni avis, ni conseil en investissement. Il n'a aucun lien de parrainage et n'accepte aucun argent des projets affichés. Les mêmes règles s'appliquent à tous les projets.
 
 ### D'où viennent les chiffres
 
@@ -103,3 +107,7 @@ Ouvrez ensuite http://localhost:8000. La première commande recalcule les chiffr
 Le site charge ses polices depuis Google Fonts et compte ses visites avec Cloudflare Web Analytics.
 
 Les règles pour modifier le code sont dans [AGENTS.md](AGENTS.md).
+
+### Droits
+
+© 2027 Buyback Index. Tous droits réservés. Le code est public pour que chacun puisse vérifier les chiffres ; aucune licence de réutilisation n'est accordée, au-delà de ce que les conditions de GitHub permettent sur GitHub même. Les données de marché viennent de DefiLlama et de CoinGecko et restent soumises à leurs conditions.
