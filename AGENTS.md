@@ -24,7 +24,7 @@ Le site est en ligne sur GitHub Pages (https://la-chatte-a-dd.github.io/Buyback-
 | `notes_e21.json` | Résultats de `recherche/notes_e21.py` ; la page n'y lit que l'offre en circulation, les montants gardés et qui peut les retirer | Personne à la main |
 | `recherche/` | Scripts de mesure, saisies sourcées et tests | Sur demande |
 | `.github/workflows/update.yml` | Lance `python build.py` toutes les heures | Seulement sur demande explicite |
-| `README.md` | Guide de mise en ligne | Sur demande |
+| `README.md` | Présentation publique du site, en anglais et en français | Sur demande |
 | `AGENTS.md` | Ce fichier | Jamais toi |
 
 Format de `data.json` : `{"updated": ISO, "items": [[nom, symbole, groupe, catégorie, geckoId, slug, prix, var24h,
