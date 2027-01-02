@@ -477,7 +477,7 @@
     "en": "Trading fees buy back LIT every hour. Since July 2026, an equal quantity, taken from the project's reserve, is burned once a quarter; the LIT bought back is sent to other addresses."
    },
    "devenir": {
-    "garde": "attente",
+    "garde": "en_partie",
     "texte": {
      "fr": "Rachetés, puis envoyés à d'autres adresses ; une quantité égale de la réserve est brûlée une fois par trimestre",
      "en": "Bought back, then sent to other addresses; an equal quantity from the reserve is burned once a quarter"
@@ -606,6 +606,10 @@
     "en": "Public founder (Vladimir Novakovski)"
    },
    "alertes": [
+    {
+     "fr": "Tokens réutilisables",
+     "en": "Reusable tokens"
+    },
     {
      "fr": "Les LIT brûlés ne sont pas ceux qui ont été rachetés : ils viennent de la réserve du projet. Ce burn réduit le nombre de tokens existants. Le nombre de tokens en circulation, lui, ne baisse pas si les LIT rachetés reviennent sur le marché",
      "en": "The LIT burned is not the LIT bought back: it comes from the project's reserve. This burn reduces the number of existing tokens. The number in circulation does not fall if the LIT bought back returns to the market"
