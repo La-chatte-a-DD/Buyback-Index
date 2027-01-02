@@ -32,7 +32,7 @@ class Burns(lot2.Relecture):
         burns = [b for b in self.p["lighter"]["burns"] if b["tokens"] > 1]
         self.assertEqual([(b["date"][:10], round(b["tokens"])) for b in burns], [("2026-07-10", 15638702), ("2026-10-09", 2452017), ("2027-01-02", 5291257)])
         self.assertEqual(self.p["lighter"]["adresse_de_burn"], 23381977)  # cité dans la fiche : test_lecture_lighter.py
-        self.assertEqual(self.fiches["lighter"]["devenir"]["garde"], "attente")
+        self.assertEqual(self.fiches["lighter"]["devenir"]["garde"], "en_partie")  # les LIT rachetés n'attendent pas le burn
 
 
 if __name__ == "__main__":

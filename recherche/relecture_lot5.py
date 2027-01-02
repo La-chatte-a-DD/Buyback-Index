@@ -2,7 +2,8 @@
 
 Règle de l'étiquette « Tokens réutilisables », la même pour tous les projets : des tokens rachetés, comptés dans les rachats du projet,
 sont gardés à une adresse d'où il peut les sortir. Elle ne vise ni les frais gardés sans rachat (THENA, PancakeSwap, Usual, Nexus Mutual),
-ni les stocks en attente d'un burn régulier (code « attente » : Lighter, SUN).
+ni les stocks en attente d'un burn régulier (code « attente » : SUN). Lighter la porte depuis le 02/01/2027 : les LIT rachetés n'attendent pas
+le burn, qui porte sur des LIT de la réserve (recherche/lecture_lighter.py).
 
 Chaque chiffre lu on-chain et cité dans fiches.json ou notes_e21_saisie.json vient de ce fichier :
 - dYdX : compte de rachat (DYDX stakés et pas encore stakés, USDC), délai pour déstaker, votes de décembre 2026, marchés fermés ;

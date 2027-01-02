@@ -30,7 +30,8 @@ class Lighter(lot2.Relecture):
         self.assertEqual(self.l["portefeuille_des_burns"], 5291257)
 
     def test_chiffres_cites(self):
-        self.assertEqual(self.fiches["lighter"]["devenir"]["garde"], "attente")
+        self.assertEqual(self.fiches["lighter"]["devenir"]["garde"], "en_partie")
+        self.assertIn("Tokens réutilisables", [a["fr"] for a in self.fiches["lighter"]["alertes"]])
         self.nombre("lighter", self.l["adresse_de_burn"], "23,381,977", "LIT", 0, 1)
         self.nombre("lighter", self.l["non_distribues"]["solde"], "226.5", "M LIT")
         self.nombre("lighter", self.l["rachetes"]["recus"], "18.1", "M LIT")
