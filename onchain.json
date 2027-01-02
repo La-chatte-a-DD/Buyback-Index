@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T02:37:12Z",
+  "updated": "2027-01-02T03:20:50Z",
   "chaines_lues": [
     "ethereum",
     "arc"
@@ -12,7 +12,7 @@
       "brule_adresses": 23381977.0,
       "reduction_offre": 0.0,
       "multichaine": false,
-      "lu_le": "2027-01-02T02:37:11Z",
+      "lu_le": "2027-01-02T03:20:49Z",
       "erreur": null
     },
     "world-liberty-financial": {
@@ -22,7 +22,7 @@
       "brule_adresses": 0.47166109992486427,
       "reduction_offre": 3377256749.500082,
       "multichaine": false,
-      "lu_le": "2027-01-02T02:37:12Z",
+      "lu_le": "2027-01-02T03:20:49Z",
       "erreur": null
     },
     "sky": {
@@ -32,7 +32,7 @@
       "brule_adresses": 4.82263328513075,
       "reduction_offre": null,
       "multichaine": false,
-      "lu_le": "2027-01-02T02:37:12Z",
+      "lu_le": "2027-01-02T03:20:50Z",
       "erreur": null
     },
     "extended": {
@@ -42,7 +42,7 @@
       "brule_adresses": 0.0,
       "reduction_offre": null,
       "multichaine": true,
-      "lu_le": "2027-01-02T02:37:12Z",
+      "lu_le": "2027-01-02T03:20:50Z",
       "erreur": null
     }
   },
