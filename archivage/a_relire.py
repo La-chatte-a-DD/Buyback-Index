@@ -45,7 +45,7 @@ PERIODE = re.compile(r"\bdu\s+\S+(?:\s+\S+){0,2}\s+au\s+$", re.IGNORECASE)
 # « lus le 01/01/2027 », « sur 30 jours au 01/01/2027 » : jour d'une mesure déjà faite, pas une échéance. Seulement dans la semaine
 # qui suit la relecture : plus loin, la phrase peut annoncer une vraie échéance (« le quorum est mesuré le 15/02/2027 »).
 JOURS_MESURE = 7
-MESURE = re.compile(r"\b(?:lue?s?|mesurée?s?|vérifiée?s?)\s+le\s+$|\bsur\s+\d+\s+jours\s+au\s+$", re.IGNORECASE)
+MESURE = re.compile(r"(?<!sera )(?<!seront )(?<!être )\b(?:lue?s?|mesurée?s?|vérifiée?s?)\s+le\s+$|\bsur\s+\d+\s+jours\s+au\s+$", re.IGNORECASE)
 # Un mois sans jour, écrit pendant ce même mois : échéance seulement si le texte l'annonce (« vote prévu en décembre »).
 ANNONCE = re.compile(r"prévu|prochain|à partir|d['’]ici|jusqu|\bde\s+\S+(?:\s+\S+)?\s+à\s+$", re.IGNORECASE)
 

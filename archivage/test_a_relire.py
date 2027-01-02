@@ -51,6 +51,7 @@ class Dates(unittest.TestCase):
                 self.assertEqual(list(a.echeances(texte, relue)), [])
         # Une vraie échéance sonne toujours, même écrite avec les mêmes mots.
         for texte, jour in (("déblocage le 01/01/2027 (lu on-chain)", date(2027, 1, 1)), ("vote ouvert jusqu'au 01/01/2027", date(2027, 1, 1)),
+                            ("la part sera lue le 01/01/2027", date(2027, 1, 1)),
                             ("le quorum est mesuré le 15/02/2027", date(2027, 2, 15)),
                             ("rachats suspendus sur 30 jours au 15/02/2027", date(2027, 2, 15))):
             with self.subTest(texte):
