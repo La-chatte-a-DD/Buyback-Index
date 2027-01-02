@@ -1,44 +1,105 @@
-# P/E des rachats crypto
+# Buyback Index
 
-Site qui classe les tokens crypto qui rachètent ou brûlent leur propre token, selon leur P/E :
-**valorisation ÷ argent consacré aux rachats sur un an** (30 derniers jours × 12,2).
+**Who buys back their tokens, and how much?** → **https://la-chatte-a-dd.github.io/Buyback-Index/**
 
-- `index.html` : la page (classement général + classement par catégorie)
-- `data.json` : les données affichées
-- `build.py` : le script qui recalcule `data.json` (Python, aucune bibliothèque à installer)
-- `.github/workflows/update.yml` : relance `build.py` toutes les heures, gratuitement
+[English](#english) · [Français](#français)
 
-Sources : DefiLlama (Holders Revenue) et CoinGecko (prix, market cap, FDV, offres).
+## English
 
-## Mettre le site en ligne gratuitement (GitHub Pages)
+Buyback Index is a free, independent and neutral website. It shows how much crypto projects spend on buying back their tokens, burning them or paying their holders, and what happens to those tokens.
 
-1. Crée un compte sur github.com (gratuit) si tu n'en as pas.
-2. En haut à droite : **+ → New repository**. Nom : `buyback-pe`. Coche **Public**. Clique **Create repository**.
-3. Sur la page du dépôt, clique **uploading an existing file**. Glisse `index.html`, `data.json`, `build.py` et `README.md`, puis **Commit changes**.
-4. Le fichier de mise à jour automatique : **Add file → Create new file**. Dans le nom, tape exactement
-   `.github/workflows/update.yml` (les `/` créent les dossiers), colle le contenu du fichier `update.yml`, puis **Commit changes**.
-5. Autorise la mise à jour automatique : **Settings → Actions → General → Workflow permissions** → coche
-   **Read and write permissions** → **Save**.
-6. Active le site : **Settings → Pages → Source : Deploy from a branch → Branch : main, dossier / (root)** → **Save**.
-7. Teste la mise à jour : onglet **Actions → Mise à jour des données → Run workflow**. Au bout d'une minute, `data.json` est remplacé par des données fraîches.
-8. Ton site est à l'adresse `https://TON-PSEUDO.github.io/buyback-pe/` (prêt 1 à 2 minutes après l'étape 6).
+- **Ranking**: amounts over the last 30 days, largest first. It can also be sorted by P/E (the token's value divided by one year of buybacks).
+- **Sectors**: the same projects, grouped by main activity.
+- **Profiles**: one page per project, with facts and sources. Where the money comes from, where $100 of fees goes, what happens to the tokens, who can withdraw them.
 
-Ensuite, tout est automatique : les données sont recalculées toutes les heures.
+The site gives no score, no opinion and no investment advice. Affiliate links have no effect on rankings. The same rules apply to every project.
 
-## Tester sur ton PC
+### Where the figures come from
 
-Dans le dossier, avec VS Code ou PowerShell :
+- **DefiLlama**: fees, revenue and amounts returned to holders.
+- **CoinGecko**: prices, market cap, FDV and supply.
+- **Blockchains**: our own readings. When a reading is precise enough and differs by more than 10% from DefiLlama's figure, it replaces that figure.
+
+The full rules, the exceptions and the limits are on the site's [Method](https://la-chatte-a-dd.github.io/Buyback-Index/#/method) page.
+
+### Check it yourself
+
+| File | What it contains |
+| --- | --- |
+| `index.html` | The whole page (HTML, CSS and JavaScript), with no framework |
+| `data.json` | The figures shown, recalculated every hour |
+| `build.py` | The script that calculates `data.json` |
+| `fiches.json` | The project profiles and their sources |
+| `notes_e21.json` | Who can withdraw the tokens held, and the supply in circulation over up to a year |
+| `onchain.json`, `verifs.json` | Figures read on-chain by the robot, and the contracts checked |
+| `recherche/` | On-chain measurement scripts, their results and tests |
+| `archivage/` | One archive per day, and the list of profiles to check again |
+
+We tested a score out of 100, then set it aside: the site no longer shows it. Old scores remain in `fiches.json`, `notes_e21.json` and `recherche/`, and should not be used.
+
+Found a mistake? [Open an issue](https://github.com/La-chatte-a-DD/Buyback-Index/issues) with the project's name and a source.
+
+### Run it on your computer
+
+Python 3.12 or later is enough, with nothing else to install.
 
 ```
 python build.py
 python -m http.server 8000
 ```
 
-Puis ouvre http://localhost:8000 dans ton navigateur.
+Then open http://localhost:8000. The first command recalculates the figures. It needs the Internet and can take several minutes; skip it to use the figures already in the repository.
 
-## Réglages dans build.py
+The site loads its fonts from Google Fonts and counts visits with Cloudflare Web Analytics.
 
-- `MIN_30D` : rachats minimum sur 30 jours pour apparaître (20 000 $ par défaut)
-- `PERP_OVERRIDE` : projets à classer de force dans « Perp DEX »
-- `MECH_OVERRIDE` : mécanisme corrigé à la main quand la description de DefiLlama est trompeuse
-  (`r` rachat, `rb` rachat + burn, `b` burn, `d` distribution)
+The code and the rules for changing it ([AGENTS.md](AGENTS.md)) are in French.
+
+## Français
+
+Buyback Index est un site gratuit, indépendant et neutre. Il montre combien les projets crypto consacrent au rachat de leurs tokens, à leur destruction (burn) ou aux versements à leurs détenteurs, et ce que deviennent ces tokens.
+
+- **Classement** : les montants des 30 derniers jours, les plus gros d'abord. On peut aussi trier par P/E (la valeur du token divisée par un an de rachats).
+- **Secteurs** : les mêmes projets, rangés par activité principale.
+- **Fiches** : une page par projet, avec des faits et leurs sources. D'où vient l'argent, où vont 100 $ de frais, ce que deviennent les tokens, qui peut les retirer.
+
+Le site ne donne ni note, ni avis, ni conseil en investissement. Les liens affiliés n'ont aucun effet sur le classement. Les mêmes règles s'appliquent à tous les projets.
+
+### D'où viennent les chiffres
+
+- **DefiLlama** : frais, revenus et montants reversés aux détenteurs.
+- **CoinGecko** : prix, market cap, FDV et nombre de tokens.
+- **Blockchains** : nos propres lectures. Quand une lecture est assez précise et s'écarte de plus de 10 % du chiffre de DefiLlama, elle le remplace.
+
+Les règles complètes, les exceptions et les limites sont sur la page [Méthode](https://la-chatte-a-dd.github.io/Buyback-Index/?lang=fr#/method) du site.
+
+### Vérifier soi-même
+
+| Fichier | Ce qu'il contient |
+| --- | --- |
+| `index.html` | Toute la page (HTML, CSS et JavaScript), sans framework |
+| `data.json` | Les chiffres affichés, recalculés toutes les heures |
+| `build.py` | Le script qui calcule `data.json` |
+| `fiches.json` | Les fiches des projets et leurs sources |
+| `notes_e21.json` | Qui peut retirer les tokens gardés, et le nombre de tokens en circulation sur un an au plus |
+| `onchain.json`, `verifs.json` | Les chiffres lus on-chain par le robot, et les contrats contrôlés |
+| `recherche/` | Les scripts de mesure on-chain, leurs résultats et les tests |
+| `archivage/` | Une archive par jour, et la liste des fiches à relire |
+
+Nous avons testé une note sur 100, puis nous l'avons mise de côté : le site ne l'affiche plus. D'anciennes notes restent dans `fiches.json`, `notes_e21.json` et `recherche/` ; elles ne doivent pas être utilisées.
+
+Une erreur ? [Ouvrez un ticket](https://github.com/La-chatte-a-DD/Buyback-Index/issues) avec le nom du projet et une source.
+
+### Lancer le site sur son ordinateur
+
+Python 3.12 ou plus récent suffit, sans rien installer d'autre.
+
+```
+python build.py
+python -m http.server 8000
+```
+
+Ouvrez ensuite http://localhost:8000. La première commande recalcule les chiffres. Elle a besoin d'Internet et peut prendre plusieurs minutes ; on peut la sauter pour garder les chiffres déjà présents dans le dépôt.
+
+Le site charge ses polices depuis Google Fonts et compte ses visites avec Cloudflare Web Analytics.
+
+Les règles pour modifier le code sont dans [AGENTS.md](AGENTS.md).
