@@ -30,9 +30,8 @@ class Burns(lot2.Relecture):
 
     def test_lighter_brule_chaque_trimestre(self):
         burns = [b for b in self.p["lighter"]["burns"] if b["tokens"] > 1]
-        self.assertEqual([(b["date"][:10], round(b["tokens"])) for b in burns], [("2026-07-10", 15638702), ("2026-10-09", 2452017)])
-        self.nombre("lighter", self.p["lighter"]["adresse_de_burn"], "18,090,720", "LIT", 0, 1)
-        self.cite("lighter", "15,6 M LIT le 10 juil. 2026", "2,45 M le 9 oct. 2026", "15.6M LIT on July 10, 2026", "2.45M on Oct 9, 2026")
+        self.assertEqual([(b["date"][:10], round(b["tokens"])) for b in burns], [("2026-07-10", 15638702), ("2026-10-09", 2452017), ("2027-01-02", 5291257)])
+        self.assertEqual(self.p["lighter"]["adresse_de_burn"], 23381977)  # cité dans la fiche : test_lecture_lighter.py
         self.assertEqual(self.fiches["lighter"]["devenir"]["garde"], "attente")
 
 

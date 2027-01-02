@@ -1,9 +1,9 @@
-"""À quelle fréquence Overtime et Lighter brûlent-ils les tokens rachetés ? (lecture du 01/01/2027)
+"""À quelle fréquence Overtime et Lighter brûlent-ils les tokens rachetés ? (lecture du 02/01/2027)
 
 La règle du champ « devenir » (AGENTS.md) : « attente » si le burn a lieu moins d'une fois par mois environ, sinon « non ».
 Chaque burn est un envoi de tokens à l'adresse 0x…dEaD sur Ethereum. Chaque transaction des listes est relue, puis le total est comparé
 à la hausse du solde de l'adresse de burn entre le premier bloc de 2026 et la lecture : s'il manquait un burn, les deux chiffres seraient différents.
-SUN (Tron) est lu par recherche/relecture_lot3.py.
+SUN (Tron) est lu par recherche/relecture_lot3.py. D'où viennent les LIT brûlés : recherche/lecture_lighter.py.
 
 Contrôle : recherche/test_burns_reguliers.py. Outils de lecture : recherche/relecture_lot1.py et relecture_lot4.py.
 
@@ -53,6 +53,7 @@ BURNS_LIT = (
     "0x4de56325eb263031ac5ff3169b0810e19c53f5f24c299d9be7d6da10d3aabb2e",  # essai de 1 LIT
     "0x4b82f8a7ec5bd5d45f7669a4c5e6bb686d86ce8229e1aa54d8a5ae13b3908c5f",
     "0x208df37eb2d09474fc01347b7f5dc153b5dbae93effd516249685f5515dedb4a",
+    "0x0c865a693808254fa3d9823160fd7236a7566c878a3713db13121a1216e66a90",
 )
 
 

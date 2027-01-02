@@ -1,0 +1,138 @@
+{
+ "a_propos": "Burns de Lighter : d'où viennent les LIT brûlés, et où vont les LIT rachetés ? (lecture du 02/01/2027)",
+ "lu_le": "2027-01-02T09:04:58+00:00",
+ "projets": {
+  "lighter": {
+   "lu_au": "2027-01-02 09:03",
+   "mouvements": [
+    {
+     "trimestre": "2026-T2",
+     "date": "2026-07-10 22:29",
+     "de": "0xe554dcb002e4f3546d67e6deed84323eed989d62",
+     "vers": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "tx": "0x9b047303fa30289b24621349fd4512ea8092bc5ec6a398a9a144f430664254a5",
+     "lit": 15638702.0
+    },
+    {
+     "trimestre": "2026-T2",
+     "date": "2026-07-10 22:41",
+     "de": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "vers": "0x000000000000000000000000000000000000dead",
+     "tx": "0x4b82f8a7ec5bd5d45f7669a4c5e6bb686d86ce8229e1aa54d8a5ae13b3908c5f",
+     "lit": 15638702.0
+    },
+    {
+     "trimestre": "2026-T2",
+     "date": "2026-07-10 23:24",
+     "de": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+     "vers": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "tx": "0x87a243a28cb394841b11a3ce1ad13cc96dd2cb572d84a4e9cb19d1fb40946b50",
+     "lit": 15638702.0
+    },
+    {
+     "trimestre": "2026-T2",
+     "date": "2026-07-11 00:32",
+     "de": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "vers": "0x1a51016fad47de690d1f48adf2f6407f3cdc160d",
+     "tx": "0xd9bec715ee046ad1d99915631d8d1a063c3650a0055bfbc813bbce55543f3e1e",
+     "lit": 15638702.0
+    },
+    {
+     "trimestre": "2026-T3",
+     "date": "2026-10-09 18:42",
+     "de": "0xe554dcb002e4f3546d67e6deed84323eed989d62",
+     "vers": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "tx": "0xd02bdd3fe61f0b15ff357be66e399c16bf898bb1f9a72ca08dc4850322c03516",
+     "lit": 2452017.0
+    },
+    {
+     "trimestre": "2026-T3",
+     "date": "2026-10-09 19:37",
+     "de": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "vers": "0x000000000000000000000000000000000000dead",
+     "tx": "0x208df37eb2d09474fc01347b7f5dc153b5dbae93effd516249685f5515dedb4a",
+     "lit": 2452017.0
+    },
+    {
+     "trimestre": "2026-T3",
+     "date": "2026-10-09 20:32",
+     "de": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+     "vers": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "tx": "0x09b411d5da90cd42498de14cb335966857c3de91ef304d56c9c789ccc5775071",
+     "lit": 2452017.0
+    },
+    {
+     "trimestre": "2026-T3",
+     "date": "2026-10-09 20:48",
+     "de": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "vers": "0x1a51016fad47de690d1f48adf2f6407f3cdc160d",
+     "tx": "0x90125082697582033d1e1eb2e3ff68c22aa866b158fd61f3bd3aaffce9ddcff5",
+     "lit": 1.0
+    },
+    {
+     "trimestre": "2026-T3",
+     "date": "2026-10-09 21:00",
+     "de": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "vers": "0x1a51016fad47de690d1f48adf2f6407f3cdc160d",
+     "tx": "0xaacbe0a243c26a56c413c1d43b862df7956030768a7db111881c8a208e931a0f",
+     "lit": 2452016.0
+    },
+    {
+     "trimestre": "2026-T4",
+     "date": "2027-01-01 21:15",
+     "de": "0xe554dcb002e4f3546d67e6deed84323eed989d62",
+     "vers": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "tx": "0x1c1538e21536550ba0ffc8998c840f521c9418ee80c082ddb8cfb3e06f7c04c3",
+     "lit": 5291257.0
+    },
+    {
+     "trimestre": "2026-T4",
+     "date": "2027-01-02 00:23",
+     "de": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "vers": "0x000000000000000000000000000000000000dead",
+     "tx": "0x0c865a693808254fa3d9823160fd7236a7566c878a3713db13121a1216e66a90",
+     "lit": 5291257.0
+    },
+    {
+     "trimestre": "2026-T4",
+     "date": "2027-01-02 00:52",
+     "de": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+     "vers": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae",
+     "tx": "0xf029a30730b2df2254a9d9bc5db12e93ddd86e4ba71fe475a34cffbc8300daf4",
+     "lit": 5291257.0
+    }
+   ],
+   "adresse_de_burn": 23381977.0,
+   "non_distribues": {
+    "recus": 249999985.0,
+    "recus_le": "2026-01-07 18:20",
+    "solde": 226518017.0
+   },
+   "portefeuille_des_burns": 5291257.0,
+   "signatures_du_portefeuille_des_burns": [
+    2,
+    3
+   ],
+   "rachetes": {
+    "recus": 18090720.0,
+    "solde": 219643.40118163952,
+    "envoyes": 17871076.59881836,
+    "contrat": false,
+    "suivies": [
+     {
+      "de": "0xab00e8f5f76e0522d9599b8735d4f6cfdc6e5f48",
+      "vers": "0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+      "envois": 6,
+      "lit": 6000020.5
+     },
+     {
+      "de": "0xadbe1265c0df1b623a56d324de494bcb8e8914ff",
+      "vers": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+      "envois": 20,
+      "lit": 2322000.0
+     }
+    ]
+   }
+  }
+ }
+}
