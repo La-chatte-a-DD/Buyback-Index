@@ -42,6 +42,10 @@ DATES = re.compile(
     r"|(?:\b(?P<jour>\d{1,2})(?:er)?\s+|\b(?P<moment>mi-|fin\s+))?\b(?P<mois>[a-zéûA-Z]{3,9})\.?\s+(?P<an>20\d\d)\b", re.IGNORECASE)
 # « du 16/12/2025 au » : la date qui suit finit une période déjà mesurée. « jusqu'au » reste une échéance.
 PERIODE = re.compile(r"\bdu\s+\S+(?:\s+\S+){0,2}\s+au\s+$", re.IGNORECASE)
+# « lus le 01/01/2027 », « sur 30 jours au 01/01/2027 » : jour d'une mesure déjà faite, pas une échéance. Seulement dans la semaine
+# qui suit la relecture : plus loin, la phrase peut annoncer une vraie échéance (« le quorum est mesuré le 15/02/2027 »).
+JOURS_MESURE = 7
+MESURE = re.compile(r"(?<!sera )(?<!seront )(?<!être )\b(?:lue?s?|mesurée?s?|vérifiée?s?)\s+le\s+$|\bsur\s+\d+\s+jours\s+au\s+$", re.IGNORECASE)
 # Un mois sans jour, écrit pendant ce même mois : échéance seulement si le texte l'annonce (« vote prévu en décembre »).
 ANNONCE = re.compile(r"prévu|prochain|à partir|d['’]ici|jusqu|\bde\s+\S+(?:\s+\S+)?\s+à\s+$", re.IGNORECASE)
 
@@ -96,7 +100,7 @@ def dates(texte):
 def echeances(texte, relue):
     """Dates du texte qui étaient encore à venir quand la fiche a été relue."""
     for jour, position, mois_seul in dates(texte):
-        if jour <= relue:
+        if jour <= relue or (jour <= relue + timedelta(days=JOURS_MESURE) and MESURE.search(texte[:position])):
             continue
         if mois_seul and (jour.year, jour.month) == (relue.year, relue.month) and not ANNONCE.search(texte[max(0, position - 40):position]):
             continue
