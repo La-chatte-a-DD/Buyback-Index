@@ -42,6 +42,8 @@ DATES = re.compile(
     r"|(?:\b(?P<jour>\d{1,2})(?:er)?\s+|\b(?P<moment>mi-|fin\s+))?\b(?P<mois>[a-zéûA-Z]{3,9})\.?\s+(?P<an>20\d\d)\b", re.IGNORECASE)
 # « du 16/12/2025 au » : la date qui suit finit une période déjà mesurée. « jusqu'au » reste une échéance.
 PERIODE = re.compile(r"\bdu\s+\S+(?:\s+\S+){0,2}\s+au\s+$", re.IGNORECASE)
+# « lus le 01/01/2027 », « sur 30 jours au 01/01/2027 » : jour d'une mesure déjà faite, pas une échéance.
+MESURE = re.compile(r"(?<!sera )(?<!seront )(?<!être )\b(?:lue?s?|mesurée?s?|vérifiée?s?)\s+le\s+$|\bsur\s+\d+\s+jours\s+au\s+$", re.IGNORECASE)
 # Un mois sans jour, écrit pendant ce même mois : échéance seulement si le texte l'annonce (« vote prévu en décembre »).
 ANNONCE = re.compile(r"prévu|prochain|à partir|d['’]ici|jusqu|\bde\s+\S+(?:\s+\S+)?\s+à\s+$", re.IGNORECASE)
 
@@ -65,7 +67,7 @@ def dates(texte):
     """
     trouvees = []
     for m in DATES.finditer(texte):
-        if PERIODE.search(texte[:m.start()]):
+        if PERIODE.search(texte[:m.start()]) or MESURE.search(texte[:m.start()]):
             continue
         mois_seul = False
         try:

@@ -43,6 +43,15 @@ class Dates(unittest.TestCase):
             with self.subTest(texte):
                 self.assertNotIn(date(2026, 12, 15), [d for d, _, _ in a.dates(texte)])
 
+    def test_jour_de_mesure(self):
+        for texte in ("sur les 30 jours lus le 01/01/2027", "environ 1 900 $ sur 30 jours au 01/01/2027 (lu on-chain)",
+                      "offre vérifiée le 1er janv. 2027"):
+            with self.subTest(texte):
+                self.assertEqual(a.dates(texte), [])
+        for texte in ("la part sera lue le 01/01/2027", "déblocage le 01/01/2027 (lu on-chain)", "vote ouvert jusqu'au 01/01/2027"):
+            with self.subTest(texte):
+                self.assertEqual([d for d, _, _ in a.dates(texte)], [date(2027, 1, 1)])
+
     def test_mois_de_la_relecture(self):
         relue = date(2026, 12, 11)
         self.assertEqual(list(a.echeances("Partage modifié en décembre 2026", relue)), [])
