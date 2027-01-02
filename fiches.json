@@ -473,14 +473,14 @@
     "en": "Trading, liquidation and transfer fees"
    },
    "resume": {
-    "fr": "Les frais de trading rachètent du LIT chaque heure ; depuis juillet 2026, les LIT rachetés sont brûlés.",
-    "en": "Trading fees buy back LIT every hour; since July 2026, the repurchased LIT is burned."
+    "fr": "Les frais de trading rachètent du LIT chaque heure ; depuis juillet 2026, la même quantité de LIT est brûlée chaque trimestre.",
+    "en": "Trading fees buy back LIT every hour; since July 2026, the same quantity of LIT is burned every quarter."
    },
    "devenir": {
     "garde": "attente",
     "texte": {
-     "fr": "Rachetés, gardés jusqu'au burn trimestriel",
-     "en": "Bought back, held until the quarterly burn"
+     "fr": "Rachetés ; la même quantité, prise dans la réserve, est brûlée chaque trimestre",
+     "en": "Bought back; the same quantity, taken from the reserve, is burned every quarter"
     }
    },
    "frais": {
@@ -587,8 +587,8 @@
     "en": "~0.2 (last 30 days of buybacks, against ~13.5M LIT unlocked per month)"
    },
    "stock_bloque": {
-    "fr": "500 M LIT (équipe et investisseurs) débloqués sur 3 ans depuis le 30/12/2026, soit ~13,5 M LIT par mois d'après CryptoRank",
-    "en": "500M LIT (team and investors) unlocking over 3 years since Dec 30, 2026, or ~13.5M LIT per month according to CryptoRank"
+    "fr": "500 M LIT (équipe et investisseurs), bloqués jusqu'à fin décembre 2026 puis débloqués sur 3 ans, soit ~13,5 M LIT par mois d'après CryptoRank. Le premier déblocage date du 30/12/2026 selon CryptoRank, du 29/01/2027 selon 8Blocks ; nous ne l'avons pas vérifié on-chain",
+    "en": "500M LIT (team and investors), locked until the end of December 2026, then unlocked over 3 years, or ~13.5M LIT per month according to CryptoRank. The first unlock was on Dec 30, 2026 according to CryptoRank, and is due on Jan 29, 2027 according to 8Blocks; we have not checked it on-chain"
    },
    "equity": {
     "niveau": 2,
@@ -607,8 +607,12 @@
    },
    "alertes": [
     {
-     "fr": "Le déblocage des tokens de l'équipe et des investisseurs (50 % de l'offre) a commencé le 30/12/2026",
-     "en": "Unlocks of team and investor tokens (50% of supply) started on Dec 30, 2026"
+     "fr": "Les LIT brûlés ne sont pas ceux qui ont été rachetés : ils viennent de la réserve du projet. Les LIT rachetés, en même quantité, partent vers d'autres adresses",
+     "en": "The LIT burned is not the LIT bought back: it comes from the project's reserve. The LIT bought back, in the same quantity, goes to other addresses"
+    },
+    {
+     "fr": "Le blocage des tokens de l'équipe et des investisseurs (50 % de l'offre) s'est terminé fin décembre 2026 ; ils se débloquent sur 3 ans",
+     "en": "The lock on team and investor tokens (50% of supply) ended in late December 2026; they unlock over 3 years"
     }
    ],
    "programme": [
@@ -617,12 +621,16 @@
      "en": "Hourly buybacks from a public treasury account"
     },
     {
-     "fr": "Burn sur l'adresse 0x…dead depuis juillet 2026 (18 090 720 LIT, inchangé entre le 10 et le 31 déc. 2026)",
-     "en": "Burn to the 0x…dead address since July 2026 (18,090,720 LIT, unchanged between December 10 and 31, 2026)"
+     "fr": "Burns trimestriels sur l'adresse 0x…dead : 15,6 M LIT le 10 juil. 2026, 2,45 M le 9 oct. 2026 et 5,29 M le 2 janv. 2027, soit 23 381 977 LIT au total (lu on-chain le 02/01/2027) ; à ce rythme, prochain burn attendu en avril 2027",
+     "en": "Quarterly burns to the 0x…dead address: 15.6M LIT on July 10, 2026, 2.45M on Oct 9, 2026 and 5.29M on Jan 2, 2027, or 23,381,977 LIT in total (read on-chain on Jan 2, 2027); at that pace, next burn expected in April 2027"
     },
     {
-     "fr": "Burns trimestriels : 15,6 M LIT le 10 juil. 2026, puis 2,45 M le 9 oct. 2026 (lu on-chain) ; à ce rythme, prochain attendu en janvier 2027, pour les achats d'octobre à décembre",
-     "en": "Quarterly burns: 15.6M LIT on July 10, 2026, then 2.45M on Oct 9, 2026 (read on-chain); at that pace, next one expected in January 2027, for the October to December purchases"
+     "fr": "Les LIT brûlés sortent d'un portefeuille de tokens non distribués, qui contient encore 226,5 M LIT (lu on-chain). Lighter avait prévenu le 30 juin 2026 qu'il pourrait faire ainsi, en jugeant le résultat équivalent pour les détenteurs",
+     "en": "The LIT burned comes from a wallet of undistributed tokens, which still holds 226.5M LIT (read on-chain). Lighter had said on June 30, 2026 that it might do so, and considers the result equivalent for holders"
+    },
+    {
+     "fr": "Les LIT rachetés, en même quantité, vont sur un autre portefeuille : 18,1 M LIT reçus en juillet et en octobre 2026, dont 17,9 M LIT déjà envoyés à d'autres adresses, que nous n'avons pas identifiées. Les 5,29 M du dernier trimestre n'avaient pas encore bougé (lu on-chain le 02/01/2027)",
+     "en": "The LIT bought back, in the same quantity, goes to another wallet: 18.1M LIT received in July and October 2026, of which 17.9M LIT has already been sent to other addresses, which we have not identified. The 5.29M of the last quarter had not moved yet (read on-chain on Jan 2, 2027)"
     }
    ],
    "preuves": [
@@ -632,6 +640,27 @@
       "en": "Burn transaction of July 10, 2026"
      },
      "valeur": "https://etherscan.io/tx/0x4b82f8a7ec5bd5d45f7669a4c5e6bb686d86ce8229e1aa54d8a5ae13b3908c5f"
+    },
+    {
+     "label": {
+      "fr": "Transaction de burn du 2 janvier 2027",
+      "en": "Burn transaction of January 2, 2027"
+     },
+     "valeur": "https://etherscan.io/tx/0x0c865a693808254fa3d9823160fd7236a7566c878a3713db13121a1216e66a90"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille d'où sortent les LIT brûlés",
+      "en": "Wallet the burned LIT comes from"
+     },
+     "valeur": "0xe554dcb002e4f3546d67e6deed84323eed989d62"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille qui reçoit les LIT rachetés",
+      "en": "Wallet that receives the LIT bought back"
+     },
+     "valeur": "0x1a51016fad47de690d1f48adf2f6407f3cdc160d"
     },
     {
      "label": {
@@ -681,9 +710,25 @@
      },
      "url": "https://playtoearn.com/news/lighter-burns-2-452-017-lit-tokens-after-completing-q3-2026-buybacks",
      "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "The Defiant : annonce des burns et de l'origine des LIT brûlés (30 juin 2026)",
+      "en": "The Defiant: announcement of the burns and of where the burned LIT comes from (June 30, 2026)"
+     },
+     "url": "https://thedefiant.io/news/markets/lighter-to-burn-repurchased-lit-fund-staking-from-ecosystem-reserve",
+     "type": "tiers"
+    },
+    {
+     "label": {
+      "fr": "8Blocks : rachats et déblocages de LIT",
+      "en": "8Blocks: LIT buybacks and unlocks"
+     },
+     "url": "https://8blocks.io/blog/lighter-lit-buyback-unlock-test",
+     "type": "tiers"
     }
    ],
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "statut": "beta"
   },
   {

@@ -1,10 +1,10 @@
 {
- "a_propos": "À quelle fréquence Overtime et Lighter brûlent-ils les tokens rachetés ? (lecture du 01/01/2027)",
- "lu_le": "2027-01-01T18:39:47+00:00",
+ "a_propos": "À quelle fréquence Overtime et Lighter brûlent-ils les tokens rachetés ? (lecture du 02/01/2027)",
+ "lu_le": "2027-01-02T08:43:50+00:00",
  "projets": {
   "overtime": {
    "du": "2026-01-01 00:00",
-   "au": "2027-01-01 18:38",
+   "au": "2027-01-02 08:42",
    "burns": [
     {
      "date": "2026-01-19 12:36",
@@ -232,7 +232,7 @@
   },
   "lighter": {
    "du": "2026-01-01 00:00",
-   "au": "2027-01-01 18:38",
+   "au": "2027-01-02 08:42",
    "burns": [
     {
      "date": "2026-07-10 19:36",
@@ -257,13 +257,21 @@
       "0x3dd7c834eaa70c98e1c224808a3c62163b344dae"
      ],
      "tokens": 2452017.0
+    },
+    {
+     "date": "2027-01-02 00:23",
+     "tx": "0x0c865a693808254fa3d9823160fd7236a7566c878a3713db13121a1216e66a90",
+     "de": [
+      "0x3dd7c834eaa70c98e1c224808a3c62163b344dae"
+     ],
+     "tokens": 5291257.0
     }
    ],
-   "total_brule": 18090720.0,
-   "mois_avec_un_burn": 2,
+   "total_brule": 23381977.0,
+   "mois_avec_un_burn": 3,
    "plus_long_ecart_en_jours": 91,
    "adresse_de_burn_avant": 0.0,
-   "adresse_de_burn": 18090720.0,
+   "adresse_de_burn": 23381977.0,
    "offre_creee": 1000000000.0
   }
  }
