@@ -303,7 +303,7 @@ const translations = {
     capToggle:amount=>"Also show tokens with a market cap below "+amount,
     project:"Project", amount30:"Buybacks over 30 days", value:"Market cap", peAll:"P/E with all tokens (FDV)",
     labAmount:"Buybacks (30d)", labValue:"Market cap", labPe:"P/E", labPeAll:"P/E with all tokens (FDV)",
-    spot:"One-off", spotHelp:"the last week is well below the monthly pace", underCap:amount=>"Under "+amount, pending:"Profile coming soon",
+    spot:"One-off", spotHelp:"the last week is well below the monthly pace", underCap:amount=>"Under "+amount, pending:"Profile coming soon", sectorError:"Sectors unavailable",
     showAll:count=>"Show all "+count+" projects",
     shown:(rows,total)=>"Projects shown: "+rows+" of "+total+".", hiddenCap:(count,amount)=>count+" not shown: worth less than "+amount+", or value unknown.",
     noMatch:"No project matches this search.", sectorTotal:amount=>amount+" in 30 days", noSector:"Profile coming soon",
@@ -398,7 +398,7 @@ const translations = {
     capToggle:amount=>"Afficher aussi les tokens de moins de "+amount+" de market cap",
     project:"Projet", amount30:"Rachats sur 30 jours", value:"Market cap", peAll:"P/E avec tous les tokens (FDV)",
     labAmount:"Rachats (30 j)", labValue:"Market cap", labPe:"P/E", labPeAll:"P/E avec tous les tokens (FDV)",
-    spot:"Ponctuel", spotHelp:"la dernière semaine est très en dessous du rythme du mois", underCap:amount=>"Moins de "+amount, pending:"Fiche à venir",
+    spot:"Ponctuel", spotHelp:"la dernière semaine est très en dessous du rythme du mois", underCap:amount=>"Moins de "+amount, pending:"Fiche à venir", sectorError:"Secteurs indisponibles",
     showAll:count=>"Afficher les "+count+" projets",
     shown:(rows,total)=>"Projets affichés : "+rows+" sur "+total+".", hiddenCap:(count,amount)=>count+" non affichés : ils valent moins de "+amount+", ou leur valeur est inconnue.",
     noMatch:"Aucun projet ne correspond à cette recherche.", sectorTotal:amount=>amount+" en 30 jours", noSector:"Fiche à venir",
@@ -512,6 +512,8 @@ const ficheById = new Map(), ficheByGecko = new Map();
 const READ_ONCHAIN = new Set(["pulsex","spark-2","thorswap","origin-protocol","yearn-finance","beefy-finance","sun-token"]);  // BURNS_LUS, RACHATS_LUS, LECTURES_DU_JOUR
 const MEASURED = new Set(["apex-token-2","quickswap","syrup","livepeer"]);  // recherche/montants_mesures.json
 const CORRECTED = new Set(["pancakeswap-token","raydium","gmx","ekubo-protocol","nxm","ramses","thor-wallet","convex-finance","curve-dao-token"]);  // part retirée
+// Tant qu'un des deux fichiers manque, la liste attend : sinon tous les projets passent un instant pour « Fiche à venir », ou sans montant.
+const waiting = () => marketStatus === "loading" || ficheStatus === "loading";
 const list = byId("list"), dialog = byId("fiche"), root = document.documentElement;
 
 function urlFor(value){
@@ -705,7 +707,7 @@ function rowHtml(row,max){
   const width = row.amount > 0 ? row.amount/max*100 : 0;
   return '<tr role="row" class="row"><th role="rowheader" scope="row" class="name">'+
     (f ? '<a class="fiche-link" href="#fiche-'+f.id+'">'+name+'</a>' : '<b>'+name+'</b>')+
-    '<span class="what">'+esc(f ? txt(f.devenir.texte) : T.pending)+'</span>'+tags+'</th>'+
+    (f || !ficheStatus ? '<span class="what">'+esc(f ? txt(f.devenir.texte) : T.pending)+'</span>' : "")+tags+'</th>'+
     cell("amount",T.labAmount,money(row.amount)+(row.amount == null ? "" : '<span class="per">'+T.perMonth+'</span>'))+
     '<td role="cell" class="bars" aria-hidden="true"><span class="track"><i'+(!f ? ' class="unknown"' : f.devenir.garde !== "non" ? ' class="held"' : "")+
       ' style="width:'+(width ? 'max(3px,'+width.toFixed(2)+'%)' : 0)+'"></i></span></td>'+
@@ -713,7 +715,7 @@ function rowHtml(row,max){
 }
 
 function renderList(){
-  const rows = buildRows(), max = Math.max(1,...rows.map(row => row.amount ?? 0));
+  const rows = waiting() ? [] : buildRows(), max = Math.max(1,...rows.map(row => row.amount ?? 0));
   const query = plain(byId("search").value.trim());
   const byPe = sort === "pe", cap = byPe && !byId("showUnderCap").checked;
   const kept = rows.filter(row => query ? plain(row.name+" "+row.symbol).includes(query) : !cap || meetsCap(row));
@@ -724,7 +726,7 @@ function renderList(){
   const sorted = byPe ? ' aria-sort="ascending"' : ' aria-sort="descending"';
   let body;
   if(!shown.length)body = '<tbody role="rowgroup"><tr role="row"><td role="cell" class="empty" colspan="6">'+
-    (marketStatus ? T[marketStatus] : T.noMatch)+'</td></tr></tbody>';
+    (waiting() ? T.loading : marketStatus ? T[marketStatus] : T.noMatch)+'</td></tr></tbody>';
   else if(grouped){
     const groups = Map.groupBy ? Map.groupBy(shown,row => row.fiche?.secteur ?? "") : shown.reduce((map,row) => {
       const key = row.fiche?.secteur ?? "";
@@ -734,7 +736,7 @@ function renderList(){
     // Sans fiche, le secteur n'est pas encore attribué : groupe à part, en dernier.
     body = [...groups].sort(([a,x],[b,y]) => Number(!a)-Number(!b) || total(y)-total(x)).map(([sector,members]) =>
       '<tbody role="rowgroup" class="group-body"><tr role="row" class="group"><th role="rowheader" scope="rowgroup" colspan="6"><h2>'+
-      esc(sector ? sectorName(sector) : T.noSector)+'</h2><p>'+T.sectorTotal(money(total(members)))+'</p></th></tr>'+
+      esc(sector ? sectorName(sector) : ficheStatus ? T.sectorError : T.noSector)+'</h2><p>'+T.sectorTotal(money(total(members)))+'</p></th></tr>'+
       members.map(row => rowHtml(row,max)).join("")+'</tbody>').join("");
   }else body = '<tbody role="rowgroup">'+shown.map(row => rowHtml(row,max)).join("")+'</tbody>';
   list.dataset.sort = sort;
@@ -744,7 +746,7 @@ function renderList(){
     ? '<td role="cell" class="bars" aria-hidden="true"></td>'
     : '<th role="columnheader" scope="col" class="'+key+'"'+(key === sort ? sorted : "")+'>'+label+'</th>').join("")+'</tr></thead>'+body;
   document.querySelectorAll("[data-sort].btn").forEach(button => button.setAttribute("aria-pressed",button.dataset.sort === sort));
-  byId("legendUnknown").hidden = shown.every(row => row.fiche);
+  byId("legendUnknown").hidden = ficheStatus === "ficheError" || shown.every(row => row.fiche);
   byId("peHelp").hidden = !byPe;
   byId("amountHelp").hidden = byPe;
   const first = [...rows].filter(row => row.pe != null).sort(biggestFirst)[0];
@@ -752,7 +754,7 @@ function renderList(){
   byId("showAll").hidden = shown.length === found.length;
   byId("showAll").textContent = T.showAll(format(found.length));
   const hidden = query ? 0 : rows.length-kept.length;
-  const status = marketStatus ? "" : T.shown(format(shown.length),format(rows.length))+(hidden ? " "+T.hiddenCap(format(hidden),capText()) : "");
+  const status = waiting() || marketStatus ? "" : T.shown(format(shown.length),format(rows.length))+(hidden ? " "+T.hiddenCap(format(hidden),capText()) : "");
   if(byId("listStatus").textContent !== status)byId("listStatus").textContent = status;
 }
 
