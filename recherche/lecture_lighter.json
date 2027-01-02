@@ -1,9 +1,9 @@
 {
  "a_propos": "Burns de Lighter : d'où viennent les LIT brûlés, et où vont les LIT rachetés ? (lecture du 02/01/2027)",
- "lu_le": "2027-01-02T08:42:53+00:00",
+ "lu_le": "2027-01-02T09:04:58+00:00",
  "projets": {
   "lighter": {
-   "lu_au": "2027-01-02 08:41",
+   "lu_au": "2027-01-02 09:03",
    "mouvements": [
     {
      "trimestre": "2026-T2",
@@ -104,14 +104,34 @@
    ],
    "adresse_de_burn": 23381977.0,
    "non_distribues": {
-    "avant_le_premier_burn": 249899995.0,
+    "recus": 249999985.0,
+    "recus_le": "2026-01-07 18:20",
     "solde": 226518017.0
    },
    "portefeuille_des_burns": 5291257.0,
+   "signatures_du_portefeuille_des_burns": [
+    2,
+    3
+   ],
    "rachetes": {
     "recus": 18090720.0,
     "solde": 219643.40118163952,
-    "envoyes": 17871076.59881836
+    "envoyes": 17871076.59881836,
+    "contrat": false,
+    "suivies": [
+     {
+      "de": "0xab00e8f5f76e0522d9599b8735d4f6cfdc6e5f48",
+      "vers": "0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+      "envois": 6,
+      "lit": 6000020.5
+     },
+     {
+      "de": "0xadbe1265c0df1b623a56d324de494bcb8e8914ff",
+      "vers": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+      "envois": 20,
+      "lit": 2322000.0
+     }
+    ]
    }
   }
  }

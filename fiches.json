@@ -473,14 +473,14 @@
     "en": "Trading, liquidation and transfer fees"
    },
    "resume": {
-    "fr": "Les frais de trading rachètent du LIT chaque heure ; depuis juillet 2026, la même quantité de LIT est brûlée chaque trimestre.",
-    "en": "Trading fees buy back LIT every hour; since July 2026, the same quantity of LIT is burned every quarter."
+    "fr": "Les frais de trading rachètent du LIT chaque heure. Depuis juillet 2026, une quantité égale, prise dans la réserve du projet, est brûlée une fois par trimestre ; les LIT rachetés, eux, sont envoyés à d'autres adresses.",
+    "en": "Trading fees buy back LIT every hour. Since July 2026, an equal quantity, taken from the project's reserve, is burned once a quarter; the LIT bought back is sent to other addresses."
    },
    "devenir": {
     "garde": "attente",
     "texte": {
-     "fr": "Rachetés ; la même quantité, prise dans la réserve, est brûlée chaque trimestre",
-     "en": "Bought back; the same quantity, taken from the reserve, is burned every quarter"
+     "fr": "Rachetés, puis envoyés à d'autres adresses ; une quantité égale de la réserve est brûlée une fois par trimestre",
+     "en": "Bought back, then sent to other addresses; an equal quantity from the reserve is burned once a quarter"
     }
    },
    "frais": {
@@ -607,12 +607,16 @@
    },
    "alertes": [
     {
-     "fr": "Les LIT brûlés ne sont pas ceux qui ont été rachetés : ils viennent de la réserve du projet. Les LIT rachetés, en même quantité, partent vers d'autres adresses",
-     "en": "The LIT burned is not the LIT bought back: it comes from the project's reserve. The LIT bought back, in the same quantity, goes to other addresses"
+     "fr": "Les LIT brûlés ne sont pas ceux qui ont été rachetés : ils viennent de la réserve du projet. Ce burn réduit le nombre de tokens existants. Le nombre de tokens en circulation, lui, ne baisse pas si les LIT rachetés reviennent sur le marché",
+     "en": "The LIT burned is not the LIT bought back: it comes from the project's reserve. This burn reduces the number of existing tokens. The number in circulation does not fall if the LIT bought back returns to the market"
     },
     {
-     "fr": "Le blocage des tokens de l'équipe et des investisseurs (50 % de l'offre) s'est terminé fin décembre 2026 ; ils se débloquent sur 3 ans",
-     "en": "The lock on team and investor tokens (50% of supply) ended in late December 2026; they unlock over 3 years"
+     "fr": "« Qui peut retirer les tokens gardés » décrit la situation au 18/12/2026. Le 2 janv. 2027, 5,29 M LIT sont sortis du contrat de Lighter vers le portefeuille des burns (2 signatures sur 3). Le portefeuille suivant est une adresse simple, qui ne demande pas plusieurs signatures",
+     "en": "“Who can withdraw the tokens held” describes the situation on Dec 18, 2026. On Jan 2, 2027, 5.29M LIT left Lighter's contract for the burn wallet (2 signatures out of 3). The next wallet is a plain address, which does not require several signatures"
+    },
+    {
+     "fr": "Le blocage des tokens de l'équipe et des investisseurs (50 % de l'offre) devait se terminer fin décembre 2026 ; ils se débloquent ensuite sur 3 ans",
+     "en": "The lock on team and investor tokens (50% of supply) was due to end in late December 2026; they then unlock over 3 years"
     }
    ],
    "programme": [
@@ -625,12 +629,16 @@
      "en": "Quarterly burns to the 0x…dead address: 15.6M LIT on July 10, 2026, 2.45M on Oct 9, 2026 and 5.29M on Jan 2, 2027, or 23,381,977 LIT in total (read on-chain on Jan 2, 2027); at that pace, next burn expected in April 2027"
     },
     {
-     "fr": "Les LIT brûlés sortent d'un portefeuille de tokens non distribués, qui contient encore 226,5 M LIT (lu on-chain). Lighter avait prévenu le 30 juin 2026 qu'il pourrait faire ainsi, en jugeant le résultat équivalent pour les détenteurs",
-     "en": "The LIT burned comes from a wallet of undistributed tokens, which still holds 226.5M LIT (read on-chain). Lighter had said on June 30, 2026 that it might do so, and considers the result equivalent for holders"
+     "fr": "Les LIT brûlés sortent d'un portefeuille de tokens non distribués : il a reçu 250 M LIT, 25 % de l'offre, le 7 janv. 2026, et en contient encore 226,5 M LIT (lu on-chain). Lighter avait prévenu le 30 juin 2026 qu'il pourrait faire ainsi, en jugeant le résultat équivalent pour les détenteurs",
+     "en": "The LIT burned comes from a wallet of undistributed tokens: it received 250M LIT, 25% of supply, on Jan 7, 2026, and still holds 226.5M LIT (read on-chain). Lighter had said on June 30, 2026 that it might do so, and considers the result equivalent for holders"
     },
     {
-     "fr": "Les LIT rachetés, en même quantité, vont sur un autre portefeuille : 18,1 M LIT reçus en juillet et en octobre 2026, dont 17,9 M LIT déjà envoyés à d'autres adresses, que nous n'avons pas identifiées. Les 5,29 M du dernier trimestre n'avaient pas encore bougé (lu on-chain le 02/01/2027)",
-     "en": "The LIT bought back, in the same quantity, goes to another wallet: 18.1M LIT received in July and October 2026, of which 17.9M LIT has already been sent to other addresses, which we have not identified. The 5.29M of the last quarter had not moved yet (read on-chain on Jan 2, 2027)"
+     "fr": "Les LIT rachetés, en même quantité, vont sur un autre portefeuille : 18,1 M LIT reçus en juillet et en octobre 2026, dont 17,9 M LIT déjà envoyés à 27 adresses. De là, 6,0 M LIT sont allés sur une même adresse (0xcd53…ca7b) et au moins 2,3 M LIT sont revenus sur le contrat de Lighter. Nous ne savons pas à quoi ils ont servi",
+     "en": "The LIT bought back, in the same quantity, goes to another wallet: 18.1M LIT received in July and October 2026, of which 17.9M LIT has already been sent to 27 addresses. From there, 6.0M LIT went to a single address (0xcd53…ca7b) and at least 2.3M LIT returned to Lighter's contract. We do not know what they were used for"
+    },
+    {
+     "fr": "Après le burn du 2 janv. 2027, 5,29 M LIT rachetés sont arrivés sur le portefeuille des burns et y étaient encore lors de notre lecture, le même jour",
+     "en": "After the burn of Jan 2, 2027, 5.29M LIT bought back arrived in the burn wallet, and was still there when we read it the same day"
     }
    ],
    "preuves": [
@@ -661,6 +669,13 @@
       "en": "Wallet that receives the LIT bought back"
      },
      "valeur": "0x1a51016fad47de690d1f48adf2f6407f3cdc160d"
+    },
+    {
+     "label": {
+      "fr": "Portefeuille des burns (2 signatures sur 3)",
+      "en": "Burn wallet (2 signatures out of 3)"
+     },
+     "valeur": "0x3dd7c834eaa70c98e1c224808a3c62163b344dae"
     },
     {
      "label": {

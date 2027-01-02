@@ -35,8 +35,15 @@ class Lighter(lot2.Relecture):
         self.nombre("lighter", self.l["non_distribues"]["solde"], "226.5", "M LIT")
         self.nombre("lighter", self.l["rachetes"]["recus"], "18.1", "M LIT")
         self.nombre("lighter", self.l["rachetes"]["envoyes"], "17.9", "M LIT")
+        self.assertEqual((round(self.l["non_distribues"]["recus"] / 1e6, 1), self.l["non_distribues"]["recus_le"][:10]), (250.0, "2026-01-07"))
+        unique, retour = self.l["rachetes"]["suivies"]
+        self.assertEqual((unique["vers"][:6], unique["vers"][-4:], retour["vers"]), ("0xcd53", "ca7b", r.CONTRAT))
+        self.nombre("lighter", unique["lit"], "6.0", "M LIT")
+        self.nombre("lighter", retour["lit"], "2.3", "M LIT")
+        self.assertEqual(self.l["signatures_du_portefeuille_des_burns"], [2, 3])
+        self.assertFalse(self.l["rachetes"]["contrat"])
         self.cite("lighter", "15,6 M LIT le 10 juil. 2026", "2,45 M le 9 oct. 2026", "5,29 M le 2 janv. 2027",
-                  "15.6M LIT on July 10, 2026", "2.45M on Oct 9, 2026", "5.29M on Jan 2, 2027", r.NON_DISTRIBUES, r.RACHETES)
+                  "15.6M LIT on July 10, 2026", "2.45M on Oct 9, 2026", "5.29M on Jan 2, 2027", r.NON_DISTRIBUES, r.BURNS, r.RACHETES)
 
 
 if __name__ == "__main__":
